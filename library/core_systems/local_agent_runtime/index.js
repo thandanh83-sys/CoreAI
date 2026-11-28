@@ -151,15 +151,15 @@ export class LocalAgentRuntime {
   }
 
   snapshot() {
-    const assessment = typeof this.agent.assessState === "function" && this.config.stateAssessment
-      ? clone(this.agent.assessState({ state: this.state, config: this.config }))
-      : null;
-    return {
+    const result = {
       lifecycle: this.lifecycle.getState(),
       state: clone(this.state),
-      decision: this.decision ? clone(this.decision) : null,
-      assessment
+      decision: this.decision ? clone(this.decision) : null
     };
+    if (typeof this.agent.assessState === "function" && this.config.stateAssessment) {
+      result.assessment = clone(this.agent.assessState({ state: this.state, config: this.config }));
+    }
+    return result;
   }
 }
 
