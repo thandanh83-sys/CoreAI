@@ -425,7 +425,7 @@
       "name": "Prompt Linter Core",
       "version": "1.0.0",
       "category": "prompt_engineering",
-      "description": "Provider-independent Python components for prompt classification, rubric selection, error taxonomy, structured report validation, and weighted scoring.",
+      "description": "Provider-independent Python components for prompt classification, rubric selection, error taxonomy, structured report validation, and weighted scoring. A separate CoreAI agent facade invokes this package through the local Python runtime adapter.",
       "enabled": true,
       "runtime": "python",
       "language": "python",
@@ -446,7 +446,8 @@
         "weighted score"
       ],
       "dependencies": [
-        "python-standard-library"
+        "Python standard library",
+        "CoreAI Local Python Runtime Adapter"
       ],
       "source_repository": "https://github.com/thandanh83-sys/Prompt",
       "source_commit": "b7d73c10b95bd5359ace43fb0f4505da8e114cc5",
