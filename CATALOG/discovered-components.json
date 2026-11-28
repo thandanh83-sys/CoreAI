@@ -486,7 +486,7 @@
       ],
       "tags": [
         "local-only",
-        "no-network",
+        "reviewed-code-only",
         "no-provider"
       ],
       "manifest_path": "library/core_systems/python_runtime_adapter/component.json",

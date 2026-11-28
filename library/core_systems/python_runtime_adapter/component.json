@@ -10,8 +10,25 @@
   "entrypoint": "index.js",
   "export": "PythonRuntimeAdapter",
   "runtime": "node-to-local-python",
-  "capabilities": ["local-python-bridge", "json-process-transport", "execution-timeout", "output-bounds"],
-  "keywords": ["python runtime", "local runtime", "subprocess adapter", "provider independent"],
-  "dependencies": ["Node.js standard library", "Python 3.10+"],
-  "tags": ["local-only", "no-network", "no-provider"]
+  "capabilities": [
+    "local-python-bridge",
+    "json-process-transport",
+    "execution-timeout",
+    "output-bounds"
+  ],
+  "keywords": [
+    "python runtime",
+    "local runtime",
+    "subprocess adapter",
+    "provider independent"
+  ],
+  "dependencies": [
+    "Node.js standard library",
+    "Python 3.10+"
+  ],
+  "tags": [
+    "local-only",
+    "reviewed-code-only",
+    "no-provider"
+  ]
 }
