@@ -1,3 +1,4 @@
+import { StateAssessmentEngine } from "../../reasoning_and_decision/state_assessment_engine/index.js";
 import {
   rankCandidates,
   chooseAction,
@@ -25,16 +26,18 @@ export const NeedsDrivenUtilityAgent = {
       "decide-next-action": "decideNextAction",
       "advance-agent-state": "advanceState",
       "apply-interaction": "applyInteraction",
-      "cap-offline-time": "capOfflineTime"
+      "cap-offline-time": "capOfflineTime",
+      "assess-state": "assessState"
     },
-    canRead: ["caller-provided-state", "caller-provided-goal-config", "caller-provided-action-config"],
+    canRead: ["caller-provided-state", "caller-provided-goal-config", "caller-provided-action-config", "caller-provided-assessment-config"],
     canDelegate: [],
     intentPatterns: {
       "rank-needs": ["rank needs", "prioritize goals", "score utilities"],
       "decide-next-action": ["choose next action", "decide next action", "utility decision"],
       "advance-agent-state": ["advance agent state", "simulate metric decay", "update needs over time"],
       "apply-interaction": ["apply interaction effects", "apply action effects"],
-      "cap-offline-time": ["cap offline time", "limit elapsed time"]
+      "cap-offline-time": ["cap offline time", "limit elapsed time"],
+      "assess-state": ["assess state", "classify metric state", "assess mood"]
     }
   },
 
@@ -51,6 +54,11 @@ export const NeedsDrivenUtilityAgent = {
       defaultThreshold: config.decisionThreshold ?? 0,
       fallbackAction: config.idleAction ?? null
     });
+  },
+
+  assessState(payload = {}) {
+    const { state, config = {} } = requirePayload(payload);
+    return StateAssessmentEngine.assess(state, config.stateAssessment ?? {});
   },
 
   advanceState(payload = {}) {
