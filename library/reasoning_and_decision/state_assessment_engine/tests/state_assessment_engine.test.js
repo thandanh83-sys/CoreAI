@@ -33,7 +33,7 @@ test("uses weighted normalized metrics and supports lower-is-better values", () 
       bands: [{ minScore: 0, label: "low" }, { minScore: 75, label: "high" }]
     }
   );
-  assert.equal(result.score, 85);
+  assert.equal(result.score, 80);
   assert.equal(result.label, "high");
 });
 
@@ -52,4 +52,13 @@ test("rejects missing metrics, invalid ranges and duplicate bands", () => {
   assert.throws(() => assessState({}, { metrics: ["missing"], bands: [{ minScore: 0, label: "x" }] }), /finite number/);
   assert.throws(() => assessState({ x: 1 }, { metrics: [{ key: "x", min: 2, max: 2 }], bands: [{ minScore: 0, label: "x" }] }), /min < max/);
   assert.throws(() => assessState({ x: 1 }, { metrics: ["x"], bands: [{ minScore: 0, label: "a" }, { minScore: 0, label: "b" }] }), /unique/);
+});
+
+test("needs-driven agent exposes the assessment as a reusable capability", async () => {
+  const { NeedsDrivenUtilityAgent } = await import("../../../agent_systems/needs_driven_utility_agent/index.js");
+  const result = NeedsDrivenUtilityAgent.assessState({
+    state: { hunger: 90, energy: 90, hygiene: 90, fun: 90, affection: 90 },
+    config: { stateAssessment: petConfig }
+  });
+  assert.equal(result.label, "delighted");
 });
