@@ -1,0 +1,22 @@
+[
+  {
+    "module": "van_hien/js/ai/*",
+    "status": "NOT_AUDITED",
+    "required": "Chưa xác định; cần đọc imports, global APIs và callers"
+  },
+  {
+    "module": "Prompt/*",
+    "status": "PARTIAL",
+    "required": "Python dependencies trong requirements.txt đã sao chép; cần cài/kiểm tra phiên bản và schema/database"
+  },
+  {
+    "module": "Plants-vs.-Zombies/tools/game_ai_studio.py",
+    "status": "NOT_AUDITED",
+    "required": "Python runtime và dependencies theo imports"
+  },
+  {
+    "module": "Dungeon/pet/*",
+    "status": "ENGINE_BOUND",
+    "required": "Godot/GDScript và các node/autoload/data resources của dự án gốc"
+  }
+]
