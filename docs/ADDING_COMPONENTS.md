@@ -6,16 +6,12 @@ CoreAI uses a manifest-driven component registry. The runtime discovers manifest
 
 1. Choose a functional category, such as `library/agent_systems/my-agent/` or `library/reasoning_and_decision/my-engine/`.
 2. Add `component.json` using `library/component.schema.json`.
-3. Add `index.js` if the component has executable code.
-4. Set `enabled: true` only after reviewing code and dependencies.
-5. Run:
+3. Add the implementation in the language appropriate to the component.
+4. Add a supported runtime adapter if that language is not handled by an existing runtime.
+5. Set `enabled: true` only after reviewing code and dependencies.
+6. Run the catalog and test commands shown below.
 
-```bash
-npm --prefix library run catalog:build
-npm --prefix library test
-```
-
-No changes to `registry.js`, `AgentMap`, a central import array or a routing switch statement are needed.
+No changes to `registry.js`, `AgentMap`, a central import array or a routing switch statement are needed for manifest discovery.
 
 ## Manifest
 
@@ -28,6 +24,7 @@ Optional fields:
 - `export`: exported member to load; defaults to `default` for non-agent components.
 - `agent_key`: required for agents and must equal `agentInfo.key`.
 - `keywords`, `tags`, `capabilities`, `dependencies`, `status`.
+- Runtime-specific metadata such as `runtime`, `language`, and `package`.
 
 Metadata-only components may omit `entrypoint`; they are discoverable but have no executable instance.
 
@@ -52,6 +49,12 @@ Set `type: "agent"`, `agent_key: "example"`, `entrypoint: "index.js"`, `export: 
 
 At startup, the registry discovers enabled agent manifests and registers their capabilities. Use `AgentRegistry.detectIntent()` and `AgentRegistry.dispatch()`.
 
+## Language/runtime support
+
+The current executable component loader is Node.js/ESM. JavaScript entrypoints can be dynamically imported after review. A Python, GDScript, or other-language component can be cataloged as metadata, but it is **not executable through the Node.js registry** until a dedicated local runtime adapter is implemented and reviewed.
+
+Example: `library/prompt_engineering/prompt_linter/` is a Python package. Its manifest makes it discoverable; the package is not dynamically executed by the Node.js registry.
+
 ## Add a system or module
 
 Copy `library/templates/module/`. Set the type and category and implement the export named in the manifest. Retrieve it using:
@@ -61,7 +64,7 @@ import { ComponentRegistry } from "../agent_systems/registry.js";
 const component = ComponentRegistry.get("my-component-id");
 ```
 
-The generic registry loads code entrypoints or metadata-only records. It does not automatically install dependencies.
+The generic registry loads supported code entrypoints or metadata-only records. It does not automatically install dependencies.
 
 ## Runtime and safety
 
@@ -70,7 +73,16 @@ The generic registry loads code entrypoints or metadata-only records. It does no
 - After adding a component to a running process, call `await AgentRegistry.refresh()` or restart it.
 - Dynamic imports execute local code. Review source and dependencies before enabling.
 - The loader does not fetch remote code, run remote scripts, install packages or apply device/network configuration.
+- Do not add third-party model API clients to CoreAI's native reasoning path. Source repositories may contain provider adapters; treat those as reference-only unless explicitly approved.
 - Discovery is not a safety or quality certification. Keep status provisional until interface, dependency, side-effect, license and test reviews pass.
+
+## Commands
+
+```bash
+npm --prefix library run catalog:build
+npm --prefix library test
+python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
+```
 
 ## Catalogs
 

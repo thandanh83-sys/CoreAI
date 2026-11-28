@@ -1,0 +1,34 @@
+name: CoreAI checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run JavaScript tests
+        run: npm --prefix library test
+      - name: Verify generated component catalogs
+        run: |
+          npm --prefix library run catalog:build
+          git diff --exit-code -- CATALOG/discovered-components.json CATALOG/discovered-agents.json CATALOG/index.json
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run provider-independent Prompt Linter tests
+        run: python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v

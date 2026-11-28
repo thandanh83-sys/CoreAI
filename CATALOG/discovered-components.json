@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 1,
-  "enabled_count": 1,
+  "component_count": 2,
+  "enabled_count": 2,
   "components": [
     {
       "schema_version": 1,
@@ -42,6 +42,43 @@
       "manifest_path": "library/agent_systems/network_policy_agent/component.json",
       "component_path": "library/agent_systems/network_policy_agent",
       "entrypoint_path": "library/agent_systems/network_policy_agent/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "prompt-linter-core",
+      "type": "module",
+      "name": "Prompt Linter Core",
+      "version": "1.0.0",
+      "category": "prompt_engineering",
+      "description": "Provider-independent Python components for prompt classification, rubric selection, error taxonomy, report validation, and weighted scoring.",
+      "enabled": true,
+      "runtime": "python",
+      "language": "python",
+      "package": "library.prompt_engineering.prompt_linter",
+      "capabilities": [
+        "prompt-classification",
+        "rubric-selection",
+        "prompt-error-taxonomy",
+        "report-validation",
+        "weighted-scoring"
+      ],
+      "keywords": [
+        "prompt linter",
+        "prompt evaluation",
+        "classifier",
+        "rubric",
+        "validator",
+        "weighted score"
+      ],
+      "dependencies": [
+        "python-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/Prompt",
+      "source_commit": "b7d73c10b95bd5359ace43fb0f4505da8e114cc5",
+      "execution": "local-only-no-model-provider",
+      "manifest_path": "library/prompt_engineering/prompt_linter/component.json",
+      "component_path": "library/prompt_engineering/prompt_linter",
+      "entrypoint_path": null
     }
   ]
 }

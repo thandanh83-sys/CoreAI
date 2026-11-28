@@ -1,22 +1,28 @@
 # CoreAI — AI Component Library
 
-Kho thành phần AI được tổ chức theo **chức năng kỹ thuật**, không theo tên dự án nguồn. CoreAI hỗ trợ thêm AI, agent, system, module, tool, model, provider, prompt và adapter thông qua manifest tự khai báo.
+Kho thành phần AI được tổ chức theo **chức năng kỹ thuật**, không theo tên dự án nguồn. CoreAI hướng tới các hệ thống AI tự xây dựng; mã nguồn từ repository khác chỉ được nghiên cứu, phân tích và chuyển hóa thành module độc lập. Không đưa API model của bên thứ ba vào đường suy luận lõi.
 
 ## Cấu trúc
 
 - `library/`: thành phần có thể tái sử dụng và registry tự nạp.
-- `sources/`: snapshot mã nguồn gốc; không tự động thực thi.
-- `configs/`: profile cấu hình phụ trợ như proxy/DNS.
+- `sources/`: snapshot mã nguồn tham khảo; không tự động thực thi.
+- `configs/`: profile cấu hình phụ trợ.
 - `CATALOG/`: danh mục module, agent, profile và tìm kiếm.
 - `docs/`: kiến trúc, mở rộng và kiểm định.
 
+## Thành phần hiện có
+
+- **Prompt Linter Core**: `library/prompt_engineering/prompt_linter/` — phân loại prompt, rubric, danh mục lỗi, kiểm định báo cáo, tính điểm trọng số và chuẩn bị hợp đồng đánh giá. Đây là lớp Python độc lập, không gọi API model.
+- **Network Policy Agent**: `library/agent_systems/network_policy_agent/` — phân tích cấu hình mạng ở chế độ chỉ đọc.
+
 ## Thêm thành phần mới
 
-Đọc [docs/ADDING_COMPONENTS.md](docs/ADDING_COMPONENTS.md). Tạo một thư mục chức năng có `component.json` và `index.js`, bật `enabled: true` sau khi review. Không cần sửa registry, danh sách import hoặc router trung tâm.
+Đọc [docs/ADDING_COMPONENTS.md](docs/ADDING_COMPONENTS.md). Tạo một thư mục chức năng có `component.json`; thêm mã theo runtime phù hợp. Không cần sửa registry hoặc router trung tâm để component được phát hiện.
 
 ```bash
 npm --prefix library run catalog:build
 npm --prefix library test
+python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 ```
 
 ## Registry
@@ -26,16 +32,13 @@ npm --prefix library test
 - Component schema: `library/component.schema.json`
 - Templates: `library/templates/`
 
-Registry chỉ quét `library/` và nạp component có `enabled: true`. Việc nạp mã cục bộ có thực thi code; phải review trước khi bật. Không tự cài dependencies hoặc chạy mã từ xa.
+Registry chỉ quét `library/`; snapshot trong `sources/` không được import hoặc thực thi tự động. Runtime Node.js hiện chỉ thực thi entrypoint JavaScript/ESM; component Python hiện được catalog dưới dạng metadata cho đến khi có Python runtime adapter.
 
-## Network Policy Agent
+## Nguyên tắc độc lập
 
-- Agent: `library/agent_systems/network_policy_agent/`
-- Profile: `configs/proxy/vietnam-protection-suite.conf`
-- Integration: [docs/AI_AGENT_INTEGRATION.md](docs/AI_AGENT_INTEGRATION.md)
+- Không dùng Groq, OpenAI, DeepSeek, Gemini hoặc API model bên ngoài làm lõi suy luận.
+- Không nhập các provider adapter từ source snapshots vào runtime.
+- Không coi component được phát hiện là component đã kiểm định.
+- Chỉ tích hợp sau khi review mã, dependency, side effect và kiểm thử.
 
-Agent phân tích cấu hình read-only, trả báo cáo cho AI diễn giải. Không thực thi script hay thay đổi cấu hình thiết bị.
-
-## Trạng thái
-
-CoreAI đã có manifest-based discovery và registry dùng chung. Các bản nguồn vẫn được giữ nguyên. Việc một component được phát hiện không đồng nghĩa đã được kiểm định hoặc sẵn sàng production.
+Xem [docs/PROMPT_SOURCE_REVIEW.md](docs/PROMPT_SOURCE_REVIEW.md) để biết kết quả phân tích repository Prompt và các tích hợp dịch vụ đã loại khỏi phần dùng lại.

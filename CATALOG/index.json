@@ -58,6 +58,7 @@
       "knowledge-agent-and-data-hub"
     ],
     "prompt": [
+      "prompt-linter-core",
       "prompt-evaluation-service",
       "prompt-rules-and-validation"
     ],
@@ -124,6 +125,12 @@
     ],
     "mitm": [
       "network-policy-agent"
+    ],
+    "rubric": [
+      "prompt-linter-core"
+    ],
+    "weighted score": [
+      "prompt-linter-core"
     ]
   },
   "notes": [
@@ -160,6 +167,28 @@
         "explain-network-rule"
       ],
       "manifest_path": "library/agent_systems/network_policy_agent/component.json"
+    },
+    {
+      "id": "prompt-linter-core",
+      "type": "module",
+      "name": "Prompt Linter Core",
+      "category": "prompt_engineering",
+      "keywords": [
+        "prompt linter",
+        "prompt evaluation",
+        "classifier",
+        "rubric",
+        "validator",
+        "weighted score"
+      ],
+      "capabilities": [
+        "prompt-classification",
+        "rubric-selection",
+        "prompt-error-taxonomy",
+        "report-validation",
+        "weighted-scoring"
+      ],
+      "manifest_path": "library/prompt_engineering/prompt_linter/component.json"
     }
   ]
 }

@@ -10,6 +10,101 @@
   },
   "modules": [
     {
+      "id": "agent-registry",
+      "name": "Agent Registry",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/agents/index.js",
+        "sources/van_hien/data/manifests/agents-manifest.json"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "agent registry",
+        "agent map",
+        "registration",
+        "manifest",
+        "specialist lookup"
+      ],
+      "capabilities": [
+        "Registry and mapping for specialized agents"
+      ],
+      "dependencies": [
+        "Specialized agent implementations and source manifest"
+      ],
+      "reuse_notes": "Keep registry metadata, implementation exports and manifest synchronized."
+    },
+    {
+      "id": "ai-content-studio",
+      "name": "AI Content Studio",
+      "primary_category": "tools_and_automation",
+      "library_path": "library/tools_and_automation/",
+      "language": [
+        "Python"
+      ],
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
+        "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py",
+        "sources/Plants-vs.-Zombies/docs/AI_CONTENT_STUDIO.md"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "REFERENCE_ONLY_PROVIDER_ADAPTER_EXCLUDED",
+      "keywords": [
+        "AI content studio",
+        "content generation",
+        "prompt builder",
+        "schema validation",
+        "draft workflow"
+      ],
+      "capabilities": [
+        "Domain-specific content drafting",
+        "Prompt linting",
+        "Schema validation",
+        "Optional provider adapter"
+      ],
+      "dependencies": [
+        "Python standard library; original optional provider adapter is excluded from active CoreAI."
+      ],
+      "reuse_notes": "Useful local prompt builder, agent/task registry and schema validation patterns may be studied. The OpenAI-compatible network provider class is not imported or activated; adapt provider-free components separately."
+    },
+    {
+      "id": "ai-entry-facade",
+      "name": "AI Entry Facade",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "AI facade",
+        "entry point",
+        "public API",
+        "dispatcher"
+      ],
+      "capabilities": [
+        "Application-facing AI entry point"
+      ],
+      "dependencies": [
+        "Master and core modules"
+      ],
+      "reuse_notes": "Inspect exported API and callers before extracting."
+    },
+    {
       "id": "core-cache-text-utils",
       "name": "Core Cache and Text Utilities",
       "primary_category": "core_systems",
@@ -47,33 +142,164 @@
       "reuse_notes": "Coupled to APP_DATA, STATE, lazy dictionary loading and the source DataHub."
     },
     {
-      "id": "ai-entry-facade",
-      "name": "AI Entry Facade",
-      "primary_category": "core_systems",
-      "library_path": "library/core_systems/",
+      "id": "dialogue-management",
+      "name": "Dialogue Engine",
+      "primary_category": "conversation_systems",
+      "library_path": "library/conversation_systems/",
       "language": [
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai.js"
+        "sources/van_hien/js/ai/dialogue-engine.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
       "status": "NEEDS_ADAPTATION",
       "keywords": [
-        "AI facade",
-        "entry point",
-        "public API",
-        "dispatcher"
+        "dialogue",
+        "conversation",
+        "turn management",
+        "contextual response"
       ],
       "capabilities": [
-        "Application-facing AI entry point"
+        "Dialogue and conversation flow support"
       ],
       "dependencies": [
-        "Master and core modules"
+        "Source AI orchestration and context objects; imports require audit"
       ],
-      "reuse_notes": "Inspect exported API and callers before extracting."
+      "reuse_notes": "Define a framework-neutral message and turn interface."
+    },
+    {
+      "id": "identity-profile",
+      "name": "AI Identity and Persona Profile",
+      "primary_category": "conversation_systems",
+      "library_path": "library/conversation_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/identity.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "identity",
+        "persona",
+        "assistant profile",
+        "tone"
+      ],
+      "capabilities": [
+        "AI identity and profile configuration"
+      ],
+      "dependencies": [
+        "Source application configuration and consumers"
+      ],
+      "reuse_notes": "Treat as profile configuration, not as a reasoning model."
+    },
+    {
+      "id": "input-understanding",
+      "name": "Input Understanding Pipeline",
+      "primary_category": "input_processing",
+      "library_path": "library/input_processing/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/input-ai.js",
+        "sources/van_hien/js/ai/smart-input-parser.js",
+        "sources/van_hien/js/ai/nlp-tools.js",
+        "sources/van_hien/js/ai/nlp/entity-extractor.js",
+        "sources/van_hien/js/ai/nlp/intent-definitions.js",
+        "sources/van_hien/js/ai/nlp/language-signals.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "input",
+        "parser",
+        "NLP",
+        "intent recognition",
+        "entity extraction",
+        "language signals",
+        "text understanding"
+      ],
+      "capabilities": [
+        "Input parsing",
+        "Intent definitions",
+        "Entity extraction",
+        "Language signal analysis"
+      ],
+      "dependencies": [
+        "Source application utilities and data contracts; inspect imports per file"
+      ],
+      "reuse_notes": "Split parsing, intent classification and entity extraction into independent interfaces."
+    },
+    {
+      "id": "insight-validator",
+      "name": "Insight Validator",
+      "primary_category": "validation_and_safety",
+      "library_path": "library/validation_and_safety/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/validators/insight-validator.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "validator",
+        "insight validation",
+        "quality checks",
+        "rules"
+      ],
+      "capabilities": [
+        "Validation of generated insights"
+      ],
+      "dependencies": [
+        "Source result schema and domain rules"
+      ],
+      "reuse_notes": "Document accepted/rejected schemas and failure semantics."
+    },
+    {
+      "id": "knowledge-agent-and-data-hub",
+      "name": "Knowledge Agent and Data Hub",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/agents/knowledge.js",
+        "sources/van_hien/js/network/data-hub.js",
+        "sources/van_hien/data/manifests/agents-manifest.json"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "DEPENDENCY_REQUIRED",
+      "keywords": [
+        "knowledge",
+        "data hub",
+        "retrieval",
+        "metadata",
+        "domain data"
+      ],
+      "capabilities": [
+        "Domain knowledge agent",
+        "Metadata and detail retrieval"
+      ],
+      "dependencies": [
+        "Source data assets, config and application-level data hub integration"
+      ],
+      "reuse_notes": "Knowledge agent and data access layer are distinct components; keep separate interfaces when normalizing."
     },
     {
       "id": "master-orchestrator",
@@ -118,181 +344,6 @@
       "reuse_notes": "Separate application imports and public API contracts from the orchestration pattern."
     },
     {
-      "id": "agent-registry",
-      "name": "Agent Registry",
-      "primary_category": "agent_systems",
-      "library_path": "library/agent_systems/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/ai/agents/index.js",
-        "sources/van_hien/data/manifests/agents-manifest.json"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "agent registry",
-        "agent map",
-        "registration",
-        "manifest",
-        "specialist lookup"
-      ],
-      "capabilities": [
-        "Registry and mapping for specialized agents"
-      ],
-      "dependencies": [
-        "Specialized agent implementations and source manifest"
-      ],
-      "reuse_notes": "Keep registry metadata, implementation exports and manifest synchronized."
-    },
-    {
-      "id": "specialized-agents",
-      "name": "Specialized Agent Set",
-      "primary_category": "specialized_ai",
-      "library_path": "library/specialized_ai/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/ai/agents/analysis.js",
-        "sources/van_hien/js/ai/agents/character.js",
-        "sources/van_hien/js/ai/agents/comparison.js",
-        "sources/van_hien/js/ai/agents/fortune.js",
-        "sources/van_hien/js/ai/agents/goi-mo.js",
-        "sources/van_hien/js/ai/agents/history.js",
-        "sources/van_hien/js/ai/agents/khuc-tan-thuong.js",
-        "sources/van_hien/js/ai/agents/knowledge.js",
-        "sources/van_hien/js/ai/agents/literature.js",
-        "sources/van_hien/js/ai/agents/poetics.js",
-        "sources/van_hien/js/ai/agents/translation.js"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "specialist agent",
-        "analysis",
-        "character",
-        "comparison",
-        "history",
-        "knowledge",
-        "literature",
-        "poetics",
-        "translation",
-        "domain agent"
-      ],
-      "capabilities": [
-        "Domain-specific task handling across specialist roles"
-      ],
-      "dependencies": [
-        "Agent registry and shared application context"
-      ],
-      "reuse_notes": "Keep each specialist independently identifiable; verify common interface and do not merge unrelated domain skills."
-    },
-    {
-      "id": "input-understanding",
-      "name": "Input Understanding Pipeline",
-      "primary_category": "input_processing",
-      "library_path": "library/input_processing/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/ai/input-ai.js",
-        "sources/van_hien/js/ai/smart-input-parser.js",
-        "sources/van_hien/js/ai/nlp-tools.js",
-        "sources/van_hien/js/ai/nlp/entity-extractor.js",
-        "sources/van_hien/js/ai/nlp/intent-definitions.js",
-        "sources/van_hien/js/ai/nlp/language-signals.js"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "input",
-        "parser",
-        "NLP",
-        "intent recognition",
-        "entity extraction",
-        "language signals",
-        "text understanding"
-      ],
-      "capabilities": [
-        "Input parsing",
-        "Intent definitions",
-        "Entity extraction",
-        "Language signal analysis"
-      ],
-      "dependencies": [
-        "Source application utilities and data contracts; inspect imports per file"
-      ],
-      "reuse_notes": "Split parsing, intent classification and entity extraction into independent interfaces."
-    },
-    {
-      "id": "response-generation",
-      "name": "Output and Response Generator",
-      "primary_category": "output_processing",
-      "library_path": "library/output_processing/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/ai/output-ai.js"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "output",
-        "response generation",
-        "formatting",
-        "answer",
-        "rendering"
-      ],
-      "capabilities": [
-        "Application response generation and formatting"
-      ],
-      "dependencies": [
-        "Source application data and rendering contracts; imports require audit"
-      ],
-      "reuse_notes": "Extract pure response formatting from UI-specific behavior."
-    },
-    {
-      "id": "dialogue-management",
-      "name": "Dialogue Engine",
-      "primary_category": "conversation_systems",
-      "library_path": "library/conversation_systems/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/ai/dialogue-engine.js"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "dialogue",
-        "conversation",
-        "turn management",
-        "contextual response"
-      ],
-      "capabilities": [
-        "Dialogue and conversation flow support"
-      ],
-      "dependencies": [
-        "Source AI orchestration and context objects; imports require audit"
-      ],
-      "reuse_notes": "Define a framework-neutral message and turn interface."
-    },
-    {
       "id": "memory-engine",
       "name": "Conversation Memory Engine",
       "primary_category": "memory_systems",
@@ -320,345 +371,6 @@
         "Master orchestrator and source application state"
       ],
       "reuse_notes": "Inspect retention limits, persistence behavior and data schema."
-    },
-    {
-      "id": "identity-profile",
-      "name": "AI Identity and Persona Profile",
-      "primary_category": "conversation_systems",
-      "library_path": "library/conversation_systems/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/ai/identity.js"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "identity",
-        "persona",
-        "assistant profile",
-        "tone"
-      ],
-      "capabilities": [
-        "AI identity and profile configuration"
-      ],
-      "dependencies": [
-        "Source application configuration and consumers"
-      ],
-      "reuse_notes": "Treat as profile configuration, not as a reasoning model."
-    },
-    {
-      "id": "reasoning-and-domain-engines",
-      "name": "Reasoning and Domain Engines",
-      "primary_category": "reasoning_and_decision",
-      "library_path": "library/reasoning_and_decision/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/ai/contemplative-engine.js",
-        "sources/van_hien/js/ai/literary-engine.js",
-        "sources/van_hien/js/ai/math-utils.js"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "reasoning",
-        "analysis pipeline",
-        "literary analysis",
-        "domain engine",
-        "math utilities"
-      ],
-      "capabilities": [
-        "Domain-specific analysis and computational utilities"
-      ],
-      "dependencies": [
-        "Source domain data and application-specific contracts"
-      ],
-      "reuse_notes": "Not evidence of a general-purpose reasoning model; split by responsibility during adaptation."
-    },
-    {
-      "id": "knowledge-agent-and-data-hub",
-      "name": "Knowledge Agent and Data Hub",
-      "primary_category": "knowledge_systems",
-      "library_path": "library/knowledge_systems/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/ai/agents/knowledge.js",
-        "sources/van_hien/js/network/data-hub.js",
-        "sources/van_hien/data/manifests/agents-manifest.json"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "DEPENDENCY_REQUIRED",
-      "keywords": [
-        "knowledge",
-        "data hub",
-        "retrieval",
-        "metadata",
-        "domain data"
-      ],
-      "capabilities": [
-        "Domain knowledge agent",
-        "Metadata and detail retrieval"
-      ],
-      "dependencies": [
-        "Source data assets, config and application-level data hub integration"
-      ],
-      "reuse_notes": "Knowledge agent and data access layer are distinct components; keep separate interfaces when normalizing."
-    },
-    {
-      "id": "insight-validator",
-      "name": "Insight Validator",
-      "primary_category": "validation_and_safety",
-      "library_path": "library/validation_and_safety/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/ai/validators/insight-validator.js"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "validator",
-        "insight validation",
-        "quality checks",
-        "rules"
-      ],
-      "capabilities": [
-        "Validation of generated insights"
-      ],
-      "dependencies": [
-        "Source result schema and domain rules"
-      ],
-      "reuse_notes": "Document accepted/rejected schemas and failure semantics."
-    },
-    {
-      "id": "runtime-data-support",
-      "name": "Runtime and Data Support",
-      "primary_category": "data_and_model_adapters",
-      "library_path": "library/data_and_model_adapters/",
-      "language": [
-        "JavaScript"
-      ],
-      "source_paths": [
-        "sources/van_hien/js/config.js",
-        "sources/van_hien/js/utils.js",
-        "sources/van_hien/js/network/data-hub.js"
-      ],
-      "source_repository": [
-        "thandanh83-sys/van_hien"
-      ],
-      "status": "DEPENDENCY_REQUIRED",
-      "keywords": [
-        "runtime",
-        "configuration",
-        "utilities",
-        "data access",
-        "adapter"
-      ],
-      "capabilities": [
-        "Application configuration",
-        "Shared utilities",
-        "Data retrieval support"
-      ],
-      "dependencies": [
-        "Application data assets and globals"
-      ],
-      "reuse_notes": "The import does not yet contain a general model registry, LLM adapter framework or embedding implementation."
-    },
-    {
-      "id": "prompt-evaluation-service",
-      "name": "Prompt Evaluation Service",
-      "primary_category": "prompt_engineering",
-      "library_path": "library/prompt_engineering/",
-      "language": [
-        "Python"
-      ],
-      "source_paths": [
-        "sources/Prompt/main.py",
-        "sources/Prompt/requirements.txt"
-      ],
-      "source_repository": [
-        "thandanh83-sys/Prompt"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "prompt",
-        "evaluation",
-        "scoring",
-        "rubric",
-        "LLM service",
-        "assessment"
-      ],
-      "capabilities": [
-        "Prompt evaluation workflow and service entry point"
-      ],
-      "dependencies": [
-        "Python packages listed in requirements.txt; external service and environment config require inspection"
-      ],
-      "reuse_notes": "Dependency installation and external service contracts have not been verified."
-    },
-    {
-      "id": "prompt-rules-and-validation",
-      "name": "Prompt Rules and Validator",
-      "primary_category": "validation_and_safety",
-      "library_path": "library/validation_and_safety/",
-      "language": [
-        "Python"
-      ],
-      "source_paths": [
-        "sources/Prompt/validator.py",
-        "sources/Prompt/error_rules.py",
-        "sources/Prompt/rules_v38.py",
-        "sources/Prompt/tests/test_validator.py"
-      ],
-      "source_repository": [
-        "thandanh83-sys/Prompt"
-      ],
-      "status": "NEEDS_ADAPTATION",
-      "keywords": [
-        "prompt validation",
-        "rules",
-        "error handling",
-        "rubric",
-        "tests"
-      ],
-      "capabilities": [
-        "Prompt/result validation and rule-based checks"
-      ],
-      "dependencies": [
-        "Prompt evaluation service and Python dependencies"
-      ],
-      "reuse_notes": "Separate deterministic rules from service/API code; source tests have not been run in CoreAI."
-    },
-    {
-      "id": "ai-content-studio",
-      "name": "AI Content Studio",
-      "primary_category": "tools_and_automation",
-      "library_path": "library/tools_and_automation/",
-      "language": [
-        "Python"
-      ],
-      "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
-        "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py",
-        "sources/Plants-vs.-Zombies/docs/AI_CONTENT_STUDIO.md"
-      ],
-      "source_repository": [
-        "thandanh83-sys/Plants-vs.-Zombies"
-      ],
-      "status": "EXPERIMENTAL",
-      "keywords": [
-        "AI content studio",
-        "content generation",
-        "prompt builder",
-        "schema validation",
-        "draft workflow"
-      ],
-      "capabilities": [
-        "Domain-specific content drafting",
-        "Prompt linting",
-        "Schema validation",
-        "Optional provider adapter"
-      ],
-      "dependencies": [
-        "Project data schemas",
-        "Python runtime",
-        "Optional OpenAI-compatible endpoint configured through environment variables"
-      ],
-      "reuse_notes": "Game-domain content tool, not a general agent. Review provider calls and file write/install behavior before reuse."
-    },
-    {
-      "id": "pet-agent-system",
-      "name": "Pet Agent and State System",
-      "primary_category": "agent_systems",
-      "library_path": "library/agent_systems/",
-      "language": [
-        "GDScript"
-      ],
-      "source_paths": [
-        "sources/Dungeon/pet/pet_agent_coordinator.gd",
-        "sources/Dungeon/pet/pet_behavior_agent.gd",
-        "sources/Dungeon/pet/pet_interaction_agent.gd",
-        "sources/Dungeon/pet/pet_needs_system.gd",
-        "sources/Dungeon/pet/pet_runtime.gd",
-        "sources/Dungeon/pet/pet_state.gd",
-        "sources/Dungeon/pet/pet_time_system.gd",
-        "sources/Dungeon/pet/pet_home.gd",
-        "sources/Dungeon/tests/test_pet_foundation.py"
-      ],
-      "source_repository": [
-        "thandanh83-sys/Dungeon"
-      ],
-      "status": "DEPENDENCY_REQUIRED",
-      "keywords": [
-        "agent coordinator",
-        "behavior agent",
-        "interaction agent",
-        "needs",
-        "state",
-        "reactive behavior",
-        "pet simulation"
-      ],
-      "capabilities": [
-        "Reactive behavior selection",
-        "Interaction handling",
-        "Needs/state updates",
-        "Time and runtime coordination"
-      ],
-      "dependencies": [
-        "Godot/GDScript runtime",
-        "Godot Node lifecycle",
-        "res:// scripts and project data/config resources"
-      ],
-      "reuse_notes": "Engine-bound. Extract decision rules from Node lifecycle, file save and project path concerns before reuse outside Godot."
-    },
-    {
-      "id": "unclassified-game-behaviors",
-      "name": "Unclassified Gameplay Behaviors",
-      "primary_category": "unclassified",
-      "library_path": "library/unclassified/",
-      "language": [
-        "GDScript"
-      ],
-      "source_paths": [
-        "sources/Plants-vs.-Zombies/behaviors/PlantBehavior.gd",
-        "sources/Plants-vs.-Zombies/behaviors/ZombieBehavior.gd",
-        "sources/Dungeon/behaviors/enemy_behavior.gd",
-        "sources/Dungeon/behaviors/village_npc.gd"
-      ],
-      "source_repository": [
-        "thandanh83-sys/Plants-vs.-Zombies",
-        "thandanh83-sys/Dungeon"
-      ],
-      "status": "UNCLASSIFIED",
-      "keywords": [
-        "game behavior",
-        "NPC",
-        "enemy",
-        "plant behavior",
-        "zombie behavior",
-        "state machine"
-      ],
-      "capabilities": [
-        "Gameplay behavior scripts; general AI capability not yet established"
-      ],
-      "dependencies": [
-        "Godot project nodes, signals, resources and game-specific state"
-      ],
-      "reuse_notes": "Do not classify as reusable AI until decision logic, autonomy and external dependencies are inspected."
     },
     {
       "id": "network-policy-agent",
@@ -707,6 +419,336 @@
       ],
       "reuse_notes": "Automatically discovered from component.json and registered by the CoreAI AgentRegistry. For other application runtimes, add a thin adapter; do not modify the CoreAI registry or source snapshot.",
       "component_manifest": "library/agent_systems/network_policy_agent/component.json"
+    },
+    {
+      "id": "pet-agent-system",
+      "name": "Pet Agent and State System",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/",
+      "language": [
+        "GDScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/pet/pet_agent_coordinator.gd",
+        "sources/Dungeon/pet/pet_behavior_agent.gd",
+        "sources/Dungeon/pet/pet_interaction_agent.gd",
+        "sources/Dungeon/pet/pet_needs_system.gd",
+        "sources/Dungeon/pet/pet_runtime.gd",
+        "sources/Dungeon/pet/pet_state.gd",
+        "sources/Dungeon/pet/pet_time_system.gd",
+        "sources/Dungeon/pet/pet_home.gd",
+        "sources/Dungeon/tests/test_pet_foundation.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "DEPENDENCY_REQUIRED",
+      "keywords": [
+        "agent coordinator",
+        "behavior agent",
+        "interaction agent",
+        "needs",
+        "state",
+        "reactive behavior",
+        "pet simulation"
+      ],
+      "capabilities": [
+        "Reactive behavior selection",
+        "Interaction handling",
+        "Needs/state updates",
+        "Time and runtime coordination"
+      ],
+      "dependencies": [
+        "Godot/GDScript runtime",
+        "Godot Node lifecycle",
+        "res:// scripts and project data/config resources"
+      ],
+      "reuse_notes": "Engine-bound. Extract decision rules from Node lifecycle, file save and project path concerns before reuse outside Godot."
+    },
+    {
+      "id": "prompt-evaluation-service",
+      "name": "Prompt Evaluation Service",
+      "primary_category": "prompt_engineering",
+      "library_path": "library/prompt_engineering/",
+      "language": [
+        "Python"
+      ],
+      "source_paths": [
+        "sources/Prompt/main.py",
+        "sources/Prompt/requirements.txt"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Prompt"
+      ],
+      "status": "REFERENCE_ONLY_PROVIDER_DEPENDENT",
+      "keywords": [
+        "prompt",
+        "evaluation",
+        "scoring",
+        "rubric",
+        "LLM service",
+        "assessment"
+      ],
+      "capabilities": [
+        "Prompt evaluation workflow and service entry point"
+      ],
+      "dependencies": [
+        "Original source uses Groq SDK and optional Supabase SDK; excluded from CoreAI runtime."
+      ],
+      "reuse_notes": "The original main.py calls Groq for model inference and optionally uses Supabase for persistence. It remains a source snapshot only; do not import or execute it. Deterministic logic has been separated into prompt-linter-core."
+    },
+    {
+      "id": "prompt-linter-core",
+      "name": "Prompt Linter Core",
+      "primary_category": "prompt_engineering",
+      "library_path": "library/prompt_engineering/prompt_linter/",
+      "language": [
+        "Python"
+      ],
+      "source_paths": [
+        "library/prompt_engineering/prompt_linter/rules_v38.py",
+        "library/prompt_engineering/prompt_linter/error_rules.py",
+        "library/prompt_engineering/prompt_linter/validator.py",
+        "library/prompt_engineering/prompt_linter/input_validation.py",
+        "library/prompt_engineering/prompt_linter/json_utils.py",
+        "library/prompt_engineering/prompt_linter/evaluation_contract.py",
+        "library/prompt_engineering/prompt_linter/engine.py",
+        "library/prompt_engineering/prompt_linter/tests/test_prompt_linter.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Prompt"
+      ],
+      "status": "INTEGRATED_METADATA_ONLY",
+      "keywords": [
+        "prompt linter",
+        "prompt classification",
+        "rubric",
+        "error taxonomy",
+        "report validation",
+        "weighted scoring",
+        "prompt injection boundary"
+      ],
+      "capabilities": [
+        "Deterministic prompt task and technique classification",
+        "Select core and technique-specific scoring rubrics",
+        "Maintain a structured prompt error taxonomy",
+        "Validate evaluation reports and rewrite structure",
+        "Calculate global weighted scores",
+        "Prepare provider-neutral evaluation instructions and local JSON extraction"
+      ],
+      "dependencies": [
+        "Python standard library only; no model provider or hosted database SDK."
+      ],
+      "reuse_notes": "Adapted deterministic logic from Prompt. No Groq, OpenAI, DeepSeek, Gemini, or Supabase client is imported. End-to-end generation still requires a future CoreAI-native reasoning system. The current Node.js registry discovers this Python module as metadata only."
+    },
+    {
+      "id": "prompt-rules-and-validation",
+      "name": "Prompt Rules and Validator",
+      "primary_category": "validation_and_safety",
+      "library_path": "library/prompt_engineering/prompt_linter/",
+      "language": [
+        "Python"
+      ],
+      "source_paths": [
+        "sources/Prompt/validator.py",
+        "sources/Prompt/error_rules.py",
+        "sources/Prompt/rules_v38.py",
+        "sources/Prompt/tests/test_validator.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Prompt"
+      ],
+      "status": "INTEGRATED_IN_prompt-linter-core",
+      "keywords": [
+        "prompt validation",
+        "rules",
+        "error handling",
+        "rubric",
+        "tests"
+      ],
+      "capabilities": [
+        "Prompt/result validation and rule-based checks"
+      ],
+      "dependencies": [
+        "Python standard library only."
+      ],
+      "reuse_notes": "Deterministic classifier, rubric, error catalog, validator and weighted scoring are now adapted in prompt-linter-core. Python runtime integration remains separate from the Node.js component loader."
+    },
+    {
+      "id": "reasoning-and-domain-engines",
+      "name": "Reasoning and Domain Engines",
+      "primary_category": "reasoning_and_decision",
+      "library_path": "library/reasoning_and_decision/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/contemplative-engine.js",
+        "sources/van_hien/js/ai/literary-engine.js",
+        "sources/van_hien/js/ai/math-utils.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "reasoning",
+        "analysis pipeline",
+        "literary analysis",
+        "domain engine",
+        "math utilities"
+      ],
+      "capabilities": [
+        "Domain-specific analysis and computational utilities"
+      ],
+      "dependencies": [
+        "Source domain data and application-specific contracts"
+      ],
+      "reuse_notes": "Not evidence of a general-purpose reasoning model; split by responsibility during adaptation."
+    },
+    {
+      "id": "response-generation",
+      "name": "Output and Response Generator",
+      "primary_category": "output_processing",
+      "library_path": "library/output_processing/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/output-ai.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "output",
+        "response generation",
+        "formatting",
+        "answer",
+        "rendering"
+      ],
+      "capabilities": [
+        "Application response generation and formatting"
+      ],
+      "dependencies": [
+        "Source application data and rendering contracts; imports require audit"
+      ],
+      "reuse_notes": "Extract pure response formatting from UI-specific behavior."
+    },
+    {
+      "id": "runtime-data-support",
+      "name": "Runtime and Data Support",
+      "primary_category": "data_and_model_adapters",
+      "library_path": "library/data_and_model_adapters/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/config.js",
+        "sources/van_hien/js/utils.js",
+        "sources/van_hien/js/network/data-hub.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "DEPENDENCY_REQUIRED",
+      "keywords": [
+        "runtime",
+        "configuration",
+        "utilities",
+        "data access",
+        "adapter"
+      ],
+      "capabilities": [
+        "Application configuration",
+        "Shared utilities",
+        "Data retrieval support"
+      ],
+      "dependencies": [
+        "Application data assets and globals"
+      ],
+      "reuse_notes": "The import does not yet contain a general model registry, LLM adapter framework or embedding implementation."
+    },
+    {
+      "id": "specialized-agents",
+      "name": "Specialized Agent Set",
+      "primary_category": "specialized_ai",
+      "library_path": "library/specialized_ai/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/agents/analysis.js",
+        "sources/van_hien/js/ai/agents/character.js",
+        "sources/van_hien/js/ai/agents/comparison.js",
+        "sources/van_hien/js/ai/agents/fortune.js",
+        "sources/van_hien/js/ai/agents/goi-mo.js",
+        "sources/van_hien/js/ai/agents/history.js",
+        "sources/van_hien/js/ai/agents/khuc-tan-thuong.js",
+        "sources/van_hien/js/ai/agents/knowledge.js",
+        "sources/van_hien/js/ai/agents/literature.js",
+        "sources/van_hien/js/ai/agents/poetics.js",
+        "sources/van_hien/js/ai/agents/translation.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "specialist agent",
+        "analysis",
+        "character",
+        "comparison",
+        "history",
+        "knowledge",
+        "literature",
+        "poetics",
+        "translation",
+        "domain agent"
+      ],
+      "capabilities": [
+        "Domain-specific task handling across specialist roles"
+      ],
+      "dependencies": [
+        "Agent registry and shared application context"
+      ],
+      "reuse_notes": "Keep each specialist independently identifiable; verify common interface and do not merge unrelated domain skills."
+    },
+    {
+      "id": "unclassified-game-behaviors",
+      "name": "Unclassified Gameplay Behaviors",
+      "primary_category": "unclassified",
+      "library_path": "library/unclassified/",
+      "language": [
+        "GDScript"
+      ],
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/behaviors/PlantBehavior.gd",
+        "sources/Plants-vs.-Zombies/behaviors/ZombieBehavior.gd",
+        "sources/Dungeon/behaviors/enemy_behavior.gd",
+        "sources/Dungeon/behaviors/village_npc.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies",
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "UNCLASSIFIED",
+      "keywords": [
+        "game behavior",
+        "NPC",
+        "enemy",
+        "plant behavior",
+        "zombie behavior",
+        "state machine"
+      ],
+      "capabilities": [
+        "Gameplay behavior scripts; general AI capability not yet established"
+      ],
+      "dependencies": [
+        "Godot project nodes, signals, resources and game-specific state"
+      ],
+      "reuse_notes": "Do not classify as reusable AI until decision logic, autonomy and external dependencies are inspected."
     }
   ],
   "global_notes": [
