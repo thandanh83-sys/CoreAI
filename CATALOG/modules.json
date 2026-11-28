@@ -992,6 +992,40 @@
       "reuse_notes": "Keep each specialist independently identifiable; verify common interface and do not merge unrelated domain skills."
     },
     {
+      "id": "state-assessment-engine",
+      "name": "Metric State Assessment Engine",
+      "primary_category": "reasoning_and_decision",
+      "library_path": "library/reasoning_and_decision/state_assessment_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/pet/pet_state.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Weighted metric aggregation",
+        "Normalize bounded metric ranges",
+        "Classify state using configurable threshold bands"
+      ],
+      "keywords": [
+        "state assessment",
+        "mood assessment",
+        "metric classification",
+        "weighted state score",
+        "affective state",
+        "threshold bands"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Generalizes the deterministic mood calculation in PetState.get_mood(). It is exposed by NeedsDrivenUtilityAgent and optionally included in LocalAgentRuntime snapshots when stateAssessment config is supplied; no model/provider is used."
+    },
+    {
       "id": "unclassified-game-behaviors",
       "name": "Unclassified Gameplay Behaviors",
       "primary_category": "unclassified",
@@ -1105,6 +1139,6 @@
   "global_notes": [
     "Paths are source-preserving references, not copied or adapted package implementations.",
     "Source repository names are provenance metadata only; they do not determine library taxonomy.",
-    "No module is READY. No integration tests have been run in CoreAI."
+    "state-assessment-engine is a deterministic derived-state classifier; it does not perform model inference."
   ]
 }
