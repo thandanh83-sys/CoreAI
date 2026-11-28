@@ -26,6 +26,7 @@ The 126 text/code/docs/scene paths were inventoried. Detailed code review focuse
 | CoreAI component | Source pattern | What was adapted |
 |---|---|---|
 | `utility-engine` | `pet/pet_behavior_agent.gd`, `pet/pet_needs_system.gd`, `pet/pet_time_system.gd` | Weighted utility scoring, stable candidate ranking, time-based metric decay, bounded effects and capped offline time |
+| `state-assessment-engine` | `pet/pet_state.gd` | Weighted metric normalization and configurable threshold bands derived from the source's five-need mood classification; exposed through the needs-driven agent and runtime snapshot |
 | `needs-driven-utility-agent` | `pet/pet_agent_coordinator.gd`, `pet/pet_interaction_agent.gd` and the utility decision agent | Stateless agent contract over caller-provided state/config; no pet-specific IDs or Godot lifecycle |
 | `local-agent-runtime` | `pet/pet_agent_coordinator.gd`, with the reusable state-store and lifecycle patterns | Connects the local utility agent, versioned state store and lifecycle state machine with explicit host-driven ticks; no hidden timer or Godot lifecycle |
 | `versioned-state-store` | `core/save_system.gd` and pet autosave design | Versioned JSON envelopes, validation, temp-file writes, backup recovery and explicit migrations |
@@ -75,3 +76,10 @@ CoreAI's dynamic component registry currently executes reviewed JavaScript/ESM e
 ## Verification status
 
 The new JavaScript components are covered by the existing GitHub Actions Node test job. The source repository's Godot runtime and full project validation are not executed inside CoreAI's CI. Passing CoreAI tests does not certify the original Dungeon game.
+
+
+## Follow-up extraction: derived state assessment
+
+The current pet foundation already maps its state, needs, interactions, time progression, orchestration and persistence into the utility engine, needs-driven agent, local runtime and versioned store. A focused re-review identified one remaining reusable deterministic behavior in `PetState.get_mood()`: it averages five bounded needs and maps the result to a categorical label. This is now generalized as `state-assessment-engine`, which supports weighted metrics, configurable ranges, higher/lower-is-better directions and threshold bands. The needs-driven agent exposes it as an optional `assess-state` capability, and Local Agent Runtime includes the assessment in snapshots when `stateAssessment` is configured.
+
+This is a deterministic state classifier, not a language model or autonomous reasoning model. Pet UI rendering, Godot scene lifecycle and the source's frame-based autosave loop remain outside the reusable AI library. CoreAI retains host-driven ticks and explicit persistence rather than importing Godot's `_process()` loop.
