@@ -305,8 +305,7 @@
         "agent perception"
       ],
       "dependencies": [
-        "Node.js standard library",
-        "versioned-state-store"
+        "Node.js standard library"
       ],
       "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
       "reuse_notes": "Separates per-map explored-cell tracking from the original save/UI/map systems. Pair with Versioned State Store for persistence; map geometry is supplied by the caller."
