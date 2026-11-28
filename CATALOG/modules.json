@@ -137,6 +137,43 @@
       "reuse_notes": "Inspect exported API and callers before extracting."
     },
     {
+      "id": "condition-engine",
+      "name": "Condition Evaluation Engine",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/condition_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/behaviors/portal_behavior.gd",
+        "sources/Dungeon/behaviors/village_npc.gd",
+        "sources/Dungeon/scripts/main.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Evaluate declarative condition groups",
+        "Check state flags and knowledge prerequisites",
+        "Compare typed context values",
+        "Explain unsatisfied conditions"
+      ],
+      "keywords": [
+        "condition engine",
+        "rule evaluation",
+        "prerequisite checks",
+        "context predicates",
+        "state flags",
+        "knowledge gates"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Extracts the shared condition checks used by portals, NPC interactions and campaign objectives. Dialogue Rule Engine and Objective Evaluator both reuse this component."
+    },
+    {
       "id": "core-cache-text-utils",
       "name": "Core Cache and Text Utilities",
       "primary_category": "core_systems",
@@ -235,6 +272,44 @@
       ],
       "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
       "reuse_notes": "Generalizes first-meeting/repeat dialogue and portal access conditions. It chooses pre-authored lines; it does not generate dialogue."
+    },
+    {
+      "id": "grid-memory",
+      "name": "Spatial Grid Memory",
+      "primary_category": "memory_systems",
+      "library_path": "library/memory_systems/grid_memory/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/core/save_system.gd",
+        "sources/Dungeon/data/world/minimap_config.json",
+        "sources/Dungeon/data/world/local_area_catalog.json"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Track discovered cells per map",
+        "Validate restored cell indices",
+        "Reveal bounded grid neighborhoods",
+        "Export spatial memory snapshots"
+      ],
+      "keywords": [
+        "spatial memory",
+        "grid memory",
+        "exploration memory",
+        "local map knowledge",
+        "fog of war",
+        "agent perception"
+      ],
+      "dependencies": [
+        "Node.js standard library",
+        "versioned-state-store"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Separates per-map explored-cell tracking from the original save/UI/map systems. Pair with Versioned State Store for persistence; map geometry is supplied by the caller."
     },
     {
       "id": "identity-profile",
@@ -629,6 +704,43 @@
       ],
       "reuse_notes": "Automatically discovered from component.json and registered by the CoreAI AgentRegistry. For other application runtimes, add a thin adapter; do not modify the CoreAI registry or source snapshot.",
       "component_manifest": "library/agent_systems/network_policy_agent/component.json"
+    },
+    {
+      "id": "objective-evaluator",
+      "name": "Objective Evaluation Engine",
+      "primary_category": "reasoning_and_decision",
+      "library_path": "library/reasoning_and_decision/objective_evaluator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/scripts/main.gd",
+        "sources/Dungeon/data/campaign.json",
+        "sources/Dungeon/core/campaign_manager.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Evaluate required and optional objectives",
+        "Summarize objective progress",
+        "Use explicit resolvers for domain-specific objective types"
+      ],
+      "keywords": [
+        "objective evaluator",
+        "goal completion",
+        "task progress",
+        "quest conditions",
+        "mission tracking",
+        "goal state"
+      ],
+      "dependencies": [
+        "condition-engine",
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Generalizes the campaign objective tracker. The Dungeon-specific resolver adapter preserves talk/lore/defeat_all/defeat/story semantics without coupling the evaluator core to Godot."
     },
     {
       "id": "prompt-evaluation-service",
