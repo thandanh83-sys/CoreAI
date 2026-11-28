@@ -102,6 +102,7 @@
         "knowledge gates"
       ],
       "dependencies": [
+        "condition-engine",
         "nodejs-standard-library"
       ],
       "source_repository": "https://github.com/thandanh83-sys/Dungeon",
