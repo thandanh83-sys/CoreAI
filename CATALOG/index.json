@@ -189,6 +189,16 @@
     "pet behavior": [
       "needs-driven-utility-agent",
       "utility-engine"
+    ],
+    "state assessment": [
+      "state-assessment-engine"
+    ],
+    "mood": [
+      "state-assessment-engine",
+      "needs-driven-utility-agent"
+    ],
+    "metric classification": [
+      "state-assessment-engine"
     ]
   },
   "notes": [
@@ -367,7 +377,8 @@
         "decide-next-action",
         "advance-agent-state",
         "apply-interaction",
-        "cap-offline-time"
+        "cap-offline-time",
+        "assess-state"
       ],
       "manifest_path": "library/agent_systems/needs_driven_utility_agent/component.json"
     },
@@ -432,6 +443,26 @@
         "weighted-scoring"
       ],
       "manifest_path": "library/prompt_engineering/prompt_linter/component.json"
+    },
+    {
+      "id": "state-assessment-engine",
+      "type": "system",
+      "name": "Metric State Assessment Engine",
+      "category": "reasoning_and_decision",
+      "keywords": [
+        "state assessment",
+        "mood assessment",
+        "metric classification",
+        "weighted state score",
+        "affective state",
+        "threshold bands"
+      ],
+      "capabilities": [
+        "assess-weighted-metric-state",
+        "normalize-metric-ranges",
+        "classify-state-bands"
+      ],
+      "manifest_path": "library/reasoning_and_decision/state_assessment_engine/component.json"
     },
     {
       "id": "utility-engine",
