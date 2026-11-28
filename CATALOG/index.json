@@ -92,5 +92,9 @@
     "Search results point to a module record first; follow source_paths to inspect original implementation.",
     "A search match is not a readiness or quality guarantee.",
     "Use exact module IDs as stable references in issues, tests and future integration work."
-  ]
+  ],
+  "other_assets": {
+    "network_profiles": "CATALOG/network-profiles.json",
+    "config_root": "configs/"
+  }
 }
