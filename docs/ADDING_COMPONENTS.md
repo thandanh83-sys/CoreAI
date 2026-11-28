@@ -92,6 +92,6 @@ Runtime discovery does not depend on generated catalogs; the manifest remains th
 
 ## Existing local-only systems
 
-The library includes a provider-independent utility engine/agent, versioned local state storage, a JSON content registry, a lifecycle state machine, a deterministic dialogue rule engine and an untrusted-input agent contract builder. These modules adapt selected architecture from the Dungeon source; they do not import its Godot runtime.
+The library includes a provider-independent utility engine/agent, versioned local state storage, a JSON content registry, a lifecycle state machine, a shared condition engine, an objective evaluator, spatial grid memory, a deterministic dialogue rule engine and an untrusted-input agent contract builder. These modules adapt selected architecture from the Dungeon source; they do not import its Godot runtime.
 
 For the extraction inventory and explicit exclusions, see [DUNGEON_SOURCE_REVIEW.md](DUNGEON_SOURCE_REVIEW.md).
