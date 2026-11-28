@@ -64,5 +64,5 @@ test("invalid objective records are reported instead of crashing the full list",
   const result = evaluateObjectives([null, { id: "valid", when: {} }, { description: "missing id" }], {});
   assert.equal(result.objectives.length, 1);
   assert.equal(result.errors.length, 2);
-  assert.equal(result.summary.complete, true);
+  assert.equal(result.summary.complete, false);
 });
