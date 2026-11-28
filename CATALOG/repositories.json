@@ -1,0 +1,34 @@
+[
+  {
+    "id": "van_hien",
+    "repository": "thandanh83-sys/van_hien",
+    "branch": "main",
+    "source_path": "sources/van_hien/",
+    "license": "Không thấy trường license trong metadata GitHub; cần xác minh",
+    "status": "IMPORTED_PARTIAL"
+  },
+  {
+    "id": "Prompt",
+    "repository": "thandanh83-sys/Prompt",
+    "branch": "main",
+    "source_path": "sources/Prompt/",
+    "license": "Không thấy trường license trong metadata GitHub; cần xác minh",
+    "status": "IMPORTED_PARTIAL"
+  },
+  {
+    "id": "Plants-vs.-Zombies",
+    "repository": "thandanh83-sys/Plants-vs.-Zombies",
+    "branch": "main",
+    "source_path": "sources/Plants-vs.-Zombies/",
+    "license": "Không thấy trường license trong metadata GitHub; cần xác minh",
+    "status": "IMPORTED_PARTIAL"
+  },
+  {
+    "id": "Dungeon",
+    "repository": "thandanh83-sys/Dungeon",
+    "branch": "main",
+    "source_path": "sources/Dungeon/",
+    "license": "Không thấy trường license trong metadata GitHub; repo private; cần xác minh",
+    "status": "IMPORTED_PARTIAL"
+  }
+]
