@@ -53,6 +53,21 @@ The relevant Dungeon AI foundation is explicitly documented as local Utility AI 
 - Game-specific lore, campaign, map and entity JSON remain source context; they are not silently promoted into CoreAI's general knowledge base.
 - No full binary asset pack was mirrored into CoreAI.
 
+## Các phần đã rà soát nhưng giữ ở nguồn tham khảo
+
+| Nguồn | Phân loại | Lý do chưa đưa vào library |
+|---|---|---|
+| `behaviors/enemy_behavior.gd` | `REFERENCE_ONLY_GAME_COMBAT_AI` | Có FSM cục bộ (IDLE/CHASE/TELEGRAPH/ATTACK/HURT/DYING) và profile địch, nhưng gắn với Godot physics, player node, projectile, sát thương, status effect và animation. Đây là AI chiến đấu của game, không phải agent tổng quát; giữ nguyên làm nguồn tham khảo. |
+| `core/element_system.gd` | `REFERENCE_ONLY_DOMAIN_RULES` | Bảng tương khắc và hệ số sát thương chỉ có nghĩa trong luật chiến đấu của game. |
+| `scripts/main.gd`, `core/campaign_manager.gd` | `PARTIALLY_EXTRACTED` | Bộ kiểm tra mục tiêu đã được khái quát thành Objective Evaluator; phần còn lại chủ yếu là HUD, scene, input và điều phối gameplay. |
+| `behaviors/minimap_widget.gd`, `core/save_system.gd` | `PARTIALLY_EXTRACTED` | Logic discovered-cell đã tách thành Grid Memory; phần vẽ minimap, autosave theo frame và tích hợp UI vẫn thuộc game. |
+| `tools/validate_project.py` | `REFERENCE_ONLY_DOMAIN_VALIDATOR` | Bộ kiểm tra 1.357 dòng xác thực schema riêng của campaign/entity/lore/map, sprite atlas và tọa độ Godot. Giữ lại để tham khảo; chưa coi nó là validator tổng quát. |
+| `tools/audit_assets.py`, các asset workbench/extraction tools | `REFERENCE_ONLY_GAME_TOOLING` | Công cụ kiểm kê, xem trước và cắt tài nguyên game; không phải logic AI. |
+| `core/dungeon_grid.gd`, `core/entity_factory.gd`, `core/entity_visual_factory.gd`, `core/audio_manager.gd`, `core/input_manager.gd`, `core/effect_manager.gd`, `core/scene_transition.gd`, `core/asset_catalog.gd`, `core/depth_sort.gd`, `pet/pet_home.gd` | `REFERENCE_ONLY_GODOT_RUNTIME` | Phụ thuộc scene tree, rendering, texture/audio loaders, input map, collision hoặc UI của Godot. |
+| `pet/pet_runtime.gd` | `REFERENCE_ONLY_FACADE` | Là facade gắn vào Godot scene; Local Agent Runtime của CoreAI đã thay thế phần điều phối bằng API độc lập. |
+
+**Kết luận về AI/agent:** Pet Utility AI là agent độc lập rõ ràng nhất có thể tổng quát hóa an toàn từ nguồn này. EnemyBehavior cũng có AI xác định, nhưng vẫn là combat controller đặc thù game; không nhập các hành vi tấn công/projectile vào CoreAI.
+
 ## Runtime boundary
 
 CoreAI's dynamic component registry currently executes reviewed JavaScript/ESM entrypoints. The source GDScript and Python files under `sources/Dungeon/` remain reference snapshots. Adapted JavaScript components have their own `component.json` manifests and tests; the original Godot project is never loaded or executed by CoreAI.
