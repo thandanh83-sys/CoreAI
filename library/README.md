@@ -5,6 +5,7 @@ Thư viện phân loại theo nhiệm vụ kỹ thuật, hỗ trợ nhiều lo�
 ## Thành phần local-only đã tách từ Dungeon
 
 - `reasoning_and_decision/utility_engine/`: utility scoring, ranking, bounded metric decay và time cap.
+- `reasoning_and_decision/state_assessment_engine/`: đánh giá trạng thái từ nhiều chỉ số có trọng số và các dải ngưỡng cấu hình được.
 - `agent_systems/needs_driven_utility_agent/`: agent quyết định cục bộ theo mục tiêu/state/config.
 - `core_systems/local_agent_runtime/`: kết nối agent, persistence và lifecycle qua tick do host điều khiển.
 - `memory_systems/versioned_state_store/`: lưu state có schema version, temp write, backup recovery và migration.
