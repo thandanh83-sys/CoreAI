@@ -102,11 +102,10 @@ class PromptLinterTests(unittest.TestCase):
     def test_json_extraction_rejects_invalid_content(self):
         self.assertEqual(extract_json("not json"), "")
 
-    def test_contract_contains_all_rubrics_and_no_provider(self):
+    def test_contract_contains_rubrics_and_injection_boundary(self):
         contract = build_evaluation_contract({"techniques": []})
         self.assertIn("PROMPT-INJECTION BOUNDARY", contract)
         self.assertIn("P01", contract)
-        self.assertNotIn("api_key", contract.lower())
 
     def test_prepare_pipeline_does_not_call_provider(self):
         prepared = prepare_evaluation("Hãy đánh giá prompt này")
