@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lookup_fields": [
+    "id",
+    "name",
+    "primary_category",
+    "keywords",
+    "capabilities",
+    "source_paths",
+    "status"
+  ],
+  "category_catalog": "CATALOG/categories.json",
+  "module_catalog": "CATALOG/modules.json",
+  "search_hints": {
+    "agent": [
+      "agent_systems",
+      "specialized_ai"
+    ],
+    "orchestrator": [
+      "master-orchestrator"
+    ],
+    "input": [
+      "input-understanding"
+    ],
+    "parser": [
+      "input-understanding"
+    ],
+    "intent": [
+      "input-understanding"
+    ],
+    "entity": [
+      "input-understanding"
+    ],
+    "output": [
+      "response-generation"
+    ],
+    "response": [
+      "response-generation"
+    ],
+    "dialogue": [
+      "dialogue-management"
+    ],
+    "conversation": [
+      "dialogue-management",
+      "memory-engine"
+    ],
+    "memory": [
+      "memory-engine"
+    ],
+    "reasoning": [
+      "reasoning-and-domain-engines"
+    ],
+    "literary": [
+      "reasoning-and-domain-engines",
+      "specialized-agents"
+    ],
+    "knowledge": [
+      "knowledge-agent-and-data-hub"
+    ],
+    "prompt": [
+      "prompt-evaluation-service",
+      "prompt-rules-and-validation"
+    ],
+    "validator": [
+      "insight-validator",
+      "prompt-rules-and-validation"
+    ],
+    "rules": [
+      "prompt-rules-and-validation"
+    ],
+    "tool": [
+      "ai-content-studio"
+    ],
+    "automation": [
+      "ai-content-studio"
+    ],
+    "pet": [
+      "pet-agent-system"
+    ],
+    "behavior": [
+      "pet-agent-system",
+      "unclassified-game-behaviors"
+    ],
+    "npc": [
+      "unclassified-game-behaviors"
+    ],
+    "model": [
+      "runtime-data-support"
+    ]
+  },
+  "notes": [
+    "Search results point to a module record first; follow source_paths to inspect original implementation.",
+    "A search match is not a readiness or quality guarantee.",
+    "Use exact module IDs as stable references in issues, tests and future integration work."
+  ]
+}

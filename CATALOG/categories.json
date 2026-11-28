@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "taxonomy_basis": "Technical responsibility and reusable capability, not source repository name.",
+  "categories": [
+    {
+      "id": "core_systems",
+      "path": "library/core_systems/",
+      "purpose": "Shared AI runtime, core utilities, cache and public entry interfaces.",
+      "modules": [
+        "core-cache-text-utils",
+        "ai-entry-facade"
+      ]
+    },
+    {
+      "id": "agent_systems",
+      "path": "library/agent_systems/",
+      "purpose": "Agent lifecycle, registration, coordination, routing and orchestration.",
+      "modules": [
+        "master-orchestrator",
+        "agent-registry",
+        "pet-agent-system"
+      ]
+    },
+    {
+      "id": "input_processing",
+      "path": "library/input_processing/",
+      "purpose": "Input normalization, parsing, NLP signals, intent recognition and entity extraction.",
+      "modules": [
+        "input-understanding"
+      ]
+    },
+    {
+      "id": "output_processing",
+      "path": "library/output_processing/",
+      "purpose": "Response construction, output normalization and presentation-independent formatting.",
+      "modules": [
+        "response-generation"
+      ]
+    },
+    {
+      "id": "reasoning_and_decision",
+      "path": "library/reasoning_and_decision/",
+      "purpose": "Reasoning patterns, decision support, analysis pipelines and domain computation.",
+      "modules": [
+        "reasoning-and-domain-engines"
+      ]
+    },
+    {
+      "id": "memory_systems",
+      "path": "library/memory_systems/",
+      "purpose": "Conversation memory, persistence, retrieval and memory policy.",
+      "modules": [
+        "memory-engine"
+      ]
+    },
+    {
+      "id": "knowledge_systems",
+      "path": "library/knowledge_systems/",
+      "purpose": "Knowledge representation, domain knowledge, data retrieval and knowledge agents.",
+      "modules": [
+        "knowledge-agent-and-data-hub"
+      ]
+    },
+    {
+      "id": "conversation_systems",
+      "path": "library/conversation_systems/",
+      "purpose": "Dialogue flow, turn handling, persona and assistant identity.",
+      "modules": [
+        "dialogue-management",
+        "identity-profile"
+      ]
+    },
+    {
+      "id": "prompt_engineering",
+      "path": "library/prompt_engineering/",
+      "purpose": "Prompt construction, evaluation, instruction design and prompt lifecycle.",
+      "modules": [
+        "prompt-evaluation-service"
+      ]
+    },
+    {
+      "id": "validation_and_safety",
+      "path": "library/validation_and_safety/",
+      "purpose": "Input/output validation, deterministic rules, quality gates and safety checks.",
+      "modules": [
+        "insight-validator",
+        "prompt-rules-and-validation"
+      ]
+    },
+    {
+      "id": "data_and_model_adapters",
+      "path": "library/data_and_model_adapters/",
+      "purpose": "Data access, configuration, runtime support and model/provider adapters.",
+      "modules": [
+        "runtime-data-support"
+      ]
+    },
+    {
+      "id": "tools_and_automation",
+      "path": "library/tools_and_automation/",
+      "purpose": "AI-powered utilities, tool execution, workflow and automation integrations.",
+      "modules": [
+        "ai-content-studio"
+      ]
+    },
+    {
+      "id": "specialized_ai",
+      "path": "library/specialized_ai/",
+      "purpose": "Agents and engines specialized for a domain or bounded task.",
+      "modules": [
+        "specialized-agents"
+      ]
+    },
+    {
+      "id": "experimental",
+      "path": "library/experimental/",
+      "purpose": "Candidates that need isolated evaluation before becoming stable library modules.",
+      "modules": [
+        "ai-content-studio"
+      ]
+    },
+    {
+      "id": "unclassified",
+      "path": "library/unclassified/",
+      "purpose": "Imported candidates whose AI role or reusable behavior has not been established.",
+      "modules": [
+        "unclassified-game-behaviors"
+      ]
+    }
+  ],
+  "empty_capability_gaps": [
+    "No general-purpose LLM/model registry or model adapter framework is currently verified.",
+    "No dedicated embedding/vector retrieval implementation is currently verified.",
+    "No reusable long-term memory backend is currently verified."
+  ]
+}

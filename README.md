@@ -1,31 +1,31 @@
-# CoreAI
+# CoreAI — AI Component Library
 
-Kho tập trung các hệ thống AI, agent, prompt và thành phần hành vi được thu thập từ các repository nguồn.
+Kho thành phần AI được phân loại theo **chức năng kỹ thuật**, không theo tên dự án cung cấp mã nguồn.
+
+## Cách tổ chức
+
+- library/: các nhóm chức năng chuẩn để tìm, phân loại và phát triển module.
+- sources/: bản sao nguyên gốc của mã nguồn đã nhập; giữ đường dẫn và nội dung để đối chiếu.
+- CATALOG/: danh mục module, phân loại, từ khóa tìm kiếm, nguồn gốc và phụ thuộc.
+- docs/: kiến trúc, quy tắc phân loại và tình trạng kiểm định.
+
+## Tìm module
+
+1. Tra CATALOG/index.json theo từ khóa hoặc tên chức năng.
+2. Mở bản ghi tương ứng trong CATALOG/modules.json.
+3. Đọc library_path để biết nhóm chức năng.
+4. Dùng source_paths để mở mã nguồn nguyên bản trong sources/.
 
 ## Nguyên tắc
 
-- Giữ nguyên bản nhập trong `sources/<repository>/` để bảo toàn đường dẫn và ngữ cảnh ban đầu.
-- Chưa tự động hợp nhất hoặc viết lại mã nguồn.
-- Mỗi module phải được kiểm tra chức năng, phụ thuộc, giấy phép, bảo mật và kiểm thử trước khi đánh dấu READY.
-- Các thành phần game behavior được giữ riêng; không mặc định chúng là AI.
-- Không sửa hoặc xóa repository nguồn trong quá trình nhập.
-
-## Nguồn
-
-Xem [CATALOG/repositories.json](CATALOG/repositories.json).
+- Tên dự án nguồn chỉ được lưu trong metadata provenance; không dùng làm tên nhóm thư viện.
+- Module có cùng nhiệm vụ được gom theo năng lực; module khác nhiệm vụ không bị gộp chỉ vì cùng dự án.
+- Không đánh dấu READY nếu chưa kiểm tra phụ thuộc, API, bảo mật và test.
+- Không tự động xem mọi file có chữ agent hoặc behavior là AI tổng quát.
+- Chưa hợp nhất code đa ngôn ngữ. Mã nguồn ban đầu được giữ nguyên trong sources/.
 
 ## Trạng thái
 
-Đợt nhập ban đầu đã sao chép các module AI/agent/prompt nổi bật từ bốn repository vào `sources/`. Đây là bản lưu nguồn, chưa phải bản tích hợp chạy thống nhất. Xem [CATALOG/modules.json](CATALOG/modules.json) và [docs/IMPORT_STATUS.md](docs/IMPORT_STATUS.md).
+Đã tạo lớp phân loại chức năng ban đầu và danh mục tìm kiếm. Các đường dẫn trong library/ hiện là vùng phân loại; code gốc vẫn nằm trong sources/ để bảo toàn provenance. Chưa có module nào được xác nhận READY.
 
-## Trạng thái phân loại
-
-- `READY`: đã kiểm thử độc lập và đáp ứng tiêu chí tái sử dụng.
-- `NEEDS_ADAPTATION`: cần điều chỉnh để tích hợp.
-- `DUPLICATE`: trùng chức năng với module khác.
-- `DEPENDENCY_REQUIRED`: thiếu phụ thuộc hoặc runtime.
-- `EXPERIMENTAL`: thử nghiệm/chưa ổn định.
-- `UNCLASSIFIED`: chưa xác minh đủ chức năng.
-- `UNSAFE`: có rủi ro cần cách ly.
-
-Hiện chưa có module nào được tuyên bố READY chỉ dựa trên việc sao chép.
+Xem library/README.md, CATALOG/modules.json, CATALOG/categories.json và docs/LIBRARY_ARCHITECTURE.md.
