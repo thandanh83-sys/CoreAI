@@ -62,3 +62,21 @@ test("needs-driven agent exposes the assessment as a reusable capability", async
   });
   assert.equal(result.label, "delighted");
 });
+
+test("local runtime exposes assessment when the agent and config support it", async () => {
+  const { NeedsDrivenUtilityAgent } = await import("../../../agent_systems/needs_driven_utility_agent/index.js");
+  const { LocalAgentRuntime } = await import("../../../core_systems/local_agent_runtime/index.js");
+  const store = {
+    async load() { return { source: "defaults" }; },
+    async save() { return { saved: true }; }
+  };
+  const runtime = new LocalAgentRuntime({
+    agent: NeedsDrivenUtilityAgent,
+    config: { stateAssessment: petConfig },
+    store,
+    initialState: { hunger: 90, energy: 90, hygiene: 90, fun: 90, affection: 90 },
+    clock: () => 100
+  });
+  await runtime.initialize({ nowUnix: 100 });
+  assert.equal(runtime.snapshot().assessment.label, "delighted");
+});
