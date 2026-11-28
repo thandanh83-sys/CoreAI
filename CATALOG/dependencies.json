@@ -16,7 +16,42 @@
   },
   {
     "module": "Dungeon/pet/*",
-    "status": "ENGINE_BOUND",
-    "required": "Godot/GDScript và các node/autoload/data resources của dự án gốc"
+    "status": "ADAPTED_PARTIALLY",
+    "required": "Các nguyên tắc Utility AI đã chuyển thành JavaScript thuần; bản GDScript gốc vẫn cần Godot và chỉ nằm trong sources/."
+  },
+  {
+    "module": "Dungeon/core/save_system.gd",
+    "status": "ADAPTED",
+    "required": "Versioned State Store thay thế phần persistence tổng quát; bản Godot gốc giữ source-only."
+  },
+  {
+    "module": "Dungeon/core/content_registry.gd",
+    "status": "ADAPTED",
+    "required": "JSON Content Registry dùng Node.js standard library; dữ liệu game vẫn nằm trong source snapshot."
+  },
+  {
+    "module": "Dungeon/core/game_manager.gd",
+    "status": "PARTIAL_ADAPTATION",
+    "required": "Chỉ state-transition graph được tách; gameplay state/health/level logic không được tích hợp."
+  },
+  {
+    "module": "Dungeon/tools/dungeon_content_contract.py",
+    "status": "ADAPTED",
+    "required": "Agent Contract Builder tái sử dụng mẫu untrusted-context và output validation; không có provider dependency."
+  },
+  {
+    "module": "Dungeon/behaviors/village_npc.gd + portal_behavior.gd",
+    "status": "PARTIAL_ADAPTATION",
+    "required": "Dialogue Rule Engine chỉ nhận phần dialogue selection và flags/knowledge gate; UI/scene/SaveSystem Godot không được mang sang."
+  },
+  {
+    "module": "Dungeon/assets + Godot workbench",
+    "status": "SOURCE_ONLY",
+    "required": "Game-specific artwork, audio, scene, rendering and asset extraction tools are not AI components."
+  },
+  {
+    "module": "Dungeon/pet/pet_agent_coordinator.gd",
+    "status": "ADAPTED",
+    "required": "Local Agent Runtime Coordinator connects the Utility Agent, Versioned State Store and Lifecycle State Machine. Godot Node lifecycle and scene UI remain source-only."
   }
 ]

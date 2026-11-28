@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "json-content-registry",
+  "type": "system",
+  "name": "JSON Content Registry",
+  "version": "1.0.0",
+  "category": "knowledge_systems",
+  "description": "A deterministic local registry for nested JSON knowledge and configuration records with stable IDs, duplicate policy and defensive copies.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "JsonContentRegistry",
+  "capabilities": [
+    "local-json-loading",
+    "content-indexing",
+    "stable-id-lookup",
+    "duplicate-detection",
+    "content-search"
+  ],
+  "keywords": [
+    "knowledge registry",
+    "content store",
+    "JSON data",
+    "local knowledge base",
+    "record index"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "source_repository": "https://github.com/thandanh83-sys/Dungeon",
+  "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729"
+}

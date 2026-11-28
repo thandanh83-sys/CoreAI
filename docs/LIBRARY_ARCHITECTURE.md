@@ -4,11 +4,11 @@
 
 CoreAI separates three concerns:
 
-1. Source preservation — sources/ stores source snapshots with original repository paths. It is provenance and audit material.
-2. Functional taxonomy — library/ defines stable destinations by technical responsibility. It is independent of source project names.
-3. Discovery metadata — CATALOG/ maps module IDs, functions, keywords, dependencies, status and source paths.
+1. Source preservation — `sources/` stores selected source snapshots at their original paths for provenance and review.
+2. Functional taxonomy — `library/` contains adapted, reusable components arranged by technical responsibility, not source project.
+3. Discovery metadata — `CATALOG/` maps stable IDs, functions, keywords, dependencies, status and source paths.
 
-## Module flow
+## Adaptation flow
 
     Source snapshots
           |
@@ -22,10 +22,16 @@ CoreAI separates three concerns:
     library/<functional-category>/  Search by capability
           |
           v
-    Adapt / isolate dependencies / test
+    Isolate provider/runtime dependencies
           |
           v
-    READY module (only after verification)
+    Adapt to CoreAI contracts
+          |
+          v
+    Unit tests + CI + source/license review
+          |
+          v
+    Stable component after verification
 
 ## Naming convention
 
@@ -35,9 +41,31 @@ CoreAI separates three concerns:
 - Do not name library categories after source repositories, products, game titles or individual projects.
 - Preserve source project identity only in source_repository provenance metadata.
 
-## Current implementation boundary
+## Runtime implementation boundary
 
-The current library/ tree is a classification and discovery layer. It does not claim that source code has been copied into portable packages. This avoids silently changing relative imports, engine paths, data contracts or license notices. Future adaptation should create a normalized implementation under the functional category and retain a link to the original source_paths.
+- The generic executable component loader currently supports reviewed JavaScript/ESM entrypoints under `library/`.
+- Python and GDScript components may be cataloged as metadata or preserved source, but Node.js does not execute those languages. A dedicated, reviewed local runtime adapter is required before execution.
+- Source snapshots under `sources/` are never auto-imported or executed.
+- New modules must declare `component.json`. Only enabled manifests are discovered; executable imports still require human code review.
+- A module being discovered is not a readiness/security certification.
+
+## Local runtime chain
+
+Dungeon-derived reusable components now form this local chain:
+
+    Utility Decision Engine
+          |
+          v
+    Needs-Driven Utility Agent
+          |
+          v
+    Local Agent Runtime
+       /            \
+      v              v
+Versioned State   Lifecycle State
+    Store             Machine
+
+The JSON Content Registry can supply local knowledge/configuration records. The Agent Contract Builder packages untrusted brief/context data and checks proposed structured output. The Dialogue Rule Engine selects pre-authored conversation responses and evaluates flags/knowledge gates. None of these components call an external model API.
 
 ## Readiness gates
 

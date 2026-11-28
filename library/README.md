@@ -1,6 +1,17 @@
 # CoreAI Library
 
-Thư viện phân loại theo nhiệm vụ kỹ thuật, hỗ trợ nhiều ngôn ngữ và loại thành phần.
+Thư viện phân loại theo nhiệm vụ kỹ thuật, hỗ trợ nhiều loại component và runtime.
+
+## Thành phần local-only đã tách từ Dungeon
+
+- `reasoning_and_decision/utility_engine/`: utility scoring, ranking, bounded metric decay và time cap.
+- `agent_systems/needs_driven_utility_agent/`: agent quyết định cục bộ theo mục tiêu/state/config.
+- `core_systems/local_agent_runtime/`: kết nối agent, persistence và lifecycle qua tick do host điều khiển.
+- `memory_systems/versioned_state_store/`: lưu state có schema version, temp write, backup recovery và migration.
+- `knowledge_systems/json_content_registry/`: nạp JSON theo thư mục, stable IDs, duplicate policy, search và defensive copies.
+- `core_systems/lifecycle_state_machine/`: state graph cho lifecycle task/agent.
+- `conversation_systems/dialogue_rule_engine/`: chọn dialogue theo flags/knowledge/context và đánh giá gate.
+- `prompt_engineering/agent_contract_builder/`: dựng message contract và kiểm tra JSON output trước khi chấp nhận.
 
 ## Manifest-driven registry
 
@@ -12,19 +23,13 @@ Mỗi thành phần mới được đặt trong nhóm chức năng phù hợp v�
 - Mẫu: `templates/agent/` và `templates/module/`
 - Hướng dẫn: `../docs/ADDING_COMPONENTS.md`
 
-Các loại thường dùng: `agent`, `system`, `module`, `tool`, `model`, `provider`, `prompt`, `adapter`. Có thể thêm type mới mà không sửa registry.
-
-## Thành phần
-
-- `prompt_engineering/prompt_linter/`: bộ công cụ Python độc lập cho phân loại prompt, rubric, error taxonomy, validation, scoring và chuẩn bị chỉ dẫn đánh giá.
-- `agent_systems/network_policy_agent/`: agent JavaScript phân tích profile mạng ở chế độ read-only.
+Các loại thường dùng: `agent`, `system`, `module`, `tool`, `model`, `provider`, `prompt`, `adapter`.
 
 ## Nguyên tắc
 
 - Chỉ `component.json` là hợp đồng đăng ký; không sửa danh sách import trung tâm.
 - Agent phải có `agentInfo.key`, `agentInfo.capabilities` và method tương ứng.
-- Hệ thống/module có thể có entrypoint chạy được hoặc chỉ có metadata.
-- Runtime Node.js hiện chỉ thực thi JavaScript/ESM. Component Python được phát hiện dưới dạng metadata, chưa được Node registry thực thi.
+- Runtime Node.js hiện chỉ thực thi JavaScript/ESM. Component Python và GDScript được phát hiện dưới dạng metadata/reference, chưa được Node registry thực thi.
 - Không tự cài dependencies; khai báo rồi review/cài riêng.
 - Không đưa API model bên thứ ba vào lõi suy luận.
 - `sources/` là bản tham khảo, không được registry quét hoặc thực thi.
@@ -37,5 +42,3 @@ npm --prefix library run catalog:build
 npm --prefix library test
 python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 ```
-
-Lệnh catalog sinh `CATALOG/discovered-components.json`, `CATALOG/discovered-agents.json` và cập nhật phần component search trong `CATALOG/index.json`.

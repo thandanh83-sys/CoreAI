@@ -38,7 +38,7 @@
       "response-generation"
     ],
     "dialogue": [
-      "dialogue-management"
+      "dialogue-rule-engine"
     ],
     "conversation": [
       "dialogue-management",
@@ -76,7 +76,9 @@
       "ai-content-studio"
     ],
     "pet": [
-      "pet-agent-system"
+      "needs-driven-utility-agent",
+      "utility-engine",
+      "local-agent-runtime"
     ],
     "behavior": [
       "pet-agent-system",
@@ -131,6 +133,62 @@
     ],
     "weighted score": [
       "prompt-linter-core"
+    ],
+    "utility": [
+      "utility-engine",
+      "needs-driven-utility-agent"
+    ],
+    "utility AI": [
+      "utility-engine",
+      "needs-driven-utility-agent"
+    ],
+    "needs": [
+      "needs-driven-utility-agent",
+      "utility-engine"
+    ],
+    "goals": [
+      "utility-engine",
+      "needs-driven-utility-agent"
+    ],
+    "persistence": [
+      "versioned-state-store"
+    ],
+    "backup": [
+      "versioned-state-store"
+    ],
+    "state machine": [
+      "lifecycle-state-machine"
+    ],
+    "lifecycle": [
+      "lifecycle-state-machine"
+    ],
+    "content registry": [
+      "json-content-registry"
+    ],
+    "knowledge registry": [
+      "json-content-registry"
+    ],
+    "interaction gate": [
+      "dialogue-rule-engine"
+    ],
+    "agent contract": [
+      "agent-contract-builder"
+    ],
+    "prompt injection": [
+      "agent-contract-builder",
+      "prompt-linter-core"
+    ],
+    "agent runtime": [
+      "local-agent-runtime",
+      "needs-driven-utility-agent"
+    ],
+    "coordinator": [
+      "local-agent-runtime",
+      "needs-driven-utility-agent"
+    ],
+    "pet behavior": [
+      "needs-driven-utility-agent",
+      "utility-engine"
     ]
   },
   "notes": [
@@ -148,6 +206,127 @@
   "component_manifest_schema": "library/component.schema.json",
   "add_component_guide": "docs/ADDING_COMPONENTS.md",
   "component_search": [
+    {
+      "id": "agent-contract-builder",
+      "type": "module",
+      "name": "Agent Contract Builder",
+      "category": "prompt_engineering",
+      "keywords": [
+        "agent prompt",
+        "prompt injection boundary",
+        "output schema",
+        "JSON contract",
+        "untrusted context"
+      ],
+      "capabilities": [
+        "untrusted-input-wrapping",
+        "agent-task-contracts",
+        "structured-output-validation"
+      ],
+      "manifest_path": "library/prompt_engineering/agent_contract_builder/component.json"
+    },
+    {
+      "id": "dialogue-rule-engine",
+      "type": "system",
+      "name": "Dialogue Rule Engine",
+      "category": "conversation_systems",
+      "keywords": [
+        "dialogue agent",
+        "NPC interaction",
+        "first meeting",
+        "repeat dialogue",
+        "quest flags",
+        "knowledge gates"
+      ],
+      "capabilities": [
+        "contextual-dialogue-selection",
+        "interaction-gates",
+        "state-flag-conditions"
+      ],
+      "manifest_path": "library/conversation_systems/dialogue_rule_engine/component.json"
+    },
+    {
+      "id": "json-content-registry",
+      "type": "system",
+      "name": "JSON Content Registry",
+      "category": "knowledge_systems",
+      "keywords": [
+        "knowledge registry",
+        "content store",
+        "JSON data",
+        "local knowledge base",
+        "record index"
+      ],
+      "capabilities": [
+        "local-json-loading",
+        "content-indexing",
+        "stable-id-lookup",
+        "duplicate-detection",
+        "content-search"
+      ],
+      "manifest_path": "library/knowledge_systems/json_content_registry/component.json"
+    },
+    {
+      "id": "lifecycle-state-machine",
+      "type": "system",
+      "name": "Lifecycle State Machine",
+      "category": "core_systems",
+      "keywords": [
+        "state machine",
+        "runtime lifecycle",
+        "agent lifecycle",
+        "task states",
+        "transition graph"
+      ],
+      "capabilities": [
+        "state-transitions",
+        "lifecycle-guards",
+        "transition-events"
+      ],
+      "manifest_path": "library/core_systems/lifecycle_state_machine/component.json"
+    },
+    {
+      "id": "local-agent-runtime",
+      "type": "system",
+      "name": "Local Agent Runtime Coordinator",
+      "category": "core_systems",
+      "keywords": [
+        "agent coordinator",
+        "local runtime",
+        "agent memory",
+        "offline recovery",
+        "lifecycle"
+      ],
+      "capabilities": [
+        "agent-lifecycle-coordination",
+        "state-persistence",
+        "offline-state-recovery",
+        "caller-driven-agent-ticks"
+      ],
+      "manifest_path": "library/core_systems/local_agent_runtime/component.json"
+    },
+    {
+      "id": "needs-driven-utility-agent",
+      "type": "agent",
+      "name": "Needs-Driven Utility Agent",
+      "category": "agent_systems",
+      "keywords": [
+        "utility AI",
+        "needs agent",
+        "goal prioritization",
+        "local agent",
+        "decision scoring",
+        "offline state"
+      ],
+      "capabilities": [
+        "rank-needs",
+        "decide-next-action",
+        "advance-agent-state",
+        "apply-interaction",
+        "cap-offline-time"
+      ],
+      "manifest_path": "library/agent_systems/needs_driven_utility_agent/component.json"
+    },
     {
       "id": "network-policy-agent",
       "type": "agent",
@@ -187,6 +366,48 @@
         "weighted-scoring"
       ],
       "manifest_path": "library/prompt_engineering/prompt_linter/component.json"
+    },
+    {
+      "id": "utility-engine",
+      "type": "system",
+      "name": "Utility Decision Engine",
+      "category": "reasoning_and_decision",
+      "keywords": [
+        "utility AI",
+        "decision engine",
+        "goal scoring",
+        "needs prioritization",
+        "offline progression"
+      ],
+      "capabilities": [
+        "utility-scoring",
+        "goal-prioritization",
+        "metric-decay",
+        "action-effects",
+        "elapsed-time-policy"
+      ],
+      "manifest_path": "library/reasoning_and_decision/utility_engine/component.json"
+    },
+    {
+      "id": "versioned-state-store",
+      "type": "system",
+      "name": "Versioned State Store",
+      "category": "memory_systems",
+      "keywords": [
+        "memory persistence",
+        "save system",
+        "local state",
+        "backup",
+        "migration",
+        "recovery"
+      ],
+      "capabilities": [
+        "versioned-state-persistence",
+        "state-validation",
+        "backup-recovery",
+        "schema-migration"
+      ],
+      "manifest_path": "library/memory_systems/versioned_state_store/component.json"
     }
   ]
 }

@@ -89,3 +89,9 @@ python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 `npm --prefix library run catalog:build` regenerates `CATALOG/discovered-components.json`, `CATALOG/discovered-agents.json` and the component search entries in `CATALOG/index.json`.
 
 Runtime discovery does not depend on generated catalogs; the manifest remains the source of truth.
+
+## Existing local-only systems
+
+The library includes a provider-independent utility engine/agent, versioned local state storage, a JSON content registry, a lifecycle state machine, a deterministic dialogue rule engine and an untrusted-input agent contract builder. These modules adapt selected architecture from the Dungeon source; they do not import its Godot runtime.
+
+For the extraction inventory and explicit exclusions, see [DUNGEON_SOURCE_REVIEW.md](DUNGEON_SOURCE_REVIEW.md).

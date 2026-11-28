@@ -7,8 +7,10 @@
       "path": "library/core_systems/",
       "purpose": "Shared AI runtime, core utilities, cache and public entry interfaces.",
       "modules": [
+        "ai-entry-facade",
         "core-cache-text-utils",
-        "ai-entry-facade"
+        "lifecycle-state-machine",
+        "local-agent-runtime"
       ]
     },
     {
@@ -16,9 +18,9 @@
       "path": "library/agent_systems/",
       "purpose": "Agent lifecycle, registration, coordination, routing and orchestration.",
       "modules": [
-        "master-orchestrator",
         "agent-registry",
-        "pet-agent-system"
+        "master-orchestrator",
+        "needs-driven-utility-agent"
       ]
     },
     {
@@ -42,7 +44,8 @@
       "path": "library/reasoning_and_decision/",
       "purpose": "Reasoning patterns, decision support, analysis pipelines and domain computation.",
       "modules": [
-        "reasoning-and-domain-engines"
+        "reasoning-and-domain-engines",
+        "utility-engine"
       ]
     },
     {
@@ -50,7 +53,8 @@
       "path": "library/memory_systems/",
       "purpose": "Conversation memory, persistence, retrieval and memory policy.",
       "modules": [
-        "memory-engine"
+        "memory-engine",
+        "versioned-state-store"
       ]
     },
     {
@@ -58,6 +62,7 @@
       "path": "library/knowledge_systems/",
       "purpose": "Knowledge representation, domain knowledge, data retrieval and knowledge agents.",
       "modules": [
+        "json-content-registry",
         "knowledge-agent-and-data-hub"
       ]
     },
@@ -67,6 +72,7 @@
       "purpose": "Dialogue flow, turn handling, persona and assistant identity.",
       "modules": [
         "dialogue-management",
+        "dialogue-rule-engine",
         "identity-profile"
       ]
     },
@@ -75,7 +81,9 @@
       "path": "library/prompt_engineering/",
       "purpose": "Prompt construction, evaluation, instruction design and prompt lifecycle.",
       "modules": [
-        "prompt-evaluation-service"
+        "agent-contract-builder",
+        "prompt-evaluation-service",
+        "prompt-linter-core"
       ]
     },
     {

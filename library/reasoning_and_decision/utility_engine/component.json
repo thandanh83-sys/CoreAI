@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "utility-engine",
+  "type": "system",
+  "name": "Utility Decision Engine",
+  "version": "1.0.0",
+  "category": "reasoning_and_decision",
+  "description": "Provider-independent utility scoring, goal ranking, bounded metric dynamics, action effects and capped elapsed-time calculations.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "UtilityEngine",
+  "capabilities": [
+    "utility-scoring",
+    "goal-prioritization",
+    "metric-decay",
+    "action-effects",
+    "elapsed-time-policy"
+  ],
+  "keywords": [
+    "utility AI",
+    "decision engine",
+    "goal scoring",
+    "needs prioritization",
+    "offline progression"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "source_repository": "https://github.com/thandanh83-sys/Dungeon",
+  "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729"
+}

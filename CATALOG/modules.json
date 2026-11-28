@@ -10,6 +10,38 @@
   },
   "modules": [
     {
+      "id": "agent-contract-builder",
+      "name": "Agent Contract Builder",
+      "primary_category": "prompt_engineering",
+      "library_path": "library/prompt_engineering/agent_contract_builder/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/tools/dungeon_content_contract.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Untrusted brief/context packaging",
+        "Explicit JSON output contract",
+        "Structured-output validation"
+      ],
+      "keywords": [
+        "agent prompt contract",
+        "untrusted context",
+        "prompt injection boundary",
+        "JSON output schema"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Adapts provider-neutral prompt/context packaging and draft validation. Does not call a model or execute proposed changes."
+    },
+    {
       "id": "agent-registry",
       "name": "Agent Registry",
       "primary_category": "agent_systems",
@@ -171,6 +203,40 @@
       "reuse_notes": "Define a framework-neutral message and turn interface."
     },
     {
+      "id": "dialogue-rule-engine",
+      "name": "Dialogue Rule Engine",
+      "primary_category": "conversation_systems",
+      "library_path": "library/conversation_systems/dialogue_rule_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/behaviors/village_npc.gd",
+        "sources/Dungeon/behaviors/portal_behavior.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Contextual dialogue selection",
+        "First/repeat dialogue rules",
+        "Flag and knowledge gates"
+      ],
+      "keywords": [
+        "dialogue rules",
+        "conversation state",
+        "NPC dialogue",
+        "interaction gates",
+        "knowledge conditions"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Generalizes first-meeting/repeat dialogue and portal access conditions. It chooses pre-authored lines; it does not generate dialogue."
+    },
+    {
       "id": "identity-profile",
       "name": "AI Identity and Persona Profile",
       "primary_category": "conversation_systems",
@@ -269,6 +335,41 @@
       "reuse_notes": "Document accepted/rejected schemas and failure semantics."
     },
     {
+      "id": "json-content-registry",
+      "name": "JSON Content Registry",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/json_content_registry/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/core/content_registry.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Recursive local JSON loading",
+        "Stable ID indexing",
+        "Duplicate ID policy",
+        "Defensive-copy lookup",
+        "Text/tag search"
+      ],
+      "keywords": [
+        "content registry",
+        "knowledge registry",
+        "JSON index",
+        "local knowledge base",
+        "stable IDs"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Adapts the sorted recursive content loader and first-definition duplicate policy into a generic, bucketed JSON registry."
+    },
+    {
       "id": "knowledge-agent-and-data-hub",
       "name": "Knowledge Agent and Data Hub",
       "primary_category": "knowledge_systems",
@@ -300,6 +401,77 @@
         "Source data assets, config and application-level data hub integration"
       ],
       "reuse_notes": "Knowledge agent and data access layer are distinct components; keep separate interfaces when normalizing."
+    },
+    {
+      "id": "lifecycle-state-machine",
+      "name": "Lifecycle State Machine",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/lifecycle_state_machine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/core/game_manager.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Explicit lifecycle states",
+        "Allowed-transition validation",
+        "Transition notifications"
+      ],
+      "keywords": [
+        "state machine",
+        "agent lifecycle",
+        "task lifecycle",
+        "transition graph"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Extracts the explicit state/transition signaling pattern from GameManager; game-specific health, combat and level logic are not included."
+    },
+    {
+      "id": "local-agent-runtime",
+      "name": "Local Agent Runtime Coordinator",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/local_agent_runtime/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/pet/pet_agent_coordinator.gd",
+        "sources/Dungeon/pet/pet_state.gd",
+        "sources/Dungeon/pet/pet_time_system.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Coordinate a local agent lifecycle",
+        "Restore and persist validated agent state",
+        "Apply capped offline progression",
+        "Run explicit caller-driven ticks and interactions"
+      ],
+      "keywords": [
+        "agent runtime",
+        "agent coordinator",
+        "local runtime",
+        "agent persistence",
+        "offline recovery",
+        "lifecycle"
+      ],
+      "dependencies": [
+        "needs-driven-utility-agent",
+        "versioned-state-store",
+        "lifecycle-state-machine"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Separates the coordinator, scheduler and save responsibilities from the original Godot Node. The host calls tick() explicitly; no hidden timer, cloud model or provider dependency."
     },
     {
       "id": "master-orchestrator",
@@ -373,6 +545,44 @@
       "reuse_notes": "Inspect retention limits, persistence behavior and data schema."
     },
     {
+      "id": "needs-driven-utility-agent",
+      "name": "Needs-Driven Utility Agent",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/needs_driven_utility_agent/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/pet/pet_agent_coordinator.gd",
+        "sources/Dungeon/pet/pet_interaction_agent.gd",
+        "sources/Dungeon/pet/pet_behavior_agent.gd",
+        "sources/Dungeon/pet/pet_state.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Rank configured needs/goals",
+        "Select the next action",
+        "Advance state from elapsed time",
+        "Apply explicit interaction effects"
+      ],
+      "keywords": [
+        "utility agent",
+        "needs agent",
+        "local decision agent",
+        "goal prioritization",
+        "state-based agent"
+      ],
+      "dependencies": [
+        "utility-engine",
+        "CoreAI AgentRegistry"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "A stateless local agent adapted from the pet coordinator/behavior/interaction split. It does not embed pet-specific defaults or own persistence/background loops."
+    },
+    {
       "id": "network-policy-agent",
       "name": "Network Policy Agent",
       "primary_category": "agent_systems",
@@ -419,51 +629,6 @@
       ],
       "reuse_notes": "Automatically discovered from component.json and registered by the CoreAI AgentRegistry. For other application runtimes, add a thin adapter; do not modify the CoreAI registry or source snapshot.",
       "component_manifest": "library/agent_systems/network_policy_agent/component.json"
-    },
-    {
-      "id": "pet-agent-system",
-      "name": "Pet Agent and State System",
-      "primary_category": "agent_systems",
-      "library_path": "library/agent_systems/",
-      "language": [
-        "GDScript"
-      ],
-      "source_paths": [
-        "sources/Dungeon/pet/pet_agent_coordinator.gd",
-        "sources/Dungeon/pet/pet_behavior_agent.gd",
-        "sources/Dungeon/pet/pet_interaction_agent.gd",
-        "sources/Dungeon/pet/pet_needs_system.gd",
-        "sources/Dungeon/pet/pet_runtime.gd",
-        "sources/Dungeon/pet/pet_state.gd",
-        "sources/Dungeon/pet/pet_time_system.gd",
-        "sources/Dungeon/pet/pet_home.gd",
-        "sources/Dungeon/tests/test_pet_foundation.py"
-      ],
-      "source_repository": [
-        "thandanh83-sys/Dungeon"
-      ],
-      "status": "DEPENDENCY_REQUIRED",
-      "keywords": [
-        "agent coordinator",
-        "behavior agent",
-        "interaction agent",
-        "needs",
-        "state",
-        "reactive behavior",
-        "pet simulation"
-      ],
-      "capabilities": [
-        "Reactive behavior selection",
-        "Interaction handling",
-        "Needs/state updates",
-        "Time and runtime coordination"
-      ],
-      "dependencies": [
-        "Godot/GDScript runtime",
-        "Godot Node lifecycle",
-        "res:// scripts and project data/config resources"
-      ],
-      "reuse_notes": "Engine-bound. Extract decision rules from Node lifecycle, file save and project path concerns before reuse outside Godot."
     },
     {
       "id": "prompt-evaluation-service",
@@ -727,7 +892,8 @@
         "sources/Plants-vs.-Zombies/behaviors/PlantBehavior.gd",
         "sources/Plants-vs.-Zombies/behaviors/ZombieBehavior.gd",
         "sources/Dungeon/behaviors/enemy_behavior.gd",
-        "sources/Dungeon/behaviors/village_npc.gd"
+        "sources/Dungeon/behaviors/village_npc.gd",
+        "sources/Dungeon/behaviors/portal_behavior.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies",
@@ -748,7 +914,81 @@
       "dependencies": [
         "Godot project nodes, signals, resources and game-specific state"
       ],
-      "reuse_notes": "Do not classify as reusable AI until decision logic, autonomy and external dependencies are inspected."
+      "reuse_notes": "Enemy/player combat and other Godot gameplay scripts remain source-only and are not treated as general AI. NPC first/repeat dialogue and portal flag/knowledge gating patterns were separately adapted into dialogue-rule-engine.",
+      "related_modules": [
+        "dialogue-rule-engine"
+      ]
+    },
+    {
+      "id": "utility-engine",
+      "name": "Utility Decision Engine",
+      "primary_category": "reasoning_and_decision",
+      "library_path": "library/reasoning_and_decision/utility_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/pet/pet_behavior_agent.gd",
+        "sources/Dungeon/pet/pet_needs_system.gd",
+        "sources/Dungeon/pet/pet_time_system.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Weighted utility scoring",
+        "Stable goal/action ranking",
+        "Bounded metric decay and action effects",
+        "Capped offline elapsed time"
+      ],
+      "keywords": [
+        "utility AI",
+        "goal scoring",
+        "utility ranking",
+        "needs prioritization",
+        "offline progression"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Extracted from the local pet Utility AI. Provides deterministic primitives only; callers supply state, goals, weights and time."
+    },
+    {
+      "id": "versioned-state-store",
+      "name": "Versioned State Store",
+      "primary_category": "memory_systems",
+      "library_path": "library/memory_systems/versioned_state_store/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Dungeon/core/save_system.gd",
+        "sources/Dungeon/pet/pet_agent_coordinator.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Versioned JSON persistence",
+        "Schema validation and migration",
+        "Temporary-file writes",
+        "Backup recovery"
+      ],
+      "keywords": [
+        "state persistence",
+        "save system",
+        "backup recovery",
+        "schema migration",
+        "local memory"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Reworks the source save/recovery strategy as an explicit local store. It is not encrypted and should not store credentials."
     }
   ],
   "global_notes": [

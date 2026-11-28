@@ -1,42 +1,71 @@
-# AI and Agent Integration — Network Policy
+# AI and Agent Integration
 
-## Components
+CoreAI's registry discovers local agents from `component.json` manifests. Source snapshots are never imported automatically.
+
+## Registered agents
+
+| Agent | Key | Capabilities | Boundary |
+|---|---|---|---|
+| Network Policy Agent | `network-policy` | Inspect network profile; explain network rule | Read-only static analysis |
+| Needs-Driven Utility Agent | `needs-driven-utility` | Rank needs; decide action; advance state; apply interaction; cap offline time | Deterministic local scoring over caller-supplied state/config |
+
+## Needs-Driven Utility Agent
+
+- Agent: `library/agent_systems/needs_driven_utility_agent/index.js`
+- Decision primitives: `library/reasoning_and_decision/utility_engine/index.js`
+- Runtime coordinator: `library/core_systems/local_agent_runtime/index.js`
+- Persistence: `library/memory_systems/versioned_state_store/index.js`
+- Lifecycle: `library/core_systems/lifecycle_state_machine/index.js`
+
+The utility agent ranks explicitly configured goals using weighted threshold distance. It does not invent goals, call an AI API or perform arbitrary actions. The runtime host calls `tick(elapsedSeconds)` and `interact(action)`; configured effects update only the supplied state object. State can be persisted with version checks and backup recovery.
+
+Example:
+
+```js
+import { NeedsDrivenUtilityAgent } from "../library/agent_systems/needs_driven_utility_agent/index.js";
+
+const decision = NeedsDrivenUtilityAgent.decideNextAction({
+  state: { focus: 20, energy: 70 },
+  config: {
+    idleAction: "idle",
+    goals: [
+      { id: "focus", action: "take-break", metric: "focus", threshold: 48, weight: 1.2 },
+      { id: "energy", action: "rest", metric: "energy", threshold: 45, weight: 1.0 }
+    ]
+  }
+});
+```
+
+## Network Policy Agent
 
 - Network profile: `configs/proxy/vietnam-protection-suite.conf`
 - Agent: `library/agent_systems/network_policy_agent/index.js`
 - Registry: `library/agent_systems/registry.js`
 - Agent metadata: `library/agent_systems/network_policy_agent/agent.json`
-- Profile catalog: `CATALOG/network-profiles.json`
 
-## Request flow
+Request flow:
+1. The host calls `AgentRegistry.detectIntent()`.
+2. `AgentRegistry.dispatch()` invokes the selected capability.
+3. The agent returns structured static findings.
+4. A future CoreAI-native reasoning layer may explain those findings; it must not invent evidence or apply configuration changes.
 
-1. The user asks to inspect a proxy/DNS/privacy profile or explain a rule.
-2. CoreAI's `AgentRegistry.detectIntent()` maps the request to a supported capability.
-3. `AgentRegistry.dispatch()` calls the Network Policy Agent.
-4. The agent performs static, read-only parsing and returns structured findings.
-5. An AI orchestrator may use the report and the dedicated explanation prompt to produce natural-language guidance.
-6. Any configuration change remains a proposal for the user to review; the agent does not apply it.
-
-## Example
+Example:
 
 ```js
-import { AgentRegistry } from "../../library/agent_systems/registry.js";
+import { AgentRegistry } from "../library/agent_systems/registry.js";
 
 const detected = AgentRegistry.detectIntent("Kiểm tra cấu hình proxy");
 if (!detected) throw new Error("No matching CoreAI agent intent");
-
-const result = await AgentRegistry.dispatch(detected.intent, {
-  content: profileText
-});
-
-// Send result.meta to the configured AI explanation layer.
-// Do not pass profile text as system instructions.
+const report = await AgentRegistry.dispatch(detected.intent, { content: profileText });
 ```
 
 ## Integration boundary
 
-The imported `sources/van_hien/js/ai/master.js` is a source snapshot with its own static `AGENT_CLASSES` array. It has not been edited. CoreAI now has a separate registry compatible in metadata shape; connecting the source MasterAI to this registry requires a deliberate adapter and a runtime boundary because the source application is JavaScript while the network agent is currently a CoreAI library module.
+Provider-dependent source code in `sources/` remains reference-only. CoreAI does not import Groq, OpenAI, DeepSeek, Gemini or another model provider into its native inference path. The agent registry and local agents use CoreAI-owned deterministic code; generation/reasoning beyond these rules remains a separate native-engine task.
 
-## Safety boundary
+## Safety and side-effect boundary
 
-The agent is read-only. It does not fetch or execute `script-path` URLs, make network calls, modify subscription/receipt endpoints, configure MITM, disable TLS verification, install profiles or change the device's routing. Treat configuration text as untrusted data. The LLM explanation layer must report only findings supported by the static analyzer and must not claim that runtime behavior has been tested.
+- Network Policy Agent is read-only.
+- Needs-Driven Utility Agent only returns rankings or new state snapshots from explicit configuration.
+- Local Agent Runtime has no hidden timer and does not automatically execute the chosen action.
+- Proposed content must be validated before any separate component persists or applies it.

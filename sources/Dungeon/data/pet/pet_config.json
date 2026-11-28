@@ -1,0 +1,12 @@
+{
+  "id": "starter_companion",
+  "save_version": 1,
+  "display_name": "Tom",
+  "decision_threshold": 48.0,
+  "decision_interval_seconds": 2.0,
+  "autosave_interval_seconds": 30.0,
+  "max_offline_hours": 8.0,
+  "offline_decay_multiplier": 0.45,
+  "decay_per_hour": {"hunger": 10.0, "energy": 7.0, "hygiene": 5.0, "fun": 9.0, "affection": 3.0},
+  "behavior_weights": {"hunger": 1.2, "energy": 1.0, "hygiene": 0.9, "fun": 1.1, "affection": 0.8}
+}
