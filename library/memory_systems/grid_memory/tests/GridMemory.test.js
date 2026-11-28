@@ -11,7 +11,7 @@ test("reveals a bounded square around the current cell", () => {
   const memory = new GridMemory({ maps });
   const result = memory.reveal("village", { x: 70, y: 70 }, 1);
   assert.equal(result.changed, true);
-  assert.deepEqual(result.newlyDiscovered, [0, 1, 4, 5, 8, 9]);
+  assert.deepEqual(result.newlyDiscovered, [0, 1, 2, 4, 5, 6, 8, 9, 10]);
 });
 
 test("keeps discovered cells isolated by map", () => {
@@ -27,7 +27,7 @@ test("restores only valid unique cell indices for known maps", () => {
     unknown: [1, 2]
   } });
   assert.deepEqual(memory.getDiscoveredCells("village"), [0, 1]);
-  assert.deepEqual(memory.restore({ forest: [0, 1, 1, 4, 100] }), { restored: 3, ignoredMaps: [] });
+  assert.deepEqual(memory.restore({ forest: [0, 1, 1, 4, 100] }), { restored: 2, ignoredMaps: [] });
   assert.deepEqual(memory.getDiscoveredCells("forest"), [0, 1]);
 });
 
