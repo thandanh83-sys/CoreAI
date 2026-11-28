@@ -16,7 +16,8 @@
         "decide-next-action",
         "advance-agent-state",
         "apply-interaction",
-        "cap-offline-time"
+        "cap-offline-time",
+        "assess-state"
       ],
       "safety_mode": "NO_EXTERNAL_SIDE_EFFECTS",
       "source_repository": "thandanh83-sys/Dungeon",
@@ -47,7 +48,8 @@
     "NeedsDrivenUtilityAgent is a generic local utility agent; LocalAgentRuntime coordinates its state and lifecycle.",
     "NetworkPolicyAgent is read-only and only produces static configuration findings.",
     "Provider-specific source agents remain reference-only until rewritten as CoreAI-native components without external model APIs.",
-    "Refresh catalog snapshots with npm --prefix library run catalog:build."
+    "Refresh catalog snapshots with npm --prefix library run catalog:build.",
+    "NeedsDrivenUtilityAgent optionally exposes deterministic state assessment when stateAssessment configuration is supplied."
   ],
   "discovery": "Recursive manifest discovery under library/. Only components with enabled:true are loaded; no central import list is maintained."
 }
