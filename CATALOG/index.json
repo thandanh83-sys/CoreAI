@@ -226,6 +226,28 @@
       "manifest_path": "library/prompt_engineering/agent_contract_builder/component.json"
     },
     {
+      "id": "condition-engine",
+      "type": "system",
+      "name": "Condition Evaluation Engine",
+      "category": "core_systems",
+      "keywords": [
+        "condition engine",
+        "rule evaluation",
+        "prerequisite checks",
+        "context predicates",
+        "state flags",
+        "knowledge gates"
+      ],
+      "capabilities": [
+        "evaluate-condition-groups",
+        "check-state-flags",
+        "check-knowledge-prerequisites",
+        "compare-context-values",
+        "explain-unsatisfied-conditions"
+      ],
+      "manifest_path": "library/core_systems/condition_engine/component.json"
+    },
+    {
       "id": "dialogue-rule-engine",
       "type": "system",
       "name": "Dialogue Rule Engine",
@@ -244,6 +266,28 @@
         "state-flag-conditions"
       ],
       "manifest_path": "library/conversation_systems/dialogue_rule_engine/component.json"
+    },
+    {
+      "id": "grid-memory",
+      "type": "system",
+      "name": "Spatial Grid Memory",
+      "category": "memory_systems",
+      "keywords": [
+        "spatial memory",
+        "grid memory",
+        "exploration memory",
+        "local map knowledge",
+        "fog of war",
+        "agent perception"
+      ],
+      "capabilities": [
+        "track-discovered-grid-cells",
+        "isolate-memory-by-map",
+        "validate-restored-cell-indices",
+        "bounded-area-reveal",
+        "export-spatial-memory-snapshot"
+      ],
+      "manifest_path": "library/memory_systems/grid_memory/component.json"
     },
     {
       "id": "json-content-registry",
@@ -344,6 +388,28 @@
         "explain-network-rule"
       ],
       "manifest_path": "library/agent_systems/network_policy_agent/component.json"
+    },
+    {
+      "id": "objective-evaluator",
+      "type": "system",
+      "name": "Objective Evaluation Engine",
+      "category": "reasoning_and_decision",
+      "keywords": [
+        "objective evaluator",
+        "goal completion",
+        "task progress",
+        "quest conditions",
+        "mission tracking",
+        "goal state"
+      ],
+      "capabilities": [
+        "evaluate-objective-lists",
+        "track-required-progress",
+        "support-optional-objectives",
+        "report-unmet-conditions",
+        "pluggable-objective-resolvers"
+      ],
+      "manifest_path": "library/reasoning_and_decision/objective_evaluator/component.json"
     },
     {
       "id": "prompt-linter-core",
