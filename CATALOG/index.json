@@ -86,6 +86,44 @@
     ],
     "model": [
       "runtime-data-support"
+    ],
+    "network": [
+      "network-policy-agent",
+      "vietnam-protection-suite"
+    ],
+    "proxy": [
+      "network-policy-agent",
+      "vietnam-protection-suite"
+    ],
+    "dns": [
+      "network-policy-agent",
+      "vietnam-protection-suite"
+    ],
+    "adblock": [
+      "network-policy-agent",
+      "vietnam-protection-suite"
+    ],
+    "privacy": [
+      "network-policy-agent",
+      "vietnam-protection-suite"
+    ],
+    "security": [
+      "network-policy-agent"
+    ],
+    "firewall": [
+      "network-policy-agent"
+    ],
+    "policy agent": [
+      "network-policy-agent"
+    ],
+    "network policy": [
+      "network-policy-agent"
+    ],
+    "tls": [
+      "network-policy-agent"
+    ],
+    "mitm": [
+      "network-policy-agent"
     ]
   },
   "notes": [
@@ -96,5 +134,6 @@
   "other_assets": {
     "network_profiles": "CATALOG/network-profiles.json",
     "config_root": "configs/"
-  }
+  },
+  "agents_catalog": "CATALOG/agents.json"
 }

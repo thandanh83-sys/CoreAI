@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "registry": "CoreAI Agent Registry",
+  "registry_entrypoint": "library/agent_systems/registry.js",
+  "registry_contract": "Agents expose agentInfo.key, capabilities, canRead, canDelegate and intentPatterns. This is compatible in shape with the source registry convention while remaining independent of the source application runtime.",
+  "agents": [
+    {
+      "id": "network-policy-agent",
+      "key": "network-policy",
+      "name": "Network Policy Agent",
+      "module": "library/agent_systems/network_policy_agent/index.js",
+      "status": "NEEDS_ADAPTATION",
+      "category": "network-security-and-privacy",
+      "profile_ids": [
+        "vietnam-protection-suite"
+      ],
+      "intents": [
+        "inspect-network-profile",
+        "explain-network-rule"
+      ],
+      "safety_mode": "READ_ONLY",
+      "ai_handoff": "Returns a structured report for an LLM/orchestrator to explain; does not invoke an LLM itself."
+    }
+  ],
+  "notes": [
+    "The registry currently registers CoreAI-native agents only; source-specific agents remain preserved in sources/ until adapters are implemented.",
+    "Intent detection is keyword-based and should be replaced or supplemented by the central AI intent classifier when the orchestrator adapter is built.",
+    "Agent outputs are advisory and must not automatically apply network configuration changes."
+  ]
+}

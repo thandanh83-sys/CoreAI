@@ -659,6 +659,53 @@
         "Godot project nodes, signals, resources and game-specific state"
       ],
       "reuse_notes": "Do not classify as reusable AI until decision logic, autonomy and external dependencies are inspected."
+    },
+    {
+      "id": "network-policy-agent",
+      "name": "Network Policy Agent",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/network_policy_agent/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "library/agent_systems/network_policy_agent/index.js",
+        "library/agent_systems/network_policy_agent/agent.json",
+        "library/agent_systems/network_policy_agent/README.md",
+        "library/agent_systems/network_policy_agent/tests/NetworkPolicyAgent.test.js",
+        "library/agent_systems/registry.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/CoreAI"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "network policy agent",
+        "proxy",
+        "DNS",
+        "AdBlock",
+        "privacy",
+        "tracker blocking",
+        "MITM review",
+        "TLS verification",
+        "network configuration",
+        "security analysis"
+      ],
+      "capabilities": [
+        "Static proxy/DNS profile inspection",
+        "Explain domain and final routing rules",
+        "Detect risky settings and unresolved script references",
+        "Produce structured findings for AI explanation"
+      ],
+      "dependencies": [
+        "Node.js >=18",
+        "CoreAI AgentRegistry",
+        "Profile text supplied by caller"
+      ],
+      "related_profiles": [
+        "vietnam-protection-suite"
+      ],
+      "reuse_notes": "Read-only analyzer. It does not fetch or execute scripts, perform network requests, alter device settings or call an LLM. Feed its structured report to an approved AI model/orchestrator for natural-language explanation. It is not yet wired into the source-specific MasterAI AGENT_CLASSES array."
     }
   ],
   "global_notes": [

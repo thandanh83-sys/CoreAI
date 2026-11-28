@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test network_policy_agent/tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

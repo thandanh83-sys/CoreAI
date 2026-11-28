@@ -30,7 +30,26 @@
         "HTTPS MITM and certificate-verification bypass",
         "Redundant URL Rewrite rules"
       ],
-      "audit_document": "docs/NETWORK_PROFILE_AUDIT.md"
+      "audit_document": "docs/NETWORK_PROFILE_AUDIT.md",
+      "linked_agents": [
+        "network-policy-agent"
+      ],
+      "ai_integration": {
+        "agent_registry": "library/agent_systems/registry.js",
+        "agent_key": "network-policy",
+        "supported_intents": [
+          "inspect-network-profile",
+          "explain-network-rule"
+        ],
+        "flow": [
+          "User asks about a profile or rule",
+          "CoreAI AgentRegistry detects intent",
+          "NetworkPolicyAgent performs read-only static analysis",
+          "AI orchestrator explains structured findings",
+          "User reviews any proposed edits"
+        ],
+        "execution_boundary": "No automatic script execution, network request, subscription endpoint modification, TLS bypass or device configuration change."
+      }
     }
   ]
 }
