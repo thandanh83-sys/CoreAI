@@ -1,0 +1,78 @@
+[
+  {
+    "id": "vanhien-ai-core",
+    "source": "van_hien/js/ai/core.js",
+    "destination": "sources/van_hien/js/ai/core.js",
+    "category": "orchestration/core",
+    "status": "NEEDS_ADAPTATION",
+    "note": "Cần đọc imports/callers và chạy test"
+  },
+  {
+    "id": "vanhien-master",
+    "source": "van_hien/js/ai/master.js",
+    "destination": "sources/van_hien/js/ai/master.js",
+    "category": "orchestration/master",
+    "status": "NEEDS_ADAPTATION"
+  },
+  {
+    "id": "vanhien-agents",
+    "source": "van_hien/js/ai/agents/*.js",
+    "destination": "sources/van_hien/js/ai/agents/",
+    "category": "specialized-agents",
+    "status": "NEEDS_ADAPTATION",
+    "note": "Đã nhập agent index và 11 agent chuyên biệt"
+  },
+  {
+    "id": "vanhien-dialogue",
+    "source": "van_hien/js/ai/dialogue-engine.js",
+    "destination": "sources/van_hien/js/ai/dialogue-engine.js",
+    "category": "dialogue",
+    "status": "NEEDS_ADAPTATION"
+  },
+  {
+    "id": "vanhien-memory",
+    "source": "van_hien/js/ai/memory-engine.js",
+    "destination": "sources/van_hien/js/ai/memory-engine.js",
+    "category": "memory",
+    "status": "NEEDS_ADAPTATION"
+  },
+  {
+    "id": "vanhien-nlp",
+    "source": "van_hien/js/ai/nlp/",
+    "destination": "sources/van_hien/js/ai/nlp/",
+    "category": "intent-and-nlp",
+    "status": "NEEDS_ADAPTATION"
+  },
+  {
+    "id": "prompt-engine",
+    "source": "Prompt/{main.py,validator.py,error_rules.py,rules_v38.py}",
+    "destination": "sources/Prompt/",
+    "category": "prompt-and-validation",
+    "status": "NEEDS_ADAPTATION",
+    "note": "Cần kiểm tra framework, database/schema và external dependencies"
+  },
+  {
+    "id": "plants-ai-studio",
+    "source": "Plants-vs.-Zombies/tools/game_ai_studio.py",
+    "destination": "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
+    "category": "domain-tool/AI-content",
+    "status": "EXPERIMENTAL",
+    "note": "Công cụ hỗ trợ nội dung game; chưa khẳng định là agent tổng quát"
+  },
+  {
+    "id": "plants-behaviors",
+    "source": "Plants-vs.-Zombies/behaviors/{PlantBehavior,ZombieBehavior}.gd",
+    "destination": "sources/Plants-vs.-Zombies/behaviors/",
+    "category": "game-behavior",
+    "status": "UNCLASSIFIED",
+    "note": "Hành vi gameplay; chưa đủ căn cứ xếp thành AI agent"
+  },
+  {
+    "id": "dungeon-pet-agents",
+    "source": "Dungeon/pet/",
+    "destination": "sources/Dungeon/pet/",
+    "category": "reactive-agents-and-state",
+    "status": "NEEDS_ADAPTATION",
+    "note": "Các agent thú cưng gắn với Godot; cần tách logic khỏi runtime game"
+  }
+]
