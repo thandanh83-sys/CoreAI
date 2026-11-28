@@ -91,7 +91,7 @@ export function evaluateObjectives(objectives, context = {}, { resolvers = {} } 
       requiredCompleted,
       remainingRequired,
       completionRatio: required.length === 0 ? 1 : requiredCompleted / required.length,
-      complete: remainingRequired === 0 && !results.some(item => item.status === "error" && item.required)
+      complete: remainingRequired === 0 && errors.length === 0 && !results.some(item => item.status === "error" && item.required)
     }
   };
 }
