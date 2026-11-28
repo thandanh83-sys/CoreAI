@@ -17,6 +17,7 @@ Kho thành phần AI được tổ chức theo **chức năng kỹ thuật**, kh
 | Prompt Linter Core | `library/prompt_engineering/prompt_linter/` | Phân loại prompt, rubric, error taxonomy, validation, scoring |
 | Agent Contract Builder | `library/prompt_engineering/agent_contract_builder/` | Đóng gói brief/context không tin cậy và kiểm tra JSON output |
 | Utility Decision Engine | `library/reasoning_and_decision/utility_engine/` | Utility scoring, xếp hạng mục tiêu, metric dynamics |
+| Metric State Assessment Engine | `library/reasoning_and_decision/state_assessment_engine/` | Chuẩn hóa chỉ số, tính điểm tổng hợp và phân loại trạng thái theo ngưỡng |
 | Needs-Driven Utility Agent | `library/agent_systems/needs_driven_utility_agent/` | Agent quyết định cục bộ theo state/config |
 | Local Agent Runtime | `library/core_systems/local_agent_runtime/` | Kết nối agent, state store và lifecycle theo tick do host điều khiển |
 | Versioned State Store | `library/memory_systems/versioned_state_store/` | Lưu trạng thái có phiên bản, backup và migration |
