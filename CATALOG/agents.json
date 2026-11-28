@@ -19,12 +19,14 @@
         "explain-network-rule"
       ],
       "safety_mode": "READ_ONLY",
-      "ai_handoff": "Returns a structured report for an LLM/orchestrator to explain; does not invoke an LLM itself."
+      "ai_handoff": "Returns a structured report for an LLM/orchestrator to explain; does not invoke an LLM itself.",
+      "component_manifest": "library/agent_systems/network_policy_agent/component.json"
     }
   ],
   "notes": [
-    "The registry currently registers CoreAI-native agents only; source-specific agents remain preserved in sources/ until adapters are implemented.",
-    "Intent detection is keyword-based and should be replaced or supplemented by the central AI intent classifier when the orchestrator adapter is built.",
-    "Agent outputs are advisory and must not automatically apply network configuration changes."
-  ]
+    "CoreAI-native agents are discovered from component.json manifests and registered automatically.",
+    "Source-specific agents remain preserved in sources/ until a runtime adapter is implemented.",
+    "Refresh catalog snapshots with npm --prefix library run catalog:build."
+  ],
+  "discovery": "Recursive manifest discovery under library/. Only components with enabled:true are loaded; no central import list is maintained."
 }

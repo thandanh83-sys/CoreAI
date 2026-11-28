@@ -705,7 +705,8 @@
       "related_profiles": [
         "vietnam-protection-suite"
       ],
-      "reuse_notes": "Read-only analyzer. It does not fetch or execute scripts, perform network requests, alter device settings or call an LLM. Feed its structured report to an approved AI model/orchestrator for natural-language explanation. It is not yet wired into the source-specific MasterAI AGENT_CLASSES array."
+      "reuse_notes": "Automatically discovered from component.json and registered by the CoreAI AgentRegistry. For other application runtimes, add a thin adapter; do not modify the CoreAI registry or source snapshot.",
+      "component_manifest": "library/agent_systems/network_policy_agent/component.json"
     }
   ],
   "global_notes": [

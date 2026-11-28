@@ -1,41 +1,41 @@
 # CoreAI — AI Component Library
 
-Kho thành phần AI được phân loại theo **chức năng kỹ thuật**, không theo tên dự án cung cấp mã nguồn.
+Kho thành phần AI được tổ chức theo **chức năng kỹ thuật**, không theo tên dự án nguồn. CoreAI hỗ trợ thêm AI, agent, system, module, tool, model, provider, prompt và adapter thông qua manifest tự khai báo.
 
-## Cách tổ chức
+## Cấu trúc
 
-- library/: các nhóm chức năng chuẩn để tìm, phân loại và phát triển module AI.
-- sources/: bản sao nguyên gốc của mã nguồn đã nhập; giữ đường dẫn và ngữ cảnh ban đầu.
-- configs/: tài nguyên cấu hình phụ trợ như proxy/DNS; không trộn vào thư viện AI.
-- CATALOG/: danh mục module, agent, profile, từ khóa, nguồn gốc và phụ thuộc.
-- docs/: kiến trúc, quy tắc phân loại và tình trạng kiểm định.
+- `library/`: thành phần có thể tái sử dụng và registry tự nạp.
+- `sources/`: snapshot mã nguồn gốc; không tự động thực thi.
+- `configs/`: profile cấu hình phụ trợ như proxy/DNS.
+- `CATALOG/`: danh mục module, agent, profile và tìm kiếm.
+- `docs/`: kiến trúc, mở rộng và kiểm định.
 
-## Tìm module và agent
+## Thêm thành phần mới
 
-1. Tra CATALOG/index.json theo từ khóa hoặc tên chức năng.
-2. Mở CATALOG/modules.json để xem module và năng lực.
-3. Mở CATALOG/agents.json để xem agent, intents và entrypoint.
-4. Dùng source_paths để mở mã nguồn nguyên bản trong sources/.
+Đọc [docs/ADDING_COMPONENTS.md](docs/ADDING_COMPONENTS.md). Tạo một thư mục chức năng có `component.json` và `index.js`, bật `enabled: true` sau khi review. Không cần sửa registry, danh sách import hoặc router trung tâm.
 
-## AI + Network Policy Agent
+```bash
+npm --prefix library run catalog:build
+npm --prefix library test
+```
 
-- Agent: library/agent_systems/network_policy_agent/
-- Registry: library/agent_systems/registry.js
-- Profile: configs/proxy/vietnam-protection-suite.conf
-- Luồng kết nối và ranh giới thực thi: docs/AI_AGENT_INTEGRATION.md
+## Registry
 
-Agent phân tích cấu hình ở chế độ read-only, trả báo cáo có cấu trúc để AI/orchestrator diễn giải. Agent không thực thi script, không gọi mạng và không áp cấu hình lên thiết bị.
+- Generic registry: `library/core_systems/component_registry.js`
+- Agent registry: `library/agent_systems/registry.js`
+- Component schema: `library/component.schema.json`
+- Templates: `library/templates/`
 
-## Nguyên tắc
+Registry chỉ quét `library/` và nạp component có `enabled: true`. Việc nạp mã cục bộ có thực thi code; phải review trước khi bật. Không tự cài dependencies hoặc chạy mã từ xa.
 
-- Tên dự án nguồn chỉ được lưu trong metadata provenance; không dùng làm tên nhóm thư viện.
-- Module có cùng nhiệm vụ được gom theo năng lực; module khác nhiệm vụ không bị gộp chỉ vì cùng dự án.
-- Không đánh dấu READY nếu chưa kiểm tra phụ thuộc, API, bảo mật và test.
-- Cấu hình mạng và tiện ích vận hành không được gắn nhãn AI module nếu không có chức năng AI thực chất.
-- Mọi thay đổi cấu hình có ảnh hưởng kết nối phải được người dùng xem xét và chấp thuận.
+## Network Policy Agent
+
+- Agent: `library/agent_systems/network_policy_agent/`
+- Profile: `configs/proxy/vietnam-protection-suite.conf`
+- Integration: [docs/AI_AGENT_INTEGRATION.md](docs/AI_AGENT_INTEGRATION.md)
+
+Agent phân tích cấu hình read-only, trả báo cáo cho AI diễn giải. Không thực thi script hay thay đổi cấu hình thiết bị.
 
 ## Trạng thái
 
-Đã có lớp phân loại chức năng, registry agent CoreAI và catalog tìm kiếm. Các mã nguồn gốc vẫn được giữ nguyên dưới sources/. Chưa có module nào được xác nhận READY và chưa tuyên bố tương thích runtime với mọi proxy client.
-
-Xem library/README.md, CATALOG/modules.json, CATALOG/agents.json, CATALOG/network-profiles.json và docs/LIBRARY_ARCHITECTURE.md.
+CoreAI đã có manifest-based discovery và registry dùng chung. Các bản nguồn vẫn được giữ nguyên. Việc một component được phát hiện không đồng nghĩa đã được kiểm định hoặc sẵn sàng production.

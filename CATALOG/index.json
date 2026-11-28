@@ -135,5 +135,31 @@
     "network_profiles": "CATALOG/network-profiles.json",
     "config_root": "configs/"
   },
-  "agents_catalog": "CATALOG/agents.json"
+  "agents_catalog": "CATALOG/agents.json",
+  "discovered_components": "CATALOG/discovered-components.json",
+  "discovered_agents": "CATALOG/discovered-agents.json",
+  "component_manifest_schema": "library/component.schema.json",
+  "add_component_guide": "docs/ADDING_COMPONENTS.md",
+  "component_search": [
+    {
+      "id": "network-policy-agent",
+      "type": "agent",
+      "name": "Network Policy Agent",
+      "category": "agent_systems",
+      "keywords": [
+        "proxy",
+        "DNS",
+        "AdBlock",
+        "privacy",
+        "security",
+        "TLS",
+        "MITM"
+      ],
+      "capabilities": [
+        "inspect-network-profile",
+        "explain-network-rule"
+      ],
+      "manifest_path": "library/agent_systems/network_policy_agent/component.json"
+    }
+  ]
 }

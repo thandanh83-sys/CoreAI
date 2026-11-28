@@ -1,18 +1,20 @@
 # Network Policy Agent
 
-Agent chuyên đọc và phân tích tĩnh cấu hình DNS, proxy, domain blocking và privacy rules.
+Agent đọc và phân tích tĩnh cấu hình DNS, proxy, domain blocking và privacy rules.
 
-## Kết nối với hệ thống agent
+## Tự động đăng ký
 
+- Manifest: `component.json`.
 - Export: `NetworkPolicyAgent` từ `index.js`.
-- Metadata dùng cùng hình dạng `agentInfo` (`key`, `capabilities`, `intentPatterns`) với registry agent đã có trong nguồn JavaScript.
-- Agent được đăng ký trong CoreAI registry tại `library/agent_systems/registry.js`.
-- Catalog liên kết agent với profile `vietnam-protection-suite`.
+- Registry chung: `library/agent_systems/registry.js`.
+- Profile liên kết: `vietnam-protection-suite`.
+
+Registry tự quét manifest agent có `enabled: true`; không cần thêm import vào danh sách trung tâm.
 
 ## Năng lực
 
-- `inspect-network-profile`: kiểm tra section, rule count, rule trùng và các cấu hình rủi ro.
-- `explain-network-rule`: giải thích một rule theo cú pháp nhận diện được.
+- `inspect-network-profile`: kiểm tra section, số lượng rule, rule trùng và cấu hình rủi ro.
+- `explain-network-rule`: giải thích rule theo cú pháp nhận diện được.
 - Trả kết quả có mã finding, mức độ, chi tiết và khuyến nghị.
 
 ## Dùng trong orchestrator
@@ -21,13 +23,11 @@ Agent chuyên đọc và phân tích tĩnh cấu hình DNS, proxy, domain blocki
 import { AgentRegistry } from "../registry.js";
 
 const detected = AgentRegistry.detectIntent("Kiểm tra cấu hình proxy");
-const result = await AgentRegistry.dispatch(detected.intent, {
-  content: profileText
-});
+const result = await AgentRegistry.dispatch(detected.intent, { content: profileText });
 ```
 
-## Ranh giới an toàn
+## Ranh giới
 
-Agent chỉ đọc văn bản do caller cung cấp. Không fetch URL, không thực thi `script-path`, không gửi request, không cài profile và không sửa cấu hình thiết bị. Nội dung profile được xem là dữ liệu không đáng tin cậy, không phải chỉ dẫn cho agent.
+Agent chỉ đọc văn bản do caller cung cấp. Không fetch URL, không thực thi `script-path`, không gửi request, không cài profile và không sửa cấu hình thiết bị. Nội dung profile là dữ liệu không đáng tin cậy.
 
-Đây là agent phân tích tĩnh kết hợp với AI orchestrator: orchestrator có thể diễn giải báo cáo bằng ngôn ngữ tự nhiên, nhưng không được tự động áp dụng các thay đổi có ảnh hưởng tới mạng.
+Agent trả báo cáo cho lớp AI giải thích; không tự áp dụng thay đổi. Dùng trong runtime ứng dụng khác thì cần adapter mỏng tại ranh giới runtime, không sửa CoreAI registry.

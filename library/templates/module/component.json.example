@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "example-module",
+  "type": "module",
+  "name": "Example Module",
+  "version": "0.1.0",
+  "category": "core_systems",
+  "description": "A reusable library component.",
+  "entrypoint": "index.js",
+  "export": "default",
+  "enabled": false,
+  "tags": [],
+  "keywords": [],
+  "capabilities": [],
+  "status": "EXPERIMENTAL"
+}

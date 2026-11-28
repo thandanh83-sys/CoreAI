@@ -1,53 +1,34 @@
 # CoreAI Library
 
-Thư viện được phân loại theo **nhiệm vụ mà thành phần AI thực hiện**. Taxonomy này dùng chung cho module từ nhiều dự án và nhiều ngôn ngữ, không phụ thuộc tên repo ban đầu.
+Thư viện phân loại theo nhiệm vụ kỹ thuật, hỗ trợ nhiều ngôn ngữ và loại thành phần.
 
-## Cây chức năng
+## Manifest-driven registry
 
-    library/
-    ├── core_systems/
-    ├── agent_systems/
-    ├── input_processing/
-    ├── output_processing/
-    ├── reasoning_and_decision/
-    ├── memory_systems/
-    ├── knowledge_systems/
-    ├── conversation_systems/
-    ├── prompt_engineering/
-    ├── validation_and_safety/
-    ├── data_and_model_adapters/
-    ├── tools_and_automation/
-    ├── specialized_ai/
-    ├── experimental/
-    └── unclassified/
+Mỗi thành phần mới được đặt trong nhóm chức năng phù hợp và tự mô tả bằng `component.json`. Registry quét đệ quy `library/`, chỉ nạp manifest có `enabled: true`, sau đó đăng ký vào kho chung.
 
-## Tra cứu và dùng lại
+- Generic registry: `core_systems/component_registry.js`
+- Agent facade: `agent_systems/registry.js`
+- Schema: `component.schema.json`
+- Mẫu: `templates/agent/` và `templates/module/`
+- Hướng dẫn: `../docs/ADDING_COMPONENTS.md`
 
-- Mở CATALOG/index.json để tra từ khóa.
-- Mở CATALOG/modules.json để xem tên module, năng lực, ngôn ngữ, trạng thái, phụ thuộc và source_paths.
-- Mở CATALOG/categories.json để hiểu ranh giới giữa các nhóm.
-- Mã nguồn đang được giữ nguyên dưới sources/; thư mục chức năng hiện là lớp phân loại, không phải bản code đã chuẩn hóa.
+Các loại thường dùng: `agent`, `system`, `module`, `tool`, `model`, `provider`, `prompt`, `adapter`. Có thể thêm type mới mà không sửa registry.
 
-## Ý nghĩa nhóm
+## Nguyên tắc
 
-| Nhóm | Phạm vi |
-|---|---|
-| core_systems | Hạ tầng dùng chung, cache, cấu hình lõi và facade |
-| agent_systems | Agent, registry, coordinator, orchestrator |
-| input_processing | Parser, NLP, intent và entity extraction |
-| output_processing | Sinh và chuẩn hóa phản hồi |
-| reasoning_and_decision | Suy luận, phân tích, lập kế hoạch và quyết định |
-| memory_systems | Bộ nhớ hội thoại, lưu trữ và truy xuất |
-| knowledge_systems | Tri thức, data hub và retrieval |
-| conversation_systems | Dialogue, turn management và persona |
-| prompt_engineering | Prompt builder, template, evaluation |
-| validation_and_safety | Validator, rule engine và guardrails |
-| data_and_model_adapters | Data/model/provider adapters |
-| tools_and_automation | Tooling, workflow và automation |
-| specialized_ai | Agent/engine chuyên biệt theo lĩnh vực |
-| experimental | Thành phần thử nghiệm, cần đánh giá riêng |
-| unclassified | Chưa đủ căn cứ để gán vào nhóm AI cụ thể |
+- Chỉ `component.json` là hợp đồng đăng ký; không sửa danh sách import trung tâm.
+- Agent phải có `agentInfo.key`, `agentInfo.capabilities` và method tương ứng.
+- Hệ thống/module có thể có entrypoint chạy được hoặc chỉ có metadata.
+- Không tự cài dependencies; khai báo rồi review/cài riêng.
+- Chỉ bật `enabled: true` sau khi kiểm tra code.
+- `sources/` là bản gốc, không được registry quét hoặc thực thi.
+- Được phát hiện không có nghĩa là READY.
 
-## Quy tắc phân loại
+## Lệnh
 
-Một module có thể có nhiều từ khóa nhưng chỉ có một primary_category. Không gộp module chỉ vì cùng ngôn ngữ hoặc cùng nguồn. Không coi gameplay state machine là AI tổng quát nếu chưa chứng minh được năng lực ra quyết định/autonomy có thể tái sử dụng.
+```bash
+npm --prefix library run catalog:build
+npm --prefix library test
+```
+
+Lệnh catalog sinh `CATALOG/discovered-components.json`, `CATALOG/discovered-agents.json` và cập nhật phần component search trong `CATALOG/index.json`.

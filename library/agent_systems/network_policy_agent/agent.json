@@ -34,7 +34,8 @@
   "status": "NEEDS_ADAPTATION",
   "limitations": [
     "No LLM provider is embedded in this deterministic agent.",
-    "Not yet added to the source application's AGENT_CLASSES array; use the CoreAI registry or add an explicit adapter.",
+    "Automatically registered by the CoreAI manifest-based registry; not wired directly into the source application's static AGENT_CLASSES array.",
     "Static syntax review only; not a substitute for target-client parser/runtime tests."
-  ]
+  ],
+  "component_manifest": "component.json"
 }

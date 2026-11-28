@@ -42,14 +42,15 @@
           "explain-network-rule"
         ],
         "flow": [
-          "User asks about a profile or rule",
-          "CoreAI AgentRegistry detects intent",
-          "NetworkPolicyAgent performs read-only static analysis",
-          "AI orchestrator explains structured findings",
-          "User reviews any proposed edits"
+          "User query",
+          "AgentRegistry intent detection",
+          "Read-only static profile analysis",
+          "AI explanation from structured findings",
+          "Human reviews any proposed configuration change"
         ],
-        "execution_boundary": "No automatic script execution, network request, subscription endpoint modification, TLS bypass or device configuration change."
-      }
+        "execution_boundary": "No remote script execution, no network request, no subscription endpoint manipulation and no device configuration changes."
+      },
+      "component_manifest": "library/agent_systems/network_policy_agent/component.json"
     }
   ]
 }
