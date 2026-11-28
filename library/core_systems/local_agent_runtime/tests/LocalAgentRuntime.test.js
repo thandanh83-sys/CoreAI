@@ -7,9 +7,9 @@ import { VersionedStateStore } from "../../../memory_systems/versioned_state_sto
 import { LocalAgentRuntime } from "../index.js";
 
 const config = {
-  decisionThreshold: 48,
+  decisionThreshold: 75,
   idleAction: "idle",
-  goals: [{ id: "focus", action: "take-break", metric: "focus", threshold: 48, weight: 1 }],
+  goals: [{ id: "focus", action: "take-break", metric: "focus", threshold: 75, weight: 1 }],
   decayPerHour: { focus: 10 },
   offlineDecayMultiplier: 0.5,
   interactions: { "take-break": { effects: { focus: 30 } } }
