@@ -22,7 +22,7 @@ Kho thành phần AI được tổ chức theo **chức năng kỹ thuật**, kh
 | Versioned State Store | `library/memory_systems/versioned_state_store/` | Lưu trạng thái có phiên bản, backup và migration |
 | JSON Content Registry | `library/knowledge_systems/json_content_registry/` | Nạp, lập chỉ mục và tìm kiếm dữ liệu JSON cục bộ |
 | Lifecycle State Machine | `library/core_systems/lifecycle_state_machine/` | Quản lý vòng đời task/agent qua transition hợp lệ |
-| Dialogue Rule Engine | `library/conversation_systems/dialogue_rule_engine/` | Chọn hội thoại và kiểm tra điều kiện theo flags/knowledge |
+| Condition Evaluation Engine | `library/core_systems/condition_engine/` | Đánh giá điều kiện flags, knowledge và giá trị context; giải thích điều kiện chưa đạt |\n| Objective Evaluation Engine | `library/reasoning_and_decision/objective_evaluator/` | Đánh giá mục tiêu bắt buộc/tùy chọn, tiến độ và resolver theo miền |\n| Spatial Grid Memory | `library/memory_systems/grid_memory/` | Ghi nhớ ô đã khám phá theo từng bản đồ, kiểm tra snapshot cục bộ |\n| Dialogue Rule Engine | `library/conversation_systems/dialogue_rule_engine/` | Chọn hội thoại và dùng Condition Engine để kiểm tra điều kiện |
 | Network Policy Agent | `library/agent_systems/network_policy_agent/` | Phân tích cấu hình mạng ở chế độ chỉ đọc |
 
 ## Thêm thành phần mới
