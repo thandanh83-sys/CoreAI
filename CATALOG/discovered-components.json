@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 13,
-  "enabled_count": 13,
+  "component_count": 14,
+  "enabled_count": 14,
   "components": [
     {
       "schema_version": 1,
@@ -277,7 +277,8 @@
         "decide-next-action",
         "advance-agent-state",
         "apply-interaction",
-        "cap-offline-time"
+        "cap-offline-time",
+        "assess-state"
       ],
       "tags": [
         "local-ai",
@@ -286,7 +287,8 @@
         "config-driven"
       ],
       "dependencies": [
-        "utility-engine"
+        "utility-engine",
+        "state-assessment-engine"
       ],
       "source_repository": "https://github.com/thandanh83-sys/Dungeon",
       "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
@@ -409,6 +411,42 @@
       "manifest_path": "library/prompt_engineering/prompt_linter/component.json",
       "component_path": "library/prompt_engineering/prompt_linter",
       "entrypoint_path": null
+    },
+    {
+      "schema_version": 1,
+      "id": "state-assessment-engine",
+      "type": "system",
+      "name": "Metric State Assessment Engine",
+      "version": "1.0.0",
+      "category": "reasoning_and_decision",
+      "description": "Derives categorical state assessments from configurable bounded metrics using normalized weighted aggregation and threshold bands.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "StateAssessmentEngine",
+      "capabilities": [
+        "assess-weighted-metric-state",
+        "normalize-metric-ranges",
+        "classify-state-bands"
+      ],
+      "keywords": [
+        "state assessment",
+        "mood assessment",
+        "metric classification",
+        "weighted state score",
+        "affective state",
+        "threshold bands"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/Dungeon",
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "source_paths": [
+        "pet/pet_state.gd"
+      ],
+      "manifest_path": "library/reasoning_and_decision/state_assessment_engine/component.json",
+      "component_path": "library/reasoning_and_decision/state_assessment_engine",
+      "entrypoint_path": "library/reasoning_and_decision/state_assessment_engine/index.js"
     },
     {
       "schema_version": 1,
