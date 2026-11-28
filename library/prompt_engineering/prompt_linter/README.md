@@ -21,6 +21,10 @@ This package is deterministic local code. It does **not**:
 
 Classification and rubric selection are directly usable. Scoring a generated report requires a report supplied by a separately implemented CoreAI reasoning/generation system. This package does not pretend that deterministic rules alone can replace model reasoning.
 
+## CoreAI agent integration
+
+The separate `agent/` component exposes this package through the CoreAI Agent Registry. It supports prompt classification, evaluation-contract preparation, validation/scoring of a supplied report, and listing error rules. The bridge runs the reviewed local Python file through `python-runtime-adapter`; it uses JSON over stdin/stdout and does not call a model provider. `prepareEvaluation` prepares instructions only: it does not generate the evaluation report.
+
 ## Use
 
 From the repository root:

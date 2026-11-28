@@ -16,7 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Run JavaScript tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run JavaScript and local Python bridge tests
         run: npm --prefix library test
       - name: Verify generated component catalogs
         run: |

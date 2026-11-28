@@ -771,7 +771,7 @@
       "dependencies": [
         "Original source uses Groq SDK and optional Supabase SDK; excluded from CoreAI runtime."
       ],
-      "reuse_notes": "The original main.py calls Groq for model inference and optionally uses Supabase for persistence. It remains a source snapshot only; do not import or execute it. Deterministic logic has been separated into prompt-linter-core."
+      "reuse_notes": "Original main.py calls Groq for model inference and optionally uses Supabase for persistence. It remains a source snapshot only; neither integration is activated. Deterministic logic is separated into prompt-linter-core and exposed through prompt-linter-agent."
     },
     {
       "id": "prompt-linter-core",
@@ -794,7 +794,7 @@
       "source_repository": [
         "thandanh83-sys/Prompt"
       ],
-      "status": "INTEGRATED_METADATA_ONLY",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT_AGENT_AVAILABLE",
       "keywords": [
         "prompt linter",
         "prompt classification",
@@ -810,12 +810,14 @@
         "Maintain a structured prompt error taxonomy",
         "Validate evaluation reports and rewrite structure",
         "Calculate global weighted scores",
-        "Prepare provider-neutral evaluation instructions and local JSON extraction"
+        "Prepare provider-neutral evaluation instructions and local JSON extraction",
+        "Expose local operations through the CoreAI Prompt Linter Agent"
       ],
       "dependencies": [
-        "Python standard library only; no model provider or hosted database SDK."
+        "Python standard library",
+        "CoreAI Local Python Runtime Adapter"
       ],
-      "reuse_notes": "Adapted deterministic logic from Prompt. No Groq, OpenAI, DeepSeek, Gemini, or Supabase client is imported. End-to-end generation still requires a future CoreAI-native reasoning system. The current Node.js registry discovers this Python module as metadata only."
+      "reuse_notes": "Provider-independent logic adapted from Prompt and exposed through prompt-linter-agent. The bridge is local-only; model-based report generation remains unimplemented."
     },
     {
       "id": "prompt-rules-and-validation",
@@ -834,7 +836,7 @@
       "source_repository": [
         "thandanh83-sys/Prompt"
       ],
-      "status": "INTEGRATED_IN_prompt-linter-core",
+      "status": "INTEGRATED_IN_prompt-linter-core_AND_AGENT",
       "keywords": [
         "prompt validation",
         "rules",
@@ -848,7 +850,42 @@
       "dependencies": [
         "Python standard library only."
       ],
-      "reuse_notes": "Deterministic classifier, rubric, error catalog, validator and weighted scoring are now adapted in prompt-linter-core. Python runtime integration remains separate from the Node.js component loader."
+      "reuse_notes": "Deterministic classifier, rubric, error catalog, validator and weighted scoring are adapted in prompt-linter-core and callable through prompt-linter-agent. No external model or database API is used."
+    },
+    {
+      "id": "python-runtime-adapter",
+      "name": "Local Python Runtime Adapter",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/python_runtime_adapter/",
+      "language": [
+        "JavaScript",
+        "Python"
+      ],
+      "source_paths": [
+        "library/core_systems/python_runtime_adapter/index.js",
+        "library/prompt_engineering/prompt_linter/bridge.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/CoreAI"
+      ],
+      "status": "LOCAL_ONLY_REVIEWED_BRIDGE",
+      "capabilities": [
+        "Run local Python component bridges",
+        "JSON stdin/stdout transport",
+        "Bounded execution time and payload/output",
+        "No shell invocation"
+      ],
+      "keywords": [
+        "python runtime",
+        "local python bridge",
+        "runtime adapter",
+        "cross-language component"
+      ],
+      "dependencies": [
+        "Node.js standard library",
+        "Python 3.10+"
+      ],
+      "reuse_notes": "Generic adapter for reviewed Python components. It never downloads code, installs packages or invokes model providers; each bridge must expose a narrow allowlist."
     },
     {
       "id": "reasoning-and-domain-engines",

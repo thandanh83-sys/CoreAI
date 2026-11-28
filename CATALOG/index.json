@@ -423,6 +423,27 @@
       "manifest_path": "library/reasoning_and_decision/objective_evaluator/component.json"
     },
     {
+      "id": "prompt-linter-agent",
+      "type": "agent",
+      "name": "Prompt Linter Agent",
+      "category": "prompt_engineering",
+      "keywords": [
+        "prompt linter",
+        "prompt classifier",
+        "prompt evaluation",
+        "rubric",
+        "error taxonomy",
+        "weighted scoring"
+      ],
+      "capabilities": [
+        "classify-prompt",
+        "prepare-prompt-evaluation",
+        "finalize-prompt-evaluation",
+        "list-prompt-error-rules"
+      ],
+      "manifest_path": "library/prompt_engineering/prompt_linter/agent/component.json"
+    },
+    {
       "id": "prompt-linter-core",
       "type": "module",
       "name": "Prompt Linter Core",
@@ -443,6 +464,25 @@
         "weighted-scoring"
       ],
       "manifest_path": "library/prompt_engineering/prompt_linter/component.json"
+    },
+    {
+      "id": "python-runtime-adapter",
+      "type": "adapter",
+      "name": "Local Python Runtime Adapter",
+      "category": "core_systems",
+      "keywords": [
+        "python runtime",
+        "local runtime",
+        "subprocess adapter",
+        "provider independent"
+      ],
+      "capabilities": [
+        "local-python-bridge",
+        "json-process-transport",
+        "execution-timeout",
+        "output-bounds"
+      ],
+      "manifest_path": "library/core_systems/python_runtime_adapter/component.json"
     },
     {
       "id": "state-assessment-engine",
