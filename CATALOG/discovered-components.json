@@ -50,7 +50,7 @@
       "name": "Prompt Linter Core",
       "version": "1.0.0",
       "category": "prompt_engineering",
-      "description": "Provider-independent Python components for prompt classification, rubric selection, error taxonomy, report validation, and weighted scoring.",
+      "description": "Provider-independent Python components for prompt classification, rubric selection, error taxonomy, structured report validation, and weighted scoring.",
       "enabled": true,
       "runtime": "python",
       "language": "python",

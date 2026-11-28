@@ -154,11 +154,9 @@
       "name": "Network Policy Agent",
       "category": "agent_systems",
       "keywords": [
-        "proxy",
-        "DNS",
-        "AdBlock",
-        "privacy",
-        "security",
+        "network policy",
+        "network config",
+        "tracker blocking",
         "TLS",
         "MITM"
       ],
