@@ -28,7 +28,8 @@
         "decide-next-action",
         "advance-agent-state",
         "apply-interaction",
-        "cap-offline-time"
+        "cap-offline-time",
+        "assess-state"
       ],
       "tags": [
         "local-ai",
@@ -37,7 +38,8 @@
         "config-driven"
       ],
       "dependencies": [
-        "utility-engine"
+        "utility-engine",
+        "state-assessment-engine"
       ],
       "source_repository": "https://github.com/thandanh83-sys/Dungeon",
       "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
