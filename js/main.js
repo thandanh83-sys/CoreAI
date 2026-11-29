@@ -7,6 +7,7 @@ document.documentElement.classList.add("js-enabled");
 const themeToggle = document.getElementById("theme-toggle");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const themeMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
+const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 let userSelectedTheme = false;
 
 try {
