@@ -121,3 +121,11 @@
 ### III. Phạm vi
 - Các trang nội dung riêng vẫn được giữ để truy cập trực tiếp, nhưng không còn thanh điều hướng hoặc footer lặp.
 - Không thay đổi runtime component, manifest, catalog, schema hay dependency.
+
+## 2026-11-29 — Chuyển trang chủ sang dạng slide
+
+- Chia nội dung thành sáu không gian trình bày riêng: mở đầu, tổng quan, kiến trúc, mã nguồn, phát triển và hiện tại.
+- Mỗi phần có chiều cao tối thiểu theo màn hình; thanh đầu trang sticky, có liên kết đến từng phần và tự đổi trạng thái khi cuộn.
+- Rút ngắn câu chữ, bỏ các khẩu hiệu và nhãn mang tính trang trí.
+- Giữ nút đổi sáng/tối, hiệu ứng ánh sáng và hỗ trợ giảm chuyển động.
+
