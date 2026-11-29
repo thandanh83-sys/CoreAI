@@ -84,6 +84,11 @@ menuToggle?.addEventListener("click", event => {
   else closeMenu();
 });
 menuOverlay?.addEventListener("click", () => closeMenu());
+document.addEventListener("click", event => {
+  if (dropdownMenu?.hidden) return;
+  if (dropdownMenu?.contains(event.target) || menuToggle?.contains(event.target)) return;
+  closeMenu();
+});
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeMenu();
 });
