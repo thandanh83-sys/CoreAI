@@ -854,11 +854,12 @@
       "name": "Reviewed-Playbook Host Agent",
       "version": "0.1.0",
       "category": "agent_systems",
-      "description": "Composes approved playbook planning, host-injected handlers, mandatory read/write capability policies, authorization preflight and bounded local DAG execution; write capabilities require trusted approval.",
+      "description": "Composes approved playbook planning, host-injected handlers, mandatory read/write capability policies, authorization preflight and bounded local DAG execution; optionally records scoped execution metadata through an injected ExperienceArchive.",
       "enabled": true,
       "entrypoint": "index.js",
       "export": "HostAgent",
       "capabilities": [
+        "archive-execution-metadata-with-injected-store",
         "authorize-task-capabilities-before-execution",
         "coordinate-reviewed-task-playbooks",
         "execute-bounded-local-task-dags",
@@ -883,6 +884,7 @@
         "host-injected-handlers",
         "local-execution-only",
         "no-autonomous-planning",
+        "optional-experience-archive",
         "provider-independent",
         "write-approval-required"
       ],
@@ -894,7 +896,10 @@
       "status": "EXPERIMENTAL",
       "manifest_path": "library/agent_systems/host_agent/component.json",
       "component_path": "library/agent_systems/host_agent",
-      "entrypoint_path": "library/agent_systems/host_agent/index.js"
+      "entrypoint_path": "library/agent_systems/host_agent/index.js",
+      "optional_dependencies": [
+        "experience-archive"
+      ]
     },
     {
       "schema_version": 1,
