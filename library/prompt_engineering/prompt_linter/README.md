@@ -56,7 +56,7 @@ score = calculate_final_score(scores, criteria["main"], criteria["tech"])
 | API-backed orchestration in `main.py` | Not imported or activated |
 | FastAPI/admin UI/database integration | Not imported or activated |
 
-Imports inside this package are relative and remain within this package. The source snapshot under `sources/Prompt/` is preserved separately for provenance.
+Imports inside this package are relative and remain within this package. The source snapshot under `sources/prompt-quality-evaluation/` is preserved separately for provenance.
 
 ## Tests
 

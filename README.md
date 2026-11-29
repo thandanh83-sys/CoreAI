@@ -73,6 +73,7 @@ GitHub Actions kiểm tra JavaScript, Python bridge, Prompt Linter và tính nh�
 ## Nhật ký và tài liệu
 
 - [AI Development Log](docs/AI_DEVELOPMENT_LOG.md)
+- [Repository Audit](docs/COREAI_REPOSITORY_AUDIT.md)
 - [Architecture Overview](docs/COREAI_OVERVIEW.md)
 - [Import Status](docs/IMPORT_STATUS.md)
 - [Adding Components](docs/ADDING_COMPONENTS.md)

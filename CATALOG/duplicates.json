@@ -126,6 +126,21 @@
         "agent-pipeline-orchestrator": "Routes to registered specialist agents and runs sequential or independent stages."
       },
       "recommendation": "Keep these as distinct layers; connect them through normalized work-item and plan contracts rather than merging them."
+    },
+    {
+      "id": "state-scoring-and-agent-facade",
+      "relationship": "COMPOSED_REASONING_PRIMITIVES_NOT_DUPLICATES",
+      "components": [
+        "utility-engine",
+        "state-assessment-engine",
+        "needs-driven-utility-agent"
+      ],
+      "boundaries": {
+        "utility-engine": "Ranks configured actions and applies bounded metric decay, metric effects and elapsed-time caps; it provides reusable calculations, not an agent registry contract.",
+        "state-assessment-engine": "Normalizes configured numeric metrics, applies weights and maps the aggregate score to configured bands; it evaluates a state snapshot rather than selecting an action.",
+        "needs-driven-utility-agent": "Thin registry-facing facade that composes UtilityEngine and StateAssessmentEngine for needs ranking, next-action selection, state updates and assessment."
+      },
+      "recommendation": "Keep the two reasoning primitives as independently testable functions and keep the agent as a thin facade. Share only a future proven-common numeric validation helper; do not merge state scoring with action ranking."
     }
   ],
   "cleanup_actions": [

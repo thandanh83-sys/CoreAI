@@ -269,3 +269,38 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Reviewed recent failed CI history: run `46225243759` failed one JavaScript fixture test in WorkItemDispatchPlanner while its Python job passed. Commit `326d53f433b90b8c9c4f460e354f1aedafc74185` corrected the blocked-work-item fixture labels; its follow-up run `46225286900` passed. The pre-change main-head run `46226385057` also passed both jobs.
 - Local-only files that have never been pushed remain outside GitHub's view; this remote audit cannot inspect a developer machine's working tree. No claim is made that unpushed local changes were recovered.
 - GitHub Actions run [46227467925](https://github.com/thandanh83-sys/CoreAI/actions/runs/46227467925) for commit `a7d37044d8dff02ee3a2d3e3b0452314b4b11f39` completed successfully: JavaScript suite, expanded agent subsystem package tests, generated catalog verification, platform config/schema checks and Python Prompt Linter tests all passed.
+
+
+## 2026-11-29 — Verified CoreAI audit and source-path cleanup
+
+### Remote baseline
+
+- Audited remote `main` at `48399e93e0576bc698aeac4e880de2e3f7aa541f`; recursive tree contains 547 tracked files and 225 directories, with no truncation.
+- `library/` contains 203 tracked files and `sources/` contains 300.
+- Active inventory: 47 enabled component manifests (20 modules, 21 systems, 5 agents and 1 adapter); 5 active agent manifests.
+- `CATALOG/modules.json` has 55 research/history records, not active runtime components.
+- Current baseline GitHub Actions run [46227503323](https://github.com/thandanh83-sys/CoreAI/actions/runs/46227503323) completed successfully.
+
+### Verified cleanup and source findings
+
+- Confirmed all 11 source folders use functional kebab-case capability names; original repository identity, URL, commit and license status remain in `CATALOG/repositories.json`.
+- Corrected the remaining stale reference in `library/prompt_engineering/prompt_linter/README.md` from `sources/Prompt/` to `sources/prompt-quality-evaluation/`.
+- No live stale folders were found for the old upstream-style names `sources/van_hien/`, `sources/Dungeon/`, `sources/Plants-vs.-Zombies/` or `sources/google-langextract/`. Historical log entries describing past folder moves were left intact.
+- Confirmed the current source audit and provenance index cover six OpenAI upstream trees (8,544 unique tracked blobs) while the local snapshots are selective (36 files), not full mirrors.
+
+### Consolidation decision
+
+- Rechecked boundaries across dispatch/orchestration, messaging, prompt evaluation, game QA, knowledge storage/retrieval, memory and state/utility functions.
+- No exact duplicate active implementation was established. Added explicit boundaries for `UtilityEngine`, `StateAssessmentEngine` and `NeedsDrivenUtilityAgent` to `CATALOG/duplicates.json`; the agent already composes the two reusable calculation modules.
+- Kept provider-specific SDKs, model serving, TTS demo UI and tracker/workspace daemons outside the provider-neutral runtime until their contracts, isolation and tests are in place.
+- No extra upstream implementation was bulk-copied. Legacy source licenses that remain unverified are still marked as such.
+
+### Scope and limitations
+
+- GitHub can show the committed remote tree but cannot inspect the local working tree, staging area or unpushed files. No claim is made that local uncommitted changes were recovered.
+- The upstream indexes provide full path/blob metadata for the pinned trees; this is not a line-by-line correctness/security review of all upstream code.
+- Validation for this new audit commit is tracked by its own GitHub Actions run and will be recorded only after that run completes.
+
+### Audit document
+
+- Added `docs/COREAI_REPOSITORY_AUDIT.md` with the full verified inventory, source reuse map, licensing boundaries, consolidation decisions, CI baseline and audit limitations.
