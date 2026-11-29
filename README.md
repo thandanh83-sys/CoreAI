@@ -189,3 +189,11 @@ Five additional upstream repositories were reviewed and indexed. Their exact sou
 - [Google Research tree inventory parts](sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_01.json)–[PART_08](sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_08.json)
 
 The five pinned repositories now have complete, non-truncated recursive Git tree inventories: 27,074 entries and 1,343,742,606 upstream blob bytes represented by metadata. No source payloads were copied into runtime. Google Research requires project-level selection. SafariBooks includes a WTFPL-2.0 license for its repository code, but this does not grant rights to publisher book content; its unmaintained SSO-cookie book downloader is not imported. See the review for license and privacy boundaries.
+
+
+## Android source research archive
+
+- [Android Platform Source Review](docs/ANDROID_PLATFORM_SOURCE_REVIEW.md): review of four Android repositories, licenses, exact commits, architecture notes and import boundaries.
+- [Source archive index](sources/README.md): two pinned GPL submodules and two metadata-only references.
+- Complete recursive Git-tree indexes and source pins: `sources/android-platforms/SOURCE_IMPORT.json` and `sources/android-platforms/research-source-indexes/`.
+- The Android source repositories remain reference-only; they do not change the 56 enabled components or five agent manifests.

@@ -52,3 +52,13 @@
 	path = sources/apple-platforms/duckduckgo-ios
 	url = https://github.com/duckduckgo/iOS.git
 	branch = main
+
+[submodule "sources/android-platforms/owncloud-android"]
+	path = sources/android-platforms/owncloud-android
+	url = https://github.com/owncloud/android.git
+	branch = master
+
+[submodule "sources/android-platforms/bitwarden-android"]
+	path = sources/android-platforms/bitwarden-android
+	url = https://github.com/bitwarden/android.git
+	branch = main

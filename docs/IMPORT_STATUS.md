@@ -151,3 +151,17 @@ Combined current-tree inventory: 13251 entries, 10812 blobs, 423,669,986 tracked
 - DuckDuckGo declares Apache-2.0, includes `NOTICE`, and is archived. Its README says active development moved to [duckduckgo/apple-browsers](https://github.com/duckduckgo/apple-browsers). Its nested privacy-reference-tests submodule is preserved recursively.
 
 No iOS application is built, signed, run or activated as a CoreAI component by this import. Apple build dependencies, signing identities, Firebase credentials, App Store assets and external package artifacts are not installed or copied. See [Apple Platform Source Review](APPLE_PLATFORM_SOURCE_REVIEW.md).
+
+
+## Android platform source repositories — reviewed 2026-11-29
+
+| Upstream | Pin | Recursive inventory | License / status |
+|---|---|---:|---|
+| [open-android/Android](https://github.com/open-android/Android) | `1e785fb7e2c4b6c0b8ce996b74f7c5a3b9bd1572` | 1 entry / 1 blob | No LICENSE found; metadata-only; redistribution rights unverified |
+| [hmkcode/Android](https://github.com/hmkcode/Android) | `a301aa4b1b6b684978f15e7528507ac350aea3f2` | 797 entries / 412 blobs | No LICENSE found; metadata-only; redistribution rights unverified |
+| [owncloud/android](https://github.com/owncloud/android) | `268c1284e0be4417a4adf01ca4a7785df7e75287` | 2,889 entries / 2,146 blobs | GPL-2.0; pinned submodule, reference-only |
+| [bitwarden/android](https://github.com/bitwarden/android) | `2461e3bc9b0f77778ff963bb011d83e59aff8f31` | 4,608 entries / 3,180 blobs | GPL-3.0; pinned submodule, reference-only |
+
+Combined complete recursive inventory: **8,295 entries, 5,739 blobs, 2,556 directories and 76,372,543 tracked blob bytes**. All four GitHub tree responses were non-truncated. Full path/mode/type/SHA/size metadata is stored in `sources/android-platforms/research-source-indexes/`.
+
+The two repositories without a verified license were not copied and are not submodules. ownCloud and Bitwarden remain separate GPL submodules pinned to exact commits; their source is not loaded by the component registry. No Android dependencies, credentials, signing data, app builds or runtime components were added. See [Android Platform Source Review](ANDROID_PLATFORM_SOURCE_REVIEW.md).

@@ -794,3 +794,44 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Root cause: the existing validator incorrectly required the entire root `.gitmodules` file to contain exactly eight entries, rather than requiring exactly eight entries in the DeepSeek namespace. The repository now legitimately has additional independently pinned Apple-platform submodules.
 - Updated `scripts/validate-deepseek-submodules.py` to count and validate only `sources/deepseek/*` entries. Its DeepSeek manifest, URL, branch, pinned commit, gitlink and model-weight checks remain unchanged.
 - This is a validation-scope correction, not a relaxation of DeepSeek pin integrity. CI must be rerun against the follow-up commit.
+
+
+## 2026-11-29 — Android source repositories
+
+### Verified CoreAI baseline
+- Re-fetched `thandanh83-sys/CoreAI` immediately before editing: `main` at `2710f57fce8dc2ba3408faa42aea6d3098479a29` (tree `7263115a2531cf136cb3aaa8f518a7f4ad579fad`).
+- Rechecked the existing source archive policy, `.gitmodules`, `sources/README.md`, `docs/IMPORT_STATUS.md`, `CATALOG/repositories.json`, root README and CI workflow.
+- Preserved the distinction between reference sources and enabled `library/` components. No existing source groups or runtime manifests were replaced.
+
+### Upstream pins and complete recursive inventories
+
+| Repository | Branch | Commit | Tree SHA | Entries | Blobs | Tracked blob bytes |
+|---|---|---|---|---:|---:|---:|
+| [open-android/Android](https://github.com/open-android/Android) | `master` | `1e785fb7e2c4b6c0b8ce996b74f7c5a3b9bd1572` | `3d88ce3dffc8652868a7d927a50178c0788710a2` | 1 | 1 | 19,040 |
+| [hmkcode/Android](https://github.com/hmkcode/Android) | `master` | `a301aa4b1b6b684978f15e7528507ac350aea3f2` | `d3c46e4111fabc40c24204d172833fa9a4447516` | 797 | 412 | 3,240,103 |
+| [owncloud/android](https://github.com/owncloud/android) | `master` | `268c1284e0be4417a4adf01ca4a7785df7e75287` | `a6d571d4347574dff6e6d76f1193a5de69e742d5` | 2889 | 2146 | 33,179,261 |
+| [bitwarden/android](https://github.com/bitwarden/android) | `main` | `2461e3bc9b0f77778ff963bb011d83e59aff8f31` | `72c1bbfbd33e6505a6e01790365abb4eb25f6462` | 4608 | 3180 | 39,934,139 |
+
+- Combined: **8,295 entries, 5,739 blobs, 2,556 directories and 76,372,543 tracked blob bytes**.
+- All four recursive GitHub tree responses returned `truncated: false`. Per-entry paths, modes, object types, SHAs and blob sizes are recorded in `sources/android-platforms/research-source-indexes/`.
+- open-android is a single-file resource catalog. Its README points to separate Android1/Android2/Android3 repositories; those were not in the requested source list and were not imported.
+- hmkcode contains example projects for HTTP, JSON, SQLite, RecyclerView, Camera, connectivity/location, UI and navigation.
+
+### License decisions and import boundaries
+- `open-android/Android`: no LICENSE file or GitHub license declaration found; metadata/index only.
+- `hmkcode/Android`: no LICENSE file or GitHub license declaration found; metadata/index only. No source code copied or redistributed.
+- `owncloud/android`: GPL-2.0 verified from `LICENSE.txt` and README; pinned submodule at `268c1284e0be4417a4adf01ca4a7785df7e75287`.
+- `bitwarden/android`: GPL-3.0 verified from `LICENSE.txt` and GitHub metadata; pinned submodule at `2461e3bc9b0f77778ff963bb011d83e59aff8f31`.
+- The two GPL projects remain independent gitlinks under `sources/android-platforms/`; upstream license files and notices remain in their original submodule trees.
+- Added source manifest and complete recursive tree indexes, source review, source archive/import-status documentation, repository catalog records, root README links and a dedicated submodule/index validator.
+- No source was activated in CoreAI runtime. No Android dependencies, APKs, credentials, GitHub PATs, signing identities, Firebase configuration, hosted release artifacts or account data were copied. No Android build or emulator test is claimed.
+
+### Architecture notes
+- ownCloud: Kotlin Android client with app/data/domain and supporting modules; file access, sync/share, Spaces, galleries and biometric/passcode controls.
+- Bitwarden: multi-module Android architecture, data sources/managers/repositories, MVVM/ViewModels, Jetpack Compose UI/state/navigation, Authenticator application, dependency/test tooling and explicit security reporting policy.
+- Both remain reference material only; no code was promoted into `library/` and no component/agent inventory changed.
+
+### Validation boundary
+- Added `scripts/validate-android-source-import.py` and wired it into the Python CI job. It checks source manifest/index consistency, `.gitmodules` declarations and exact committed mode-160000 gitlink SHAs.
+- CI must be checked on the resulting commit; no CI success is claimed before the workflow completes.
+- This pass is metadata/README/license and recursive tree review, not a line-by-line source audit, Android build, emulator test or security assessment.

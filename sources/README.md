@@ -92,3 +92,17 @@ Three requested iOS repositories are preserved as full-source Git submodules und
 Combined pinned tree: **13,251 entries, 10,812 blobs, 2,438 directories, 423,669,986 tracked blob bytes**. These counts describe the current Git trees, not complete Git histories, external package dependencies or release artifacts.
 
 Initialize the complete upstream working trees with `git submodule update --init --recursive`. See [Apple Platform Source Review](../docs/APPLE_PLATFORM_SOURCE_REVIEW.md) and `apple-platforms/SOURCE_IMPORT.json` for exact tree hashes, index files, license notes, archived status and limitations. Home Assistant's upstream AI policy prohibits autonomous contributions; its source is read-only research material. DuckDuckGo's archived repository points to `duckduckgo/apple-browsers` as its successor; the requested archived repository was retained rather than silently replaced.
+
+
+## Android platform repositories — reviewed 2026-11-29
+
+| Upstream | Source path | Pin / inventory | License | Decision |
+|---|---|---|---|---|
+| [open-android/Android](https://github.com/open-android/Android) | `research-source-indexes/OPEN_ANDROID_ANDROID_TREE_INDEX.json` | `master` / `1e785fb7e2c4`; 1 entry | No license found; rights unverified | Metadata-only |
+| [hmkcode/Android](https://github.com/hmkcode/Android) | `research-source-indexes/HMKCODE_ANDROID_TREE_INDEX.json` | `master` / `a301aa4b1b6b`; 797 entries | No license found; rights unverified | Metadata-only |
+| [owncloud/android](https://github.com/owncloud/android) | `owncloud-android/` | `master` / `268c1284e0be`; 2,889 entries | GPL-2.0 | Pinned submodule; reference-only |
+| [bitwarden/android](https://github.com/bitwarden/android) | `bitwarden-android/` | `main` / `2461e3bc9b0f`; 4,608 entries | GPL-3.0 | Pinned submodule; reference-only |
+
+Combined complete upstream tree: **8,295 entries, 5,739 blobs and 76,372,543 tracked blob bytes**. The two unlicensed repositories are not copied or added as submodules. The two GPL repositories remain separate pinned submodules; no source is activated by CoreAI.
+
+See [Android Platform Source Review](../docs/ANDROID_PLATFORM_SOURCE_REVIEW.md) and `android-platforms/SOURCE_IMPORT.json` for provenance, exact tree identities, index files and limitations. Run `git submodule update --init --recursive` to materialize the two pinned submodules.
