@@ -46,7 +46,7 @@ body::after {
   background-position: 58% top;
   background-size: auto 100vh;
   content: "";
-  opacity: .16;
+  opacity: .18;
   filter: saturate(.62) contrast(.86) brightness(1.08);
   mix-blend-mode: soft-light;
   pointer-events: none;
@@ -115,8 +115,8 @@ img, svg { display: block; max-width: 100%; }
 @media (max-width: 790px) {
   body::after {
     background-position: center top;
-    background-size: auto 78vh;
-    opacity: .13;
+    background-size: auto 88vh;
+    opacity: .15;
     filter: saturate(.56) contrast(.82) brightness(1.12);
   }
 }
@@ -124,8 +124,8 @@ img, svg { display: block; max-width: 100%; }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   body::after {
-    background-size: auto 70vh;
-    opacity: .11;
+    background-size: auto 96vh;
+    opacity: .13;
   }
 }
 
