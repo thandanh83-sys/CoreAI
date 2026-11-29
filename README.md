@@ -2,7 +2,7 @@
 
 # OpenMind
 
-<p align="center"><em>Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></p>
+<p align="center"><u><em>Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></u></p>
 
 <p align="center">
   <a href="https://thandanh83-sys.github.io/OpenMind/"><strong>MỞ WEBSITE</strong></a>
@@ -71,7 +71,7 @@ Repository là website tĩnh, không cần cài framework để xem giao diện:
 python -m http.server 8000
 ```
 
-Mở `http://localhost:8000`. Dùng web server tĩnh thay vì mở trực tiếp bằng `file:// để các đường dẫn asset hoạt động nhất quán.
+Mở `http://localhost:8000`. Dùng web server tĩnh thay vì mở trực tiếp bằng `file://` để các đường dẫn asset hoạt động nhất quán.
 
 ## Kiểm tra dự án
 
