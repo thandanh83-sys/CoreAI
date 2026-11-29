@@ -153,3 +153,13 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - No platform gateway, iOS/Android adapter, provider router, vector database, distributed store, multimodal extractor or approval service was created or represented as active in this documentation change.
 - Existing runtime inventory remains 43 enabled components and 5 agent manifests. The 21-role platform roadmap is not included in those active counts.
 - The request schema/config/catalog and documentation do not add runtime components; activation requires implementation and tests.
+
+
+### CI validation after the platform foundation
+
+- Main commit containing the platform docs/contracts: `4f52b9635fad2da5c3d1d65f8c01778c9a1c07f1`.
+- CI run [46223627531](https://github.com/thandanh83-sys/CoreAI/actions/runs/46223627531) completed successfully.
+- JavaScript tests passed; generated component catalogs remained unchanged; Python Prompt Linter tests passed.
+- New CI step `Validate platform example config and contracts` passed. It parsed the INI with Python `configparser`, resolved the request schema/taxonomy paths, checked six groups and 21 unique roadmap roles, checked all four taxonomy dimensions, and confirmed safe defaults (discovery/autonomous mode off and external writes requiring approval).
+- Final inventory at this stage: 492 tracked files, 43 enabled component manifests and 5 active agent manifests. The 21 platform roles remain roadmap entries, not active runtime agents.
+- The platform foundation change adds schemas, catalog, documentation and config validation only; it does not activate the future gateway, providers, mobile adapters, distributed store or unimplemented agents.
