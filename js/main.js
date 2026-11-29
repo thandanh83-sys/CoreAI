@@ -39,7 +39,7 @@ function applyTheme(theme, persist = false) {
   }
 }
 applyTheme(root.dataset.theme || "light");
-themeToggle?.addEventListener("click", () => applyTheme(root.dataset.theme !== "dark", true));
+themeToggle?.addEventListener("click", () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
 if (themeMedia?.addEventListener) {
   themeMedia.addEventListener("change", event => {
     if (!userSelectedTheme) applyTheme(event.matches ? "dark" : "light");
