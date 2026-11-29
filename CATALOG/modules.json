@@ -1909,7 +1909,7 @@
         "Node.js standard library"
       ],
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
-      "reuse_notes": "Adapts the independent-check and failure-isolation pattern from the source audit suite. No app globals, network, filesystem, DOM, or autonomous behavior."
+      "reuse_notes": "Adapts independent-check and failure-isolation patterns from source audit.js. Runs caller-injected checks sequentially; cancellation skips not-yet-started checks, while active checks must observe the passed signal. No app globals, network, filesystem, DOM, or autonomous behavior."
     }
   ],
   "global_notes": [
