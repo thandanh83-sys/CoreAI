@@ -2,7 +2,7 @@
 
 - Upstream repository: https://github.com/google/langextract
 - Pinned commit: `ec15331e72093e5ae7c9fa40c7b508ef2666b824`
-- Upstream tree SHA: `ec15331e72093e5ae7c9fa40c7b508ef2666b824`
+- Upstream tree SHA: `cdadbbc2c6523c7fda96b3605c193af7d7b838b3`
 - Original Git tree entries: 182
 - Original Git blobs: 157
 - Text files preserved at their original relative paths: 151
