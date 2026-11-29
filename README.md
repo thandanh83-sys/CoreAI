@@ -184,5 +184,8 @@ Five additional upstream repositories were reviewed and indexed. Their exact sou
 
 - [Google OSINT and Research Source Review](docs/GOOGLE_OSINT_SOURCE_REVIEW.md)
 - [Pinned source metadata index](sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json)
+- [Complete recursive tree-index manifest](sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_TREE_INDEX.json)
+- [Small-repository tree index](sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json)
+- [Google Research tree inventory parts](sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_01.json)–[PART_08](sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_08.json)
 
-This pass adds provenance metadata only: no query corpus, person-targeting workflow, book downloader, Google Research code or dependencies were copied into the runtime. Google Research is approximately 1.16 GiB upstream and requires project-level selection. SafariBooks was excluded because no LICENSE file was found and its documented purpose is downloading subscription books. See the review for license and privacy boundaries.
+The five pinned repositories now have complete, non-truncated recursive Git tree inventories: 27,074 entries and 1,343,742,606 upstream blob bytes represented by metadata. No source payloads were copied into runtime. Google Research requires project-level selection. SafariBooks includes a WTFPL-2.0 license for its repository code, but this does not grant rights to publisher book content; its unmaintained SSO-cookie book downloader is not imported. See the review for license and privacy boundaries.
