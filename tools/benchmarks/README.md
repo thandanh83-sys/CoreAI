@@ -1,15 +1,21 @@
 # CoreAI Benchmarks
+### Đo lường để hiểu tiến bộ, không phải để hợp thức hóa lời hứa.
 
-## Scope
+## Phạm vi
 
-This directory contains deterministic benchmark contracts for CoreAI's governance, memory, Skill Forge and Host Agent foundations. It is not a benchmark execution service by itself.
+Thư mục này chứa các benchmark contract xác định cho nền tảng governance, memory, Skill Forge và Host Agent. Nó **không phải một dịch vụ thực thi benchmark độc lập**.
 
-- `foundation-regression-suite.json` lists stable benchmark IDs, descriptions, metric types and minimum pass scores.
-- `scripts/validate-benchmarks.py` checks the benchmark registry format and safety policy fields.
-- JavaScript component tests remain the executable contract tests. An external benchmark runner may collect reports and pass them to EvolutionEngine.
+- `foundation-regression-suite.json` lưu ID, mô tả, metric và ngưỡng đạt tối thiểu.
+- `scripts/validate-benchmarks.py` kiểm tra cấu trúc registry và các trường policy.
+- JavaScript component tests vẫn là hợp đồng kiểm thử thực thi.
+- Một benchmark runner bên ngoài có thể thu thập report và chuyển kết quả cho EvolutionEngine.
 
-## Safety boundary
+## Ranh giới an toàn
 
-EvolutionEngine accepts a host-injected benchmark runner. The host must execute candidate code in a separately reviewed sandbox/worktree with network and filesystem policy. This repository component does not spawn processes, create temporary workspaces, modify Git refs, generate code or merge pull requests.
+EvolutionEngine nhận benchmark runner do host inject. Host phải chạy candidate trong sandbox/worktree riêng đã được review, với policy filesystem và network phù hợp.
 
-Every successful evaluation is only **eligible for human review**. It is not a permission to publish or deploy.
+Các component trong repo không tự spawn process, tạo workspace tạm, sửa Git ref, sinh code hay merge pull request.
+
+Một candidate không suy giảm chỉ được đánh dấu **đủ điều kiện để con người xem xét**. Kết quả benchmark không phải giấy phép publish, deploy hay mở rộng quyền.
+
+*Con số có thể đo một lát cắt của năng lực; nó không thể thay con người chịu trách nhiệm cho toàn bộ hệ thống.*

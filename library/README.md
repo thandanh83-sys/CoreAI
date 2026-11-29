@@ -1,95 +1,62 @@
 # CoreAI Library
+### Nơi ý tưởng phải đi qua hợp đồng trước khi trở thành năng lực.
 
-Thư viện phân loại theo nhiệm vụ kỹ thuật, hỗ trợ component theo manifest và nhiều runtime.
+`library/` là phần lõi có thể được registry nhận diện của CoreAI. Mỗi component ở đây cần có danh tính, phạm vi trách nhiệm và cách kiểm tra rõ ràng. Đây là nơi mã được chuyển hóa từ nghiên cứu thành cấu phần có thể tái sử dụng — không phải nơi chứa mọi thứ từng được tìm thấy.
 
-## Manifest-driven registry
+## Cách thư viện vận hành
 
-Mỗi thành phần mới được đặt trong nhóm chức năng phù hợp và tự mô tả bằng `component.json`. Registry quét đệ quy `library/`, chỉ nạp manifest có `enabled: true`.
+Registry đọc manifest `component.json` trong cây `library/` và chỉ nạp những mục được bật. Việc thêm component không đòi hỏi một danh sách import trung tâm mới.
 
-- Generic registry: `core_systems/component_registry.js`
-- Agent facade: `agent_systems/registry.js`
-- Schema: `component.schema.json`
-- Hướng dẫn: `../docs/ADDING_COMPONENTS.md`
+- Registry tổng quát: `core_systems/component_registry.js`
+- Agent registry: `agent_systems/registry.js`
+- Manifest contract: `component.schema.json`
+- Hướng dẫn: [Adding Components](../docs/ADDING_COMPONENTS.md)
 
-Không cần sửa danh sách import/agent trung tâm để thêm component. Agent phải có `agentInfo.key`, `agentInfo.capabilities` trỏ đến method thực và manifest `agent_key` khớp key.
+Một component được phát hiện không mặc nhiên là production-ready. Trạng thái phải được đánh giá qua mã nguồn, hợp đồng, test, dependency và CI.
 
-## Components adapted from van_hien
+## Các miền năng lực
 
-- `input_processing/text_preprocessor/`: Vietnamese normalization, abbreviation expansion, stopword handling and optional vocabulary correction.
-- `input_processing/intent_classifier/`: configurable rule-based intent/language signal matching.
-- `input_processing/entity_extractor/`: longest local name and alias matching.
-- `knowledge_systems/local_text_search/`: exact field weighting, inverted index and TF-IDF; no embeddings.
-- `knowledge_systems/knowledge_graph/`: local entity/relation graph and bounded traversal.
-- `memory_systems/conversation_context_memory/`: ephemeral entity/intent context; no raw query/answer persistence.
-- `memory_systems/experience_archive/`: bounded, scope-filtered execution metadata, step traces and evaluation labels; rejects raw input/output content and free-form errors.
-- `core_systems/request_response_bus/`: transport-injected event and correlation-ID request/response layer, complementary to Event Bus.
-- `core_systems/diagnostic_runner/`: caller-injected sequential health checks with structured reports, cancellation and critical-check handling.
-- `output_processing/response_normalizer/`: plain result envelope normalization without DOM.
-- `validation_and_safety/evidence_tone_validator/`: configured literal quote/tone/specificity checks with Markdown quote extraction and actionable suggestions; not a general hallucination detector.
-- `validation_and_safety/dataset_integrity_validator/`: read-only index/detail consistency checks.
-- `specialized_ai/vietnamese_poetry_surface_analyzer/`: written tone-mark and line-context heuristics, not semantic or rhyme analysis.
-- `conversation_systems/contemplative_question_engine/`: bounded prompt/template question selection.
-- `agent_systems/agent_pipeline_orchestrator/`: registry-injected sequential/parallel dispatch; no hardcoded agent list.
-- `agent_systems/local_knowledge_agent/`: read-only deterministic search, graph retrieval and metadata comparison.
-- `agent_systems/task_playbook_planner/`: selects reviewed playbooks by explicit intent/capability, validates the DAG and returns a plan without executing it.
-- `agent_systems/host_agent/`: composes reviewed playbook selection, host-injected handlers, mandatory read/write policies and bounded DAG execution; write actions require trusted approval. Optional ScopeRouter/SafetyInvariantChecker preflight and AuditLogger append decisions before execution; optional ExperienceArchive records scoped run metadata without raw input/output content.
-- `validation_and_safety/platform_request_validator/`: validates the shared cross-platform request envelope and binds its declared actor to an externally authenticated principal.
+| Miền | Trách nhiệm |
+|---|---|
+| `input_processing/` | Chuẩn hóa, phân đoạn, nhận diện intent và thực thể |
+| `knowledge_systems/` | Registry JSON, cache, lexical search và graph quan hệ |
+| `memory_systems/` | Context, task memory, state persistence và experience archive |
+| `reasoning_and_decision/` | Đánh giá mục tiêu, metric và lựa chọn theo luật |
+| `agent_systems/` | Agent facade, planner, dispatch và workflow |
+| `conversation_systems/` | Luật hội thoại và câu hỏi có cấu trúc |
+| `prompt_engineering/` | Hợp đồng prompt, lint và đánh giá có cấu trúc |
+| `validation_and_safety/` | Kiểm định dữ liệu, bằng chứng và ranh giới an toàn |
+| `core_systems/` | Lifecycle, event, messaging, diagnostics và runtime bridge |
+| `governance/` | Scope, safety preflight và audit metadata |
+| `evolution/` | So sánh benchmark và đề xuất cải tiến có kiểm duyệt |
+| `specialized_ai/` | Năng lực chuyên biệt theo miền |
+| `tools_and_automation/` | Scheduler và công cụ thực thi có hợp đồng |
+| `adapters/`, `data_and_model_adapters/` | Ranh giới kết nối do host cung cấp |
+| `templates/` | Khuôn khởi tạo component mới |
+| `experimental/`, `unclassified/` | Vùng thử nghiệm và phân loại tạm thời |
 
-## Existing provider-independent components
+## Những điều thư viện hiện không tự làm
 
-- Prompt Linter Core and Agent Contract Builder.
-- Utility Decision Engine, Metric State Assessment Engine and Needs-Driven Utility Agent.
-- Local Agent Runtime, Versioned State Store, Bounded Task Memory, Experience Archive, Unified Memory, JSON Content Registry and Cached JSON Data Hub.
-- Lifecycle State Machine, Condition Engine, Objective Evaluator, Spatial Grid Memory and Dialogue Rule Engine.
-- Event Bus, Game Content Validator, Game Content QA Agent, Game Content Role Catalog and Sequence Scheduler.
+- Không tự gọi API model hoặc tự quản lý credentials.
+- Không tự tải dependency hay thực thi mã trong `sources/`.
+- Không cung cấp sẵn một gateway đa nền tảng, distributed database hay vector-RAG service hoàn chỉnh.
+- Không biến các rule engine, lexical search hay deterministic planner thành LLM.
+- Không tự cấp quyền cho shell, network hoặc external write.
 
-## Evolution proposal components
+Các adapter và transport cần thiết phải được host tin cậy inject, kiểm soát và kiểm thử.
 
-- `evolution/skill_forge/`: mines repeated ordered capability sequences from completed, evaluator-approved ExperienceArchive records; emits non-executable proposals only and never writes to the active registry.
+## Từ ý tưởng đến component
 
-## Memory foundations
-
-- `memory_systems/unified_memory/`: scoped, source-backed fact ledger with append-only assertion/retraction/supersession events; exact-field queries and KnowledgeGraph projection, not vector search or model learning.
-
-## Governance components
-
-- `governance/scope_router/`: default-deny scope, principal, intent and capability rules; principal authentication remains external.
-- `governance/safety_invariant_checker/`: fail-closed action metadata preflight for denied capabilities, payload bounds, write approval and network hostname allowlists; not a sandbox/firewall.
-- `governance/audit_logger/`: append-only local metadata journal with a SHA-256 hash chain; not a digital signature or tamper-proof remote ledger.
-
-## Adapter and evolution foundations
-
-- `adapters/external_agent_adapter/`: read-only envelope adapter with injected transport and authorization; no direct networking or credentials.
-- `evolution/evolution_engine/`: compares benchmark reports from a host-injected runner and flags regressions; it cannot generate code, write to Git or merge.
-- `evolution/skill_forge/`: mines repeated evaluated capability sequences into non-executable human-review proposals.
-
-## Godot-native helper catalog
-
-The proposed Godot 4.2+ / GDScript helper inventory is documented in `../CATALOG/gdscript-support-modules.json`. It is a separate native runtime track, not a JavaScript component package. Its implementation plan and reuse policy are documented in `../docs/GDSCRIPT_MODULE_ARCHITECTURE.md`. Do not enable GDScript entries in the Node.js component registry.
-
-## Runtime and safety boundaries
-
-- Node.js currently imports local JavaScript/ESM. Python bridges must be explicitly reviewed and invoked; GDScript and browser-only modules remain reference-only unless a native runtime is deliberately added.
-- No concrete model-provider network adapter is enabled. ExternalAgentAdapter is a read-only protocol boundary with a host-injected transport, not a live provider or agent connection.
-- `sources/` is not scanned/executed by component registry.
-- `PlatformRequestValidator` does not provide authentication; the API/platform adapter must supply a trusted principal.
-- `TaskPlaybookPlanner` only selects curated plans; it is not an LLM planner or execution engine.
-- LocalTextSearch uses lexical retrieval (exact fields, inverted index, TF-IDF/token overlap), not vector embeddings.
-- Intent matching, poetry surface analysis and question templates are deterministic; they are not model-based autonomous reasoning.
-- ConversationContextMemory stores only entity IDs/intent/timestamps in a bounded RAM window.
-- Discovered does not mean READY; check component tests and the latest CI result.
-
-## Commands
+1. Xác định một trách nhiệm nhỏ, không chồng lấn với component hiện có.
+2. Kiểm tra [duplicate/overlap catalog](../CATALOG/duplicates.json) và dependency.
+3. Tạo manifest, entrypoint, contract và test.
+4. Ghi provenance nếu chuyển hóa từ nguồn ngoài.
+5. Chạy catalog build và toàn bộ test liên quan.
+6. Chỉ bật `enabled: true` sau khi review hoàn tất.
 
 ```bash
 npm --prefix library run catalog:build
 npm --prefix library test
-python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 ```
 
-
-## Shared internal helpers
-
-- `shared/runtime_types.js` provides the common `isRecord` and `isFiniteNumber` predicates used by reasoning components.
-- `shared/` contains implementation utilities, not registered runtime components; it has no `component.json` and is not counted as an active component or agent.
-- Add a shared helper only when behavior is identical and its contract can remain provider-independent. Keep domain-specific validation inside the owning component.
+*Thư viện tốt không phải thư viện có nhiều module nhất. Đó là thư viện mà mỗi module biết mình được phép làm gì — và biết cả điều mình không được phép làm.*
