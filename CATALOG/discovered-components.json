@@ -75,8 +75,8 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/master.js",
-        "sources/van_hien/js/ai/agents/index.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/master.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/index.js"
       ],
       "manifest_path": "library/agent_systems/agent_pipeline_orchestrator/component.json",
       "component_path": "library/agent_systems/agent_pipeline_orchestrator",
@@ -113,7 +113,7 @@
       "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py"
       ],
       "manifest_path": "library/memory_systems/bounded_task_memory/component.json",
       "component_path": "library/memory_systems/bounded_task_memory",
@@ -149,7 +149,7 @@
       "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py"
       ],
       "manifest_path": "library/knowledge_systems/cached_json_data_hub/component.json",
       "component_path": "library/knowledge_systems/cached_json_data_hub",
@@ -229,9 +229,9 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/contemplative-engine.js",
-        "sources/van_hien/js/ai/identity.js",
-        "sources/van_hien/data/manifests/index.json"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/contemplative-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/identity.js",
+        "sources/vietnamese-knowledge-and-retrieval/data/manifests/index.json"
       ],
       "manifest_path": "library/conversation_systems/contemplative_question_engine/component.json",
       "component_path": "library/conversation_systems/contemplative_question_engine",
@@ -272,8 +272,8 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/memory-engine.js",
-        "sources/van_hien/js/ai/input-ai.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/memory-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js"
       ],
       "manifest_path": "library/memory_systems/conversation_context_memory/component.json",
       "component_path": "library/memory_systems/conversation_context_memory",
@@ -315,8 +315,8 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/tools/validate_data.py",
-        "sources/van_hien/js/network/data-hub.js"
+        "sources/vietnamese-knowledge-and-retrieval/tools/validate_data.py",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
       ],
       "manifest_path": "library/validation_and_safety/dataset_integrity_validator/component.json",
       "component_path": "library/validation_and_safety/dataset_integrity_validator",
@@ -361,7 +361,7 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/audit.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/audit.js"
       ],
       "manifest_path": "library/core_systems/diagnostic_runner/component.json",
       "component_path": "library/core_systems/diagnostic_runner",
@@ -480,8 +480,8 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/nlp/entity-extractor.js",
-        "sources/van_hien/js/network/data-hub.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/entity-extractor.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
       ],
       "manifest_path": "library/input_processing/entity_extractor/component.json",
       "component_path": "library/input_processing/entity_extractor",
@@ -517,7 +517,7 @@
       "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
       "source_paths": [
-        "sources/Plants-vs.-Zombies/core/GameEvents.gd"
+        "sources/game-content-validation/core/GameEvents.gd"
       ],
       "manifest_path": "library/core_systems/event_bus/component.json",
       "component_path": "library/core_systems/event_bus",
@@ -559,8 +559,8 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/validators/insight-validator.js",
-        "sources/van_hien/js/ai/agents/goi-mo.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/validators/insight-validator.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/goi-mo.js"
       ],
       "manifest_path": "library/validation_and_safety/evidence_tone_validator/component.json",
       "component_path": "library/validation_and_safety/evidence_tone_validator",
@@ -685,8 +685,8 @@
       "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
-        "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py",
+        "sources/game-content-validation/tools/tests/test_game_ai_studio.py"
       ],
       "manifest_path": "library/agent_systems/game_content_qa_agent/component.json",
       "component_path": "library/agent_systems/game_content_qa_agent",
@@ -719,7 +719,7 @@
       "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py"
       ],
       "manifest_path": "library/specialized_ai/game_content_role_catalog/component.json",
       "component_path": "library/specialized_ai/game_content_role_catalog",
@@ -756,7 +756,7 @@
       "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py"
       ],
       "manifest_path": "library/specialized_ai/game_content_validator/component.json",
       "component_path": "library/specialized_ai/game_content_validator",
@@ -836,10 +836,10 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/input-ai.js",
-        "sources/van_hien/js/ai/nlp/intent-definitions.js",
-        "sources/van_hien/js/ai/nlp/language-signals.js",
-        "sources/van_hien/js/ai/smart-input-parser.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/intent-definitions.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/language-signals.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/smart-input-parser.js"
       ],
       "manifest_path": "library/input_processing/intent_classifier/component.json",
       "component_path": "library/input_processing/intent_classifier",
@@ -914,7 +914,7 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/network/data-hub.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
       ],
       "manifest_path": "library/knowledge_systems/knowledge_graph/component.json",
       "component_path": "library/knowledge_systems/knowledge_graph",
@@ -1023,10 +1023,10 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/agents/knowledge.js",
-        "sources/van_hien/js/ai/agents/literature.js",
-        "sources/van_hien/js/network/data-hub.js",
-        "sources/van_hien/js/search.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/literature.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/search.js"
       ],
       "manifest_path": "library/agent_systems/local_knowledge_agent/component.json",
       "component_path": "library/agent_systems/local_knowledge_agent",
@@ -1069,8 +1069,8 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/search.js",
-        "sources/van_hien/js/ai/math-utils.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/search.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js"
       ],
       "manifest_path": "library/knowledge_systems/local_text_search/component.json",
       "component_path": "library/knowledge_systems/local_text_search",
@@ -1354,7 +1354,7 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/network/bus.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/network/bus.js"
       ],
       "manifest_path": "library/core_systems/request_response_bus/component.json",
       "component_path": "library/core_systems/request_response_bus",
@@ -1394,8 +1394,8 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/master.js",
-        "sources/van_hien/js/ai/output-ai.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/master.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/output-ai.js"
       ],
       "manifest_path": "library/output_processing/response_normalizer/component.json",
       "component_path": "library/output_processing/response_normalizer",
@@ -1431,7 +1431,7 @@
       "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
       "source_paths": [
-        "sources/Plants-vs.-Zombies/core/WaveManager.gd"
+        "sources/game-content-validation/core/WaveManager.gd"
       ],
       "manifest_path": "library/tools_and_automation/sequence_scheduler/component.json",
       "component_path": "library/tools_and_automation/sequence_scheduler",
@@ -1555,8 +1555,8 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/nlp-tools.js",
-        "sources/van_hien/js/ai/math-utils.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp-tools.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js"
       ],
       "manifest_path": "library/input_processing/text_preprocessor/component.json",
       "component_path": "library/input_processing/text_preprocessor",
@@ -1667,8 +1667,8 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/literary-engine.js",
-        "sources/van_hien/js/ai/agents/analysis.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/literary-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/analysis.js"
       ],
       "manifest_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/component.json",
       "component_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer",
