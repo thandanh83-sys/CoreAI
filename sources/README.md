@@ -106,3 +106,21 @@ Initialize the complete upstream working trees with `git submodule update --init
 Combined complete upstream tree: **8,295 entries, 5,739 blobs and 76,372,543 tracked blob bytes**. The two unlicensed repositories are not copied or added as submodules. The two GPL repositories remain separate pinned submodules; no source is activated by CoreAI.
 
 See [Android Platform Source Review](../docs/ANDROID_PLATFORM_SOURCE_REVIEW.md) and `android-platforms/SOURCE_IMPORT.json` for provenance, exact tree identities, index files and limitations. Run `git submodule update --init --recursive` to materialize the two pinned submodules.
+
+
+## Claude Code ecosystem — reviewed 2026-11-29
+
+Four requested repositories were inspected with complete recursive Git tree indexes: **11,266 entries, 9,201 blobs, 2,065 directories, 7 symlinks and 120,264,933 tracked blob bytes**. Three licensed repositories are pinned as separate submodules; the official Anthropic repository is metadata-only because its `LICENSE.md` reserves all rights and refers to Anthropic Commercial Terms of Service.
+
+| Upstream | Branch / commit | Entries | Blobs | Tracked blob bytes | License / decision |
+|---|---|---:|---:|---:|---|
+| [anthropics/claude-code](https://github.com/anthropics/claude-code) | `main` / `759cfeab46a8` | 4,780 | 3,426 | 16,220,590 | LICENSE.md: all rights reserved; use subject to Anthropic Commercial Terms of Service; no open-source license identified.; metadata only |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | `main` / `ad682a38da4c` | 4,661 | 4,145 | 84,927,052 | Apache-2.0 root LICENSE; nested NOTICE/LICENSE files remain in the upstream tree.; pinned reference submodule |
+| [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) | `main` / `448c75bb5969` | 517 | 417 | 4,490,931 | MIT root LICENSE.; pinned reference submodule |
+| [Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) | `main` / `e0fdc169e6d0` | 1,308 | 1,213 | 14,626,360 | AGPL-3.0-only root LICENSE; independent project, README disclaims Anthropic affiliation.; pinned reference submodule |
+
+- [Claude Code ecosystem source review](../docs/CLAUDE_CODE_SOURCE_REVIEW.md)
+- [Source import manifest](claude-code/SOURCE_IMPORT.json)
+- Complete tree indexes: [official Claude Code](claude-code/research-source-indexes/ANTHROPICS_CLAUDE_CODE_TREE_INDEX.json), [Claude-Mem](claude-code/research-source-indexes/CLAUDE_MEM_TREE_INDEX.json), [Learn Claude Code](claude-code/research-source-indexes/LEARN_CLAUDE_CODE_TREE_INDEX.json), [Free Claude Code](claude-code/research-source-indexes/FREE_CLAUDE_CODE_TREE_INDEX.json).
+
+Initialize the three pinned source submodules with `git submodule update --init --recursive`. Claude-Mem is configured for shallow fetch because GitHub reports a repository size of 982,232 KiB; the indexed current tree is 84,927,052 tracked blob bytes. These source projects remain outside `library/` and are not runtime dependencies. Preserve upstream licenses/notices, review Claude-Mem's capture/telemetry/cloud-sync settings before separate evaluation, and recheck AGPL-3.0-only obligations before modifying or deploying Free Claude Code.

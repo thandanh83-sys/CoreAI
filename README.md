@@ -197,3 +197,8 @@ The five pinned repositories now have complete, non-truncated recursive Git tree
 - [Source archive index](sources/README.md): two pinned GPL submodules and two metadata-only references.
 - Complete recursive Git-tree indexes and source pins: `sources/android-platforms/SOURCE_IMPORT.json` and `sources/android-platforms/research-source-indexes/`.
 - The Android source repositories remain reference-only; they do not change the 56 enabled components or five agent manifests.
+
+
+## Claude Code ecosystem source archive
+
+Four Claude Code-related repositories were reviewed and indexed. Three licensed projects are pinned as separate source submodules; Anthropic's official repository is metadata-only because its checked `LICENSE.md` reserves all rights. See [Claude Code Source Review](docs/CLAUDE_CODE_SOURCE_REVIEW.md), [source manifest](sources/claude-code/SOURCE_IMPORT.json) and [complete tree indexes](sources/claude-code/research-source-indexes/). The combined current-tree inventory is 11,266 entries / 9,201 blobs / 120,264,933 tracked blob bytes. These sources remain reference-only and do not change the 56 enabled components or five agent manifests. Initialize the three submodules with `git submodule update --init --recursive`.

@@ -165,3 +165,21 @@ No iOS application is built, signed, run or activated as a CoreAI component by t
 Combined complete recursive inventory: **8,295 entries, 5,739 blobs, 2,556 directories and 76,372,543 tracked blob bytes**. All four GitHub tree responses were non-truncated. Full path/mode/type/SHA/size metadata is stored in `sources/android-platforms/research-source-indexes/`.
 
 The two repositories without a verified license were not copied and are not submodules. ownCloud and Bitwarden remain separate GPL submodules pinned to exact commits; their source is not loaded by the component registry. No Android dependencies, credentials, signing data, app builds or runtime components were added. See [Android Platform Source Review](ANDROID_PLATFORM_SOURCE_REVIEW.md).
+
+
+## Claude Code ecosystem source repositories — reviewed 2026-11-29
+
+| Upstream | Pin / tree | License | CoreAI handling |
+|---|---|---|---|
+| [anthropics/claude-code](https://github.com/anthropics/claude-code) | `759cfeab46a8404483fde849b642c5673c673d76` / `55fc5025d178b5e47f26cfbc5b7f7cea19b8bd7e`; 4,780 entries | `LICENSE.md`: all rights reserved; Anthropic Commercial Terms | Metadata and complete tree index only; no source mirror/submodule |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | `ad682a38da4cdbd2076451f595adc7db512a626c` / `95019920579cf3e40ced9d0ba15566ede0442b38`; 4,661 entries | Apache-2.0 root license; nested notices/licenses retained | Pinned shallow submodule; reference-only |
+| [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) | `448c75bb596917ad196cc1fb7558f459c5c50fdd` / `43afbdacd7ee2f2241fafc6c6f96f3c1e09b5617`; 517 entries | MIT | Pinned submodule; reference-only |
+| [Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) | `e0fdc169e6d07c2e9830572fe2b52950e4ad211e` / `9c1193b412d434858d6bcb0335ef7d225ca0eef2`; 1,308 entries | AGPL-3.0-only | Pinned submodule; reference-only |
+
+Combined pinned/indexed tree: **11,266 entries, 9,201 blobs, 2,065 directories, 7 symlinks and 120,264,933 tracked blob bytes**. These totals describe current upstream Git trees, not downloaded dependency/history sizes or CoreAI runtime code.
+
+- Full review: [Claude Code Source Review](CLAUDE_CODE_SOURCE_REVIEW.md).
+- Manifest and complete recursive path/mode/type/SHA/size indexes: `sources/claude-code/SOURCE_IMPORT.json` and `sources/claude-code/research-source-indexes/`.
+- Three open-source projects are separate pinned gitlinks; Anthropic's repository is metadata-only because the checked license reserves all rights. No package, credentials, API keys, OAuth tokens, cloud-sync settings or code was activated in CoreAI.
+- Claude-Mem's README documents local memory capture, default-on anonymous analytics, screenshot retention and optional cloud sync; inspect these controls before independent evaluation. Free Claude Code's README says provider terms apply; do not treat “free” as authorization to bypass provider access, authentication, quotas or terms.
+- Run `git submodule update --init --recursive` to initialize the three pinned submodules. Claude-Mem uses shallow fetch to limit transfer of upstream Git history.

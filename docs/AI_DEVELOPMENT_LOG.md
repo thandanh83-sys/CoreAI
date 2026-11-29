@@ -835,3 +835,38 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Added `scripts/validate-android-source-import.py` and wired it into the Python CI job. It checks source manifest/index consistency, `.gitmodules` declarations and exact committed mode-160000 gitlink SHAs.
 - CI must be checked on the resulting commit; no CI success is claimed before the workflow completes.
 - This pass is metadata/README/license and recursive tree review, not a line-by-line source audit, Android build, emulator test or security assessment.
+
+
+## 2026-11-29 — Claude Code ecosystem source repositories
+
+### Verified CoreAI baseline
+- Rechecked `thandanh83-sys/CoreAI` before this import; `main` was `a3b8cd99e02ed96560abf5895dc5acc42504cdc8`.
+- Rechecked repository policy, source README, import status, root README, `.gitmodules`, repository catalog and CI workflow. Existing component and agent inventories were left unchanged.
+- Source archive/validator commit: `0aea2dfc43857bf41ce1f991136891ea050b5751`. Corrected root-tree provenance commit: `47419c4dac9d676045337a5db9ef29c79572c114`.
+
+### Upstream commits and complete tree inventories
+
+| Repository | Branch | Commit SHA | Root tree SHA | Entries | Blobs | Directories | Tracked blob bytes |
+|---|---|---|---|---:|---:|---:|---:|
+| [anthropics/claude-code](https://github.com/anthropics/claude-code) | `main` | `759cfeab46a8404483fde849b642c5673c673d76` | `55fc5025d178b5e47f26cfbc5b7f7cea19b8bd7e` | 4780 | 3426 | 1354 | 16220590 |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | `main` | `ad682a38da4cdbd2076451f595adc7db512a626c` | `95019920579cf3e40ced9d0ba15566ede0442b38` | 4661 | 4145 | 516 | 84927052 |
+| [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) | `main` | `448c75bb596917ad196cc1fb7558f459c5c50fdd` | `43afbdacd7ee2f2241fafc6c6f96f3c1e09b5617` | 517 | 417 | 100 | 4490931 |
+| [Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) | `main` | `e0fdc169e6d07c2e9830572fe2b52950e4ad211e` | `9c1193b412d434858d6bcb0335ef7d225ca0eef2` | 1308 | 1213 | 95 | 14626360 |
+
+- Combined: **11,266 entries, 9,201 blobs, 2,065 directories, 7 symlinks and 120,264,933 tracked blob bytes**.
+- All four recursive trees returned `truncated: false`. Root tree SHAs were read from each upstream Git commit object and then checked against the corresponding recursive Git tree response. Commit SHA and root tree SHA are recorded separately.
+- Claude-Mem's current repository metadata reports a size of 982,232 KiB; its current tree index totals 84,927,052 blob bytes. The submodule has `shallow = true` to reduce historical data transfer.
+
+### License and import decisions
+- `anthropics/claude-code`: the checked `LICENSE.md` states all rights are reserved and refers to Anthropic Commercial Terms of Service. Added a complete recursive tree index and provenance metadata only; no code was mirrored and no submodule was added.
+- `thedotmack/claude-mem`: root Apache-2.0 license; pinned as an isolated shallow submodule. Nested `NOTICE`/`LICENSE` files remain in the upstream tree and need separate review before reuse. README describes persistent cross-session capture, local memory, default-on anonymous analytics, screenshot retention and optional cloud sync.
+- `shareAI-lab/learn-claude-code`: MIT; pinned as a reference-only tutorial source with 17 progressive lessons and agent-harness examples.
+- `Alishahryar1/free-claude-code`: AGPL-3.0-only; pinned separately as an independent multi-provider coding-agent gateway/proxy. README disclaims Anthropic affiliation and says provider limits/terms apply. No auth/OAuth configuration, API key or service endpoint was imported or started.
+- Added `sources/claude-code/SOURCE_IMPORT.json`, four complete recursive tree-index JSON files, `docs/CLAUDE_CODE_SOURCE_REVIEW.md`, three submodule gitlinks and `.gitmodules` declarations.
+- Added `scripts/validate-claude-code-source-import.py` and wired it into the Python CI job; updated source README, import status, repository catalog, root README and this log.
+
+### Scope and validation boundary
+- The submodules are pinned references, not CoreAI runtime components. No source was promoted into `library/`; no enabled component count, agent manifests or runtime behavior changed.
+- No package/dependency install, model download, credential/token import, OAuth session, screenshot, user memory, cloud sync, analytics setting, service startup, provider connection or app execution occurred.
+- Tree-index and source metadata checks are implemented in the CI validator. CI for the resulting documentation/catalog commit must be checked before claiming validation success.
+- This work is a README/license/provenance/tree inspection, not a line-by-line code audit, dependency audit, secure-code review, installation test or provider-terms determination.
