@@ -52,6 +52,15 @@ test("applies explicit interaction effects and rejects unknown actions", () => {
   assert.equal(agent.applyInteraction({ state, config, action: "unknown" }).applied, false);
 });
 
+test("accepts a configured interaction when its metric is already at the upper bound", () => {
+  const state = { hunger: 100 };
+  const result = agent.applyInteraction({ state, config, action: "feed", nowUnix: 900 });
+  assert.equal(result.applied, true);
+  assert.deepEqual(result.changed, []);
+  assert.equal(result.state.hunger, 100);
+  assert.equal(result.state.lastInteractionUnix, 900);
+});
+
 test("caps elapsed offline time", () => {
   assert.equal(agent.capOfflineTime({ lastSeenUnix: 100, nowUnix: 99999, maxOfflineHours: 8 }), 28800);
 });
