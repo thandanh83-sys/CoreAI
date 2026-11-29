@@ -43,6 +43,7 @@
 - [Experience Archive](library/memory_systems/experience_archive/): bounded, scope-filtered run metadata, compact step traces and structured evaluation outcomes.
 - [Experience Archive guide](docs/EXPERIENCE_ARCHIVE.md): record contract, privacy rules, retention and integration boundary.
 - [Skill Forge](library/evolution/skill_forge/): mines recurring, evaluator-approved capability sequences into non-executable proposals for human review ([guide](docs/SKILL_FORGE.md)).
+- HostAgent can optionally append scoped execution metadata to ExperienceArchive; it still does not persist raw prompts or model outputs.
 - The archive is metadata-only: raw prompts, inputs, model outputs and free-form error strings are rejected. Skill Forge does not generate code or publish components.
 
 ## Expanded capability catalog
