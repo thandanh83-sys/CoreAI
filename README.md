@@ -153,6 +153,18 @@ GitHub Actions kiểm tra JavaScript, Python bridge, Prompt Linter và tính nh�
 - Component được phát hiện không đồng nghĩa READY; trạng thái phải dựa trên test và CI.
 - Giữ source provenance, license và upstream commit cho mọi mã nguồn được lưu.
 
+## DeepSeek official source repositories
+
+CoreAI pins all eight requested DeepSeek repositories as full Git submodules under `sources/deepseek/`. The pinned upstream commits retain the complete tracked Git trees without mixing their code or licensing into the active runtime.
+
+- [DeepSeek source review](docs/DEEPSEEK_SOURCE_REVIEW.md)
+- [Submodule import manifest](sources/deepseek/SOURCE_IMPORT.json)
+- [Submodule setup and pinned commits](sources/deepseek/README.md)
+
+Clone the complete source archive with `git clone --recurse-submodules https://github.com/thandanh83-sys/CoreAI.git`; existing checkouts can run `git submodule update --init --recursive`.
+
+No DeepSeek model weights are included; the eight Git trees contain source/reference material only. Review each code/model license separately before using model artifacts or third-party assets.
+
 ## Nhật ký và tài liệu
 
 - [AI Development Log](docs/AI_DEVELOPMENT_LOG.md)
@@ -163,4 +175,5 @@ GitHub Actions kiểm tra JavaScript, Python bridge, Prompt Linter và tính nh�
 - [Third-party Notices](docs/THIRD_PARTY_NOTICES.md)
 - [Source Archive Index](sources/README.md)
 - [OpenAI Source Review](docs/OPENAI_SOURCE_REVIEW.md)
+- [DeepSeek Source Review](docs/DEEPSEEK_SOURCE_REVIEW.md)
 - [Prompts](prompts/README.md) · [Playbooks](playbooks/README.md) · [Knowledge](knowledge/README.md) · [Experiments](experiments/README.md)

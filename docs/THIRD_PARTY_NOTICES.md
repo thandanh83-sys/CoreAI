@@ -78,3 +78,16 @@ CoreAI's `WorkflowGraphEngine` is a newly written provider-independent DAG execu
 - License: MIT
 - Focused source snapshots: `sources/speech-generation-interface/`
 - The Next.js demo is not merged into the CoreAI runtime.
+
+## DeepSeek source repositories — pinned 2026-11-29
+
+- [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness): MIT for the harness repository code. Its upstream `THIRD_PARTY_NOTICES.md` is retained in the submodule; vendored packages and dependencies remain under their own listed licenses. Upstream `SAFETY.md` warns the developer-preview has not been security audited.
+- [DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3): `LICENSE-CODE` is MIT. Model weights and derivatives are subject to the separate `LICENSE-MODEL` DeepSeek Model License Agreement v1.0.
+- [DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1): upstream README states both repository code and DeepSeek-R1 weights are MIT-licensed. Distilled variants based on Qwen/Llama carry their base-model license lineage as described in that README.
+- [awesome-deepseek-integration](https://github.com/deepseek-ai/awesome-deepseek-integration): repository `LICENSE` is CC0 1.0 Universal. This does not relicense the software linked by the catalog or guarantee every embedded third-party image/logo/font has the same status.
+- [DeepSeek-Coder](https://github.com/deepseek-ai/DeepSeek-Coder): `LICENSE-CODE` is MIT; model artifacts are governed by the separate `LICENSE-MODEL` DeepSeek Model License Agreement.
+- [DeepSeek-OCR](https://github.com/deepseek-ai/DeepSeek-OCR): repository `LICENSE` is MIT. No distinct model license file was present in the inspected Git tree; verify the model card/artifact terms before downloading or redistributing weights.
+- [DeepSeek-LLM](https://github.com/deepseek-ai/DeepSeek-LLM): `LICENSE-CODE` is MIT; model artifacts are subject to `LICENSE-MODEL`.
+- [DeepSeek-VL2](https://github.com/deepseek-ai/DeepSeek-VL2): `LICENSE-CODE` is MIT; model artifacts are subject to `LICENSE-MODEL`. The upstream tree also contains sample images and a font asset whose terms should be reviewed before independent reuse.
+
+All eight upstream repositories are pinned as submodules under `sources/deepseek/`; their original license files and third-party notices remain with the upstream trees. No model weights/checkpoints are included in this import. This notice is a source inventory, not legal advice or a per-file third-party rights audit.

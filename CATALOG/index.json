@@ -1360,5 +1360,8 @@
   "expanded_capability_catalog": "CATALOG/expanded-capabilities.json",
   "expanded_capability_schema": "schemas/expanded-capabilities.schema.json",
   "expanded_capability_guide": "docs/EXPANDED_CAPABILITY_CATALOG.md",
-  "expanded_capability_validator": "scripts/validate-expanded-capabilities.py"
+  "expanded_capability_validator": "scripts/validate-expanded-capabilities.py",
+  "deepseek_source_import": "sources/deepseek/SOURCE_IMPORT.json",
+  "deepseek_source_review": "docs/DEEPSEEK_SOURCE_REVIEW.md",
+  "deepseek_submodule_manifest": ".gitmodules"
 }

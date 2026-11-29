@@ -85,6 +85,27 @@ Bốn snapshot dự án đầu có tổng **106 tệp chọn lọc**. Kho LangEx
 
 Full pinned path/blob-SHA/size inventories are in `sources/research-source-indexes/OPENAI_REPOSITORIES_TREE_INDEX.json` and `OPENAI_MODELS_AND_AUDIO_TREE_INDEX.json`. Together they identify six upstream repositories and 8,544 unique tracked blobs. The inventories do not mean every upstream file has been copied locally. See [OpenAI Source Review](OPENAI_SOURCE_REVIEW.md) for subsystem findings and reuse decisions.
 
+## DeepSeek official source archive — full Git submodules
+
+All eight requested official repositories are pinned under `sources/deepseek/`. The eight recursive upstream trees were non-truncated and contain **28,793 tree entries, 25,131 blobs and 374.005 MB decimal tracked blob content**.
+
+| Repository | Pinned branch | Upstream tree entries | Blobs | License summary |
+|---|---|---:|---:|---|
+| [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | `master` | 27,991 | 24,539 | MIT; Not applicable (harness software) |
+| [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | `main` | 26 | 20 | MIT (LICENSE-CODE); DeepSeek Model License Agreement v1.0 (LICENSE-MODEL) |
+| [deepseek-ai/DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | `main` | 8 | 5 | MIT (LICENSE; upstream README states the code repository and model weights are MIT-licensed); MIT for DeepSeek-R1 per upstream README; distilled Qwen/Llama variants retain the respective base-model license terms |
+| [deepseek-ai/awesome-deepseek-integration](https://github.com/deepseek-ai/awesome-deepseek-integration) | `main` | 478 | 327 | CC0 1.0 Universal (repository catalog contents); Not applicable |
+| [deepseek-ai/DeepSeek-Coder](https://github.com/deepseek-ai/DeepSeek-Coder) | `main` | 159 | 126 | MIT (LICENSE-CODE); DeepSeek Model License Agreement v1.0 (LICENSE-MODEL) |
+| [deepseek-ai/DeepSeek-OCR](https://github.com/deepseek-ai/DeepSeek-OCR) | `main` | 30 | 24 | MIT (repository LICENSE); Not separately identified in this Git repository; check the linked Hugging Face model card/artifact terms |
+| [deepseek-ai/DeepSeek-LLM](https://github.com/deepseek-ai/DeepSeek-LLM) | `main` | 38 | 34 | MIT (LICENSE-CODE); DeepSeek Model License Agreement v1.0 (LICENSE-MODEL) |
+| [deepseek-ai/DeepSeek-VL2](https://github.com/deepseek-ai/DeepSeek-VL2) | `main` | 63 | 56 | MIT (LICENSE-CODE); DeepSeek Model License Agreement v1.0 (LICENSE-MODEL) |
+
+Submodule gitlinks and their commit SHA are recorded in `.gitmodules`, `sources/deepseek/SOURCE_IMPORT.json` and `CATALOG/repositories.json`. Run `git submodule update --init --recursive` to materialize the complete tracked source trees.
+
+These are complete Git-tree references at pinned commits, not flattened copies in the CoreAI object database. External model weights, checkpoints, hosted datasets and release assets not tracked in those Git commits are not included. No code was activated or dependencies installed.
+
+See [DeepSeek Source Review](DEEPSEEK_SOURCE_REVIEW.md) for repository-by-repository mappings and license/safety boundaries.
+
 ## Nguyên tắc giữ, chuyển hóa và loại khỏi runtime
 
 1. Không xóa snapshot chỉ vì chưa tích hợp; nguồn chưa dùng vẫn có giá trị nghiên cứu nếu provenance và license status được ghi rõ.

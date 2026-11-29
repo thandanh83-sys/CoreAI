@@ -1,0 +1,39 @@
+[submodule "sources/deepseek/deepseek-harness"]
+	path = sources/deepseek/deepseek-harness
+	url = https://github.com/deepseek-ai/deepseek-harness.git
+	branch = master
+
+[submodule "sources/deepseek/DeepSeek-V3"]
+	path = sources/deepseek/DeepSeek-V3
+	url = https://github.com/deepseek-ai/DeepSeek-V3.git
+	branch = main
+
+[submodule "sources/deepseek/DeepSeek-R1"]
+	path = sources/deepseek/DeepSeek-R1
+	url = https://github.com/deepseek-ai/DeepSeek-R1.git
+	branch = main
+
+[submodule "sources/deepseek/awesome-deepseek-integration"]
+	path = sources/deepseek/awesome-deepseek-integration
+	url = https://github.com/deepseek-ai/awesome-deepseek-integration.git
+	branch = main
+
+[submodule "sources/deepseek/DeepSeek-Coder"]
+	path = sources/deepseek/DeepSeek-Coder
+	url = https://github.com/deepseek-ai/DeepSeek-Coder.git
+	branch = main
+
+[submodule "sources/deepseek/DeepSeek-OCR"]
+	path = sources/deepseek/DeepSeek-OCR
+	url = https://github.com/deepseek-ai/DeepSeek-OCR.git
+	branch = main
+
+[submodule "sources/deepseek/DeepSeek-LLM"]
+	path = sources/deepseek/DeepSeek-LLM
+	url = https://github.com/deepseek-ai/DeepSeek-LLM.git
+	branch = main
+
+[submodule "sources/deepseek/DeepSeek-VL2"]
+	path = sources/deepseek/DeepSeek-VL2
+	url = https://github.com/deepseek-ai/DeepSeek-VL2.git
+	branch = main

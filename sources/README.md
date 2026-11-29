@@ -18,6 +18,26 @@ Kho lưu trữ nghiên cứu của CoreAI. Tên thư mục phản ánh **năng l
 | `open-weight-model-runtime/` | [openai/gpt-oss](https://github.com/openai/gpt-oss) · [Open Models](https://openai.com/open-models/) | Open-weight model inference, Harmony, tool interface và Responses-compatible serving | 6 tệp chọn lọc; Apache-2.0; tree index 160 blob; model weights không lưu trong repo |
 | `speech-generation-interface/` | [openai/openai-fm](https://github.com/openai/openai-fm) | Speech API route, voice catalogue và TTS browser UI | 5 tệp chọn lọc; MIT; tree index 54 blob |
 
+
+## DeepSeek official repositories — pinned full-source submodules
+
+All eight requested DeepSeek repositories are pinned as submodules under `deepseek/`. This preserves each upstream tracked Git tree, original directory structure, binary assets, LICENSE files and commit identity without flattening the projects into one runtime tree.
+
+| Submodule | Upstream repository | Pinned branch/commit | Contents |
+|---|---|---|---|
+| `sources/deepseek/deepseek-harness` | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | `master` / `841f76d3c519` | 24,539 blobs; 178.51 MB |
+| `sources/deepseek/DeepSeek-V3` | [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | `main` / `9b4e9788e4a3` | 20 blobs; 0.40 MB |
+| `sources/deepseek/DeepSeek-R1` | [deepseek-ai/DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | `main` / `0cf78561f1d5` | 5 blobs; 2.13 MB |
+| `sources/deepseek/awesome-deepseek-integration` | [deepseek-ai/awesome-deepseek-integration](https://github.com/deepseek-ai/awesome-deepseek-integration) | `main` / `172dc8b74a0d` | 327 blobs; 91.59 MB |
+| `sources/deepseek/DeepSeek-Coder` | [deepseek-ai/DeepSeek-Coder](https://github.com/deepseek-ai/DeepSeek-Coder) | `main` / `2f9fd85927c6` | 126 blobs; 47.87 MB |
+| `sources/deepseek/DeepSeek-OCR` | [deepseek-ai/DeepSeek-OCR](https://github.com/deepseek-ai/DeepSeek-OCR) | `main` / `09eaf526153e` | 24 blobs; 8.98 MB |
+| `sources/deepseek/DeepSeek-LLM` | [deepseek-ai/DeepSeek-LLM](https://github.com/deepseek-ai/DeepSeek-LLM) | `main` / `6712a86bfb7d` | 34 blobs; 7.66 MB |
+| `sources/deepseek/DeepSeek-VL2` | [deepseek-ai/DeepSeek-VL2](https://github.com/deepseek-ai/DeepSeek-VL2) | `main` / `ef9f91e2b642` | 56 blobs; 36.87 MB |
+
+Use `git clone --recurse-submodules https://github.com/thandanh83-sys/CoreAI.git` or run `git submodule update --init --recursive` in an existing checkout. Exact tree SHA, blob counts, license split and limitations are maintained in [SOURCE_IMPORT.json](deepseek/SOURCE_IMPORT.json) and [DeepSeek Source Review](../docs/DEEPSEEK_SOURCE_REVIEW.md).
+
+Submodules are pinned references. A plain clone without recursive submodule initialization contains the gitlinks but does not download their files. Model weights hosted outside the GitHub repositories are not included.
+
 ## Chỉ mục provenance
 
 Thư mục `research-source-indexes/` chứa hai tệp JSON lập chỉ mục recursive Git tree ở các commit đã pin:
