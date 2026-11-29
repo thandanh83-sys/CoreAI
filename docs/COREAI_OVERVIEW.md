@@ -14,8 +14,8 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
 | Git-tracked files | 546 | Toàn bộ blob trong cây `main` sau khi đồng bộ source indexes và thêm ModelProviderRouter |
-| Component manifests | 48 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
-| Enabled components | 48 | Thành phần được bật trong catalog phát hiện |
+| Component manifests | 49 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
+| Enabled components | 49 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
@@ -47,7 +47,7 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 `cached-json-data-hub`, `json-content-registry`, `knowledge-graph`, `local-text-search`
 
 ### `memory_systems`
-`bounded-task-memory`, `conversation-context-memory`, `grid-memory`, `versioned-state-store`
+`bounded-task-memory`, `conversation-context-memory`, `experience-archive`, `grid-memory`, `versioned-state-store`
 
 ### `output_processing`
 `extraction-pass-merger`, `response-normalizer`
@@ -89,6 +89,7 @@ Các lớp trên có thể phối hợp nhưng không phải bản sao nhau. Xem
 - **JsonContentRegistry:** record ID index.
 - **CachedJsonDataHub:** cache collection JSON theo tên file.
 - **VersionedStateStore:** persistence có version/schema/migration/backup.
+- **ExperienceArchive:** bounded, scope-filtered run metadata, step status traces and evaluator outcomes; raw prompts/outputs are rejected.
 - **ConversationContextMemory / BoundedTaskMemory / GridMemory:** các phạm vi memory khác nhau, không gom thành một store chung.
 
 ## 7. Prompt, validation và grounding
@@ -99,7 +100,7 @@ Prompt Linter Core là logic kiểm định; Prompt Linter Agent chỉ là facad
 
 - Có `ModelProviderRouter` để chọn adapter được inject theo operation/model/capability; chưa có provider adapter cụ thể hoặc model runtime hoạt động.
 - Không có embedding/vector search chuyên dụng đã xác minh.
-- Không có long-term memory backend tổng quát đã xác minh.
+- Chưa có long-term semantic memory backend tổng quát; ExperienceArchive hiện chỉ là kho metadata thực thi có giới hạn, không phải unified memory.
 - Các agent hiện tại chủ yếu là deterministic/local wrappers; không tự suy luận bằng model nếu không có provider integration rõ ràng.
 - `NetworkPolicyAgent` hiện là read-only static analysis, trạng thái cần adaptation; không được xem là hệ thống bảo mật đã kiểm định.
 
