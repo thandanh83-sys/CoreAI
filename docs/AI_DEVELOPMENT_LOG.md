@@ -5,6 +5,7 @@
 ### I. Typography and writing
 - Unified the main reading typeface with the `Times New Roman, Times, serif` token, following the body-font approach used in Văn Hiến.
 - Kept monospace only for code identifiers and directory-tree samples, where it improves distinction from explanatory prose.
+- Reduced the previous negative letter spacing on large headings so Times New Roman retains its natural proportions and Vietnamese diacritics have room.
 - Organized this entry with numbered sections and purpose-led headings, following the reference repository's documentation structure without copying its claims or wording.
 
 ### II. Light and dark themes
