@@ -25,8 +25,8 @@ test("does not invoke the runner when the request is aborted",async()=>{
  await assert.rejects(engine.evaluate({proposalId:"proposal-1",scopeId:"workspace-a",baselineRef:"base",candidateRef:"candidate",benchmarkIds:ids,signal:{aborted:true}}),/cancelled/);
  assert.equal(calls,0);
 });
-test("validates constructor and request constraints",()=>{
+test("validates constructor and request constraints",async()=>{
  assert.throws(()=>new EvolutionEngine(),/benchmarkRunner/);
  const engine=new EvolutionEngine({benchmarkRunner:async()=>[]});
- assert.throws(()=>engine.evaluate({proposalId:"p",scopeId:"s",baselineRef:"same",candidateRef:"same",benchmarkIds:ids}));
+ await assert.rejects(engine.evaluate({proposalId:"proposal-1",scopeId:"workspace-a",baselineRef:"same",candidateRef:"same",benchmarkIds:ids}),/must differ/);
 });
