@@ -16,7 +16,7 @@ CoreAI tách **nguồn tham khảo** khỏi **thư viện đang hoạt động**
 | Đánh giá và kiểm định prompt | `sources/prompt-quality-evaluation/` | 6 | Snapshot chọn lọc; logic deterministic đã được chuyển hóa |
 | Kiểm định nội dung game | `sources/game-content-validation/` | 34 | Snapshot chọn lọc; game runtime/assets không thuộc AI runtime |
 | Mô phỏng và hành vi agent | `sources/simulation-agent-behavior/` | 22 | Snapshot chọn lọc; Godot/game-specific code chỉ để tham khảo |
-| Trích xuất có grounding | `sources/vendor/google-langextract/` | 151 tệp văn bản upstream + metadata | Lưu trữ nguồn upstream; 6 ảnh nhị phân được lập chỉ mục riêng |
+| Trích xuất có grounding | `sources/document-extraction-grounding/` | 151 tệp văn bản upstream + metadata | Lưu trữ nguồn upstream; 6 ảnh nhị phân được lập chỉ mục riêng |
 
 Bốn snapshot dự án đầu có tổng **106 tệp chọn lọc**. Kho LangExtract giữ **151 tệp văn bản** và metadata; sáu ảnh nhị phân không được mirror, nhưng có path, SHA và kích thước trong `BINARY_ASSETS_NOT_INCLUDED.json`.
 
