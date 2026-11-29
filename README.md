@@ -8,9 +8,9 @@ OpenMind là **không gian nghiên cứu, học hỏi và phát triển trí tu�
 
 OpenMind không tự nhận mình là một nền tảng AI đa tác tử hoàn chỉnh. Đây là nền móng đang được xây dựng: có những viên gạch đã dùng được, có bản vẽ đang chờ thi công, và có những vùng đất vẫn cần khảo sát.
 
-[![CI](https://github.com/thandanh83-sys/OpenMind/actions/workflows/openmind-checks.yml/badge.svg?branch=main)](https://github.com/thandanh83-sys/OpenMind/actions/workflows/openmind-checks.yml)
-![Components](https://img.shields.io/badge/components-56-brightgreen)
-![Agents](https://img.shields.io/badge/agents-5-blue)
+[CI checks](https://github.com/thandanh83-sys/OpenMind/actions/workflows/openmind-checks.yml)
+Components: 56
+Agents: 5
 
 ## Bản đồ hành trình
 
