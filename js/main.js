@@ -1,6 +1,8 @@
 /*
  * CoreAI multi-page navigation and small presentation interactions.
  */
+document.documentElement.classList.add("js-enabled");
+
 const menuButton = document.getElementById("menu-toggle");
 const navigation = document.getElementById("site-nav");
 const yearElement = document.getElementById("current-year");
