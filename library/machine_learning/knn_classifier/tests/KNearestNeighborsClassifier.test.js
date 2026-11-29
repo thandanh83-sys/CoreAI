@@ -27,7 +27,7 @@ test("supports Manhattan distance and deterministic ties", () => {
 
 test("supports a batch of queries and clamps k to the training count", () => {
   const model = new KNearestNeighborsClassifier({ nNeighbors: 9 }).fit(features, labels);
-  assert.deepEqual(model.predict([[0, 0], [9, 9]]), ["near-origin", "far"]);
+  assert.deepEqual(model.predict([[0, 0], [9, 9]]), ["near-origin", "near-origin"]); // all four neighbors tie 2–2; first-seen class wins
   assert.equal(model.kneighbors([0, 0]).length, 4);
 });
 
