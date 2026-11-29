@@ -913,11 +913,11 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 ## 2026-11-29 — Repository README editorial overhaul
 
-- Rewrote all 51 project-maintained README files across the repository, from the root landing page and directory guides to individual component documentation.
-- Kept 20 README files under `sources/` unchanged so imported upstream documentation, author attribution, license context and source provenance are not rewritten as CoreAI-authored material.
-- Established a clear editorial system: English for primary GitHub-facing technical documentation and API/runtime contracts; Vietnamese only where it adds context or explanation, rather than switching languages mid-sentence without purpose.
-- Reframed the root README around CoreAI's identity as an engineering workshop and component library, with a sharper voice but no unsupported claims of a complete or autonomous AI platform.
-- Standardized component README structure around purpose, current capability, usage/contract and explicit runtime boundaries. Removed promotional phrasing and made deterministic behavior, host responsibilities and non-implemented integrations explicit.
+- Rewrote **52 project-maintained README files** across the repository, including the root landing page, directory guides, component documentation and the source archive index.
+- Preserved **19 README files nested inside upstream source trees**. Their original wording, attribution, license context and provenance remain untouched.
+- Established one language rule: Vietnamese is the default for CoreAI-authored explanation, navigation and editorial prose. English is retained for official product/repository names, APIs, identifiers, code symbols, paths, commands, protocols and canonical technical terms. Avoid arbitrary language switching within a sentence.
+- Reframed the root README around CoreAI as an engineering research workshop and component library, with a distinctive voice but no unsupported claims of a complete or autonomous AI platform.
+- Standardized directory and component READMEs around purpose, current capability, operating contract and explicit boundaries. Deterministic behavior, host responsibilities and non-implemented integrations remain clearly identified.
 - Preserved technical identifiers, API names, paths, commands, schemas and upstream references. No source code, component manifest, catalog record, dependency or runtime behavior was changed.
-- The repository contains 71 README files in total: 51 project-maintained README files rewritten and 20 upstream/source README files intentionally preserved.
-- Validation boundary: documentation-only change. Rebuild the recursive tree and run the existing CI workflow on the resulting commit; do not infer runtime correctness from editorial cleanup.
+- The repository contains **71 README files** in total: 52 project-maintained README files rewritten and 19 upstream/source README files intentionally preserved.
+- Validation boundary: documentation-only change. Run the existing CI workflow on the resulting commit; editorial cleanup does not prove runtime correctness.
