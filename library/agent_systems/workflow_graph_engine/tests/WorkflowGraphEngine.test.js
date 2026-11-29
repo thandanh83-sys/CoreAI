@@ -101,7 +101,7 @@ test("reports a timeout as a node failure", async () => {
 
 test("cancels an active node through an AbortSignal", async () => {
   const controller = new AbortController();
-  const engine = new WorkflowGraphEngine({ nodes: [
+  const engine = new WorkflowGraphEngine({ maxConcurrency: 1, nodes: [
     { id: "wait", run: ({ signal }) => new Promise((resolve, reject) => {
       signal.addEventListener("abort", () => {
         const error = new Error("cancelled");
