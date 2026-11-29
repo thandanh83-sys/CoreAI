@@ -41,3 +41,45 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Baseline CI: success.
 - CI của commit cleanup `dff969ce6a6a1c9814f672293bc0b1457c934523`: **success**; cả JavaScript và Python jobs đều hoàn tất thành công. [Run 46221944636](https://github.com/thandanh83-sys/CoreAI/actions/runs/46221944636).
 - Đây là kết quả CI trên GitHub, không phải kết quả chạy test local trên máy người dùng.
+
+
+## 2026-11-29 — Functional source taxonomy and repository consistency
+
+### Verified baseline
+
+- Baseline before the refactor: `dcafa58c9d0e424048efa6b5326be17fe3e1e63f`.
+- Recursive Git tree: 654 entries, not truncated; 479 tracked files.
+- Active library: 43 component manifests, all 43 enabled; 5 agent manifests.
+- Source snapshots before the refactor: 106 selected files across four project repositories and 151 text files in the LangExtract archive; six LangExtract binary images were indexed separately.
+- Remote branch search showed only `main`. This does not reveal files that exist only in a local, unpushed working tree.
+- Baseline CI: [run 46221986510](https://github.com/thandanh83-sys/CoreAI/actions/runs/46221986510), success.
+
+### Repository changes
+
+- Renamed the four selected source snapshots to capability-based directory names:
+  - `sources/vietnamese-knowledge-and-retrieval/`
+  - `sources/prompt-quality-evaluation/`
+  - `sources/game-content-validation/`
+  - `sources/simulation-agent-behavior/`
+- Renamed the two related source-review documents to capability-based names.
+- Added `sources/README.md` and a local README for the prompt-quality snapshot.
+- Preserved original upstream repository names, URLs and source commit IDs in `CATALOG/repositories.json`; only local organization names changed.
+- Updated provenance paths in component manifests, source registry, dependency map, discovered catalogs and historical module ledger.
+- Rewrote `docs/IMPORT_STATUS.md` to distinguish full upstream archives from selected snapshots and to state unverified license status explicitly.
+- No source snapshot was deleted.
+
+### Consolidation decision
+
+- No exact duplicate active implementation was established by the current duplicate audit.
+- Kept separate workflow layers for intent dispatch, dependency-aware DAG execution and ordered sequence scheduling.
+- Kept event pub/sub separate from correlated request/reply.
+- Kept prompt-linter core and agent facade separate; likewise game-content validator and QA agent.
+- Kept lexical search, graph traversal, structured indexing/cache and local knowledge agent as separate layers.
+- Kept conversation, bounded-task, spatial and versioned persistence memory contracts separate.
+- No module was deleted based only on similar names or broad domain overlap.
+
+### Validation boundary
+
+- Remote tracked files and catalog references were updated. Local-only uncommitted changes cannot be inspected through the GitHub repository view.
+- Existing source reviews are subsystem reviews, not line-by-line audits of every upstream file.
+- CI for the refactor commits must be checked separately; baseline CI success is not evidence for these later changes.
