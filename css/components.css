@@ -76,7 +76,7 @@
   border: 1px solid rgba(65, 112, 151, .15);
   border-radius: 999px;
   color: var(--muted);
-  background: rgba(255, 255, 255, .62);
+  background: rgba(245, 250, 254, .78);
   font-size: .82rem;
   font-weight: 650;
 }
@@ -189,7 +189,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(242,248,253,.82));
+  background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(235,245,252,.68));
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
@@ -247,7 +247,7 @@
 .directory-panel {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, .84);
+  background: rgba(255, 255, 255, .74);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
@@ -258,7 +258,7 @@
   gap: 18px;
   padding: 18px 24px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg, rgba(226, 240, 251, .85), rgba(250, 252, 255, .92));
+  background: linear-gradient(90deg, rgba(215, 233, 247, .76), rgba(244, 249, 253, .82));
 }
 .directory-dots { display: flex; gap: 6px; }
 .directory-dots i {
@@ -290,7 +290,7 @@
   gap: 13px;
   padding: 23px 25px;
   border-top: 1px solid var(--line);
-  background: rgba(240, 247, 253, .74);
+  background: rgba(230, 241, 250, .66);
 }
 .directory-note strong { color: var(--text-strong); font-size: 1.08rem; }
 .directory-note p { margin: 0; color: var(--muted); font-size: .98rem; }
@@ -299,7 +299,7 @@
   padding: 31px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: rgba(255,255,255,.74);
+  background: rgba(255,255,255,.68);
 }
 .status-card h3 {
   margin: 0 0 17px;
