@@ -1,0 +1,1314 @@
+{
+  "schema_version": 1,
+  "model_catalog_page": "https://openai.com/open-models/",
+  "symphony_announcement": "https://openai.com/index/open-source-codex-orchestration-symphony/",
+  "policy": "Tree inventory with immutable upstream commit, blob SHA, byte size and source URL. Model weight binaries are not copied into CoreAI.",
+  "sources": [
+    {
+      "id": "open-weight-model-runtime",
+      "repo": "openai/gpt-oss",
+      "commit": "277020131d524f06bed5f66b694a92ed7f6e5224",
+      "license": "Apache-2.0",
+      "role": "Reference implementations for gpt-oss local inference, Harmony, tool interfaces, clients and hardware backends.",
+      "tree_sha": "277020131d524f06bed5f66b694a92ed7f6e5224",
+      "truncated": false,
+      "files": [
+        {
+          "path": ".github/CODEOWNERS",
+          "blob_sha": "d185e0a5d71c7b9d581ab29ef9b3fd4f8b0b986c",
+          "size_bytes": 73,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/.github/CODEOWNERS"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/config.yml",
+          "blob_sha": "885734f4e35b51947586ecb27dcd9c99e11da7fc",
+          "size_bytes": 369,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/.github/ISSUE_TEMPLATE/config.yml"
+        },
+        {
+          "path": ".github/workflows/CI.yml",
+          "blob_sha": "30ce11ae2a11c6cebdec835e94f42c87bf6e1026",
+          "size_bytes": 1683,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/.github/workflows/CI.yml"
+        },
+        {
+          "path": ".gitignore",
+          "blob_sha": "0f0447d320d9a6f4883eadda8bfc0644ac080f2a",
+          "size_bytes": 58,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/.gitignore"
+        },
+        {
+          "path": "CMakeLists.txt",
+          "blob_sha": "4ff82a62382577aa332f9ee4a882aaad7f47fea7",
+          "size_bytes": 768,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/CMakeLists.txt"
+        },
+        {
+          "path": "LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "size_bytes": 11358,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/LICENSE"
+        },
+        {
+          "path": "MANIFEST.in",
+          "blob_sha": "7bd37930ef005512c15be7731240ecb70da663aa",
+          "size_bytes": 27,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/MANIFEST.in"
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "02a9b4d5cf3e2bb614013273feaa249448e2b431",
+          "size_bytes": 24453,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/README.md"
+        },
+        {
+          "path": "USAGE_POLICY",
+          "blob_sha": "e5128f735bd6a7074da4489b46f6784ccfc06c09",
+          "size_bytes": 216,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/USAGE_POLICY"
+        },
+        {
+          "path": "_build/gpt_oss_build_backend/__init__.py",
+          "blob_sha": "2f46b29df858772d30fe3aa69a8ab283cbce5c1f",
+          "size_bytes": 51,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/_build/gpt_oss_build_backend/__init__.py"
+        },
+        {
+          "path": "_build/gpt_oss_build_backend/backend.py",
+          "blob_sha": "5cd76bdf6648b1ebbf9dcbe5d09084476502e93e",
+          "size_bytes": 4572,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/_build/gpt_oss_build_backend/backend.py"
+        },
+        {
+          "path": "awesome-gpt-oss.md",
+          "blob_sha": "8ca7c74befd9fb335cb12ceeb153113c7930ed65",
+          "size_bytes": 5242,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/awesome-gpt-oss.md"
+        },
+        {
+          "path": "compatibility-test/.gitignore",
+          "blob_sha": "2ba323b06e471fd3400fc72e5ea1a75f97f2b28e",
+          "size_bytes": 2184,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/.gitignore"
+        },
+        {
+          "path": "compatibility-test/README.md",
+          "blob_sha": "22e0007f1551f3385c472f7ec9c40aed73eb1351",
+          "size_bytes": 1086,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/README.md"
+        },
+        {
+          "path": "compatibility-test/analysis.ts",
+          "blob_sha": "9c5cf97d5c2431a8048618480eb91e8418de431b",
+          "size_bytes": 4912,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/analysis.ts"
+        },
+        {
+          "path": "compatibility-test/cases.jsonl",
+          "blob_sha": "29e7d4e863d0246aee0a18b854e4501a40b307c6",
+          "size_bytes": 4935,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/cases.jsonl"
+        },
+        {
+          "path": "compatibility-test/index.ts",
+          "blob_sha": "ca6b03dcae67c42cddb8e38fd38de3ee45c94ab0",
+          "size_bytes": 5692,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/index.ts"
+        },
+        {
+          "path": "compatibility-test/package-lock.json",
+          "blob_sha": "89b6a5e806428e73c005631cb5f1792e69cd16b3",
+          "size_bytes": 57321,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/package-lock.json"
+        },
+        {
+          "path": "compatibility-test/package.json",
+          "blob_sha": "66d514391c8e0d23d0b32e3d431152f363007f82",
+          "size_bytes": 174,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/package.json"
+        },
+        {
+          "path": "compatibility-test/providers.ts",
+          "blob_sha": "91f58e0f28af1370b2ac1f8f53da65de86eb6a12",
+          "size_bytes": 480,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/providers.ts"
+        },
+        {
+          "path": "compatibility-test/runCase.ts",
+          "blob_sha": "fd066c0c5d1914a60d8223a1d8c3b79015d4295a",
+          "size_bytes": 10069,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/runCase.ts"
+        },
+        {
+          "path": "compatibility-test/tools.ts",
+          "blob_sha": "d2d4db6e762ee12773c29c42fd980c25f0fba076",
+          "size_bytes": 4354,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/compatibility-test/tools.ts"
+        },
+        {
+          "path": "docs/gpt-oss-120b.svg",
+          "blob_sha": "4f6fc3b98363be32b7c7cf07c713947cb1bd9444",
+          "size_bytes": 14411325,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/docs/gpt-oss-120b.svg"
+        },
+        {
+          "path": "docs/gpt-oss-20b.svg",
+          "blob_sha": "920b641670a166258845bbe8152999983b1e68af",
+          "size_bytes": 14411250,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/docs/gpt-oss-20b.svg"
+        },
+        {
+          "path": "docs/gpt-oss.svg",
+          "blob_sha": "fe488fef1cc1a863f92f9f70dff07a163c040f17",
+          "size_bytes": 14408569,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/docs/gpt-oss.svg"
+        },
+        {
+          "path": "examples/agents-sdk-js/index.ts",
+          "blob_sha": "27cc8543276cdfa553a5fd3203168b0903b04c99",
+          "size_bytes": 2268,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/examples/agents-sdk-js/index.ts"
+        },
+        {
+          "path": "examples/agents-sdk-js/package-lock.json",
+          "blob_sha": "3ef168a08a1f9085c52d392317fda3428d9f3708",
+          "size_bytes": 60364,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/examples/agents-sdk-js/package-lock.json"
+        },
+        {
+          "path": "examples/agents-sdk-js/package.json",
+          "blob_sha": "fcb2ac42aab690f127373250af16be4ddb0ac8a0",
+          "size_bytes": 403,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/examples/agents-sdk-js/package.json"
+        },
+        {
+          "path": "examples/agents-sdk-python/example.py",
+          "blob_sha": "af0be603827db39ff7834c258bebb585b6a19b50",
+          "size_bytes": 2807,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/examples/agents-sdk-python/example.py"
+        },
+        {
+          "path": "examples/agents-sdk-python/pyproject.toml",
+          "blob_sha": "e8d24a81397703630b1b5c2ace5927fa5ac187cd",
+          "size_bytes": 192,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/examples/agents-sdk-python/pyproject.toml"
+        },
+        {
+          "path": "examples/gradio/gradio_chat.py",
+          "blob_sha": "da742bd3ad2d141a4d04c46a74fcf563f3cee90d",
+          "size_bytes": 9429,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/examples/gradio/gradio_chat.py"
+        },
+        {
+          "path": "examples/reinforcement-fine-tuning.ipynb",
+          "blob_sha": "d0ade296bba618fd38fc6550c4f881434df8a028",
+          "size_bytes": 388194,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/examples/reinforcement-fine-tuning.ipynb"
+        },
+        {
+          "path": "examples/streamlit/streamlit_chat.py",
+          "blob_sha": "fc533fd689d667208d36bcac13283e36d4db8e90",
+          "size_bytes": 14085,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/examples/streamlit/streamlit_chat.py"
+        },
+        {
+          "path": "gpt-oss-mcp-server/README.md",
+          "blob_sha": "10aedd5f0cbdadeaeccaa89db8860bf0ad122e94",
+          "size_bytes": 1277,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt-oss-mcp-server/README.md"
+        },
+        {
+          "path": "gpt-oss-mcp-server/browser_server.py",
+          "blob_sha": "cbfc9922f0fa93590c35070bafc14f054adb1121",
+          "size_bytes": 4687,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt-oss-mcp-server/browser_server.py"
+        },
+        {
+          "path": "gpt-oss-mcp-server/build-system-prompt.py",
+          "blob_sha": "1aca256a3e14af773cd7b30a4bf1d1ec65d50576",
+          "size_bytes": 3887,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt-oss-mcp-server/build-system-prompt.py"
+        },
+        {
+          "path": "gpt-oss-mcp-server/pyproject.toml",
+          "blob_sha": "f7f7ed922732185368e2d41f966330a586d4f199",
+          "size_bytes": 142,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt-oss-mcp-server/pyproject.toml"
+        },
+        {
+          "path": "gpt-oss-mcp-server/python_server.py",
+          "blob_sha": "7ec353088f13c115170c2782b200568bbd14bd9b",
+          "size_bytes": 1713,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt-oss-mcp-server/python_server.py"
+        },
+        {
+          "path": "gpt-oss-mcp-server/reference-system-prompt.py",
+          "blob_sha": "841484adf28989557175e295033bb66f6fc9906e",
+          "size_bytes": 1786,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt-oss-mcp-server/reference-system-prompt.py"
+        },
+        {
+          "path": "gpt_oss/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size_bytes": 0,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/__init__.py"
+        },
+        {
+          "path": "gpt_oss/chat.py",
+          "blob_sha": "b41ca7655f160fb8267e98c7f28de0792a5716d0",
+          "size_bytes": 14116,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/chat.py"
+        },
+        {
+          "path": "gpt_oss/evals/README.md",
+          "blob_sha": "f0713dcf0c0fc1b5171e6a4917d455dea5e0b7d8",
+          "size_bytes": 235,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/README.md"
+        },
+        {
+          "path": "gpt_oss/evals/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size_bytes": 0,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/__init__.py"
+        },
+        {
+          "path": "gpt_oss/evals/__main__.py",
+          "blob_sha": "40d56c1294a8484844c3258334fda3f6f4731080",
+          "size_bytes": 7553,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/__main__.py"
+        },
+        {
+          "path": "gpt_oss/evals/abcd_grader.py",
+          "blob_sha": "37088c8f1ee0bf56c64789ab160719e25a79e3a6",
+          "size_bytes": 4565,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/abcd_grader.py"
+        },
+        {
+          "path": "gpt_oss/evals/aime_eval.py",
+          "blob_sha": "c6e9d64b27bf016cd7d7045bd49338f0090695db",
+          "size_bytes": 3913,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/aime_eval.py"
+        },
+        {
+          "path": "gpt_oss/evals/basic_eval.py",
+          "blob_sha": "77995307f53a0f1a95c2f5edca9f6834216dd1db",
+          "size_bytes": 1472,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/basic_eval.py"
+        },
+        {
+          "path": "gpt_oss/evals/chat_completions_sampler.py",
+          "blob_sha": "29c1a0a894ad8810b28ae7a3c296ac74c8d17f01",
+          "size_bytes": 3605,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/chat_completions_sampler.py"
+        },
+        {
+          "path": "gpt_oss/evals/gpqa_eval.py",
+          "blob_sha": "1b12a43565f2895cf260fa9941380a976c9551e4",
+          "size_bytes": 4487,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/gpqa_eval.py"
+        },
+        {
+          "path": "gpt_oss/evals/healthbench_eval.py",
+          "blob_sha": "09d184c1c285d0e2a520595b196917261ecff7b7",
+          "size_bytes": 24446,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/healthbench_eval.py"
+        },
+        {
+          "path": "gpt_oss/evals/report.py",
+          "blob_sha": "787dd1fc47da319ad901e68c752d73a063a09c16",
+          "size_bytes": 5471,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/report.py"
+        },
+        {
+          "path": "gpt_oss/evals/responses_sampler.py",
+          "blob_sha": "134303f5db715f7b6a0261e45cfcf8b5c902f762",
+          "size_bytes": 3173,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/responses_sampler.py"
+        },
+        {
+          "path": "gpt_oss/evals/types.py",
+          "blob_sha": "8f2b42d75705d4717d3204254bb365ccb326013d",
+          "size_bytes": 1583,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/evals/types.py"
+        },
+        {
+          "path": "gpt_oss/generate.py",
+          "blob_sha": "c0755805eb11063c3ce32158b596cb026fd145e5",
+          "size_bytes": 3081,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/generate.py"
+        },
+        {
+          "path": "gpt_oss/metal/CMakeLists.txt",
+          "blob_sha": "4e482cb586c20e3cd429c50233b8311045fa79e8",
+          "size_bytes": 10984,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/CMakeLists.txt"
+        },
+        {
+          "path": "gpt_oss/metal/__init__.py",
+          "blob_sha": "fbddbe918a81bdc37793c013d0f268b6c273a9de",
+          "size_bytes": 228,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/__init__.py"
+        },
+        {
+          "path": "gpt_oss/metal/benchmark/end-to-end-threadgroup.cc",
+          "blob_sha": "82048cd1dece65d4ce72102f318854dd7a25114b",
+          "size_bytes": 26375,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/benchmark/end-to-end-threadgroup.cc"
+        },
+        {
+          "path": "gpt_oss/metal/benchmark/end-to-end.cc",
+          "blob_sha": "ba87e3af7928de00860af7a3dc4f9dec2c65d734",
+          "size_bytes": 8833,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/benchmark/end-to-end.cc"
+        },
+        {
+          "path": "gpt_oss/metal/benchmark/f32-bf16w-rmsnorm.cc",
+          "blob_sha": "ee7551c252a0200e79d34d11c165b8718b3b2221",
+          "size_bytes": 3776,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/benchmark/f32-bf16w-rmsnorm.cc"
+        },
+        {
+          "path": "gpt_oss/metal/benchmark/f32-random.cc",
+          "blob_sha": "62455e3460f0ec32b51bf5c8d4771d3de6cff73f",
+          "size_bytes": 1951,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/benchmark/f32-random.cc"
+        },
+        {
+          "path": "gpt_oss/metal/benchmark/mf4-f32-convert.cc",
+          "blob_sha": "dff5871814abbb895773b570edb899ab84a611f8",
+          "size_bytes": 2346,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/benchmark/mf4-f32-convert.cc"
+        },
+        {
+          "path": "gpt_oss/metal/benchmark/u32-random.cc",
+          "blob_sha": "1d73e2210d44300330e6dac16c1ab706b9181384",
+          "size_bytes": 1884,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/benchmark/u32-random.cc"
+        },
+        {
+          "path": "gpt_oss/metal/examples/chat.py",
+          "blob_sha": "f29cec3b5989b533a6e8a1d884e6ab217026a568",
+          "size_bytes": 3525,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/examples/chat.py"
+        },
+        {
+          "path": "gpt_oss/metal/examples/generate.py",
+          "blob_sha": "3b78199994e66d8322a8cec980bed18b8098308c",
+          "size_bytes": 1128,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/examples/generate.py"
+        },
+        {
+          "path": "gpt_oss/metal/include/gpt-oss.h",
+          "blob_sha": "f24a7b1b34336b09bd64695f111321b519986cb5",
+          "size_bytes": 100,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/include/gpt-oss.h"
+        },
+        {
+          "path": "gpt_oss/metal/include/gpt-oss/functions.h",
+          "blob_sha": "758756c7a69dbc0bc22ad6c6f4a80d62be08fffb",
+          "size_bytes": 16079,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/include/gpt-oss/functions.h"
+        },
+        {
+          "path": "gpt_oss/metal/include/gpt-oss/macros.h",
+          "blob_sha": "e1c7f34e10202b9537225c87ddbc48ea7ed37d21",
+          "size_bytes": 78,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/include/gpt-oss/macros.h"
+        },
+        {
+          "path": "gpt_oss/metal/include/gpt-oss/types.h",
+          "blob_sha": "f60aed5b2170a2217b671783a5d5cf79ee247612",
+          "size_bytes": 1732,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/include/gpt-oss/types.h"
+        },
+        {
+          "path": "gpt_oss/metal/python/context.c",
+          "blob_sha": "78918d942a1102fcdbd3225b6729d88a0d3c8b69",
+          "size_bytes": 9240,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/python/context.c"
+        },
+        {
+          "path": "gpt_oss/metal/python/model.c",
+          "blob_sha": "49202a2c5cbdd8e57f0f60a538fb8c296aa391e0",
+          "size_bytes": 2723,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/python/model.c"
+        },
+        {
+          "path": "gpt_oss/metal/python/module.c",
+          "blob_sha": "2910c8f1d0280981b1d2a04a1d0438f6faaa8d7e",
+          "size_bytes": 1447,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/python/module.c"
+        },
+        {
+          "path": "gpt_oss/metal/python/module.h",
+          "blob_sha": "a837eee07ddb2a34f65e6648015a3b29d1066fea",
+          "size_bytes": 421,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/python/module.h"
+        },
+        {
+          "path": "gpt_oss/metal/python/tokenizer.c",
+          "blob_sha": "3107dc6db5882b5dfabe36678054db6c31aa7c75",
+          "size_bytes": 6907,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/python/tokenizer.c"
+        },
+        {
+          "path": "gpt_oss/metal/scripts/create-local-model.py",
+          "blob_sha": "7f16ba9912fa91079c609301b7c1c0f818178f9d",
+          "size_bytes": 14560,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/scripts/create-local-model.py"
+        },
+        {
+          "path": "gpt_oss/metal/source/accumulate.metal",
+          "blob_sha": "70dc4c2bb9ddeeba122257b30e0698c42f885ce3",
+          "size_bytes": 2450,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/accumulate.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/context.c",
+          "blob_sha": "f731c34abb1e0310d08054884e4ae04a6763ec18",
+          "size_bytes": 52299,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/context.c"
+        },
+        {
+          "path": "gpt_oss/metal/source/convert.metal",
+          "blob_sha": "1c44c39e0459438a92b27a480138743564c6db01",
+          "size_bytes": 3441,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/convert.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/embeddings.metal",
+          "blob_sha": "9cc7d1214fe100a897060081ddc0f8855b163b3e",
+          "size_bytes": 867,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/embeddings.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/expert_routing_metadata.metal",
+          "blob_sha": "2e2b95eb79442422b2e37f78035bdf61656fb59a",
+          "size_bytes": 1606,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/expert_routing_metadata.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/gather_and_accumulate.metal",
+          "blob_sha": "fd70a94fec8571b871dc765c67897fa333b9f316",
+          "size_bytes": 3011,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/gather_and_accumulate.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/generate.c",
+          "blob_sha": "ae6e680d30cb0c8e3de524a450a2429d348916ee",
+          "size_bytes": 12836,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/generate.c"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/datatype.h",
+          "blob_sha": "27e6117c4907d93c661832ff7aaa864a060435b3",
+          "size_bytes": 1203,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/datatype.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/datatype.hpp",
+          "blob_sha": "4093927056748a7de160546ff89e9067f0264b08",
+          "size_bytes": 3671,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/datatype.hpp"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/kernel-args.h",
+          "blob_sha": "5a7cf08799535f62e395ac1b3d975911d88cb247",
+          "size_bytes": 4564,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/kernel-args.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/log.h",
+          "blob_sha": "0e94d501350e8541b8ebb3ecbf1c3bf321f31fe1",
+          "size_bytes": 497,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/log.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/macros.h",
+          "blob_sha": "90361df3076a3ee71ee202500347145e2c8b5c6d",
+          "size_bytes": 3321,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/macros.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/math.h",
+          "blob_sha": "06f2b1f1dfd049ed94e2c79d6de424319c654e6b",
+          "size_bytes": 920,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/math.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/metal-kernels.h",
+          "blob_sha": "9ebb59de48d7a918aa8102b53fd04deaa4f37c16",
+          "size_bytes": 18465,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/metal-kernels.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/metal.h",
+          "blob_sha": "f38190f06e693de0b4817c2365dec5c6b9d7569c",
+          "size_bytes": 4106,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/metal.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/metal.hpp",
+          "blob_sha": "a143a11ab319cd5ce864b88affebd60d2eb29c6d",
+          "size_bytes": 12401,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/metal.hpp"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/model.h",
+          "blob_sha": "4b53c4d581ac985685bd39451321e0ef40f58c3c",
+          "size_bytes": 5965,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/model.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/rng.h",
+          "blob_sha": "048b8b7d49764f86bb7ee6b4d36ef99eba6f2884",
+          "size_bytes": 466,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/rng.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/rng.hpp",
+          "blob_sha": "e327a3398004c4bb9e37ff11a6a545712787a7c4",
+          "size_bytes": 583,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/rng.hpp"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/storage.h",
+          "blob_sha": "cc7ed7b4fee10cb407b78224db9d4b1ea8445625",
+          "size_bytes": 770,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/storage.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/include/internal/uuid.h",
+          "blob_sha": "0f52f8a425b32d2fc3d9b1edf1354e18213eb1b2",
+          "size_bytes": 4661,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/include/internal/uuid.h"
+        },
+        {
+          "path": "gpt_oss/metal/source/log.c",
+          "blob_sha": "ff7b2375eb97b4a0c1ca8bd28fdebf121c69c725",
+          "size_bytes": 1639,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/log.c"
+        },
+        {
+          "path": "gpt_oss/metal/source/matmul.metal",
+          "blob_sha": "00833c9643f17ef46294623b83d31d84f06473e3",
+          "size_bytes": 23502,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/matmul.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/metal-kernels.c",
+          "blob_sha": "0c758fa03415d5197f8e9ef19d296404e058abfe",
+          "size_bytes": 67810,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/metal-kernels.c"
+        },
+        {
+          "path": "gpt_oss/metal/source/metal.m",
+          "blob_sha": "03d6996249b881983f2a64f7adecf302f6fb233c",
+          "size_bytes": 18257,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/metal.m"
+        },
+        {
+          "path": "gpt_oss/metal/source/model.c",
+          "blob_sha": "8cec8596db64aee103d8a5bb65985548610e5123",
+          "size_bytes": 26427,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/model.c"
+        },
+        {
+          "path": "gpt_oss/metal/source/moematmul.metal",
+          "blob_sha": "a982a33ec7115712d1be9a44bc4f657d698c6bbe",
+          "size_bytes": 32543,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/moematmul.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/random.metal",
+          "blob_sha": "854a9d5525414f00c259c5212f7807ee7bded4c4",
+          "size_bytes": 3691,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/random.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/rmsnorm.metal",
+          "blob_sha": "fc4bcaa242e62fe69665abf9ad4788ddf5fe6a15",
+          "size_bytes": 2066,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/rmsnorm.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/rope.metal",
+          "blob_sha": "9de3bfa8d224ea05c1f8bf32743f5a4438261821",
+          "size_bytes": 2244,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/rope.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/sample.metal",
+          "blob_sha": "4a0efe3b60b708ac3acaead833914ee636b9ac05",
+          "size_bytes": 7423,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/sample.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/scatter.metal",
+          "blob_sha": "fc038708933549ff13190053700e974bb1ef7292",
+          "size_bytes": 3171,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/scatter.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/sdpa.metal",
+          "blob_sha": "d112569fb2f2115a79b013a7ec02e42419d7db6d",
+          "size_bytes": 15823,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/sdpa.metal"
+        },
+        {
+          "path": "gpt_oss/metal/source/tokenizer.c",
+          "blob_sha": "e1229d40e8f1855855da60a44f4c55000c2c646f",
+          "size_bytes": 3121,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/tokenizer.c"
+        },
+        {
+          "path": "gpt_oss/metal/source/topk.metal",
+          "blob_sha": "90f4e51c836fb2338916ed40e2ebcdd697e043c4",
+          "size_bytes": 6205,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/source/topk.metal"
+        },
+        {
+          "path": "gpt_oss/metal/test/bf16-f32-embeddings.cc",
+          "blob_sha": "6f6695cc4d7b1399feaaf338952e2228dba33a9e",
+          "size_bytes": 789,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/bf16-f32-embeddings.cc"
+        },
+        {
+          "path": "gpt_oss/metal/test/embeddings-kernel-tester.hpp",
+          "blob_sha": "83092a8c7f14c52562dc9f04028aaee32d9aa4fb",
+          "size_bytes": 4128,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/embeddings-kernel-tester.hpp"
+        },
+        {
+          "path": "gpt_oss/metal/test/f32-bf16w-matmul.cc",
+          "blob_sha": "745bff2e1c467b0510a6822a3ed6df6acb9b5e08",
+          "size_bytes": 2504,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/f32-bf16w-matmul.cc"
+        },
+        {
+          "path": "gpt_oss/metal/test/f32-bf16w-rmsnorm.cc",
+          "blob_sha": "f507851fb94347fe7e1bf7cbd714f2af3e863de2",
+          "size_bytes": 881,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/f32-bf16w-rmsnorm.cc"
+        },
+        {
+          "path": "gpt_oss/metal/test/f32-random.cc",
+          "blob_sha": "12a84677c4e3e3ed58a7d7a12e0f7185f9404190",
+          "size_bytes": 9402,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/f32-random.cc"
+        },
+        {
+          "path": "gpt_oss/metal/test/f32-rope.cc",
+          "blob_sha": "fe1b8d16e0b3c69d27aeeee1147d579bcafaa0c1",
+          "size_bytes": 2005,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/f32-rope.cc"
+        },
+        {
+          "path": "gpt_oss/metal/test/fill-random-kernel-tester.hpp",
+          "blob_sha": "fab242f396fffe8f76ac65300ea9740f68beb462",
+          "size_bytes": 3029,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/fill-random-kernel-tester.hpp"
+        },
+        {
+          "path": "gpt_oss/metal/test/matmul-kernel-tester.hpp",
+          "blob_sha": "d148e3c0b0edbf5840758115ebcd55ac5a22f623",
+          "size_bytes": 13397,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/matmul-kernel-tester.hpp"
+        },
+        {
+          "path": "gpt_oss/metal/test/mf4-f32-convert.cc",
+          "blob_sha": "895b88a4b6138a588794ac7a2c9e95b30adfdad7",
+          "size_bytes": 5146,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/mf4-f32-convert.cc"
+        },
+        {
+          "path": "gpt_oss/metal/test/rmsnorm-kernel-tester.hpp",
+          "blob_sha": "3111eecb96a872f618f7bb085f98f12eecec238d",
+          "size_bytes": 5302,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/rmsnorm-kernel-tester.hpp"
+        },
+        {
+          "path": "gpt_oss/metal/test/rope-kernel-tester.hpp",
+          "blob_sha": "641098481f30c3b2662cb73dd7f2b3d62c62f881",
+          "size_bytes": 7910,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/rope-kernel-tester.hpp"
+        },
+        {
+          "path": "gpt_oss/metal/test/u32-random.cc",
+          "blob_sha": "9c2ac3967166b1212575def0f4bd5fed1f3bed47",
+          "size_bytes": 2016,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/metal/test/u32-random.cc"
+        },
+        {
+          "path": "gpt_oss/responses_api/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size_bytes": 0,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/__init__.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/api_server.py",
+          "blob_sha": "910af5eb1d47f0ba819a3725b45d55e0de25bd2c",
+          "size_bytes": 60511,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/api_server.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/events.py",
+          "blob_sha": "aef3be23965de519a630e7cb23b03a141ca061e1",
+          "size_bytes": 5690,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/events.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/inference/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size_bytes": 0,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/inference/__init__.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/inference/metal.py",
+          "blob_sha": "9b62b6603d0e39c39b4e5a09245db54c752b1fb8",
+          "size_bytes": 1241,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/inference/metal.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/inference/ollama.py",
+          "blob_sha": "e0196c6df06a0c7306ce1c447cbed8a09efdcfd2",
+          "size_bytes": 7039,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/inference/ollama.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/inference/stub.py",
+          "blob_sha": "83d0321898b2c15c101388e6e89a34f969670834",
+          "size_bytes": 2352,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/inference/stub.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/inference/transformers.py",
+          "blob_sha": "c743707c612f2ca345eb800b43dfd2bfb3446a40",
+          "size_bytes": 1709,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/inference/transformers.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/inference/triton.py",
+          "blob_sha": "cb08be312204c63808fc4d9a46b8e4c07b5600c0",
+          "size_bytes": 3039,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/inference/triton.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/inference/vllm.py",
+          "blob_sha": "9c07c551bcfb52b8efbc0045e342705ffef2b329",
+          "size_bytes": 2899,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/inference/vllm.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/serve.py",
+          "blob_sha": "35fc3f4c012c27e8566aeae62976a30802daab90",
+          "size_bytes": 1850,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/serve.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/types.py",
+          "blob_sha": "2250aa281c6e4647b1da387e59cd1665924c3003",
+          "size_bytes": 5801,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/types.py"
+        },
+        {
+          "path": "gpt_oss/responses_api/utils.py",
+          "blob_sha": "4505f9dabeee7cbb528f423fc3f997172275b17a",
+          "size_bytes": 2184,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/responses_api/utils.py"
+        },
+        {
+          "path": "gpt_oss/tokenizer.py",
+          "blob_sha": "866077f5e114e3286ec14ffbba83fb950bfa127a",
+          "size_bytes": 1002,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tokenizer.py"
+        },
+        {
+          "path": "gpt_oss/tools/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size_bytes": 0,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tools/__init__.py"
+        },
+        {
+          "path": "gpt_oss/tools/apply_patch.md",
+          "blob_sha": "ea6c9c5863398979a9209c6171c1a531941873af",
+          "size_bytes": 2578,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tools/apply_patch.md"
+        },
+        {
+          "path": "gpt_oss/tools/apply_patch.py",
+          "blob_sha": "a1ecb113c26643dcae498c57bc3a3e64b9d2750d",
+          "size_bytes": 17575,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tools/apply_patch.py"
+        },
+        {
+          "path": "gpt_oss/tools/python_docker/docker_tool.py",
+          "blob_sha": "1e3535ac4685f7894dc5cfe3d9f537f5badd7083",
+          "size_bytes": 13394,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tools/python_docker/docker_tool.py"
+        },
+        {
+          "path": "gpt_oss/tools/simple_browser/__init__.py",
+          "blob_sha": "da3ff2806ee0bf4374e434ccd0d5fc0ba3652011",
+          "size_bytes": 177,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tools/simple_browser/__init__.py"
+        },
+        {
+          "path": "gpt_oss/tools/simple_browser/backend.py",
+          "blob_sha": "ddd165c7050216cb86be49766f18a6079722f930",
+          "size_bytes": 7915,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tools/simple_browser/backend.py"
+        },
+        {
+          "path": "gpt_oss/tools/simple_browser/page_contents.py",
+          "blob_sha": "6fffd3f1755a62b4d5cd2e4f1e5f93cad39114e7",
+          "size_bytes": 9605,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tools/simple_browser/page_contents.py"
+        },
+        {
+          "path": "gpt_oss/tools/simple_browser/simple_browser_tool.py",
+          "blob_sha": "913ee0bdc14b2d894d9a05f9a67d39cbe12437c5",
+          "size_bytes": 23073,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tools/simple_browser/simple_browser_tool.py"
+        },
+        {
+          "path": "gpt_oss/tools/tool.py",
+          "blob_sha": "210a3d198b76d035b6371a79ac6c1fb3f428f257",
+          "size_bytes": 3683,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/tools/tool.py"
+        },
+        {
+          "path": "gpt_oss/torch/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size_bytes": 0,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/torch/__init__.py"
+        },
+        {
+          "path": "gpt_oss/torch/model.py",
+          "blob_sha": "9180d4936860cfd2a95447245904a893a6aa607e",
+          "size_bytes": 16251,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/torch/model.py"
+        },
+        {
+          "path": "gpt_oss/torch/utils.py",
+          "blob_sha": "ce87a85df3f135b1bf492ed8a2dd3254156c5f5b",
+          "size_bytes": 1179,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/torch/utils.py"
+        },
+        {
+          "path": "gpt_oss/torch/weights.py",
+          "blob_sha": "aa5df58a06bb67bb73a320ab2a1c625be7be3d00",
+          "size_bytes": 5144,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/torch/weights.py"
+        },
+        {
+          "path": "gpt_oss/triton/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size_bytes": 0,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/triton/__init__.py"
+        },
+        {
+          "path": "gpt_oss/triton/attention.py",
+          "blob_sha": "bf689055f09ef22ee241cd8faa1bc0263e9aa79f",
+          "size_bytes": 8367,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/triton/attention.py"
+        },
+        {
+          "path": "gpt_oss/triton/model.py",
+          "blob_sha": "2e14478fa66755ce3bef1b28e9087f9c50b6f710",
+          "size_bytes": 18470,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/triton/model.py"
+        },
+        {
+          "path": "gpt_oss/triton/moe.py",
+          "blob_sha": "925dbd54c0276750fa556e9c04af79e8f01212c4",
+          "size_bytes": 2741,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/triton/moe.py"
+        },
+        {
+          "path": "gpt_oss/vllm/token_generator.py",
+          "blob_sha": "000f3227c91701c43c9f7297baaa281fee692278",
+          "size_bytes": 2180,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/gpt_oss/vllm/token_generator.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "blob_sha": "f509ed054768b4dd3432cdd587540c5e5b9ddd5b",
+          "size_bytes": 1267,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/pyproject.toml"
+        },
+        {
+          "path": "tests-data/basic-event-stream.txt",
+          "blob_sha": "38cef06476101c2f606dfab53c15871c12642cc7",
+          "size_bytes": 6842,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/tests-data/basic-event-stream.txt"
+        },
+        {
+          "path": "tests-data/web-search-event-stream.txt",
+          "blob_sha": "37e0c53f4b439e75145eedb4d2582aff54f1253d",
+          "size_bytes": 52265,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/tests-data/web-search-event-stream.txt"
+        },
+        {
+          "path": "tests/conftest.py",
+          "blob_sha": "4c008a3a7af8ffae8bf5ebe9d9d5fd804a8c7858",
+          "size_bytes": 2953,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/tests/conftest.py"
+        },
+        {
+          "path": "tests/gpt_oss/tools/simple_browser/test_backend.py",
+          "blob_sha": "90562a8774c29072ddaeee2d0c153564340ba23f",
+          "size_bytes": 5961,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/tests/gpt_oss/tools/simple_browser/test_backend.py"
+        },
+        {
+          "path": "tests/test_api_endpoints.py",
+          "blob_sha": "7fd354bb067bace724d36494db150a9da1194676",
+          "size_bytes": 9608,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/tests/test_api_endpoints.py"
+        },
+        {
+          "path": "tests/test_responses_api.py",
+          "blob_sha": "c3caec3e0ef151dd47f74cf4ac135c5a9a89cd33",
+          "size_bytes": 1133,
+          "url": "https://github.com/openai/gpt-oss/blob/277020131d524f06bed5f66b694a92ed7f6e5224/tests/test_responses_api.py"
+        }
+      ]
+    },
+    {
+      "id": "speech-generation-interface",
+      "repo": "openai/openai-fm",
+      "commit": "434b7f7622900c7341bfe9f9737858fcfc310e8f",
+      "license": "MIT",
+      "role": "Next.js text-to-speech demo, voice catalog, audio generation API route and browser playback UI.",
+      "tree_sha": "434b7f7622900c7341bfe9f9737858fcfc310e8f",
+      "truncated": false,
+      "files": [
+        {
+          "path": ".env.example",
+          "blob_sha": "5378508947bb50f4788410be93b7bef91f649f36",
+          "size_bytes": 361,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/.env.example"
+        },
+        {
+          "path": ".gitignore",
+          "blob_sha": "3d07a4d4bccd74c3ef8e77957fe6c3e9a3fd8904",
+          "size_bytes": 456,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/.gitignore"
+        },
+        {
+          "path": "LICENSE",
+          "blob_sha": "ad0abbc418591dbe85544150546714dd4603d78a",
+          "size_bytes": 1053,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "blob_sha": "9bdee73ec061dfb8a4f796617bc2d1d32fcee139",
+          "size_bytes": 3097,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/README.md"
+        },
+        {
+          "path": "eslint.config.mjs",
+          "blob_sha": "c85fb67c463f20d1ee449b0ffee725a61dfb9259",
+          "size_bytes": 393,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/eslint.config.mjs"
+        },
+        {
+          "path": "global.d.ts",
+          "blob_sha": "fe10b7a772639827d1ea60b1d3a44396995b3055",
+          "size_bytes": 174,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/global.d.ts"
+        },
+        {
+          "path": "next.config.ts",
+          "blob_sha": "3b24098bce1897fc925d9e0a306c2d26fc3fcd60",
+          "size_bytes": 1195,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/next.config.ts"
+        },
+        {
+          "path": "package-lock.json",
+          "blob_sha": "703e2ad660dbedfaaf66838d2ab6f466d1f93eda",
+          "size_bytes": 286831,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/package-lock.json"
+        },
+        {
+          "path": "package.json",
+          "blob_sha": "9949a6923e8b47e8b77b971af2ff093d20c2ebc6",
+          "size_bytes": 1139,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/package.json"
+        },
+        {
+          "path": "postcss.config.mjs",
+          "blob_sha": "c7bcb4b1ee14cd5e25078c2c934529afdd2a7df9",
+          "size_bytes": 81,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/postcss.config.mjs"
+        },
+        {
+          "path": "public/click.wav",
+          "blob_sha": "9626bd8e702d3a122aae40e48f09862c94cb2ebe",
+          "size_bytes": 48484,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/public/click.wav"
+        },
+        {
+          "path": "public/favicon.ico",
+          "blob_sha": "ada73f991cff03d23a3c91405aee63dd7aa7bc02",
+          "size_bytes": 1439,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/public/favicon.ico"
+        },
+        {
+          "path": "public/favicon.png",
+          "blob_sha": "ada73f991cff03d23a3c91405aee63dd7aa7bc02",
+          "size_bytes": 1439,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/public/favicon.png"
+        },
+        {
+          "path": "public/favicon.svg",
+          "blob_sha": "1990323ab1956fa8488b1244e4e5bd1d9d52ded2",
+          "size_bytes": 161,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/public/favicon.svg"
+        },
+        {
+          "path": "public/og-image.png",
+          "blob_sha": "793743072cc84474553e64d09162481ecc87785b",
+          "size_bytes": 27221,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/public/og-image.png"
+        },
+        {
+          "path": "public/pressed.wav",
+          "blob_sha": "6c4b93ff8ff2fdbe73812da55995c09dd1d16f8d",
+          "size_bytes": 52909,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/public/pressed.wav"
+        },
+        {
+          "path": "public/screenshot.jpg",
+          "blob_sha": "64ad4eef83c360b59446334eaab0ec62dcae2906",
+          "size_bytes": 982576,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/public/screenshot.jpg"
+        },
+        {
+          "path": "public/worker-444eae9e2e1bdd6edd8969f319655e70.js",
+          "blob_sha": "0f50d0b02aca8d74e511b529d9015aebec4a6bfa",
+          "size_bytes": 1523,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/public/worker-444eae9e2e1bdd6edd8969f319655e70.js"
+        },
+        {
+          "path": "src/app/api/generate/route.ts",
+          "blob_sha": "3a2c30a4b670488813770c74625b1653a96b4e55",
+          "size_bytes": 4083,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/app/api/generate/route.ts"
+        },
+        {
+          "path": "src/app/api/share/route.ts",
+          "blob_sha": "b1cb7ee418231854b721b84d948bbca4de414a73",
+          "size_bytes": 1445,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/app/api/share/route.ts"
+        },
+        {
+          "path": "src/app/globals.css",
+          "blob_sha": "99d36fb5a2eb79a098da079e518ecf77c2dcd571",
+          "size_bytes": 1034,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/app/globals.css"
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "blob_sha": "bd88a671ee254f69007f8958625034cc2211cada",
+          "size_bytes": 1099,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/app/layout.tsx"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "blob_sha": "368b17742df76b800fa3628950f6c9ee01abea56",
+          "size_bytes": 129,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/app/page.tsx"
+        },
+        {
+          "path": "src/app/tmp.middleware.ts",
+          "blob_sha": "82b86dec24fccb830926452017d0233bd0959c78",
+          "size_bytes": 2187,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/app/tmp.middleware.ts"
+        },
+        {
+          "path": "src/components/ClientDynamicTTS.tsx",
+          "blob_sha": "38ef2d6b6151d375375c3850b83f97bd8b19818b",
+          "size_bytes": 242,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ClientDynamicTTS.tsx"
+        },
+        {
+          "path": "src/components/CodeCopyButton.tsx",
+          "blob_sha": "834172f9abd61ec787c92f52445a88099f38dd48",
+          "size_bytes": 1163,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/CodeCopyButton.tsx"
+        },
+        {
+          "path": "src/components/DownloadButton.tsx",
+          "blob_sha": "bca5114caae069c324dd2c0c7d36f81597cdfae9",
+          "size_bytes": 4408,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/DownloadButton.tsx"
+        },
+        {
+          "path": "src/components/PlayButton.tsx",
+          "blob_sha": "279ebfe94bb16a72064b4d3740329dcb2b71cf00",
+          "size_bytes": 5667,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/PlayButton.tsx"
+        },
+        {
+          "path": "src/components/ShareButton.tsx",
+          "blob_sha": "52d488b4b5b9bb9538cb9889363a697259863d4b",
+          "size_bytes": 1799,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ShareButton.tsx"
+        },
+        {
+          "path": "src/components/ShareDialog.tsx",
+          "blob_sha": "a88b6b120cb9d8e7bae1825c766ac098d23c3d49",
+          "size_bytes": 2567,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ShareDialog.tsx"
+        },
+        {
+          "path": "src/components/TTSPage.tsx",
+          "blob_sha": "38fc156fd6bc812290376e4eae5d5b250dbf33d4",
+          "size_bytes": 8265,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/TTSPage.tsx"
+        },
+        {
+          "path": "src/components/ui/Block.tsx",
+          "blob_sha": "fcd471d1d0b7916873b5256317a75fa1190e00d2",
+          "size_bytes": 2220,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/Block.tsx"
+        },
+        {
+          "path": "src/components/ui/BrowserNotSupported.tsx",
+          "blob_sha": "5b0f23d60a2499caa74a8354f66b5fbf61ce44f1",
+          "size_bytes": 1102,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/BrowserNotSupported.tsx"
+        },
+        {
+          "path": "src/components/ui/Button.module.css",
+          "blob_sha": "7edbb14049b87b6576fca3a8ed4b4c3b14e91446",
+          "size_bytes": 5125,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/Button.module.css"
+        },
+        {
+          "path": "src/components/ui/Button.tsx",
+          "blob_sha": "70fb15a27421f6195feaf3ecdd4fb62aba761fe6",
+          "size_bytes": 1745,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/Button.tsx"
+        },
+        {
+          "path": "src/components/ui/DevMode.module.css",
+          "blob_sha": "46040977a4286c025f6f62f2d076155a70989ff5",
+          "size_bytes": 108,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/DevMode.module.css"
+        },
+        {
+          "path": "src/components/ui/DevMode.tsx",
+          "blob_sha": "e99ebc0b9eb47b492875a8e46204dd4ca0bc7806",
+          "size_bytes": 3813,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/DevMode.tsx"
+        },
+        {
+          "path": "src/components/ui/Footer.module.css",
+          "blob_sha": "7ffbadc14932cad2c7c03bcdf2919dc8ec59ff76",
+          "size_bytes": 518,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/Footer.module.css"
+        },
+        {
+          "path": "src/components/ui/Footer.tsx",
+          "blob_sha": "7474ba968bb10b3f93ec414f0dd7cffea9a1d87a",
+          "size_bytes": 1251,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/Footer.tsx"
+        },
+        {
+          "path": "src/components/ui/Header.tsx",
+          "blob_sha": "c37e5a50f34a61eab8b428ed462d63eaf87aa9a0",
+          "size_bytes": 5305,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/Header.tsx"
+        },
+        {
+          "path": "src/components/ui/Icons.tsx",
+          "blob_sha": "bbd8b974cc89b64d3c799dde8b8c4931a741d7c2",
+          "size_bytes": 19099,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/Icons.tsx"
+        },
+        {
+          "path": "src/components/ui/Switcher.module.css",
+          "blob_sha": "bc398ec514ef56b4054e112929f8c831e0fa76f7",
+          "size_bytes": 926,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/Switcher.module.css"
+        },
+        {
+          "path": "src/components/ui/Switcher.tsx",
+          "blob_sha": "73d2df77b2827d3849d5209393b5d06e3b59de3d",
+          "size_bytes": 977,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/components/ui/Switcher.tsx"
+        },
+        {
+          "path": "src/hooks/useAudioClip.tsx",
+          "blob_sha": "885ad63b2769e945eb98daf04379eeb26b72233c",
+          "size_bytes": 665,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/hooks/useAudioClip.tsx"
+        },
+        {
+          "path": "src/hooks/useBodyScrollable.tsx",
+          "blob_sha": "6b20dcf735f5c25b250e556deabf540369885580",
+          "size_bytes": 745,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/hooks/useBodyScrollable.tsx"
+        },
+        {
+          "path": "src/hooks/useCopiedDelay.tsx",
+          "blob_sha": "a0f1525b406a6c2e4b29691ddfc437f626c8cc85",
+          "size_bytes": 509,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/hooks/useCopiedDelay.tsx"
+        },
+        {
+          "path": "src/hooks/useServiceWorker.ts",
+          "blob_sha": "b73df113f1bc535b16b2fcae81c3839724d90a95",
+          "size_bytes": 1438,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/hooks/useServiceWorker.ts"
+        },
+        {
+          "path": "src/lib/codeSnippet.ts",
+          "blob_sha": "546ed9e89d41848b7772ea8ceb674ba90933c696",
+          "size_bytes": 1530,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/lib/codeSnippet.ts"
+        },
+        {
+          "path": "src/lib/copyText.ts",
+          "blob_sha": "fdae0aa710d7b300c6514b4aadeef00b359cad69",
+          "size_bytes": 1543,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/lib/copyText.ts"
+        },
+        {
+          "path": "src/lib/library.ts",
+          "blob_sha": "82f8fc15659eeafbdd82776d85fe63a68ddbdc12",
+          "size_bytes": 36845,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/lib/library.ts"
+        },
+        {
+          "path": "src/lib/store.ts",
+          "blob_sha": "e8df5b8fbe7fbb3d78623573e43dc4f2455fcc76",
+          "size_bytes": 2224,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/lib/store.ts"
+        },
+        {
+          "path": "src/lib/types.ts",
+          "blob_sha": "9c1d28a49bdb23dbfb2a1306451f7f4af8fb7e57",
+          "size_bytes": 102,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/src/lib/types.ts"
+        },
+        {
+          "path": "tailwind.config.mjs",
+          "blob_sha": "ac1cbbb03153c641f11e76a44707156bfb74c689",
+          "size_bytes": 273,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/tailwind.config.mjs"
+        },
+        {
+          "path": "tsconfig.json",
+          "blob_sha": "c1334095f876a408c10f2357faaced969ec090ab",
+          "size_bytes": 602,
+          "url": "https://github.com/openai/openai-fm/blob/434b7f7622900c7341bfe9f9737858fcfc310e8f/tsconfig.json"
+        }
+      ]
+    }
+  ]
+}
