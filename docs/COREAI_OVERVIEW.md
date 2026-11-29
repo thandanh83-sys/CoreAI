@@ -13,7 +13,7 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Git-tracked files | 546 | Toàn bộ blob trong cây `main` sau khi bổ sung validator và task planner |
+| Git-tracked files | 546 | Toàn bộ blob trong cây `main` sau khi đồng bộ source indexes và thêm ModelProviderRouter |
 | Component manifests | 47 | Manifest tìm thấy dưới `library/` |
 | Enabled components | 47 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |

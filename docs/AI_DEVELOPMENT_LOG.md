@@ -239,6 +239,6 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 ### Updated inventory and verification boundary
 
-- Expected inventory after this change: 546 tracked blobs, 47 enabled component manifests, 5 agent manifests.
-- New ModelProviderRouter tests are included in the existing Node test suite. GitHub Actions must pass before the implementation is considered verified.
+- Verified inventory after this change: 771 tree entries / 546 tracked blobs, 47 enabled component manifests and 5 agent manifests; the recursive tree was not truncated.
+- GitHub Actions run [46226270394](https://github.com/thandanh83-sys/CoreAI/actions/runs/46226270394) completed successfully. Both JavaScript and Python jobs passed, including the full Node test suite, generated catalog comparison, platform config/schema validation and Prompt Linter tests.
 - This audit covers every upstream tree path and metadata entry plus focused code review of the relevant orchestration, agent, provider-client, model-runtime and speech subsystems. It is not a line-by-line correctness/security audit of all 8,544 upstream files.
