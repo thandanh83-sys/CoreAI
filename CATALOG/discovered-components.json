@@ -230,7 +230,7 @@
       ],
       "status": "ORIGINAL_PROVIDER_INDEPENDENT_IMPLEMENTATION",
       "manifest_path": "library/machine_learning/collaborative_filtering_recommender/component.json",
-      "component_path": "library/machine_learning/collaborative_filtering_recommender/",
+      "component_path": "library/machine_learning/collaborative_filtering_recommender",
       "entrypoint_path": "library/machine_learning/collaborative_filtering_recommender/index.js"
     },
     {
@@ -441,7 +441,7 @@
         "sklearn/tree/_classes.py"
       ],
       "manifest_path": "library/machine_learning/decision_tree_classifier/component.json",
-      "component_path": "library/machine_learning/decision_tree_classifier/",
+      "component_path": "library/machine_learning/decision_tree_classifier",
       "entrypoint_path": "library/machine_learning/decision_tree_classifier/index.js"
     },
     {
@@ -1230,7 +1230,7 @@
         "sklearn/cluster/_kmeans.py"
       ],
       "manifest_path": "library/machine_learning/kmeans_clustering/component.json",
-      "component_path": "library/machine_learning/kmeans_clustering/",
+      "component_path": "library/machine_learning/kmeans_clustering",
       "entrypoint_path": "library/machine_learning/kmeans_clustering/index.js"
     },
     {
@@ -1273,7 +1273,7 @@
         "sklearn/neighbors/_classification.py"
       ],
       "manifest_path": "library/machine_learning/knn_classifier/component.json",
-      "component_path": "library/machine_learning/knn_classifier/",
+      "component_path": "library/machine_learning/knn_classifier",
       "entrypoint_path": "library/machine_learning/knn_classifier/index.js"
     },
     {
@@ -1570,7 +1570,7 @@
         "sklearn/naive_bayes.py"
       ],
       "manifest_path": "library/machine_learning/naive_bayes_text_classifier/component.json",
-      "component_path": "library/machine_learning/naive_bayes_text_classifier/",
+      "component_path": "library/machine_learning/naive_bayes_text_classifier",
       "entrypoint_path": "library/machine_learning/naive_bayes_text_classifier/index.js"
     },
     {
@@ -1895,7 +1895,7 @@
       ],
       "status": "REVIEWED_TABULAR_RL_PRIMITIVE",
       "manifest_path": "library/machine_learning/q_learning_agent/component.json",
-      "component_path": "library/machine_learning/q_learning_agent/",
+      "component_path": "library/machine_learning/q_learning_agent",
       "entrypoint_path": "library/machine_learning/q_learning_agent/index.js"
     },
     {
@@ -2346,7 +2346,7 @@
       ],
       "status": "REVIEWED_OPTIONAL_RUNTIME_NOT_INSTALLED",
       "manifest_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/component.json",
-      "component_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/",
+      "component_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter",
       "entrypoint_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/index.js"
     },
     {
@@ -2463,7 +2463,7 @@
       ],
       "status": "VECTOR_INDEX_ONLY_NO_EMBEDDING_MODEL",
       "manifest_path": "library/knowledge_systems/vector_similarity_index/component.json",
-      "component_path": "library/knowledge_systems/vector_similarity_index/",
+      "component_path": "library/knowledge_systems/vector_similarity_index",
       "entrypoint_path": "library/knowledge_systems/vector_similarity_index/index.js"
     },
     {
