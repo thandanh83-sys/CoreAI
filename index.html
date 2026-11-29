@@ -44,12 +44,12 @@
     <div class="wrap presentation-nav">
       <a class="presentation-mark" href="#intro" aria-label="CoreAI — về phần bắt đầu">C<span>.</span></a>
       <nav class="slide-nav" aria-label="Điều hướng sáu phần">
-        <a href="#intro" class="active" aria-current="location">01 / BẮT ĐẦU</a>
-        <a href="#overview">02 / TỔNG QUAN</a>
-        <a href="#architecture">03 / KIẾN TRÚC</a>
-        <a href="#library">04 / MÃ NGUỒN</a>
-        <a href="#process">05 / PHÁT TRIỂN</a>
-        <a href="#current">06 / HIỆN TẠI</a>
+        <a href="#intro" class="active" aria-current="location">BẮT ĐẦU</a>
+        <a href="#overview">TỔNG QUAN</a>
+        <a href="#architecture">KIẾN TRÚC</a>
+        <a href="#library">MÃ NGUỒN</a>
+        <a href="#process">PHÁT TRIỂN</a>
+        <a href="#current">HIỆN TẠI</a>
       </nav>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Bật chế độ tối">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -62,7 +62,7 @@
     <section class="slide slide-intro" id="intro" data-slide aria-labelledby="intro-title">
       <div class="wrap slide-inner intro-slide-grid">
         <div class="slide-copy reveal">
-          <p class="slide-index">COREAI <span>/ 01</span></p>
+          <p class="slide-index">COREAI</p>
           <p class="eyebrow">RESEARCH · STRUCTURE · VALIDATION</p>
           <h1 id="intro-title">Một nền móng<br><em>cho trí tuệ có cấu trúc.</em></h1>
           <p class="slide-lead">CoreAI là kho nghiên cứu và thư viện thành phần AI độc lập. Dự án chọn cách đi từng bước: hiểu rõ thành phần, xác định ranh giới và kiểm chứng trước khi mở rộng.</p>
@@ -87,17 +87,17 @@
         </div>
         <div class="slide-cards three-cards">
           <article class="slide-card reveal">
-            <span>01 / RESEARCH</span>
+            <span>RESEARCH</span>
             <h3>Khảo cứu có nguồn gốc</h3>
             <p>Ghi nhận tư liệu upstream, nguồn tham khảo, giấy phép và bối cảnh. Mã được lưu để nghiên cứu không tự động trở thành mã runtime.</p>
           </article>
           <article class="slide-card reveal">
-            <span>02 / COMPONENTS</span>
+            <span>COMPONENTS</span>
             <h3>Thành phần có hợp đồng</h3>
             <p>Chọn lọc những phần phù hợp, tổ chức thành component có manifest, API, giới hạn và kiểm thử tương ứng.</p>
           </article>
           <article class="slide-card reveal">
-            <span>03 / VALIDATION</span>
+            <span>VALIDATION</span>
             <h3>Kiểm chứng trước tuyên bố</h3>
             <p>Phân biệt rõ phần đã triển khai, phần đang thử nghiệm và ý tưởng mới chỉ nằm trong danh mục định hướng.</p>
           </article>
@@ -114,13 +114,13 @@
           <p>Các nhóm dưới đây mô tả những miền năng lực chính trong hệ thống, không phải một pipeline cố định cho mọi tác vụ.</p>
         </div>
         <div class="architecture-flow reveal">
-          <article><span>01 / INPUT</span><h3>Tiếp nhận</h3><p>Chuẩn hóa văn bản, tài liệu và ý định đầu vào.</p></article>
+          <article><span>INPUT</span><h3>Tiếp nhận</h3><p>Chuẩn hóa văn bản, tài liệu và ý định đầu vào.</p></article>
           <i aria-hidden="true">→</i>
-          <article><span>02 / KNOWLEDGE</span><h3>Tri thức & bộ nhớ</h3><p>Tổ chức dữ liệu, quan hệ và ngữ cảnh.</p></article>
+          <article><span>KNOWLEDGE</span><h3>Tri thức & bộ nhớ</h3><p>Tổ chức dữ liệu, quan hệ và ngữ cảnh.</p></article>
           <i aria-hidden="true">→</i>
-          <article><span>03 / WORKFLOW</span><h3>Điều phối</h3><p>Kết nối component thành chuỗi hoặc đồ thị tác vụ.</p></article>
+          <article><span>WORKFLOW</span><h3>Điều phối</h3><p>Kết nối component thành chuỗi hoặc đồ thị tác vụ.</p></article>
           <i aria-hidden="true">→</i>
-          <article><span>04 / QUALITY</span><h3>Kiểm định</h3><p>Kiểm tra hợp đồng, phạm vi và điều kiện an toàn.</p></article>
+          <article><span>QUALITY</span><h3>Kiểm định</h3><p>Kiểm tra hợp đồng, phạm vi và điều kiện an toàn.</p></article>
         </div>
         <div class="architecture-note reveal">
           <strong>Ranh giới quan trọng</strong>
@@ -158,9 +158,9 @@
           <p>Một thành phần chỉ nên tiến gần runtime khi đã làm rõ nguồn gốc, hợp đồng, giới hạn và bằng chứng kiểm thử.</p>
         </div>
         <div class="process-steps reveal">
-          <div><span>01 / DISCOVER</span><h3>Khảo cứu</h3><p>Đọc nguồn, xác định vấn đề cần giải quyết và kiểm tra giấy phép, provenance.</p></div>
-          <div><span>02 / ADAPT</span><h3>Chuyển hóa</h3><p>Thiết kế API và manifest phù hợp; không ghép nối tùy tiện hoặc xóa ranh giới.</p></div>
-          <div><span>03 / VERIFY</span><h3>Kiểm chứng</h3><p>Chạy test, xác thực schema và CI; chỉ cập nhật trạng thái khi có bằng chứng.</p></div>
+          <div><span>DISCOVER</span><h3>Khảo cứu</h3><p>Đọc nguồn, xác định vấn đề cần giải quyết và kiểm tra giấy phép, provenance.</p></div>
+          <div><span>ADAPT</span><h3>Chuyển hóa</h3><p>Thiết kế API và manifest phù hợp; không ghép nối tùy tiện hoặc xóa ranh giới.</p></div>
+          <div><span>VERIFY</span><h3>Kiểm chứng</h3><p>Chạy test, xác thực schema và CI; chỉ cập nhật trạng thái khi có bằng chứng.</p></div>
         </div>
         <div class="process-footer reveal">
           <span class="pill"><span class="pill-dot"></span> Contract first</span>
