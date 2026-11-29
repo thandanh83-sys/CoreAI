@@ -38,6 +38,17 @@
 - [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tổng hợp có liên kết tới các profile con.
 - [Resource taxonomy](CATALOG/resource-taxonomy.json): nhãn đa chiều AI_TYPE, IND, SUB và USE.
 
+## Expanded capability catalog
+
+CoreAI now records 200 additional capability areas (numbers **9–208**) across seven groups. This is a reference-only taxonomy and gap analysis, not 200 new runtime components.
+
+- [Expanded capabilities catalog](CATALOG/expanded-capabilities.json): names, operation scope, coverage status and mappings to related enabled components.
+- [Capability catalog guide](docs/EXPANDED_CAPABILITY_CATALOG.md): group map, status semantics and update rules.
+- [Capability catalog schema](schemas/expanded-capabilities.schema.json): JSON Schema contract.
+- Validation: `python scripts/validate-expanded-capabilities.py`.
+
+Initial mapping: **121** records have related foundations (partial coverage only), while **79** have no directly mapped enabled component. The catalog does not promote either group to complete implementation status.
+
 ## Unified Platform, Proxy & Metadata Registry
 
 CoreAI now has one navigation and validation entry point for its platform ecosystem, proxy capability catalog and metadata definitions.
