@@ -1,0 +1,3418 @@
+{
+  "schema_version": 1,
+  "catalog_id": "coreai-expanded-capabilities-200",
+  "title": "CoreAI Expanded Capability Taxonomy",
+  "status": "REFERENCE_ONLY_GAP_ANALYSIS",
+  "source": "User-supplied capability list numbered 9–208",
+  "purpose": "Maps 200 proposed capability areas to currently enabled CoreAI components without asserting that a broad capability is fully implemented.",
+  "base_scope": {
+    "note": "This catalog contains the 200 additional capabilities numbered 9–208. It does not duplicate or redefine the eight pre-existing capability layers.",
+    "active_component_count_at_mapping": 48
+  },
+  "numbering": {
+    "first": 9,
+    "last": 208,
+    "count": 200
+  },
+  "status_semantics": {
+    "PARTIAL_FOUNDATION": "One or more related enabled components exist, but they cover only part of the target capability; end-to-end support is not established.",
+    "NOT_IMPLEMENTED": "No directly related enabled component was mapped in the current discovered-components catalog."
+  },
+  "groups": [
+    {
+      "id": "multimodal-perception-ingestion",
+      "name": "Multimedia & Perception",
+      "range": [
+        9,
+        33
+      ],
+      "description": "Media, document, code, sensor, web/API and structured-input perception/ingestion.",
+      "count": 25
+    },
+    {
+      "id": "knowledge-search-memory",
+      "name": "Knowledge, Search & Advanced Memory",
+      "range": [
+        34,
+        58
+      ],
+      "description": "Vector/hybrid retrieval, graph/fact models, memory lifecycle, ACL, provenance and catalogs.",
+      "count": 25
+    },
+    {
+      "id": "reasoning-planning-decision",
+      "name": "Reasoning, Planning & Decision",
+      "range": [
+        59,
+        83
+      ],
+      "description": "Goals, plans, constraints, trade-offs, diagnosis, reflection, uncertainty and strategic decisions.",
+      "count": 25
+    },
+    {
+      "id": "agent-tools-execution",
+      "name": "Agent, Tool & Execution Orchestration",
+      "range": [
+        84,
+        108
+      ],
+      "description": "Workers, handoffs, supervisors, tool execution, queues, approval, provider routing and state.",
+      "count": 25
+    },
+    {
+      "id": "conversation-ui-multiplatform",
+      "name": "Conversation, UI & Multiplatform Experience",
+      "range": [
+        109,
+        133
+      ],
+      "description": "Sessions, clarification, localization, response layout, UI/client bridges, progress and explainability.",
+      "count": 25
+    },
+    {
+      "id": "validation-safety-evolution",
+      "name": "Validation, Safety, Observability & Evolution",
+      "range": [
+        134,
+        158
+      ],
+      "description": "Contracts, grounding, safety, evaluation, metrics, replay, skill/code evolution and release controls.",
+      "count": 25
+    },
+    {
+      "id": "domain-environment-operations",
+      "name": "Domain, Field & Environment Operations",
+      "range": [
+        159,
+        208
+      ],
+      "description": "Software, data, research, education, productivity, specialist domains, infrastructure and continual learning.",
+      "count": 50
+    }
+  ],
+  "capability_count": 200,
+  "capabilities": [
+    {
+      "number": 9,
+      "id": "vision-perception",
+      "group": "multimodal-perception-ingestion",
+      "name": "Vision perception",
+      "operations": [
+        "object detection",
+        "OCR extraction",
+        "layout parsing",
+        "visual captioning"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 10,
+      "id": "audio-speech",
+      "group": "multimodal-perception-ingestion",
+      "name": "Audio & speech",
+      "operations": [
+        "speech-to-text",
+        "text-to-speech",
+        "speaker diarization",
+        "noise filtering"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 11,
+      "id": "video-understanding",
+      "group": "multimodal-perception-ingestion",
+      "name": "Video understanding",
+      "operations": [
+        "scene segmentation",
+        "keyframe sampling",
+        "action recognition",
+        "temporal indexing"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 12,
+      "id": "document-parsing",
+      "group": "multimodal-perception-ingestion",
+      "name": "Document parsing",
+      "operations": [
+        "PDF table extraction",
+        "formula OCR",
+        "slide parsing",
+        "structure normalization"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "document-chunker",
+        "source-span-aligner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 13,
+      "id": "code-comprehension",
+      "group": "multimodal-perception-ingestion",
+      "name": "Code comprehension",
+      "operations": [
+        "AST parsing",
+        "symbol indexing",
+        "dependency mapping",
+        "call-graph analysis"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 14,
+      "id": "sensor-telemetry",
+      "group": "multimodal-perception-ingestion",
+      "name": "Sensor & telemetry",
+      "operations": [
+        "time-series smoothing",
+        "anomaly detection",
+        "signal filtering",
+        "event windowing"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 15,
+      "id": "ui-screen-parsing",
+      "group": "multimodal-perception-ingestion",
+      "name": "UI & screen parsing",
+      "operations": [
+        "accessibility tree reading",
+        "element grounding",
+        "viewport diffing",
+        "state detection"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 16,
+      "id": "spatial-3d-perception",
+      "group": "multimodal-perception-ingestion",
+      "name": "Spatial & 3D perception",
+      "operations": [
+        "bounding-box projection",
+        "occupancy mapping",
+        "proximity check",
+        "coordinate transform"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "grid-memory"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 17,
+      "id": "cross-modal-alignment",
+      "group": "multimodal-perception-ingestion",
+      "name": "Cross-modal alignment",
+      "operations": [
+        "image-text matching",
+        "audio-transcript sync",
+        "multimodal embedding",
+        "modality routing"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 18,
+      "id": "stream-ingestion",
+      "group": "multimodal-perception-ingestion",
+      "name": "Stream ingestion",
+      "operations": [
+        "real-time event buffering",
+        "backpressure control",
+        "deduplication",
+        "watermark tracking"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "event-bus",
+        "request-response-bus"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 19,
+      "id": "web-feed-scraping",
+      "group": "multimodal-perception-ingestion",
+      "name": "Web & feed scraping",
+      "operations": [
+        "DOM cleaning",
+        "main-content extraction",
+        "RSS parsing",
+        "metadata harvesting"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 20,
+      "id": "api-schema-ingestion",
+      "group": "multimodal-perception-ingestion",
+      "name": "API & schema ingestion",
+      "operations": [
+        "OpenAPI/JSON-Schema parsing",
+        "payload normalization",
+        "rate-aware fetching",
+        "pagination"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "platform-request-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 21,
+      "id": "tabular-spreadsheet",
+      "group": "multimodal-perception-ingestion",
+      "name": "Tabular & spreadsheet",
+      "operations": [
+        "CSV/Excel typing",
+        "column profiling",
+        "missing-value imputation",
+        "pivot aggregation"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 22,
+      "id": "chart-diagram-reading",
+      "group": "multimodal-perception-ingestion",
+      "name": "Chart & diagram reading",
+      "operations": [
+        "axis inference",
+        "data-series recovery",
+        "flow-node extraction",
+        "relation mapping"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 23,
+      "id": "language-locale-detection",
+      "group": "multimodal-perception-ingestion",
+      "name": "Language & locale detection",
+      "operations": [
+        "script identification",
+        "language classification",
+        "dialect tagging",
+        "encoding repair"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "intent-classifier",
+        "text-preprocessor"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 24,
+      "id": "sentiment-tone-analysis",
+      "group": "multimodal-perception-ingestion",
+      "name": "Sentiment & tone analysis",
+      "operations": [
+        "emotion classification",
+        "urgency scoring",
+        "stance detection",
+        "politeness check"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "evidence-tone-validator",
+        "dialogue-rule-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 25,
+      "id": "topic-domain-tagging",
+      "group": "multimodal-perception-ingestion",
+      "name": "Topic & domain tagging",
+      "operations": [
+        "multi-label classification",
+        "taxonomy mapping",
+        "confidence scoring",
+        "fallback routing"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "intent-classifier"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 26,
+      "id": "duplicate-near-duplicate-detection",
+      "group": "multimodal-perception-ingestion",
+      "name": "Duplicate & near-dup detection",
+      "operations": [
+        "exact hashing",
+        "MinHash/SimHash fingerprinting",
+        "semantic clustering",
+        "merge hints"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "dataset-integrity-validator",
+        "json-content-registry"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 27,
+      "id": "freshness-change-tracking",
+      "group": "multimodal-perception-ingestion",
+      "name": "Freshness & change tracking",
+      "operations": [
+        "diff computation",
+        "ETag/hash comparison",
+        "staleness scoring",
+        "delta emission"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "cached-json-data-hub"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 28,
+      "id": "noise-boilerplate-removal",
+      "group": "multimodal-perception-ingestion",
+      "name": "Noise & boilerplate removal",
+      "operations": [
+        "ad/nav stripping",
+        "watermark cleanup",
+        "whitespace normalization",
+        "strip-tracking"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "text-preprocessor"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 29,
+      "id": "privacy-pii-masking",
+      "group": "multimodal-perception-ingestion",
+      "name": "Privacy & PII masking",
+      "operations": [
+        "entity redaction",
+        "pseudonymization",
+        "sensitive-field detection",
+        "vault mapping"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 30,
+      "id": "format-conversion",
+      "group": "multimodal-perception-ingestion",
+      "name": "Format conversion",
+      "operations": [
+        "Markdown/HTML/JSON/YAML/CSV conversion",
+        "encoding shifts",
+        "lossless wrapping"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "response-normalizer"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 31,
+      "id": "compression-packing",
+      "group": "multimodal-perception-ingestion",
+      "name": "Compression & packing",
+      "operations": [
+        "context compaction",
+        "summary folding",
+        "payload trimming",
+        "token budgeting"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 32,
+      "id": "synthetic-data-generation",
+      "group": "multimodal-perception-ingestion",
+      "name": "Synthetic data generation",
+      "operations": [
+        "schema-bound sampling",
+        "edge-case synthesis",
+        "variation augmentation",
+        "label balancing"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 33,
+      "id": "context-assembly",
+      "group": "multimodal-perception-ingestion",
+      "name": "Context assembly",
+      "operations": [
+        "evidence packing",
+        "priority ordering",
+        "citation tagging",
+        "token-limit fitting"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 34,
+      "id": "vector-indexing",
+      "group": "knowledge-search-memory",
+      "name": "Vector indexing",
+      "operations": [
+        "dense embedding storage",
+        "HNSW/IVF search",
+        "similarity scoring",
+        "namespace isolation"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 35,
+      "id": "hybrid-retrieval",
+      "group": "knowledge-search-memory",
+      "name": "Hybrid retrieval",
+      "operations": [
+        "lexical-vector fusion",
+        "reciprocal rank fusion",
+        "query expansion",
+        "score normalization"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "local-text-search",
+        "knowledge-graph",
+        "local-knowledge-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 36,
+      "id": "reranking-filtering",
+      "group": "knowledge-search-memory",
+      "name": "Reranking & filtering",
+      "operations": [
+        "cross-encoder scoring",
+        "metadata filtering",
+        "diversity selection",
+        "top-k cutoff"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "local-text-search"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 37,
+      "id": "graph-reasoning",
+      "group": "knowledge-search-memory",
+      "name": "Graph reasoning",
+      "operations": [
+        "multi-hop traversal",
+        "path finding",
+        "relation inference",
+        "subgraph extraction"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "knowledge-graph"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 38,
+      "id": "entity-resolution",
+      "group": "knowledge-search-memory",
+      "name": "Entity resolution",
+      "operations": [
+        "alias linking",
+        "canonical ID mapping",
+        "coreference merge",
+        "disambiguation"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "entity-extractor",
+        "knowledge-graph"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 39,
+      "id": "fact-claim-store",
+      "group": "knowledge-search-memory",
+      "name": "Fact & claim store",
+      "operations": [
+        "triple storage",
+        "provenance tracking",
+        "confidence weighting",
+        "contradiction flagging"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "knowledge-graph"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 40,
+      "id": "episodic-memory",
+      "group": "knowledge-search-memory",
+      "name": "Episodic memory",
+      "operations": [
+        "session episode logging",
+        "milestone indexing",
+        "recall by context",
+        "timeline replay"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "bounded-task-memory",
+        "conversation-context-memory"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 41,
+      "id": "semantic-memory",
+      "group": "knowledge-search-memory",
+      "name": "Semantic memory",
+      "operations": [
+        "concept consolidation",
+        "rule abstraction",
+        "preference extraction",
+        "long-term recall"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "knowledge-graph"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 42,
+      "id": "working-memory",
+      "group": "knowledge-search-memory",
+      "name": "Working memory",
+      "operations": [
+        "active scratchpad",
+        "short-term variable slots",
+        "step-state binding",
+        "TTL expiry"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "conversation-context-memory",
+        "bounded-task-memory"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 43,
+      "id": "memory-consolidation",
+      "group": "knowledge-search-memory",
+      "name": "Memory consolidation",
+      "operations": [
+        "episodic-to-semantic promotion",
+        "redundant-note pruning",
+        "summary merging"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 44,
+      "id": "memory-decay-forgetting",
+      "group": "knowledge-search-memory",
+      "name": "Memory decay & forgetting",
+      "operations": [
+        "time-decay scoring",
+        "low-utility eviction",
+        "archival cold-storage",
+        "selective purge"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "bounded-task-memory",
+        "conversation-context-memory"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 45,
+      "id": "access-control-acl",
+      "group": "knowledge-search-memory",
+      "name": "Access control (ACL)",
+      "operations": [
+        "row/doc permission filtering",
+        "tenant isolation",
+        "role checks",
+        "redaction enforcement"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "platform-request-validator",
+        "host-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 46,
+      "id": "query-rewriting",
+      "group": "knowledge-search-memory",
+      "name": "Query rewriting",
+      "operations": [
+        "ambiguity resolution",
+        "sub-query splitting",
+        "HyDE generation",
+        "filter extraction"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 47,
+      "id": "citation-provenance",
+      "group": "knowledge-search-memory",
+      "name": "Citation & provenance",
+      "operations": [
+        "source linking",
+        "quote grounding",
+        "confidence attribution",
+        "broken-link checks"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "source-span-aligner",
+        "few-shot-alignment-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 48,
+      "id": "index-lifecycle",
+      "group": "knowledge-search-memory",
+      "name": "Index lifecycle",
+      "operations": [
+        "incremental re-indexing",
+        "snapshot backup",
+        "rollback restore",
+        "health verification"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "json-content-registry",
+        "cached-json-data-hub",
+        "versioned-state-store"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 49,
+      "id": "ontology-schema-registry",
+      "group": "knowledge-search-memory",
+      "name": "Ontology & schema registry",
+      "operations": [
+        "type hierarchy management",
+        "relation constraints",
+        "version migration",
+        "validation"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "entity-extractor",
+        "dataset-integrity-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 50,
+      "id": "temporal-knowledge",
+      "group": "knowledge-search-memory",
+      "name": "Temporal knowledge",
+      "operations": [
+        "validity time-ranges",
+        "versioned facts",
+        "as-of querying",
+        "timeline diffing"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "versioned-state-store"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 51,
+      "id": "cross-lingual-retrieval",
+      "group": "knowledge-search-memory",
+      "name": "Cross-lingual retrieval",
+      "operations": [
+        "multilingual query mapping",
+        "translated indexing",
+        "cross-language ranking",
+        "alignment"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 52,
+      "id": "codebase-rag",
+      "group": "knowledge-search-memory",
+      "name": "Codebase RAG",
+      "operations": [
+        "repository indexing",
+        "symbol-aware chunking",
+        "test-to-code linking",
+        "API lookup"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 53,
+      "id": "procedural-skill-store",
+      "group": "knowledge-search-memory",
+      "name": "Procedural skill store",
+      "operations": [
+        "reusable workflow storage",
+        "parameter schemas",
+        "success-rate tracking",
+        "version pinning"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "task-playbook-planner",
+        "host-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 54,
+      "id": "experience-archive",
+      "group": "knowledge-search-memory",
+      "name": "Experience archive",
+      "operations": [
+        "run-trace archiving",
+        "failure-case indexing",
+        "pattern lookup",
+        "replay hooks"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "bounded-task-memory"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 55,
+      "id": "cache-management",
+      "group": "knowledge-search-memory",
+      "name": "Cache management",
+      "operations": [
+        "exact/semantic response caching",
+        "TTL invalidation",
+        "hit-rate tracking",
+        "warm-up"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "cached-json-data-hub"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 56,
+      "id": "conflict-resolution",
+      "group": "knowledge-search-memory",
+      "name": "Conflict resolution",
+      "operations": [
+        "source-priority arbitration",
+        "recency weighting",
+        "consensus scoring",
+        "human escalation"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 57,
+      "id": "knowledge-gap-detection",
+      "group": "knowledge-search-memory",
+      "name": "Knowledge gap detection",
+      "operations": [
+        "low-coverage topic flagging",
+        "missing-evidence alerts",
+        "acquisition requests"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 58,
+      "id": "catalog-discovery",
+      "group": "knowledge-search-memory",
+      "name": "Catalog & discovery",
+      "operations": [
+        "capability search",
+        "metadata facet filtering",
+        "dependency inspection",
+        "health status"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "agent-pipeline-orchestrator",
+        "host-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 59,
+      "id": "goal-decomposition",
+      "group": "reasoning-planning-decision",
+      "name": "Goal decomposition",
+      "operations": [
+        "objective breakdown",
+        "sub-goal hierarchy",
+        "success criteria",
+        "dependency ordering"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "task-playbook-planner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 60,
+      "id": "plan-synthesis",
+      "group": "reasoning-planning-decision",
+      "name": "Plan synthesis",
+      "operations": [
+        "multi-step action plans",
+        "branch selection",
+        "contingency paths",
+        "resource estimates"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "task-playbook-planner",
+        "host-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 61,
+      "id": "constraint-policy-planning",
+      "group": "reasoning-planning-decision",
+      "name": "Constraint & policy planning",
+      "operations": [
+        "hard-constraint checking",
+        "budget caps",
+        "deadline bounds",
+        "rule satisfaction"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "condition-engine",
+        "host-agent",
+        "platform-request-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 62,
+      "id": "multi-criteria-tradeoff",
+      "group": "reasoning-planning-decision",
+      "name": "Multi-criteria trade-off",
+      "operations": [
+        "weighted scoring",
+        "Pareto ranking",
+        "cost-vs-quality balance",
+        "sensitivity check"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "utility-engine",
+        "state-assessment-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 63,
+      "id": "causal-root-cause-analysis",
+      "group": "reasoning-planning-decision",
+      "name": "Causal & root-cause analysis",
+      "operations": [
+        "fault-tree tracing",
+        "hypothesis ranking",
+        "counter-factual checks",
+        "fix isolation"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "diagnostic-runner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 64,
+      "id": "hypothesis-experiment-design",
+      "group": "reasoning-planning-decision",
+      "name": "Hypothesis & experiment design",
+      "operations": [
+        "test-case generation",
+        "variable isolation",
+        "expected-signal framing",
+        "validation"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 65,
+      "id": "self-reflection-critique",
+      "group": "reasoning-planning-decision",
+      "name": "Self-reflection & critique",
+      "operations": [
+        "draft flaw detection",
+        "assumption checking",
+        "edge-case probing",
+        "revision cues"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "prompt-linter-core",
+        "evidence-tone-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 66,
+      "id": "multi-agent-debate-voting",
+      "group": "reasoning-planning-decision",
+      "name": "Multi-agent debate & voting",
+      "operations": [
+        "cross-critique rounds",
+        "consensus aggregation",
+        "confidence weighting",
+        "tie-breaking"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "agent-pipeline-orchestrator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 67,
+      "id": "uncertainty-estimation",
+      "group": "reasoning-planning-decision",
+      "name": "Uncertainty estimation",
+      "operations": [
+        "confidence calibration",
+        "ambiguity detection",
+        "abstention triggers",
+        "risk flags"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "source-span-aligner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 68,
+      "id": "simulation-rollout",
+      "group": "reasoning-planning-decision",
+      "name": "Simulation & rollout",
+      "operations": [
+        "what-if state stepping",
+        "Monte Carlo sampling",
+        "trajectory scoring",
+        "risk bounds"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "needs-driven-utility-agent",
+        "grid-memory",
+        "condition-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 69,
+      "id": "dynamic-replanning",
+      "group": "reasoning-planning-decision",
+      "name": "Dynamic replanning",
+      "operations": [
+        "failure detection",
+        "plan patching",
+        "sub-graph rerouting",
+        "progress recovery"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "workflow-graph-engine",
+        "host-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 70,
+      "id": "priority-triage",
+      "group": "reasoning-planning-decision",
+      "name": "Priority & triage",
+      "operations": [
+        "urgency-impact ranking",
+        "queue ordering",
+        "SLA protection",
+        "starvation prevention"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "work-item-dispatch-planner",
+        "utility-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 71,
+      "id": "decision-logging",
+      "group": "reasoning-planning-decision",
+      "name": "Decision logging",
+      "operations": [
+        "rationale capture",
+        "option comparison records",
+        "weight snapshots",
+        "audit export"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 72,
+      "id": "game-strategy-logic",
+      "group": "reasoning-planning-decision",
+      "name": "Game & strategy logic",
+      "operations": [
+        "payoff evaluation",
+        "turn-state transitions",
+        "opponent modeling",
+        "heuristic search"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "needs-driven-utility-agent",
+        "game-content-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 73,
+      "id": "math-symbolic-reasoning",
+      "group": "reasoning-planning-decision",
+      "name": "Math & symbolic reasoning",
+      "operations": [
+        "equation structuring",
+        "step verification",
+        "unit checking",
+        "numerical bounds"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "utility-engine",
+        "state-assessment-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 74,
+      "id": "program-synthesis-repair",
+      "group": "reasoning-planning-decision",
+      "name": "Program synthesis & repair",
+      "operations": [
+        "spec-to-code generation",
+        "bug localization",
+        "patch synthesis",
+        "test verification"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 75,
+      "id": "sql-query-planning",
+      "group": "reasoning-planning-decision",
+      "name": "SQL & data-query planning",
+      "operations": [
+        "schema-aware query drafting",
+        "join/filter validation",
+        "cost check",
+        "safe execution"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 76,
+      "id": "workflow-routing",
+      "group": "reasoning-planning-decision",
+      "name": "Workflow routing",
+      "operations": [
+        "intent-to-pipeline mapping",
+        "capability matching",
+        "load-aware dispatch",
+        "fallback paths"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "task-playbook-planner",
+        "agent-pipeline-orchestrator",
+        "work-item-dispatch-planner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 77,
+      "id": "adaptive-depth-control",
+      "group": "reasoning-planning-decision",
+      "name": "Adaptive depth control",
+      "operations": [
+        "fast-path vs deep-reasoning selection",
+        "iteration caps",
+        "early-exit criteria"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 78,
+      "id": "goal-contract-enforcement",
+      "group": "reasoning-planning-decision",
+      "name": "Goal contract enforcement",
+      "operations": [
+        "scope boundary checks",
+        "allowed-action verification",
+        "contract violation alerts"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "platform-request-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 79,
+      "id": "risk-impact-assessment",
+      "group": "reasoning-planning-decision",
+      "name": "Risk & impact assessment",
+      "operations": [
+        "blast-radius estimation",
+        "reversibility rating",
+        "safety-tier tagging",
+        "gate triggers"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 80,
+      "id": "recommendation-ranking",
+      "group": "reasoning-planning-decision",
+      "name": "Recommendation & ranking",
+      "operations": [
+        "candidate scoring",
+        "personalization weights",
+        "diversity rules",
+        "explanation tags"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "local-text-search",
+        "utility-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 81,
+      "id": "anomaly-drift-reasoning",
+      "group": "reasoning-planning-decision",
+      "name": "Anomaly & drift reasoning",
+      "operations": [
+        "baseline deviation analysis",
+        "distribution-shift checks",
+        "root-cause hints"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 82,
+      "id": "negotiation-reconciliation",
+      "group": "reasoning-planning-decision",
+      "name": "Negotiation & reconciliation",
+      "operations": [
+        "schema alignment",
+        "field mapping",
+        "conflict settlement",
+        "unified output"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "extraction-pass-merger"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 83,
+      "id": "meta-cognition-tuning",
+      "group": "reasoning-planning-decision",
+      "name": "Meta-cognition & tuning",
+      "operations": [
+        "strategy selection",
+        "parameter adjustment",
+        "failure-mode tagging",
+        "learning triggers"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 84,
+      "id": "agent-spawning-pooling",
+      "group": "agent-tools-execution",
+      "name": "Agent spawning & pooling",
+      "operations": [
+        "worker lifecycle",
+        "warm pool sizing",
+        "concurrency limits",
+        "teardown"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 85,
+      "id": "handoff-delegation",
+      "group": "agent-tools-execution",
+      "name": "Handoff & delegation",
+      "operations": [
+        "task transfer",
+        "context payload passing",
+        "ownership shift",
+        "completion callbacks"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "agent-pipeline-orchestrator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 86,
+      "id": "supervisor-watchdog",
+      "group": "agent-tools-execution",
+      "name": "Supervisor & watchdog",
+      "operations": [
+        "stuck-task detection",
+        "heartbeat monitoring",
+        "restart policies",
+        "escalation"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 87,
+      "id": "tool-registry-binding",
+      "group": "agent-tools-execution",
+      "name": "Tool registry & binding",
+      "operations": [
+        "tool discovery",
+        "input/output schema validation",
+        "permission scopes",
+        "version pinning"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "task-playbook-planner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 88,
+      "id": "sandboxed-execution",
+      "group": "agent-tools-execution",
+      "name": "Sandboxed execution",
+      "operations": [
+        "isolated container/VM runs",
+        "network/FS restrictions",
+        "resource quotas",
+        "clean cleanup"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "python-runtime-adapter"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 89,
+      "id": "browser-gui-automation",
+      "group": "agent-tools-execution",
+      "name": "Browser & GUI automation",
+      "operations": [
+        "page navigation",
+        "element interaction",
+        "screenshot capture",
+        "selector fallback"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 90,
+      "id": "shell-script-execution",
+      "group": "agent-tools-execution",
+      "name": "Shell & script execution",
+      "operations": [
+        "command sandboxing",
+        "exit-code handling",
+        "stdout/stderr capture",
+        "timeout guard"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "python-runtime-adapter"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 91,
+      "id": "api-webhook-calling",
+      "group": "agent-tools-execution",
+      "name": "API & webhook calling",
+      "operations": [
+        "signed requests",
+        "retry with backoff",
+        "idempotency keys",
+        "response parsing"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 92,
+      "id": "event-bus-pub-sub",
+      "group": "agent-tools-execution",
+      "name": "Event bus & pub-sub",
+      "operations": [
+        "topic routing",
+        "fan-out delivery",
+        "dead-letter handling",
+        "replay control"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "event-bus",
+        "request-response-bus"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 93,
+      "id": "job-queue-batching",
+      "group": "agent-tools-execution",
+      "name": "Job queue & batching",
+      "operations": [
+        "async enqueueing",
+        "priority lanes",
+        "batch grouping",
+        "progress tracking"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "work-item-dispatch-planner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 94,
+      "id": "human-in-the-loop-gates",
+      "group": "agent-tools-execution",
+      "name": "Human-in-the-loop gates",
+      "operations": [
+        "approval prompts",
+        "diff previews",
+        "timeout defaults",
+        "decision resume"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "task-playbook-planner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 95,
+      "id": "external-agent-adapters",
+      "group": "agent-tools-execution",
+      "name": "External agent adapters",
+      "operations": [
+        "protocol translation",
+        "capability wrapping",
+        "error mapping",
+        "session bridging"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 96,
+      "id": "model-router-gateway",
+      "group": "agent-tools-execution",
+      "name": "Model router & gateway",
+      "operations": [
+        "provider selection",
+        "latency/cost routing",
+        "fallback chains",
+        "key rotation"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "model-provider-router"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 97,
+      "id": "streaming-chunk-relay",
+      "group": "agent-tools-execution",
+      "name": "Streaming & chunk relay",
+      "operations": [
+        "token/event streaming",
+        "backpressure handling",
+        "partial-render hooks",
+        "cancellation"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 98,
+      "id": "idempotency-deduplication",
+      "group": "agent-tools-execution",
+      "name": "Idempotency & deduplication",
+      "operations": [
+        "request-key tracking",
+        "duplicate suppression",
+        "safe replay",
+        "state locking"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "work-item-dispatch-planner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 99,
+      "id": "circuit-breaking-retry",
+      "group": "agent-tools-execution",
+      "name": "Circuit breaking & retry",
+      "operations": [
+        "failure-threshold tripping",
+        "half-open probing",
+        "jittered retry",
+        "graceful degradation"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "workflow-graph-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 100,
+      "id": "state-checkpointing",
+      "group": "agent-tools-execution",
+      "name": "State checkpointing",
+      "operations": [
+        "mid-run snapshots",
+        "crash recovery",
+        "branch resume",
+        "state diffing"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "versioned-state-store"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 101,
+      "id": "artifact-file-management",
+      "group": "agent-tools-execution",
+      "name": "Artifact & file management",
+      "operations": [
+        "output storing",
+        "MIME/hash tagging",
+        "retention rules",
+        "URI resolution"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 102,
+      "id": "notification-action-bridge",
+      "group": "agent-tools-execution",
+      "name": "Notification & action bridge",
+      "operations": [
+        "push/webhook triggers",
+        "deep-link dispatch",
+        "status updates",
+        "delivery acks"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 103,
+      "id": "scheduler-cron-triggers",
+      "group": "agent-tools-execution",
+      "name": "Scheduler & cron triggers",
+      "operations": [
+        "interval/cron execution",
+        "timezone handling",
+        "overlap prevention",
+        "run history"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "sequence-scheduler"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 104,
+      "id": "auth-secret-brokering",
+      "group": "agent-tools-execution",
+      "name": "Auth & secret brokering",
+      "operations": [
+        "short-lived token minting",
+        "least-privilege scoping",
+        "secret masking",
+        "rotation hooks"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "platform-request-validator",
+        "host-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 105,
+      "id": "rate-quota-limiting",
+      "group": "agent-tools-execution",
+      "name": "Rate & quota limiting",
+      "operations": [
+        "token-bucket throttling",
+        "per-agent/user caps",
+        "burst control",
+        "queue wait metrics"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 106,
+      "id": "transaction-compensation",
+      "group": "agent-tools-execution",
+      "name": "Transaction & compensation",
+      "operations": [
+        "multi-step saga coordination",
+        "rollback/compensating actions",
+        "consistency checks"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 107,
+      "id": "parallel-fanout-join",
+      "group": "agent-tools-execution",
+      "name": "Parallel fan-out / join",
+      "operations": [
+        "concurrent branch dispatch",
+        "quorum/all-settled joins",
+        "timeout handling",
+        "merge"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "workflow-graph-engine",
+        "agent-pipeline-orchestrator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 108,
+      "id": "environment-config-binding",
+      "group": "agent-tools-execution",
+      "name": "Environment & config binding",
+      "operations": [
+        "profile switching",
+        "secret injection",
+        "schema validation",
+        "hot-reload checks"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "platform-request-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 109,
+      "id": "turn-session-management",
+      "group": "conversation-ui-multiplatform",
+      "name": "Turn & session management",
+      "operations": [
+        "conversation state tracking",
+        "topic shifts",
+        "turn limits",
+        "session resume"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "conversation-context-memory"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 110,
+      "id": "clarification-disambiguation",
+      "group": "conversation-ui-multiplatform",
+      "name": "Clarification & disambiguation",
+      "operations": [
+        "missing-slot detection",
+        "targeted follow-up questions",
+        "option narrowing"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "contemplative-question-engine",
+        "intent-classifier",
+        "entity-extractor"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 111,
+      "id": "persona-style-control",
+      "group": "conversation-ui-multiplatform",
+      "name": "Persona & style control",
+      "operations": [
+        "tone consistency",
+        "formatting rules",
+        "audience adaptation",
+        "brevity bounds"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "evidence-tone-validator",
+        "dialogue-rule-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 112,
+      "id": "localization-i18n",
+      "group": "conversation-ui-multiplatform",
+      "name": "Localization & i18n",
+      "operations": [
+        "locale formatting",
+        "cultural/terminology adaptation",
+        "fallback locales",
+        "glossary lock"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "text-preprocessor"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 113,
+      "id": "response-structuring",
+      "group": "conversation-ui-multiplatform",
+      "name": "Response structuring",
+      "operations": [
+        "section ordering",
+        "summary-first layout",
+        "scannable lists",
+        "table formatting"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "response-normalizer"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 114,
+      "id": "interactive-ui-theme-helpers",
+      "group": "conversation-ui-multiplatform",
+      "name": "Interactive UI & theme helpers",
+      "operations": [
+        "theme/style builders",
+        "HUD overlays",
+        "status badges",
+        "layout presets"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 115,
+      "id": "graph-flow-visualization",
+      "group": "conversation-ui-multiplatform",
+      "name": "Graph & flow visualization",
+      "operations": [
+        "node-edge layout",
+        "live state highlighting",
+        "zoom/pan hints",
+        "export specs"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 116,
+      "id": "command-shortcut-routing",
+      "group": "conversation-ui-multiplatform",
+      "name": "Command & shortcut routing",
+      "operations": [
+        "slash/command parsing",
+        "quick actions",
+        "keyboard/intent bindings",
+        "help hints"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 117,
+      "id": "progress-status-reporting",
+      "group": "conversation-ui-multiplatform",
+      "name": "Progress & status reporting",
+      "operations": [
+        "step indicators",
+        "ETA/stage updates",
+        "partial results",
+        "error summaries"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "workflow-graph-engine",
+        "host-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 118,
+      "id": "feedback-rating-capture",
+      "group": "conversation-ui-multiplatform",
+      "name": "Feedback & rating capture",
+      "operations": [
+        "thumbs/score collection",
+        "correction notes",
+        "reason tags",
+        "training links"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 119,
+      "id": "multimodal-turn-handling",
+      "group": "conversation-ui-multiplatform",
+      "name": "Multimodal turn handling",
+      "operations": [
+        "mixed text/image/file turns",
+        "attachment binding",
+        "reference resolution"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 120,
+      "id": "mobile-client-sync",
+      "group": "conversation-ui-multiplatform",
+      "name": "Mobile client sync (iOS/Android)",
+      "operations": [
+        "offline queue sync",
+        "push/intent bridging",
+        "background wake",
+        "state merge"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 121,
+      "id": "web-desktop-client-bridge",
+      "group": "conversation-ui-multiplatform",
+      "name": "Web & desktop client bridge",
+      "operations": [
+        "RPC/WebSocket transport",
+        "local storage sync",
+        "window/tab state",
+        "event relay"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "request-response-bus"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 122,
+      "id": "game-sim-world-bridge",
+      "group": "conversation-ui-multiplatform",
+      "name": "Game/sim world bridge",
+      "operations": [
+        "entity state sync",
+        "spatial triggers",
+        "NPC/sim hooks",
+        "tick alignment"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "grid-memory",
+        "game-content-validator",
+        "needs-driven-utility-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 123,
+      "id": "accessibility-readability",
+      "group": "conversation-ui-multiplatform",
+      "name": "Accessibility & readability",
+      "operations": [
+        "contrast checks",
+        "plain-language mode",
+        "screen-reader hints",
+        "font scaling"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 124,
+      "id": "context-carry-over",
+      "group": "conversation-ui-multiplatform",
+      "name": "Context carry-over",
+      "operations": [
+        "cross-task reference carry",
+        "entity pinning",
+        "filter inheritance",
+        "reset rules"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "conversation-context-memory"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 125,
+      "id": "error-recovery-ux",
+      "group": "conversation-ui-multiplatform",
+      "name": "Error & recovery UX",
+      "operations": [
+        "user-safe error messages",
+        "next-step suggestions",
+        "retry triggers",
+        "diagnostic IDs"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "response-normalizer",
+        "diagnostic-runner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 126,
+      "id": "template-snippet-library",
+      "group": "conversation-ui-multiplatform",
+      "name": "Template & snippet library",
+      "operations": [
+        "reusable response/prompt blocks",
+        "variable placeholders",
+        "tag search",
+        "versioning"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 127,
+      "id": "citation-source-display",
+      "group": "conversation-ui-multiplatform",
+      "name": "Citation & source display",
+      "operations": [
+        "inline/end citations",
+        "clickable references",
+        "snippet previews",
+        "trust tags"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "source-span-aligner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 128,
+      "id": "comparison-diff-views",
+      "group": "conversation-ui-multiplatform",
+      "name": "Comparison & diff views",
+      "operations": [
+        "side-by-side option tables",
+        "change highlights",
+        "delta summaries",
+        "trade-off notes"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 129,
+      "id": "voice-turn-taking-control",
+      "group": "conversation-ui-multiplatform",
+      "name": "Voice & turn-taking control",
+      "operations": [
+        "barge-in detection",
+        "silence/endpointing rules",
+        "cadence pacing",
+        "transcript sync"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 130,
+      "id": "workspace-project-scoping",
+      "group": "conversation-ui-multiplatform",
+      "name": "Workspace & project scoping",
+      "operations": [
+        "active project context",
+        "file/doc scope",
+        "recent-items list",
+        "quick switch"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 131,
+      "id": "export-report-rendering",
+      "group": "conversation-ui-multiplatform",
+      "name": "Export & report rendering",
+      "operations": [
+        "Markdown/JSON/CSV/HTML report assembly",
+        "metadata headers",
+        "clean formatting"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "response-normalizer"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 132,
+      "id": "guided-onboarding-hints",
+      "group": "conversation-ui-multiplatform",
+      "name": "Guided onboarding & hints",
+      "operations": [
+        "capability discovery",
+        "sample prompts",
+        "step hints",
+        "progressive disclosure"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 133,
+      "id": "audit-explainability-view",
+      "group": "conversation-ui-multiplatform",
+      "name": "Audit & explainability view",
+      "operations": [
+        "step trace summary",
+        "rule-match reasons",
+        "source list",
+        "confidence breakdown"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "workflow-graph-engine",
+        "host-agent",
+        "diagnostic-runner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 134,
+      "id": "schema-contract-validation",
+      "group": "validation-safety-evolution",
+      "name": "Schema & contract validation",
+      "operations": [
+        "JSON/type checking",
+        "required-field guards",
+        "range bounds",
+        "strict coercion"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "agent-contract-builder",
+        "platform-request-validator",
+        "dataset-integrity-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 135,
+      "id": "hallucination-grounding-check",
+      "group": "validation-safety-evolution",
+      "name": "Hallucination & grounding check",
+      "operations": [
+        "claim-to-evidence verification",
+        "unsupported-assertion flags",
+        "citation checks"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "source-span-aligner",
+        "few-shot-alignment-validator",
+        "evidence-tone-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 136,
+      "id": "prompt-injection-jailbreak-guard",
+      "group": "validation-safety-evolution",
+      "name": "Prompt-injection & jailbreak guard",
+      "operations": [
+        "untrusted-input scanning",
+        "instruction-override blocks",
+        "delimiter isolation"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "agent-contract-builder"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 137,
+      "id": "safety-policy-enforcement",
+      "group": "validation-safety-evolution",
+      "name": "Safety & policy enforcement",
+      "operations": [
+        "disallowed-action blocks",
+        "compliance rules",
+        "content filters",
+        "refusal formatting"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "platform-request-validator",
+        "network-policy-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 138,
+      "id": "output-repair-normalization",
+      "group": "validation-safety-evolution",
+      "name": "Output repair & normalization",
+      "operations": [
+        "malformed-JSON recovery",
+        "whitespace/case cleanup",
+        "enum mapping",
+        "field merge"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "response-normalizer"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 139,
+      "id": "benchmark-test-runner",
+      "group": "validation-safety-evolution",
+      "name": "Benchmark & test runner",
+      "operations": [
+        "golden-set execution",
+        "regression suites",
+        "pass/fail reporting",
+        "baseline compare"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "diagnostic-runner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 140,
+      "id": "quality-rubric-scoring",
+      "group": "validation-safety-evolution",
+      "name": "Quality & rubric scoring",
+      "operations": [
+        "automated grading",
+        "coherence/relevance metrics",
+        "threshold gates",
+        "score logs"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "prompt-linter-core",
+        "evidence-tone-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 141,
+      "id": "tracing-span-telemetry",
+      "group": "validation-safety-evolution",
+      "name": "Tracing & span telemetry",
+      "operations": [
+        "distributed trace IDs",
+        "span timing",
+        "parent-child links",
+        "exporter hooks"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 142,
+      "id": "metrics-cost-accounting",
+      "group": "validation-safety-evolution",
+      "name": "Metrics & cost accounting",
+      "operations": [
+        "token counts",
+        "latency percentiles",
+        "USD/resource cost",
+        "per-component breakdown"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 143,
+      "id": "health-link-auditing",
+      "group": "validation-safety-evolution",
+      "name": "Health & link auditing",
+      "operations": [
+        "endpoint probes",
+        "dead-link detection",
+        "schema-drift alerts",
+        "status rollups"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "diagnostic-runner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 144,
+      "id": "error-taxonomy-diagnostics",
+      "group": "validation-safety-evolution",
+      "name": "Error taxonomy & diagnostics",
+      "operations": [
+        "standardized error codes",
+        "stack/context capture",
+        "root-cause hints",
+        "dump bundles"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "diagnostic-runner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 145,
+      "id": "drift-regression-detection",
+      "group": "validation-safety-evolution",
+      "name": "Drift & regression detection",
+      "operations": [
+        "output/distribution drift checks",
+        "latency regressions",
+        "alert thresholds"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 146,
+      "id": "replay-deterministic-debug",
+      "group": "validation-safety-evolution",
+      "name": "Replay & deterministic debug",
+      "operations": [
+        "session replay",
+        "seed/input pinning",
+        "step breakpoint",
+        "diff inspection"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 147,
+      "id": "canary-ab-evaluation",
+      "group": "validation-safety-evolution",
+      "name": "Canary & A/B evaluation",
+      "operations": [
+        "traffic splitting",
+        "variant metrics",
+        "statistical comparison",
+        "rollback triggers"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 148,
+      "id": "skill-forging-extraction",
+      "group": "validation-safety-evolution",
+      "name": "Skill forging & extraction",
+      "operations": [
+        "recurring-pattern mining",
+        "reusable skill packaging",
+        "schema generation",
+        "registry publish"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 149,
+      "id": "prompt-rule-optimization",
+      "group": "validation-safety-evolution",
+      "name": "Prompt & rule optimization",
+      "operations": [
+        "failure-driven refinement",
+        "A/B candidate testing",
+        "lint checks",
+        "version promotion"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "prompt-linter-core"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 150,
+      "id": "code-config-self-evolution",
+      "group": "validation-safety-evolution",
+      "name": "Code & config self-evolution",
+      "operations": [
+        "candidate patch generation",
+        "sandbox test gating",
+        "review queue",
+        "safe merge"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 151,
+      "id": "dataset-curation-cleaning",
+      "group": "validation-safety-evolution",
+      "name": "Dataset curation & cleaning",
+      "operations": [
+        "quality filtering",
+        "deduplication",
+        "label verification",
+        "split balancing"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "dataset-integrity-validator",
+        "extraction-pass-merger"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 152,
+      "id": "fine-tune-eval-data-prep",
+      "group": "validation-safety-evolution",
+      "name": "Fine-tune / eval data prep",
+      "operations": [
+        "instruction/eval pair formatting",
+        "hard-negative mining",
+        "export pipelines"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 153,
+      "id": "audit-compliance-logging",
+      "group": "validation-safety-evolution",
+      "name": "Audit & compliance logging",
+      "operations": [
+        "immutable action logs",
+        "actor/scope tagging",
+        "retention policies",
+        "export queries"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 154,
+      "id": "quarantine-dead-letter-review",
+      "group": "validation-safety-evolution",
+      "name": "Quarantine & dead-letter review",
+      "operations": [
+        "bad-record isolation",
+        "failure reason tagging",
+        "manual/auto requeue",
+        "purge"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 155,
+      "id": "capacity-resource-forecasting",
+      "group": "validation-safety-evolution",
+      "name": "Capacity & resource forecasting",
+      "operations": [
+        "load trend tracking",
+        "queue-depth prediction",
+        "worker scaling hints",
+        "quota alerts"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 156,
+      "id": "sla-reliability-tracking",
+      "group": "validation-safety-evolution",
+      "name": "SLA & reliability tracking",
+      "operations": [
+        "uptime/latency SLO tracking",
+        "error-budget burn rate",
+        "incident markers"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 157,
+      "id": "security-secret-hygiene",
+      "group": "validation-safety-evolution",
+      "name": "Security & secret hygiene",
+      "operations": [
+        "secret-leak scanning",
+        "least-privilege checks",
+        "dependency alerts",
+        "redaction verification"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 158,
+      "id": "release-migration-checks",
+      "group": "validation-safety-evolution",
+      "name": "Release & migration checks",
+      "operations": [
+        "schema compatibility checks",
+        "backward-compat guards",
+        "migration dry-runs",
+        "rollback plans"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "versioned-state-store",
+        "platform-request-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 159,
+      "id": "software-devops-helpers",
+      "group": "domain-environment-operations",
+      "name": "Software & DevOps helpers",
+      "operations": [
+        "repo diffing",
+        "CI/test log parsing",
+        "container/env checks",
+        "dependency analysis"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "diagnostic-runner",
+        "python-runtime-adapter",
+        "workflow-graph-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 160,
+      "id": "data-analytics-workflows",
+      "group": "domain-environment-operations",
+      "name": "Data & analytics workflows",
+      "operations": [
+        "SQL/query helpers",
+        "metric definitions",
+        "cohort/trend summaries",
+        "chart specs"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "utility-engine",
+        "state-assessment-engine",
+        "local-text-search"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 161,
+      "id": "research-literature-aids",
+      "group": "domain-environment-operations",
+      "name": "Research & literature aids",
+      "operations": [
+        "paper summarizing",
+        "claim comparison",
+        "citation formatting",
+        "structured notes"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "local-knowledge-agent",
+        "local-text-search",
+        "source-span-aligner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 162,
+      "id": "education-tutoring-aids",
+      "group": "domain-environment-operations",
+      "name": "Education & tutoring aids",
+      "operations": [
+        "concept scaffolding",
+        "quiz/flashcard generation",
+        "hint progression",
+        "error explanation"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "contemplative-question-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 163,
+      "id": "language-exam-practice",
+      "group": "domain-environment-operations",
+      "name": "Language & exam practice",
+      "operations": [
+        "grammar/vocab drills",
+        "reading/writing rubrics",
+        "speaking/listening prompts",
+        "score notes"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "text-preprocessor",
+        "vietnamese-poetry-surface-analyzer"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 164,
+      "id": "productivity-planning-aids",
+      "group": "domain-environment-operations",
+      "name": "Productivity & planning aids",
+      "operations": [
+        "task breakdowns",
+        "schedule/reminder structuring",
+        "meeting notes",
+        "priority lists"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "task-playbook-planner",
+        "work-item-dispatch-planner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 165,
+      "id": "content-creative-drafting",
+      "group": "domain-environment-operations",
+      "name": "Content & creative drafting",
+      "operations": [
+        "outlines",
+        "tone variations",
+        "editorial polish",
+        "format adaptation"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "contemplative-question-engine",
+        "response-normalizer",
+        "vietnamese-poetry-surface-analyzer"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 166,
+      "id": "design-ui-ux-aids",
+      "group": "domain-environment-operations",
+      "name": "Design & UI/UX aids",
+      "operations": [
+        "layout critique",
+        "component specs",
+        "copy/microcopy checks",
+        "accessibility notes"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 167,
+      "id": "product-project-aids",
+      "group": "domain-environment-operations",
+      "name": "Product & project aids",
+      "operations": [
+        "spec structuring",
+        "requirement breakdown",
+        "risk lists",
+        "milestone tracking"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "task-playbook-planner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 168,
+      "id": "business-market-aids",
+      "group": "domain-environment-operations",
+      "name": "Business & market aids",
+      "operations": [
+        "competitor matrices",
+        "SWOT/value-prop framing",
+        "funnel metrics",
+        "summary briefs"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 169,
+      "id": "sales-outreach-aids",
+      "group": "domain-environment-operations",
+      "name": "Sales & outreach aids",
+      "operations": [
+        "prospect briefs",
+        "discovery questions",
+        "objection handling",
+        "follow-up drafts"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 170,
+      "id": "customer-support-aids",
+      "group": "domain-environment-operations",
+      "name": "Customer support aids",
+      "operations": [
+        "ticket triage",
+        "intent/sentiment tags",
+        "policy lookup",
+        "reply drafting"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "intent-classifier"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 171,
+      "id": "finance-accounting-aids",
+      "group": "domain-environment-operations",
+      "name": "Finance & accounting aids",
+      "operations": [
+        "ledger/expense categorization",
+        "ratio checks",
+        "variance notes",
+        "reconciliation aids"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 172,
+      "id": "legal-compliance-aids",
+      "group": "domain-environment-operations",
+      "name": "Legal & compliance aids",
+      "operations": [
+        "clause extraction",
+        "obligation checklists",
+        "risk flags",
+        "non-binding review notes"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 173,
+      "id": "healthcare-life-sciences-aids",
+      "group": "domain-environment-operations",
+      "name": "Healthcare & life-sci aids",
+      "operations": [
+        "literature/terminology lookup",
+        "structured intake notes",
+        "guideline checks",
+        "safety disclaimers"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 174,
+      "id": "engineering-cad-iot-aids",
+      "group": "domain-environment-operations",
+      "name": "Engineering & CAD/IoT aids",
+      "operations": [
+        "spec/BOM parsing",
+        "telemetry rules",
+        "fault checklists",
+        "simulation parameters"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 175,
+      "id": "simulation-world-model-ops",
+      "group": "domain-environment-operations",
+      "name": "Simulation & world-model ops",
+      "operations": [
+        "tick stepping",
+        "entity/resource rules",
+        "environment resets",
+        "state snapshots"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "lifecycle-state-machine",
+        "needs-driven-utility-agent",
+        "grid-memory"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 176,
+      "id": "pathfinding-spatial-ops",
+      "group": "domain-environment-operations",
+      "name": "Pathfinding & spatial ops",
+      "operations": [
+        "grid/navmesh queries",
+        "obstacle avoidance",
+        "zone checks",
+        "distance matrices"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "grid-memory"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 177,
+      "id": "autonomous-gui-task-ops",
+      "group": "domain-environment-operations",
+      "name": "Autonomous/GUI task ops",
+      "operations": [
+        "step verification",
+        "recovery on UI change",
+        "coordinate/action guards",
+        "run logs"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 178,
+      "id": "offline-edge-execution",
+      "group": "domain-environment-operations",
+      "name": "Offline & edge execution",
+      "operations": [
+        "local model routing",
+        "sync-on-reconnect",
+        "low-memory modes",
+        "battery/thermal guards"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "local-agent-runtime",
+        "versioned-state-store",
+        "python-runtime-adapter"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 179,
+      "id": "multi-tenant-workspace-ops",
+      "group": "domain-environment-operations",
+      "name": "Multi-tenant & workspace ops",
+      "operations": [
+        "tenant isolation",
+        "custom quotas",
+        "per-tenant rules",
+        "billing/usage tags"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "platform-request-validator",
+        "host-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 180,
+      "id": "plugin-extension-lifecycle",
+      "group": "domain-environment-operations",
+      "name": "Plugin & extension lifecycle",
+      "operations": [
+        "manifest validation",
+        "hook registration",
+        "sandbox loading",
+        "version compatibility"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 181,
+      "id": "dependency-graph-analysis",
+      "group": "domain-environment-operations",
+      "name": "Dependency & graph analysis",
+      "operations": [
+        "cycle detection",
+        "topological sorting",
+        "impact analysis",
+        "critical-path checks"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "workflow-graph-engine",
+        "task-playbook-planner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 182,
+      "id": "search-indexing-ops",
+      "group": "domain-environment-operations",
+      "name": "Search & indexing ops",
+      "operations": [
+        "synonym/stopword rules",
+        "facet indexing",
+        "relevance tuning",
+        "shard health"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "local-text-search",
+        "json-content-registry"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 183,
+      "id": "localization-glossary-ops",
+      "group": "domain-environment-operations",
+      "name": "Localization & glossary ops",
+      "operations": [
+        "term-base enforcement",
+        "untranslatable-token protection",
+        "translation QA"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "text-preprocessor"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 184,
+      "id": "media-asset-ops",
+      "group": "domain-environment-operations",
+      "name": "Media & asset ops",
+      "operations": [
+        "thumbnail/transcode specs",
+        "metadata tagging",
+        "asset deduplication",
+        "CDN/URI checks"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 185,
+      "id": "incident-oncall-ops",
+      "group": "domain-environment-operations",
+      "name": "Incident & oncall ops",
+      "operations": [
+        "alert grouping",
+        "runbook lookup",
+        "timeline assembly",
+        "postmortem drafting"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "diagnostic-runner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 186,
+      "id": "governance-approval-ops",
+      "group": "domain-environment-operations",
+      "name": "Governance & approval ops",
+      "operations": [
+        "policy rule sets",
+        "approval routing",
+        "exception tracking",
+        "compliance reports"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "platform-request-validator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 187,
+      "id": "knowledge-curation-pruning",
+      "group": "domain-environment-operations",
+      "name": "Knowledge curation & pruning",
+      "operations": [
+        "stale-doc flagging",
+        "merge candidates",
+        "taxonomy cleanup",
+        "coverage stats"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "dataset-integrity-validator",
+        "knowledge-graph"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 188,
+      "id": "prompt-eval-governance",
+      "group": "domain-environment-operations",
+      "name": "Prompt & eval governance",
+      "operations": [
+        "version approval",
+        "regression gates",
+        "prompt deprecation",
+        "benchmark history"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "prompt-linter-core",
+        "agent-contract-builder"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 189,
+      "id": "inter-system-contract-ops",
+      "group": "domain-environment-operations",
+      "name": "Inter-system contract ops",
+      "operations": [
+        "payload versioning",
+        "backward-compat checks",
+        "handshake probes",
+        "schema diffs"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "platform-request-validator",
+        "agent-contract-builder"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 190,
+      "id": "edge-device-resource-guard",
+      "group": "domain-environment-operations",
+      "name": "Edge/device resource guard",
+      "operations": [
+        "memory/CPU/battery awareness",
+        "payload compression",
+        "offload decisions",
+        "fallback modes"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 191,
+      "id": "batch-offline-pipelines",
+      "group": "domain-environment-operations",
+      "name": "Batch & offline pipelines",
+      "operations": [
+        "bulk ingestion",
+        "checkpointed shards",
+        "retryable stages",
+        "summary manifests"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "work-item-dispatch-planner",
+        "document-chunker",
+        "workflow-graph-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 192,
+      "id": "realtime-low-latency-ops",
+      "group": "domain-environment-operations",
+      "name": "Real-time & low-latency ops",
+      "operations": [
+        "fast-path routing",
+        "warm-connection reuse",
+        "streaming deltas",
+        "SLA timers"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "event-bus",
+        "request-response-bus",
+        "workflow-graph-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 193,
+      "id": "cross-domain-transfer",
+      "group": "domain-environment-operations",
+      "name": "Cross-domain transfer",
+      "operations": [
+        "domain mapping",
+        "analogy/pattern transfer",
+        "rule adaptation",
+        "sanity checks"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 194,
+      "id": "verification-proof-aids",
+      "group": "domain-environment-operations",
+      "name": "Verification & proof aids",
+      "operations": [
+        "invariant checking",
+        "boundary-case generation",
+        "assertion synthesis",
+        "counterexamples"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "condition-engine",
+        "dataset-integrity-validator",
+        "source-span-aligner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 195,
+      "id": "summarization-synthesis",
+      "group": "domain-environment-operations",
+      "name": "Summarization & synthesis",
+      "operations": [
+        "multi-doc rollups",
+        "executive briefs",
+        "key-takeaway extraction",
+        "action items"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 196,
+      "id": "classification-routing-ops",
+      "group": "domain-environment-operations",
+      "name": "Classification & routing ops",
+      "operations": [
+        "multi-label scoring",
+        "threshold tuning",
+        "unknown/fallback routing",
+        "confusion logs"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "intent-classifier",
+        "agent-pipeline-orchestrator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 197,
+      "id": "extraction-structuring",
+      "group": "domain-environment-operations",
+      "name": "Extraction & structuring",
+      "operations": [
+        "schema-guided parsing",
+        "relation/table extraction",
+        "confidence tags",
+        "missing-field flags"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "document-chunker",
+        "entity-extractor",
+        "extraction-pass-merger"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 198,
+      "id": "monitoring-alerting-ops",
+      "group": "domain-environment-operations",
+      "name": "Monitoring & alerting ops",
+      "operations": [
+        "metric thresholds",
+        "anomaly alerts",
+        "deduped incidents",
+        "escalation rules"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "diagnostic-runner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 199,
+      "id": "backup-snapshot-restore",
+      "group": "domain-environment-operations",
+      "name": "Backup, snapshot & restore",
+      "operations": [
+        "state/index snapshots",
+        "integrity checksums",
+        "point-in-time recovery",
+        "drill logs"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "versioned-state-store"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 200,
+      "id": "system-self-diagnostics",
+      "group": "domain-environment-operations",
+      "name": "System self-diagnostics",
+      "operations": [
+        "module health probes",
+        "config consistency checks",
+        "dependency verification",
+        "readiness reports"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "diagnostic-runner"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 201,
+      "id": "intent-slot-refinement",
+      "group": "domain-environment-operations",
+      "name": "Intent & slot refinement",
+      "operations": [
+        "multi-turn slot filling",
+        "confirmation checks",
+        "default filling",
+        "ambiguity resolution"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "intent-classifier",
+        "entity-extractor",
+        "contemplative-question-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 202,
+      "id": "rule-engine-dsl-evaluation",
+      "group": "domain-environment-operations",
+      "name": "Rule engine & DSL evaluation",
+      "operations": [
+        "condition evaluation",
+        "priority ordering",
+        "trace logging",
+        "rule conflict checks"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "condition-engine",
+        "dialogue-rule-engine"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 203,
+      "id": "graph-vector-sync",
+      "group": "domain-environment-operations",
+      "name": "Graph & vector sync",
+      "operations": [
+        "node-to-embedding alignment",
+        "incremental updates",
+        "orphan cleanup",
+        "consistency checks"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "knowledge-graph"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 204,
+      "id": "context-history-compaction",
+      "group": "domain-environment-operations",
+      "name": "Context & history compaction",
+      "operations": [
+        "turn summarization",
+        "pin-important retention",
+        "token trimming",
+        "lossless checkpoints"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    },
+    {
+      "number": 205,
+      "id": "tool-call-action-auditing",
+      "group": "domain-environment-operations",
+      "name": "Tool-call & action auditing",
+      "operations": [
+        "tool-input logging",
+        "side-effect tags",
+        "approval records",
+        "replayable call traces"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 206,
+      "id": "dynamic-pipeline-composition",
+      "group": "domain-environment-operations",
+      "name": "Dynamic pipeline composition",
+      "operations": [
+        "runtime stage chaining",
+        "conditional branching",
+        "error sinks",
+        "execution graphs"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "host-agent",
+        "workflow-graph-engine",
+        "agent-pipeline-orchestrator"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 207,
+      "id": "domain-rule-policy-pack",
+      "group": "domain-environment-operations",
+      "name": "Domain rule & policy pack",
+      "operations": [
+        "pluggable domain checklists",
+        "validation rules",
+        "terminology sets",
+        "compliance tags"
+      ],
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "game-content-validator",
+        "network-policy-agent"
+      ],
+      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+    },
+    {
+      "number": 208,
+      "id": "continuous-learning-feedback-loop",
+      "group": "domain-environment-operations",
+      "name": "Continuous learning & feedback loop",
+      "operations": [
+        "outcome collection",
+        "error clustering",
+        "skill/rule updates",
+        "regression checks"
+      ],
+      "status": "NOT_IMPLEMENTED",
+      "related_components": [],
+      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+    }
+  ]
+}
