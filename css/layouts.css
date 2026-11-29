@@ -1038,3 +1038,8 @@ html[data-theme="dark"] .folder-list p { color:#b9d2eb; }
   .folder-illustration { width:58px; height:58px; }
   .folder-list p { font-size:.88rem; }
 }
+
+/* CoreAI logo supplied by the project owner */
+.presentation-mark img{display:block;width:42px;height:42px;object-fit:contain;border-radius:10px}
+.intro-logo-image{display:block;width:min(100%,480px);height:auto;aspect-ratio:5/4;object-fit:contain;border-radius:26px;box-shadow:0 24px 72px rgba(39,91,135,.16)}
+@media(max-width:600px){.intro-logo-image{width:min(100%,340px);margin-inline:auto;border-radius:20px}}
