@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 37,
-  "enabled_count": 37,
+  "component_count": 38,
+  "enabled_count": 38,
   "components": [
     {
       "schema_version": 1,
@@ -321,6 +321,51 @@
       "manifest_path": "library/validation_and_safety/dataset_integrity_validator/component.json",
       "component_path": "library/validation_and_safety/dataset_integrity_validator",
       "entrypoint_path": "library/validation_and_safety/dataset_integrity_validator/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "diagnostic-runner",
+      "type": "system",
+      "name": "Composable Diagnostic Runner",
+      "version": "1.0.0",
+      "category": "core_systems",
+      "description": "Runs caller-injected health checks sequentially and returns structured pass/fail/skip reports with cancellation and critical-check short-circuiting. It is not a sandbox or autonomous agent.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "DiagnosticRunner",
+      "capabilities": [
+        "register-diagnostic-checks",
+        "run-diagnostic-suite",
+        "report-check-status",
+        "cancel-diagnostic-run"
+      ],
+      "keywords": [
+        "diagnostic runner",
+        "health checks",
+        "system audit",
+        "structured diagnostics",
+        "check registry",
+        "runtime health"
+      ],
+      "tags": [
+        "provider-independent",
+        "local-only",
+        "caller-injected-checks",
+        "sequential-execution",
+        "no-network",
+        "no-filesystem-access"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/audit.js"
+      ],
+      "manifest_path": "library/core_systems/diagnostic_runner/component.json",
+      "component_path": "library/core_systems/diagnostic_runner",
+      "entrypoint_path": "library/core_systems/diagnostic_runner/index.js"
     },
     {
       "schema_version": 1,
