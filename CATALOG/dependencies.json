@@ -118,5 +118,15 @@
     "module": "van_hien/tools/update_manifests.py",
     "status": "SUPERSEDED_SOURCE_SPECIFIC",
     "required": "Writes source-specific static asset and agent manifests; CoreAI uses component.json discovery and its own catalog builder."
+  },
+  {
+    "module": "van_hien/js/audit.js",
+    "status": "ADAPTED_PROVIDER_INDEPENDENT",
+    "required": "The generic independent-check/reporting pattern was adapted as DiagnosticRunner. Source fixed IDs, app globals, fetch/DOM and console UI were not copied."
+  },
+  {
+    "module": "van_hien/js/ai/validators/insight-validator.js",
+    "status": "ADAPTED_AND_EXTENDED",
+    "required": "EvidenceToneValidator now extracts Markdown-bold quotations and returns actionable suggestions with validation failures; it remains deterministic phrase/substring validation, not a general hallucination detector."
   }
 ]
