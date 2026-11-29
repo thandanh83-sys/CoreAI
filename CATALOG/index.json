@@ -584,6 +584,7 @@
         "workflow supervisor"
       ],
       "capabilities": [
+        "archive-execution-metadata-with-injected-store",
         "authorize-task-capabilities-before-execution",
         "coordinate-reviewed-task-playbooks",
         "execute-bounded-local-task-dags",
