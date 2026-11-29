@@ -106,10 +106,12 @@ def main():
         errors.append("index.html: expected exactly six independent views")
     if re.search(r"<img\b", html, flags=re.I):
         errors.append("index.html: use inline SVG artwork instead of image elements")
+    for css_file in CSS_FILES:
+        check_css(css_file)
     if errors:
         print("\n".join(f"ERROR: {item}" for item in errors))
         return 1
-    print(f"Presentation integrity OK: index.html, {len(CSS_FILES)} CSS files, local assets and six sections.")
+    print(f"Presentation integrity OK: index.html, {len(CSS_FILES)} CSS files, local assets and six independent views.")
     return 0
 
 if __name__ == "__main__":
