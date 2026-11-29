@@ -64,3 +64,15 @@ test("validates run options and accepts an empty suite", async () => {
   assert.equal(report.status, "passed");
   assert.equal(report.summary.total, 0);
 });
+test("passes the signal to active checks and skips later checks after cancellation", async () => {
+  const runner = new DiagnosticRunner();
+  const signal = { aborted: false };
+  let observedSignal = null;
+  runner.register({ id: "first", run: ({ signal: received }) => { observedSignal = received; signal.aborted = true; return true; } });
+  runner.register({ id: "second", run: () => true });
+  const report = await runner.run({ signal });
+  assert.equal(observedSignal, signal);
+  assert.equal(report.checks[0].status, "passed");
+  assert.equal(report.checks[1].status, "skipped");
+  assert.equal(report.checks[1].reason, "aborted");
+});
