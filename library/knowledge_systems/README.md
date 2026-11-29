@@ -1,14 +1,12 @@
 # Knowledge Systems
 
-Kho tri thức, nội dung JSON, tìm kiếm lexical và đồ thị quan hệ.
+Knowledge Systems stores and retrieves explicit local records. The current foundations favor inspectable structures over hidden model behavior.
 
-## Component hiện có
-- `cached-json-data-hub` — A read-only local JSON collection gateway with filename IDs, per-file change detection, cache invalidation and defensive copies.
-- `json-content-registry` — A deterministic local registry for nested JSON knowledge and configuration records with stable IDs, duplicate policy and defensive copies.
-- `knowledge-graph` — Provider-independent entity/relation graph with adjacency lookup, direction-aware traversal and bounded breadth-first path search.
-- `local-text-search` — Provider-free record search using exact field weights, an inverted index, TF-IDF and a binary token-overlap fallback; no embeddings.
+## Current components
 
-## Quy tắc phát triển
-- Mỗi runtime component phải có `component.json`, entrypoint và test phù hợp.
-- Không bật component chỉ để tăng số lượng; cập nhật catalog bằng `npm --prefix library run catalog:build`.
-- Không thực thi mã trong `sources/`; chỉ sử dụng mã đã chuyển hóa và review.
+- `cached-json-data-hub` — read-only file-oriented JSON collections with change detection and defensive copies.
+- `json-content-registry` — deterministic nested JSON registry with stable IDs and duplicate policy.
+- `knowledge-graph` — explicit entity/relation graph with bounded traversal.
+- `local-text-search` — lexical search using field weights, an inverted index and TF-IDF; no embeddings.
+
+Keep source provenance attached to records. Do not describe lexical retrieval as vector search or an explicit relation graph as an automatically inferred semantic knowledge graph.

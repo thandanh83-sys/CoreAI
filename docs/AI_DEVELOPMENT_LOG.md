@@ -909,3 +909,15 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - All 200 records are explicitly `PROPOSED_ROLE_NOT_IMPLEMENTED`; catalog is `ROADMAP_ONLY_NOT_RUNTIME_REGISTRY`. No component manifest or runtime agent registration was created.
 - Added schema, validator and `docs/FUTURE_AGENT_ROLE_EXPANSION.md`; linked them in `CATALOG/index.json`, README, learning path and parent roadmap.
 - The CI validator checks count, continuous numbering, five group ranges, unique IDs, valid parent links and proposal-only status. Runtime inventories remain unchanged.
+
+
+## 2026-11-29 — Repository README editorial overhaul
+
+- Rewrote all 51 project-maintained README files across the repository, from the root landing page and directory guides to individual component documentation.
+- Kept 20 README files under `sources/` unchanged so imported upstream documentation, author attribution, license context and source provenance are not rewritten as CoreAI-authored material.
+- Established a clear editorial system: English for primary GitHub-facing technical documentation and API/runtime contracts; Vietnamese only where it adds context or explanation, rather than switching languages mid-sentence without purpose.
+- Reframed the root README around CoreAI's identity as an engineering workshop and component library, with a sharper voice but no unsupported claims of a complete or autonomous AI platform.
+- Standardized component README structure around purpose, current capability, usage/contract and explicit runtime boundaries. Removed promotional phrasing and made deterministic behavior, host responsibilities and non-implemented integrations explicit.
+- Preserved technical identifiers, API names, paths, commands, schemas and upstream references. No source code, component manifest, catalog record, dependency or runtime behavior was changed.
+- The repository contains 71 README files in total: 51 project-maintained README files rewritten and 20 upstream/source README files intentionally preserved.
+- Validation boundary: documentation-only change. Rebuild the recursive tree and run the existing CI workflow on the resulting commit; do not infer runtime correctness from editorial cleanup.

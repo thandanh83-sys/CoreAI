@@ -1,11 +1,9 @@
-# Data And Model Adapters
+# Data & Model Adapters
 
-Các adapter dữ liệu/mô hình độc lập provider, được host inject.
+This category contains explicit integration seams for data and model providers.
 
-## Component hiện có
-- `model-provider-router` — Selects a caller-injected model provider adapter using explicit operation, model, capability, preference and exclusion constraints.
+## Current component
 
-## Quy tắc phát triển
-- Mỗi runtime component phải có `component.json`, entrypoint và test phù hợp.
-- Không bật component chỉ để tăng số lượng; cập nhật catalog bằng `npm --prefix library run catalog:build`.
-- Không thực thi mã trong `sources/`; chỉ sử dụng mã đã chuyển hóa và review.
+- `model-provider-router` — selects a caller-injected provider adapter using operation, model, capability, preference and exclusion constraints.
+
+The router does not create network clients, retrieve credentials or guarantee provider availability. Transport, authentication, retries, rate limits and lifecycle belong to the host adapter and must be tested there.

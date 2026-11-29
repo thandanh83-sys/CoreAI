@@ -1,11 +1,9 @@
-# Tools And Automation
+# Tools & Automation
 
-Scheduler và công cụ automation có hợp đồng rõ.
+This category contains host-neutral scheduling and automation primitives with explicit execution contracts.
 
-## Component hiện có
-- `sequence-scheduler` — Runs ordered asynchronous steps with configurable delays, cancellation signals and stale-run protection.
+## Current component
 
-## Quy tắc phát triển
-- Mỗi runtime component phải có `component.json`, entrypoint và test phù hợp.
-- Không bật component chỉ để tăng số lượng; cập nhật catalog bằng `npm --prefix library run catalog:build`.
-- Không thực thi mã trong `sources/`; chỉ sử dụng mã đã chuyển hóa và review.
+- `sequence-scheduler` — runs ordered asynchronous steps with configurable delays, cancellation signals and stale-run protection.
+
+A scheduler coordinates supplied functions; it does not decide whether an external side effect is authorized. Keep policy and action execution at the host boundary.

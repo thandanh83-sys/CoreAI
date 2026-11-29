@@ -1,12 +1,7 @@
 # Experimental
 
-Khu vực thử nghiệm cô lập. Chưa có component active; mọi thử nghiệm phải có manifest tắt mặc định cho tới khi qua review.
+A deliberately isolated space for work that has not earned a place in the active component set.
 
-## Component hiện có
-- Chưa có component đã đăng ký trong nhóm này.
+There are currently no registered active components in this category. New experiments must include a manifest disabled by default, a clear hypothesis, known limitations, test data and explicit graduation or removal criteria.
 
-## Quy tắc phát triển
-- Mỗi runtime component phải có `component.json`, entrypoint và test phù hợp.
-- Không bật component chỉ để tăng số lượng; cập nhật catalog bằng `npm --prefix library run catalog:build`.
-- Không thực thi mã trong `sources/`; chỉ sử dụng mã đã chuyển hóa và review.
-- Ghi rõ giả thuyết, giới hạn, dữ liệu thử nghiệm và tiêu chí loại bỏ; `enabled` phải là `false` trước khi được review.
+Do not use this directory to inflate component counts. Move reviewed, reusable work into the category that matches its actual responsibility.

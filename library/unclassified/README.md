@@ -1,12 +1,7 @@
 # Unclassified
 
-Khu tạm phân loại. Hiện không có component active; chuyển module sang category chuyên biệt trước khi bật registry.
+A temporary holding category—not a permanent home for active components.
 
-## Component hiện có
-- Chưa có component đã đăng ký trong nhóm này.
+There are currently no active registered components here. Move new work into a category that reflects its real responsibility before enabling it in the registry.
 
-## Quy tắc phát triển
-- Mỗi runtime component phải có `component.json`, entrypoint và test phù hợp.
-- Không bật component chỉ để tăng số lượng; cập nhật catalog bằng `npm --prefix library run catalog:build`.
-- Không thực thi mã trong `sources/`; chỉ sử dụng mã đã chuyển hóa và review.
-- Không giữ component active trong nhóm này; phân loại theo chức năng trước khi bật.
+Do not use this folder to increase component counts. Every component needs a manifest, entry point, tests and an explicit ownership boundary.

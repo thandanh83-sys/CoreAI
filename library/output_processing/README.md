@@ -1,12 +1,10 @@
 # Output Processing
 
-Chuẩn hóa, căn chỉnh và hợp nhất dữ liệu kết quả.
+Output Processing makes results consistent and traceable without assuming that they came from a language model.
 
-## Component hiện có
-- `extraction-pass-merger` — Merges ordered extraction passes using half-open source spans; earlier passes win on overlap while ungrounded records are preserved.
-- `response-normalizer` — Normalizes agent outputs into a stable answer/detail/source/meta envelope without rendering HTML or assuming model output.
+## Current components
 
-## Quy tắc phát triển
-- Mỗi runtime component phải có `component.json`, entrypoint và test phù hợp.
-- Không bật component chỉ để tăng số lượng; cập nhật catalog bằng `npm --prefix library run catalog:build`.
-- Không thực thi mã trong `sources/`; chỉ sử dụng mã đã chuyển hóa và review.
+- `extraction-pass-merger` — merges ordered extraction passes using half-open source spans; earlier passes win on overlap while ungrounded records are retained.
+- `response-normalizer` — normalizes outputs into a stable answer/detail/source/meta envelope without rendering HTML.
+
+Keep source spans and provenance intact. Normalization must not silently turn missing evidence into confident claims.

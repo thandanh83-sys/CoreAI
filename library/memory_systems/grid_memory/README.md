@@ -1,6 +1,6 @@
 # Spatial Grid Memory
 
-A local, deterministic memory component adapted from Dungeon's per-map explored-cell persistence and reveal logic.
+A local, deterministic component adapted from Dungeon's per-map explored-cell persistence and reveal logic.
 
 ## API
 
@@ -12,4 +12,4 @@ A local, deterministic memory component adapted from Dungeon's per-map explored-
 - `restore(snapshot)`
 - `snapshot()`
 
-The component stores only cell indices and map dimensions supplied by the caller. It does not load maps, write save files, render a minimap, infer real-world geography or access a network. Pair it with Versioned State Store when persistence is needed.
+The component stores cell indices and map dimensions supplied by the caller. It does not load maps, write save files, render a minimap, infer real-world geography or access a network. Pair it with VersionedStateStore when persistence is required.

@@ -1,7 +1,7 @@
 # Bounded Task Memory
 
-A safer adaptation of the bounded MemoryEngine pattern from Plants-vs.-Zombies.
+A privacy-conscious adaptation of the bounded MemoryEngine pattern from Plants-vs.-Zombies.
 
-It stores only opaque task IDs, agent keys, outcome labels and timestamps. It deliberately does not store task briefs, full prompts, model outputs, API keys or other secrets. Retention is capped by `limit`.
+It stores opaque task IDs, agent keys, outcome labels and timestamps. It deliberately excludes task briefs, full prompts, model outputs, API keys and other secrets. Retention is capped by the configured `limit`.
 
-Persistence, atomic replacement, schema checks and backup recovery are delegated to the existing VersionedStateStore. Calls to `record` are serialized within the instance to avoid overlapping read-modify-write operations.
+Persistence, atomic replacement, schema checks and backup recovery are delegated to VersionedStateStore. Calls to `record` are serialized within an instance to avoid overlapping read-modify-write operations.

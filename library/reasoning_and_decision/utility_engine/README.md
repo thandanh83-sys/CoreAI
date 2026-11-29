@@ -4,13 +4,11 @@ Deterministic local decision primitives adapted from the Utility AI foundation i
 
 ## Capabilities
 
-- Score below-threshold or above-threshold goals using configurable utility weights.
-- Rank candidate actions deterministically, with stable tie-breaking.
-- Apply time-based metric decay with offline multipliers and bounded state values.
-- Apply configured action effects to numerical state fields.
-- Cap elapsed offline time to a configured maximum.
-
-## Example
+- Scores configured goals using threshold and utility weights.
+- Ranks candidate actions with stable tie-breaking.
+- Applies time-based metric decay and bounded state changes.
+- Applies configured numeric action effects.
+- Caps elapsed offline time.
 
 ```js
 import { chooseAction } from "./index.js";
@@ -22,8 +20,6 @@ const decision = chooseAction(
     { id: "restore-energy", action: "rest", metric: "energy", threshold: 40, weight: 1.0 }
   ]
 );
-
-console.log(decision.action);
 ```
 
-No model provider, network connection, or hosted service is used. The engine scores only the goals and state supplied by the caller; it does not invent objectives or execute actions.
+The engine scores only caller-supplied state and goals. It does not invent objectives, execute actions, use a model provider or access a network.

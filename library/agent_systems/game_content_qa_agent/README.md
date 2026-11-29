@@ -1,5 +1,7 @@
 # Game Content QA Agent
 
-A real, callable but deterministic QA agent. It validates supplied content; it does not generate or rewrite it and does not use a model/provider API.
+A deterministic quality-assurance agent for caller-supplied game content.
 
-The caller must supply cross-reference collections when validating Zombie summon targets or Level Plant/Zombie references. The agent reads only payloads passed to its methods and does not access the game repository itself.
+It validates supported Plant, Zombie and Level JSON contracts, including cross-references when the caller supplies the relevant collections. It does not generate or rewrite content, call a model provider, or inspect the game repository on its own.
+
+The input is the evidence. The output is a structured validation result. Any content change remains the responsibility of a separate, reviewed workflow.

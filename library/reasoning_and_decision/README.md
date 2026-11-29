@@ -1,13 +1,11 @@
-# Reasoning And Decision
+# Reasoning & Decision
 
-Đánh giá mục tiêu, trạng thái và lựa chọn dựa trên luật/metric.
+This category contains explicit decision primitives: evaluating conditions, scoring configured goals and classifying bounded metrics.
 
-## Component hiện có
-- `objective-evaluator` — Evaluates declarative objectives and reports required progress, completion state and unresolved conditions through local resolver contracts.
-- `state-assessment-engine` — Derives categorical state assessments from configurable bounded metrics using normalized weighted aggregation and threshold bands.
-- `utility-engine` — Provider-independent utility scoring, goal ranking, bounded metric dynamics, action effects and capped elapsed-time calculations.
+## Current components
 
-## Quy tắc phát triển
-- Mỗi runtime component phải có `component.json`, entrypoint và test phù hợp.
-- Không bật component chỉ để tăng số lượng; cập nhật catalog bằng `npm --prefix library run catalog:build`.
-- Không thực thi mã trong `sources/`; chỉ sử dụng mã đã chuyển hóa và review.
+- `objective-evaluator` — evaluates declarative objectives and reports progress and unresolved conditions.
+- `state-assessment-engine` — derives categorical assessments from configured numeric metrics.
+- `utility-engine` — scores and ranks configured goals, applies bounded metric dynamics and computes elapsed-time limits.
+
+These components reason over supplied structures and rules. They do not invent goals, call a model or claim general-purpose autonomous reasoning.

@@ -1,13 +1,11 @@
-# Specialized Ai
+# Specialized AI
 
-Các năng lực chuyên biệt theo miền với phạm vi và giới hạn rõ ràng.
+Domain-specific components belong here when their contracts are too narrow to be general-purpose infrastructure.
 
-## Component hiện có
-- `game-content-role-catalog` — Metadata-only blueprints for the 12 task roles declared by the source AI Content Studio; these are not autonomous agents or model implementations.
-- `game-content-validator` — Deterministic validation for Plants-vs.-Zombies-style Plant, Zombie and Level JSON content, including cross-references.
-- `vietnamese-poetry-surface-analyzer` — Extracts line context and orthographic thanh Bằng/Trắc counts from Vietnamese text using transparent heuristics; not a meter, rhyme or semantic reasoning model.
+## Current components
 
-## Quy tắc phát triển
-- Mỗi runtime component phải có `component.json`, entrypoint và test phù hợp.
-- Không bật component chỉ để tăng số lượng; cập nhật catalog bằng `npm --prefix library run catalog:build`.
-- Không thực thi mã trong `sources/`; chỉ sử dụng mã đã chuyển hóa và review.
+- `game-content-role-catalog` — metadata-only descriptors for 12 source-defined content roles; not 12 autonomous agents.
+- `game-content-validator` — deterministic validation for supported Plant, Zombie and Level content.
+- `vietnamese-poetry-surface-analyzer` — extracts line context and orthographic thanh Bằng/Trắc counts through transparent heuristics.
+
+A domain-specific heuristic must remain honest about what it measures. Surface analysis is not semantic interpretation, rhyme detection or a language model.

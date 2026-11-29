@@ -1,14 +1,13 @@
 # JSON Content Registry
 
-A local, deterministic registry adapted from Dungeon's ContentRegistry.
+A deterministic local registry adapted from Dungeon's ContentRegistry.
 
-## Reusable behavior
+## Contract
 
-- Loads nested JSON directories in deterministic alphabetical order.
+- Loads nested JSON directories in alphabetical order.
 - Requires every record to have a stable, non-empty string `id`.
-- Supports named buckets such as `lore`, `entities`, `policies`, or `knowledge`.
-- Handles duplicate IDs with an explicit `keep-first`, `replace`, or `error` policy.
-- Returns defensive copies so callers cannot silently mutate indexed records.
-- Supports ID lookup, listing and basic text/tag search.
+- Supports named buckets such as lore, entities, policies and knowledge.
+- Handles duplicate IDs through explicit `keep-first`, `replace` or `error` policy.
+- Returns defensive copies and supports lookup, listing and basic text/tag search.
 
-The default duplicate behavior follows the source registry: keep the first definition and report later duplicates. The library does not interpret domain-specific record fields and does not fetch remote content.
+The default duplicate policy keeps the first definition and reports later duplicates. The registry does not interpret domain-specific fields or fetch remote content.

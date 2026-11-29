@@ -1,7 +1,7 @@
 # Lifecycle State Machine
 
-A provider-free state-transition controller extracted from the explicit state and transition signaling pattern in Dungeon's GameManager.
+A provider-free state-transition controller extracted from the explicit state and transition pattern in Dungeon's GameManager.
 
-Use it for agent/task lifecycles such as `idle → running → completed/failed`, with an explicit allow-list of legal transitions. It emits transition events to subscribers and rejects illegal edges without mutating the current state.
+Use it for lifecycles such as `idle → running → completed/failed`. Legal transitions are declared explicitly; subscribers receive accepted transitions, while illegal edges are rejected without changing the current state.
 
-It does not manage game windows, UI, rendering, or background execution.
+It does not manage windows, rendering, background execution or application scheduling. Those remain host responsibilities.

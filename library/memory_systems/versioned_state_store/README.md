@@ -1,32 +1,16 @@
 # Versioned State Store
 
-Local JSON persistence adapted from the crash-recovery and version migration strategy in Dungeon's SaveSystem.
+Local JSON persistence adapted from the crash-recovery and migration strategy in Dungeon's SaveSystem.
 
-## Behavior
+## Guarantees provided by the component
 
 - Saves a versioned JSON envelope.
-- Writes to a temporary file and flushes before replacing the primary file.
-- Copies a valid previous primary save to a backup before replacement.
-- Loads primary, then backup, then temporary recovery data.
+- Writes through a temporary file and flushes before replacing the primary file.
+- Preserves a valid previous primary as a backup before replacement.
+- Attempts recovery from primary, backup and temporary data.
 - Applies explicit one-version-at-a-time migrations.
-- Validates both loaded and newly saved state.
-- Uses only Node.js built-in modules. No hosted database, network, or model provider.
+- Validates loaded and newly saved state.
 
-## Example
+It uses Node.js built-ins; no hosted database, network or model provider is involved.
 
-```js
-const store = new VersionedStateStore({
-  filePath: "./data/agent-state.json",
-  schemaVersion: 2,
-  defaultData: { goals: [], lastRun: null },
-  migrations: {
-    1: old => ({ ...old, lastRun: old.lastRun ?? null })
-  },
-  validate: data => Array.isArray(data.goals)
-});
-
-const loaded = await store.load();
-await store.save(loaded.data);
-```
-
-The caller owns the meaning and validation rules of its data. This class does not encrypt files; do not store secrets or credentials in plain JSON state.
+The caller owns the data contract and validation rules. Files are not encrypted by this component. Never store credentials or secrets in plain JSON state.

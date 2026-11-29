@@ -1,15 +1,13 @@
-# Validation And Safety
+# Validation & Safety
 
-Kiểm tra evidence, schema, tính toàn vẹn dữ liệu và request policy.
+This category checks whether data and actions satisfy declared contracts. It does not certify that every claim is true or that a host system is secure.
 
-## Component hiện có
-- `dataset-integrity-validator` — Read-only validation of index/detail record consistency, missing fields, duplicate IDs, orphan details and unresolved detail references.
-- `evidence-tone-validator` — Checks literal quote presence and caller-configured tone or generic-praise phrases; it does not detect all hallucinations or establish factual truth.
-- `few-shot-alignment-validator` — Preflights few-shot extraction examples by checking that each labeled extraction can be grounded to its own source text.
-- `platform-request-validator` — Validates the shared CoreAI request envelope, bounded input payloads and authenticated actor binding before routing.
-- `source-span-aligner` — Aligns extracted phrases to source text with exact Unicode-aware matching and bounded ordered-token fallback, returning half-open character and token intervals.
+## Current components
 
-## Quy tắc phát triển
-- Mỗi runtime component phải có `component.json`, entrypoint và test phù hợp.
-- Không bật component chỉ để tăng số lượng; cập nhật catalog bằng `npm --prefix library run catalog:build`.
-- Không thực thi mã trong `sources/`; chỉ sử dụng mã đã chuyển hóa và review.
+- `dataset-integrity-validator` — checks index/detail consistency, missing fields, duplicate IDs and unresolved references.
+- `evidence-tone-validator` — checks literal quote presence and configured tone phrases; not a general hallucination detector.
+- `few-shot-alignment-validator` — checks whether labeled few-shot extractions can be grounded in their own source text.
+- `platform-request-validator` — validates the shared request envelope and binds its actor to an externally authenticated principal.
+- `source-span-aligner` — aligns extracted phrases to source text and returns bounded half-open character/token intervals.
+
+Validation results should preserve evidence and explain failures. A passed structural check is not proof of factual correctness.

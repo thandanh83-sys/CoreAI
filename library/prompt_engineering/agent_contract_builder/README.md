@@ -2,12 +2,8 @@
 
 Provider-neutral message construction and structured-output validation adapted from Dungeon's content workbench contract helper.
 
-## Use
+`buildAgentMessages()` accepts an agent role/task, untrusted brief, untrusted context and JSON output schema. It returns system/user message objects for a future CoreAI-native reasoning runtime.
 
-`buildAgentMessages()` takes the agent's role/task, an untrusted brief, untrusted context, and a JSON output schema. It returns system/user message objects that any future CoreAI-native reasoning runtime can consume.
+`validateStructuredOutput()` checks required fields, basic JSON types, unexpected keys, minimum string lengths and array constraints.
 
-`validateStructuredOutput()` validates required fields, basic JSON types, unexpected keys, minimum string lengths, and array constraints.
-
-## Safety boundary
-
-The module does not call a model, provider, API, network, filesystem, or tool. It never executes the brief or repository context. It produces a proposal contract and validation result only; a separate reviewed component must decide whether a proposal is accepted.
+The module does not call a model, provider, API, network, filesystem or tool. It creates a contract and validation result; a separate reviewed component decides whether a proposal is accepted.

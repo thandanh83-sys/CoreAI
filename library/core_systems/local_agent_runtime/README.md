@@ -1,18 +1,15 @@
 # Local Agent Runtime Coordinator
 
-This is the integration layer that connects the Dungeon-derived components without carrying over Godot's scene/node lifecycle.
+An integration layer connecting Dungeon-derived local components without carrying over Godot's scene or node lifecycle.
 
-## Connected components
+## Connected foundations
 
-- `NeedsDrivenUtilityAgent` and `UtilityEngine` perform local deterministic decisions.
-- `VersionedStateStore` loads/saves validated state and attempts backup recovery.
-- `LifecycleStateMachine` tracks `created → initializing → ready ↔ running/paused → stopped`.
+- NeedsDrivenUtilityAgent and UtilityEngine for deterministic local decisions.
+- VersionedStateStore for validated state loading, saving and backup recovery.
+- LifecycleStateMachine for explicit runtime state.
 
-## Runtime behavior
+## Runtime contract
 
-- The host calls `initialize()`, then controls `tick(elapsedSeconds)`; no hidden timer or background loop is created.
-- Offline elapsed time is capped before applying configured offline state decay.
-- Interactions are explicit, allow-listed by the agent config, and saved after they change state.
-- `snapshot()` returns a defensive copy. The caller remains responsible for deciding what the selected action should actually do.
+The host calls `initialize()` and then controls `tick(elapsedSeconds)`. No hidden timer or background loop is created. Offline elapsed time is capped before configured decay is applied. Interactions are allow-listed by configuration and persisted after state changes. `snapshot()` returns a defensive copy.
 
-No network, model provider, database SDK, remote scripts or automatic action execution is involved.
+The caller decides what a selected action means. This coordinator does not call a model, access a network, or execute arbitrary actions.

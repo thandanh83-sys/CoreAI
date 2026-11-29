@@ -1,7 +1,9 @@
-# External Agent Adapters
+# Adapters
 
-Protocol adapters for explicitly registered external agents.
+Adapters define the seam between CoreAI and systems owned by the host. They should make transport, authorization and data contracts explicit rather than hiding network behavior inside domain logic.
 
-- `external_agent_adapter/`: scoped, read-only envelope validation and response normalization through host-injected transport/authorization.
+## Current component
 
-No adapter in this folder discovers endpoints, reads secrets, or performs unrestricted network access. The host transport must enforce egress allowlists, TLS, timeout/cancellation, tenant isolation and credential handling.
+- `external_agent_adapter/` — validates scoped, read-only request/response envelopes through transport and authorization supplied by the host.
+
+No adapter here discovers endpoints, reads secrets or grants unrestricted network access. The host is responsible for egress allowlists, TLS, timeouts, cancellation, tenant isolation and credential handling.
