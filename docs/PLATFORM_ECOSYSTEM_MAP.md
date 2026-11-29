@@ -2,13 +2,13 @@
 
 ## Scope
 
-CoreAI catalogs 200 platform names across eight technical domains. The canonical inventory is [`CATALOG/platform-registry.json`](../CATALOG/platform-registry.json).
+OpenMind catalogs 200 platform names across eight technical domains. The canonical inventory is [`CATALOG/platform-registry.json`](../CATALOG/platform-registry.json).
 
 This is an ecosystem/reference registry, not a list of installed dependencies. Frameworks, cloud products, runtimes, databases, developer tools, operating systems, hardware and infrastructure are distinct kinds of platform. They should not be treated as interchangeable alternatives merely because they appear in one catalog.
 
-## CoreAI runtime boundary
+## OpenMind runtime boundary
 
-CoreAI currently has a Node.js/ESM component library and separate reference/source archives. Existing generic capabilities include:
+OpenMind currently has a Node.js/ESM component library and separate reference/source archives. Existing generic capabilities include:
 
 - Agent orchestration: `AgentPipelineOrchestrator`, `WorkflowGraphEngine`, `LocalAgentRuntime`, `WorkItemDispatchPlanner`, `TaskPlaybookPlanner`.
 - Model adapter selection: `ModelProviderRouter`, which selects caller-injected adapters but does not ship vendor SDKs or connect to cloud providers by itself.
@@ -16,7 +16,7 @@ CoreAI currently has a Node.js/ESM component library and separate reference/sour
 - Validation and operation: `PlatformRequestValidator`, `AgentContractBuilder`, `DiagnosticRunner`, `PromptLinterCore`, and `EvidenceToneValidator`.
 - Cross-runtime references: selected OpenAI Agents SDK and OpenAI API client source snapshots; a Google ADK TypeScript review; source-only Godot/game and simulation projects.
 
-These are CoreAI-owned capabilities or references. They are not official integrations, licenses or vendor adapters for every product listed in the registry.
+These are OpenMind-owned capabilities or references. They are not official integrations, licenses or vendor adapters for every product listed in the registry.
 
 ## Important distinctions
 
@@ -39,13 +39,13 @@ These are CoreAI-owned capabilities or references. They are not official integra
 ## Integration rules
 
 1. A platform can be marked integrated only when a dedicated adapter has a manifest, explicit transport/authentication contract, pinned dependency/version, independent tests and documented owner.
-2. Provider-specific SDKs and credentials stay outside provider-neutral CoreAI primitives.
+2. Provider-specific SDKs and credentials stay outside provider-neutral OpenMind primitives.
 3. Do not import or execute code from `sources/` automatically.
 4. Preserve source repository, commit, license and scope. Selected snapshots are not complete vendor SDKs.
-5. Use capability overlap as guidance only; do not infer API compatibility from a related CoreAI component.
+5. Use capability overlap as guidance only; do not infer API compatibility from a related OpenMind component.
 6. Record preview/GA/EOL/rename/retirement data with an official release or lifecycle source and a review date. Avoid copying pricing or availability claims into this registry unless separately verified.
 7. Keep adjacent-but-distinct layers separate (agent frameworks, durable runtimes, data orchestrators, application SDKs, hosting providers, and infrastructure).
 
 ## Validation
 
-`scripts/validate-platform-registry.py` checks the count of 200, the eight group counts, unique IDs, lifecycle totals, known CoreAI component IDs and every local source-evidence path. It does not install packages, call vendor APIs or verify product uptime, pricing, licenses or account eligibility.
+`scripts/validate-platform-registry.py` checks the count of 200, the eight group counts, unique IDs, lifecycle totals, known OpenMind component IDs and every local source-evidence path. It does not install packages, call vendor APIs or verify product uptime, pricing, licenses or account eligibility.

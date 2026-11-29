@@ -16,7 +16,7 @@ The full inventories are split into [one small-repository index](../sources/rese
 
 ## Pinned source inventory
 
-| Upstream | Pinned commit | License observed | Recursive tree | CoreAI handling |
+| Upstream | Pinned commit | License observed | Recursive tree | OpenMind handling |
 |---|---|---|---:|---|
 | [Tobee1406/Awesome-Google-Dorks](https://github.com/Tobee1406/Awesome-Google-Dorks) | `54d3e4295e10535863f04a31601bc070c4ef7666` | AGPL-3.0 | 2 entries / 2 blobs / 52,499 B | Provenance and tree index only; no query corpus copied |
 | [frknaykc/SecOps-Google-Dork-Collection](https://github.com/frknaykc/SecOps-Google-Dork-Collection) | `50424f7174909c3ee609b78c25e99e137b56cf01` | 0BSD | 67 entries / 45 blobs / 3,827,827 B | Provenance and tree index only; no query CSVs copied |
@@ -31,12 +31,12 @@ The full inventories are split into [one small-repository index](../sources/rese
 - Awesome-Google-Dorks documents Google search operators and dork examples.
 - SecOps-Google-Dork-Collection organizes CSV query leads across infrastructure, identity, sensitive files, cloud, DevOps, APIs, OSINT and threat-hunting categories.
 - Its pinned README reports **16,271** unique queries. Earlier recorded README versions reported **16,233** and **16,242**. The exact count remains unverified until all CSV files are reconciled.
-- These collections can expose credentials, private files, admin surfaces, devices or personal information. CoreAI therefore records provenance and a defensive-use boundary, not bulk query payloads or an automated search runner. Any later use must be restricted to explicitly authorized systems, minimize personal data and never collect or retain credentials.
+- These collections can expose credentials, private files, admin surfaces, devices or personal information. OpenMind therefore records provenance and a defensive-use boundary, not bulk query payloads or an automated search runner. Any later use must be restricted to explicitly authorized systems, minimize personal data and never collect or retain credentials.
 
 ### Google OSINT guide
 
 - The guide covers search operators, image search, Maps/Street View, Scholar, Patents, Trends, Alerts and YouTube.
-- Person identification, location inference and profile-linking can affect privacy. No person-targeting workflow is copied into CoreAI.
+- Person identification, location inference and profile-linking can affect privacy. No person-targeting workflow is copied into OpenMind.
 
 ### Google Research
 
@@ -48,7 +48,7 @@ The full inventories are split into [one small-repository index](../sources/rese
 
 - The repository contains a `LICENSE.md` with the **Do What The F*ck You Want To Public License, Version 2 (WTFPL-2.0)**. This corrects the earlier review, which missed the `.md`-suffixed license filename.
 - That repository-code license does not grant rights to books published by O'Reilly or other rights holders.
-- Upstream README says the project is unmaintained and describes downloading subscription books through an SSO-cookie workflow. CoreAI does not copy, package or activate this downloader, and does not facilitate access-control, subscription or copyright circumvention.
+- Upstream README says the project is unmaintained and describes downloading subscription books through an SSO-cookie workflow. OpenMind does not copy, package or activate this downloader, and does not facilitate access-control, subscription or copyright circumvention.
 
 ## Repository integration
 

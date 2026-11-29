@@ -1,10 +1,10 @@
 # Apple-platform iOS source review
 
-Reviewed 2026-11-29. This records repository metadata, pinned commits, project purpose, licenses, maintenance state and import boundaries. It is not a line-by-line security audit or an assertion that the apps build in CoreAI.
+Reviewed 2026-11-29. This records repository metadata, pinned commits, project purpose, licenses, maintenance state and import boundaries. It is not a line-by-line security audit or an assertion that the apps build in OpenMind.
 
-## CoreAI integration decision
+## OpenMind integration decision
 
-The three repositories are stored as Git submodules under `sources/apple-platforms/`, pinned to exact commits. Their source remains reference-only. They are not loaded by the CoreAI component registry and are not executable runtime dependencies. Full recursive path inventories are under `sources/apple-platforms/research-source-indexes/` and are described by `SOURCE_IMPORT.json`.
+The three repositories are stored as Git submodules under `sources/apple-platforms/`, pinned to exact commits. Their source remains reference-only. They are not loaded by the OpenMind component registry and are not executable runtime dependencies. Full recursive path inventories are under `sources/apple-platforms/research-source-indexes/` and are described by `SOURCE_IMPORT.json`.
 
 | Upstream | Branch | Commit | Tree SHA | Entries | Blobs | Blob bytes |
 |---|---|---|---|---:|---:|---:|
@@ -27,7 +27,7 @@ Combined: 13251 entries, 10812 blobs, 2438 directories, 423,669,986 tracked blob
 - Purpose: Home Assistant Apple-platform companion app, including Swift app sources, widgets, Watch app, build tools and frontend WebView integration.
 - License: Apache-2.0, declared by upstream README and GitHub metadata.
 - Build notes: README describes Xcode, Bundler/Fastlane, Homebrew and Swift Package Manager. These dependencies are not installed by this import.
-- Important project policy: upstream `AI_POLICY.md` says autonomous agents are not allowed to contribute to Home Assistant projects and AI-assisted contributions require human review and understanding. CoreAI treats this source as read-only reference material and must not create autonomous issues, PRs, reviews or comments for this project.
+- Important project policy: upstream `AI_POLICY.md` says autonomous agents are not allowed to contribute to Home Assistant projects and AI-assisted contributions require human review and understanding. OpenMind treats this source as read-only reference material and must not create autonomous issues, PRs, reviews or comments for this project.
 - Decision: preserve complete tracked tree via submodule; no app runtime integration or build is claimed.
 
 ## DuckDuckGo iOS (archived)
@@ -42,18 +42,18 @@ Combined: 13251 entries, 10812 blobs, 2438 directories, 423,669,986 tracked blob
 
 Each JSON index entry records upstream-relative `path`, Git `mode`, object `type`, object `sha` and blob `size` where available. The source manifest records default branch, pinned commit, tree SHA, entry counts, license notes, nested gitlinks and index part filenames. These indexes are metadata, not copies of file payloads.
 
-Run from a CoreAI checkout:
+Run from a OpenMind checkout:
 
 ```bash
 git submodule update --init --recursive
 ```
 
-This materializes pinned upstream working trees in their original directory structures. It does not flatten source files into CoreAI's own Git object database or include untracked release assets, package-manager caches, hosted binaries, signing identities or secrets.
+This materializes pinned upstream working trees in their original directory structures. It does not flatten source files into OpenMind's own Git object database or include untracked release assets, package-manager caches, hosted binaries, signing identities or secrets.
 
 ## Non-goals and validation limits
 
 - No iOS application was built, signed, launched or tested in an Xcode simulator in this import.
 - No dependencies were installed and no API credentials, Firebase configuration, signing certificates or developer IDs were added.
-- No project code was copied into `library/` or activated by CoreAI runtime.
+- No project code was copied into `library/` or activated by OpenMind runtime.
 - A complete recursive tree inventory is not a line-by-line code audit, dependency audit, vulnerability assessment or license opinion for every third-party dependency.
 - Recheck upstream commit pins and maintenance state before future implementation work.

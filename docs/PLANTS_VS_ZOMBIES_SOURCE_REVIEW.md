@@ -4,17 +4,17 @@
 - Reviewed branch: `main`
 - Reviewed source commit: `712f3f76094d9ad27f3947141a7eac5b6ea0a358`
 - Source tree: 89 tracked files; the tree was inspected recursively.
-- Destination: CoreAI functional library. Selected text/code/docs/CI snapshots are preserved under `sources/game-content-validation/`; the upstream repository remains the canonical full source. The source directory is never scanned or executed by the component registry.
+- Destination: OpenMind functional library. Selected text/code/docs/CI snapshots are preserved under `sources/game-content-validation/`; the upstream repository remains the canonical full source. The source directory is never scanned or executed by the component registry.
 
 ## Executive result
 
 The repository contains a developer-side AI Content Studio, a Godot tower-defense runtime, game data, assets, validation tools and export automation. The AI Content Studio is the strongest source for reusable AI-adjacent components. The game runtime also contains useful engineering patterns, but most gameplay code is coupled to Godot nodes, signals, scenes and game-specific data; it is not automatically a general AI module.
 
-The source's 12 named specialist roles are **role descriptors**, not 12 independent AI implementations. The generation and QA calls are both made through one optional OpenAI-compatible provider adapter. CoreAI therefore imports role metadata and deterministic validation only; it does not claim to provide model inference or autonomous content generation.
+The source's 12 named specialist roles are **role descriptors**, not 12 independent AI implementations. The generation and QA calls are both made through one optional OpenAI-compatible provider adapter. OpenMind therefore imports role metadata and deterministic validation only; it does not claim to provide model inference or autonomous content generation.
 
 ## AI Content Studio: component-by-component audit
 
-| Source subsystem | What it actually does | CoreAI decision |
+| Source subsystem | What it actually does | OpenMind decision |
 |---|---|---|
 | `AgentRegistry` | Validates unique role keys and routes a task capability to one role | Existing manifest-driven AgentRegistry already provides a stronger, dynamic version. Do not duplicate it. |
 | 12 role definitions | Names and task capabilities for coordinator, game/Plant/Zombie/Level/skill design, balance, worldbuilding, asset briefs, QA, prompt architecture and localization | Adapted as metadata-only `game-content-role-catalog`; not registered as 12 autonomous agents. |
@@ -22,9 +22,9 @@ The source's 12 named specialist roles are **role descriptors**, not 12 independ
 | `PromptBuilder` | Separates untrusted brief/context data from system instructions and requests structured output | Not copied: Agent Contract Builder and Prompt Linter already cover the reusable prompt-boundary and output-contract concerns. |
 | `GameOutputValidator` | Checks Plant, Zombie and Level schemas, ability allowlists, numeric ranges, growth-stage order, references and script-path restrictions | Adapted as deterministic `game-content-validator`. |
 | QA Reviewer | Makes a second provider call to review candidate compatibility and returns approval/issues | Not imported as an AI reviewer. The source uses the same provider adapter; it is a second call, not proof of an independent model. The local QA agent validates deterministically. |
-| `MemoryEngine` | Stores a bounded history of task text (truncated), agent key and outcome using a temporary-file replacement | Adapted as `bounded-task-memory`; CoreAI stores opaque task IDs and status metadata only, uses VersionedStateStore, and never stores prompts or credentials. |
+| `MemoryEngine` | Stores a bounded history of task text (truncated), agent key and outcome using a temporary-file replacement | Adapted as `bounded-task-memory`; OpenMind stores opaque task IDs and status metadata only, uses VersionedStateStore, and never stores prompts or credentials. |
 | `MasterAI` | Chooses a specialist, calls the model, validates, calls QA, writes a draft and optionally installs it | Its useful validation-before-draft and explicit-install pattern is documented. Model orchestration is not activated because no inference engine/provider is being added. |
-| `OpenAICompatibleProvider` | Sends chat-completions requests to a configured HTTPS endpoint | Excluded from active CoreAI. No provider SDK, endpoint, key handling or network inference call was added. |
+| `OpenAICompatibleProvider` | Sends chat-completions requests to a configured HTTPS endpoint | Excluded from active OpenMind. No provider SDK, endpoint, key handling or network inference call was added. |
 
 ### New active components
 
@@ -44,7 +44,7 @@ The source's 12 named specialist roles are **role descriptors**, not 12 independ
 | `core/EntityFactory.gd` | Data-driven entity construction and setup contract | Candidate for a future generic factory, but current implementation instantiates Godot scripts/nodes. |
 | `core/GameEvents.gd` | Signal-based event hub decouples gameplay from HUD/audio side effects | Adapted as the provider-neutral EventBus; Godot signal bindings remain source-only. |
 | `core/GameManager.gd` | Global gameplay state and state-change notifications | State transition concern overlaps LifecycleStateMachine; game-specific health/win/loss remains source-only. |
-| `core/GridManager.gd` | Grid occupancy, terrain/water constraints, obstacles and fog visibility | Spatial mechanics are game-specific. GridMemory in CoreAI stores explored cells, not grid collision/terrain; keep these concepts distinct. |
+| `core/GridManager.gd` | Grid occupancy, terrain/water constraints, obstacles and fog visibility | Spatial mechanics are game-specific. GridMemory in OpenMind stores explored cells, not grid collision/terrain; keep these concepts distinct. |
 | `core/SaveSystem.gd` | Persistent progress, validation, recovery and migration concerns | General persistence is already covered by VersionedStateStore; do not copy a second save system. |
 | `core/WaveManager.gd` | Async wave sequencing, interval/rest timing, run-token cancellation and active-run checks | Strong candidate for a generic cancellable sequence/scheduler system; deferred for a separate focused extraction and tests. |
 | `core/CardManager.gd`, `core/SunManager.gd` | Resource economy and selection/production management | Game-specific rules; not general AI components. |
@@ -60,15 +60,15 @@ The source's 12 named specialist roles are **role descriptors**, not 12 independ
 
 ## Important boundaries
 
-- The source runtime is Godot 4.2+ / GDScript; its node and scene behavior cannot be imported into CoreAI's Node.js runtime unchanged.
+- The source runtime is Godot 4.2+ / GDScript; its node and scene behavior cannot be imported into OpenMind's Node.js runtime unchanged.
 - The source AI Content Studio uses Python standard-library HTTP code for its optional provider adapter. The adapter is excluded from the active library.
 - The 12 specialist entries do not contain separate reasoning implementations. Their prompts are assembled by one PromptBuilder and sent through one configured provider.
 - The QA step is another call to that same provider object, followed by local schema validation; it is not an independent autonomous QA agent.
-- CoreAI's new Game Content QA Agent is deterministic. It validates supplied JSON only; it cannot design or generate Plant/Zombie/Level content.
+- OpenMind's new Game Content QA Agent is deterministic. It validates supplied JSON only; it cannot design or generate Plant/Zombie/Level content.
 - Candidate installation remains an explicit, separately reviewed action. No source script, generated script path, remote script, or game runtime code is executed by these new components.
 - The source repository metadata does not expose a license field. Confirm redistribution terms before publishing third-party assets or code outside this account.
 
-## Existing CoreAI overlap map
+## Existing OpenMind overlap map
 
 - Agent routing: `library/agent_systems/registry.js` already supersedes the source's fixed Python registry.
 - Prompt boundary and structured output: `library/prompt_engineering/agent_contract_builder/` and `prompt_linter/` already cover the reusable portions of PromptBuilder.
@@ -79,4 +79,4 @@ The source's 12 named specialist roles are **role descriptors**, not 12 independ
 
 ## Verification scope
 
-The new components include Node.js unit tests and are registered through their own `component.json` manifests. The selected source snapshot now includes the source README, core managers, gameplay behaviors, Main scene controller, validation/asset tools, project settings, web shell, export preset and CI workflow; binary art/audio and the full JSON game-data set remain upstream-only. GitHub Actions is the source of truth for the final test and catalog result. This review does not claim Godot gameplay tests or online-model generation tests were run by CoreAI.
+The new components include Node.js unit tests and are registered through their own `component.json` manifests. The selected source snapshot now includes the source README, core managers, gameplay behaviors, Main scene controller, validation/asset tools, project settings, web shell, export preset and CI workflow; binary art/audio and the full JSON game-data set remain upstream-only. GitHub Actions is the source of truth for the final test and catalog result. This review does not claim Godot gameplay tests or online-model generation tests were run by OpenMind.

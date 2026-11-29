@@ -1,6 +1,6 @@
 # Adding AI, agents, systems and modules
 
-CoreAI uses a manifest-driven component registry. The runtime discovers manifests recursively under `library/`; there is no central import list to edit when adding a component.
+OpenMind uses a manifest-driven component registry. The runtime discovers manifests recursively under `library/`; there is no central import list to edit when adding a component.
 
 ## Add a component
 
@@ -73,7 +73,7 @@ The generic registry loads supported code entrypoints or metadata-only records. 
 - After adding a component to a running process, call `await AgentRegistry.refresh()` or restart it.
 - Dynamic imports execute local code. Review source and dependencies before enabling.
 - The loader does not fetch remote code, run remote scripts, install packages or apply device/network configuration.
-- Do not add third-party model API clients to CoreAI's native reasoning path. Source repositories may contain provider adapters; treat those as reference-only unless explicitly approved.
+- Do not add third-party model API clients to OpenMind's native reasoning path. Source repositories may contain provider adapters; treat those as reference-only unless explicitly approved.
 - Discovery is not a safety or quality certification. Keep status provisional until interface, dependency, side-effect, license and test reviews pass.
 
 ## Commands

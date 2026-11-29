@@ -19,11 +19,11 @@ The reviewed Git tree contains **800 files**:
 | **Text/code/docs/scene candidate files identified in the tree** | **126** |
 | Remaining files | 674 |
 
-The 126 text/code/docs/scene paths were inventoried. Detailed code review focused on reusable runtime, AI, agent, data, persistence, dialogue, validation and tool components; this inventory count does not mean every one of the 126 files was line-by-line reviewed. The remaining files include 594 PNGs, 60 EPS files, 7 OGG files, 1 MP3, 4 Illustrator files, 4 GIFs, 1 PDF and 3 project/tool metadata files. These are game art/audio/workbench assets, not reusable AI logic, and were not copied into CoreAI's active library.
+The 126 text/code/docs/scene paths were inventoried. Detailed code review focused on reusable runtime, AI, agent, data, persistence, dialogue, validation and tool components; this inventory count does not mean every one of the 126 files was line-by-line reviewed. The remaining files include 594 PNGs, 60 EPS files, 7 OGG files, 1 MP3, 4 Illustrator files, 4 GIFs, 1 PDF and 3 project/tool metadata files. These are game art/audio/workbench assets, not reusable AI logic, and were not copied into OpenMind's active library.
 
 ## Reusable capabilities extracted
 
-| CoreAI component | Source pattern | What was adapted |
+| OpenMind component | Source pattern | What was adapted |
 |---|---|---|
 | `utility-engine` | `pet/pet_behavior_agent.gd`, `pet/pet_needs_system.gd`, `pet/pet_time_system.gd` | Weighted utility scoring, stable candidate ranking, time-based metric decay, bounded effects and capped offline time |
 | `state-assessment-engine` | `pet/pet_state.gd` | Weighted metric normalization and configurable threshold bands derived from the source's five-need mood classification; exposed through the needs-driven agent and runtime snapshot |
@@ -51,8 +51,8 @@ The relevant Dungeon AI foundation is explicitly documented as local Utility AI 
 - `sources/simulation-agent-behavior/` keeps selected exact original scripts, data, tests and architecture notes for traceability.
 - Enemy/player combat behaviors, projectiles and combat state/status-effect code remain game-specific and are not adapted as general-purpose AI modules.
 - Godot UI, scenes, rendering, input, audio, animation, dungeon grid, asset workbench and asset extraction tools remain outside the AI library.
-- Game-specific lore, campaign, map and entity JSON remain source context; they are not silently promoted into CoreAI's general knowledge base.
-- No full binary asset pack was mirrored into CoreAI.
+- Game-specific lore, campaign, map and entity JSON remain source context; they are not silently promoted into OpenMind's general knowledge base.
+- No full binary asset pack was mirrored into OpenMind.
 
 ## Các phần đã rà soát nhưng giữ ở nguồn tham khảo
 
@@ -65,38 +65,38 @@ The relevant Dungeon AI foundation is explicitly documented as local Utility AI 
 | `tools/validate_project.py` | `REFERENCE_ONLY_DOMAIN_VALIDATOR` | Bộ kiểm tra 1.357 dòng xác thực schema riêng của campaign/entity/lore/map, sprite atlas và tọa độ Godot. Giữ lại để tham khảo; chưa coi nó là validator tổng quát. |
 | `tools/audit_assets.py`, các asset workbench/extraction tools | `REFERENCE_ONLY_GAME_TOOLING` | Công cụ kiểm kê, xem trước và cắt tài nguyên game; không phải logic AI. |
 | `core/dungeon_grid.gd`, `core/entity_factory.gd`, `core/entity_visual_factory.gd`, `core/audio_manager.gd`, `core/input_manager.gd`, `core/effect_manager.gd`, `core/scene_transition.gd`, `core/asset_catalog.gd`, `core/depth_sort.gd`, `pet/pet_home.gd` | `REFERENCE_ONLY_GODOT_RUNTIME` | Phụ thuộc scene tree, rendering, texture/audio loaders, input map, collision hoặc UI của Godot. |
-| `pet/pet_runtime.gd` | `REFERENCE_ONLY_FACADE` | Là facade gắn vào Godot scene; Local Agent Runtime của CoreAI đã thay thế phần điều phối bằng API độc lập. |
+| `pet/pet_runtime.gd` | `REFERENCE_ONLY_FACADE` | Là facade gắn vào Godot scene; Local Agent Runtime của OpenMind đã thay thế phần điều phối bằng API độc lập. |
 
-**Kết luận về AI/agent:** Pet Utility AI là agent độc lập rõ ràng nhất có thể tổng quát hóa an toàn từ nguồn này. EnemyBehavior cũng có AI xác định, nhưng vẫn là combat controller đặc thù game; không nhập các hành vi tấn công/projectile vào CoreAI.
+**Kết luận về AI/agent:** Pet Utility AI là agent độc lập rõ ràng nhất có thể tổng quát hóa an toàn từ nguồn này. EnemyBehavior cũng có AI xác định, nhưng vẫn là combat controller đặc thù game; không nhập các hành vi tấn công/projectile vào OpenMind.
 
 ## Runtime boundary
 
-CoreAI's dynamic component registry currently executes reviewed JavaScript/ESM entrypoints. The source GDScript and Python files under `sources/simulation-agent-behavior/` remain reference snapshots. Adapted JavaScript components have their own `component.json` manifests and tests; the original Godot project is never loaded or executed by CoreAI.
+OpenMind's dynamic component registry currently executes reviewed JavaScript/ESM entrypoints. The source GDScript and Python files under `sources/simulation-agent-behavior/` remain reference snapshots. Adapted JavaScript components have their own `component.json` manifests and tests; the original Godot project is never loaded or executed by OpenMind.
 
 ## Verification status
 
-The new JavaScript components are covered by the existing GitHub Actions Node test job. The source repository's Godot runtime and full project validation are not executed inside CoreAI's CI. Passing CoreAI tests does not certify the original Dungeon game.
+The new JavaScript components are covered by the existing GitHub Actions Node test job. The source repository's Godot runtime and full project validation are not executed inside OpenMind's CI. Passing OpenMind tests does not certify the original Dungeon game.
 
 
 ## Follow-up extraction: derived state assessment
 
 The current pet foundation already maps its state, needs, interactions, time progression, orchestration and persistence into the utility engine, needs-driven agent, local runtime and versioned store. A focused re-review identified one remaining reusable deterministic behavior in `PetState.get_mood()`: it averages five bounded needs and maps the result to a categorical label. This is now generalized as `state-assessment-engine`, which supports weighted metrics, configurable ranges, higher/lower-is-better directions and threshold bands. The needs-driven agent exposes it as an optional `assess-state` capability, and Local Agent Runtime includes the assessment in snapshots when `stateAssessment` is configured.
 
-This is a deterministic state classifier, not a language model or autonomous reasoning model. Pet UI rendering, Godot scene lifecycle and the source's frame-based autosave loop remain outside the reusable AI library. CoreAI retains host-driven ticks and explicit persistence rather than importing Godot's `_process()` loop.
+This is a deterministic state classifier, not a language model or autonomous reasoning model. Pet UI rendering, Godot scene lifecycle and the source's frame-based autosave loop remain outside the reusable AI library. OpenMind retains host-driven ticks and explicit persistence rather than importing Godot's `_process()` loop.
 
 ## Second-pass review — 2026-11-29
 
-The source tree was rechecked at the current `main` commit (`1beb94974b45d628707259a0e5c1901765f3d729`). The recursive inventory contains 800 entries, including 39 GDScript files and 126 text/code/documentation/scene candidates. This pass compared the pet subsystem, state/needs/time logic, interactions, coordinator, persistence, content registry, lifecycle, dialogue/portal conditions, campaign objectives, minimap discovery, and the existing CoreAI adapters.
+The source tree was rechecked at the current `main` commit (`1beb94974b45d628707259a0e5c1901765f3d729`). The recursive inventory contains 800 entries, including 39 GDScript files and 126 text/code/documentation/scene candidates. This pass compared the pet subsystem, state/needs/time logic, interactions, coordinator, persistence, content registry, lifecycle, dialogue/portal conditions, campaign objectives, minimap discovery, and the existing OpenMind adapters.
 
 ### Extraction decision
 
 No additional standalone AI agent or system was added in this pass. The reusable behavior from the pet subsystem is already represented by `utility-engine`, `state-assessment-engine`, `needs-driven-utility-agent`, `local-agent-runtime`, `versioned-state-store`, and `lifecycle-state-machine`. The remaining coordinator and facade logic is application orchestration; the UI, map rendering, asset pipeline, and Godot scene/physics code require the original engine and should not be enabled in the Node.js component registry.
 
-The source's save routine is not a better replacement for CoreAI's Versioned State Store: the latter already has schema validation, migrations, temporary writes, backup recovery, and a defined load-recovery order. The source's content registry, dialogue gates, campaign checks, and spatial discovery patterns are also already represented by existing components. Re-importing these as new modules would create overlapping implementations rather than add capability.
+The source's save routine is not a better replacement for OpenMind's Versioned State Store: the latter already has schema validation, migrations, temporary writes, backup recovery, and a defined load-recovery order. The source's content registry, dialogue gates, campaign checks, and spatial discovery patterns are also already represented by existing components. Re-importing these as new modules would create overlapping implementations rather than add capability.
 
 ### Correctness fix from source parity review
 
-A valid configured interaction in the source returns success even when the affected need is already at its upper/lower bound; the interaction timestamp is still updated. CoreAI previously returned `applied: false` whenever the effect produced no changed metric. This incorrectly conflated “valid action accepted” with “numeric state changed”. The Needs-Driven Utility Agent now returns `applied: true` for any configured action, while retaining an empty `changed` list when clamping means no metric value changed. A regression test covers this boundary case.
+A valid configured interaction in the source returns success even when the affected need is already at its upper/lower bound; the interaction timestamp is still updated. OpenMind previously returned `applied: false` whenever the effect produced no changed metric. This incorrectly conflated “valid action accepted” with “numeric state changed”. The Needs-Driven Utility Agent now returns `applied: true` for any configured action, while retaining an empty `changed` list when clamping means no metric value changed. A regression test covers this boundary case.
 
 ### Retention and exclusions
 
@@ -107,4 +107,4 @@ A valid configured interaction in the source returns success even when the affec
 
 ### Verification
 
-The source behavior and CoreAI adapter were inspected directly. The regression test was added to the CoreAI Node test suite. GitHub Actions result must be checked against the final commit before marking the change as passing.
+The source behavior and OpenMind adapter were inspected directly. The regression test was added to the OpenMind Node test suite. GitHub Actions result must be checked against the final commit before marking the change as passing.

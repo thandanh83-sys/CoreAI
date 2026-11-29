@@ -6,9 +6,9 @@ Imported all eight user-listed official DeepSeek repositories as Git submodules 
 
 - The eight upstream Git trees were non-truncated.
 - Combined inventory: **28,793 tree entries, 25,131 blobs, 374.005 MB decimal tracked blob content**.
-- Submodules are pinned references, not copied file contents in CoreAI's own Git object database. A recursive clone checks out every tracked file from the exact upstream commit.
+- Submodules are pinned references, not copied file contents in OpenMind's own Git object database. A recursive clone checks out every tracked file from the exact upstream commit.
 - No model weights/checkpoints were found in the eight inspected default-branch Git trees. Weights hosted on Hugging Face or other model registries are not imported.
-- No DeepSeek code has been enabled as a CoreAI runtime component by this import.
+- No DeepSeek code has been enabled as a OpenMind runtime component by this import.
 
 ## Source map and reuse decisions
 
@@ -108,13 +108,13 @@ Imported all eight user-listed official DeepSeek repositories as Git submodules 
 - Focus: Vision-language MoE, VQA/OCR/document-chart understanding/visual grounding, model config, inference scripts and Gradio demo.
 - Review note: The tracked repository includes sample images and a SimSun font asset; review their third-party terms independently before extracting or redistributing them.
 
-## Relevance to CoreAI
+## Relevance to OpenMind
 
-| CoreAI area | DeepSeek source reference | Reuse direction |
+| OpenMind area | DeepSeek source reference | Reuse direction |
 |---|---|---|
-| HostAgent / plugin architecture | `deepseek-harness` | Study Cordis plugin lifecycle, context-scoped registration, bundle/profile composition, tool registry, session/event seams and SDK composition. CoreAI's manifest registry is a different contract; do not port the full framework as a drop-in replacement. |
+| HostAgent / plugin architecture | `deepseek-harness` | Study Cordis plugin lifecycle, context-scoped registration, bundle/profile composition, tool registry, session/event seams and SDK composition. OpenMind's manifest registry is a different contract; do not port the full framework as a drop-in replacement. |
 | Model runtime / inference adapters | `DeepSeek-V3`, `DeepSeek-LLM` | Model cards, architecture and inference deployment notes can inform a future provider-neutral runtime adapter and hardware-capability matrix. Model serving SDKs and weights remain optional external dependencies. |
-| Reasoning / evaluation | `DeepSeek-R1` | Paper, RL/distillation descriptions and benchmark methodology can inform a research/evaluation track. They do not constitute a ready-to-run CoreAI Reasoning Agent or a reproducible training pipeline. |
+| Reasoning / evaluation | `DeepSeek-R1` | Paper, RL/distillation descriptions and benchmark methodology can inform a research/evaluation track. They do not constitute a ready-to-run OpenMind Reasoning Agent or a reproducible training pipeline. |
 | Plugin and integration discovery | `awesome-deepseek-integration` | Candidate dataset for a reviewed integration catalog. Each linked project needs its own maintenance, license, security and compatibility verification before inclusion. |
 | Code intelligence | `DeepSeek-Coder` | Language taxonomy, model description, FIM/project-level completion and evaluation material can inform a future Code Agent and benchmark set. The upstream evaluation datasets have separate licensing/provenance considerations. |
 | Document perception | `DeepSeek-OCR` | Paper, config and inference code can inform an optional OCR adapter behind a host-controlled model runtime; no OCR dependency or model weights are installed by this import. |
@@ -124,11 +124,11 @@ Imported all eight user-listed official DeepSeek repositories as Git submodules 
 
 ### DeepSeek Harness
 
-Upstream `AGENTS.md` describes an all-plugin Cordis application with packages for model adapters, tools, sessions, shell/subprocess/SSH, terminals, PTC, sandbox, filesystem, LSP, browser/computer interaction, subagents, teams, credentials and SDK interfaces. `docs/architecture.md` describes profiles/bundles and plugin mounting. This is a useful architectural comparison, not a CoreAI drop-in runtime.
+Upstream `AGENTS.md` describes an all-plugin Cordis application with packages for model adapters, tools, sessions, shell/subprocess/SSH, terminals, PTC, sandbox, filesystem, LSP, browser/computer interaction, subagents, teams, credentials and SDK interfaces. `docs/architecture.md` describes profiles/bundles and plugin mounting. This is a useful architectural comparison, not a OpenMind drop-in runtime.
 
-Upstream `SAFETY.md` explicitly says the project is experimental developer-preview software, has not undergone a security audit, and may execute model-generated code/commands and access network, processes, credentials and host files. It states that sandboxing and approval prompts do not guarantee isolation. Therefore no Harness package is auto-installed or executed in CoreAI.
+Upstream `SAFETY.md` explicitly says the project is experimental developer-preview software, has not undergone a security audit, and may execute model-generated code/commands and access network, processes, credentials and host files. It states that sandboxing and approval prompts do not guarantee isolation. Therefore no Harness package is auto-installed or executed in OpenMind.
 
-The development guide requires Node.js 24.x/26.x and pnpm 11, while CoreAI's CI/runtime baseline is Node.js 20. Do not install the upstream workspace into CoreAI's root or claim compatibility without a separate runtime decision and CI matrix.
+The development guide requires Node.js 24.x/26.x and pnpm 11, while OpenMind's CI/runtime baseline is Node.js 20. Do not install the upstream workspace into OpenMind's root or claim compatibility without a separate runtime decision and CI matrix.
 
 ### License boundaries
 

@@ -2,9 +2,9 @@
 
 ## Scope
 
-CoreAI catalogs 200 proposed proxy categories across seven domains. The canonical inventory is [`CATALOG/proxy-types.json`](../CATALOG/proxy-types.json).
+OpenMind catalogs 200 proposed proxy categories across seven domains. The canonical inventory is [`CATALOG/proxy-types.json`](../CATALOG/proxy-types.json).
 
-This is an architecture and gap-analysis catalog, **not a claim that CoreAI currently implements 200 proxies**. A proxy can mean an application-level adapter, an API gateway, an egress policy point or a transport relay; those are different operational systems and must not be merged under one generic interface.
+This is an architecture and gap-analysis catalog, **not a claim that OpenMind currently implements 200 proxies**. A proxy can mean an application-level adapter, an API gateway, an egress policy point or a transport relay; those are different operational systems and must not be merged under one generic interface.
 
 ## Current verified building blocks
 
@@ -17,7 +17,7 @@ This is an architecture and gap-analysis catalog, **not a claim that CoreAI curr
 
 ## Integration status definitions
 
-- `COREAI_SUPPORT_CAPABILITY_ONLY`: a related CoreAI component or source exists. It supports future integration but is **not** an implemented proxy.
+- `OPENMIND_SUPPORT_CAPABILITY_ONLY`: a related OpenMind component or source exists. It supports future integration but is **not** an implemented proxy.
 - `PROPOSED_ADAPTER_NOT_IMPLEMENTED`: no corresponding proxy runtime was verified.
 - `RESTRICTED_REVIEW_REQUIRED`: high-risk access/identity evasion patterns. Do not implement bypass, CAPTCHA-solving, residential/mobile identity rotation or ban evasion.
 - `PRIVILEGED_INFRASTRUCTURE_REVIEW`: transport, tunnel, raw socket, packet interception or TLS termination features requiring privileged network ownership and explicit security review.

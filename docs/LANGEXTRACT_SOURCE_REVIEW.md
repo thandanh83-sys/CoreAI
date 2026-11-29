@@ -1,4 +1,4 @@
-# Google LangExtract source review and CoreAI extraction
+# Google LangExtract source review and OpenMind extraction
 
 Reviewed repository: [google/langextract](https://github.com/google/langextract)  
 Reviewed branch: \`main\`  
@@ -33,11 +33,11 @@ The runtime package paths reviewed are:
 - Concrete model integrations: \`providers/gemini.py\`, \`providers/gemini_batch.py\`, \`providers/ollama.py\`, \`providers/openai.py\`, \`providers/openai_batch.py\`.
 - Support: \`core/debug_utils.py\`, \`visualization.py\`, compatibility shims under \`_compat/\`.
 
-All 32 upstream test files were enumerated and grouped by subsystem: annotation, chunking, data conversion, extraction precedence, schema generation, format parsing, fuzzy alignment, provider retries, inference, IO, plugin discovery, prompt validation, prompting, provider routing, tokenizer behavior, batch APIs and visualization. Relevant test groups informed the CoreAI test plan; upstream test code and provider mocks are not vendored.
+All 32 upstream test files were enumerated and grouped by subsystem: annotation, chunking, data conversion, extraction precedence, schema generation, format parsing, fuzzy alignment, provider retries, inference, IO, plugin discovery, prompt validation, prompting, provider routing, tokenizer behavior, batch APIs and visualization. Relevant test groups informed the OpenMind test plan; upstream test code and provider mocks are not vendored.
 
-## Existing CoreAI overlap assessment
+## Existing OpenMind overlap assessment
 
-| Existing CoreAI component | Relationship | Decision |
+| Existing OpenMind component | Relationship | Decision |
 |---|---|---|
 | \`entity-extractor\` | Exact alias/name matching against caller-supplied records; not source-span alignment or LLM extraction | Keep; no duplication |
 | \`evidence-tone-validator\` | Verifies literal quote presence and configured tone; does not return offsets or alignment quality | Keep; complement with Source Span Aligner |
@@ -92,12 +92,12 @@ Path: \`library/output_processing/extraction_pass_merger/\`
 - Keeps ungrounded records rather than silently dropping them.
 - Returns grounded records in source order and preserves stable order for ungrounded records.
 
-## Deliberately excluded from active CoreAI
+## Deliberately excluded from active OpenMind
 
 | Upstream area | Reason |
 |---|---|
-| Gemini, OpenAI and Ollama providers | External model SDKs, API/network behavior and credentials; conflicts with CoreAI's provider-independent local reasoning boundary |
-| Provider router, registry, factory and plugin discovery | Coupled to upstream BaseLanguageModel contract and Python entry points; no current CoreAI need for an LLM provider router |
+| Gemini, OpenAI and Ollama providers | External model SDKs, API/network behavior and credentials; conflicts with OpenMind's provider-independent local reasoning boundary |
+| Provider router, registry, factory and plugin discovery | Coupled to upstream BaseLanguageModel contract and Python entry points; no current OpenMind need for an LLM provider router |
 | Gemini/OpenAI batch APIs and GCS batch cache | Cloud storage, asynchronous remote jobs and provider-specific billing/operational state |
 | URL fetching in \`io.py\` / \`extract(fetch_urls=True)\` | Network side effects; upstream explicitly documents SSRF concerns |
 | Interactive HTML visualization | Generates browser HTML/JavaScript and belongs in an application presentation layer |
@@ -105,10 +105,10 @@ Path: \`library/output_processing/extraction_pass_merger/\`
 | Provider plugin generator and custom provider examples | Only useful when adopting the excluded provider ecosystem |
 | Benchmarks and plotting | Research/developer tooling; no runtime responsibility |
 | GitHub PR/security/release/Zenodo automation | Repository governance, not AI components |
-| Full upstream schema/format stack | Partly coupled to provider constrained decoding and overlaps CoreAI's Agent Contract Builder |
+| Full upstream schema/format stack | Partly coupled to provider constrained decoding and overlaps OpenMind's Agent Contract Builder |
 | Full upstream IO/data package | File/network IO and serialization policy should remain explicit at the application boundary |
 
-The upstream \`pyproject.toml\` includes a broad dependency set (including Google GenAI, cloud storage, NumPy, pandas, Pydantic, requests and YAML tooling), with OpenAI as an optional extra. Importing the whole package would substantially expand CoreAI's runtime/dependency surface for capabilities that can be adapted locally.
+The upstream \`pyproject.toml\` includes a broad dependency set (including Google GenAI, cloud storage, NumPy, pandas, Pydantic, requests and YAML tooling), with OpenAI as an optional extra. Importing the whole package would substantially expand OpenMind's runtime/dependency surface for capabilities that can be adapted locally.
 
 ## Test and readiness status
 

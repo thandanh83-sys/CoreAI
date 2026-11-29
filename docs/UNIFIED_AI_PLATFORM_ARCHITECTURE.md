@@ -1,10 +1,10 @@
-# CoreAI — Unified Multi-platform AI Architecture
+# OpenMind — Unified Multi-platform AI Architecture
 
 ## 1. Mục tiêu
 
 Xây dựng **một hệ thống AI riêng**, dùng một lõi điều phối, hợp đồng dữ liệu và kho tri thức logic chung cho iOS, Android, Web, CLI và automation. Các client là adapter đầu cuối; không chứa logic AI hoặc provider credentials riêng.
 
-CoreAI hiện là component/research foundation. Tài liệu này mô tả kiến trúc đích, không tuyên bố các service chưa có đã chạy.
+OpenMind hiện là component/research foundation. Tài liệu này mô tả kiến trúc đích, không tuyên bố các service chưa có đã chạy.
 
 ## 2. Bốn lớp nội dung trong kho AI
 
@@ -85,11 +85,11 @@ Kho dữ liệu thống nhất là **một hợp đồng truy cập logic**, kh�
 - Task/session store và event queue cho workflow dài hạn.
 - Knowledge graph cho entity/relation.
 
-Hiện CoreAI có local JSON registry/cache, lexical search, in-memory graph và local versioned JSON persistence. Chưa có shared distributed store hoặc vector DB được xác minh.
+Hiện OpenMind có local JSON registry/cache, lexical search, in-memory graph và local versioned JSON persistence. Chưa có shared distributed store hoặc vector DB được xác minh.
 
 ## 7. Model/provider layer
 
-CoreAI có `ModelProviderRouter`: bộ chọn adapter được host inject theo operation, model, capability, provider ưu tiên và provider bị loại trừ. Bộ chọn không tự tạo HTTP request, đọc credentials, khám phá model, retry hoặc failover.
+OpenMind có `ModelProviderRouter`: bộ chọn adapter được host inject theo operation, model, capability, provider ưu tiên và provider bị loại trừ. Bộ chọn không tự tạo HTTP request, đọc credentials, khám phá model, retry hoặc failover.
 
 Chưa có provider adapter cụ thể được đăng ký và chưa có model inference runtime đang hoạt động. Phần triển khai tiếp theo vẫn cần transport adapter, secret isolation, timeout/cancellation, retry/backoff theo idempotency, usage/cost metadata, capability negotiation, model version pinning và fallback theo policy. Tên model trong file cấu hình mẫu không phải cấu hình thật.
 
@@ -118,7 +118,7 @@ Chưa có provider adapter cụ thể được đăng ký và chưa có model in
 - `asyncio.gather` tạo tất cả task cùng lúc; semaphore chỉ bọc nhánh mô phỏng LLM. `parallel-workers` không giới hạn tổng worker.
 - `autonomous-mode=true`, 32 workers và model mặc định không nên bật khi chưa có quota, auth, approval và provider adapter.
 
-Do đó, CoreAI lưu cấu hình mẫu ở trạng thái inert; không dùng Python demo làm runtime.
+Do đó, OpenMind lưu cấu hình mẫu ở trạng thái inert; không dùng Python demo làm runtime.
 
 ## 11. Lộ trình triển khai
 

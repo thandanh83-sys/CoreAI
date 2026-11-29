@@ -2,7 +2,7 @@
 
 ## Decision
 
-The submitted list contains 210 HTML `meta` examples. CoreAI records them as a reference taxonomy; it does **not** copy all of them into a universal page template. Many are placeholders, duplicates, obsolete crawler hints, non-standard metadata or invalid attempts to configure HTTP security headers.
+The submitted list contains 210 HTML `meta` examples. OpenMind records them as a reference taxonomy; it does **not** copy all of them into a universal page template. Many are placeholders, duplicates, obsolete crawler hints, non-standard metadata or invalid attempts to configure HTTP security headers.
 
 ## Recommended baseline
 

@@ -9,9 +9,9 @@
 - Focused code review: agent base/context, sequential and parallel agent shells, graph representation and routing, workflow scheduler, node contracts/runner, graph validation, retry and human-input interrupt helpers, bounded parallel workers, event actions, session state write ordering, context compaction, tool contracts and memory-entry shape.
 - This is a focused subsystem review, not a line-by-line audit of all 1,802 entries or all upstream tests.
 
-## CoreAI overlap
+## OpenMind overlap
 
-CoreAI already has:
+OpenMind already has:
 - `AgentPipelineOrchestrator`: intent dispatch plus linear sequential/parallel stages.
 - `SequenceScheduler`: ordered asynchronous steps, cancellation and stale-run protection.
 - `LifecycleStateMachine`: explicit state transitions.
@@ -44,7 +44,7 @@ The engine executes only local functions supplied by the caller. It does not con
 - Browser/computer-use integrations and network-backed search.
 - Telemetry exporters and cloud monitoring.
 - Interactive developer UI, examples, benchmarks and release automation.
-- Workflow replay/checkpoint/resume and human-in-the-loop interrupts: these need separate persistence and trust-boundary designs before they belong in CoreAI.
+- Workflow replay/checkpoint/resume and human-in-the-loop interrupts: these need separate persistence and trust-boundary designs before they belong in OpenMind.
 
 ## Limitations
 
@@ -56,4 +56,4 @@ The engine executes only local functions supplied by the caller. It does not con
 
 ## Provenance
 
-The implementation is newly written to CoreAI's component contract and Node.js runtime. It adapts architectural ideas from the upstream workflow graph and node scheduler; it does not copy upstream ADK runtime files. See `docs/THIRD_PARTY_NOTICES.md`.
+The implementation is newly written to OpenMind's component contract and Node.js runtime. It adapts architectural ideas from the upstream workflow graph and node scheduler; it does not copy upstream ADK runtime files. See `docs/THIRD_PARTY_NOTICES.md`.

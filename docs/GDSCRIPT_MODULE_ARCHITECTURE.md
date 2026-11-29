@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document defines how the 200 proposed `.gd` helpers are incorporated into CoreAI without mixing Godot runtime code into the Node.js ESM component loader.
+This document defines how the 200 proposed `.gd` helpers are incorporated into OpenMind without mixing Godot runtime code into the Node.js ESM component loader.
 
 - Runtime target: **Godot 4.2+ / GDScript**.
 - Canonical inventory: [`CATALOG/gdscript-support-modules.json`](../CATALOG/gdscript-support-modules.json).
@@ -11,23 +11,23 @@ This document defines how the 200 proposed `.gd` helpers are incorporated into C
 
 ## Runtime boundary
 
-CoreAI's current component registry loads JavaScript/ESM components from `library/`. Godot scripts cannot be imported by Node.js. Therefore:
+OpenMind's current component registry loads JavaScript/ESM components from `library/`. Godot scripts cannot be imported by Node.js. Therefore:
 
 1. Keep native GDScript in a separate Godot project/add-on boundary.
 2. Do not mark GDScript files as enabled Node.js components or add them as ESM entrypoints.
 3. Add a Godot project manifest, typed public APIs, tests, and headless import checks before activation.
 4. Keep `sources/` snapshots reference-only. Reuse source code by explicit provenance and a deliberate adaptation; do not silently copy game-specific singletons into generic helpers.
-5. Use CoreAI component contracts for cross-runtime calls (JSON request/response envelopes), not direct cross-language imports.
+5. Use OpenMind component contracts for cross-runtime calls (JSON request/response envelopes), not direct cross-language imports.
 
 ## Reuse decisions
 
 The 200 names have been checked against the active component catalog and current GDScript source files:
 
 - `EXISTING_GDSCRIPT_SOURCE`: an existing Godot source already covers the nearest responsibility. Adapt or wrap it only when a reusable API is justified.
-- `EXISTING_COREAI_CAPABILITY`: an active JavaScript component already owns that capability. A GDScript version should be a native adapter with parity tests, not a second independent source of truth.
+- `EXISTING_OPENMIND_CAPABILITY`: an active JavaScript component already owns that capability. A GDScript version should be a native adapter with parity tests, not a second independent source of truth.
 - `PLANNED_GODOT_NATIVE`: no sufficiently equivalent implementation was found. Build only after defining inputs, outputs, lifecycle, dependencies, and failure behavior.
 
-The status labels deliberately distinguish an existing source snapshot from an enabled CoreAI component. An entry mapped to `sources/` is **not** an active library runtime.
+The status labels deliberately distinguish an existing source snapshot from an enabled OpenMind component. An entry mapped to `sources/` is **not** an active library runtime.
 
 ## Consolidation rules
 

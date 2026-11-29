@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`ExperienceArchive` records bounded execution metadata so CoreAI can query prior task outcomes and structured evaluation results without treating raw conversation content as memory.
+`ExperienceArchive` records bounded execution metadata so OpenMind can query prior task outcomes and structured evaluation results without treating raw conversation content as memory.
 
 ## Record contract
 

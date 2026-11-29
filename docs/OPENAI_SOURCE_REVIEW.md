@@ -1,4 +1,4 @@
-# OpenAI Source Review and CoreAI Reuse Map
+# OpenAI Source Review and OpenMind Reuse Map
 
 Review date: 2026-11-29
 
@@ -9,7 +9,7 @@ The upstream Git trees were fetched recursively and were not truncated. Immutabl
 - `sources/research-source-indexes/OPENAI_REPOSITORIES_TREE_INDEX.json`
 - `sources/research-source-indexes/OPENAI_MODELS_AND_AUDIO_TREE_INDEX.json`
 
-The inventories cover **8,544 tracked files** across six GitHub repositories. This is a complete path/provenance inventory for the pinned commits; it is not a claim that all 8,544 file contents have been copied into CoreAI or reviewed line-by-line. The focused code review and local snapshots are listed below.
+The inventories cover **8,544 tracked files** across six GitHub repositories. This is a complete path/provenance inventory for the pinned commits; it is not a claim that all 8,544 file contents have been copied into OpenMind or reviewed line-by-line. The focused code review and local snapshots are listed below.
 
 ## Source-by-source assessment
 
@@ -25,7 +25,7 @@ The inventories cover **8,544 tracked files** across six GitHub repositories. Th
 
 **Useful ideas:** issue/ticket as the unit of work; one isolated workspace per work item; explicit eligibility and blocker semantics; one authoritative dispatch state; bounded concurrency; retry/backoff; reconciliation when tracker state changes; structured operational visibility; repository-owned workflow policy.
 
-**Integrated:** `work-item-dispatch-planner` is a new deterministic CoreAI-native policy for selecting eligible items, respecting blockers/labels/claims/retry timestamps and concurrency limits.
+**Integrated:** `work-item-dispatch-planner` is a new deterministic OpenMind-native policy for selecting eligible items, respecting blockers/labels/claims/retry timestamps and concurrency limits.
 
 **Not integrated:** Linear-specific adapter, Codex App Server client, shell hooks, workspace creation/deletion, process supervision and long-running daemon. Those operations have security and deployment requirements beyond a pure library component.
 
@@ -55,7 +55,7 @@ The inventories cover **8,544 tracked files** across six GitHub repositories. Th
 
 **Useful ideas:** typed request/response resource boundaries, pagination/streaming conventions, retries/timeouts, API error normalization and explicit audio endpoints.
 
-**Reuse decision:** keep provider SDKs outside the provider-independent core. A future optional adapter can implement CoreAI's model interface using an SDK; credentials and network calls must remain in that adapter.
+**Reuse decision:** keep provider SDKs outside the provider-independent core. A future optional adapter can implement OpenMind's model interface using an SDK; credentials and network calls must remain in that adapter.
 
 ### 4. AI workflow reference library — OpenAI Cookbook
 
@@ -95,9 +95,9 @@ The inventories cover **8,544 tracked files** across six GitHub repositories. Th
 
 **Useful ideas:** voice catalog metadata, text-to-speech request lifecycle, browser playback controls and downloadable audio UX.
 
-**Reuse decision:** preserve as a UI/API reference. Do not merge the Next.js app into CoreAI's provider-neutral library; implement a separate speech adapter/client when the platform API contract exists.
+**Reuse decision:** preserve as a UI/API reference. Do not merge the Next.js app into OpenMind's provider-neutral library; implement a separate speech adapter/client when the platform API contract exists.
 
-## CoreAI orchestration stack after this review
+## OpenMind orchestration stack after this review
 
 These components are separate layers, not duplicates:
 
@@ -114,15 +114,15 @@ A future deployed supervisor still needs a tracker adapter, durable claims/lease
 - The source indexes contain all upstream tracked paths and Git blob SHAs for reproducible lookup.
 - The listed local source snapshots contain the selected high-value files used for focused review, not every upstream file.
 - Binary media, model weights and large notebook/data assets are not mirrored wholesale.
-- Third-party source snapshots are reference-only. The CoreAI runtime registry does not scan or execute `sources/`.
+- Third-party source snapshots are reference-only. The OpenMind runtime registry does not scan or execute `sources/`.
 - Preserve upstream license files and provenance. Any adapted implementation must be independently reviewed, tested and attributed where required.
 
 
 ## Provider adapter capability added after the source review
 
-`model-provider-router` is a new provider-independent CoreAI component in `library/data_and_model_adapters/`. It applies explicit selection constraints (operation, optional model, required capabilities, preferred provider and excluded providers) to adapters injected by the host application.
+`model-provider-router` is a new provider-independent OpenMind component in `library/data_and_model_adapters/`. It applies explicit selection constraints (operation, optional model, required capabilities, preferred provider and excluded providers) to adapters injected by the host application.
 
-- The implementation is original CoreAI code informed by the provider abstractions visible in the OpenAI Python SDK and Agents SDK.
+- The implementation is original OpenMind code informed by the provider abstractions visible in the OpenAI Python SDK and Agents SDK.
 - The router never reads credentials, constructs HTTP requests, discovers models, retries requests or silently fails over after a provider error.
 - No concrete provider is registered by default; without an injected adapter, model calls are still unavailable.
-- The component is a tested adapter-selection foundation, not a claim that CoreAI already contains a live OpenAI API integration.
+- The component is a tested adapter-selection foundation, not a claim that OpenMind already contains a live OpenAI API integration.

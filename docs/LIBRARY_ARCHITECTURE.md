@@ -2,7 +2,7 @@
 
 ## Separation of concerns
 
-CoreAI separates three concerns:
+OpenMind separates three concerns:
 
 1. Source preservation — `sources/` stores selected source snapshots in capability-named folders; upstream identity, URLs, commits and license status are recorded in `CATALOG/repositories.json` and `docs/IMPORT_STATUS.md`.
 2. Functional taxonomy — `library/` contains adapted, reusable components arranged by technical responsibility, not source project.
@@ -25,7 +25,7 @@ CoreAI separates three concerns:
     Isolate provider/runtime dependencies
           |
           v
-    Adapt to CoreAI contracts
+    Adapt to OpenMind contracts
           |
           v
     Unit tests + CI + source/license review

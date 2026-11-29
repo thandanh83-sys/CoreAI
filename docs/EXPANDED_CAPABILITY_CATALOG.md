@@ -1,10 +1,10 @@
-# CoreAI Expanded Capability Catalog
+# OpenMind Expanded Capability Catalog
 
 ## Purpose and scope
 
-`CATALOG/expanded-capabilities.json` records the 200 additional capability areas supplied for CoreAI, numbered **9–208**. It extends the capability map without redefining the eight existing layers and does not create 200 runtime components.
+`CATALOG/expanded-capabilities.json` records the 200 additional capability areas supplied for OpenMind, numbered **9–208**. It extends the capability map without redefining the eight existing layers and does not create 200 runtime components.
 
-This file is a **reference-only gap analysis**. It is not a checklist to implement or study linearly. Use [CoreAI Learning Path](COREAI_LEARNING_PATH.md) to select a focused capability track and trace it to the active library. Every record contains:
+This file is a **reference-only gap analysis**. It is not a checklist to implement or study linearly. Use [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md) to select a focused capability track and trace it to the active library. Every record contains:
 - a stable kebab-case ID and the supplied number/name;
 - a concise list of the operations in scope;
 - the current mapping state;

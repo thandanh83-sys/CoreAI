@@ -1,4 +1,4 @@
-# CoreAI MVP baseline (WP0)
+# OpenMind MVP baseline (WP0)
 
 > Snapshot checked: 2026-11-29  
 > Baseline branch: `baseline/2026-11-29-pre-mvp`  
@@ -11,7 +11,7 @@ This document records the verified implementation baseline before the Grounded Q
 - Default branch: `main`.
 - Baseline commit: `13bcdfa9352d1e93581e60eb13e5139e27c1d1d2` (`docs: record DeepSeek source import and inventory`).
 - The repository is writable by the connected GitHub account. At inspection time, `main` had no branch protection or required status checks.
-- CI run [46237009314](https://github.com/thandanh83-sys/CoreAI/actions/runs/46237009314) tested this exact commit and completed successfully: **7/7 jobs**.
+- CI run [46237009314](https://github.com/thandanh83-sys/OpenMind/actions/runs/46237009314) tested this exact commit and completed successfully: **7/7 jobs**.
 
 ### Verified test and validation results
 
@@ -40,7 +40,7 @@ The CI workflow also verifies generated catalogs remain up to date. These are re
 - CI currently tests JavaScript on Node 20.
 - The Prompt Linter and repository validators run under Python 3.12 in CI.
 - The main runtime decision in ADR-001 can therefore formalize the existing Node.js/ESM boundary; it is not a new runtime migration.
-- The library package scripts currently expose `test` and `catalog:build`. There is no `coreai ask` CLI script in that package.
+- The library package scripts currently expose `test` and `catalog:build`. There is no `openmind ask` CLI script in that package.
 
 ## 3. Existing implementation APIs
 
@@ -96,7 +96,7 @@ The signed goal-contract schema already specifies an Ed25519 signature envelope 
 
 The baseline does not contain:
 
-1. A `coreai ask` CLI/facade that validates a request, constructs/binds a trusted local principal and calls HostAgent.
+1. A `openmind ask` CLI/facade that validates a request, constructs/binds a trusted local principal and calls HostAgent.
 2. A response/task/error schema for this use case, including the proposed claim/evidence/source representation and stable lifecycle status mapping.
 3. A `grounded-qa.v1` playbook and host-owned capability handler/policy bindings.
 4. A versioned, rebuildable documentation corpus snapshot with per-source path, content hash and chunk offsets.
@@ -120,7 +120,7 @@ Consequently, M1 should be described as a **new deterministic extractive/heurist
 
 ## 7. Source pointers
 
-- [Implementation roadmap](COREAI_IMPLEMENTATION_ROADMAP.md)
+- [Implementation roadmap](OPENMIND_IMPLEMENTATION_ROADMAP.md)
 - [Unified platform architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md)
 - [Platform agent roadmap](PLATFORM_AGENT_ROADMAP.md)
 - [Governance boundaries](GOVERNANCE.md)
@@ -129,6 +129,6 @@ Consequently, M1 should be described as a **new deterministic extractive/heurist
 - [Signed goal-contract schema](../schemas/goal-contract.schema.json)
 - [Foundation benchmark registry](../tools/benchmarks/foundation-regression-suite.json)
 - [Current playbook](../playbooks/grounded-document-review.json)
-- [CI workflow](../.github/workflows/coreai-checks.yml)
+- [CI workflow](../.github/workflows/openmind-checks.yml)
 
 This baseline is an implementation inventory, not a line-by-line security audit or an assertion that the current local foundations are production security controls.
