@@ -721,3 +721,32 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - SafariBooks is excluded from import; do not use it to bypass publisher access controls, subscriptions or copyright terms.
 - This pass is README/license/commit-metadata review, not a line-by-line audit of upstream source or datasets.
 - No CI or test run is claimed by this documentation-only pass.
+
+
+## 2026-11-29 — Complete recursive inventory for Google OSINT and research sources
+
+### Rechecked baseline and upstream trees
+- Rechecked CoreAI `main` before this update; baseline commit: `564001793fa8ef660ba2b2438da4741bb680d837`.
+- Re-fetched the default-branch commit and exact Git tree SHA for all five requested repositories.
+- All five recursive Git tree responses were non-truncated. Combined inventory: **27,074 entries**, including **23,635 blobs** and **3,439 tree entries**, representing **1,343,742,606 tracked blob bytes**.
+- Pinned upstream commits remain: Awesome-Google-Dorks `54d3e4295e10535863f04a31601bc070c4ef7666`; SecOps-Google-Dork-Collection `50424f7174909c3ee609b78c25e99e137b56cf01`; Google-OSINT `73547505d745761430fe82d6742473e0b3a9d98b`; google-research `215d34f3e54ac2151a866002fdbe6243a6a04631`; safaribooks `01f4a4e5645c8634f2bfb921b17e818dcad1415b`.
+
+### Repository changes
+- Added `GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json` for the four small repositories.
+- Added eight split Google Research tree-index files, covering all 26,982 entries without truncation.
+- Added `GOOGLE_OSINT_AND_RESEARCH_TREE_INDEX.json` as the inventory manifest.
+- Updated source metadata, `CATALOG/repositories.json`, `CATALOG/index.json`, source README, import status, root README and this log.
+- Corrected SafariBooks license discovery: the upstream tree contains `LICENSE.md`, which declares WTFPL-2.0. This license applies to repository code, not third-party publisher books.
+- Current pinned SecOps README reports 16,271 unique dorks; earlier recorded versions reported 16,233 and 16,242. The exact CSV count remains unverified.
+
+### Import and safety boundaries
+- The tree indexes store paths, modes, object types, blob SHAs and sizes; **no upstream source or dataset payloads were copied**.
+- No dork query corpus, credential-search automation, person-targeting workflow, browser automation, book downloader, dependencies, submodules or runtime components were added.
+- Google Research remains metadata-only because it contains 1.34 GB of tracked blob content and requires project-by-project review.
+- SafariBooks remains excluded from packaging: its README describes an unmaintained SSO-cookie workflow for downloading subscription books; repository-code license does not grant book-content rights.
+- No active component count or runtime behavior changed.
+
+### Validation
+- GitHub returned non-truncated recursive trees for all five pinned commits; tree/blob/byte counts were computed from those responses.
+- JSON inventory files were generated from the exact returned Git object metadata.
+- CI for this documentation/index update is to be checked on the resulting commit; no test success is claimed before that run completes.
