@@ -5,7 +5,7 @@
 - Nguồn tham khảo: 4 repository.
 - Source snapshot trong CoreAI sau lần nhập này: **105 tệp được chọn**, không tính catalog/tài liệu CoreAI.
 - Phân bổ đã kiểm tra trực tiếp từ cây Git của CoreAI:
-  - `sources/van_hien/`: 43 tệp
+  - `sources/van_hien/`: 44 tệp
   - `sources/Prompt/`: 6 tệp
   - `sources/Plants-vs.-Zombies/`: 34 tệp
   - `sources/Dungeon/`: 22 tệp
@@ -16,7 +16,7 @@
 
 - Đã kiểm kê recursive Git tree: 317 entries, 299 blobs, không bị truncate.
 - Đã đọc theo cụm subsystem: AI facade/master/core, NLP/input/parser, entity extraction, search, memory, dialogue, literary/contemplative engines, validator, đủ 11 specialist agent modules, DataHub, VDBus, IndexedDB dictionary, PWA/offline và data workflows.
-- Snapshot gồm các AI/NLP/agent/source support files ban đầu và thêm `js/search.js`, `js/network/bus.js`, `js/network/dictionary-db.js`, `js/network/index.js`, `js/offline.js`, `sw.js`, `tools/validate_data.py`, `tools/normalize_all.py`, `.github/workflows/validate-data.yml`.
+- Snapshot gồm các AI/NLP/agent/source support files ban đầu và thêm `js/search.js`, `js/network/bus.js`, `js/network/dictionary-db.js`, `js/network/index.js`, `js/offline.js`, `sw.js`, `tools/validate_data.py`, `tools/normalize_all.py`, `.github/workflows/validate-data.yml`. `js/audit.js` cũng được bổ sung vào snapshot để giữ nguyên bộ chẩn đoán nguồn; file này không được nạp vào runtime.
 - Các phần đã chuyển hóa được ghi ở `docs/VAN_HIEN_SOURCE_REVIEW.md` và catalog.
 
 ## Prompt — 6 tệp snapshot
