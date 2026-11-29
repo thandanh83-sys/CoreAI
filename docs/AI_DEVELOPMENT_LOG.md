@@ -199,3 +199,14 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Autonomous discovery, external API crawling, model providers, vector embeddings, mobile clients, API gateway, distributed sessions/storage, approval service and client-side action bridges remain unimplemented.
 - The INI remains an example configuration, not a runtime loader. Discovery stays disabled; autonomous mode stays false; provider credentials are not stored in the repository.
 - The current changes create tested local contracts/planning foundations, not a complete deployed iOS/Android/Web AI service.
+
+
+## 2026-11-29 — OpenAI upstream research and Symphony dispatch policy
+
+- Indexed six upstream repositories at immutable commits: Symphony (132 files), Cookbook (3,800), Python SDK (2,692), Agents SDK (1,706), gpt-oss (160), and OpenAI.fm (54). The recursive Git trees were complete and not truncated: 8,544 tracked file entries total.
+- Stored full path/blob-SHA/size/direct-URL provenance inventories under `sources/research-source-indexes/`. These inventories are not full byte-for-byte mirrors of every upstream file.
+- Archived focused source snapshots under functional names, retaining upstream relative paths where applicable: Symphony specification/orchestrator/workspace; Agents SDK agent/guardrail/runner/session/tracing; Python SDK client/Responses/audio; Cookbook security/trace/voice examples; gpt-oss model/chat/server references; OpenAI.fm speech route/catalog/UI.
+- Added `docs/OPENAI_SOURCE_REVIEW.md` with source-by-source assessment, reuse decisions, license notes, and explicit archive limitations.
+- Added `WorkItemDispatchPlanner` based on Symphony's work-item dispatch concepts: explicit dispatchability, active-state eligibility, labels, blockers, claims, retry due time, priority ordering, and global/per-state concurrency caps.
+- Kept dispatch planning separate from TaskPlaybookPlanner, WorkflowGraphEngine and AgentPipelineOrchestrator. The new module is a pure planner; it does not poll trackers, persist leases, create workspaces, execute shell hooks or spawn agents.
+- No model weights, API credentials, provider SDK runtime dependencies, or remote execution behavior were added.
