@@ -105,3 +105,19 @@
 
 ### Scope
 - The component library, manifests, catalogs, source snapshots and dependencies were not modified.
+
+## 2026-11-29 — Thu gọn CoreAI thành bản trình bày
+
+### I. Bố cục
+- Chuyển trang chủ thành một mạch trình bày duy nhất, tập trung vào kiến trúc, tổ chức repository và nguyên tắc phát triển.
+- Bỏ nhãn tiếng Anh ở đầu trang, breadcrumb, thanh điều hướng nhiều mục và footer lặp.
+- Giữ nút chuyển sáng/tối, lưu lựa chọn giao diện và hiệu ứng ánh sáng khi bật chế độ tối.
+
+### II. Nội dung
+- Giữ số liệu catalog kèm ghi chú rằng component đang bật có thể bao gồm module thử nghiệm.
+- Làm rõ ranh giới giữa `library/` (thư viện hoạt động), `sources/` (mã nguồn tham khảo) và các vùng catalog/tài liệu.
+- Rút gọn nguyên tắc thành khảo cứu, chuyển hóa và kiểm chứng; không tuyên bố năng lực vượt quá bằng chứng.
+
+### III. Phạm vi
+- Các trang nội dung riêng vẫn được giữ để truy cập trực tiếp, nhưng không còn thanh điều hướng hoặc footer lặp.
+- Không thay đổi runtime component, manifest, catalog, schema hay dependency.
