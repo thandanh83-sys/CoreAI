@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdtemp, rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {ExperienceArchive} from "../../memory_systems/experience_archive/index.js";
+import {ExperienceArchive} from "../../../memory_systems/experience_archive/index.js";
 import {SkillForge} from "../index.js";
 
 async function fixture(options = {}) {
