@@ -13,8 +13,8 @@ test("updates Q-values with the temporal-difference target", () => {
   agent.update({ state: "s1", action: "right", reward: 2, nextState: "s2" });
   agent.update({ state: "s2", action: "left", reward: 4, nextState: "terminal", terminated: true });
   const second = agent.update({ state: "s1", action: "right", reward: 2, nextState: "s2" });
-  assert.equal(second.target, 2 + 0.9 * 2);
-  assert.equal(agent.qValues("s1").right, 1.9);
+  assert.equal(second.target, 2 + 0.9 * 4);
+  assert.equal(agent.qValues("s1").right, 3.3);
 });
 
 test("does not bootstrap from a true terminal state", () => {

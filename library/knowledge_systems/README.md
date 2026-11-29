@@ -10,8 +10,9 @@
 - `json-content-registry` — registry JSON lồng nhau với stable ID và duplicate policy.
 - `knowledge-graph` — graph entity/relation tường minh với traversal có giới hạn.
 - `local-text-search` — lexical search dùng field weight, inverted index và TF-IDF; không dùng embedding.
+- `vector-similarity-index` — in-memory vector ranking theo cosine, dot product hoặc Euclidean; caller phải cung cấp embedding.
 
-Giữ provenance gắn với record. Không gọi lexical retrieval là vector search, cũng không gọi relation graph tường minh là semantic graph tự suy luận.
+Giữ provenance gắn với record. Không gọi lexical retrieval là vector search, cũng không gọi relation graph tường minh là semantic graph tự suy luận. Vector index hiện không có embedder hoặc vector database bền vững.
 
 ---
 

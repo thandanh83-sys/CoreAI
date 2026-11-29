@@ -70,9 +70,9 @@ OpenMind viết lại implementation nhỏ bằng JavaScript, không sao chép s
 - Repository: [deepset-ai/haystack](https://github.com/deepset-ai/haystack)
 - Pinned review commit: `979c6fdd685fbf452edba594f7c5d5304b9c668b`
 - License metadata: Apache-2.0.
-- Đã đọc README và tài liệu pipeline/agent component.
+- Đã đọc `docs/concepts/pipelines.mdx`, `docs/concepts/pipelines/creating-pipelines.mdx`, `docs/pipeline-components/agents-1/state.mdx` và `agents-1/agent.mdx`.
 
-Điểm học được: tách converter, embedder, retriever, ranker, generator, evaluator và pipeline routing. OpenMind hiện mới có lexical/vector retrieval primitives; chưa có complete document-to-answer RAG runtime.
+Điểm học được: pipeline là directed multigraph có thể rẽ nhánh, chạy song song và lặp; component được kết nối qua input/output contract. Tài liệu tạo pipeline minh họa Embedder → Retriever → Prompt Builder → LLM; Agent State dùng schema và handlers để merge giá trị; Agent theo dõi step_count, token usage, tool calls và exit reason. OpenMind hiện mới có lexical/vector retrieval primitives và DAG scheduler; chưa có complete document-to-answer RAG runtime hay Agent run-state reducer.
 
 ## 3. Thành phần mới và hợp đồng
 

@@ -83,14 +83,16 @@
       "commit": "979c6fdd685fbf452edba594f7c5d5304b9c668b",
       "license": "Apache-2.0",
       "files": [
-        "README.md",
         "docs-website/docs/concepts/pipelines.mdx",
-        "docs-website/docs/pipeline-components/classifiers.mdx"
+        "docs-website/docs/concepts/pipelines/creating-pipelines.mdx",
+        "docs-website/docs/pipeline-components/agents-1/state.mdx",
+        "docs-website/docs/pipeline-components/agents-1/agent.mdx"
       ],
       "findings": [
-        "modular pipeline architecture",
-        "retrieval/ranking/generation component boundaries",
-        "agents, multimodal and RAG integration seams"
+        "pipelines are directed multigraphs with conditional branches, loops and concurrent paths",
+        "components connect through explicit input/output contracts",
+        "RAG pipeline pattern separates embedder, retriever, prompt builder and generator",
+        "agent state uses schema and merge handlers; execution returns step, token, tool and exit metadata"
       ],
       "integration": "Research only; OpenMind currently has lexical retrieval and a vector index, not an end-to-end RAG runtime."
     }

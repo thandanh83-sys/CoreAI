@@ -25,6 +25,10 @@ Tên thư mục thường mô tả năng lực đang nghiên cứu; nó không t
 | `speech-generation-interface/` | OpenAI.fm | Speech route, voice catalog và TTS UI |
 | `deepseek/` | DeepSeek repositories | Submodule được pin và inventory nguồn |
 
+## Nghiên cứu các trường phái AI
+
+Các source reference cho classical machine learning, reinforcement learning, transformer pipelines, stateful agent graphs và modular RAG được ghi tại [AI Methods Research](ai-methods-research/README.md). Đây là metadata/source map; không phải mirror đầy đủ và không được runtime import.
+
 ## Các nhóm submodule
 
 - **DeepSeek:** 8 repository; xem [DeepSeek Source Review](../docs/DEEPSEEK_SOURCE_REVIEW.md) và manifest trong `deepseek/`.

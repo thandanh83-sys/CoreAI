@@ -1,15 +1,18 @@
 {
-  "active_modules": [
+  "machine_learning_modules": [
     "naive-bayes-text-classifier",
     "knn-classifier",
     "decision-tree-classifier",
     "kmeans-clustering",
     "collaborative-filtering-recommender",
-    "q-learning-agent",
-    "vector-similarity-index"
+    "q-learning-agent"
   ],
-  "optional_disabled": [
-    "transformers-js-pipeline-adapter"
-  ],
-  "source_review": "sources/ai-methods-research/SOURCE_REVIEW.json"
+  "related_modules": {
+    "vector_similarity_index": "library/knowledge_systems/vector_similarity_index/",
+    "optional_transformer_adapter": "library/data_and_model_adapters/transformers_js_pipeline_adapter/"
+  },
+  "notes": [
+    "vector-similarity-index accepts caller-provided embeddings and does not create them.",
+    "transformers-js-pipeline-adapter is disabled until the host installs and reviews a model runtime."
+  ]
 }

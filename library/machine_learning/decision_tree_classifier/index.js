@@ -39,6 +39,7 @@ export class DecisionTreeClassifier {
     const data = assertFeatureMatrix(features);
     const targets = assertLabels(labels, data.length);
     this.featureCount = data[0].length;
+    this.sampleCount = data.length;
     this.classes = [...new Set(targets)];
     this.root = this._build(data, targets, 0);
     this.fitted = true;

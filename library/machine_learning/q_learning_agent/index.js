@@ -6,7 +6,7 @@ export class QLearningAgent {
     learningRate = 0.1,
     discountFactor = 0.95,
     epsilon = 0.1,
-    epsilonMin = 0.01,
+    epsilonMin = Math.min(0.01, epsilon),
     epsilonDecay = 0.995,
     seed = 42
   } = {}) {

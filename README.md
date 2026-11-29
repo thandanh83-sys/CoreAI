@@ -54,7 +54,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 - **Thư viện thành phần:** các component được phân loại theo trách nhiệm và trạng thái manifest.
 - **Kiểm định và an toàn:** schema, validator, policy và audit hỗ trợ kiểm tra trước khi tích hợp.
 
-Trang hiện hiển thị **56 component enabled** và **05 agent manifest**. Đây là chỉ số theo catalog/manifest được website công bố, không phải số dịch vụ production đang chạy.
+Trang hiện hiển thị **63 component enabled** và **05 agent manifest**. Đây là chỉ số theo catalog/manifest được website công bố, không phải số dịch vụ production đang chạy.
 
 ## Ranh giới cần đọc trước
 
