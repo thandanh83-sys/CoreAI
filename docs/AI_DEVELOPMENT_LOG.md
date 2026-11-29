@@ -2,6 +2,15 @@
 
 
 
+## 2026-11-29 — Simplified landing page and GitHub Pages fix
+
+- Reduced the landing page to a short presentation: CoreAI introduction, three goals, repository structure and direct links.
+- Added an empty root `.nojekyll` file because the failed Pages build was parsing upstream Markdown examples as Liquid templates.
+- Failure evidence: run `46246551856`, job `build`; Jekyll stopped at `sources/deepseek/deepseek-harness/docs/defensive-patterns/client-components.md:329` while parsing a JavaScript object example containing `{{ }}`.
+- The page remains static HTML/CSS/JavaScript. No runtime component, source archive, catalog or dependency was changed.
+- Validation boundary: verify the Pages deployment run triggered by this commit before claiming the site is published.
+
+
 ## 2026-11-29 — CoreAI landing page refactor and asset rename
 
 ### Reference review
