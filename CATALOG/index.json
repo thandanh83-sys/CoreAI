@@ -1,279 +1,99 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "lookup_fields": [
     "id",
     "name",
-    "primary_category",
+    "category",
     "keywords",
     "capabilities",
-    "source_paths",
-    "status"
+    "manifest_path"
   ],
   "category_catalog": "CATALOG/categories.json",
-  "module_catalog": "CATALOG/modules.json",
-  "search_hints": {
-    "agent": [
-      "agent_systems",
-      "specialized_ai"
-    ],
-    "orchestrator": [
-      "master-orchestrator"
-    ],
-    "input": [
-      "input-understanding"
-    ],
-    "parser": [
-      "input-understanding"
-    ],
-    "intent": [
-      "input-understanding"
-    ],
-    "entity": [
-      "input-understanding"
-    ],
-    "output": [
-      "response-generation"
-    ],
-    "response": [
-      "response-generation"
-    ],
-    "dialogue": [
-      "dialogue-rule-engine"
-    ],
-    "conversation": [
-      "dialogue-management",
-      "memory-engine"
-    ],
-    "memory": [
-      "memory-engine"
-    ],
-    "reasoning": [
-      "reasoning-and-domain-engines"
-    ],
-    "literary": [
-      "reasoning-and-domain-engines",
-      "specialized-agents"
-    ],
-    "knowledge": [
-      "knowledge-agent-and-data-hub"
-    ],
-    "prompt": [
-      "prompt-linter-core",
-      "prompt-evaluation-service",
-      "prompt-rules-and-validation"
-    ],
-    "validator": [
-      "insight-validator",
-      "prompt-rules-and-validation"
-    ],
-    "rules": [
-      "prompt-rules-and-validation"
-    ],
-    "tool": [
-      "ai-content-studio"
-    ],
-    "automation": [
-      "ai-content-studio"
-    ],
-    "pet": [
-      "needs-driven-utility-agent",
-      "utility-engine",
-      "local-agent-runtime"
-    ],
-    "behavior": [
-      "pet-agent-system",
-      "unclassified-game-behaviors"
-    ],
-    "npc": [
-      "unclassified-game-behaviors"
-    ],
-    "model": [
-      "runtime-data-support"
-    ],
-    "network": [
-      "network-policy-agent",
-      "vietnam-protection-suite"
-    ],
-    "proxy": [
-      "network-policy-agent",
-      "vietnam-protection-suite"
-    ],
-    "dns": [
-      "network-policy-agent",
-      "vietnam-protection-suite"
-    ],
-    "adblock": [
-      "network-policy-agent",
-      "vietnam-protection-suite"
-    ],
-    "privacy": [
-      "network-policy-agent",
-      "vietnam-protection-suite"
-    ],
-    "security": [
-      "network-policy-agent"
-    ],
-    "firewall": [
-      "network-policy-agent"
-    ],
-    "policy agent": [
-      "network-policy-agent"
-    ],
-    "network policy": [
-      "network-policy-agent"
-    ],
-    "tls": [
-      "network-policy-agent"
-    ],
-    "mitm": [
-      "network-policy-agent"
-    ],
-    "rubric": [
-      "prompt-linter-core"
-    ],
-    "weighted score": [
-      "prompt-linter-core"
-    ],
-    "utility": [
-      "utility-engine",
-      "needs-driven-utility-agent"
-    ],
-    "utility AI": [
-      "utility-engine",
-      "needs-driven-utility-agent"
-    ],
-    "needs": [
-      "needs-driven-utility-agent",
-      "utility-engine"
-    ],
-    "goals": [
-      "utility-engine",
-      "needs-driven-utility-agent"
-    ],
-    "persistence": [
-      "versioned-state-store"
-    ],
-    "backup": [
-      "versioned-state-store"
-    ],
-    "state machine": [
-      "lifecycle-state-machine"
-    ],
-    "lifecycle": [
-      "lifecycle-state-machine"
-    ],
-    "content registry": [
-      "json-content-registry"
-    ],
-    "knowledge registry": [
-      "json-content-registry"
-    ],
-    "interaction gate": [
-      "dialogue-rule-engine"
-    ],
-    "agent contract": [
-      "agent-contract-builder"
-    ],
-    "prompt injection": [
-      "agent-contract-builder",
-      "prompt-linter-core"
-    ],
-    "agent runtime": [
-      "local-agent-runtime",
-      "needs-driven-utility-agent"
-    ],
-    "coordinator": [
-      "local-agent-runtime",
-      "needs-driven-utility-agent"
-    ],
-    "pet behavior": [
-      "needs-driven-utility-agent",
-      "utility-engine"
-    ],
-    "state assessment": [
-      "state-assessment-engine"
-    ],
-    "mood": [
-      "state-assessment-engine",
-      "needs-driven-utility-agent"
-    ],
-    "metric classification": [
-      "state-assessment-engine"
-    ],
-    "game content": [
-      "game-content-validator",
-      "game-content-qa-agent",
-      "game-content-role-catalog"
-    ],
-    "content QA": [
-      "game-content-qa-agent",
-      "game-content-validator"
-    ],
-    "plant data": [
-      "game-content-validator",
-      "game-content-qa-agent"
-    ],
-    "zombie data": [
-      "game-content-validator",
-      "game-content-qa-agent"
-    ],
-    "level validation": [
-      "game-content-validator",
-      "game-content-qa-agent"
-    ],
-    "data hub": [
-      "cached-json-data-hub",
-      "json-content-registry"
-    ],
-    "JSON cache": [
-      "cached-json-data-hub"
-    ],
-    "task memory": [
-      "bounded-task-memory",
-      "versioned-state-store"
-    ],
-    "agent roles": [
-      "game-content-role-catalog"
-    ],
-    "specialist roles": [
-      "game-content-role-catalog"
-    ],
-    "event bus": [
-      "event-bus"
-    ],
-    "pub sub": [
-      "event-bus"
-    ],
-    "event hub": [
-      "event-bus"
-    ],
-    "async sequence": [
-      "sequence-scheduler"
-    ],
-    "scheduler": [
-      "sequence-scheduler"
-    ],
-    "cancellation token": [
-      "sequence-scheduler"
-    ],
-    "workflow cancellation": [
-      "sequence-scheduler"
-    ]
-  },
-  "notes": [
-    "Search results point to a module record first; follow source_paths to inspect original implementation.",
-    "A search match is not a readiness or quality guarantee.",
-    "Use exact module IDs as stable references in issues, tests and future integration work."
-  ],
-  "other_assets": {
-    "network_profiles": "CATALOG/network-profiles.json",
-    "config_root": "configs/"
-  },
-  "agents_catalog": "CATALOG/agents.json",
+  "historical_module_catalog": "CATALOG/modules.json",
   "discovered_components": "CATALOG/discovered-components.json",
   "discovered_agents": "CATALOG/discovered-agents.json",
+  "agents_catalog": "CATALOG/agents.json",
   "component_manifest_schema": "library/component.schema.json",
   "add_component_guide": "docs/ADDING_COMPONENTS.md",
+  "search_hints": {
+    "agent": [
+      "agent-pipeline-orchestrator",
+      "game-content-qa-agent",
+      "local-knowledge-agent",
+      "needs-driven-utility-agent",
+      "network-policy-agent",
+      "workflow-graph-engine"
+    ],
+    "orchestrator": [
+      "agent-pipeline-orchestrator",
+      "workflow-graph-engine"
+    ],
+    "workflow": [
+      "workflow-graph-engine",
+      "sequence-scheduler",
+      "agent-pipeline-orchestrator"
+    ],
+    "input": [
+      "text-preprocessor",
+      "intent-classifier",
+      "entity-extractor",
+      "document-chunker"
+    ],
+    "output": [
+      "response-normalizer",
+      "extraction-pass-merger"
+    ],
+    "dialogue": [
+      "dialogue-rule-engine",
+      "contemplative-question-engine"
+    ],
+    "conversation": [
+      "dialogue-rule-engine",
+      "contemplative-question-engine",
+      "conversation-context-memory"
+    ],
+    "memory": [
+      "bounded-task-memory",
+      "conversation-context-memory",
+      "grid-memory",
+      "versioned-state-store"
+    ],
+    "reasoning": [
+      "utility-engine",
+      "state-assessment-engine",
+      "objective-evaluator"
+    ],
+    "knowledge": [
+      "local-text-search",
+      "knowledge-graph",
+      "json-content-registry",
+      "cached-json-data-hub",
+      "local-knowledge-agent"
+    ],
+    "prompt": [
+      "agent-contract-builder",
+      "prompt-linter-core",
+      "prompt-linter-agent"
+    ],
+    "validation": [
+      "dataset-integrity-validator",
+      "evidence-tone-validator",
+      "few-shot-alignment-validator",
+      "source-span-aligner",
+      "game-content-validator"
+    ],
+    "messaging": [
+      "event-bus",
+      "request-response-bus"
+    ],
+    "scheduler": [
+      "sequence-scheduler",
+      "workflow-graph-engine"
+    ],
+    "diagnostics": [
+      "diagnostic-runner"
+    ]
+  },
   "component_search": [
     {
       "id": "agent-contract-builder",
@@ -1141,5 +961,11 @@
       ],
       "manifest_path": "library/agent_systems/workflow_graph_engine/component.json"
     }
+  ],
+  "notes": [
+    "Enabled component.json manifests are the source of truth for active components.",
+    "CATALOG/modules.json is a historical/source-analysis ledger; its entries are not all active modules.",
+    "Discovery does not imply production readiness; check component tests and CI.",
+    "Source snapshots under sources/ are not imported or executed by the library registry."
   ]
 }

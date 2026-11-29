@@ -1,165 +1,140 @@
 {
-  "schema_version": 1,
-  "taxonomy_basis": "Technical responsibility and reusable capability, not source repository name.",
+  "schema_version": 2,
+  "taxonomy_basis": "Technical responsibility and reusable capability; generated from enabled component.json manifests.",
+  "source_of_truth": "CATALOG/discovered-components.json",
+  "enabled_component_count": 43,
   "categories": [
-    {
-      "id": "core_systems",
-      "path": "library/core_systems/",
-      "purpose": "Shared AI runtime, core utilities, cache and public entry interfaces.",
-      "modules": [
-        "ai-entry-facade",
-        "core-cache-text-utils",
-        "event-bus",
-        "lifecycle-state-machine",
-        "local-agent-runtime",
-        "request-response-bus"
-      ]
-    },
     {
       "id": "agent_systems",
       "path": "library/agent_systems/",
-      "purpose": "Agent lifecycle, registration, coordination, routing and orchestration.",
+      "purpose": "Agent chuyên trách, đăng ký agent và điều phối workflow.",
       "modules": [
-        "agent-registry",
-        "game-content-qa-agent",
-        "master-orchestrator",
-        "needs-driven-utility-agent",
         "agent-pipeline-orchestrator",
-        "local-knowledge-agent"
-      ]
-    },
-    {
-      "id": "input_processing",
-      "path": "library/input_processing/",
-      "purpose": "Input normalization, parsing, NLP signals, intent recognition and entity extraction.",
-      "modules": [
-        "input-understanding",
-        "text-preprocessor",
-        "intent-classifier",
-        "entity-extractor"
-      ]
-    },
-    {
-      "id": "output_processing",
-      "path": "library/output_processing/",
-      "purpose": "Response construction, output normalization and presentation-independent formatting.",
-      "modules": [
-        "response-generation",
-        "response-normalizer"
-      ]
-    },
-    {
-      "id": "reasoning_and_decision",
-      "path": "library/reasoning_and_decision/",
-      "purpose": "Reasoning patterns, decision support, analysis pipelines and domain computation.",
-      "modules": [
-        "reasoning-and-domain-engines",
-        "utility-engine"
-      ]
-    },
-    {
-      "id": "memory_systems",
-      "path": "library/memory_systems/",
-      "purpose": "Conversation memory, persistence, retrieval and memory policy.",
-      "modules": [
-        "bounded-task-memory",
-        "memory-engine",
-        "versioned-state-store",
-        "conversation-context-memory"
-      ]
-    },
-    {
-      "id": "knowledge_systems",
-      "path": "library/knowledge_systems/",
-      "purpose": "Knowledge representation, domain knowledge, data retrieval and knowledge agents.",
-      "modules": [
-        "cached-json-data-hub",
-        "json-content-registry",
-        "knowledge-agent-and-data-hub",
-        "local-text-search",
-        "knowledge-graph"
+        "game-content-qa-agent",
+        "local-knowledge-agent",
+        "needs-driven-utility-agent",
+        "network-policy-agent",
+        "workflow-graph-engine"
       ]
     },
     {
       "id": "conversation_systems",
       "path": "library/conversation_systems/",
-      "purpose": "Dialogue flow, turn handling, persona and assistant identity.",
+      "purpose": "Quy tắc hội thoại và câu hỏi gợi mở theo mẫu.",
       "modules": [
-        "dialogue-management",
-        "dialogue-rule-engine",
-        "identity-profile",
-        "contemplative-question-engine"
+        "contemplative-question-engine",
+        "dialogue-rule-engine"
+      ]
+    },
+    {
+      "id": "core_systems",
+      "path": "library/core_systems/",
+      "purpose": "Runtime dùng chung, vòng đời, điều kiện, chẩn đoán và giao tiếp nội bộ.",
+      "modules": [
+        "condition-engine",
+        "diagnostic-runner",
+        "event-bus",
+        "lifecycle-state-machine",
+        "local-agent-runtime",
+        "python-runtime-adapter",
+        "request-response-bus"
+      ]
+    },
+    {
+      "id": "input_processing",
+      "path": "library/input_processing/",
+      "purpose": "Chuẩn hóa, phân đoạn, nhận diện intent và thực thể đầu vào.",
+      "modules": [
+        "document-chunker",
+        "entity-extractor",
+        "intent-classifier",
+        "text-preprocessor"
+      ]
+    },
+    {
+      "id": "knowledge_systems",
+      "path": "library/knowledge_systems/",
+      "purpose": "Kho JSON, tìm kiếm văn bản, đồ thị tri thức và truy xuất cục bộ.",
+      "modules": [
+        "cached-json-data-hub",
+        "json-content-registry",
+        "knowledge-graph",
+        "local-text-search"
+      ]
+    },
+    {
+      "id": "memory_systems",
+      "path": "library/memory_systems/",
+      "purpose": "Ngữ cảnh ngắn hạn, bộ nhớ tác vụ, dữ liệu không gian và lưu trạng thái có phiên bản.",
+      "modules": [
+        "bounded-task-memory",
+        "conversation-context-memory",
+        "grid-memory",
+        "versioned-state-store"
+      ]
+    },
+    {
+      "id": "output_processing",
+      "path": "library/output_processing/",
+      "purpose": "Chuẩn hóa kết quả và hợp nhất dữ liệu đầu ra.",
+      "modules": [
+        "extraction-pass-merger",
+        "response-normalizer"
       ]
     },
     {
       "id": "prompt_engineering",
       "path": "library/prompt_engineering/",
-      "purpose": "Prompt construction, evaluation, instruction design and prompt lifecycle.",
+      "purpose": "Hợp đồng prompt, kiểm định prompt và agent facade.",
       "modules": [
         "agent-contract-builder",
-        "prompt-evaluation-service",
+        "prompt-linter-agent",
         "prompt-linter-core"
       ]
     },
     {
-      "id": "validation_and_safety",
-      "path": "library/validation_and_safety/",
-      "purpose": "Input/output validation, deterministic rules, quality gates and safety checks.",
+      "id": "reasoning_and_decision",
+      "path": "library/reasoning_and_decision/",
+      "purpose": "Chấm điểm mục tiêu, đánh giá trạng thái và quyết định theo luật.",
       "modules": [
-        "insight-validator",
-        "prompt-rules-and-validation",
-        "evidence-tone-validator",
-        "dataset-integrity-validator"
-      ]
-    },
-    {
-      "id": "data_and_model_adapters",
-      "path": "library/data_and_model_adapters/",
-      "purpose": "Data access, configuration, runtime support and model/provider adapters.",
-      "modules": [
-        "runtime-data-support"
-      ]
-    },
-    {
-      "id": "tools_and_automation",
-      "path": "library/tools_and_automation/",
-      "purpose": "AI-powered utilities, tool execution, workflow and automation integrations.",
-      "modules": [
-        "ai-content-studio",
-        "sequence-scheduler"
+        "objective-evaluator",
+        "state-assessment-engine",
+        "utility-engine"
       ]
     },
     {
       "id": "specialized_ai",
       "path": "library/specialized_ai/",
-      "purpose": "Agents and engines specialized for a domain or bounded task.",
+      "purpose": "Năng lực chuyên biệt theo miền, không mặc định là suy luận tổng quát.",
       "modules": [
         "game-content-role-catalog",
         "game-content-validator",
-        "specialized-agents",
         "vietnamese-poetry-surface-analyzer"
       ]
     },
     {
-      "id": "experimental",
-      "path": "library/experimental/",
-      "purpose": "Candidates that need isolated evaluation before becoming stable library modules.",
+      "id": "tools_and_automation",
+      "path": "library/tools_and_automation/",
+      "purpose": "Lập lịch chuỗi tác vụ tuần tự.",
       "modules": [
-        "ai-content-studio"
+        "sequence-scheduler"
       ]
     },
     {
-      "id": "unclassified",
-      "path": "library/unclassified/",
-      "purpose": "Imported candidates whose AI role or reusable behavior has not been established.",
+      "id": "validation_and_safety",
+      "path": "library/validation_and_safety/",
+      "purpose": "Căn cứ nguồn, kiểm định dữ liệu và chất lượng đầu ra.",
       "modules": [
-        "unclassified-game-behaviors"
+        "dataset-integrity-validator",
+        "evidence-tone-validator",
+        "few-shot-alignment-validator",
+        "source-span-aligner"
       ]
     }
   ],
   "empty_capability_gaps": [
-    "No general-purpose LLM/model registry or model adapter framework is currently verified.",
-    "No dedicated embedding/vector retrieval implementation is currently verified.",
-    "No reusable long-term memory backend is currently verified."
+    "No general-purpose LLM/model registry or provider adapter framework is verified in the active runtime.",
+    "No dedicated embedding/vector retrieval implementation is verified; LocalTextSearch is lexical TF-IDF/inverted-index retrieval.",
+    "No reusable long-term memory backend is verified; current memory modules are bounded, local or explicitly file-backed."
   ]
 }
