@@ -1,5 +1,9 @@
 # Platform Agent Roadmap
 
+## Vai trò mở rộng
+
+21 vai trò dưới đây là lớp nền. Catalog [200 vai trò con](../CATALOG/future-agent-roles.json) mở rộng theo năm domain và liên kết bằng parent role IDs. Toàn bộ là đề xuất, không phải agent runtime đã đăng ký. Xem [Future Agent Role Expansion](FUTURE_AGENT_ROLE_EXPANSION.md).
+
 ## Cách đọc trạng thái
 
 Danh sách này mô tả **21 vai trò mục tiêu** trong sáu nhóm; không phải danh sách agent đang chạy.

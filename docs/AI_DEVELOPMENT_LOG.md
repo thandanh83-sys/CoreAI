@@ -899,3 +899,13 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 ### Validation boundary
 - This commit changes documentation and a corrected inventory table only; no runtime component, manifest, dependency, source pin, credential or network configuration changed.
 - CI must be checked on the resulting commit. The guide consolidates navigation and verified status semantics; it is not a line-by-line audit of all 56 implementations or all upstream source files.
+
+
+## 2026-11-29 — 200 future agent-role proposals normalized
+
+- Preserved the submitted 200 role names and Vietnamese descriptions in `CATALOG/future-agent-roles.json`; grouped into 1–21 (21), 22–55 (34), 56–90 (35), 91–125 (35), 126–200 (75).
+- Corrected the first submitted heading from 1–30 to 1–21 because the source list contains only roles 1–21 before role 22; no number was dropped or reused.
+- Mapped every proposal to one or more of the 21 existing parent role IDs. These links are taxonomy/navigation, not evidence of implementation.
+- All 200 records are explicitly `PROPOSED_ROLE_NOT_IMPLEMENTED`; catalog is `ROADMAP_ONLY_NOT_RUNTIME_REGISTRY`. No component manifest or runtime agent registration was created.
+- Added schema, validator and `docs/FUTURE_AGENT_ROLE_EXPANSION.md`; linked them in `CATALOG/index.json`, README, learning path and parent roadmap.
+- The CI validator checks count, continuous numbering, five group ranges, unique IDs, valid parent links and proposal-only status. Runtime inventories remain unchanged.

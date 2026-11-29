@@ -24,6 +24,7 @@
 ## Bắt đầu học CoreAI theo một lộ trình
 
 - **[Lộ trình học tập và bản đồ catalog mở rộng](docs/COREAI_LEARNING_PATH.md)** là trang điều hướng chính: học core trước, chọn một nhánh chuyên sâu sau, và phân biệt phần đã có với phần chỉ là đề xuất/tham khảo.
+- **[200 vai trò agent tương lai](docs/FUTURE_AGENT_ROLE_EXPANSION.md)**: taxonomy đề xuất liên kết với 21 vai trò nền; không phải 200 agent đang chạy.
 - Trình tự ngắn: [Architecture Overview](docs/COREAI_OVERVIEW.md) → [Library Architecture](docs/LIBRARY_ARCHITECTURE.md) → [Adding Components](docs/ADDING_COMPONENTS.md) → [Implementation Roadmap](docs/COREAI_IMPLEMENTATION_ROADMAP.md).
 
 

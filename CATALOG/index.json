@@ -1376,5 +1376,9 @@
     "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_06.json",
     "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_07.json",
     "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_08.json"
-  ]
+  ],
+  "future_agent_role_catalog": "CATALOG/future-agent-roles.json",
+  "future_agent_role_schema": "schemas/future-agent-roles.schema.json",
+  "future_agent_role_guide": "docs/FUTURE_AGENT_ROLE_EXPANSION.md",
+  "future_agent_role_validator": "scripts/validate-future-agent-roles.py"
 }

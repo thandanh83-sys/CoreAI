@@ -165,3 +165,8 @@ Trước khi thêm component, adapter hoặc catalog entry, cần có:
 6. CI xanh, cập nhật docs và trạng thái đúng với mức triển khai thực tế.
 
 **Quy tắc học tập cuối cùng:** hoàn thành một luồng nhỏ, kiểm thử được, giải thích được từng ranh giới; sau đó mới mở nhánh kế tiếp. Số lượng catalog lớn không phải mục tiêu học tập.
+
+
+## 200 vai trò agent tương lai
+
+Xem [Future Agent Role Expansion](FUTURE_AGENT_ROLE_EXPANSION.md) và [catalog JSON](../CATALOG/future-agent-roles.json). Đây là 200 đề xuất được liên kết với 21 vai trò nền, không phải agent runtime. Học nhóm nền trước, sau đó chọn một domain; không triển khai hoặc học tuần tự toàn bộ danh sách.
