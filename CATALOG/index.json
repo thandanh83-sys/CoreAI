@@ -112,6 +112,7 @@
     "orchestration": [
       "agent-pipeline-orchestrator",
       "host-agent",
+      "skill-forge",
       "task-playbook-planner",
       "work-item-dispatch-planner",
       "workflow-graph-engine"
@@ -136,10 +137,17 @@
       "python-runtime-adapter"
     ],
     "experience": [
-      "experience-archive"
+      "experience-archive",
+      "skill-forge"
     ],
     "archive": [
       "experience-archive"
+    ],
+    "skill": [
+      "skill-forge"
+    ],
+    "evolution": [
+      "skill-forge"
     ]
   },
   "component_search": [
@@ -951,6 +959,28 @@
         "guard-sequence-progress"
       ],
       "manifest_path": "library/tools_and_automation/sequence_scheduler/component.json"
+    },
+    {
+      "id": "skill-forge",
+      "type": "system",
+      "name": "Evidence-Gated Skill Proposal Miner",
+      "category": "evolution",
+      "keywords": [
+        "skill forge",
+        "experience mining",
+        "procedural skills",
+        "evidence gated evolution",
+        "skill proposal",
+        "human review"
+      ],
+      "capabilities": [
+        "mine-repeated-evaluated-capability-patterns",
+        "require-distinct-successful-task-evidence",
+        "generate-non-executable-skill-proposals",
+        "preserve-experience-run-provenance",
+        "require-human-review-before-skill-promotion"
+      ],
+      "manifest_path": "library/evolution/skill_forge/component.json"
     },
     {
       "id": "source-span-aligner",
