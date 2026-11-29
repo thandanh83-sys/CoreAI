@@ -205,14 +205,16 @@ export class PlatformRequestValidator {
 
   assertAuthenticatedPrincipal(envelope, principal) {
     this.assertValid(envelope);
-    if (!isRecord(principal) || !["user", "service"].includes(principal.type) || typeof principal.id !== "string" || !principal.id) {
+    if (!isRecord(principal) || !["user", "service"].includes(principal.type) || typeof principal.id !== "string" || !principal.id ||
+        (principal.tenantId !== undefined && typeof principal.tenantId !== "string")) {
       const error = new Error("A trusted authenticated principal is required.");
       error.code = "UNAUTHENTICATED";
       throw error;
     }
     const actor = envelope.actor;
-    if (actor.type !== principal.type || actor.id !== principal.id ||
-        (actor.tenantId !== undefined && actor.tenantId !== principal.tenantId)) {
+    const actorTenantId = actor.tenantId ?? null;
+    const principalTenantId = principal.tenantId ?? null;
+    if (actor.type !== principal.type || actor.id !== principal.id || actorTenantId !== principalTenantId) {
       const error = new Error("Request actor does not match the authenticated principal.");
       error.code = "ACTOR_MISMATCH";
       throw error;

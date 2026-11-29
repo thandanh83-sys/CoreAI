@@ -74,6 +74,14 @@ test("binds the declared actor to the trusted authenticated principal", () => {
     error => error.code === "ACTOR_MISMATCH"
   );
   assert.throws(
+    () => validator.assertAuthenticatedPrincipal(request, {type: "user", id: "user-1"}),
+    error => error.code === "ACTOR_MISMATCH"
+  );
+  assert.throws(
+    () => validator.assertAuthenticatedPrincipal(request, {type: "user", id: "user-1", tenantId: "tenant-2"}),
+    error => error.code === "ACTOR_MISMATCH"
+  );
+  assert.throws(
     () => validator.assertAuthenticatedPrincipal(request, null),
     error => error.code === "UNAUTHENTICATED"
   );
