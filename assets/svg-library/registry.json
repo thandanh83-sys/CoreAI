@@ -24,7 +24,7 @@
       "origin": "New SVG sprite authored for OpenMind."
     },
     {
-      "path": "van-hien/favicon.svg",
+      "path": "van-hien/jade-leaf-emblem.svg",
       "project": "van_hien",
       "kind": "source-svg",
       "origin": "assets/favicon.svg",
@@ -32,7 +32,7 @@
       "license_status": "Giữ provenance; kiểm tra giấy phép trước khi phân phối ngoài."
     },
     {
-      "path": "van-hien/source-icons.svg",
+      "path": "van-hien/home-heritage-encyclopedia-analysis-settings-menu.svg",
       "project": "van_hien",
       "kind": "source-inline-icons",
       "origin": "index.html first navigation icons",
@@ -40,7 +40,7 @@
       "license_status": "Giữ provenance; kiểm tra giấy phép trước khi phân phối ngoài."
     },
     {
-      "path": "prompt/source-icons.svg",
+      "path": "prompt/menu-home-rating-library-profile-theme.svg",
       "project": "Prompt",
       "kind": "source-inline-icons",
       "origin": "index.html menu and theme icons",
