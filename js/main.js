@@ -63,7 +63,7 @@ let activeView = views.find(view => view.classList.contains("active"))?.dataset.
 let switchToken = 0;
 
 function updateNavigation(viewId) {
-  document.querySelectorAll(".nav-btn").forEach(link => {
+  document.querySelectorAll(".nav-btn, .sidebar-link").forEach(link => {
     const selected = link.dataset.viewLink === viewId;
     link.classList.toggle("active", selected);
     if (selected) link.setAttribute("aria-current", "page");
