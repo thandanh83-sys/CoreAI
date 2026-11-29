@@ -3,7 +3,7 @@
 **Kho nghiên cứu và thư viện thành phần AI độc lập.** CoreAI phân loại theo năng lực kỹ thuật, giữ mã nguồn tham khảo riêng, và chỉ đưa thành phần đã được chuyển hóa vào runtime sau khi có hợp đồng và kiểm thử.
 
 [![CI](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml/badge.svg?branch=main)](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml)
-![Components](https://img.shields.io/badge/components-49-brightgreen)
+![Components](https://img.shields.io/badge/components-50-brightgreen)
 ![Agents](https://img.shields.io/badge/agents-5-blue)
 
 ## Bản đồ repository
@@ -23,7 +23,7 @@
 
 ## Trạng thái hiện tại
 
-- **49 component enabled** được phát hiện từ manifest trong `library/`, bao gồm HostAgent ở trạng thái experimental.
+- **50 component enabled** được phát hiện từ manifest trong `library/`, bao gồm HostAgent ở trạng thái experimental.
 - **5 agent** có type `agent`; system điều phối không bị tính nhầm thành agent.
 - **55 mục** trong `CATALOG/modules.json` là ledger lịch sử/nguồn tham khảo, không phải số component đang chạy.
 - Không có kết luận rằng các heuristic/rule engine là mô hình LLM hay autonomous reasoning.
@@ -42,7 +42,8 @@
 
 - [Experience Archive](library/memory_systems/experience_archive/): bounded, scope-filtered run metadata, compact step traces and structured evaluation outcomes.
 - [Experience Archive guide](docs/EXPERIENCE_ARCHIVE.md): record contract, privacy rules, retention and integration boundary.
-- The archive is metadata-only: raw prompts, inputs, model outputs and free-form error strings are rejected. It does not yet perform skill extraction, semantic consolidation or execution replay.
+- [Skill Forge](library/evolution/skill_forge/): mines recurring, evaluator-approved capability sequences into non-executable proposals for human review ([guide](docs/SKILL_FORGE.md)).
+- The archive is metadata-only: raw prompts, inputs, model outputs and free-form error strings are rejected. Skill Forge does not generate code or publish components.
 
 ## Expanded capability catalog
 
