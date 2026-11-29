@@ -6,7 +6,7 @@ Kho SVG dùng chung cho **Văn Hiến**, **Prompt** và **OpenMind**. Tài nguy�
 
 - `shared/sprite.svg`: biểu tượng dùng chung qua SVG `<use>`.
 - `van-hien/`: favicon và nhóm biểu tượng được trích xuất từ giao diện Văn Hiến.
-- `prompt/source-icons.svg`: nhóm biểu tượng menu, trang chủ, đánh giá, thư viện, hồ sơ và theme của Prompt.
+- `prompt/menu-home-rating-library-profile-theme.svg`: nhóm biểu tượng menu, trang chủ, đánh giá, thư viện, hồ sơ và theme của Prompt.
 - `openmind/`: dấu hiệu thương hiệu sáng/tối của OpenMind.
 
 ## Cách dùng sprite
