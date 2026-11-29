@@ -4,6 +4,8 @@ import {mkdtemp, rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {ExperienceArchive} from "../../../memory_systems/experience_archive/index.js";
+import {ScopeRouter} from "../../../governance/scope_router/index.js";
+import {SafetyInvariantChecker} from "../../../governance/safety_invariant_checker/index.js";
 import {HostAgent} from "../index.js";
 
 const playbook = {
@@ -238,3 +240,95 @@ test("does not mask execution results when archive persistence fails", async () 
   assert.deepEqual(result.archive, {recorded: false, code: "ARCHIVE_WRITE_FAILED"});
   assert.equal(JSON.stringify(result.archive).includes("payload detail"), false);
 });
+
+test("uses ScopeRouter to deny a capability before any handler runs", async () => {
+  let calls = 0;
+  const scopeRouter = new ScopeRouter({
+    rules: [{
+      id: "allow-read-only",
+      scopeId: "workspace-a",
+      principals: ["test-user"],
+      intents: ["research-topic"],
+      capabilities: ["retrieve-notes"],
+      effect: "allow"
+    }]
+  });
+  const agent = makeAgent({
+    scopeRouter,
+    capabilityHandlers: {
+      "retrieve-notes": async () => { calls += 1; return "notes"; },
+      "summarize-notes": async () => { calls += 1; return "summary"; }
+    }
+  });
+  const result = await agent.run(
+    {intent: "research-topic", requestedCapabilities: ["summarize-notes"]},
+    {principal: {...principal, scopeId: "workspace-a"}, input: {notes: "private"}}
+  );
+
+  assert.equal(result.status, "denied");
+  assert.equal(result.code, "NO_MATCHING_ALLOW_RULE");
+  assert.equal(calls, 0);
+});
+
+test("runs SafetyInvariantChecker before invoking any handler", async () => {
+  let calls = 0;
+  const safetyInvariantChecker = new SafetyInvariantChecker({
+    deniedCapabilities: ["summarize-notes"]
+  });
+  const agent = makeAgent({
+    safetyInvariantChecker,
+    capabilityHandlers: {
+      "retrieve-notes": async () => { calls += 1; return "notes"; },
+      "summarize-notes": async () => { calls += 1; return "summary"; }
+    }
+  });
+  const result = await agent.run(
+    {intent: "research-topic"},
+    {principal, input: {notes: "private"}}
+  );
+
+  assert.equal(result.status, "denied");
+  assert.equal(result.code, "DENIED_CAPABILITY");
+  assert.equal(calls, 0);
+});
+
+test("writes metadata-only audit decisions before executing handlers", async () => {
+  const events = [];
+  let calls = 0;
+  const agent = makeAgent({
+    auditLogger: {record: async event => { events.push(event); return {recorded: true}; }},
+    capabilityHandlers: {
+      "retrieve-notes": async ({input}) => { calls += 1; return input.notes; },
+      "summarize-notes": async ({dependencies}) => { calls += 1; return "Summary: " + dependencies.retrieve.output; }
+    }
+  });
+  const result = await agent.run(
+    {intent: "research-topic"},
+    {principal, input: {notes: "do not write this content to audit"}}
+  );
+
+  assert.equal(result.status, "completed");
+  assert.equal(calls, 2);
+  assert.equal(events.length, 2);
+  assert.ok(events.every(event => event.decision === "allowed"));
+  assert.ok(events.every(event => event.scopeId === principal.id));
+  assert.equal(JSON.stringify(events).includes("do not write this content to audit"), false);
+});
+
+test("fails closed when the configured audit journal cannot append", async () => {
+  let calls = 0;
+  const agent = makeAgent({
+    auditLogger: {record: async () => { throw new Error("private audit storage detail"); }},
+    capabilityHandlers: {
+      "retrieve-notes": async () => { calls += 1; return "notes"; },
+      "summarize-notes": async () => { calls += 1; return "summary"; }
+    }
+  });
+  const result = await agent.run({intent: "research-topic"}, {principal});
+
+  assert.equal(result.status, "denied");
+  assert.equal(result.code, "AUDIT_LOG_UNAVAILABLE");
+  assert.equal(calls, 0);
+  assert.equal(JSON.stringify(result).includes("private audit storage detail"), false);
+});
+
