@@ -5,16 +5,18 @@
   "name": "Reviewed-Playbook Host Agent",
   "version": "0.1.0",
   "category": "agent_systems",
-  "description": "Composes approved playbook planning, host-injected capability handlers, explicit authorization and bounded local DAG execution; does not autonomously invent plans or invoke remote agents.",
+  "description": "Composes approved playbook planning, host-injected handlers, mandatory read/write capability policies, authorization preflight and bounded local DAG execution; write capabilities require trusted approval.",
   "enabled": true,
   "entrypoint": "index.js",
   "export": "HostAgent",
   "capabilities": [
-    "coordinate-reviewed-task-playbooks",
-    "match-approved-capability-handlers",
     "authorize-task-capabilities-before-execution",
+    "coordinate-reviewed-task-playbooks",
+    "execute-bounded-local-task-dags",
     "gate-approval-required-workflow-steps",
-    "execute-bounded-local-task-dags"
+    "match-approved-capability-handlers",
+    "require-approval-for-write-capabilities",
+    "require-explicit-read-write-capability-policies"
   ],
   "keywords": [
     "host agent",
@@ -25,13 +27,15 @@
     "workflow supervisor"
   ],
   "tags": [
-    "experimental",
-    "provider-independent",
-    "host-injected-handlers",
-    "authorization-required",
     "approval-default-deny",
+    "authorization-required",
+    "experimental",
+    "explicit-capability-effect-policy",
+    "host-injected-handlers",
     "local-execution-only",
-    "no-autonomous-planning"
+    "no-autonomous-planning",
+    "provider-independent",
+    "write-approval-required"
   ],
   "dependencies": [
     "task-playbook-planner",
