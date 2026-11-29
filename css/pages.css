@@ -1,4 +1,26 @@
 /*
+ * CoreAI view shell.
+ * Only one workspace is visible at a time; scrolling never reveals another view.
+ */
+.view-shell { position: relative; min-height: 65vh; }
+.view[hidden] { display: none !important; }
+.view {
+  display: block;
+  width: 100%;
+  min-height: 65vh;
+}
+.view.active {
+  animation: view-arrive .28s ease both;
+}
+@keyframes view-arrive {
+  from { opacity: .72; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view.active { animation: none; }
+}
+
+/*
  * CoreAI multi-page presentation components.
  * Shared page shell; content remains separated by HTML route.
  */
