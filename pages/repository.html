@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#dcecf8">
+  <meta name="description" content="Bản đồ cấu trúc repository CoreAI và ranh giới giữa mã nguồn tham khảo với thư viện runtime.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CoreAI">
+  <meta property="og:title" content="Mã nguồn | CoreAI">
+  <meta property="og:description" content="Bản đồ cấu trúc repository CoreAI và ranh giới giữa mã nguồn tham khảo với thư viện runtime.">
+  <meta property="og:url" content="https://thandanh83-sys.github.io/CoreAI/pages/mã-nguồn.html">
+  <meta property="og:image" content="https://thandanh83-sys.github.io/CoreAI/assets/anh_nen.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Mã nguồn | CoreAI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23dcecf8'/%3E%3Cpath d='M43 15a21 21 0 1 0 0 34M19 32h26' fill='none' stroke='%23285d88' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layouts.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a><div class="ambient-wash" aria-hidden="true"></div>
+  
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html" aria-label="CoreAI — trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M23 7.5a12 12 0 1 0 0 17" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M11 16h15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M17 11.5 21.5 16 17 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">COREAI</span>
+          <span class="brand-caption">NỀN MÓNG TRÍ TUỆ CÓ CẤU TRÚC</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="site-nav" aria-label="Điều hướng chính">
+        <a href="../index.html">Trang chủ</a>
+        <a href="../pages/architecture.html">Kiến trúc</a>
+        <a href="../pages/library.html">Thư viện</a>
+        <a href="../pages/repository.html" aria-current="page">Mã nguồn</a>
+        <a href="../pages/principles.html">Nguyên tắc</a>
+        <a href="../pages/status.html">Trạng thái</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="button button-primary nav-github" href="https://github.com/thandanh83-sys/CoreAI" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="menu-button" id="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span>Mã nguồn</p>
+        <p class="eyebrow">COREAI / REPOSITORY MAP</p>
+        <h1>Một repository.<em> Nhiều vùng trách nhiệm.</em></h1>
+        <p class="page-lead">Bản đồ này giúp người đọc hiểu mỗi thư mục dùng để làm gì trước khi đi vào mã. Hai vùng cần phân biệt đầu tiên là thư viện đang hoạt động và kho mã nguồn tham khảo.</p>
+      </div>
+    </section>
+    <section class="section page-section">
+      <div class="wrap">
+        <div class="source-grid">
+          <div class="directory-panel">
+            <div class="directory-bar"><span class="directory-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="directory-label">COREAI / MAIN TREE</span></div>
+            <div class="directory-body"><pre class="directory-tree">CoreAI/
+├── <span class="folder">library/</span>       <span class="hint">component runtime</span>
+├── <span class="folder">sources/</span>       <span class="hint">mã nguồn tham khảo</span>
+├── <span class="folder">CATALOG/</span>       <span class="hint">danh mục và bản đồ</span>
+├── <span class="folder">schemas/</span>       <span class="hint">hợp đồng dữ liệu</span>
+├── <span class="folder">prompts/</span>       <span class="hint">prompt có phiên bản</span>
+├── <span class="folder">playbooks/</span>     <span class="hint">quy trình được rà soát</span>
+├── <span class="folder">knowledge/</span>     <span class="hint">tri thức tuyển chọn</span>
+├── <span class="folder">configs/</span>       <span class="hint">cấu hình mẫu</span>
+├── <span class="folder">experiments/</span>   <span class="hint">thử nghiệm và benchmark</span>
+├── <span class="folder">scripts/</span>       <span class="hint">công cụ kiểm tra</span>
+└── <span class="folder">docs/</span>          <span class="hint">kiến trúc và nhật ký</span></pre></div>
+            <div class="directory-note"><strong>Source không phải Runtime</strong><p>Registry chỉ quét <code>library/</code>. Mã nguồn trong <code>sources/</code> được giữ để học hỏi, đối chiếu và truy xuất nguồn gốc; không tự động import hoặc thực thi.</p></div>
+          </div>
+          <div class="source-copy">
+            <p class="eyebrow">READ THE PROJECT</p>
+            <h2>Đọc cấu trúc trước, đi vào mã sau.</h2>
+            <p><strong>library/</strong> chứa component đã được chuyển hóa sang contract/runtime của CoreAI, kèm manifest và kiểm thử.</p>
+            <p><strong>sources/</strong> lưu mã upstream và snapshot để nghiên cứu. Việc giữ nguyên xuất xứ giúp tránh nhầm mã sưu tầm với tính năng đã tích hợp.</p>
+            <p><strong>CATALOG/ · schemas/ · docs/</strong> theo dõi thành phần, hợp đồng, nguồn gốc, giới hạn và quyết định kỹ thuật.</p>
+            <span class="pill"><span class="pill-dot"></span> SOURCE ≠ RUNTIME</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft page-section">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-kicker"><span>01</span> VAI TRÒ THƯ MỤC</p><h2>Mỗi vùng phục vụ một mục đích.</h2></div>
+        <div class="folder-grid">
+          <article><h3>library/</h3><p>Thành phần runtime có manifest và được registry phát hiện.</p></article>
+          <article><h3>sources/</h3><p>Tư liệu upstream, snapshot và provenance; không tự chạy.</p></article>
+          <article><h3>CATALOG/</h3><p>Danh mục component, agent, nguồn, năng lực và khoảng trống.</p></article>
+          <article><h3>schemas/</h3><p>Các schema mô tả cấu trúc dữ liệu và request contract.</p></article>
+          <article><h3>prompts/ · playbooks/</h3><p>Prompt có phiên bản và quy trình tác vụ đã được rà soát.</p></article>
+          <article><h3>knowledge/ · experiments/</h3><p>Tri thức tuyển chọn, thử nghiệm và benchmark có thể đối chiếu.</p></article>
+          <article><h3>configs/ · scripts/</h3><p>Cấu hình mẫu và công cụ hỗ trợ kiểm tra tính nhất quán.</p></article>
+          <article><h3>docs/</h3><p>Tài liệu kiến trúc, lộ trình, kiểm toán và nhật ký phát triển.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong class="footer-brand">COREAI</strong>
+        <p class="footer-motto">Học điều tinh túy · Giữ bản sắc · Tôn trọng bằng chứng</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Trang chủ</a>
+        <a href="../pages/architecture.html">Kiến trúc</a>
+        <a href="../pages/library.html">Thư viện</a>
+        <a href="../pages/repository.html">Mã nguồn</a>
+        <a href="https://github.com/thandanh83-sys/CoreAI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      <span class="footer-copy">© <span id="current-year"></span> CoreAI</span>
+    </div>
+  </footer>
+</body>
+</html>
