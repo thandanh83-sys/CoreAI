@@ -29,7 +29,7 @@ This file is a **reference-only gap analysis**. Every record contains:
 - `PARTIAL_FOUNDATION`: one or more existing components are relevant, but they cover only a subset of the requested capability. The record is not a completion claim.
 - `NOT_IMPLEMENTED`: no directly related enabled component was mapped in the current discovered-component catalog.
 
-In the initial mapping, **121** records have related foundations and **79** have no directly mapped foundation. These are taxonomy mapping counts, not test pass rates or percentages of implementation completeness. Forty-five distinct enabled components are referenced by at least one partial-foundation record.
+In the initial mapping, **121** records have related foundations and **79** have no directly mapped foundation. These are taxonomy mapping counts, not test pass rates or percentages of implementation completeness. Forty-six distinct enabled components are referenced by at least one partial-foundation record.
 
 Examples of boundaries:
 - `LocalTextSearch` is lexical retrieval, not vector indexing or hybrid vector search.
