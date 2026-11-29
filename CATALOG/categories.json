@@ -2,7 +2,7 @@
   "schema_version": 2,
   "taxonomy_basis": "Technical responsibility and reusable capability; generated from enabled component.json manifests.",
   "source_of_truth": "CATALOG/discovered-components.json",
-  "enabled_component_count": 49,
+  "enabled_component_count": 50,
   "categories": [
     {
       "id": "agent_systems",
@@ -49,6 +49,14 @@
       "purpose": "Chọn và kết nối adapter mô hình/dịch vụ dữ liệu theo contract độc lập provider.",
       "modules": [
         "model-provider-router"
+      ]
+    },
+    {
+      "id": "evolution",
+      "path": "library/evolution/",
+      "purpose": "Đề xuất kỹ năng tái sử dụng từ các lần chạy đã đánh giá; không tự sinh mã hoặc tự đăng ký.",
+      "modules": [
+        "skill-forge"
       ]
     },
     {
