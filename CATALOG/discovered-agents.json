@@ -40,8 +40,8 @@
       "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
-        "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py",
+        "sources/game-content-validation/tools/tests/test_game_ai_studio.py"
       ],
       "manifest_path": "library/agent_systems/game_content_qa_agent/component.json",
       "component_path": "library/agent_systems/game_content_qa_agent",
@@ -83,10 +83,10 @@
       "source_repository": "https://github.com/thandanh83-sys/van_hien",
       "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
       "source_paths": [
-        "sources/van_hien/js/ai/agents/knowledge.js",
-        "sources/van_hien/js/ai/agents/literature.js",
-        "sources/van_hien/js/network/data-hub.js",
-        "sources/van_hien/js/search.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/literature.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/search.js"
       ],
       "manifest_path": "library/agent_systems/local_knowledge_agent/component.json",
       "component_path": "library/agent_systems/local_knowledge_agent",
