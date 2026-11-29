@@ -156,9 +156,9 @@ function isValidStoredState(data) {
     seen.add(key);
     try {
       const normalized = normalizeEntry(record, {
-        maxSteps: 100,
-        maxArtifactRefs: 20,
-        maxDurationMs: 86_400_000,
+        maxSteps: 1000,
+        maxArtifactRefs: 100,
+        maxDurationMs: Number.MAX_SAFE_INTEGER,
         clock: () => new Date(record.createdAt)
       });
       return JSON.stringify(normalized) === JSON.stringify(record);
@@ -197,8 +197,8 @@ export class ExperienceArchive {
     if (!Number.isInteger(maxArtifactRefs) || maxArtifactRefs < 0 || maxArtifactRefs > 100) {
       throw new RangeError("maxArtifactRefs must be an integer between 0 and 100");
     }
-    if (!Number.isInteger(maxDurationMs) || maxDurationMs < 0) {
-      throw new RangeError("maxDurationMs must be a non-negative integer");
+    if (!Number.isSafeInteger(maxDurationMs) || maxDurationMs < 0) {
+      throw new RangeError("maxDurationMs must be a non-negative safe integer");
     }
     if (typeof clock !== "function") throw new TypeError("clock must be a function");
 
@@ -346,13 +346,14 @@ export class ExperienceArchive {
     await this.queue;
     const loaded = await this.store.load();
     const records = loaded.data.records.filter(item => item.scopeId === scopeId);
+    const timestamps = records.map(item => Date.parse(item.createdAt));
     return {
       count: records.length,
       completed: records.filter(item => item.status === "completed").length,
       failed: records.filter(item => item.status === "failed").length,
       evaluated: records.filter(item => item.evaluation !== undefined).length,
-      oldestAt: records[0]?.createdAt ?? null,
-      newestAt: records.at(-1)?.createdAt ?? null
+      oldestAt: records.length ? new Date(Math.min(...timestamps)).toISOString() : null,
+      newestAt: records.length ? new Date(Math.max(...timestamps)).toISOString() : null
     };
   }
 }
