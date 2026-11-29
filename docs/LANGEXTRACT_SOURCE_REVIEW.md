@@ -8,7 +8,7 @@ Repository tree: 182 entries; recursive response was not truncated.
 
 ## Inventory coverage
 
-All 117 executable/build/test/config paths in the recursive tree were enumerated and classified:
+All 117 executable/build/test/config paths in the recursive tree were enumerated and classified. The 46 runtime paths were reviewed by subsystem, with detailed code reading focused on the core chunking, tokenization, alignment, annotation and data-contract implementations; provider, IO, visualization and repository-automation paths were additionally classified for dependencies and side effects. This is a repository-wide architecture/code-path audit, not a claim that every upstream line or every test assertion received a line-by-line review:
 
 | Area | Files | Decision |
 |---|---:|---|
@@ -33,7 +33,7 @@ The runtime package paths reviewed are:
 - Concrete model integrations: \`providers/gemini.py\`, \`providers/gemini_batch.py\`, \`providers/ollama.py\`, \`providers/openai.py\`, \`providers/openai_batch.py\`.
 - Support: \`core/debug_utils.py\`, \`visualization.py\`, compatibility shims under \`_compat/\`.
 
-The 32 upstream test files cover annotation, chunking, data conversion, extraction precedence, schema generation, format parsing, fuzzy alignment, provider retries, inference, IO, plugin discovery, prompt validation, prompting, provider routing, tokenizer behavior, batch APIs and visualization. Their cases were used to guide the CoreAI test plan; upstream test code and its provider mocks are not vendored.
+All 32 upstream test files were enumerated and grouped by subsystem: annotation, chunking, data conversion, extraction precedence, schema generation, format parsing, fuzzy alignment, provider retries, inference, IO, plugin discovery, prompt validation, prompting, provider routing, tokenizer behavior, batch APIs and visualization. Relevant test groups informed the CoreAI test plan; upstream test code and provider mocks are not vendored.
 
 ## Existing CoreAI overlap assessment
 
