@@ -39,11 +39,12 @@
       "agents": [
         {
           "id": "task_decomposer",
-          "status": "NOT_IMPLEMENTED",
+          "status": "PARTIAL",
           "components": [
+            "task-playbook-planner",
             "workflow-graph-engine"
           ],
-          "gap": "The DAG engine executes caller-defined graphs; it does not create plans."
+          "gap": "A deterministic planner now selects reviewed playbooks and validates their DAG; it does not invent free-form plans or execute them."
         },
         {
           "id": "workflow_supervisor",

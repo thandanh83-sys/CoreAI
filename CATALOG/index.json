@@ -92,6 +92,15 @@
     ],
     "diagnostics": [
       "diagnostic-runner"
+    ],
+    "planning": [
+      "task-playbook-planner",
+      "workflow-graph-engine",
+      "agent-pipeline-orchestrator"
+    ],
+    "gateway": [
+      "platform-request-validator",
+      "agent-pipeline-orchestrator"
     ]
   },
   "component_search": [
@@ -692,6 +701,29 @@
       "manifest_path": "library/reasoning_and_decision/objective_evaluator/component.json"
     },
     {
+      "id": "platform-request-validator",
+      "type": "module",
+      "name": "Multi-platform Request Contract Validator",
+      "category": "validation_and_safety",
+      "keywords": [
+        "platform gateway",
+        "request envelope",
+        "contract validation",
+        "ios",
+        "android",
+        "web",
+        "cli",
+        "automation",
+        "identity binding"
+      ],
+      "capabilities": [
+        "validate-platform-request-envelope",
+        "enforce-platform-request-size-limits",
+        "bind-request-to-authenticated-principal"
+      ],
+      "manifest_path": "library/validation_and_safety/platform_request_validator/component.json"
+    },
+    {
       "id": "prompt-linter-agent",
       "type": "agent",
       "name": "Prompt Linter Agent",
@@ -851,6 +883,27 @@
         "classify-state-bands"
       ],
       "manifest_path": "library/reasoning_and_decision/state_assessment_engine/component.json"
+    },
+    {
+      "id": "task-playbook-planner",
+      "type": "system",
+      "name": "Approved Playbook Task Planner",
+      "category": "agent_systems",
+      "keywords": [
+        "task decomposition",
+        "task planner",
+        "approved playbook",
+        "workflow planning",
+        "DAG definition",
+        "human approval"
+      ],
+      "capabilities": [
+        "select-approved-task-playbooks",
+        "validate-playbook-dependency-graphs",
+        "produce-declarative-task-plans",
+        "identify-human-approval-steps"
+      ],
+      "manifest_path": "library/agent_systems/task_playbook_planner/component.json"
     },
     {
       "id": "text-preprocessor",

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "taxonomy_basis": "Technical responsibility and reusable capability; generated from enabled component.json manifests.",
   "source_of_truth": "CATALOG/discovered-components.json",
-  "enabled_component_count": 43,
+  "enabled_component_count": 45,
   "categories": [
     {
       "id": "agent_systems",
@@ -14,6 +14,7 @@
         "local-knowledge-agent",
         "needs-driven-utility-agent",
         "network-policy-agent",
+        "task-playbook-planner",
         "workflow-graph-engine"
       ]
     },
@@ -128,6 +129,7 @@
         "dataset-integrity-validator",
         "evidence-tone-validator",
         "few-shot-alignment-validator",
+        "platform-request-validator",
         "source-span-aligner"
       ]
     }
