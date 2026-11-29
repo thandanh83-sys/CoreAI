@@ -20,7 +20,7 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
 
-Số liệu được xác nhận sau commit `0d725af397b42c9f614e43b063416d07f821a15d` và bổ sung các component platform ở commit tiếp theo.
+Số liệu trong bảng là snapshot kiểm kê trước HostAgent. Sau thay đổi ở commit `fc709c2fb953d822eba06b1d3e4675911bb6b3cc` và các commit đồng bộ catalog, số component enabled hiện tại là **48** (bao gồm HostAgent experimental); số agent manifests vẫn là **5**. Tổng tracked-file count chưa được kiểm kê lại trong lượt cập nhật này.
 
 ## 3. Source archive
 
@@ -29,7 +29,7 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 ## 4. Phân lớp hoạt động
 
 ### `agent_systems`
-`agent-pipeline-orchestrator`, `game-content-qa-agent`, `local-knowledge-agent`, `needs-driven-utility-agent`, `network-policy-agent`, `task-playbook-planner`, `work-item-dispatch-planner`, `workflow-graph-engine`
+`agent-pipeline-orchestrator`, `game-content-qa-agent`, `host-agent`, `local-knowledge-agent`, `needs-driven-utility-agent`, `network-policy-agent`, `task-playbook-planner`, `work-item-dispatch-planner`, `workflow-graph-engine`
 
 ### `data_and_model_adapters`
 `model-provider-router`
