@@ -1,0 +1,11 @@
+{
+ "schema_version":1,"id":"contemplative-question-engine","type":"module","name":"Contemplative Question Engine","version":"1.0.0","category":"conversation_systems",
+ "description":"Builds a small set of text-grounded follow-up questions from supplied structural signals and optional caller-owned prompt dimensions.",
+ "enabled":true,"entrypoint":"index.js","export":"ContemplativeQuestionEngine",
+ "capabilities":["generate-grounded-follow-up-questions","select-prompt-dimensions","limit-question-count"],
+ "keywords":["Socratic questions","contemplative prompts","follow-up questions","conversation guidance"],
+ "tags":["deterministic-templates","bounded-output","no-model-inference","caller-supplied-corpus"],
+ "dependencies":["nodejs-standard-library"],
+ "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
+ "source_paths":["sources/van_hien/js/ai/contemplative-engine.js","sources/van_hien/js/ai/identity.js","sources/van_hien/data/manifests/index.json"]
+}

@@ -1,0 +1,11 @@
+{
+ "schema_version":1,"id":"entity-extractor","type":"module","name":"Local Alias Entity Extractor","version":"1.0.0","category":"input_processing",
+ "description":"Extracts longest matching entity names and aliases from a caller-supplied local record set without depending on a global DataHub.",
+ "enabled":true,"entrypoint":"index.js","export":"EntityExtractor",
+ "capabilities":["extract-local-entities","resolve-longest-name-spans","deduplicate-entity-references"],
+ "keywords":["entity extraction","alias resolver","entity linking","local name matching","phrase matcher"],
+ "tags":["deterministic","local-only","configurable","no-model-inference"],
+ "dependencies":["local-text-search","nodejs-standard-library"],
+ "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
+ "source_paths":["sources/van_hien/js/ai/nlp/entity-extractor.js","sources/van_hien/js/network/data-hub.js"]
+}

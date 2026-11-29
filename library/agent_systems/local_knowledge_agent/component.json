@@ -1,0 +1,11 @@
+{
+ "schema_version":1,"id":"local-knowledge-agent","type":"agent","name":"Local Knowledge Retrieval Agent","version":"1.0.0","category":"agent_systems",
+ "description":"A deterministic retrieval agent that searches caller-provided records, follows caller-provided entity relations and compares explicit metadata fields.",
+ "enabled":true,"entrypoint":"index.js","export":"LocalKnowledgeAgent","agent_key":"local-knowledge",
+ "capabilities":["search-local-knowledge","find-related-entities","compare-record-metadata"],
+ "keywords":["local knowledge agent","entity retrieval","local data search","knowledge relations"],
+ "tags":["deterministic-agent","retrieval-only","no-model-inference","read-only"],
+ "dependencies":["local-text-search","knowledge-graph"],
+ "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
+ "source_paths":["sources/van_hien/js/ai/agents/knowledge.js","sources/van_hien/js/ai/agents/literature.js","sources/van_hien/js/network/data-hub.js","sources/van_hien/js/search.js"]
+}

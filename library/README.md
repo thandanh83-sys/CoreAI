@@ -1,18 +1,6 @@
 # CoreAI Library
 
-Thư viện phân loại theo nhiệm vụ kỹ thuật, hỗ trợ nhiều loại component và runtime.
-
-## Thành phần local-only đã tách từ Dungeon
-
-- `reasoning_and_decision/utility_engine/`: utility scoring, ranking, bounded metric decay và time cap.
-- `reasoning_and_decision/state_assessment_engine/`: đánh giá trạng thái từ nhiều chỉ số có trọng số và các dải ngưỡng cấu hình được.
-- `agent_systems/needs_driven_utility_agent/`: agent quyết định cục bộ theo mục tiêu/state/config.
-- `core_systems/local_agent_runtime/`: kết nối agent, persistence và lifecycle qua tick do host điều khiển.
-- `memory_systems/versioned_state_store/`: lưu state có schema version, temp write, backup recovery và migration.
-- `knowledge_systems/json_content_registry/`: nạp JSON theo thư mục, stable IDs, duplicate policy, search và defensive copies.
-- `core_systems/lifecycle_state_machine/`: state graph cho lifecycle task/agent.
-- `conversation_systems/dialogue_rule_engine/`: chọn dialogue theo flags/knowledge/context và đánh giá gate.
-- `prompt_engineering/agent_contract_builder/`: dựng message contract và kiểm tra JSON output trước khi chấp nhận.
+Thư viện phân loại theo nhiệm vụ kỹ thuật, hỗ trợ component theo manifest và nhiều runtime.
 
 ## Manifest-driven registry
 
@@ -21,35 +9,49 @@ Mỗi thành phần mới được đặt trong nhóm chức năng phù hợp v�
 - Generic registry: `core_systems/component_registry.js`
 - Agent facade: `agent_systems/registry.js`
 - Schema: `component.schema.json`
-- Mẫu: `templates/agent/` và `templates/module/`
 - Hướng dẫn: `../docs/ADDING_COMPONENTS.md`
 
-Các loại thường dùng: `agent`, `system`, `module`, `tool`, `model`, `provider`, `prompt`, `adapter`.
+Không cần sửa danh sách import/agent trung tâm để thêm component. Agent phải có `agentInfo.key`, `agentInfo.capabilities` trỏ đến method thực và manifest `agent_key` khớp key.
 
-## Nguyên tắc
+## Components adapted from van_hien
 
-- Chỉ `component.json` là hợp đồng đăng ký; không sửa danh sách import trung tâm.
-- Agent phải có `agentInfo.key`, `agentInfo.capabilities` và method tương ứng.
-- Runtime Node.js hiện chỉ thực thi JavaScript/ESM. Component Python và GDScript được phát hiện dưới dạng metadata/reference, chưa được Node registry thực thi.
-- Không tự cài dependencies; khai báo rồi review/cài riêng.
-- Không đưa API model bên thứ ba vào lõi suy luận.
-- `sources/` là bản tham khảo, không được registry quét hoặc thực thi.
-- Được phát hiện không có nghĩa là READY.
+- `input_processing/text_preprocessor/`: Vietnamese normalization, abbreviation expansion, stopword handling and optional vocabulary correction.
+- `input_processing/intent_classifier/`: configurable rule-based intent/language signal matching.
+- `input_processing/entity_extractor/`: longest local name and alias matching.
+- `knowledge_systems/local_text_search/`: exact field weighting, inverted index and TF-IDF; no embeddings.
+- `knowledge_systems/knowledge_graph/`: local entity/relation graph and bounded traversal.
+- `memory_systems/conversation_context_memory/`: ephemeral entity/intent context; no raw query/answer persistence.
+- `core_systems/request_response_bus/`: transport-injected event and correlation-ID request/response layer, complementary to Event Bus.
+- `output_processing/response_normalizer/`: plain result envelope normalization without DOM.
+- `validation_and_safety/evidence_tone_validator/`: configured literal quote/tone/specificity checks, not a general hallucination detector.
+- `validation_and_safety/dataset_integrity_validator/`: read-only index/detail consistency checks.
+- `specialized_ai/vietnamese_poetry_surface_analyzer/`: written tone-mark and line-context heuristics, not semantic or rhyme analysis.
+- `conversation_systems/contemplative_question_engine/`: bounded prompt/template question selection.
+- `agent_systems/agent_pipeline_orchestrator/`: registry-injected sequential/parallel dispatch; no hardcoded agent list.
+- `agent_systems/local_knowledge_agent/`: read-only deterministic search, graph retrieval and metadata comparison.
 
-## Lệnh
+## Existing provider-independent components
+
+- Prompt Linter Core and Agent Contract Builder.
+- Utility Decision Engine, Metric State Assessment Engine and Needs-Driven Utility Agent.
+- Local Agent Runtime, Versioned State Store, JSON Content Registry and Cached JSON Data Hub.
+- Lifecycle State Machine, Condition Engine, Objective Evaluator, Spatial Grid Memory and Dialogue Rule Engine.
+- Event Bus, Game Content Validator, Game Content QA Agent, Game Content Role Catalog and Sequence Scheduler.
+
+## Runtime and safety boundaries
+
+- Node.js currently imports local JavaScript/ESM. Python bridges must be explicitly reviewed and invoked; GDScript and browser-only modules remain reference-only unless a native runtime is deliberately added.
+- No source provider adapter is enabled in active library.
+- `sources/` is not scanned/executed by component registry.
+- LocalTextSearch uses lexical retrieval (exact fields, inverted index, TF-IDF/token overlap), not vector embeddings.
+- Intent matching, poetry surface analysis and question templates are deterministic; they are not model-based autonomous reasoning.
+- ConversationContextMemory stores only entity IDs/intent/timestamps in a bounded RAM window.
+- Discovered does not mean READY; check component tests and the latest CI result.
+
+## Commands
 
 ```bash
 npm --prefix library run catalog:build
 npm --prefix library test
 python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 ```
-
-## Components adapted from Plants-vs.-Zombies
-
-- `knowledge_systems/cached_json_data_hub/`: filename-keyed local JSON collections with per-file cache signatures.
-- `specialized_ai/game_content_validator/`: deterministic Plant/Zombie/Level data validation.
-- `agent_systems/game_content_qa_agent/`: manifest-discovered validation agent; no model inference.
-- `specialized_ai/game_content_role_catalog/`: 12 metadata-only role blueprints, not autonomous agents.
-- `memory_systems/bounded_task_memory/`: bounded task outcome metadata built on VersionedStateStore.
-- `core_systems/event_bus/`: provider-neutral publish/subscribe event hub adapted from Godot signals.
-- `tools_and_automation/sequence_scheduler/`: cancellable ordered async sequence runner adapted from WaveManager run-token logic.

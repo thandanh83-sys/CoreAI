@@ -6,7 +6,9 @@
     "DEPENDENCY_REQUIRED": "Cần runtime, dữ liệu hoặc thành phần ứng dụng gốc.",
     "EXPERIMENTAL": "Công cụ chuyên biệt/thử nghiệm; chưa được xem là module AI tổng quát.",
     "UNCLASSIFIED": "Chưa đủ bằng chứng để gán loại AI hoặc hành vi tổng quát.",
-    "READY": "Chỉ dùng sau khi test độc lập và audit hoàn tất."
+    "READY": "Chỉ dùng sau khi test độc lập và audit hoàn tất.",
+    "INTEGRATED_PROVIDER_INDEPENDENT": "Đã chuyển thành component độc lập, có manifest và bộ kiểm thử; CI là bước xác nhận cuối.",
+    "REVIEWED_SOURCE_ONLY": "Đã đọc và phân loại; giữ source-only vì phụ thuộc runtime, tác dụng phụ hoặc chưa có hợp đồng tái sử dụng an toàn."
   },
   "modules": [
     {
@@ -42,6 +44,41 @@
       "reuse_notes": "Adapts provider-neutral prompt/context packaging and draft validation. Does not call a model or execute proposed changes."
     },
     {
+      "id": "agent-pipeline-orchestrator",
+      "name": "Manifest-Driven Agent Pipeline Orchestrator",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/agent_pipeline_orchestrator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/master.js",
+        "sources/van_hien/js/ai/agents/index.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "dispatch-detected-agent-intent",
+        "run-sequential-agent-pipelines",
+        "run-independent-agent-stages",
+        "normalize-agent-stage-results"
+      ],
+      "keywords": [
+        "multi-agent pipeline",
+        "intent dispatch",
+        "specialist delegation"
+      ],
+      "dependencies": [
+        "response-normalizer",
+        "text-preprocessor",
+        "agent-registry"
+      ],
+      "reuse_notes": "Registry-injected pipeline, no hardcoded agent list; sequential/parallel stages with isolated errors."
+    },
+    {
       "id": "agent-registry",
       "name": "Agent Registry",
       "primary_category": "agent_systems",
@@ -56,7 +93,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "SUPERSEDED_BY_MANIFEST_DISCOVERY",
       "keywords": [
         "agent registry",
         "agent map",
@@ -70,7 +107,7 @@
       "dependencies": [
         "Specialized agent implementations and source manifest"
       ],
-      "reuse_notes": "Keep registry metadata, implementation exports and manifest synchronized."
+      "reuse_notes": "CoreAI đã có ComponentRegistry/AgentRegistry manifest-driven. Không sao chép registry thủ công hoặc agents-manifest của ứng dụng nguồn."
     },
     {
       "id": "ai-content-studio",
@@ -123,7 +160,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "SOURCE_ONLY_APPLICATION_FACADE",
       "keywords": [
         "AI facade",
         "entry point",
@@ -136,7 +173,7 @@
       "dependencies": [
         "Master and core modules"
       ],
-      "reuse_notes": "Inspect exported API and callers before extracting."
+      "reuse_notes": "Facade phụ thuộc cấu trúc ứng dụng Văn Đạo; không cần thêm facade riêng vào CoreAI."
     },
     {
       "id": "bounded-task-memory",
@@ -244,6 +281,71 @@
       "reuse_notes": "Extracts the shared condition checks used by portals, NPC interactions and campaign objectives. Dialogue Rule Engine and Objective Evaluator both reuse this component."
     },
     {
+      "id": "contemplative-question-engine",
+      "name": "Contemplative Question Engine",
+      "primary_category": "conversation_systems",
+      "library_path": "library/conversation_systems/contemplative_question_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/contemplative-engine.js",
+        "sources/van_hien/js/ai/identity.js",
+        "sources/van_hien/data/manifests/index.json"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "generate-grounded-follow-up-questions",
+        "select-prompt-dimensions",
+        "limit-question-count"
+      ],
+      "keywords": [
+        "Socratic questions",
+        "contemplative prompts",
+        "follow-up questions"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Template/corpus question selection from caller-supplied signals; not model-generated reasoning."
+    },
+    {
+      "id": "conversation-context-memory",
+      "name": "Conversation Context Memory",
+      "primary_category": "memory_systems",
+      "library_path": "library/memory_systems/conversation_context_memory/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/memory-engine.js",
+        "sources/van_hien/js/ai/input-ai.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "remember-conversation-entities",
+        "resolve-pronoun-context",
+        "expire-old-context"
+      ],
+      "keywords": [
+        "conversation memory",
+        "context resolution",
+        "bounded memory"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Stores entity IDs, intent and timestamp only; ephemeral and bounded, with no raw query/answer persistence."
+    },
+    {
       "id": "core-cache-text-utils",
       "name": "Core Cache and Text Utilities",
       "primary_category": "core_systems",
@@ -257,7 +359,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "PARTIALLY_REUSED",
       "keywords": [
         "core",
         "cache",
@@ -278,7 +380,40 @@
         "sources/van_hien/js/utils.js",
         "sources/van_hien/js/network/data-hub.js"
       ],
-      "reuse_notes": "Coupled to APP_DATA, STATE, lazy dictionary loading and the source DataHub."
+      "reuse_notes": "Text normalization, dictionary lookup và cache trùng/được tách sang TextPreprocessor, LocalTextSearch, CachedJsonDataHub và JsonContentRegistry; phần phụ thuộc APP_DATA/STATE bị loại."
+    },
+    {
+      "id": "dataset-integrity-validator",
+      "name": "Local Dataset Integrity Validator",
+      "primary_category": "validation_and_safety",
+      "library_path": "library/validation_and_safety/dataset_integrity_validator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/tools/validate_data.py",
+        "sources/van_hien/js/network/data-hub.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "validate-local-index-records",
+        "validate-detail-record-consistency",
+        "detect-duplicate-identifiers",
+        "report-orphan-data"
+      ],
+      "keywords": [
+        "JSON integrity",
+        "index/detail consistency",
+        "duplicate ID audit"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Read-only checks for index/detail linkage; repair plan does not write files."
     },
     {
       "id": "dialogue-management",
@@ -294,7 +429,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "PARTIALLY_ADAPTED",
       "keywords": [
         "dialogue",
         "conversation",
@@ -307,7 +442,7 @@
       "dependencies": [
         "Source AI orchestration and context objects; imports require audit"
       ],
-      "reuse_notes": "Define a framework-neutral message and turn interface."
+      "reuse_notes": "DialogueEngine gắn với master/context ứng dụng nguồn. Chỉ tách ContemplativeQuestionEngine thành bộ tạo câu hỏi theo template; chưa port toàn bộ turn manager."
     },
     {
       "id": "dialogue-rule-engine",
@@ -344,6 +479,39 @@
       "reuse_notes": "Generalizes first-meeting/repeat dialogue and portal access conditions. It chooses pre-authored lines; it does not generate dialogue."
     },
     {
+      "id": "entity-extractor",
+      "name": "Local Alias Entity Extractor",
+      "primary_category": "input_processing",
+      "library_path": "library/input_processing/entity_extractor/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/nlp/entity-extractor.js",
+        "sources/van_hien/js/network/data-hub.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "extract-local-entities",
+        "resolve-longest-name-spans",
+        "deduplicate-entity-references"
+      ],
+      "keywords": [
+        "entity extraction",
+        "alias resolver",
+        "entity linking"
+      ],
+      "dependencies": [
+        "local-text-search",
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Longest phrase/alias matching over caller-supplied records; no global DataHub."
+    },
+    {
       "id": "event-bus",
       "name": "Event Bus",
       "primary_category": "core_systems",
@@ -376,6 +544,39 @@
       ],
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
       "reuse_notes": "Generalizes the source's Godot signal hub into a host-neutral event bus."
+    },
+    {
+      "id": "evidence-tone-validator",
+      "name": "Evidence and Tone Validator",
+      "primary_category": "validation_and_safety",
+      "library_path": "library/validation_and_safety/evidence_tone_validator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/validators/insight-validator.js",
+        "sources/van_hien/js/ai/agents/goi-mo.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "validate-literal-evidence",
+        "validate-configured-tone",
+        "validate-specificity",
+        "validate-insight-batches"
+      ],
+      "keywords": [
+        "evidence validation",
+        "quote checking",
+        "tone validation"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Limited deterministic checks; cannot prove factual truth or detect every hallucination."
     },
     {
       "id": "game-content-qa-agent",
@@ -527,7 +728,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "REVIEWED_SOURCE_ONLY",
       "keywords": [
         "identity",
         "persona",
@@ -540,7 +741,7 @@
       "dependencies": [
         "Source application configuration and consumers"
       ],
-      "reuse_notes": "Treat as profile configuration, not as a reasoning model."
+      "reuse_notes": "Identity.js là cấu hình persona/tone tĩnh và phụ thuộc consumers của app; chưa phải reasoning agent và chưa cần nhân bản vào CoreAI."
     },
     {
       "id": "input-understanding",
@@ -561,7 +762,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
       "keywords": [
         "input",
         "parser",
@@ -580,7 +781,7 @@
       "dependencies": [
         "Source application utilities and data contracts; inspect imports per file"
       ],
-      "reuse_notes": "Split parsing, intent classification and entity extraction into independent interfaces."
+      "reuse_notes": "Đã tách thành TextPreprocessor, IntentClassifier và EntityExtractor; tất cả nhận cấu hình/data từ caller, không import globals nguồn."
     },
     {
       "id": "insight-validator",
@@ -596,7 +797,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
       "keywords": [
         "validator",
         "insight validation",
@@ -609,7 +810,41 @@
       "dependencies": [
         "Source result schema and domain rules"
       ],
-      "reuse_notes": "Document accepted/rejected schemas and failure semantics."
+      "reuse_notes": "Đã chuyển thành EvidenceToneValidator; kiểm tra literal quote/tone phrase/generic praise theo rule, không phải general hallucination detector."
+    },
+    {
+      "id": "intent-classifier",
+      "name": "Rule-Based Intent Classifier",
+      "primary_category": "input_processing",
+      "library_path": "library/input_processing/intent_classifier/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/input-ai.js",
+        "sources/van_hien/js/ai/nlp/intent-definitions.js",
+        "sources/van_hien/js/ai/nlp/language-signals.js",
+        "sources/van_hien/js/ai/smart-input-parser.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "classify-intents",
+        "detect-language-signals",
+        "match-special-intents"
+      ],
+      "keywords": [
+        "rule-based NLP",
+        "intent routing",
+        "language signals"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Rule matching only; scores are not probabilities and this is not ML."
     },
     {
       "id": "json-content-registry",
@@ -662,7 +897,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "DEPENDENCY_REQUIRED",
+      "status": "PARTIALLY_ADAPTED",
       "keywords": [
         "knowledge",
         "data hub",
@@ -677,7 +912,39 @@
       "dependencies": [
         "Source data assets, config and application-level data hub integration"
       ],
-      "reuse_notes": "Knowledge agent and data access layer are distinct components; keep separate interfaces when normalizing."
+      "reuse_notes": "Đã tách KnowledgeGraph, LocalTextSearch và LocalKnowledgeAgent; tái sử dụng CachedJsonDataHub/JsonContentRegistry thay cho source DataHub/cache."
+    },
+    {
+      "id": "knowledge-graph",
+      "name": "Local Knowledge Graph",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/knowledge_graph/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/network/data-hub.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "add-knowledge-edges",
+        "query-entity-neighbors",
+        "find-entity-paths",
+        "export-knowledge-graph"
+      ],
+      "keywords": [
+        "knowledge graph",
+        "entity relations",
+        "graph traversal"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Provider-free graph representation and bounded traversal; confidence metadata is not inferred."
     },
     {
       "id": "lifecycle-state-machine",
@@ -751,6 +1018,75 @@
       "reuse_notes": "Separates the coordinator, scheduler and save responsibilities from the original Godot Node. The host calls tick() explicitly; no hidden timer, cloud model or provider dependency."
     },
     {
+      "id": "local-knowledge-agent",
+      "name": "Local Knowledge Retrieval Agent",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/local_knowledge_agent/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/agents/knowledge.js",
+        "sources/van_hien/js/ai/agents/literature.js",
+        "sources/van_hien/js/network/data-hub.js",
+        "sources/van_hien/js/search.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "search-local-knowledge",
+        "find-related-entities",
+        "compare-record-metadata"
+      ],
+      "keywords": [
+        "local knowledge agent",
+        "entity retrieval",
+        "knowledge relations"
+      ],
+      "dependencies": [
+        "local-text-search",
+        "knowledge-graph"
+      ],
+      "reuse_notes": "CoreAI registry agent for deterministic read-only retrieval and metadata comparison, not model inference."
+    },
+    {
+      "id": "local-text-search",
+      "name": "Local Text Search Engine",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/local_text_search/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/search.js",
+        "sources/van_hien/js/ai/math-utils.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "index-local-records",
+        "search-exact-fields",
+        "search-inverted-index",
+        "rank-tfidf"
+      ],
+      "keywords": [
+        "inverted index",
+        "TF-IDF",
+        "local search",
+        "offline retrieval"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Exact field ranking, inverted index and TF-IDF with token-overlap fallback; not embeddings/vector search."
+    },
+    {
       "id": "master-orchestrator",
       "name": "Master AI Orchestrator",
       "primary_category": "agent_systems",
@@ -764,7 +1100,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
       "keywords": [
         "orchestrator",
         "master agent",
@@ -790,7 +1126,7 @@
         "VDSearchEngine",
         "source config and utilities"
       ],
-      "reuse_notes": "Separate application imports and public API contracts from the orchestration pattern."
+      "reuse_notes": "Đã chuyển pattern điều phối vào AgentPipelineOrchestrator dùng registry injection, tuần tự/song song, output normalization và cô lập lỗi; không hardcode danh sách agent."
     },
     {
       "id": "memory-engine",
@@ -806,7 +1142,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "INTEGRATED_BOUNDED_EPHEMERAL",
       "keywords": [
         "memory",
         "conversation history",
@@ -819,7 +1155,7 @@
       "dependencies": [
         "Master orchestrator and source application state"
       ],
-      "reuse_notes": "Inspect retention limits, persistence behavior and data schema."
+      "reuse_notes": "Đã chuyển entity-reference memory thành ConversationContextMemory chỉ lưu entity IDs/intent/timestamp trong RAM có giới hạn; bỏ lưu raw query/answer vào localStorage."
     },
     {
       "id": "needs-driven-utility-agent",
@@ -1106,7 +1442,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "PARTIALLY_ADAPTED_HEURISTIC",
       "keywords": [
         "reasoning",
         "analysis pipeline",
@@ -1120,7 +1456,40 @@
       "dependencies": [
         "Source domain data and application-specific contracts"
       ],
-      "reuse_notes": "Not evidence of a general-purpose reasoning model; split by responsibility during adaptation."
+      "reuse_notes": "Đã tách VietnamesePoetrySurfaceAnalyzer và ContemplativeQuestionEngine. Đây là heuristic/template, không phải reasoning model, không phân tích ngữ nghĩa tổng quát."
+    },
+    {
+      "id": "request-response-bus",
+      "name": "Transport-Injected Request Response Bus",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/request_response_bus/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/network/bus.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "publish-runtime-messages",
+        "subscribe-runtime-messages",
+        "send-request-response",
+        "broadcast-channel-transport"
+      ],
+      "keywords": [
+        "request response",
+        "message bus",
+        "BroadcastChannel",
+        "correlation ID"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Complements in-process EventBus with injected transport and correlation-based request/response."
     },
     {
       "id": "response-generation",
@@ -1136,7 +1505,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "INTEGRATED_OUTPUT_NORMALIZATION",
       "keywords": [
         "output",
         "response generation",
@@ -1150,7 +1519,39 @@
       "dependencies": [
         "Source application data and rendering contracts; imports require audit"
       ],
-      "reuse_notes": "Extract pure response formatting from UI-specific behavior."
+      "reuse_notes": "Đã tách ResponseNormalizer cho answer/detail/source/meta. UI renderer/DOM và innerHTML behavior được giữ source-only."
+    },
+    {
+      "id": "response-normalizer",
+      "name": "Provider-Neutral Response Normalizer",
+      "primary_category": "output_processing",
+      "library_path": "library/output_processing/response_normalizer/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/master.js",
+        "sources/van_hien/js/ai/output-ai.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "normalize-agent-response",
+        "normalize-legacy-commentary",
+        "validate-response-envelope"
+      ],
+      "keywords": [
+        "response normalization",
+        "agent output",
+        "result contract"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Normalizes result envelope only; DOM renderer deliberately excluded."
     },
     {
       "id": "runtime-data-support",
@@ -1168,7 +1569,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "DEPENDENCY_REQUIRED",
+      "status": "OVERLAP_REVIEWED",
       "keywords": [
         "runtime",
         "configuration",
@@ -1184,7 +1585,7 @@
       "dependencies": [
         "Application data assets and globals"
       ],
-      "reuse_notes": "The import does not yet contain a general model registry, LLM adapter framework or embedding implementation."
+      "reuse_notes": "DataHub/config/utils phụ thuộc APP_DATA/STATE; phần JSON store/cache đã có CachedJsonDataHub và JsonContentRegistry. Chỉ các chức năng NLP/retrieval độc lập được tách."
     },
     {
       "id": "sequence-scheduler",
@@ -1244,7 +1645,7 @@
       "source_repository": [
         "thandanh83-sys/van_hien"
       ],
-      "status": "NEEDS_ADAPTATION",
+      "status": "REVIEWED_NOT_IMPORTED_AS_AUTONOMOUS_SET",
       "keywords": [
         "specialist agent",
         "analysis",
@@ -1263,7 +1664,7 @@
       "dependencies": [
         "Agent registry and shared application context"
       ],
-      "reuse_notes": "Keep each specialist independently identifiable; verify common interface and do not merge unrelated domain skills."
+      "reuse_notes": "Đã đọc 11 agent nguồn. Chỉ tạo LocalKnowledgeAgent dạng deterministic retrieval; các agent template, random hoặc mock không được quảng bá thành AI suy luận."
     },
     {
       "id": "state-assessment-engine",
@@ -1298,6 +1699,40 @@
       ],
       "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
       "reuse_notes": "Generalizes the deterministic mood calculation in PetState.get_mood(). It is exposed by NeedsDrivenUtilityAgent and optionally included in LocalAgentRuntime snapshots when stateAssessment config is supplied; no model/provider is used."
+    },
+    {
+      "id": "text-preprocessor",
+      "name": "Configurable Text Preprocessor",
+      "primary_category": "input_processing",
+      "library_path": "library/input_processing/text_preprocessor/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/nlp-tools.js",
+        "sources/van_hien/js/ai/math-utils.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "normalize-text",
+        "expand-abbreviations",
+        "filter-stopwords",
+        "correct-known-vocabulary"
+      ],
+      "keywords": [
+        "Vietnamese NLP",
+        "normalization",
+        "abbreviations",
+        "stopwords"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Vietnamese-aware preprocessing, configurable abbreviations/stopwords and optional vocabulary correction; deterministic."
     },
     {
       "id": "unclassified-game-behaviors",
@@ -1408,6 +1843,39 @@
       ],
       "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
       "reuse_notes": "Reworks the source save/recovery strategy as an explicit local store. It is not encrypted and should not store credentials."
+    },
+    {
+      "id": "vietnamese-poetry-surface-analyzer",
+      "name": "Vietnamese Poetry Surface Analyzer",
+      "primary_category": "specialized_ai",
+      "library_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/ai/literary-engine.js",
+        "sources/van_hien/js/ai/agents/analysis.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "select-central-line",
+        "count-orthographic-tone-marks",
+        "extract-line-context",
+        "compare-written-line-endings"
+      ],
+      "keywords": [
+        "Vietnamese poetry",
+        "Bằng Trắc",
+        "prosody heuristic"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Surface heuristics only; no semantic analysis, true rhyme or general literary reasoning."
     }
   ],
   "global_notes": [

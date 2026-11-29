@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 23,
-  "enabled_count": 23,
+  "component_count": 37,
+  "enabled_count": 37,
   "components": [
     {
       "schema_version": 1,
@@ -36,6 +36,51 @@
       "manifest_path": "library/prompt_engineering/agent_contract_builder/component.json",
       "component_path": "library/prompt_engineering/agent_contract_builder",
       "entrypoint_path": "library/prompt_engineering/agent_contract_builder/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "agent-pipeline-orchestrator",
+      "type": "system",
+      "name": "Manifest-Driven Agent Pipeline Orchestrator",
+      "version": "1.0.0",
+      "category": "agent_systems",
+      "description": "Dispatches through an injected CoreAI AgentRegistry and runs caller-defined specialist stages with isolated failures and normalized outputs.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "AgentPipelineOrchestrator",
+      "capabilities": [
+        "dispatch-detected-agent-intent",
+        "run-sequential-agent-pipelines",
+        "run-independent-agent-stages",
+        "normalize-agent-stage-results"
+      ],
+      "keywords": [
+        "agent orchestrator",
+        "multi-agent pipeline",
+        "intent dispatch",
+        "specialist delegation",
+        "agent coordination"
+      ],
+      "tags": [
+        "manifest-driven",
+        "registry-injected",
+        "provider-independent",
+        "no-hardcoded-agent-list"
+      ],
+      "dependencies": [
+        "response-normalizer",
+        "text-preprocessor",
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/master.js",
+        "sources/van_hien/js/ai/agents/index.js"
+      ],
+      "manifest_path": "library/agent_systems/agent_pipeline_orchestrator/component.json",
+      "component_path": "library/agent_systems/agent_pipeline_orchestrator",
+      "entrypoint_path": "library/agent_systems/agent_pipeline_orchestrator/index.js"
     },
     {
       "schema_version": 1,
@@ -152,6 +197,133 @@
     },
     {
       "schema_version": 1,
+      "id": "contemplative-question-engine",
+      "type": "module",
+      "name": "Contemplative Question Engine",
+      "version": "1.0.0",
+      "category": "conversation_systems",
+      "description": "Builds a small set of text-grounded follow-up questions from supplied structural signals and optional caller-owned prompt dimensions.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "ContemplativeQuestionEngine",
+      "capabilities": [
+        "generate-grounded-follow-up-questions",
+        "select-prompt-dimensions",
+        "limit-question-count"
+      ],
+      "keywords": [
+        "Socratic questions",
+        "contemplative prompts",
+        "follow-up questions",
+        "conversation guidance"
+      ],
+      "tags": [
+        "deterministic-templates",
+        "bounded-output",
+        "no-model-inference",
+        "caller-supplied-corpus"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/contemplative-engine.js",
+        "sources/van_hien/js/ai/identity.js",
+        "sources/van_hien/data/manifests/index.json"
+      ],
+      "manifest_path": "library/conversation_systems/contemplative_question_engine/component.json",
+      "component_path": "library/conversation_systems/contemplative_question_engine",
+      "entrypoint_path": "library/conversation_systems/contemplative_question_engine/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "conversation-context-memory",
+      "type": "module",
+      "name": "Conversation Context Memory",
+      "version": "1.0.0",
+      "category": "memory_systems",
+      "description": "Bounded in-memory conversational reference tracking that stores entity IDs and intent metadata, not raw user messages or generated answers.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "ConversationContextMemory",
+      "capabilities": [
+        "remember-conversation-entities",
+        "resolve-pronoun-context",
+        "expire-old-context"
+      ],
+      "keywords": [
+        "conversation memory",
+        "context resolution",
+        "pronoun resolution",
+        "entity reference memory",
+        "bounded memory"
+      ],
+      "tags": [
+        "ephemeral",
+        "privacy-conscious",
+        "bounded",
+        "no-automatic-persistence"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/memory-engine.js",
+        "sources/van_hien/js/ai/input-ai.js"
+      ],
+      "manifest_path": "library/memory_systems/conversation_context_memory/component.json",
+      "component_path": "library/memory_systems/conversation_context_memory",
+      "entrypoint_path": "library/memory_systems/conversation_context_memory/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "dataset-integrity-validator",
+      "type": "module",
+      "name": "Local Dataset Integrity Validator",
+      "version": "1.0.0",
+      "category": "validation_and_safety",
+      "description": "Read-only validation of index/detail record consistency, missing fields, duplicate IDs, orphan details and unresolved detail references.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "DatasetIntegrityValidator",
+      "capabilities": [
+        "validate-local-index-records",
+        "validate-detail-record-consistency",
+        "detect-duplicate-identifiers",
+        "report-orphan-data"
+      ],
+      "keywords": [
+        "dataset validation",
+        "JSON integrity",
+        "index detail consistency",
+        "duplicate ID audit",
+        "data gatekeeper"
+      ],
+      "tags": [
+        "read-only",
+        "deterministic",
+        "no-file-writes",
+        "no-network"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/tools/validate_data.py",
+        "sources/van_hien/js/network/data-hub.js"
+      ],
+      "manifest_path": "library/validation_and_safety/dataset_integrity_validator/component.json",
+      "component_path": "library/validation_and_safety/dataset_integrity_validator",
+      "entrypoint_path": "library/validation_and_safety/dataset_integrity_validator/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "dialogue-rule-engine",
       "type": "system",
       "name": "Dialogue Rule Engine",
@@ -183,6 +355,49 @@
       "manifest_path": "library/conversation_systems/dialogue_rule_engine/component.json",
       "component_path": "library/conversation_systems/dialogue_rule_engine",
       "entrypoint_path": "library/conversation_systems/dialogue_rule_engine/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "entity-extractor",
+      "type": "module",
+      "name": "Local Alias Entity Extractor",
+      "version": "1.0.0",
+      "category": "input_processing",
+      "description": "Extracts longest matching entity names and aliases from a caller-supplied local record set without depending on a global DataHub.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "EntityExtractor",
+      "capabilities": [
+        "extract-local-entities",
+        "resolve-longest-name-spans",
+        "deduplicate-entity-references"
+      ],
+      "keywords": [
+        "entity extraction",
+        "alias resolver",
+        "entity linking",
+        "local name matching",
+        "phrase matcher"
+      ],
+      "tags": [
+        "deterministic",
+        "local-only",
+        "configurable",
+        "no-model-inference"
+      ],
+      "dependencies": [
+        "local-text-search",
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/nlp/entity-extractor.js",
+        "sources/van_hien/js/network/data-hub.js"
+      ],
+      "manifest_path": "library/input_processing/entity_extractor/component.json",
+      "component_path": "library/input_processing/entity_extractor",
+      "entrypoint_path": "library/input_processing/entity_extractor/index.js"
     },
     {
       "schema_version": 1,
@@ -219,6 +434,49 @@
       "manifest_path": "library/core_systems/event_bus/component.json",
       "component_path": "library/core_systems/event_bus",
       "entrypoint_path": "library/core_systems/event_bus/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "evidence-tone-validator",
+      "type": "module",
+      "name": "Evidence and Tone Validator",
+      "version": "1.0.0",
+      "category": "validation_and_safety",
+      "description": "Checks literal quote presence and caller-configured tone or generic-praise phrases; it does not detect all hallucinations or establish factual truth.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "EvidenceToneValidator",
+      "capabilities": [
+        "validate-literal-evidence",
+        "validate-configured-tone",
+        "validate-specificity",
+        "validate-insight-batches"
+      ],
+      "keywords": [
+        "evidence validator",
+        "quote checking",
+        "tone validation",
+        "insight validation",
+        "output safety"
+      ],
+      "tags": [
+        "deterministic",
+        "configurable",
+        "no-model-inference",
+        "limited-scope-validation"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/validators/insight-validator.js",
+        "sources/van_hien/js/ai/agents/goi-mo.js"
+      ],
+      "manifest_path": "library/validation_and_safety/evidence_tone_validator/component.json",
+      "component_path": "library/validation_and_safety/evidence_tone_validator",
+      "entrypoint_path": "library/validation_and_safety/evidence_tone_validator/index.js"
     },
     {
       "schema_version": 1,
@@ -376,6 +634,49 @@
     },
     {
       "schema_version": 1,
+      "id": "intent-classifier",
+      "type": "module",
+      "name": "Rule-Based Intent Classifier",
+      "version": "1.0.0",
+      "category": "input_processing",
+      "description": "Configurable action, relation and question-pattern matching with caller-supplied special detectors.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "IntentClassifier",
+      "capabilities": [
+        "classify-intents",
+        "detect-language-signals",
+        "match-special-intents"
+      ],
+      "keywords": [
+        "intent recognition",
+        "rule-based NLP",
+        "language signals",
+        "intent routing"
+      ],
+      "tags": [
+        "deterministic",
+        "local-only",
+        "heuristic",
+        "no-model-inference"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/input-ai.js",
+        "sources/van_hien/js/ai/nlp/intent-definitions.js",
+        "sources/van_hien/js/ai/nlp/language-signals.js",
+        "sources/van_hien/js/ai/smart-input-parser.js"
+      ],
+      "manifest_path": "library/input_processing/intent_classifier/component.json",
+      "component_path": "library/input_processing/intent_classifier",
+      "entrypoint_path": "library/input_processing/intent_classifier/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "json-content-registry",
       "type": "system",
       "name": "JSON Content Registry",
@@ -407,6 +708,47 @@
       "manifest_path": "library/knowledge_systems/json_content_registry/component.json",
       "component_path": "library/knowledge_systems/json_content_registry",
       "entrypoint_path": "library/knowledge_systems/json_content_registry/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "knowledge-graph",
+      "type": "module",
+      "name": "Local Knowledge Graph",
+      "version": "1.0.0",
+      "category": "knowledge_systems",
+      "description": "Provider-independent entity/relation graph with adjacency lookup, direction-aware traversal and bounded breadth-first path search.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "KnowledgeGraph",
+      "capabilities": [
+        "add-knowledge-edges",
+        "query-entity-neighbors",
+        "find-entity-paths",
+        "export-knowledge-graph"
+      ],
+      "keywords": [
+        "knowledge graph",
+        "entity relations",
+        "graph traversal",
+        "data hub",
+        "entity network"
+      ],
+      "tags": [
+        "deterministic",
+        "local-only",
+        "no-model-inference"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/network/data-hub.js"
+      ],
+      "manifest_path": "library/knowledge_systems/knowledge_graph/component.json",
+      "component_path": "library/knowledge_systems/knowledge_graph",
+      "entrypoint_path": "library/knowledge_systems/knowledge_graph/index.js"
     },
     {
       "schema_version": 1,
@@ -474,6 +816,95 @@
       "manifest_path": "library/core_systems/local_agent_runtime/component.json",
       "component_path": "library/core_systems/local_agent_runtime",
       "entrypoint_path": "library/core_systems/local_agent_runtime/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "local-knowledge-agent",
+      "type": "agent",
+      "name": "Local Knowledge Retrieval Agent",
+      "version": "1.0.0",
+      "category": "agent_systems",
+      "description": "A deterministic retrieval agent that searches caller-provided records, follows caller-provided entity relations and compares explicit metadata fields.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "LocalKnowledgeAgent",
+      "agent_key": "local-knowledge",
+      "capabilities": [
+        "search-local-knowledge",
+        "find-related-entities",
+        "compare-record-metadata"
+      ],
+      "keywords": [
+        "local knowledge agent",
+        "entity retrieval",
+        "local data search",
+        "knowledge relations"
+      ],
+      "tags": [
+        "deterministic-agent",
+        "retrieval-only",
+        "no-model-inference",
+        "read-only"
+      ],
+      "dependencies": [
+        "local-text-search",
+        "knowledge-graph"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/agents/knowledge.js",
+        "sources/van_hien/js/ai/agents/literature.js",
+        "sources/van_hien/js/network/data-hub.js",
+        "sources/van_hien/js/search.js"
+      ],
+      "manifest_path": "library/agent_systems/local_knowledge_agent/component.json",
+      "component_path": "library/agent_systems/local_knowledge_agent",
+      "entrypoint_path": "library/agent_systems/local_knowledge_agent/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "local-text-search",
+      "type": "module",
+      "name": "Local Text Search Engine",
+      "version": "1.0.0",
+      "category": "knowledge_systems",
+      "description": "Provider-free record search using exact field weights, an inverted index, TF-IDF and a binary token-overlap fallback; no embeddings.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "LocalTextSearch",
+      "capabilities": [
+        "index-local-records",
+        "search-exact-fields",
+        "search-inverted-index",
+        "rank-tfidf"
+      ],
+      "keywords": [
+        "local search",
+        "inverted index",
+        "TF-IDF",
+        "fuzzy retrieval",
+        "record search",
+        "offline search"
+      ],
+      "tags": [
+        "deterministic",
+        "local-only",
+        "no-embeddings",
+        "no-model-inference"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/search.js",
+        "sources/van_hien/js/ai/math-utils.js"
+      ],
+      "manifest_path": "library/knowledge_systems/local_text_search/component.json",
+      "component_path": "library/knowledge_systems/local_text_search",
+      "entrypoint_path": "library/knowledge_systems/local_text_search/index.js"
     },
     {
       "schema_version": 1,
@@ -718,6 +1149,90 @@
     },
     {
       "schema_version": 1,
+      "id": "request-response-bus",
+      "type": "system",
+      "name": "Transport-Injected Request Response Bus",
+      "version": "1.0.0",
+      "category": "core_systems",
+      "description": "Correlation-ID request/response messaging and typed subscriptions over an explicitly supplied local transport.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "RequestResponseBus",
+      "capabilities": [
+        "publish-runtime-messages",
+        "subscribe-runtime-messages",
+        "send-request-response",
+        "broadcast-channel-transport"
+      ],
+      "keywords": [
+        "request response",
+        "message bus",
+        "cross-context messaging",
+        "BroadcastChannel",
+        "correlation ID",
+        "runtime transport"
+      ],
+      "tags": [
+        "transport-injected",
+        "bounded-pending-requests",
+        "local-first",
+        "no-remote-provider"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/network/bus.js"
+      ],
+      "manifest_path": "library/core_systems/request_response_bus/component.json",
+      "component_path": "library/core_systems/request_response_bus",
+      "entrypoint_path": "library/core_systems/request_response_bus/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "response-normalizer",
+      "type": "module",
+      "name": "Provider-Neutral Response Normalizer",
+      "version": "1.0.0",
+      "category": "output_processing",
+      "description": "Normalizes agent outputs into a stable answer/detail/source/meta envelope without rendering HTML or assuming model output.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "ResponseNormalizer",
+      "capabilities": [
+        "normalize-agent-response",
+        "normalize-legacy-commentary",
+        "validate-response-envelope"
+      ],
+      "keywords": [
+        "response normalization",
+        "agent output",
+        "result contract",
+        "output adapter"
+      ],
+      "tags": [
+        "pure-function",
+        "provider-independent",
+        "no-dom",
+        "no-html-rendering"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/master.js",
+        "sources/van_hien/js/ai/output-ai.js"
+      ],
+      "manifest_path": "library/output_processing/response_normalizer/component.json",
+      "component_path": "library/output_processing/response_normalizer",
+      "entrypoint_path": "library/output_processing/response_normalizer/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "sequence-scheduler",
       "type": "system",
       "name": "Sequence Scheduler",
@@ -790,6 +1305,50 @@
     },
     {
       "schema_version": 1,
+      "id": "text-preprocessor",
+      "type": "module",
+      "name": "Configurable Text Preprocessor",
+      "version": "1.0.0",
+      "category": "input_processing",
+      "description": "Local Vietnamese-aware normalization, abbreviation expansion, stopword filtering and optional vocabulary correction.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "TextPreprocessor",
+      "capabilities": [
+        "normalize-text",
+        "expand-abbreviations",
+        "filter-stopwords",
+        "correct-known-vocabulary"
+      ],
+      "keywords": [
+        "Vietnamese NLP",
+        "text normalization",
+        "teencode",
+        "abbreviations",
+        "stopwords",
+        "fuzzy correction"
+      ],
+      "tags": [
+        "deterministic",
+        "local-only",
+        "configurable",
+        "no-model-inference"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/nlp-tools.js",
+        "sources/van_hien/js/ai/math-utils.js"
+      ],
+      "manifest_path": "library/input_processing/text_preprocessor/component.json",
+      "component_path": "library/input_processing/text_preprocessor",
+      "entrypoint_path": "library/input_processing/text_preprocessor/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "utility-engine",
       "type": "system",
       "name": "Utility Decision Engine",
@@ -855,6 +1414,50 @@
       "manifest_path": "library/memory_systems/versioned_state_store/component.json",
       "component_path": "library/memory_systems/versioned_state_store",
       "entrypoint_path": "library/memory_systems/versioned_state_store/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "vietnamese-poetry-surface-analyzer",
+      "type": "module",
+      "name": "Vietnamese Poetry Surface Analyzer",
+      "version": "1.0.0",
+      "category": "specialized_ai",
+      "description": "Extracts line context and orthographic thanh Bằng/Trắc counts from Vietnamese text using transparent heuristics; not a meter, rhyme or semantic reasoning model.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "VietnamesePoetrySurfaceAnalyzer",
+      "capabilities": [
+        "select-central-line",
+        "count-orthographic-tone-marks",
+        "extract-line-context",
+        "compare-written-line-endings"
+      ],
+      "keywords": [
+        "Vietnamese poetry",
+        "prosody signals",
+        "Bằng Trắc",
+        "line context",
+        "poetry surface analysis"
+      ],
+      "tags": [
+        "deterministic",
+        "heuristic",
+        "domain-specific",
+        "no-model-inference",
+        "limitations-explicit"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "source_paths": [
+        "sources/van_hien/js/ai/literary-engine.js",
+        "sources/van_hien/js/ai/agents/analysis.js"
+      ],
+      "manifest_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/component.json",
+      "component_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer",
+      "entrypoint_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/index.js"
     }
   ]
 }

@@ -5,7 +5,10 @@
     "branch": "main",
     "source_path": "sources/van_hien/",
     "license": "Không thấy trường license trong metadata GitHub; cần xác minh",
-    "status": "IMPORTED_PARTIAL"
+    "status": "IMPORTED_PARTIAL_REVIEWED",
+    "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+    "review_doc": "docs/VAN_HIEN_SOURCE_REVIEW.md",
+    "inventory": "317 Git tree entries, 299 blobs, non-truncated; 43 selected text/code/workflow/PWA source files preserved. Binary assets and full author/work corpus excluded."
   },
   {
     "id": "Prompt",

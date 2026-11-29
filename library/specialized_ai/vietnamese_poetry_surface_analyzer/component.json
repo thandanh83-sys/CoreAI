@@ -1,0 +1,11 @@
+{
+ "schema_version":1,"id":"vietnamese-poetry-surface-analyzer","type":"module","name":"Vietnamese Poetry Surface Analyzer","version":"1.0.0","category":"specialized_ai",
+ "description":"Extracts line context and orthographic thanh Bằng/Trắc counts from Vietnamese text using transparent heuristics; not a meter, rhyme or semantic reasoning model.",
+ "enabled":true,"entrypoint":"index.js","export":"VietnamesePoetrySurfaceAnalyzer",
+ "capabilities":["select-central-line","count-orthographic-tone-marks","extract-line-context","compare-written-line-endings"],
+ "keywords":["Vietnamese poetry","prosody signals","Bằng Trắc","line context","poetry surface analysis"],
+ "tags":["deterministic","heuristic","domain-specific","no-model-inference","limitations-explicit"],
+ "dependencies":["nodejs-standard-library"],
+ "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
+ "source_paths":["sources/van_hien/js/ai/literary-engine.js","sources/van_hien/js/ai/agents/analysis.js"]
+}

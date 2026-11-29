@@ -1,0 +1,10 @@
+{
+  "schema_version":1,"id":"text-preprocessor","type":"module","name":"Configurable Text Preprocessor","version":"1.0.0","category":"input_processing",
+  "description":"Local Vietnamese-aware normalization, abbreviation expansion, stopword filtering and optional vocabulary correction.",
+  "enabled":true,"entrypoint":"index.js","export":"TextPreprocessor",
+  "capabilities":["normalize-text","expand-abbreviations","filter-stopwords","correct-known-vocabulary"],
+  "keywords":["Vietnamese NLP","text normalization","teencode","abbreviations","stopwords","fuzzy correction"],
+  "tags":["deterministic","local-only","configurable","no-model-inference"],"dependencies":["nodejs-standard-library"],
+  "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
+  "source_paths":["sources/van_hien/js/ai/nlp-tools.js","sources/van_hien/js/ai/math-utils.js"]
+}

@@ -295,6 +295,26 @@
       "manifest_path": "library/prompt_engineering/agent_contract_builder/component.json"
     },
     {
+      "id": "agent-pipeline-orchestrator",
+      "type": "system",
+      "name": "Manifest-Driven Agent Pipeline Orchestrator",
+      "category": "agent_systems",
+      "keywords": [
+        "agent orchestrator",
+        "multi-agent pipeline",
+        "intent dispatch",
+        "specialist delegation",
+        "agent coordination"
+      ],
+      "capabilities": [
+        "dispatch-detected-agent-intent",
+        "run-sequential-agent-pipelines",
+        "run-independent-agent-stages",
+        "normalize-agent-stage-results"
+      ],
+      "manifest_path": "library/agent_systems/agent_pipeline_orchestrator/component.json"
+    },
+    {
       "id": "bounded-task-memory",
       "type": "system",
       "name": "Bounded Task Memory",
@@ -357,6 +377,63 @@
       "manifest_path": "library/core_systems/condition_engine/component.json"
     },
     {
+      "id": "contemplative-question-engine",
+      "type": "module",
+      "name": "Contemplative Question Engine",
+      "category": "conversation_systems",
+      "keywords": [
+        "Socratic questions",
+        "contemplative prompts",
+        "follow-up questions",
+        "conversation guidance"
+      ],
+      "capabilities": [
+        "generate-grounded-follow-up-questions",
+        "select-prompt-dimensions",
+        "limit-question-count"
+      ],
+      "manifest_path": "library/conversation_systems/contemplative_question_engine/component.json"
+    },
+    {
+      "id": "conversation-context-memory",
+      "type": "module",
+      "name": "Conversation Context Memory",
+      "category": "memory_systems",
+      "keywords": [
+        "conversation memory",
+        "context resolution",
+        "pronoun resolution",
+        "entity reference memory",
+        "bounded memory"
+      ],
+      "capabilities": [
+        "remember-conversation-entities",
+        "resolve-pronoun-context",
+        "expire-old-context"
+      ],
+      "manifest_path": "library/memory_systems/conversation_context_memory/component.json"
+    },
+    {
+      "id": "dataset-integrity-validator",
+      "type": "module",
+      "name": "Local Dataset Integrity Validator",
+      "category": "validation_and_safety",
+      "keywords": [
+        "dataset validation",
+        "JSON integrity",
+        "index detail consistency",
+        "duplicate ID audit",
+        "data gatekeeper"
+      ],
+      "capabilities": [
+        "validate-local-index-records",
+        "validate-detail-record-consistency",
+        "detect-duplicate-identifiers",
+        "report-orphan-data"
+      ],
+      "manifest_path": "library/validation_and_safety/dataset_integrity_validator/component.json"
+    },
+    {
       "id": "dialogue-rule-engine",
       "type": "system",
       "name": "Dialogue Rule Engine",
@@ -377,6 +454,25 @@
       "manifest_path": "library/conversation_systems/dialogue_rule_engine/component.json"
     },
     {
+      "id": "entity-extractor",
+      "type": "module",
+      "name": "Local Alias Entity Extractor",
+      "category": "input_processing",
+      "keywords": [
+        "entity extraction",
+        "alias resolver",
+        "entity linking",
+        "local name matching",
+        "phrase matcher"
+      ],
+      "capabilities": [
+        "extract-local-entities",
+        "resolve-longest-name-spans",
+        "deduplicate-entity-references"
+      ],
+      "manifest_path": "library/input_processing/entity_extractor/component.json"
+    },
+    {
       "id": "event-bus",
       "type": "system",
       "name": "Event Bus",
@@ -395,6 +491,26 @@
         "unsubscribe-listeners"
       ],
       "manifest_path": "library/core_systems/event_bus/component.json"
+    },
+    {
+      "id": "evidence-tone-validator",
+      "type": "module",
+      "name": "Evidence and Tone Validator",
+      "category": "validation_and_safety",
+      "keywords": [
+        "evidence validator",
+        "quote checking",
+        "tone validation",
+        "insight validation",
+        "output safety"
+      ],
+      "capabilities": [
+        "validate-literal-evidence",
+        "validate-configured-tone",
+        "validate-specificity",
+        "validate-insight-batches"
+      ],
+      "manifest_path": "library/validation_and_safety/evidence_tone_validator/component.json"
     },
     {
       "id": "game-content-qa-agent",
@@ -477,6 +593,24 @@
       "manifest_path": "library/memory_systems/grid_memory/component.json"
     },
     {
+      "id": "intent-classifier",
+      "type": "module",
+      "name": "Rule-Based Intent Classifier",
+      "category": "input_processing",
+      "keywords": [
+        "intent recognition",
+        "rule-based NLP",
+        "language signals",
+        "intent routing"
+      ],
+      "capabilities": [
+        "classify-intents",
+        "detect-language-signals",
+        "match-special-intents"
+      ],
+      "manifest_path": "library/input_processing/intent_classifier/component.json"
+    },
+    {
       "id": "json-content-registry",
       "type": "system",
       "name": "JSON Content Registry",
@@ -496,6 +630,26 @@
         "content-search"
       ],
       "manifest_path": "library/knowledge_systems/json_content_registry/component.json"
+    },
+    {
+      "id": "knowledge-graph",
+      "type": "module",
+      "name": "Local Knowledge Graph",
+      "category": "knowledge_systems",
+      "keywords": [
+        "knowledge graph",
+        "entity relations",
+        "graph traversal",
+        "data hub",
+        "entity network"
+      ],
+      "capabilities": [
+        "add-knowledge-edges",
+        "query-entity-neighbors",
+        "find-entity-paths",
+        "export-knowledge-graph"
+      ],
+      "manifest_path": "library/knowledge_systems/knowledge_graph/component.json"
     },
     {
       "id": "lifecycle-state-machine",
@@ -535,6 +689,45 @@
         "caller-driven-agent-ticks"
       ],
       "manifest_path": "library/core_systems/local_agent_runtime/component.json"
+    },
+    {
+      "id": "local-knowledge-agent",
+      "type": "agent",
+      "name": "Local Knowledge Retrieval Agent",
+      "category": "agent_systems",
+      "keywords": [
+        "local knowledge agent",
+        "entity retrieval",
+        "local data search",
+        "knowledge relations"
+      ],
+      "capabilities": [
+        "search-local-knowledge",
+        "find-related-entities",
+        "compare-record-metadata"
+      ],
+      "manifest_path": "library/agent_systems/local_knowledge_agent/component.json"
+    },
+    {
+      "id": "local-text-search",
+      "type": "module",
+      "name": "Local Text Search Engine",
+      "category": "knowledge_systems",
+      "keywords": [
+        "local search",
+        "inverted index",
+        "TF-IDF",
+        "fuzzy retrieval",
+        "record search",
+        "offline search"
+      ],
+      "capabilities": [
+        "index-local-records",
+        "search-exact-fields",
+        "search-inverted-index",
+        "rank-tfidf"
+      ],
+      "manifest_path": "library/knowledge_systems/local_text_search/component.json"
     },
     {
       "id": "needs-driven-utility-agent",
@@ -662,6 +855,45 @@
       "manifest_path": "library/core_systems/python_runtime_adapter/component.json"
     },
     {
+      "id": "request-response-bus",
+      "type": "system",
+      "name": "Transport-Injected Request Response Bus",
+      "category": "core_systems",
+      "keywords": [
+        "request response",
+        "message bus",
+        "cross-context messaging",
+        "BroadcastChannel",
+        "correlation ID",
+        "runtime transport"
+      ],
+      "capabilities": [
+        "publish-runtime-messages",
+        "subscribe-runtime-messages",
+        "send-request-response",
+        "broadcast-channel-transport"
+      ],
+      "manifest_path": "library/core_systems/request_response_bus/component.json"
+    },
+    {
+      "id": "response-normalizer",
+      "type": "module",
+      "name": "Provider-Neutral Response Normalizer",
+      "category": "output_processing",
+      "keywords": [
+        "response normalization",
+        "agent output",
+        "result contract",
+        "output adapter"
+      ],
+      "capabilities": [
+        "normalize-agent-response",
+        "normalize-legacy-commentary",
+        "validate-response-envelope"
+      ],
+      "manifest_path": "library/output_processing/response_normalizer/component.json"
+    },
+    {
       "id": "sequence-scheduler",
       "type": "system",
       "name": "Sequence Scheduler",
@@ -700,6 +932,27 @@
         "classify-state-bands"
       ],
       "manifest_path": "library/reasoning_and_decision/state_assessment_engine/component.json"
+    },
+    {
+      "id": "text-preprocessor",
+      "type": "module",
+      "name": "Configurable Text Preprocessor",
+      "category": "input_processing",
+      "keywords": [
+        "Vietnamese NLP",
+        "text normalization",
+        "teencode",
+        "abbreviations",
+        "stopwords",
+        "fuzzy correction"
+      ],
+      "capabilities": [
+        "normalize-text",
+        "expand-abbreviations",
+        "filter-stopwords",
+        "correct-known-vocabulary"
+      ],
+      "manifest_path": "library/input_processing/text_preprocessor/component.json"
     },
     {
       "id": "utility-engine",
@@ -742,6 +995,26 @@
         "schema-migration"
       ],
       "manifest_path": "library/memory_systems/versioned_state_store/component.json"
+    },
+    {
+      "id": "vietnamese-poetry-surface-analyzer",
+      "type": "module",
+      "name": "Vietnamese Poetry Surface Analyzer",
+      "category": "specialized_ai",
+      "keywords": [
+        "Vietnamese poetry",
+        "prosody signals",
+        "Bằng Trắc",
+        "line context",
+        "poetry surface analysis"
+      ],
+      "capabilities": [
+        "select-central-line",
+        "count-orthographic-tone-marks",
+        "extract-line-context",
+        "compare-written-line-endings"
+      ],
+      "manifest_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/component.json"
     }
   ]
 }

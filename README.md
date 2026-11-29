@@ -10,24 +10,32 @@ Kho thành phần AI được tổ chức theo **chức năng kỹ thuật**, kh
 - `CATALOG/`: danh mục module, agent, profile và tìm kiếm.
 - `docs/`: kiến trúc, mở rộng và kiểm định.
 
-## Thành phần cốt lõi hiện có
+## Thành phần đã tích hợp
 
-| Thành phần | Vị trí | Trách nhiệm |
+| Nhóm | Thành phần | Trách nhiệm |
 |---|---|---|
-| Prompt Linter Core | `library/prompt_engineering/prompt_linter/` | Phân loại prompt, rubric, error taxonomy, validation, scoring |
-| Agent Contract Builder | `library/prompt_engineering/agent_contract_builder/` | Đóng gói brief/context không tin cậy và kiểm tra JSON output |
-| Utility Decision Engine | `library/reasoning_and_decision/utility_engine/` | Utility scoring, xếp hạng mục tiêu, metric dynamics |
-| Metric State Assessment Engine | `library/reasoning_and_decision/state_assessment_engine/` | Chuẩn hóa chỉ số, tính điểm tổng hợp và phân loại trạng thái theo ngưỡng |
-| Needs-Driven Utility Agent | `library/agent_systems/needs_driven_utility_agent/` | Agent quyết định cục bộ theo state/config |
-| Local Agent Runtime | `library/core_systems/local_agent_runtime/` | Kết nối agent, state store và lifecycle theo tick do host điều khiển |
-| Versioned State Store | `library/memory_systems/versioned_state_store/` | Lưu trạng thái có phiên bản, backup và migration |
-| JSON Content Registry | `library/knowledge_systems/json_content_registry/` | Nạp, lập chỉ mục và tìm kiếm dữ liệu JSON cục bộ |
-| Lifecycle State Machine | `library/core_systems/lifecycle_state_machine/` | Quản lý vòng đời task/agent qua transition hợp lệ |
-| Condition Evaluation Engine | `library/core_systems/condition_engine/` | Đánh giá điều kiện flags, knowledge và giá trị context; giải thích điều kiện chưa đạt |
-| Objective Evaluation Engine | `library/reasoning_and_decision/objective_evaluator/` | Đánh giá mục tiêu bắt buộc/tùy chọn, tiến độ và resolver theo miền |
-| Spatial Grid Memory | `library/memory_systems/grid_memory/` | Ghi nhớ ô đã khám phá theo từng bản đồ, kiểm tra snapshot cục bộ |
-| Dialogue Rule Engine | `library/conversation_systems/dialogue_rule_engine/` | Chọn hội thoại và dùng Condition Engine để kiểm tra điều kiện |
-| Network Policy Agent | `library/agent_systems/network_policy_agent/` | Phân tích cấu hình mạng ở chế độ chỉ đọc |
+| Input | Text Preprocessor | Chuẩn hóa văn bản tiếng Việt, viết tắt, stopwords và từ vựng cấu hình |
+| Input | Intent Classifier | Nhận diện intent theo luật có thể cấu hình; không phải ML |
+| Input | Entity Extractor | Dò tên/alias trong tập dữ liệu caller cung cấp |
+| Knowledge | Local Text Search | Exact-field ranking, inverted index, TF-IDF; không phải vector search |
+| Knowledge | Knowledge Graph | Quan hệ thực thể và tìm đường đi có giới hạn |
+| Memory | Conversation Context Memory | Nhớ ID thực thể/intent tạm thời, có giới hạn; không lưu raw conversation |
+| Core | Request Response Bus | Giao tiếp event và request/response qua transport được inject |
+| Output | Response Normalizer | Chuẩn hóa cấu trúc kết quả, không phụ thuộc DOM |
+| Validation | Evidence Tone Validator | Kiểm tra trích dẫn nguyên văn và quy tắc tone cấu hình |
+| Validation | Dataset Integrity Validator | Kiểm tra index/detail, ID thiếu/trùng/mồ côi ở chế độ chỉ đọc |
+| Conversation | Contemplative Question Engine | Chọn câu hỏi gợi mở theo template/corpus và tín hiệu cấu trúc |
+| Specialized | Vietnamese Poetry Surface Analyzer | Thống kê dấu thanh và ngữ cảnh dòng thơ bằng heuristic |
+| Agent | Agent Pipeline Orchestrator | Điều phối registry-injected theo pipeline tuần tự/song song |
+| Agent | Local Knowledge Agent | Agent truy xuất tri thức cục bộ, đọc dữ liệu và so sánh metadata |
+
+## Thành phần nền hiện có
+
+- Prompt Linter Core và Agent Contract Builder.
+- Utility Decision Engine, Metric State Assessment Engine và Needs-Driven Utility Agent.
+- Local Agent Runtime, Versioned State Store, JSON Content Registry và Cached JSON Data Hub.
+- Lifecycle State Machine, Condition Evaluation Engine, Objective Evaluator, Spatial Grid Memory và Dialogue Rule Engine.
+- Event Bus, Game Content Validator/QA Agent, Game Content Role Catalog và Sequence Scheduler.
 
 ## Thêm thành phần mới
 
@@ -44,17 +52,19 @@ python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 - Không dùng Groq, OpenAI, DeepSeek, Gemini hoặc API model bên ngoài làm lõi suy luận.
 - Không nhập provider adapter từ source snapshots vào runtime.
 - Registry chỉ quét `library/`; snapshot trong `sources/` không được import hoặc thực thi tự động.
-- Runtime Node.js hiện chỉ thực thi JavaScript/ESM. Component Python được catalog dưới dạng metadata cho đến khi có Python runtime adapter.
+- Runtime Node.js hiện chỉ thực thi JavaScript/ESM. Component Python được catalog metadata-only đến khi có bridge phù hợp.
 - Không coi component được phát hiện là component đã kiểm định.
+- Không gọi TF-IDF, rule matching, template selection hay heuristics là mô hình suy luận.
 
-## Nguồn Dungeon
+## Nguồn đã nghiên cứu
 
-[docs/DUNGEON_SOURCE_REVIEW.md](docs/DUNGEON_SOURCE_REVIEW.md) ghi kiểm kê cây nguồn, các hệ thống đã tách, phần giữ nguyên làm nguồn tham khảo và phần không đưa vào AI library.
+- [van_hien — source review](docs/VAN_HIEN_SOURCE_REVIEW.md): 11 specialist modules được phân loại theo hành vi thực tế; 14 component độc lập được tách/tích hợp.
+- [Plants-vs.-Zombies — source review](docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md): provider-free content QA, role metadata, event bus và sequence scheduler.
+- [Dungeon — source review](docs/DUNGEON_SOURCE_REVIEW.md): state/utility systems, local runtime và dialogue rules.
+- [Import status](docs/IMPORT_STATUS.md): số lượng source snapshots và phạm vi còn thiếu.
 
 ## Plants-vs.-Zombies source extraction
 
-The source AI Content Studio was split into provider-independent pieces: Cached JSON Data Hub, Game Content Validator, Game Content QA Agent, bounded task metadata memory and a metadata-only catalog of its 12 specialist roles. These roles are not represented as 12 autonomous agents. The original OpenAI-compatible provider adapter and model-based generation/review are excluded from active CoreAI.
+The source AI Content Studio was split into provider-independent pieces: Cached JSON Data Hub, Game Content Validator, Game Content QA Agent, Bounded Task Memory and a metadata-only catalog of its 12 specialist roles. Those roles are not autonomous agents. The original OpenAI-compatible provider adapter and model-based generation/review remain excluded from active CoreAI.
 
-The source's Godot event hub and wave-run cancellation pattern were generalized into [Event Bus](library/core_systems/event_bus/) and [Sequence Scheduler](library/tools_and_automation/sequence_scheduler/). Gameplay-specific Godot code remains source-only.
-
-See [the detailed source review](docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md) for the audit of the source subsystems and deferred candidates.
+The source's Godot event hub and wave-run cancellation pattern were generalized into Event Bus and Sequence Scheduler. Gameplay-specific Godot code remains source-only.

@@ -1,8 +1,8 @@
 [
   {
     "module": "van_hien/js/ai/*",
-    "status": "NOT_AUDITED",
-    "required": "Chưa xác định; cần đọc imports, global APIs và callers"
+    "status": "REVIEWED_PARTIALLY_ADAPTED",
+    "required": "Audited principal AI/NLP/agent code at source commit 20773fd140206d99466d43082165cb46a99cd0f6; extracted provider-independent components and classified source specialist roles. No model inference is included."
   },
   {
     "module": "Prompt/*",
@@ -73,5 +73,50 @@
     "module": "sources/Plants-vs.-Zombies/behaviors/* + scenes/Main.gd",
     "status": "SOURCE_ONLY",
     "required": "Godot gameplay entities, combat rules, scene composition and UI are engine/domain-specific, not general AI agents."
+  },
+  {
+    "module": "van_hien/js/search.js",
+    "status": "ADAPTED_PROVIDER_INDEPENDENT",
+    "required": "LocalTextSearch extracts exact-field ranking, inverted index, TF-IDF and token-overlap fallback; no vector embeddings."
+  },
+  {
+    "module": "van_hien/js/network/data-hub.js",
+    "status": "PARTIALLY_ADAPTED_OVERLAP_REUSED",
+    "required": "Graph edges extracted as KnowledgeGraph; JSON storage/cache reuses CachedJsonDataHub and JsonContentRegistry."
+  },
+  {
+    "module": "van_hien/js/network/bus.js",
+    "status": "ADAPTED_PROVIDER_INDEPENDENT",
+    "required": "RequestResponseBus uses injected transport and correlation IDs; existing EventBus remains in-process pub/sub."
+  },
+  {
+    "module": "van_hien/js/network/dictionary-db.js",
+    "status": "SOURCE_ONLY_BROWSER_RUNTIME",
+    "required": "Depends on IndexedDB; preserved in source snapshot, no browser persistence adapter added to Node CoreAI."
+  },
+  {
+    "module": "van_hien/sw.js + js/offline.js",
+    "status": "SOURCE_ONLY_PWA_RUNTIME",
+    "required": "Service Worker/cache strategy is PWA/browser infrastructure, not an AI runtime component."
+  },
+  {
+    "module": "van_hien/tools/validate_data.py",
+    "status": "ADAPTED_PROVIDER_INDEPENDENT",
+    "required": "Read-only integrity checks extracted as DatasetIntegrityValidator for caller-supplied record arrays."
+  },
+  {
+    "module": "van_hien/tools/normalize_all.py",
+    "status": "SOURCE_ONLY_WRITE_CAPABLE",
+    "required": "Modifies and writes JSON files; bulk write behavior not integrated into active CoreAI."
+  },
+  {
+    "module": "van_hien/tools/enrich_metadata.py",
+    "status": "REVIEWED_HEURISTIC_SOURCE_ONLY",
+    "required": "Keyword-based metadata enrichment; inferred mood/genre tags are not treated as verified facts."
+  },
+  {
+    "module": "van_hien/tools/update_manifests.py",
+    "status": "SUPERSEDED_SOURCE_SPECIFIC",
+    "required": "Writes source-specific static asset and agent manifests; CoreAI uses component.json discovery and its own catalog builder."
   }
 ]
