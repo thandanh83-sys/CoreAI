@@ -434,6 +434,27 @@
       "manifest_path": "library/validation_and_safety/dataset_integrity_validator/component.json"
     },
     {
+      "id": "diagnostic-runner",
+      "type": "system",
+      "name": "Composable Diagnostic Runner",
+      "category": "core_systems",
+      "keywords": [
+        "diagnostic runner",
+        "health checks",
+        "system audit",
+        "structured diagnostics",
+        "check registry",
+        "runtime health"
+      ],
+      "capabilities": [
+        "register-diagnostic-checks",
+        "run-diagnostic-suite",
+        "report-check-status",
+        "cancel-diagnostic-run"
+      ],
+      "manifest_path": "library/core_systems/diagnostic_runner/component.json"
+    },
+    {
       "id": "dialogue-rule-engine",
       "type": "system",
       "name": "Dialogue Rule Engine",
