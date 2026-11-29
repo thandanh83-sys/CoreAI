@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-29",
+  "purpose": "Source provenance index only; this file is not a full source mirror or a runtime import manifest.",
+  "summary": {
+    "repository_count": 5,
+    "metadata_indexed_count": 5,
+    "full_recursive_tree_indexes_created": 0,
+    "source_payloads_copied": 0,
+    "active_runtime_imports": 0
+  },
+  "repositories": [
+    {
+      "id": "awesome-google-dorks",
+      "repository": "Tobee1406/Awesome-Google-Dorks",
+      "branch": "main",
+      "source_commit": "54d3e4295e10535863f04a31601bc070c4ef7666",
+      "last_commit_at": "2024-07-01T15:19:22Z",
+      "license": "AGPL-3.0 (LICENSE checked)",
+      "repository_size_kib": null,
+      "status": "REFERENCE_INDEXED_NOT_MIRRORED",
+      "function": "Google search operators and public-index search reference; contains dork examples for documents, devices, directories and login surfaces.",
+      "scope_note": "Metadata/reference only in CoreAI; query payloads are not copied into the active runtime. Use only for authorized, privacy-respecting defensive review.",
+      "source_url": "https://github.com/Tobee1406/Awesome-Google-Dorks",
+      "source_commit_url": "https://github.com/Tobee1406/Awesome-Google-Dorks/commit/54d3e4295e10535863f04a31601bc070c4ef7666",
+      "tree_inventory_status": "NOT_GENERATED_IN_THIS_PASS"
+    },
+    {
+      "id": "secops-google-dork-collection",
+      "repository": "frknaykc/SecOps-Google-Dork-Collection",
+      "branch": "main",
+      "source_commit": "50424f7174909c3ee609b78c25e99e137b56cf01",
+      "last_commit_at": "2026-11-26T16:59:23Z",
+      "license": "0BSD (LICENSE checked)",
+      "repository_size_kib": null,
+      "status": "REFERENCE_INDEXED_NOT_MIRRORED",
+      "function": "Categorized Google search-query reference for defensive exposure review, threat hunting, cloud/DevOps/API inventory and OSINT.",
+      "scope_note": "README reports both 16,233 and 16,242 unique queries; count requires upstream reconciliation. Query payloads are not copied into CoreAI; search matches are leads, not confirmed exposures.",
+      "source_url": "https://github.com/frknaykc/SecOps-Google-Dork-Collection",
+      "source_commit_url": "https://github.com/frknaykc/SecOps-Google-Dork-Collection/commit/50424f7174909c3ee609b78c25e99e137b56cf01",
+      "tree_inventory_status": "NOT_GENERATED_IN_THIS_PASS"
+    },
+    {
+      "id": "google-osint-guide",
+      "repository": "Nervi0z/Google-OSINT",
+      "branch": "main",
+      "source_commit": "73547505d745761430fe82d6742473e0b3a9d98b",
+      "last_commit_at": "2026-03-15T18:19:46Z",
+      "license": "MIT (LICENSE checked)",
+      "repository_size_kib": null,
+      "status": "REFERENCE_INDEXED_NOT_MIRRORED",
+      "function": "Google ecosystem OSINT guide covering search operators, image search, geospatial research, Scholar, Patents, Trends and Alerts.",
+      "scope_note": "Reference only; any person-related research requires a legitimate purpose, minimization and respect for privacy. No targeting workflow is integrated into CoreAI.",
+      "source_url": "https://github.com/Nervi0z/Google-OSINT",
+      "source_commit_url": "https://github.com/Nervi0z/Google-OSINT/commit/73547505d745761430fe82d6742473e0b3a9d98b",
+      "tree_inventory_status": "NOT_GENERATED_IN_THIS_PASS"
+    },
+    {
+      "id": "google-research",
+      "repository": "google-research/google-research",
+      "branch": "master",
+      "source_commit": "215d34f3e54ac2151a866002fdbe6243a6a04631",
+      "last_commit_at": "2026-11-27T16:02:20Z",
+      "license": "Apache-2.0 for source files; CC-BY-4.0 for datasets as stated by upstream README",
+      "repository_size_kib": 1218569,
+      "status": "REFERENCE_INDEXED_NOT_MIRRORED",
+      "function": "Broad Google Research code and dataset collection across machine learning and AI research.",
+      "scope_note": "Upstream repository size is 1,218,569 KiB (~1.16 GiB). No full mirror or complete recursive tree inventory was created in this pass; select individual projects only after per-project license, dependency, dataset and security review.",
+      "source_url": "https://github.com/google-research/google-research",
+      "source_commit_url": "https://github.com/google-research/google-research/commit/215d34f3e54ac2151a866002fdbe6243a6a04631",
+      "tree_inventory_status": "NOT_GENERATED_IN_THIS_PASS"
+    },
+    {
+      "id": "safaribooks-downloader",
+      "repository": "lorenzodifuccia/safaribooks",
+      "branch": "main",
+      "source_commit": "01f4a4e5645c8634f2bfb921b17e818dcad1415b",
+      "last_commit_at": "2025-09-12T21:32:39Z",
+      "license": "No LICENSE file found at inspected path; redistribution rights unverified",
+      "repository_size_kib": null,
+      "status": "REFERENCE_ONLY_NOT_IMPORTED",
+      "function": "Legacy utility described upstream as downloading O'Reilly/Safari Books Online titles and generating EPUB files.",
+      "scope_note": "Not copied or added as a submodule: upstream README describes SSO-cookie-based access and the project is unmaintained; CoreAI will not package a book-download workflow or facilitate access-control/terms circumvention.",
+      "source_url": "https://github.com/lorenzodifuccia/safaribooks",
+      "source_commit_url": "https://github.com/lorenzodifuccia/safaribooks/commit/01f4a4e5645c8634f2bfb921b17e818dcad1415b",
+      "tree_inventory_status": "NOT_GENERATED_IN_THIS_PASS"
+    }
+  ]
+}
