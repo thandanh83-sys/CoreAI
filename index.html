@@ -16,16 +16,16 @@
       document.documentElement.dataset.theme = theme;
     })();
   </script>
-  <meta name="description" content="CoreAI — không gian giới thiệu dự án nghiên cứu và thư viện thành phần AI độc lập: tổng quan, kiến trúc, mã nguồn và tiến trình phát triển.">
+  <meta name="description" content="CoreAI — không gian nghiên cứu và phát triển trí tuệ nhân tạo.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://thandanh83-sys.github.io/CoreAI/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CoreAI">
   <meta property="og:title" content="CoreAI — Một nền móng cho trí tuệ có cấu trúc">
-  <meta property="og:description" content="Hiểu rõ từng thành phần, đặt đúng ranh giới, kiểm chứng trước khi trao quyền.">
+  <meta property="og:description" content="CoreAI — không gian nghiên cứu và phát triển trí tuệ nhân tạo.">
   <meta property="og:url" content="https://thandanh83-sys.github.io/CoreAI/">
   <meta name="twitter:card" content="summary">
-  <title>CoreAI — Một nền móng cho trí tuệ có cấu trúc</title>
+  <title>CoreAI — AI Workspace</title>
   <link id="favicon" rel="icon" type="image/svg+xml" href="assets/illustrations/coreai-logo-light.svg">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
@@ -41,27 +41,65 @@
   <div class="theme-light-spill" aria-hidden="true"></div>
 
   <header id="app-header">
-  <nav class="navbar" aria-label="Điều hướng chính">
-    <a class="nav-brand" href="#intro" data-view-link="intro" aria-label="CoreAI — về trang chủ"><svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="CoreAI"><defs><linearGradient id="brandGradient" x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="var(--logo-start)"/><stop offset=".52" stop-color="var(--logo-mid)"/><stop offset="1" stop-color="var(--logo-end)"/></linearGradient></defs><path d="M50 9C66 9 76 21 69 36L58 50 50 58 42 50 31 36C24 21 34 9 50 9Z" fill="none" stroke="url(#brandGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M91 50C91 66 79 76 64 69L50 58 42 50 50 42 64 31C79 24 91 34 91 50Z" fill="none" stroke="url(#brandGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 91C34 91 24 79 31 64L42 50 50 42 58 50 69 64C76 79 66 91 50 91Z" fill="none" stroke="url(#brandGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 50C9 34 21 24 36 31L50 42 58 50 50 58 36 69C21 76 9 66 9 50Z" fill="none" stroke="url(#brandGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="m50 38 12 12-12 12-12-12z" fill="url(#brandGradient)" stroke="var(--bg-base)" stroke-width="3"/><circle cx="50" cy="50" r="4" fill="var(--bg-base)"/></svg><span>COREAI</span></a>
-    <div class="nav-links slide-nav" id="navMenu" role="menubar">
-      <a class="nav-btn active" href="#intro" data-view-link="intro" role="menuitem" aria-current="page">Trang chủ</a>
-      <a class="nav-btn" href="#overview" data-view-link="overview" role="menuitem">Tổng quan</a>
-      <a class="nav-btn" href="#architecture" data-view-link="architecture" role="menuitem">Kiến trúc</a>
-      <a class="nav-btn" href="#library" data-view-link="library" role="menuitem">Mã nguồn</a>
-      <a class="nav-btn" href="#process" data-view-link="process" role="menuitem">Phát triển</a>
-      <a class="nav-btn" href="#current" data-view-link="current" role="menuitem">Hiện tại</a>
-    </div>
+  <nav class="navbar" aria-label="Thanh công cụ">
+    <a class="nav-brand" href="#intro" data-view-link="intro" aria-label="CoreAI — Trang chủ">
+      <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="CoreAI">
+        <defs><linearGradient id="brandGradient" x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="var(--logo-start)"/><stop offset=".52" stop-color="var(--logo-mid)"/><stop offset="1" stop-color="var(--logo-end)"/></linearGradient></defs>
+        <path d="M50 9C66 9 76 21 69 36L58 50 50 58 42 50 31 36C24 21 34 9 50 9Z" fill="none" stroke="url(#brandGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M91 50C91 66 79 76 64 69L50 58 42 50 50 42 64 31C79 24 91 34 91 50Z" fill="none" stroke="url(#brandGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M50 91C34 91 24 79 31 64L42 50 50 42 58 50 69 64C76 79 66 91 50 91Z" fill="none" stroke="url(#brandGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 50C9 34 21 24 36 31L50 42 58 50 50 58 36 69C21 76 9 66 9 50Z" fill="none" stroke="url(#brandGradient)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m50 38 12 12-12 12-12-12z" fill="url(#brandGradient)" stroke="var(--bg-base)" stroke-width="3"/>
+      </svg>
+      <span>CoreAI</span>
+    </a>
     <div class="nav-actions">
-      <button class="theme-toggle nav-icon-btn" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Bật chế độ tối">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.1A8.5 8.5 0 0 1 8.9 3.3 8.8 8.8 0 1 0 20.7 15.1Z"/></svg>
+      <button class="nav-icon-btn" id="search-open" type="button" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="search-panel" title="Tìm kiếm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
       </button>
-      <button class="mobile-menu-btn" id="btn-toggle-menu" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="navMenu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <button class="nav-icon-btn sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Mở thanh bên" aria-expanded="false" aria-controls="app-sidebar" title="Mở thanh bên">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18"/></svg>
       </button>
     </div>
   </nav>
 </header>
+<div class="ui-backdrop" id="ui-backdrop" hidden></div>
+<aside class="app-sidebar" id="app-sidebar" aria-label="Thanh điều hướng" aria-hidden="true" hidden>
+  <div class="sidebar-top">
+    <span class="sidebar-heading">Không gian</span>
+    <button class="nav-icon-btn" id="sidebar-close" type="button" aria-label="Đóng thanh bên" title="Đóng">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="sidebar-nav" aria-label="Các không gian CoreAI">
+    <a class="sidebar-link active" href="#intro" data-view-link="intro" aria-current="page"><span class="sidebar-link-icon">⌂</span><span>Trang chủ</span></a>
+    <a class="sidebar-link" href="#overview" data-view-link="overview"><span class="sidebar-link-icon">◈</span><span>Tổng quan AI</span></a>
+    <a class="sidebar-link" href="#architecture" data-view-link="architecture"><span class="sidebar-link-icon">⌘</span><span>Kiến trúc</span></a>
+    <a class="sidebar-link" href="#library" data-view-link="library"><span class="sidebar-link-icon">▤</span><span>Thư viện</span></a>
+    <a class="sidebar-link" href="#process" data-view-link="process"><span class="sidebar-link-icon">⟳</span><span>Phát triển</span></a>
+    <a class="sidebar-link" href="#current" data-view-link="current"><span class="sidebar-link-icon">◷</span><span>Tiến độ</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="sidebar-theme" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false">
+      <span class="theme-choice-icon">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.1A8.5 8.5 0 0 1 8.9 3.3 8.8 8.8 0 1 0 20.7 15.1Z"/></svg>
+      </span>
+      <span class="theme-label">Chế độ sáng / tối</span>
+    </button>
+  </div>
+</aside>
+<section class="search-panel" id="search-panel" role="dialog" aria-modal="false" aria-label="Tìm kiếm trong CoreAI" hidden>
+  <label for="site-search">Tìm kiếm trong CoreAI</label>
+  <div class="search-input-wrap">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+    <input id="site-search" type="search" placeholder="Tìm kiến trúc, mô hình, thư viện..." autocomplete="off">
+    <kbd>ESC</kbd>
+  </div>
+  <div class="search-results" id="search-results" aria-live="polite">
+    <p class="search-hint">Nhập từ khóa để tìm trong các không gian của CoreAI.</p>
+  </div>
+</section>
 
   <main id="main-content" class="presentation-shell">
     <section class="view slide slide-intro active" id="intro" data-view="intro" aria-labelledby="intro-title" aria-hidden="false">
