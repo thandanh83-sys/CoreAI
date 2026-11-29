@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "kmeans-clustering",
+  "type": "module",
+  "name": "K-Means Clustering",
+  "version": "1.0.0",
+  "category": "machine_learning",
+  "description": "A deterministic seeded K-Means clustering implementation with K-Means++-style initialization, bounded iterations, centroid updates and inertia reporting.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "KMeansClustering",
+  "capabilities": [
+    "cluster-numeric-feature-vectors",
+    "fit-kmeans-centroids",
+    "assign-cluster-labels",
+    "report-clustering-inertia"
+  ],
+  "keywords": [
+    "k-means",
+    "kmeans++",
+    "unsupervised learning",
+    "clustering",
+    "centroid",
+    "inertia"
+  ],
+  "tags": [
+    "unsupervised-learning",
+    "clustering",
+    "local-only",
+    "seeded-deterministic"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "source_repository": "https://github.com/scikit-learn/scikit-learn",
+  "source_commit": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+  "source_paths": [
+    "sklearn/cluster/_kmeans.py"
+  ]
+}
