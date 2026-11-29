@@ -545,11 +545,13 @@
         "workflow supervisor"
       ],
       "capabilities": [
-        "coordinate-reviewed-task-playbooks",
-        "match-approved-capability-handlers",
         "authorize-task-capabilities-before-execution",
+        "coordinate-reviewed-task-playbooks",
+        "execute-bounded-local-task-dags",
         "gate-approval-required-workflow-steps",
-        "execute-bounded-local-task-dags"
+        "match-approved-capability-handlers",
+        "require-approval-for-write-capabilities",
+        "require-explicit-read-write-capability-policies"
       ],
       "manifest_path": "library/agent_systems/host_agent/component.json"
     },
