@@ -2,10 +2,10 @@
 
 ## Cách đọc kho nguồn
 
-CoreAI tách **nguồn tham khảo** khỏi **thư viện đang hoạt động**:
+OpenMind tách **nguồn tham khảo** khỏi **thư viện đang hoạt động**:
 
 - `sources/`: snapshot hoặc bản lưu nguồn để nghiên cứu, đối chiếu và giữ provenance.
-- `library/`: các component đã được chuyển hóa sang contract của CoreAI, có manifest và test.
+- `library/`: các component đã được chuyển hóa sang contract của OpenMind, có manifest và test.
 - Không có mã nào trong `sources/` được registry tự động nạp hoặc thực thi.
 
 ## Tổng quan snapshot
@@ -39,7 +39,7 @@ Bốn snapshot dự án đầu có tổng **106 tệp chọn lọc**. Kho LangEx
 - Snapshot: 6 tệp.
 - License: chưa thấy license được xác minh trong metadata đã kiểm tra.
 - Đã chuyển hóa: rule taxonomy, task classification, report schema validation, evidence checks và deterministic scoring.
-- Không mang backend Groq/Supabase hoặc provider call vào runtime. CoreAI chưa tuyên bố tự sinh phần đánh giá/rewrite bằng model.
+- Không mang backend Groq/Supabase hoặc provider call vào runtime. OpenMind chưa tuyên bố tự sinh phần đánh giá/rewrite bằng model.
 - Chi tiết: [Prompt Quality Source Review](../docs/PROMPT_QUALITY_SOURCE_REVIEW.md).
 
 ### Kiểm định nội dung game
@@ -49,7 +49,7 @@ Bốn snapshot dự án đầu có tổng **106 tệp chọn lọc**. Kho LangEx
 - Snapshot: 34 tệp được chọn từ cây nguồn 89 tệp.
 - License: chưa xác minh từ metadata được kiểm tra.
 - Đã chuyển hóa: JSON data hub, content validation, QA agent facade, role catalog, event bus và sequence scheduling.
-- Godot gameplay, scene, art/audio và dữ liệu game đầy đủ không phải component AI của CoreAI.
+- Godot gameplay, scene, art/audio và dữ liệu game đầy đủ không phải component AI của OpenMind.
 - Chi tiết: [Plants vs. Zombies Source Review](../docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md).
 
 ### Mô phỏng và hành vi agent
@@ -102,7 +102,7 @@ All eight requested official repositories are pinned under `sources/deepseek/`. 
 
 Submodule gitlinks and their commit SHA are recorded in `.gitmodules`, `sources/deepseek/SOURCE_IMPORT.json` and `CATALOG/repositories.json`. Run `git submodule update --init --recursive` to materialize the complete tracked source trees.
 
-These are complete Git-tree references at pinned commits, not flattened copies in the CoreAI object database. External model weights, checkpoints, hosted datasets and release assets not tracked in those Git commits are not included. No code was activated or dependencies installed.
+These are complete Git-tree references at pinned commits, not flattened copies in the OpenMind object database. External model weights, checkpoints, hosted datasets and release assets not tracked in those Git commits are not included. No code was activated or dependencies installed.
 
 See [DeepSeek Source Review](DEEPSEEK_SOURCE_REVIEW.md) for repository-by-repository mappings and license/safety boundaries.
 
@@ -111,7 +111,7 @@ See [DeepSeek Source Review](DEEPSEEK_SOURCE_REVIEW.md) for repository-by-reposi
 1. Không xóa snapshot chỉ vì chưa tích hợp; nguồn chưa dùng vẫn có giá trị nghiên cứu nếu provenance và license status được ghi rõ.
 2. Không đưa source-only code vào runtime chỉ vì nó có tên agent/AI.
 3. Chỉ chuyển hóa capability có ranh giới rõ, dependency phù hợp và test độc lập.
-4. Không copy provider/network/browser/database side effects vào CoreAI runtime khi chưa có adapter, contract và security review.
+4. Không copy provider/network/browser/database side effects vào OpenMind runtime khi chưa có adapter, contract và security review.
 5. Không tuyên bố subsystem review là line-by-line audit toàn bộ upstream source.
 6. License chưa xác minh đồng nghĩa chưa có kết luận quyền tái phân phối; không tự suy đoán giấy phép.
 
@@ -132,7 +132,7 @@ The pinned SecOps README currently reports 16,271 unique dorks; earlier recorded
 
 Indexes: [source metadata](../sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json), [tree manifest](../sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_TREE_INDEX.json), [small-repository tree index](../sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json), and Google Research parts `PART_01`–`PART_08`. See [Google OSINT Source Review](GOOGLE_OSINT_SOURCE_REVIEW.md).
 
-No bulk dork queries, person-targeting workflows, credential searches, browser automation, dependencies, book downloader or runtime components were imported. Dork/OSINT research is restricted to explicitly authorized, privacy-respecting defensive work. The SafariBooks code license does not grant rights to publisher book content; CoreAI will not package or facilitate subscription/access-control circumvention.
+No bulk dork queries, person-targeting workflows, credential searches, browser automation, dependencies, book downloader or runtime components were imported. Dork/OSINT research is restricted to explicitly authorized, privacy-respecting defensive work. The SafariBooks code license does not grant rights to publisher book content; OpenMind will not package or facilitate subscription/access-control circumvention.
 
 ## Apple-platform iOS repositories — pinned full-source submodules
 
@@ -144,13 +144,13 @@ The three requested repositories are pinned under `sources/apple-platforms/` and
 | [home-assistant/iOS](https://github.com/home-assistant/iOS) | `main` / `097ab3533c2717004769ec263cb528590a443d8a` | 6364 / 5540 | 343,427,175 | Apache-2.0; AI_POLICY.md prohibits autonomous contributions |
 | [duckduckgo/iOS](https://github.com/duckduckgo/iOS) | `main` / `7b3f6010d27a3a69fe92a2ad698543f2e67c8900` | 5318 / 4077 | 52,369,249 | Apache-2.0; archived; README points to duckduckgo/apple-browsers |
 
-Combined current-tree inventory: 13251 entries, 10812 blobs, 423,669,986 tracked blob bytes. All three recursive tree responses were complete (not truncated). Run `git submodule update --init --recursive` to materialize the pinned trees. Submodules preserve upstream commits; they do not flatten upstream source into CoreAI's own Git object database.
+Combined current-tree inventory: 13251 entries, 10812 blobs, 423,669,986 tracked blob bytes. All three recursive tree responses were complete (not truncated). Run `git submodule update --init --recursive` to materialize the pinned trees. Submodules preserve upstream commits; they do not flatten upstream source into OpenMind's own Git object database.
 
 - Nextcloud declares GPL-3.0-or-later and an Apple App Store exception in `COPYING.iOS`; preserve its `LICENSES/` and REUSE metadata. No Firebase configuration or credentials were copied.
 - Home Assistant declares Apache-2.0. Its upstream `AI_POLICY.md` prohibits autonomous agents from contributing; treat this source as read-only.
 - DuckDuckGo declares Apache-2.0, includes `NOTICE`, and is archived. Its README says active development moved to [duckduckgo/apple-browsers](https://github.com/duckduckgo/apple-browsers). Its nested privacy-reference-tests submodule is preserved recursively.
 
-No iOS application is built, signed, run or activated as a CoreAI component by this import. Apple build dependencies, signing identities, Firebase credentials, App Store assets and external package artifacts are not installed or copied. See [Apple Platform Source Review](APPLE_PLATFORM_SOURCE_REVIEW.md).
+No iOS application is built, signed, run or activated as a OpenMind component by this import. Apple build dependencies, signing identities, Firebase credentials, App Store assets and external package artifacts are not installed or copied. See [Apple Platform Source Review](APPLE_PLATFORM_SOURCE_REVIEW.md).
 
 
 ## Android platform source repositories — reviewed 2026-11-29
@@ -169,17 +169,17 @@ The two repositories without a verified license were not copied and are not subm
 
 ## Claude Code ecosystem source repositories — reviewed 2026-11-29
 
-| Upstream | Pin / tree | License | CoreAI handling |
+| Upstream | Pin / tree | License | OpenMind handling |
 |---|---|---|---|
 | [anthropics/claude-code](https://github.com/anthropics/claude-code) | `759cfeab46a8404483fde849b642c5673c673d76` / `55fc5025d178b5e47f26cfbc5b7f7cea19b8bd7e`; 4,780 entries | `LICENSE.md`: all rights reserved; Anthropic Commercial Terms | Metadata and complete tree index only; no source mirror/submodule |
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | `ad682a38da4cdbd2076451f595adc7db512a626c` / `95019920579cf3e40ced9d0ba15566ede0442b38`; 4,661 entries | Apache-2.0 root license; nested notices/licenses retained | Pinned shallow submodule; reference-only |
 | [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) | `448c75bb596917ad196cc1fb7558f459c5c50fdd` / `43afbdacd7ee2f2241fafc6c6f96f3c1e09b5617`; 517 entries | MIT | Pinned submodule; reference-only |
 | [Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) | `e0fdc169e6d07c2e9830572fe2b52950e4ad211e` / `9c1193b412d434858d6bcb0335ef7d225ca0eef2`; 1,308 entries | AGPL-3.0-only | Pinned submodule; reference-only |
 
-Combined pinned/indexed tree: **11,266 entries, 9,201 blobs, 2,065 directories, 7 symlinks and 120,264,933 tracked blob bytes**. These totals describe current upstream Git trees, not downloaded dependency/history sizes or CoreAI runtime code.
+Combined pinned/indexed tree: **11,266 entries, 9,201 blobs, 2,065 directories, 7 symlinks and 120,264,933 tracked blob bytes**. These totals describe current upstream Git trees, not downloaded dependency/history sizes or OpenMind runtime code.
 
 - Full review: [Claude Code Source Review](CLAUDE_CODE_SOURCE_REVIEW.md).
 - Manifest and complete recursive path/mode/type/SHA/size indexes: `sources/claude-code/SOURCE_IMPORT.json` and `sources/claude-code/research-source-indexes/`.
-- Three open-source projects are separate pinned gitlinks; Anthropic's repository is metadata-only because the checked license reserves all rights. No package, credentials, API keys, OAuth tokens, cloud-sync settings or code was activated in CoreAI.
+- Three open-source projects are separate pinned gitlinks; Anthropic's repository is metadata-only because the checked license reserves all rights. No package, credentials, API keys, OAuth tokens, cloud-sync settings or code was activated in OpenMind.
 - Claude-Mem's README documents local memory capture, default-on anonymous analytics, screenshot retention and optional cloud sync; inspect these controls before independent evaluation. Free Claude Code's README says provider terms apply; do not treat “free” as authorization to bypass provider access, authentication, quotas or terms.
 - Run `git submodule update --init --recursive` to initialize the three pinned submodules. Claude-Mem uses shallow fetch to limit transfer of upstream Git history.

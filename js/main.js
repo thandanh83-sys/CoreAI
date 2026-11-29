@@ -1,4 +1,4 @@
-/* CoreAI — independent view navigation modeled on Văn Hiến's ViewManager. */
+/* OpenMind — independent view navigation modeled on Văn Hiến's ViewManager. */
 document.documentElement.classList.add("js-enabled");
 
 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch {}
@@ -10,7 +10,7 @@ const themeMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 let userSelectedTheme = false;
 try {
-  const saved = localStorage.getItem("coreai-theme");
+  const saved = localStorage.getItem("openmind-theme");
   userSelectedTheme = saved === "light" || saved === "dark";
 } catch {}
 
@@ -22,10 +22,10 @@ function applyTheme(theme, persist = false) {
   themeToggle?.setAttribute("title", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
   themeColorMeta?.setAttribute("content", dark ? "#07152b" : "#f3f9ff");
   const favicon = document.getElementById("favicon");
-  if (favicon) favicon.href = dark ? "assets/illustrations/coreai-logo-dark.svg" : "assets/illustrations/coreai-logo-light.svg";
+  if (favicon) favicon.href = dark ? "assets/illustrations/openmind-logo-dark.svg" : "assets/illustrations/openmind-logo-light.svg";
   if (persist) {
     userSelectedTheme = true;
-    try { localStorage.setItem("coreai-theme", dark ? "dark" : "light"); } catch {}
+    try { localStorage.setItem("openmind-theme", dark ? "dark" : "light"); } catch {}
   }
 }
 applyTheme(root.dataset.theme || "light");
@@ -212,7 +212,7 @@ function renderSearchResults(query) {
   if (!normalized) {
     const hint = document.createElement("p");
     hint.className = "search-hint";
-    hint.textContent = "Nhập từ khóa để tìm trong các không gian của CoreAI.";
+    hint.textContent = "Nhập từ khóa để tìm trong các không gian của OpenMind.";
     searchResults.append(hint);
     return;
   }

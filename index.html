@@ -9,24 +9,24 @@
     (() => {
       let theme = "light";
       try {
-        const saved = localStorage.getItem("coreai-theme");
+        const saved = localStorage.getItem("openmind-theme");
         if (saved === "light" || saved === "dark") theme = saved;
         else if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) theme = "dark";
       } catch {}
       document.documentElement.dataset.theme = theme;
     })();
   </script>
-  <meta name="description" content="CoreAI — không gian nghiên cứu và phát triển trí tuệ nhân tạo.">
+  <meta name="description" content="OpenMind — không gian nghiên cứu và phát triển trí tuệ nhân tạo.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://thandanh83-sys.github.io/CoreAI/">
+  <link rel="canonical" href="https://thandanh83-sys.github.io/OpenMind/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="CoreAI">
-  <meta property="og:title" content="CoreAI — Một nền móng cho trí tuệ có cấu trúc">
-  <meta property="og:description" content="CoreAI — không gian nghiên cứu và phát triển trí tuệ nhân tạo.">
-  <meta property="og:url" content="https://thandanh83-sys.github.io/CoreAI/">
+  <meta property="og:site_name" content="OpenMind">
+  <meta property="og:title" content="OpenMind — Một nền móng cho trí tuệ có cấu trúc">
+  <meta property="og:description" content="OpenMind — không gian nghiên cứu và phát triển trí tuệ nhân tạo.">
+  <meta property="og:url" content="https://thandanh83-sys.github.io/OpenMind/">
   <meta name="twitter:card" content="summary">
-  <title>CoreAI — AI Workspace</title>
-  <link id="favicon" rel="icon" type="image/svg+xml" href="assets/illustrations/coreai-logo-light.svg">
+  <title>OpenMind — AI Workspace</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="assets/illustrations/openmind-logo-light.svg">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -42,9 +42,9 @@
 
   <header id="app-header">
   <nav class="navbar" aria-label="Thanh công cụ">
-    <a class="nav-brand" href="#intro" data-view-link="intro" aria-label="CoreAI — Trang chủ">
+    <a class="nav-brand" href="#intro" data-view-link="intro" aria-label="OpenMind — Trang chủ">
       
-      <span>CoreAI</span>
+      <span>OpenMind</span>
     </a>
     <div class="nav-actions">
       <button class="nav-icon-btn" id="search-open" type="button" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="search-panel" title="Tìm kiếm">
@@ -64,7 +64,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
   </div>
-  <nav class="sidebar-nav" aria-label="Các không gian CoreAI">
+  <nav class="sidebar-nav" aria-label="Các không gian OpenMind">
     <a class="sidebar-link active" href="#intro" data-view-link="intro" aria-current="page"><span class="sidebar-link-icon">⌂</span><span>Trang chủ</span></a>
     <a class="sidebar-link" href="#overview" data-view-link="overview"><span class="sidebar-link-icon">◈</span><span>Tổng quan AI</span></a>
     <a class="sidebar-link" href="#architecture" data-view-link="architecture"><span class="sidebar-link-icon">⌘</span><span>Kiến trúc</span></a>
@@ -82,28 +82,28 @@
     </button>
   </div>
 </aside>
-<section class="search-panel" id="search-panel" role="dialog" aria-modal="false" aria-label="Tìm kiếm trong CoreAI" hidden>
-  <label for="site-search">Tìm kiếm trong CoreAI</label>
+<section class="search-panel" id="search-panel" role="dialog" aria-modal="false" aria-label="Tìm kiếm trong OpenMind" hidden>
+  <label for="site-search">Tìm kiếm trong OpenMind</label>
   <div class="search-input-wrap">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
     <input id="site-search" type="search" placeholder="Tìm kiến trúc, mô hình, thư viện..." autocomplete="off">
     <kbd>ESC</kbd>
   </div>
   <div class="search-results" id="search-results" aria-live="polite">
-    <p class="search-hint">Nhập từ khóa để tìm trong các không gian của CoreAI.</p>
+    <p class="search-hint">Nhập từ khóa để tìm trong các không gian của OpenMind.</p>
   </div>
 </section>
 
   <main id="main-content" class="presentation-shell">
     <section class="view slide slide-intro active" id="intro" data-view="intro" aria-labelledby="intro-title" aria-hidden="false">
-      <h1 class="home-project-title" id="intro-title">COREAI</h1>
+      <h1 class="home-project-title" id="intro-title">OPENMIND</h1>
     </section>
 
     <section class="view slide slide-overview" id="overview" data-view="overview" aria-labelledby="overview-title" aria-hidden="true" hidden>
       <div class="wrap slide-inner">
         <div class="slide-heading reveal">
           <h2 id="overview-title">Không chỉ là một bộ sưu tập mã nguồn.</h2>
-          <p>CoreAI thu thập, phân loại, chuyển hóa và kiểm thử những thành phần phù hợp với kiến trúc chung.</p>
+          <p>OpenMind thu thập, phân loại, chuyển hóa và kiểm thử những thành phần phù hợp với kiến trúc chung.</p>
         </div>
         <div class="slide-cards three-cards">
           <article class="slide-card reveal">
@@ -196,12 +196,12 @@
             <div><strong>56</strong><span>component enabled trong catalog</span></div>
             <div><strong>05</strong><span>agent manifests đã khai báo</span></div>
           </div>
-          <p>Các số liệu phản ánh danh mục repository, không đồng nghĩa mọi thành phần đang chạy production. CoreAI vẫn còn những phần cần triển khai và kiểm chứng.</p>
+          <p>Các số liệu phản ánh danh mục repository, không đồng nghĩa mọi thành phần đang chạy production. OpenMind vẫn còn những phần cần triển khai và kiểm chứng.</p>
           <div class="current-columns">
             <div><h3>Nền tảng đã hiện diện</h3><p>Thư viện component có manifest, catalog phát hiện, các nhóm xử lý đầu vào, tri thức, bộ nhớ, workflow và kiểm định.</p></div>
             <div><h3>Những phần còn tiếp tục</h3><p>Runtime hoàn chỉnh, provider adapter, kết nối đa nền tảng, đồng bộ dữ liệu và các pipeline mở rộng vẫn cần được xây dựng, đánh giá.</p></div>
           </div>
-          <a class="button button-secondary" href="https://github.com/thandanh83-sys/CoreAI" target="_blank" rel="noopener noreferrer">MỞ REPOSITORY <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="https://github.com/thandanh83-sys/OpenMind" target="_blank" rel="noopener noreferrer">MỞ REPOSITORY <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>

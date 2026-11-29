@@ -1,4 +1,4 @@
-name: CoreAI checks
+name: OpenMind checks
 
 on:
   push:

@@ -1,4 +1,4 @@
-# CoreAI Repository Audit
+# OpenMind Repository Audit
 
 > Audit snapshot: **2026-11-29** · Branch: `main` · Baseline commit: `48399e93e0576bc698aeac4e880de2e3f7aa541f`
 
@@ -21,8 +21,8 @@ The active inventory is read from `CATALOG/discovered-components.json` and `CATA
 
 ### CI baseline
 
-- Current baseline commit `48399e93e0576bc698aeac4e880de2e3f7aa541f`: GitHub Actions run [46227503323](https://github.com/thandanh83-sys/CoreAI/actions/runs/46227503323) completed with **success**.
-- The preceding source/hygiene validation run [46227467925](https://github.com/thandanh83-sys/CoreAI/actions/runs/46227467925) also completed with **success**.
+- Current baseline commit `48399e93e0576bc698aeac4e880de2e3f7aa541f`: GitHub Actions run [46227503323](https://github.com/thandanh83-sys/OpenMind/actions/runs/46227503323) completed with **success**.
+- The preceding source/hygiene validation run [46227467925](https://github.com/thandanh83-sys/OpenMind/actions/runs/46227467925) also completed with **success**.
 - Earlier failed runs were followed by corrective commits and successful runs; a failed CI attempt is not evidence that a commit failed to reach `main`.
 
 ## 2. Repository structure and readability
@@ -84,7 +84,7 @@ The state/utility group has been added to `CATALOG/duplicates.json` with the res
 
 The complete upstream tree indexes are stored in `sources/research-source-indexes/`. They record upstream paths, blob SHAs and sizes. They are not a copy of all upstream source contents and do not mean that every upstream line has undergone a manual correctness/security audit. The local OpenAI snapshots contain 36 selected files.
 
-| Upstream | Local source group | Useful patterns for CoreAI | Decision |
+| Upstream | Local source group | Useful patterns for OpenMind | Decision |
 |---|---|---|---|
 | Symphony | `continuous-work-orchestration/` | Eligibility, blockers, claims, retries, bounded concurrency and reconciliation | The deterministic `WorkItemDispatchPlanner` already adapts the policy layer. Keep tracker integrations, Codex App Server, workspace creation and long-running Elixir orchestration reference-only until isolated runtime and authorization contracts exist |
 | Agents SDK (Python) | `agent-runtime-framework/` | Agent/tool contracts, handoffs, input/output guardrails, runner lifecycle, sessions and tracing | Use as design reference. Do not import the Python SDK into the current JavaScript library or create another agent registry |
@@ -104,7 +104,7 @@ The complete upstream tree indexes are stored in `sources/research-source-indexe
 - `ModelProviderRouter` selects an adapter supplied by the host; it does not itself call OpenAI, read API keys, make HTTP requests, retry, or perform failover.
 - `WorkflowGraphEngine` executes a supplied DAG; `TaskPlaybookPlanner` chooses and validates a curated plan; `WorkItemDispatchPlanner` selects eligible queued work; `AgentPipelineOrchestrator` dispatches registered agents. These are not interchangeable.
 - Local text search uses deterministic lexical/TF-IDF ranking, not vector embeddings. The local knowledge agent is a retrieval facade, not a model-inference agent.
-- The source archive remains reference-only. Only reviewed CoreAI-native implementations with manifests, contracts and tests belong in the active registry.
+- The source archive remains reference-only. Only reviewed OpenMind-native implementations with manifests, contracts and tests belong in the active registry.
 
 ## 6. Git, uncommitted files and audit limits
 

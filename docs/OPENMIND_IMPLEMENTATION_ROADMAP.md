@@ -1,13 +1,13 @@
-# CoreAI Implementation Roadmap
+# OpenMind Implementation Roadmap
 
 ## Purpose and status
 
 This document turns the target architecture into an implementation sequence. It distinguishes existing library capabilities from services that still need to be built.
 
-CoreAI is currently a Node.js/ESM component and research foundation. It is **not yet** a deployed multi-platform AI service: there is no verified API Gateway, authentication service, durable distributed workflow supervisor, shared database, live model-provider adapter, mobile client adapter, or approval service.
+OpenMind is currently a Node.js/ESM component and research foundation. It is **not yet** a deployed multi-platform AI service: there is no verified API Gateway, authentication service, durable distributed workflow supervisor, shared database, live model-provider adapter, mobile client adapter, or approval service.
 
 Read this roadmap together with:
-- [CoreAI Learning Path](COREAI_LEARNING_PATH.md) — recommended reading order and map of extension catalogs.
+- [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md) — recommended reading order and map of extension catalogs.
 - [Unified Multi-platform AI Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md)
 - [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md)
 - [Request envelope schema](../schemas/platform-request-envelope.schema.json)
@@ -203,14 +203,14 @@ The runner must itself be sandboxed by the host. EvolutionEngine cannot generate
 
 ## Reuse map for the six OpenAI references
 
-| Reference | CoreAI use | Boundary |
+| Reference | OpenMind use | Boundary |
 |---|---|---|
-| OpenAI Symphony | Work-item eligibility, isolated-workspace and orchestration design | Keep the upstream Elixir service source-only; do not treat its tracker/workspace integrations as an active CoreAI service |
+| OpenAI Symphony | Work-item eligibility, isolated-workspace and orchestration design | Keep the upstream Elixir service source-only; do not treat its tracker/workspace integrations as an active OpenMind service |
 | OpenAI Agents SDK (Python) | Agent contracts, handoffs, guardrails, sessions and tracing patterns | Do not import the Python SDK into the Node.js/ESM runtime |
-| OpenAI Python SDK | Optional future API adapter contract and transport behavior | Keep SDK-specific transport and credentials outside provider-neutral CoreAI components |
+| OpenAI Python SDK | Optional future API adapter contract and transport behavior | Keep SDK-specific transport and credentials outside provider-neutral OpenMind components |
 | OpenAI Cookbook | Evaluation, security review, tracing and workflow examples | Examples are selective references with per-example dependencies, not one installable runtime package |
 | gpt-oss | Optional open-weight inference backend research | No model weights are stored in this repository; verify model-specific usage terms before deployment |
-| OpenAI.fm | TTS request flow, voice catalog and browser UX reference | The demo is not a CoreAI speech runtime or provider adapter |
+| OpenAI.fm | TTS request flow, voice catalog and browser UX reference | The demo is not a OpenMind speech runtime or provider adapter |
 
 Pinned upstream commits, tree indexes and license notices are maintained in `docs/OPENAI_SOURCE_REVIEW.md`, `docs/IMPORT_STATUS.md`, `sources/research-source-indexes/` and `docs/THIRD_PARTY_NOTICES.md`.
 

@@ -1,11 +1,11 @@
-# CoreAI — Architecture Overview
+# OpenMind — Architecture Overview
 
 ## 1. Mục tiêu
 
-CoreAI là kho nghiên cứu + thư viện component độc lập. Repository có hai lớp rõ ràng:
+OpenMind là kho nghiên cứu + thư viện component độc lập. Repository có hai lớp rõ ràng:
 
 - **Research/archive:** `sources/` giữ mã nguồn upstream và source snapshots để tra cứu, học hỏi và đối chiếu.
-- **Active library:** `library/` chứa code đã được chuyển hóa sang contract/runtime của CoreAI, có manifest và test.
+- **Active library:** `library/` chứa code đã được chuyển hóa sang contract/runtime của OpenMind, có manifest và test.
 
 Registry chỉ quét `library/`; archive không được tự động import hoặc chạy.
 
@@ -24,7 +24,7 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 Baseline tree tại `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` có 955 entries: 682 blobs, 257 directory entries và 16 gitlinks. Các số liệu component/agent được đối chiếu với `CATALOG/discovered-components.json` và `discovered-agents.json`. Component count bao gồm các module experimental đang `enabled` trong manifest; điều đó không đồng nghĩa chúng đã sẵn sàng production. Agent manifests vẫn là **5**.
 
 
-Lộ trình đọc khuyến nghị được tập trung tại [CoreAI Learning Path](COREAI_LEARNING_PATH.md). Đây là điểm vào để phân biệt implementation hiện tại, capability mới có nền tảng, đề xuất chưa làm và source tham khảo.
+Lộ trình đọc khuyến nghị được tập trung tại [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md). Đây là điểm vào để phân biệt implementation hiện tại, capability mới có nền tảng, đề xuất chưa làm và source tham khảo.
 
 ## 3. Source archive
 
@@ -132,7 +132,7 @@ npm --prefix library test
 python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 ```
 
-CI workflow `.github/workflows/coreai-checks.yml` chạy JavaScript/agent tests, Python Prompt Linter, catalog generation, platform/config validators, capability catalogs, benchmark registry và governance schema structure checks.
+CI workflow `.github/workflows/openmind-checks.yml` chạy JavaScript/agent tests, Python Prompt Linter, catalog generation, platform/config validators, capability catalogs, benchmark registry và governance schema structure checks.
 
 ## 10. Quy tắc mở rộng
 
@@ -145,7 +145,7 @@ CI workflow `.github/workflows/coreai-checks.yml` chạy JavaScript/agent tests,
 
 ## 11. Unified platform target
 
-CoreAI hướng tới một hệ thống AI dùng chung cho iOS, Android, Web, CLI và automation. Kiến trúc đích, luồng request, data contracts và ranh giới an toàn được mô tả tại [Unified AI Platform Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md).
+OpenMind hướng tới một hệ thống AI dùng chung cho iOS, Android, Web, CLI và automation. Kiến trúc đích, luồng request, data contracts và ranh giới an toàn được mô tả tại [Unified AI Platform Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md).
 
 - Sáu nhóm mục tiêu có 21 vai trò; trạng thái và mapping theo component được theo dõi riêng trong `CATALOG/platform-agent-groups.json`.
 - Ma trận triển khai: [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md).
@@ -155,7 +155,7 @@ CoreAI hướng tới một hệ thống AI dùng chung cho iOS, Android, Web, C
 
 ### Ranh giới hiện tại
 
-CoreAI chưa có API Gateway đa nền tảng, cross-device session service, mobile adapters, concrete provider adapters/model runtime, shared distributed store, vector database, multimodal pipeline hoặc approval service. `RequestResponseBus` có BroadcastChannel transport mẫu, không phải giao thức đồng bộ qua Internet. `ModelProviderRouter` chỉ chọn adapter đã được caller đăng ký, không cung cấp API client hoặc credentials. `WorkflowGraphEngine` thực thi DAG do caller cung cấp; `TaskPlaybookPlanner` chỉ chọn kế hoạch từ playbook đã duyệt, không tự phân rã tác vụ tùy ý và không chạy task. `VersionedStateStore` là local file persistence, không phải shared database.
+OpenMind chưa có API Gateway đa nền tảng, cross-device session service, mobile adapters, concrete provider adapters/model runtime, shared distributed store, vector database, multimodal pipeline hoặc approval service. `RequestResponseBus` có BroadcastChannel transport mẫu, không phải giao thức đồng bộ qua Internet. `ModelProviderRouter` chỉ chọn adapter đã được caller đăng ký, không cung cấp API client hoặc credentials. `WorkflowGraphEngine` thực thi DAG do caller cung cấp; `TaskPlaybookPlanner` chỉ chọn kế hoạch từ playbook đã duyệt, không tự phân rã tác vụ tùy ý và không chạy task. `VersionedStateStore` là local file persistence, không phải shared database.
 
 Không tạo manifest rỗng để đánh dấu agent tương lai là active. Chỉ nâng trạng thái roadmap khi có implementation, contract, test và CI.
 

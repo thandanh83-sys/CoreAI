@@ -10,7 +10,7 @@
 
 ### II. Light and dark themes
 - Added a persistent theme switch to the main application and each standalone page fallback.
-- The first visit follows the operating-system color preference; a user selection is saved as `coreai-theme` and reused on later visits.
+- The first visit follows the operating-system color preference; a user selection is saved as `openmind-theme` and reused on later visits.
 - Dark mode uses a deep blue-night palette with readable text, translucent panels and a soft light spill from the switch toward the interface frame.
 - Added a short lamp-like glow when dark mode is enabled, with reduced-motion support and matching browser theme-color metadata.
 
@@ -22,11 +22,11 @@
 
 ### IV. Scope and validation
 - Changes are limited to presentation HTML, CSS, theme behavior and this development log.
-- No CoreAI runtime component, manifest, catalog record, source archive, schema, dependency or workflow definition was modified.
+- No OpenMind runtime component, manifest, catalog record, source archive, schema, dependency or workflow definition was modified.
 - Static checks and GitHub Actions are used to validate file structure and repository checks; the Pages deployment result is checked separately.
 
 
-## 2026-11-29 — Independent CoreAI workspaces
+## 2026-11-29 — Independent OpenMind workspaces
 
 - Restructured the root presentation as six independent views: Home, Architecture, Library, Repository, Principles and Status.
 - Only the active view is displayed. Scrolling to the bottom of Home does not reveal the Architecture or Library views; navigation switches the workspace in place.
@@ -42,12 +42,12 @@
 - Kept the GitHub repository as the only outbound destination in the presentation.
 - Applied the Times New Roman font stack as the site-wide body and display typeface, following the typography token used by the Văn Hiến reference site.
 - Preserved the pale-blue-to-white visual identity, softened background image, desktop/mobile navigation, readable type scale and reduced-motion behavior.
-- Reviewed Vietnamese wording, HTML metadata, internal href targets and relative asset paths. No CoreAI runtime components, manifests, catalogs, source archives or dependencies were changed.
+- Reviewed Vietnamese wording, HTML metadata, internal href targets and relative asset paths. No OpenMind runtime components, manifests, catalogs, source archives or dependencies were changed.
 
 
 ## 2026-11-29 — Continuous blue identity and responsive background treatment
 
-- Unified the page palette from the CoreAI mark through the footer around pale blue, soft blue and navy text; removed the isolated warm-red decorative accent.
+- Unified the page palette from the OpenMind mark through the footer around pale blue, soft blue and navy text; removed the isolated warm-red decorative accent.
 - Added the existing `assets/anh_nen.jpg` as a dedicated fixed background layer. It is softened with reduced saturation, contrast and opacity so the source artwork remains visible without competing with text.
 - Set a page-length blue-to-white gradient: stronger mist blue at the top, progressively lighter through the middle, and near-white at the end.
 - Adjusted background scale and visibility separately for desktop, tablet and mobile; reduced card opacity and added blur where needed so the image can be seen gently through the surfaces.
@@ -55,7 +55,7 @@
 - Presentation-only update: no runtime components, source archives, manifests, catalog records or dependency versions changed.
 
 
-## 2026-11-29 — CoreAI presentation redesign
+## 2026-11-29 — OpenMind presentation redesign
 
 ### Visual direction
 
@@ -75,7 +75,7 @@
 ### Reference study
 
 - Reviewed the supplied UX/UI explainers and Dribbble gallery for hierarchy, readability, whitespace, responsive composition and restrained component styling.
-- Adapted those principles to CoreAI rather than copying a template or adding visual effects without a content purpose.
+- Adapted those principles to OpenMind rather than copying a template or adding visual effects without a content purpose.
 - Preserved the existing CSS-layer separation and kept page interactions in `js/main.js`.
 
 ### Scope
@@ -86,27 +86,27 @@
 
 ## 2026-11-29 — Simplified landing page and GitHub Pages fix
 
-- Reduced the landing page to a short presentation: CoreAI introduction, three goals, repository structure and direct links.
+- Reduced the landing page to a short presentation: OpenMind introduction, three goals, repository structure and direct links.
 - Added an empty root `.nojekyll` file because the failed Pages build was parsing upstream Markdown examples as Liquid templates.
 - Failure evidence: run `46246551856`, job `build`; Jekyll stopped at `sources/deepseek/deepseek-harness/docs/defensive-patterns/client-components.md:329` while parsing a JavaScript object example containing `{{ }}`.
 - The page remains static HTML/CSS/JavaScript. No runtime component, source archive, catalog or dependency was changed.
 - Validation boundary: verify the Pages deployment run triggered by this commit before claiming the site is published.
 
-## 2026-11-29 — CoreAI landing page refactor and asset rename
+## 2026-11-29 — OpenMind landing page refactor and asset rename
 
 ### Reference review
 - Reviewed the public van_hien landing page structure: metadata and preload in the document head; ordered CSS layers for design tokens, base rules, components and layouts.
-- Applied the same separation principle to CoreAI without copying the literature application's navigation, content model or service-worker behavior.
+- Applied the same separation principle to OpenMind without copying the literature application's navigation, content model or service-worker behavior.
 
 ### Changes
-- Rebuilt the CoreAI introduction page around the existing repository purpose, capability boundaries, architecture, workflow, current status and related projects.
+- Rebuilt the OpenMind introduction page around the existing repository purpose, capability boundaries, architecture, workflow, current status and related projects.
 - Moved presentation code out of the HTML into css/variables.css, css/base.css, css/components.css and css/layouts.css; moved interactions into js/main.js.
 - Renamed the presentation image to assets/anh_nen.jpg without changing its underlying image bytes.
 
 ### Scope
 - The component library, manifests, catalogs, source snapshots and dependencies were not modified.
 
-## 2026-11-29 — Thu gọn CoreAI thành bản trình bày
+## 2026-11-29 — Thu gọn OpenMind thành bản trình bày
 
 ### I. Bố cục
 - Chuyển trang chủ thành một mạch trình bày duy nhất, tập trung vào kiến trúc, tổ chức repository và nguyên tắc phát triển.

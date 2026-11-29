@@ -1,14 +1,14 @@
-# CoreAI — Lộ trình học tập và bản đồ catalog mở rộng
+# OpenMind — Lộ trình học tập và bản đồ catalog mở rộng
 
-> **Mục tiêu:** học CoreAI theo một trục kỹ thuật có chiều sâu, không đọc tuần tự mọi danh mục 200 mục và không nhầm tài liệu tham khảo với phần mềm đã triển khai.
+> **Mục tiêu:** học OpenMind theo một trục kỹ thuật có chiều sâu, không đọc tuần tự mọi danh mục 200 mục và không nhầm tài liệu tham khảo với phần mềm đã triển khai.
 
 - Tình trạng được đối chiếu tại commit `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` (2026-11-29).
 - Đây là **trang điều hướng và lộ trình học**, không thay thế manifest, schema, test, catalog chi tiết hoặc source review gốc.
 - Nguyên tắc: **học một luồng end-to-end trước; chỉ mở rộng theo một nhánh có nhu cầu cụ thể.**
 
-## 1. Bản chất CoreAI và mức độ hiện tại
+## 1. Bản chất OpenMind và mức độ hiện tại
 
-CoreAI hiện là **nền tảng nghiên cứu và thư viện component Node.js/ESM**, không phải một dịch vụ AI đa nền tảng đã triển khai hoàn chỉnh.
+OpenMind hiện là **nền tảng nghiên cứu và thư viện component Node.js/ESM**, không phải một dịch vụ AI đa nền tảng đã triển khai hoàn chỉnh.
 
 | Lớp | Hiện có | Không nên suy diễn thành |
 |---|---|---|
@@ -28,10 +28,10 @@ CoreAI hiện là **nền tảng nghiên cứu và thư viện component Node.js
 Đọc theo thứ tự:
 
 1. [README](../README.md) — mục tiêu và bản đồ thư mục.
-2. [Architecture Overview](COREAI_OVERVIEW.md) — những gì đang có trong `library/`.
+2. [Architecture Overview](OPENMIND_OVERVIEW.md) — những gì đang có trong `library/`.
 3. [Library Architecture](LIBRARY_ARCHITECTURE.md) — ranh giới source/archive và runtime.
 4. [Adding Components](ADDING_COMPONENTS.md) — manifest, registry, test và điều kiện bật component.
-5. [Implementation Roadmap](COREAI_IMPLEMENTATION_ROADMAP.md) — khoảng cách giữa nền tảng hiện tại và hệ thống đích.
+5. [Implementation Roadmap](OPENMIND_IMPLEMENTATION_ROADMAP.md) — khoảng cách giữa nền tảng hiện tại và hệ thống đích.
 
 Đừng bắt đầu bằng cách đọc các tree index, 200 platform, 200 proxy hoặc toàn bộ source submodule. Chúng không phải giáo trình tuyến tính.
 
@@ -87,9 +87,9 @@ Các catalog dưới đây khác nhau về mục đích. **Không cộng chúng 
 |---|---|---|
 | [Expanded capabilities](../CATALOG/expanded-capabilities.json) | 200 capability, 7 nhóm; 125 `PARTIAL_FOUNDATION`, 75 `NOT_IMPLEMENTED` | Bản đồ khoảng trống năng lực. Chỉ tra nhóm gắn với use case đang xây |
 | [Platform agent groups](../CATALOG/platform-agent-groups.json) + [roadmap](PLATFORM_AGENT_ROADMAP.md) | 21 vai trò mục tiêu, 6 nhóm | Định hướng vai trò tương lai; không phải 21 agent đang chạy |
-| [GDScript helper modules](../CATALOG/gdscript-support-modules.json) | 200 mục, 8 nhóm: 8 `EXISTING_GDSCRIPT_SOURCE`, 61 `EXISTING_COREAI_CAPABILITY`, 131 `PLANNED_GODOT_NATIVE` | Chỉ học khi làm nhánh Godot. Không nhập GDScript vào Node.js registry |
+| [GDScript helper modules](../CATALOG/gdscript-support-modules.json) | 200 mục, 8 nhóm: 8 `EXISTING_GDSCRIPT_SOURCE`, 61 `EXISTING_OPENMIND_CAPABILITY`, 131 `PLANNED_GODOT_NATIVE` | Chỉ học khi làm nhánh Godot. Không nhập GDScript vào Node.js registry |
 | [Platform registry](../CATALOG/platform-registry.json) | 200 nền tảng, 8 nhóm; 194 mục `NOT_REVIEWED_IN_THIS_PASS` | Danh mục nhận diện công nghệ, không phải danh sách cài đặt/kết nối |
-| [Proxy types](../CATALOG/proxy-types.json) | 200 loại; 31 `COREAI_SUPPORT_CAPABILITY_ONLY`, 144 `PROPOSED_ADAPTER_NOT_IMPLEMENTED`, 6 `RESTRICTED_REVIEW_REQUIRED`, 19 `PRIVILEGED_INFRASTRUCTURE_REVIEW` | Chỉ tra khi có yêu cầu gateway/network cụ thể và người sở hữu hạ tầng rõ ràng |
+| [Proxy types](../CATALOG/proxy-types.json) | 200 loại; 31 `OPENMIND_SUPPORT_CAPABILITY_ONLY`, 144 `PROPOSED_ADAPTER_NOT_IMPLEMENTED`, 6 `RESTRICTED_REVIEW_REQUIRED`, 19 `PRIVILEGED_INFRASTRUCTURE_REVIEW` | Chỉ tra khi có yêu cầu gateway/network cụ thể và người sở hữu hạ tầng rõ ràng |
 | [AI metadata fields](../CATALOG/ai-metadata-fields.json) | 200 trường; 196 internal, 3 sensitive, 1 restricted | Từ điển metadata tùy chọn; không có nghĩa tự bật thu thập hay lưu trữ |
 | [HTML meta reference](../CATALOG/html-meta-reference.json) | 210 ví dụ đã tiếp nhận, chuẩn hóa thành 8 rule groups | Tham chiếu metadata web; không phải 210 component AI |
 | [Integrated ecosystem registry](../CATALOG/integrated-ecosystem-registry.json) | Một điểm điều hướng nối platform, proxy, AI metadata và HTML metadata | Chỉ mục hợp nhất, không phải một runtime registry |
@@ -99,7 +99,7 @@ Các catalog dưới đây khác nhau về mục đích. **Không cộng chúng 
 ### 3.1 Các nguyên tắc chọn phần mở rộng
 
 - **Expanded capabilities:** dùng nó để hỏi “đang thiếu gì?” chứ không dùng như danh sách phải làm hết. 125 mục có nền tảng liên quan không có nghĩa đã hoàn thành; 75 mục chưa có mapping cũng không mặc định phải xây.
-- **GDScript:** 61 mục ánh xạ tới năng lực CoreAI hiện có không đồng nghĩa đã có bản GDScript tương ứng. Dùng adapter/parity tests nếu thật sự cần Godot native.
+- **GDScript:** 61 mục ánh xạ tới năng lực OpenMind hiện có không đồng nghĩa đã có bản GDScript tương ứng. Dùng adapter/parity tests nếu thật sự cần Godot native.
 - **Platform registry:** chọn một nền tảng theo yêu cầu, chi phí, license, khả năng vận hành và security review. Không kết nối hàng loạt 200 nền tảng.
 - **Proxy catalog:** 31 mục chỉ cho biết có capability hỗ trợ liên quan; không có nghĩa proxy runtime đã tồn tại. Các mục restricted/privileged không phải bài tập triển khai mặc định.
 - **AI metadata:** chỉ thêm field khi một contract cụ thể cần nó. Phân loại sensitive/restricted trước khi ghi dữ liệu.
