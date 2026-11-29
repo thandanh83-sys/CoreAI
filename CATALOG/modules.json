@@ -20,7 +20,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/tools/dungeon_content_contract.py"
+        "sources/simulation-agent-behavior/tools/dungeon_content_contract.py"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -52,8 +52,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/master.js",
-        "sources/van_hien/js/ai/agents/index.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/master.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/index.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -87,8 +87,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/agents/index.js",
-        "sources/van_hien/data/manifests/agents-manifest.json"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/index.js",
+        "sources/vietnamese-knowledge-and-retrieval/data/manifests/agents-manifest.json"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -118,9 +118,9 @@
         "Python"
       ],
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
-        "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py",
-        "sources/Plants-vs.-Zombies/docs/AI_CONTENT_STUDIO.md"
+        "sources/game-content-validation/tools/game_ai_studio.py",
+        "sources/game-content-validation/tools/tests/test_game_ai_studio.py",
+        "sources/game-content-validation/docs/AI_CONTENT_STUDIO.md"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies"
@@ -155,7 +155,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -184,7 +184,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies"
@@ -218,7 +218,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies"
@@ -252,9 +252,9 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/behaviors/portal_behavior.gd",
-        "sources/Dungeon/behaviors/village_npc.gd",
-        "sources/Dungeon/scripts/main.gd"
+        "sources/simulation-agent-behavior/behaviors/portal_behavior.gd",
+        "sources/simulation-agent-behavior/behaviors/village_npc.gd",
+        "sources/simulation-agent-behavior/scripts/main.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -289,9 +289,9 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/contemplative-engine.js",
-        "sources/van_hien/js/ai/identity.js",
-        "sources/van_hien/data/manifests/index.json"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/contemplative-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/identity.js",
+        "sources/vietnamese-knowledge-and-retrieval/data/manifests/index.json"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -322,8 +322,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/memory-engine.js",
-        "sources/van_hien/js/ai/input-ai.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/memory-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -354,7 +354,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/core.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/core.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -376,9 +376,9 @@
         "ID/title resolution through DataHub"
       ],
       "dependencies": [
-        "sources/van_hien/js/config.js",
-        "sources/van_hien/js/utils.js",
-        "sources/van_hien/js/network/data-hub.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/config.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/utils.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
       ],
       "reuse_notes": "Text normalization, dictionary lookup và cache trùng/được tách sang TextPreprocessor, LocalTextSearch, CachedJsonDataHub và JsonContentRegistry; phần phụ thuộc APP_DATA/STATE bị loại."
     },
@@ -391,8 +391,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/tools/validate_data.py",
-        "sources/van_hien/js/network/data-hub.js"
+        "sources/vietnamese-knowledge-and-retrieval/tools/validate_data.py",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -424,7 +424,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/dialogue-engine.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/dialogue-engine.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -453,8 +453,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/behaviors/village_npc.gd",
-        "sources/Dungeon/behaviors/portal_behavior.gd"
+        "sources/simulation-agent-behavior/behaviors/village_npc.gd",
+        "sources/simulation-agent-behavior/behaviors/portal_behavior.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -487,8 +487,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/nlp/entity-extractor.js",
-        "sources/van_hien/js/network/data-hub.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/entity-extractor.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -520,7 +520,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Plants-vs.-Zombies/core/GameEvents.gd"
+        "sources/game-content-validation/core/GameEvents.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies"
@@ -554,8 +554,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/validators/insight-validator.js",
-        "sources/van_hien/js/ai/agents/goi-mo.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/validators/insight-validator.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/goi-mo.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -587,8 +587,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
-        "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py",
+        "sources/game-content-validation/tools/tests/test_game_ai_studio.py"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies"
@@ -621,7 +621,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies"
@@ -652,7 +652,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+        "sources/game-content-validation/tools/game_ai_studio.py"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies"
@@ -686,9 +686,9 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/core/save_system.gd",
-        "sources/Dungeon/data/world/minimap_config.json",
-        "sources/Dungeon/data/world/local_area_catalog.json"
+        "sources/simulation-agent-behavior/core/save_system.gd",
+        "sources/simulation-agent-behavior/data/world/minimap_config.json",
+        "sources/simulation-agent-behavior/data/world/local_area_catalog.json"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -723,7 +723,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/identity.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/identity.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -752,12 +752,12 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/input-ai.js",
-        "sources/van_hien/js/ai/smart-input-parser.js",
-        "sources/van_hien/js/ai/nlp-tools.js",
-        "sources/van_hien/js/ai/nlp/entity-extractor.js",
-        "sources/van_hien/js/ai/nlp/intent-definitions.js",
-        "sources/van_hien/js/ai/nlp/language-signals.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/smart-input-parser.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp-tools.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/entity-extractor.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/intent-definitions.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/language-signals.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -792,7 +792,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/validators/insight-validator.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/validators/insight-validator.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -821,10 +821,10 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/input-ai.js",
-        "sources/van_hien/js/ai/nlp/intent-definitions.js",
-        "sources/van_hien/js/ai/nlp/language-signals.js",
-        "sources/van_hien/js/ai/smart-input-parser.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/intent-definitions.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/language-signals.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/smart-input-parser.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -855,7 +855,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/core/content_registry.gd"
+        "sources/simulation-agent-behavior/core/content_registry.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -890,9 +890,9 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/agents/knowledge.js",
-        "sources/van_hien/js/network/data-hub.js",
-        "sources/van_hien/data/manifests/agents-manifest.json"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js",
+        "sources/vietnamese-knowledge-and-retrieval/data/manifests/agents-manifest.json"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -923,7 +923,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/network/data-hub.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -955,7 +955,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/core/game_manager.gd"
+        "sources/simulation-agent-behavior/core/game_manager.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -987,9 +987,9 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/pet/pet_agent_coordinator.gd",
-        "sources/Dungeon/pet/pet_state.gd",
-        "sources/Dungeon/pet/pet_time_system.gd"
+        "sources/simulation-agent-behavior/pet/pet_agent_coordinator.gd",
+        "sources/simulation-agent-behavior/pet/pet_state.gd",
+        "sources/simulation-agent-behavior/pet/pet_time_system.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -1026,10 +1026,10 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/agents/knowledge.js",
-        "sources/van_hien/js/ai/agents/literature.js",
-        "sources/van_hien/js/network/data-hub.js",
-        "sources/van_hien/js/search.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/literature.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/search.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1061,8 +1061,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/search.js",
-        "sources/van_hien/js/ai/math-utils.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/search.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1095,7 +1095,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/master.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/master.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1137,7 +1137,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/memory-engine.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/memory-engine.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1166,10 +1166,10 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/pet/pet_agent_coordinator.gd",
-        "sources/Dungeon/pet/pet_interaction_agent.gd",
-        "sources/Dungeon/pet/pet_behavior_agent.gd",
-        "sources/Dungeon/pet/pet_state.gd"
+        "sources/simulation-agent-behavior/pet/pet_agent_coordinator.gd",
+        "sources/simulation-agent-behavior/pet/pet_interaction_agent.gd",
+        "sources/simulation-agent-behavior/pet/pet_behavior_agent.gd",
+        "sources/simulation-agent-behavior/pet/pet_state.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -1252,9 +1252,9 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/scripts/main.gd",
-        "sources/Dungeon/data/campaign.json",
-        "sources/Dungeon/core/campaign_manager.gd"
+        "sources/simulation-agent-behavior/scripts/main.gd",
+        "sources/simulation-agent-behavior/data/campaign.json",
+        "sources/simulation-agent-behavior/core/campaign_manager.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -1289,8 +1289,8 @@
         "Python"
       ],
       "source_paths": [
-        "sources/Prompt/main.py",
-        "sources/Prompt/requirements.txt"
+        "sources/prompt-quality-evaluation/main.py",
+        "sources/prompt-quality-evaluation/requirements.txt"
       ],
       "source_repository": [
         "thandanh83-sys/Prompt"
@@ -1367,10 +1367,10 @@
         "Python"
       ],
       "source_paths": [
-        "sources/Prompt/validator.py",
-        "sources/Prompt/error_rules.py",
-        "sources/Prompt/rules_v38.py",
-        "sources/Prompt/tests/test_validator.py"
+        "sources/prompt-quality-evaluation/validator.py",
+        "sources/prompt-quality-evaluation/error_rules.py",
+        "sources/prompt-quality-evaluation/rules_v38.py",
+        "sources/prompt-quality-evaluation/tests/test_validator.py"
       ],
       "source_repository": [
         "thandanh83-sys/Prompt"
@@ -1435,9 +1435,9 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/contemplative-engine.js",
-        "sources/van_hien/js/ai/literary-engine.js",
-        "sources/van_hien/js/ai/math-utils.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/contemplative-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/literary-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1467,7 +1467,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/network/bus.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/network/bus.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1500,7 +1500,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/output-ai.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/output-ai.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1530,8 +1530,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/master.js",
-        "sources/van_hien/js/ai/output-ai.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/master.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/output-ai.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1562,9 +1562,9 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/config.js",
-        "sources/van_hien/js/utils.js",
-        "sources/van_hien/js/network/data-hub.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/config.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/utils.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1596,7 +1596,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Plants-vs.-Zombies/core/WaveManager.gd"
+        "sources/game-content-validation/core/WaveManager.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies"
@@ -1630,17 +1630,17 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/agents/analysis.js",
-        "sources/van_hien/js/ai/agents/character.js",
-        "sources/van_hien/js/ai/agents/comparison.js",
-        "sources/van_hien/js/ai/agents/fortune.js",
-        "sources/van_hien/js/ai/agents/goi-mo.js",
-        "sources/van_hien/js/ai/agents/history.js",
-        "sources/van_hien/js/ai/agents/khuc-tan-thuong.js",
-        "sources/van_hien/js/ai/agents/knowledge.js",
-        "sources/van_hien/js/ai/agents/literature.js",
-        "sources/van_hien/js/ai/agents/poetics.js",
-        "sources/van_hien/js/ai/agents/translation.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/analysis.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/character.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/comparison.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/fortune.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/goi-mo.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/history.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/khuc-tan-thuong.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/literature.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/poetics.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/translation.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1675,7 +1675,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/pet/pet_state.gd"
+        "sources/simulation-agent-behavior/pet/pet_state.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -1709,8 +1709,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/nlp-tools.js",
-        "sources/van_hien/js/ai/math-utils.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp-tools.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1743,11 +1743,11 @@
         "GDScript"
       ],
       "source_paths": [
-        "sources/Plants-vs.-Zombies/behaviors/PlantBehavior.gd",
-        "sources/Plants-vs.-Zombies/behaviors/ZombieBehavior.gd",
-        "sources/Dungeon/behaviors/enemy_behavior.gd",
-        "sources/Dungeon/behaviors/village_npc.gd",
-        "sources/Dungeon/behaviors/portal_behavior.gd"
+        "sources/game-content-validation/behaviors/PlantBehavior.gd",
+        "sources/game-content-validation/behaviors/ZombieBehavior.gd",
+        "sources/simulation-agent-behavior/behaviors/enemy_behavior.gd",
+        "sources/simulation-agent-behavior/behaviors/village_npc.gd",
+        "sources/simulation-agent-behavior/behaviors/portal_behavior.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies",
@@ -1782,9 +1782,9 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/pet/pet_behavior_agent.gd",
-        "sources/Dungeon/pet/pet_needs_system.gd",
-        "sources/Dungeon/pet/pet_time_system.gd"
+        "sources/simulation-agent-behavior/pet/pet_behavior_agent.gd",
+        "sources/simulation-agent-behavior/pet/pet_needs_system.gd",
+        "sources/simulation-agent-behavior/pet/pet_time_system.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -1818,8 +1818,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/Dungeon/core/save_system.gd",
-        "sources/Dungeon/pet/pet_agent_coordinator.gd"
+        "sources/simulation-agent-behavior/core/save_system.gd",
+        "sources/simulation-agent-behavior/pet/pet_agent_coordinator.gd"
       ],
       "source_repository": [
         "thandanh83-sys/Dungeon"
@@ -1853,8 +1853,8 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/ai/literary-engine.js",
-        "sources/van_hien/js/ai/agents/analysis.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/literary-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/analysis.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
@@ -1886,7 +1886,7 @@
         "JavaScript"
       ],
       "source_paths": [
-        "sources/van_hien/js/audit.js"
+        "sources/vietnamese-knowledge-and-retrieval/js/audit.js"
       ],
       "source_repository": [
         "thandanh83-sys/van_hien"
