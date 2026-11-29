@@ -480,3 +480,41 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 ### Validation boundary
 - Static counts, paths, licenses and tracked temporary-file checks were derived from the non-truncated recursive `main` tree and committed repository files.
 - The README, source index and roadmap updates are documentation changes; CI for this commit is the validation result to consult. No runtime service or external integration was activated by this pass.
+
+## 2026-11-29 — Review of Broad AI / AI Operating System proposal
+
+### Source and repository baseline
+
+- Reviewed the supplied proposal describing a broad, self-organizing AI ecosystem with host orchestration, experience memory, skill generation, self-improvement, unified memory, governance and external-agent composition.
+- The proposal's stated inventory of 45 components and 5 agents is not the latest audited count. The immediately preceding repository audit recorded **47 enabled component manifests and 5 agent manifests**; the 21 platform roles remain a separate roadmap and are not active agents.
+- Current CoreAI remains a Node.js/ESM component and research foundation. The existing implementation roadmap is the source of truth for deployment order and runtime boundaries.
+
+### Mapping to existing CoreAI capabilities
+
+- **Host Agent / harness orchestration:** reuse the actual, separate responsibilities of `TaskPlaybookPlanner` (selects and validates reviewed playbooks), `WorkflowGraphEngine` (executes a supplied DAG), `AgentPipelineOrchestrator` (routes registered agents) and `WorkItemDispatchPlanner` (plans eligibility/dispatch of declared work items). These components do not yet constitute one authenticated, end-to-end host supervisor. Do not create a duplicate planner or collapse the distinct contracts into a single component.
+- **Experience Archive / Skill Forge:** CoreAI already has local persistence and memory foundations, including `VersionedStateStore`, JSON-backed content/cache and local knowledge components. This pass did not verify a dedicated execution-trace archive, success-quality evaluator or automatic skill extraction/registration. Curated `playbooks/` remain reviewed templates, not auto-generated skills.
+- **Self-Improvement / Evolution Engine:** no active self-modifying code-generation, benchmark-feedback or autonomous merge loop was established. The proposal's code generation/review/sandbox cycle remains a future research direction, not an implemented capability.
+- **Unified Memory / Continual Learning:** existing local lexical retrieval, `KnowledgeGraph`, bounded/local memory and versioned persistence are complementary foundations. They are not one unified distributed knowledge graph, vector-memory service or verified continual-learning pipeline. Sheaf-theory/SELECT and the proposed Neo4j/Qdrant choices are unvalidated options, not adopted architecture decisions.
+- **Governance & Safety Plane:** request/schema/evidence validation and static network-policy checks already exist. Central capability authorization, a complete approval service, DLP/redaction lifecycle and centralized audit governance remain roadmap gaps.
+- **Composable Intelligence / external agents:** `ModelProviderRouter` selects host-injected adapter descriptors; it does not itself call providers. No concrete live provider runtime or general external-agent adapter was verified in this review.
+
+### Architecture decisions and implementation order
+
+1. Preserve the repository's contracts-first roadmap: complete the local authenticated Web/CLI vertical slice before introducing distributed services or broad autonomy.
+2. Treat a future Host Agent as a composition/supervision layer over the existing planner, DAG executor, agent pipeline and dispatch planner. Specify its request, capability, task-state, cancellation, timeout, budget and error contracts before implementation.
+3. Add experience recording only with provenance, bounded retention, privacy/redaction rules and explicit evaluation labels. Promote successful traces into reviewed playbooks; do not automatically turn raw execution history into trusted skills.
+4. Defer self-modifying code. Any later code proposal must be isolated, testable, diff-based and subject to independent evaluation plus human approval; it must not write directly to `main`.
+5. Keep memory modular until a retrieval/evaluation benchmark and deletion/tenant-isolation policy justify consolidation. Do not select a graph/vector database solely from the proposal.
+6. Implement governance at execution boundaries before enabling external writes, code execution, autonomous discovery or external-agent actions. Default-deny remains in force.
+7. Keep the runtime provider-neutral and Node.js/ESM. A Python orchestration runtime or additional infrastructure dependencies would require a separate architecture decision record and measured justification.
+
+### Not implemented by this review
+
+- No new component, agent, adapter, database, message bus, provider integration or runtime service was created.
+- No autonomous code generation, self-merge, external crawling, distributed memory, vector database or cross-agent execution was enabled.
+- The six concepts in the supplied proposal are recorded as design mapping and future work; they do not change active component or agent counts.
+
+### Validation boundary
+
+- This is a documentation-only review based on the committed repository files and the supplied proposal.
+- No runtime tests were run by this log update. CI for the resulting documentation commit must be checked separately; this entry does not claim a passing workflow.
