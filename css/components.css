@@ -108,7 +108,7 @@
   place-items: center;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  font-family: Georgia, serif;
+  font-family: var(--font-body);
   font-size: .85rem;
   font-weight: 600;
   letter-spacing: 0;
@@ -166,7 +166,7 @@
   border-radius: 14px;
   color: var(--accent-deep);
   background: var(--accent-pale);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-size: 1rem;
 }
 .principle-card h3 {
@@ -206,7 +206,7 @@
 }
 .layer-number {
   color: var(--accent);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-size: 1.12rem;
 }
 .layer-category {
@@ -341,7 +341,7 @@
   border: 1px solid rgba(185, 111, 99, .55);
   border-radius: 10px 10px 13px 10px;
   color: var(--seal);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-size: .83rem;
   font-weight: 700;
   letter-spacing: .06em;
@@ -350,15 +350,19 @@
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
+  opacity: 1;
+  transform: none;
   transition: opacity .7s var(--ease), transform .7s var(--ease);
 }
-.reveal.visible {
+.js-enabled .reveal:not(.visible) {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+.js-enabled .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
-.js-enabled .reveal:not(.visible) { pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
