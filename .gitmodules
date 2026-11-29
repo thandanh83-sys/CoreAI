@@ -79,3 +79,110 @@
 	url = https://github.com/Alishahryar1/free-claude-code.git
 	branch = main
 
+[submodule "sources/ai-ecosystem/orchestration/crewai"]
+	path = sources/ai-ecosystem/orchestration/crewai
+	url = https://github.com/crewAIInc/crewAI.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/orchestration/coagent"]
+	path = sources/ai-ecosystem/orchestration/coagent
+	url = https://github.com/OpenCSGs/coagent.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/orchestration/stirrup"]
+	path = sources/ai-ecosystem/orchestration/stirrup
+	url = https://github.com/ArtificialAnalysis/Stirrup.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/multimodal/minicpm-o"]
+	path = sources/ai-ecosystem/multimodal/minicpm-o
+	url = https://github.com/OpenBMB/MiniCPM-V.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/multimodal/qwen2.5-omni"]
+	path = sources/ai-ecosystem/multimodal/qwen2.5-omni
+	url = https://github.com/QwenLM/Qwen2.5-Omni.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/multimodal/llava-onevision-2"]
+	path = sources/ai-ecosystem/multimodal/llava-onevision-2
+	url = https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/retrieval/lightrag"]
+	path = sources/ai-ecosystem/retrieval/lightrag
+	url = https://github.com/HKUDS/LightRAG.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/retrieval/leann"]
+	path = sources/ai-ecosystem/retrieval/leann
+	url = https://github.com/StarTrail-org/LEANN.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/retrieval/haiku-rag"]
+	path = sources/ai-ecosystem/retrieval/haiku-rag
+	url = https://github.com/ggozad/haiku.rag.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/coding/starcoder2"]
+	path = sources/ai-ecosystem/coding/starcoder2
+	url = https://github.com/bigcode-project/starcoder2.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/coding/cwm"]
+	path = sources/ai-ecosystem/coding/cwm
+	url = https://github.com/facebookresearch/cwm.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/coding/stable-diffcoder"]
+	path = sources/ai-ecosystem/coding/stable-diffcoder
+	url = https://github.com/ByteDance-Seed/Stable-DiffCoder.git
+	branch = master
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/omnilingual-asr"]
+	path = sources/ai-ecosystem/speech/omnilingual-asr
+	url = https://github.com/facebookresearch/omnilingual-asr.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/vibevoice"]
+	path = sources/ai-ecosystem/speech/vibevoice
+	url = https://github.com/microsoft/VibeVoice.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/moonshine"]
+	path = sources/ai-ecosystem/speech/moonshine
+	url = https://github.com/moonshine-ai/moonshine.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/agent-harness/oxygent"]
+	path = sources/ai-ecosystem/agent-harness/oxygent
+	url = https://github.com/jd-opensource/OxyGent.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/agent-harness/selectools"]
+	path = sources/ai-ecosystem/agent-harness/selectools
+	url = https://github.com/johnnichev/selectools.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/agent-harness/deepagents"]
+	path = sources/ai-ecosystem/agent-harness/deepagents
+	url = https://github.com/langchain-ai/deepagents.git
+	branch = main
+	shallow = true
