@@ -983,3 +983,19 @@ html[data-theme="dark"] .intro-file-row code, html[data-theme="dark"] .intro-fil
   .intro-file-row { grid-template-columns: minmax(105px,.9fr) minmax(0,1.1fr); gap: 8px; font-size: .7rem; }
   .intro-file-row code { font-size: .66rem; }
 }
+
+
+/* Custom folder illustrations and CoreAI identity mark. */
+.presentation-mark { display:inline-flex; align-items:center; }
+.presentation-mark img { display:block; width:42px; height:42px; object-fit:contain; }
+.art-core-image { position:relative; z-index:2; display:block; width:150px; height:150px; filter:drop-shadow(0 22px 28px rgba(54,102,143,.16)); }
+.folder-list > div { grid-template-columns:72px minmax(0,1fr); align-items:center; }
+.folder-illustration { grid-row:span 2; display:block; width:62px; height:62px; object-fit:contain; }
+@media(max-width:600px) {
+  .presentation-mark img { width:38px; height:38px; }
+  .art-core-image { width:92px; height:92px; }
+  .folder-list > div { grid-template-columns:58px minmax(0,1fr); }
+  .folder-illustration { width:48px; height:48px; }
+}
+html[data-theme="dark"] .presentation-mark img,
+html[data-theme="dark"] .folder-illustration { filter:brightness(1.18) saturate(.9); }
