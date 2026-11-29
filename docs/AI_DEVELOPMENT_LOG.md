@@ -39,5 +39,5 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 ### Validation
 
 - Baseline CI: success.
-- CI của commit cleanup: chờ workflow mới chạy; chỉ cập nhật trạng thái pass sau khi Actions kết thúc thành công.
-- Chưa tuyên bố đã chạy test local từ máy người dùng.
+- CI của commit cleanup `dff969ce6a6a1c9814f672293bc0b1457c934523`: **success**; cả JavaScript và Python jobs đều hoàn tất thành công. [Run 46221944636](https://github.com/thandanh83-sys/CoreAI/actions/runs/46221944636).
+- Đây là kết quả CI trên GitHub, không phải kết quả chạy test local trên máy người dùng.
