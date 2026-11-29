@@ -64,7 +64,6 @@ const yearElement = document.getElementById("current-year");
 const views = [...document.querySelectorAll(".view[id^='view-']")];
 const viewIds = new Set(views.map((view) => view.id.replace("view-", "")));
 const scrollPositions = new Map();
-const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 const revealObserver = !reduceMotion && "IntersectionObserver" in window
   ? new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
