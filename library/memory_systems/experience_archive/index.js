@@ -216,7 +216,7 @@ export class ExperienceArchive {
     this.queue = Promise.resolve();
   }
 
-  async list({scopeId, limit = 50} = {}) {
+  async list({scopeId, limit = Math.min(50, this.maxRecords)} = {}) {
     validateId(scopeId, "scopeId");
     if (!Number.isInteger(limit) || limit < 1 || limit > this.maxRecords) {
       throw new RangeError("limit must be between 1 and maxRecords");
@@ -247,7 +247,7 @@ export class ExperienceArchive {
     capability,
     since,
     until,
-    limit = 50
+    limit = Math.min(50, this.maxRecords)
   } = {}) {
     validateId(scopeId, "scopeId");
     if (status !== undefined && !RUN_STATUSES.has(status)) throw new TypeError("Unsupported status filter");
