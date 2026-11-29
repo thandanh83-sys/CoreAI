@@ -21,8 +21,9 @@ Việc phát hiện manifest không tự chứng nhận production-ready. Cần 
 
 | Thư mục | Trách nhiệm |
 |---|---|
+| `machine_learning/` | Bayesian, KNN, decision tree, clustering, recommender và reinforcement learning |
 | `input_processing/` | Chuẩn hóa, phân đoạn, nhận diện intent và thực thể |
-| `knowledge_systems/` | JSON registry, cache, lexical search và graph |
+| `knowledge_systems/` | JSON registry, cache, lexical/vector search và graph |
 | `memory_systems/` | Task memory, context, state và experience archive |
 | `reasoning_and_decision/` | Đánh giá mục tiêu, metric và lựa chọn theo luật |
 | `agent_systems/` | Agent facade, planner, dispatch và workflow |
@@ -44,7 +45,9 @@ Việc phát hiện manifest không tự chứng nhận production-ready. Cần 
 - Python/GDScript có thể xuất hiện trong catalog hoặc source; Node.js không tự thực thi hai ngôn ngữ đó.
 - `sources/` không được registry tự động import hay chạy.
 - Component không tự có quyền gọi model API, đọc credential, shell, network hoặc external write.
-- Deterministic rules và lexical retrieval không phải LLM.
+- Deterministic rules và lexical/vector retrieval không phải LLM.
+- Machine-learning components là các thuật toán đã nêu trong manifest; chúng không mặc định là neural networks hoặc language models.
+- VectorSimilarityIndex nhận embedding do caller tạo; nó không có embedding model.
 
 ## Từ ý tưởng đến component
 

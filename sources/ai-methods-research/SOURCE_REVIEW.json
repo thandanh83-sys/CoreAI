@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "purpose": "Pinned research references for AI method exploration; metadata only, no upstream source snapshots copied.",
+  "reviewed_at": "2026-11-30",
+  "repositories": [
+    {
+      "id": "scikit-learn",
+      "url": "https://github.com/scikit-learn/scikit-learn",
+      "branch": "main",
+      "commit": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+      "license": "BSD-3-Clause",
+      "files": [
+        "sklearn/naive_bayes.py",
+        "sklearn/neighbors/_classification.py",
+        "sklearn/cluster/_kmeans.py",
+        "sklearn/tree/_classes.py"
+      ],
+      "findings": [
+        "fit/predict estimator lifecycle",
+        "log-space class probability calculations",
+        "distance weighted nearest neighbor voting",
+        "K-Means initialization and inertia",
+        "Gini criterion and tree stopping rules"
+      ]
+    },
+    {
+      "id": "transformers-js",
+      "url": "https://github.com/huggingface/transformers.js",
+      "branch": "main",
+      "commit": "890e398f3fe99e52e855ffc4f2c81fccbe762dd5",
+      "license": "Apache-2.0",
+      "files": [
+        "packages/transformers/src/pipelines.js",
+        "packages/transformers/src/pipelines/text-classification.js",
+        "packages/transformers/src/pipelines/image-classification.js"
+      ],
+      "findings": [
+        "task-oriented pipeline interface",
+        "separate tokenizer/processor and model calls",
+        "label/score output shape",
+        "optional image and text tasks"
+      ],
+      "integration": "Host-injected adapter added with manifest disabled; no runtime/model package installed."
+    },
+    {
+      "id": "gymnasium",
+      "url": "https://github.com/Farama-Foundation/Gymnasium",
+      "branch": "main",
+      "commit": "ea0634c3451899530ad8f510d05db0d128901a00",
+      "license": "MIT",
+      "files": [
+        "gymnasium/core.py"
+      ],
+      "findings": [
+        "reset and step environment lifecycle",
+        "five-field step result",
+        "terminated and truncated distinction"
+      ],
+      "integration": "Tabular Q-learning primitive added; no environment runner."
+    },
+    {
+      "id": "langgraph",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "branch": "main",
+      "commit": "3e3dbd42c5329dd404669ccd923c005c814bee3a",
+      "license": "MIT",
+      "files": [
+        "libs/cli/js-examples/src/agent/graph.ts",
+        "libs/cli/js-examples/src/agent/state.ts"
+      ],
+      "findings": [
+        "typed state annotations",
+        "reducers and defaults",
+        "node partial updates",
+        "conditional graph routing"
+      ],
+      "integration": "Research only; compare against existing WorkflowGraphEngine before adding checkpoint/reducer support."
+    },
+    {
+      "id": "haystack",
+      "url": "https://github.com/deepset-ai/haystack",
+      "branch": "main",
+      "commit": "979c6fdd685fbf452edba594f7c5d5304b9c668b",
+      "license": "Apache-2.0",
+      "files": [
+        "README.md",
+        "docs-website/docs/concepts/pipelines.mdx",
+        "docs-website/docs/pipeline-components/classifiers.mdx"
+      ],
+      "findings": [
+        "modular pipeline architecture",
+        "retrieval/ranking/generation component boundaries",
+        "agents, multimodal and RAG integration seams"
+      ],
+      "integration": "Research only; OpenMind currently has lexical retrieval and a vector index, not an end-to-end RAG runtime."
+    }
+  ],
+  "reuse_policy": "Algorithm implementations in library are independent JavaScript implementations. Source file paths are cited for study; do not copy upstream code without preserving its license/notice obligations.",
+  "model_and_dataset_license_note": "Repository code license does not automatically grant rights to model weights, model cards, datasets or linked binary assets."
+}

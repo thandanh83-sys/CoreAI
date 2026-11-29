@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "vector-similarity-index",
+  "type": "system",
+  "name": "Vector Similarity Index",
+  "version": "1.0.0",
+  "category": "knowledge_systems",
+  "description": "A dependency-free in-memory vector index with cosine, dot-product and Euclidean ranking; accepts caller-generated embeddings and does not create embeddings itself.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "VectorSimilarityIndex",
+  "capabilities": [
+    "index-caller-provided-vectors",
+    "search-vectors-by-cosine-similarity",
+    "search-vectors-by-dot-product",
+    "search-vectors-by-euclidean-distance",
+    "filter-vector-metadata"
+  ],
+  "keywords": [
+    "vector search",
+    "embedding index",
+    "cosine similarity",
+    "nearest vector",
+    "semantic retrieval adapter"
+  ],
+  "tags": [
+    "vector-retrieval",
+    "caller-provided-embeddings",
+    "no-embedding-model",
+    "in-memory"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "status": "VECTOR_INDEX_ONLY_NO_EMBEDDING_MODEL"
+}

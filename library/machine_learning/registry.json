@@ -1,0 +1,15 @@
+{
+  "active_modules": [
+    "naive-bayes-text-classifier",
+    "knn-classifier",
+    "decision-tree-classifier",
+    "kmeans-clustering",
+    "collaborative-filtering-recommender",
+    "q-learning-agent",
+    "vector-similarity-index"
+  ],
+  "optional_disabled": [
+    "transformers-js-pipeline-adapter"
+  ],
+  "source_review": "sources/ai-methods-research/SOURCE_REVIEW.json"
+}

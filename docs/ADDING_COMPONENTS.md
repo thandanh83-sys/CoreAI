@@ -4,7 +4,7 @@ OpenMind uses a manifest-driven component registry. The runtime discovers manife
 
 ## Add a component
 
-1. Choose a functional category, such as `library/agent_systems/my-agent/` or `library/reasoning_and_decision/my-engine/`.
+1. Choose a functional category, such as `library/agent_systems/my-agent/`, `library/reasoning_and_decision/my-engine/` or `library/machine_learning/my-model/`.
 2. Add `component.json` using `library/component.schema.json`.
 3. Add the implementation in the language appropriate to the component.
 4. Add a supported runtime adapter if that language is not handled by an existing runtime.
@@ -89,6 +89,10 @@ python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 `npm --prefix library run catalog:build` regenerates `CATALOG/discovered-components.json`, `CATALOG/discovered-agents.json` and the component search entries in `CATALOG/index.json`.
 
 Runtime discovery does not depend on generated catalogs; the manifest remains the source of truth.
+
+## Machine-learning components
+
+Classical algorithms are grouped in `library/machine_learning/`. Each model has a local contract and tests; check its README before composing it. The vector index accepts precomputed embeddings only. The optional Transformers.js adapter is disabled until the host installs and reviews the runtime/model. A test using a fake pipeline verifies an adapter contract, not model inference.
 
 ## Existing local-only systems
 

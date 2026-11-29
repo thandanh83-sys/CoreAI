@@ -634,5 +634,65 @@
     "review_doc": "docs/CLAUDE_CODE_SOURCE_REVIEW.md",
     "inventory": "Complete non-truncated recursive Git tree index; pinned AGPL-3.0-only submodule reference; no runtime activation or provider configuration.",
     "function": "Independent local multi-provider coding-agent gateway/proxy with API compatibility, model routing, fallbacks and local providers."
+  },
+  {
+    "id": "scikit-learn-ai-methods",
+    "repository": "scikit-learn/scikit-learn",
+    "branch": "main",
+    "source_path": "sources/ai-methods-research/",
+    "license": "BSD-3-Clause",
+    "status": "REVIEWED_EXTERNAL_REFERENCE",
+    "source_commit": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+    "review_doc": "docs/AI_PARADIGMS_AND_RESEARCH.md",
+    "inventory": "Metadata-only source reference; reviewed naive_bayes.py, neighbors/_classification.py, cluster/_kmeans.py and tree/_classes.py. No upstream source snapshot copied.",
+    "function": "Classical supervised and unsupervised ML algorithm design references."
+  },
+  {
+    "id": "huggingface-transformers-js",
+    "repository": "huggingface/transformers.js",
+    "branch": "main",
+    "source_path": "sources/ai-methods-research/",
+    "license": "Apache-2.0",
+    "status": "REVIEWED_OPTIONAL_RUNTIME_REFERENCE",
+    "source_commit": "890e398f3fe99e52e855ffc4f2c81fccbe762dd5",
+    "review_doc": "docs/AI_PARADIGMS_AND_RESEARCH.md",
+    "inventory": "Metadata-only reference; reviewed pipeline registry and text/image classification pipelines. OpenMind adds a disabled host-injected adapter; package and model assets are not installed.",
+    "function": "Transformer text, vision and audio inference pipeline patterns."
+  },
+  {
+    "id": "gymnasium-reinforcement-learning",
+    "repository": "Farama-Foundation/Gymnasium",
+    "branch": "main",
+    "source_path": "sources/ai-methods-research/",
+    "license": "MIT",
+    "status": "REVIEWED_EXTERNAL_REFERENCE",
+    "source_commit": "ea0634c3451899530ad8f510d05db0d128901a00",
+    "review_doc": "docs/AI_PARADIGMS_AND_RESEARCH.md",
+    "inventory": "Metadata-only reference; reviewed gymnasium/core.py environment reset/step contract. No environment source snapshot copied.",
+    "function": "Reinforcement learning environment API, termination and truncation semantics."
+  },
+  {
+    "id": "langgraph-stateful-agents",
+    "repository": "langchain-ai/langgraph",
+    "branch": "main",
+    "source_path": "sources/ai-methods-research/",
+    "license": "MIT",
+    "status": "REVIEWED_DESIGN_REFERENCE",
+    "source_commit": "3e3dbd42c5329dd404669ccd923c005c814bee3a",
+    "review_doc": "docs/AI_PARADIGMS_AND_RESEARCH.md",
+    "inventory": "Metadata-only reference; reviewed JavaScript graph/state examples. Existing OpenMind workflow graph retained pending a checkpoint/reducer gap analysis.",
+    "function": "Stateful agent graphs, reducers and conditional routing."
+  },
+  {
+    "id": "haystack-modular-rag",
+    "repository": "deepset-ai/haystack",
+    "branch": "main",
+    "source_path": "sources/ai-methods-research/",
+    "license": "Apache-2.0",
+    "status": "REVIEWED_DESIGN_REFERENCE",
+    "source_commit": "979c6fdd685fbf452edba594f7c5d5304b9c668b",
+    "review_doc": "docs/AI_PARADIGMS_AND_RESEARCH.md",
+    "inventory": "Metadata-only reference; README and pipeline/agent documentation reviewed. No full Haystack source tree copied.",
+    "function": "Modular retrieval, ranking, pipeline and multimodal RAG architecture."
   }
 ]
