@@ -183,9 +183,23 @@ test("serializes concurrent appends without losing records", async () => {
   }
 });
 
-test("validates archive size settings", async () => {
-  await assert.rejects(async () => {
-    const f = await fixture({maxRecords: 0});
+test("reopens a persisted archive without losing structured history", async () => {
+  const f = await fixture();
+  try {
+    await f.archive.record(baseRecord());
+    const reopened = new ExperienceArchive({
+      filePath: join(f.root, "experiences.json"),
+      clock: () => new Date("2026-11-29T10:00:00.000Z")
+    });
+    const restored = await reopened.get("run-1", {scopeId: "tenant-a"});
+    assert.equal(restored.evaluation.passed, true);
+    assert.equal(restored.steps[0].capability, "retrieve-notes");
+  } finally {
     await f.cleanup();
-  }, /maxRecords/);
+  }
+});
+
+test("validates archive size settings", () => {
+  assert.throws(() => new ExperienceArchive({filePath: "unused.json", maxRecords: 0}), /maxRecords/);
+  assert.throws(() => new ExperienceArchive({filePath: "unused.json", maxSteps: 1001}), /maxSteps/);
 });
