@@ -133,3 +133,23 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - The recursive tree still contains 481 tracked files; the move changed paths, not file count.
 - Final CI run [46222880402](https://github.com/thandanh83-sys/CoreAI/actions/runs/46222880402) completed successfully. JavaScript tests, Python tests and generated catalog verification all passed.
 - The remote `main` branch is committed and CI-verified. Files that exist only in a local, unpushed working tree remain outside GitHub's visibility and cannot be confirmed from this remote audit.
+
+
+## 2026-11-29 — Unified multi-platform platform foundation
+
+### Added
+
+- Added the target architecture for one CoreAI system serving iOS, Android, Web, CLI and automation through a shared gateway, request contract, orchestrator and logical data layer.
+- Added a roadmap for six platform-agent groups and 21 roles. The catalog explicitly distinguishes partial existing capabilities from roles not implemented; it is not a runtime agent registry.
+- Added a JSON Schema request envelope with source, actor, session, task mode, text/asset/event inputs, output preferences and trace metadata.
+- Added a multidimensional resource taxonomy: `AI_TYPE`, `IND`, `SUB`, `USE`.
+- Added the `prompts/`, `playbooks/`, `knowledge/` and `experiments/` curated content areas and a conservative example INI under `configs/platform/`.
+
+### Design corrections and boundaries
+
+- The example INI uses valid key/value sections; the raw rule rows in the supplied proposal were not compatible with Python `configparser`.
+- The supplied Python orchestrator is simulation-only: it sleeps and returns success without invoking a provider, crawler, API or real agent; its rules are unused and its worker limit does not constrain every task.
+- Discovery remains disabled in the example config. Production crawling requires reviewed allowlists, redirect validation and SSRF protections.
+- No platform gateway, iOS/Android adapter, provider router, vector database, distributed store, multimodal extractor or approval service was created or represented as active in this documentation change.
+- Existing runtime inventory remains 43 enabled components and 5 agent manifests. The 21-role platform roadmap is not included in those active counts.
+- The request schema/config/catalog and documentation do not add runtime components; activation requires implementation and tests.

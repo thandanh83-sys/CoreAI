@@ -10,7 +10,12 @@
 | `sources/` | Kho nguồn tham khảo được phân loại theo chức năng; không tự động thực thi ([Source index](sources/README.md)) |
 | `CATALOG/` | Danh mục component đang phát hiện, agent, taxonomy và lịch sử nghiên cứu |
 | `docs/` | Kiến trúc, nhật ký AI, kiểm định nguồn và hướng dẫn |
-| `configs/` | Cấu hình/profile phụ trợ |
+| `configs/` | Cấu hình/profile phụ trợ và cấu hình nền tảng mẫu |
+| `schemas/` | Schema giao tiếp chuẩn giữa thiết bị và CoreAI |
+| `prompts/` | System prompt, meta-prompt và prompt có phiên bản |
+| `playbooks/` | Quy trình tác vụ có đầu vào, bước chạy và tiêu chí hoàn tất |
+| `knowledge/` | Tri thức đã tuyển chọn, có nguồn và phiên bản |
+| `experiments/` | Benchmark, thử nghiệm và log nghiên cứu |
 
 ## Trạng thái hiện tại
 
@@ -18,6 +23,14 @@
 - **5 agent** có type `agent`; system điều phối không bị tính nhầm thành agent.
 - **55 mục** trong `CATALOG/modules.json` là ledger lịch sử/nguồn tham khảo, không phải số component đang chạy.
 - Không có kết luận rằng các heuristic/rule engine là mô hình LLM hay autonomous reasoning.
+
+## Kiến trúc AI hợp nhất đa nền tảng
+
+- [Unified AI Platform Architecture](docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md): kiến trúc đích cho iOS, Android, Web, CLI và automation dùng chung gateway, orchestration và data contracts.
+- [Platform Agent Roadmap](docs/PLATFORM_AGENT_ROADMAP.md): 6 nhóm, 21 vai trò; đánh dấu phần có sẵn một phần và phần chưa triển khai.
+- [Platform request schema](schemas/platform-request-envelope.schema.json): hợp đồng JSON đầu vào thống nhất.
+- [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tham khảo, chưa được runtime hiện tại tự nạp.
+- [Resource taxonomy](CATALOG/resource-taxonomy.json): nhãn đa chiều AI_TYPE, IND, SUB và USE.
 
 ## Các lớp năng lực
 
@@ -65,3 +78,4 @@ GitHub Actions kiểm tra JavaScript, Python bridge, Prompt Linter và tính nh�
 - [Adding Components](docs/ADDING_COMPONENTS.md)
 - [Third-party Notices](docs/THIRD_PARTY_NOTICES.md)
 - [Source Archive Index](sources/README.md)
+- [Prompts](prompts/README.md) · [Playbooks](playbooks/README.md) · [Knowledge](knowledge/README.md) · [Experiments](experiments/README.md)

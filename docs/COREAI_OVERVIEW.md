@@ -13,14 +13,14 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Git-tracked files | 481 | Toàn bộ blob trong cây `main` tại commit rà soát |
+| Git-tracked files | 492 | Toàn bộ blob trong cây `main` tại snapshot trước cập nhật mục lục platform |
 | Component manifests | 43 | Manifest tìm thấy dưới `library/` |
 | Enabled components | 43 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
 
-Số liệu là snapshot của commit `00767150b3d143257505fd2232056c5105eec77e`, có thể thay đổi khi thêm component.
+Số liệu là snapshot của commit `464797fda504d79869f1fca64be3dbbd1991ba8b`, sau khi thêm tài liệu kiến trúc platform, catalog roadmap, taxonomy, request schema và các vùng nội dung. Thư mục tài liệu mới không làm tăng số component/agent runtime.
 
 ## 3. Source archive
 
@@ -114,3 +114,20 @@ CI workflow `.github/workflows/coreai-checks.yml` chạy JavaScript tests, Pytho
 3. Mỗi component phải có manifest, contract, test và provenance.
 4. Giữ mã upstream trong `sources/`; chỉ chuyển phần provider-independent có ích.
 5. Không xóa archive vì chưa tích hợp; cập nhật status và lý do giữ source-only.
+
+
+## 11. Unified platform target
+
+CoreAI hướng tới một hệ thống AI dùng chung cho iOS, Android, Web, CLI và automation. Kiến trúc đích, luồng request, data contracts và ranh giới an toàn được mô tả tại [Unified AI Platform Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md).
+
+- Sáu nhóm mục tiêu có 21 vai trò; trạng thái và mapping theo component được theo dõi riêng trong `CATALOG/platform-agent-groups.json`.
+- Ma trận triển khai: [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md).
+- Request envelope: `schemas/platform-request-envelope.schema.json`.
+- Resource taxonomy: `CATALOG/resource-taxonomy.json`.
+- Bốn lớp nội dung: `prompts/`, `knowledge/`, `configs/` + `library/`, và `playbooks/`; `experiments/` lưu nghiên cứu; `sources/` tiếp tục giữ upstream snapshots.
+
+### Ranh giới hiện tại
+
+CoreAI chưa có API Gateway đa nền tảng, cross-device session service, mobile adapters, provider/model router, shared distributed store, vector database, multimodal pipeline hoặc approval service. `RequestResponseBus` có BroadcastChannel transport mẫu, không phải giao thức đồng bộ qua Internet. `WorkflowGraphEngine` thực thi DAG do caller cung cấp, không tự phân rã task. `VersionedStateStore` là local file persistence, không phải shared database.
+
+Không tạo manifest rỗng để đánh dấu agent tương lai là active. Chỉ nâng trạng thái roadmap khi có implementation, contract, test và CI.
