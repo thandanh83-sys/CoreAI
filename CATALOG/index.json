@@ -967,5 +967,9 @@
     "CATALOG/modules.json is a historical/source-analysis ledger; its entries are not all active modules.",
     "Discovery does not imply production readiness; check component tests and CI.",
     "Source snapshots under sources/ are not imported or executed by the library registry."
-  ]
+  ],
+  "other_assets": {
+    "network_profiles": "CATALOG/network-profiles.json",
+    "config_root": "configs/"
+  }
 }
