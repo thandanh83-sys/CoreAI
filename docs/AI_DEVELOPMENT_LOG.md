@@ -1,5 +1,14 @@
 # AI Development Log
 
+## 2026-11-29 — Independent CoreAI workspaces
+
+- Restructured the root presentation as six independent views: Home, Architecture, Library, Repository, Principles and Status.
+- Only the active view is displayed. Scrolling to the bottom of Home does not reveal the Architecture or Library views; navigation switches the workspace in place.
+- Added active navigation states, direct hash links, browser back/forward support, saved scroll positions per view and a responsive mobile menu.
+- Retained the individual `pages/*.html` files as no-JavaScript and direct-link fallbacks.
+- Kept the common Times New Roman typography, pale-blue identity and softened background image. No runtime component, manifest, catalog, source archive or dependency was changed.
+
+
 ## 2026-11-29 — Multi-page presentation and Times New Roman typography
 
 - Reorganized the introduction into separate static pages: home, architecture, library, repository map, principles and project status.
