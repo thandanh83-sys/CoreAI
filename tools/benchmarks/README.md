@@ -5,7 +5,7 @@
 This directory contains deterministic benchmark contracts for CoreAI's governance, memory, Skill Forge and Host Agent foundations. It is not a benchmark execution service by itself.
 
 - \`foundation-regression-suite.json\` lists stable benchmark IDs, descriptions, metric types and minimum pass scores.
-- \`validate_benchmarks.py\` checks the benchmark registry format and safety policy fields.
+- \`scripts/validate-benchmarks.py\` checks the benchmark registry format and safety policy fields.
 - JavaScript component tests remain the executable contract tests. An external benchmark runner may collect reports and pass them to EvolutionEngine.
 
 ## Safety boundary
