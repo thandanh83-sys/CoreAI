@@ -82,7 +82,7 @@ async function switchView(viewId, options = {}) {
     return true;
   }
 
-  scrollPositions[activeView] = window.scrollY;
+  scrollPositions[activeView] = views.find(view => view.dataset.view === activeView)?.scrollTop || 0;
   const previous = views.find(view => view.dataset.view === activeView);
   if (previous) {
     previous.classList.remove("active");
@@ -108,7 +108,7 @@ async function switchView(viewId, options = {}) {
 
   await new Promise(resolve => requestAnimationFrame(resolve));
   if (token !== switchToken) return false;
-  window.scrollTo({ top: restoreScroll ? (scrollPositions[viewId] || 0) : 0, behavior: "instant" });
+  next.scrollTop = restoreScroll ? (scrollPositions[viewId] || 0) : 0;
   return true;
 }
 
@@ -144,4 +144,4 @@ if (!location.hash) {
   url.hash = activeView;
   history.replaceState({ view: activeView }, "", url);
 }
-window.scrollTo(0, 0);
+views.find(view => view.dataset.view === activeView)?.scrollTo(0, 0);
