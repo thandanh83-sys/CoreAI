@@ -1876,6 +1876,40 @@
         "nodejs-standard-library"
       ],
       "reuse_notes": "Surface heuristics only; no semantic analysis, true rhyme or general literary reasoning."
+    },
+    {
+      "id": "diagnostic-runner",
+      "name": "Composable Diagnostic Runner",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/diagnostic_runner/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/van_hien/js/audit.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Register caller-injected health checks",
+        "Run sequential diagnostic suites",
+        "Return structured pass/fail/skip reports",
+        "Support cancellation and critical-check short-circuiting"
+      ],
+      "keywords": [
+        "diagnostic runner",
+        "health checks",
+        "system audit",
+        "structured diagnostics",
+        "runtime health"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "reuse_notes": "Adapts the independent-check and failure-isolation pattern from the source audit suite. No app globals, network, filesystem, DOM, or autonomous behavior."
     }
   ],
   "global_notes": [
