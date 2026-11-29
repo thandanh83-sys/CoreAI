@@ -624,3 +624,12 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 - Added tests for minimum repeated evidence, distinct-task thresholds, evaluation gating, ordered-sequence grouping, scope/intent filters, deterministic IDs and governance flags.
 - GitHub Actions for the latest component/catalog commit must be checked before marking this addition CI-verified.
+
+## 2026-11-29 — Host Agent to Experience Archive integration
+
+- Added optional `experienceArchive.record()` injection to `HostAgent`. After a DAG run, HostAgent records run/task IDs, scope bound to the trusted principal, intent, final run status, playbook ID/version and compact per-step capability/status/attempt metadata.
+- Optional evaluator metadata and opaque artifact references can be passed by the trusted host. Raw inputs, node outputs and free-form errors are never sent to the archive.
+- Archive write failure does not overwrite or fail the completed workflow result; the response reports the stable `ARCHIVE_WRITE_FAILED` code without leaking exception details.
+- Added HostAgent tests for scoped archive writes and for preserving execution results when archive persistence fails.
+- Updated HostAgent manifest/discovery/search metadata and architecture documentation. ExperienceArchive remains optional and is not required for local HostAgent execution.
+- The GitHub Actions run for the latest commit must be checked before marking this integration CI-verified.
