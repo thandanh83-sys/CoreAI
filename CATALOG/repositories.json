@@ -308,5 +308,71 @@
     "review_doc": "docs/DEEPSEEK_SOURCE_REVIEW.md",
     "inventory": "Full upstream default-branch Git tree pinned as a submodule: 63 tree entries, 56 blobs, 36869832 tracked blob bytes. Initialize with git submodule update --init --recursive. Model weights/checkpoints are not included.",
     "function": "Vision-language MoE, VQA/OCR/document-chart understanding/visual grounding, model config, inference scripts and Gradio demo."
+  },
+  {
+    "id": "awesome-google-dorks",
+    "repository": "Tobee1406/Awesome-Google-Dorks",
+    "branch": "main",
+    "source_path": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json",
+    "license": "AGPL-3.0 (LICENSE checked)",
+    "status": "REFERENCE_INDEXED_NOT_MIRRORED",
+    "source_commit": "54d3e4295e10535863f04a31601bc070c4ef7666",
+    "last_commit_at": "2024-07-01T15:19:22Z",
+    "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
+    "function": "Google search operators and public-index search reference; contains dork examples for documents, devices, directories and login surfaces.",
+    "scope_note": "Metadata/reference only in CoreAI; query payloads are not copied into the active runtime. Use only for authorized, privacy-respecting defensive review."
+  },
+  {
+    "id": "secops-google-dork-collection",
+    "repository": "frknaykc/SecOps-Google-Dork-Collection",
+    "branch": "main",
+    "source_path": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json",
+    "license": "0BSD (LICENSE checked)",
+    "status": "REFERENCE_INDEXED_NOT_MIRRORED",
+    "source_commit": "50424f7174909c3ee609b78c25e99e137b56cf01",
+    "last_commit_at": "2026-11-26T16:59:23Z",
+    "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
+    "function": "Categorized Google search-query reference for defensive exposure review, threat hunting, cloud/DevOps/API inventory and OSINT.",
+    "scope_note": "README reports both 16,233 and 16,242 unique queries; count requires upstream reconciliation. Query payloads are not copied into CoreAI; search matches are leads, not confirmed exposures."
+  },
+  {
+    "id": "google-osint-guide",
+    "repository": "Nervi0z/Google-OSINT",
+    "branch": "main",
+    "source_path": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json",
+    "license": "MIT (LICENSE checked)",
+    "status": "REFERENCE_INDEXED_NOT_MIRRORED",
+    "source_commit": "73547505d745761430fe82d6742473e0b3a9d98b",
+    "last_commit_at": "2026-03-15T18:19:46Z",
+    "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
+    "function": "Google ecosystem OSINT guide covering search operators, image search, geospatial research, Scholar, Patents, Trends and Alerts.",
+    "scope_note": "Reference only; any person-related research requires a legitimate purpose, minimization and respect for privacy. No targeting workflow is integrated into CoreAI."
+  },
+  {
+    "id": "google-research",
+    "repository": "google-research/google-research",
+    "branch": "master",
+    "source_path": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json",
+    "license": "Apache-2.0 for source files; CC-BY-4.0 for datasets as stated by upstream README",
+    "status": "REFERENCE_INDEXED_NOT_MIRRORED",
+    "source_commit": "215d34f3e54ac2151a866002fdbe6243a6a04631",
+    "last_commit_at": "2026-11-27T16:02:20Z",
+    "repository_size_kib": 1218569,
+    "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
+    "function": "Broad Google Research code and dataset collection across machine learning and AI research.",
+    "scope_note": "Upstream repository size is 1,218,569 KiB (~1.16 GiB). No full mirror or complete recursive tree inventory was created in this pass; select individual projects only after per-project license, dependency, dataset and security review."
+  },
+  {
+    "id": "safaribooks-downloader",
+    "repository": "lorenzodifuccia/safaribooks",
+    "branch": "main",
+    "source_path": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json",
+    "license": "No LICENSE file found at inspected path; redistribution rights unverified",
+    "status": "REFERENCE_ONLY_NOT_IMPORTED",
+    "source_commit": "01f4a4e5645c8634f2bfb921b17e818dcad1415b",
+    "last_commit_at": "2025-09-12T21:32:39Z",
+    "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
+    "function": "Legacy utility described upstream as downloading O'Reilly/Safari Books Online titles and generating EPUB files.",
+    "scope_note": "Not copied or added as a submodule: upstream README describes SSO-cookie-based access and the project is unmaintained; CoreAI will not package a book-download workflow or facilitate access-control/terms circumvention."
   }
 ]
