@@ -42,6 +42,11 @@ export class DiagnosticRunner {
     return Number.isFinite(value) ? value : Date.now();
   }
 
+  /**
+   * Runs checks in registration order. An aborted signal skips checks that
+   * have not started; an active check must observe the supplied signal itself
+   * if it needs to stop while running.
+   */
   async run({ context = {}, signal = null, stopOnCriticalFailure = false } = {}) {
     if (!isRecord(context)) throw new TypeError("context must be an object");
     if (signal !== null && typeof signal.aborted !== "boolean") {
