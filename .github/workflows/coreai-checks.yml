@@ -49,3 +49,13 @@ jobs:
           python-version: "3.12"
       - name: Validate Godot-native helper catalog
         run: python scripts/validate-gdscript-module-catalog.py
+
+  proxy-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate proxy capability catalog
+        run: python scripts/validate-proxy-catalog.py

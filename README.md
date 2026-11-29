@@ -32,6 +32,14 @@
 - [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tham khảo, chưa được runtime hiện tại tự nạp.
 - [Resource taxonomy](CATALOG/resource-taxonomy.json): nhãn đa chiều AI_TYPE, IND, SUB và USE.
 
+## Proxy capability catalog
+
+- [Proxy types catalog](CATALOG/proxy-types.json): 200 proxy categories in 7 groups, reconciled against current CoreAI components and configurations.
+- [Proxy architecture and security policy](docs/PROXY_ARCHITECTURE.md): runtime boundaries, controls and implementation sequence.
+- [Proxy catalog schema](schemas/proxy-types.schema.json): inventory contract.
+
+The catalog is an inventory and gap analysis, not a claim that CoreAI ships or operates 200 proxy services.
+
 ## Godot / GDScript helper catalog
 
 - [GDScript module catalog](CATALOG/gdscript-support-modules.json): inventory of 200 proposed Godot-native helpers in 8 groups, with reuse mappings and implementation states.

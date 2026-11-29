@@ -1,0 +1,49 @@
+# Proxy Architecture and Integration Policy
+
+## Scope
+
+CoreAI catalogs 200 proposed proxy categories across seven domains. The canonical inventory is [`CATALOG/proxy-types.json`](../CATALOG/proxy-types.json).
+
+This is an architecture and gap-analysis catalog, **not a claim that CoreAI currently implements 200 proxies**. A proxy can mean an application-level adapter, an API gateway, an egress policy point or a transport relay; those are different operational systems and must not be merged under one generic interface.
+
+## Current verified building blocks
+
+- `ModelProviderRouter`: selects caller-injected model adapters. It does not implement HTTP proxying, provider-specific transport, credentials, retry or automatic failover.
+- `AgentPipelineOrchestrator`, `WorkflowGraphEngine`, `WorkItemDispatchPlanner` and `TaskPlaybookPlanner`: different agent routing, execution and planning layers; they are not network proxies.
+- `EventBus` and `RequestResponseBus`: complementary in-process messaging patterns.
+- `LocalTextSearch`, `DocumentChunker`, `KnowledgeGraph`, `LocalKnowledgeAgent` and `SourceSpanAligner`: retrieval/grounding capabilities, not vector database proxy servers.
+- `PlatformRequestValidator`, `AgentContractBuilder`, `NetworkPolicyAgent` and `DatasetIntegrityValidator`: policy and validation support. `NetworkPolicyAgent` performs read-only static profile analysis; it does not apply live network rules.
+- `configs/proxy/vietnam-protection-suite.conf`: a user-facing client policy profile with DNS/domain rules. It contains no proxy server endpoints or credentials and is not an egress service.
+
+## Integration status definitions
+
+- `COREAI_SUPPORT_CAPABILITY_ONLY`: a related CoreAI component or source exists. It supports future integration but is **not** an implemented proxy.
+- `PROPOSED_ADAPTER_NOT_IMPLEMENTED`: no corresponding proxy runtime was verified.
+- `RESTRICTED_REVIEW_REQUIRED`: high-risk access/identity evasion patterns. Do not implement bypass, CAPTCHA-solving, residential/mobile identity rotation or ban evasion.
+- `PRIVILEGED_INFRASTRUCTURE_REVIEW`: transport, tunnel, raw socket, packet interception or TLS termination features requiring privileged network ownership and explicit security review.
+
+## Mandatory design requirements
+
+1. **Explicit scope:** each proxy must name its caller, upstream, protocols, data classes, allowed destinations and operational owner.
+2. **Deny by default:** allowlisted routes only; reject unknown hosts, unsafe redirects, private-address escapes and unexpected protocols.
+3. **Strong identity:** authenticate callers; bind authorization to a trusted principal, not caller-supplied role fields.
+4. **Secrets:** use a dedicated secret manager and short-lived scoped credentials. Never put secrets in checked-in configs, catalog entries or logs.
+5. **Observability:** structured audit events, request correlation, bounded retention, redaction and operational health checks.
+6. **Resilience:** explicit timeouts, circuit breakers, concurrency limits and stop-on-policy-denial; do not retry a blocked action through a different identity or route.
+7. **Data handling:** classify PII/PHI, minimize payloads, define retention/deletion, isolate tenants and enforce source permissions.
+8. **TLS and tunnels:** managed environments only, with owner approval, notice, approved trust roots, key lifecycle and auditable change control. No covert interception or certificate-pinning bypass.
+9. **Collection:** use official APIs where available, comply with source terms/robots/rate limits, identify automated clients and stop on access challenges.
+10. **Claims:** heuristic moderation, grounding and redaction are not guarantees. Compliance labels require independent evidence and operational controls.
+
+## Recommended implementation sequence
+
+1. Start with provider-neutral, authenticated application gateway contracts and request/response envelopes.
+2. Add policy, identity, audit, rate limits, timeouts and secret-manager interfaces before transport.
+3. Implement one authorized HTTP(S) reverse-proxy/API-gateway adapter with explicit allowlists and integration tests.
+4. Add streaming protocols only after transport contracts and cancellation semantics are tested.
+5. Treat database/vector, crawl, mobile OS, VPN, packet-level and service-mesh integrations as independent adapters with their own platform-specific tests.
+6. Keep privileged and restricted categories disabled until an owner, threat model, rollback plan and security review are recorded.
+
+## Validation
+
+`scripts/validate-proxy-catalog.py` checks the 200-item inventory, unique IDs, seven group counts, status/risk totals and repository path references. It validates the catalog, not network behavior. A real proxy implementation requires protocol tests, authorization tests, abuse-case tests and deployment review.

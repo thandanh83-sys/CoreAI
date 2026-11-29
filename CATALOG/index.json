@@ -1098,5 +1098,8 @@
   },
   "gdscript_module_catalog": "CATALOG/gdscript-support-modules.json",
   "gdscript_module_schema": "schemas/gdscript-support-modules.schema.json",
-  "gdscript_module_plan": "docs/GDSCRIPT_MODULE_ARCHITECTURE.md"
+  "gdscript_module_plan": "docs/GDSCRIPT_MODULE_ARCHITECTURE.md",
+  "proxy_types": "CATALOG/proxy-types.json",
+  "proxy_types_schema": "schemas/proxy-types.schema.json",
+  "proxy_architecture": "docs/PROXY_ARCHITECTURE.md"
 }

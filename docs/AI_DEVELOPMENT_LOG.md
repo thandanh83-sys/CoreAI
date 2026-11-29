@@ -348,3 +348,28 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 - Static catalog validation is run by the new CI job.
 - Godot headless import/runtime tests are not claimed by this change; actual native scripts must be implemented and tested before activation.
+
+
+## 2026-11-29 — Proxy capability inventory and security boundaries
+
+### Reconciliation
+
+- Verified the recursive `main` tree at baseline `60364b7a5020411bf0c1bab5e55b813aeaa04d91`: 784 entries, not truncated.
+- Reviewed the model provider router, agent orchestration/runtime components, messaging, RAG/retrieval, request validation, network-policy agent and existing `configs/proxy/vietnam-protection-suite.conf`.
+- The provider router only selects caller-injected adapters; the network-policy agent only performs read-only static profile analysis. Neither is a deployed forward/reverse proxy or transparent network relay.
+- The existing Vietnam protection profile is a client-side domain/DNS policy file and contains no upstream proxy endpoint or credentials.
+
+### Changes
+
+- Added `CATALOG/proxy-types.json` containing all 200 unique user-proposed proxy categories, classified across 7 groups.
+- Recorded four integration states: support capability only, proposed/not implemented, restricted review required, and privileged infrastructure review.
+- Added risk classifications and per-item notes for sensitive identity, credential, TLS, scraping, security and data-handling categories.
+- Added `schemas/proxy-types.schema.json`, `docs/PROXY_ARCHITECTURE.md` and `scripts/validate-proxy-catalog.py`.
+- Updated the root README and catalog index. Added a dedicated CI validation job.
+- No proxy listener, tunnel, crawler, provider relay or credential service was deployed by this catalog change.
+
+### Safety and validation boundary
+
+- The catalog explicitly excludes CAPTCHA/anti-bot bypass, ban evasion, covert interception and identity rotation used to evade access controls.
+- Privileged network features require a managed environment, explicit authorization, auditability and independent tests.
+- Static catalog validation does not prove network behavior, provider compliance or regulatory compliance.
