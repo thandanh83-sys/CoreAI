@@ -53,7 +53,7 @@ test("skips a node when its condition is false and skips its dependents", async 
 
 test("stops scheduling new nodes after a failure by default", async () => {
   const calls = [];
-  const engine = new WorkflowGraphEngine({ nodes: [
+  const engine = new WorkflowGraphEngine({ maxConcurrency: 1, nodes: [
     { id: "bad", run: async () => { calls.push("bad"); throw new Error("broken"); } },
     { id: "later", run: async () => { calls.push("later"); return true; } }
   ] });
