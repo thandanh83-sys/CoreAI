@@ -1,0 +1,25 @@
+# deepseek-ai/DeepSeek-V3
+# pinned_commit=9b4e9788e4a3a731f7567338ed15d3ec549ce03b
+# root_tree=393a9d87f8377722db31b278ef778412fcf24462
+# files=20
+# Full paths relative to upstream repository root.
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/workflows/stale.yml
+.gitignore
+LICENSE-CODE
+LICENSE-MODEL
+README.md
+README_WEIGHTS.md
+figures/benchmark.png
+figures/niah.png
+inference/configs/config_16B.json
+inference/configs/config_236B.json
+inference/configs/config_671B.json
+inference/configs/config_v3.1.json
+inference/convert.py
+inference/fp8_cast_bf16.py
+inference/generate.py
+inference/kernel.py
+inference/model.py
+inference/requirements.txt
