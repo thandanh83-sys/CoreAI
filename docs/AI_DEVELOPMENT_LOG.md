@@ -1,5 +1,15 @@
 # AI Development Log
 
+## 2026-11-29 — Multi-page presentation and Times New Roman typography
+
+- Reorganized the introduction into separate static pages: home, architecture, library, repository map, principles and project status.
+- Added a shared navigation and footer pattern with relative links so visitors move between local pages instead of being sent to individual GitHub documents.
+- Kept the GitHub repository as the only outbound destination in the presentation.
+- Applied the Times New Roman font stack as the site-wide body and display typeface, following the typography token used by the Văn Hiến reference site.
+- Preserved the pale-blue-to-white visual identity, softened background image, desktop/mobile navigation, readable type scale and reduced-motion behavior.
+- Reviewed Vietnamese wording, HTML metadata, internal href targets and relative asset paths. No CoreAI runtime components, manifests, catalogs, source archives or dependencies were changed.
+
+
 ## 2026-11-29 — Continuous blue identity and responsive background treatment
 
 - Unified the page palette from the CoreAI mark through the footer around pale blue, soft blue and navy text; removed the isolated warm-red decorative accent.
