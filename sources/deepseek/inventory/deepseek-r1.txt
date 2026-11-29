@@ -1,0 +1,10 @@
+# deepseek-ai/DeepSeek-R1
+# pinned_commit=0cf78561f1d51c84a21b2190626b21116d5c68bb
+# root_tree=082eed0cb00afc1247203d5cf12071f101130b3f
+# files=5
+# Full paths relative to upstream repository root.
+.github/workflows/stale.yml
+DeepSeek_R1.pdf
+LICENSE
+README.md
+figures/benchmark.jpg
