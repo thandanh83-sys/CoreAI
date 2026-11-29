@@ -14,7 +14,7 @@ test("counts orthographic Bằng and Trắc tone marks",()=>{
  assert.equal(result.prosody.total,6);assert.equal(result.prosody.bang,4);assert.equal(result.prosody.trac,2);
 });
 test("compares final written syllables but explicitly does not claim rhyme",()=>{
- const result=analyzer.analyze("Một câu thơ dài có chữ hoa cuối câu\nCó dòng khác kết thúc bằng chữ hoa");
+ const result=analyzer.analyze("Một câu thơ dài có chữ hoa cuối là hoa\nCó dòng khác kết thúc bằng chữ hòa");
  assert.equal(result.lineEndings.sameFinalWrittenSyllable,true);
  assert.match(result.limitations[2],/not a rhyme detector/);
 });
