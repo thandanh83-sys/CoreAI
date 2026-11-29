@@ -43,6 +43,10 @@ Không cần sửa danh sách import/agent trung tâm để thêm component. Age
 - Lifecycle State Machine, Condition Engine, Objective Evaluator, Spatial Grid Memory and Dialogue Rule Engine.
 - Event Bus, Game Content Validator, Game Content QA Agent, Game Content Role Catalog and Sequence Scheduler.
 
+## Evolution proposal components
+
+- `evolution/skill_forge/`: mines repeated ordered capability sequences from completed, evaluator-approved ExperienceArchive records; emits non-executable proposals only and never writes to the active registry.
+
 ## Godot-native helper catalog
 
 The proposed Godot 4.2+ / GDScript helper inventory is documented in `../CATALOG/gdscript-support-modules.json`. It is a separate native runtime track, not a JavaScript component package. Its implementation plan and reuse policy are documented in `../docs/GDSCRIPT_MODULE_ARCHITECTURE.md`. Do not enable GDScript entries in the Node.js component registry.
