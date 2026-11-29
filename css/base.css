@@ -8,13 +8,13 @@ html{min-width:320px}
 body{
   position:relative;isolation:isolate;min-width:320px;min-height:100vh;margin:0;
   overflow-x:hidden;color:var(--text-main);background-color:var(--bg-base);
-  background-image:linear-gradient(135deg,rgba(247,251,255,.94) 0%,rgba(232,244,255,.72) 48%,rgba(250,253,255,.96) 100%),url("../assets/illustrations/background-light.svg");
+  background-image:radial-gradient(ellipse at 78% 8%,rgba(161,211,255,.3),transparent 42%),radial-gradient(ellipse at 12% 84%,rgba(191,226,255,.34),transparent 39%),linear-gradient(135deg,#f7fbff 0%,#eaf5ff 48%,#fbfdff 100%);
   background-position:center top;background-size:cover;background-attachment:fixed;
   font-family:var(--font-body);font-size:17px;line-height:1.7;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 :root[data-theme="dark"] body{
-  background-image:linear-gradient(135deg,rgba(5,16,34,.92) 0%,rgba(8,31,62,.76) 52%,rgba(7,21,43,.94) 100%),url("../assets/illustrations/background-dark.svg");
+  background-image:radial-gradient(ellipse at 78% 8%,rgba(35,118,200,.23),transparent 42%),radial-gradient(ellipse at 12% 84%,rgba(22,77,139,.28),transparent 39%),linear-gradient(135deg,#07152b 0%,#0b2342 50%,#08172d 100%);
 }
 a{color:inherit;text-decoration:none}
 button{color:inherit;font:inherit}
