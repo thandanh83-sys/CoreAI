@@ -161,5 +161,5 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - CI run [46223627531](https://github.com/thandanh83-sys/CoreAI/actions/runs/46223627531) completed successfully.
 - JavaScript tests passed; generated component catalogs remained unchanged; Python Prompt Linter tests passed.
 - New CI step `Validate platform example config and contracts` passed. It parsed the INI with Python `configparser`, resolved the request schema/taxonomy paths, checked six groups and 21 unique roadmap roles, checked all four taxonomy dimensions, and confirmed safe defaults (discovery/autonomous mode off and external writes requiring approval).
-- Final inventory at this stage: 492 tracked files, 43 enabled component manifests and 5 active agent manifests. The 21 platform roles remain roadmap entries, not active runtime agents.
+- Final inventory at this stage: 493 tracked files, 43 enabled component manifests and 5 active agent manifests. The 21 platform roles remain roadmap entries, not active runtime agents.
 - The platform foundation change adds schemas, catalog, documentation and config validation only; it does not activate the future gateway, providers, mobile adapters, distributed store or unimplemented agents.
