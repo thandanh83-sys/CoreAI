@@ -22,6 +22,10 @@ function makeAgent(overrides = {}) {
       "retrieve-notes": async ({input}) => input.notes,
       "summarize-notes": async ({dependencies}) => "Summary: " + dependencies.retrieve.output
     },
+    capabilityPolicies: {
+      "retrieve-notes": {effect: "read"},
+      "summarize-notes": {effect: "read"}
+    },
     authorizeCapability: async () => true,
     ...overrides
   });
@@ -104,6 +108,7 @@ test("does not run approval-required steps without a trusted verifier", async ()
       steps: [{id: "publish", capability: "summarize-notes", requiresApproval: true}]
     }],
     capabilityHandlers: {"summarize-notes": async () => { calls += 1; return "published"; }},
+    capabilityPolicies: {"summarize-notes": {effect: "read"}},
     authorizeCapability: async () => true
   });
   const result = await agent.run({intent: "research-topic"}, {principal});
@@ -121,14 +126,51 @@ test("runs an approval-required step only after trusted approval verification", 
       steps: [{id: "publish", capability: "summarize-notes", requiresApproval: true}]
     }],
     capabilityHandlers: {"summarize-notes": async () => { calls += 1; return "published"; }},
+    capabilityPolicies: {"summarize-notes": {effect: "read"}},
     authorizeCapability: async () => true,
-    verifyApproval: async ({stepId, principal: approver}) =>
-      stepId === "publish" && approver.id === principal.id
+    verifyApproval: async ({stepId, principal: approver, input, context}) =>
+      stepId === "publish" &&
+      approver.id === principal.id &&
+      input.target === "draft" &&
+      context.approvalRef === "approval-123"
   });
-  const result = await agent.run({intent: "research-topic"}, {principal});
+  const result = await agent.run(
+    {intent: "research-topic"},
+    {principal, input: {target: "draft"}, context: {approvalRef: "approval-123"}}
+  );
 
   assert.equal(result.status, "completed");
   assert.equal(calls, 1);
+});
+
+test("requires an explicit read/write policy for every planned capability", async () => {
+  const agent = makeAgent({
+    capabilityPolicies: {"retrieve-notes": {effect: "read"}}
+  });
+  const result = await agent.run({intent: "research-topic"}, {principal});
+
+  assert.equal(result.status, "denied");
+  assert.equal(result.code, "CAPABILITY_POLICY_MISSING");
+  assert.deepEqual(result.missingPolicies, ["summarize-notes"]);
+});
+
+test("write capabilities require verified approval even when the playbook omits the flag", async () => {
+  let calls = 0;
+  const agent = new HostAgent({
+    playbooks: [{
+      ...playbook,
+      steps: [{id: "publish", capability: "publish-summary"}],
+      capabilities: ["publish-summary"]
+    }],
+    capabilityHandlers: {"publish-summary": async () => { calls += 1; return "published"; }},
+    capabilityPolicies: {"publish-summary": {effect: "write"}},
+    authorizeCapability: async () => true
+  });
+  const result = await agent.run({intent: "research-topic"}, {principal});
+
+  assert.equal(result.status, "approval_required");
+  assert.equal(result.code, "APPROVAL_VERIFIER_UNAVAILABLE");
+  assert.equal(calls, 0);
 });
 
 test("rejects requests without a trusted principal", async () => {
