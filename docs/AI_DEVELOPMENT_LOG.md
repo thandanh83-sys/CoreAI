@@ -691,3 +691,33 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - The new source validator confirmed eight pinned gitlinks and the full inventory (25,131 blobs / 374,005,419 bytes).
 - JavaScript suite: 310/310 library tests and 66/66 agent subsystem tests passed.
 - This is a complete default-branch tracked-tree import at pinned commits, not a line-by-line security review of every source file or a copy of externally hosted model weights.
+
+
+## 2026-11-29 — Google Search, OSINT and Google Research source review
+
+### Verified baseline
+- CoreAI main before this pass: `36aea74f0a180e55cd9af586a88599c7d6d9a648`.
+- Re-read `README.md`, `sources/README.md`, `docs/IMPORT_STATUS.md`, `CATALOG/repositories.json` and `.gitmodules` before editing.
+- Inspected the README, latest visible commit and license file (where present) for all five requested upstream repositories.
+- Pinned commits and license observations are stored in `sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json`.
+
+### Findings and decisions
+- Awesome-Google-Dorks: AGPL-3.0; Google operator and dork reference.
+- SecOps-Google-Dork-Collection: 0BSD; categorized query collection for defensive exposure review. Its README reports both 16,233 and 16,242 unique queries; count remains unverified.
+- Google-OSINT: MIT; guide to Google search, image/geospatial and other public-source research. Privacy-sensitive person/location workflows are not integrated.
+- Google Research: Apache-2.0 source and CC BY 4.0 datasets per upstream README; GitHub reports 1,218,569 KiB repository size. Select project-level imports only after separate review.
+- SafariBooks: no LICENSE file found at inspected path; upstream describes an unmaintained O'Reilly/Safari book-to-EPUB downloader using SSO cookies. Not copied or packaged.
+
+### Repository changes
+- Added `docs/GOOGLE_OSINT_SOURCE_REVIEW.md`.
+- Added a metadata-only pinned-source index under `sources/research-source-indexes/`.
+- Registered all five repositories in `CATALOG/repositories.json` with explicit reference-only/excluded statuses.
+- Updated `sources/README.md` and `docs/IMPORT_STATUS.md`.
+- No upstream payloads, Git submodules, dependencies, query automation, book downloader or runtime components were added. No complete recursive source-tree inventory is claimed.
+
+### Safety, license and validation boundary
+- Google dork/OSINT material is recorded for authorized, privacy-respecting defensive research only; no bulk query payloads or person-targeting workflow is integrated.
+- No license is inferred where none was found. Google Research datasets retain their separate CC BY 4.0 notice.
+- SafariBooks is excluded from import; do not use it to bypass publisher access controls, subscriptions or copyright terms.
+- This pass is README/license/commit-metadata review, not a line-by-line audit of upstream source or datasets.
+- No CI or test run is claimed by this documentation-only pass.
