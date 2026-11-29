@@ -55,7 +55,7 @@
             "sequence-scheduler",
             "workflow-graph-engine"
           ],
-          "gap": "HostAgent composes reviewed playbooks, host-injected capability handlers, authorization preflight and approval verification over the local DAG engine; no API ingress, durable jobs, distributed recovery, persisted leases or provider fallback."
+          "gap": "HostAgent composes reviewed playbooks, host-injected handlers, mandatory read/write capability policies, authorization preflight and trusted approval verification for write capabilities; no API ingress, durable jobs, distributed recovery, persisted leases or provider fallback."
         },
         {
           "id": "human_approval_gate",
