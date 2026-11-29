@@ -1,5 +1,5 @@
 /*
- * CoreAI base layer — readable defaults and accessible foundations.
+ * CoreAI base layer — blue-to-white canvas and a restrained image backdrop.
  */
 *,
 *::before,
@@ -7,23 +7,49 @@
 
 html {
   min-width: 320px;
-  background: var(--bg);
+  background: #fff;
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   min-width: 320px;
+  min-height: 100vh;
   margin: 0;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 12% 0%, rgba(190, 220, 243, .62), transparent 38rem),
-    radial-gradient(ellipse at 91% 14%, rgba(211, 232, 245, .52), transparent 35rem),
-    linear-gradient(180deg, #eaf4fc 0, #f5f9fd 32rem, #fbfdff 76rem, #fff 100%);
+  background-color: #fff;
+  background-image: linear-gradient(
+    180deg,
+    #dcecf8 0%,
+    #e7f1f9 16%,
+    #f0f6fb 38%,
+    #f8fbfe 67%,
+    #ffffff 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 17px;
   line-height: 1.72;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* The source poster is intentionally softened, not hidden or allowed to dominate. */
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("../assets/anh_nen.jpg");
+  background-repeat: no-repeat;
+  background-position: 58% top;
+  background-size: auto 100vh;
+  content: "";
+  opacity: .16;
+  filter: saturate(.62) contrast(.86) brightness(1.08);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
 
 body::before {
@@ -46,7 +72,6 @@ body::before {
   overflow: hidden;
   pointer-events: none;
 }
-
 .ambient-wash::before,
 .ambient-wash::after {
   position: absolute;
@@ -56,7 +81,6 @@ body::before {
   border-radius: 50%;
   content: "";
 }
-
 .ambient-wash::before { top: 9rem; right: -19rem; }
 .ambient-wash::after { top: 45rem; left: -21rem; }
 
@@ -68,7 +92,6 @@ img, svg { display: block; max-width: 100%; }
   color: #fff;
   background: var(--accent-deep);
 }
-
 :focus-visible {
   outline: 3px solid #70a6cd;
   outline-offset: 4px;
@@ -89,6 +112,30 @@ img, svg { display: block; max-width: 100%; }
 }
 .skip-link:focus { transform: translateY(0); }
 
-@media (max-width: 700px) {
+@media (max-width: 790px) {
+  body::after {
+    background-position: center top;
+    background-size: auto 78vh;
+    opacity: .13;
+    filter: saturate(.56) contrast(.82) brightness(1.12);
+  }
+}
+
+@media (max-width: 560px) {
   body { font-size: 16px; }
+  body::after {
+    background-size: auto 70vh;
+    opacity: .11;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
