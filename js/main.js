@@ -4,6 +4,54 @@
  */
 document.documentElement.classList.add("js-enabled");
 
+const themeToggle = document.getElementById("theme-toggle");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+const themeMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
+let userSelectedTheme = false;
+
+try {
+  const savedTheme = localStorage.getItem("coreai-theme");
+  userSelectedTheme = savedTheme === "light" || savedTheme === "dark";
+} catch {
+  userSelectedTheme = false;
+}
+
+function applyTheme(theme, persist = false) {
+  const nextTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = nextTheme;
+
+  const darkEnabled = nextTheme === "dark";
+  themeToggle?.setAttribute("aria-pressed", String(darkEnabled));
+  themeToggle?.setAttribute("aria-label", darkEnabled ? "Bật chế độ sáng" : "Bật chế độ tối");
+  themeToggle?.setAttribute("title", darkEnabled ? "Bật chế độ sáng" : "Bật chế độ tối");
+
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute("content", darkEnabled ? "#071421" : "#dcecf8");
+  }
+
+  if (persist) {
+    userSelectedTheme = true;
+    try {
+      localStorage.setItem("coreai-theme", nextTheme);
+    } catch {
+      // Theme still changes for this page even when browser storage is unavailable.
+    }
+  }
+}
+
+applyTheme(document.documentElement.dataset.theme || "light");
+
+themeToggle?.addEventListener("click", () => {
+  const current = document.documentElement.dataset.theme;
+  applyTheme(current === "dark" ? "light" : "dark", true);
+});
+
+if (themeMedia?.addEventListener) {
+  themeMedia.addEventListener("change", (event) => {
+    if (!userSelectedTheme) applyTheme(event.matches ? "dark" : "light");
+  });
+}
+
 const menuButton = document.getElementById("menu-toggle");
 const navigation = document.getElementById("site-nav");
 const yearElement = document.getElementById("current-year");
