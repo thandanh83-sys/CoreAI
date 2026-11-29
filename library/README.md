@@ -30,6 +30,8 @@ Không cần sửa danh sách import/agent trung tâm để thêm component. Age
 - `conversation_systems/contemplative_question_engine/`: bounded prompt/template question selection.
 - `agent_systems/agent_pipeline_orchestrator/`: registry-injected sequential/parallel dispatch; no hardcoded agent list.
 - `agent_systems/local_knowledge_agent/`: read-only deterministic search, graph retrieval and metadata comparison.
+- `agent_systems/task_playbook_planner/`: selects reviewed playbooks by explicit intent/capability, validates the DAG and returns a plan without executing it.
+- `validation_and_safety/platform_request_validator/`: validates the shared cross-platform request envelope and binds its declared actor to an externally authenticated principal.
 
 ## Existing provider-independent components
 
@@ -44,6 +46,8 @@ Không cần sửa danh sách import/agent trung tâm để thêm component. Age
 - Node.js currently imports local JavaScript/ESM. Python bridges must be explicitly reviewed and invoked; GDScript and browser-only modules remain reference-only unless a native runtime is deliberately added.
 - No source provider adapter is enabled in active library.
 - `sources/` is not scanned/executed by component registry.
+- `PlatformRequestValidator` does not provide authentication; the API/platform adapter must supply a trusted principal.
+- `TaskPlaybookPlanner` only selects curated plans; it is not an LLM planner or execution engine.
 - LocalTextSearch uses lexical retrieval (exact fields, inverted index, TF-IDF/token overlap), not vector embeddings.
 - Intent matching, poetry surface analysis and question templates are deterministic; they are not model-based autonomous reasoning.
 - ConversationContextMemory stores only entity IDs/intent/timestamps in a bounded RAM window.

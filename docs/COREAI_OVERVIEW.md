@@ -13,14 +13,14 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Git-tracked files | 492 | Toàn bộ blob trong cây `main` tại snapshot trước cập nhật mục lục platform |
-| Component manifests | 43 | Manifest tìm thấy dưới `library/` |
-| Enabled components | 43 | Thành phần được bật trong catalog phát hiện |
+| Git-tracked files | 500 | Toàn bộ blob trong cây `main` sau khi bổ sung validator và task planner |
+| Component manifests | 45 | Manifest tìm thấy dưới `library/` |
+| Enabled components | 45 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
 
-Số liệu là snapshot của commit `464797fda504d79869f1fca64be3dbbd1991ba8b`, sau khi thêm tài liệu kiến trúc platform, catalog roadmap, taxonomy, request schema và các vùng nội dung. Thư mục tài liệu mới không làm tăng số component/agent runtime.
+Số liệu được xác nhận sau commit `0d725af397b42c9f614e43b063416d07f821a15d` và bổ sung các component platform ở commit tiếp theo.
 
 ## 3. Source archive
 
@@ -29,7 +29,7 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 ## 4. Phân lớp hoạt động
 
 ### `agent_systems`
-`agent-pipeline-orchestrator`, `game-content-qa-agent`, `local-knowledge-agent`, `needs-driven-utility-agent`, `network-policy-agent`, `workflow-graph-engine`
+`agent-pipeline-orchestrator`, `game-content-qa-agent`, `local-knowledge-agent`, `needs-driven-utility-agent`, `network-policy-agent`, `task-playbook-planner`, `workflow-graph-engine`
 
 ### `conversation_systems`
 `contemplative-question-engine`, `dialogue-rule-engine`
@@ -62,13 +62,15 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 `sequence-scheduler`
 
 ### `validation_and_safety`
-`dataset-integrity-validator`, `evidence-tone-validator`, `few-shot-alignment-validator`, `source-span-aligner`
+`dataset-integrity-validator`, `evidence-tone-validator`, `few-shot-alignment-validator`, `platform-request-validator`, `source-span-aligner`
 
 ## 5. Agent và điều phối
 
 - **AgentRegistry:** phát hiện agent qua manifest, kiểm tra key/capability và dispatch intent.
 - **AgentPipelineOrchestrator:** lớp facade cho intent routing và pipeline tuần tự/song song.
 - **WorkflowGraphEngine:** scheduler DAG; kiểm tra node/dependency/cycle, giới hạn concurrency, condition, retry, timeout và cancellation.
+- **TaskPlaybookPlanner:** chọn playbook đã được duyệt theo intent/capabilities và kiểm tra DAG; không tự sinh plan tùy ý, không thực thi node.
+- **PlatformRequestValidator:** kiểm tra request envelope, kích thước dữ liệu và so khớp actor với principal đã xác thực; bản thân validator không thay thế authentication/API gateway.
 - **SequenceScheduler:** chạy chuỗi bước tuần tự có delay/cancel.
 - **LocalAgentRuntime:** coordinator vòng đời/trạng thái cục bộ; không phải model runtime.
 
@@ -128,6 +130,6 @@ CoreAI hướng tới một hệ thống AI dùng chung cho iOS, Android, Web, C
 
 ### Ranh giới hiện tại
 
-CoreAI chưa có API Gateway đa nền tảng, cross-device session service, mobile adapters, provider/model router, shared distributed store, vector database, multimodal pipeline hoặc approval service. `RequestResponseBus` có BroadcastChannel transport mẫu, không phải giao thức đồng bộ qua Internet. `WorkflowGraphEngine` thực thi DAG do caller cung cấp, không tự phân rã task. `VersionedStateStore` là local file persistence, không phải shared database.
+CoreAI chưa có API Gateway đa nền tảng, cross-device session service, mobile adapters, provider/model router, shared distributed store, vector database, multimodal pipeline hoặc approval service. `RequestResponseBus` có BroadcastChannel transport mẫu, không phải giao thức đồng bộ qua Internet. `WorkflowGraphEngine` thực thi DAG do caller cung cấp; `TaskPlaybookPlanner` chỉ chọn kế hoạch từ playbook đã duyệt, không tự phân rã tác vụ tùy ý và không chạy task. `VersionedStateStore` là local file persistence, không phải shared database.
 
 Không tạo manifest rỗng để đánh dấu agent tương lai là active. Chỉ nâng trạng thái roadmap khi có implementation, contract, test và CI.

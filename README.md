@@ -19,7 +19,7 @@
 
 ## Trạng thái hiện tại
 
-- **43 component enabled** được phát hiện từ manifest trong `library/`.
+- **45 component enabled** được phát hiện từ manifest trong `library/`.
 - **5 agent** có type `agent`; system điều phối không bị tính nhầm thành agent.
 - **55 mục** trong `CATALOG/modules.json` là ledger lịch sử/nguồn tham khảo, không phải số component đang chạy.
 - Không có kết luận rằng các heuristic/rule engine là mô hình LLM hay autonomous reasoning.

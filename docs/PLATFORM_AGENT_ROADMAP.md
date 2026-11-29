@@ -19,7 +19,7 @@ Danh sách này mô tả **21 vai trò mục tiêu** trong sáu nhóm; không ph
 
 | Vai trò | Trạng thái | Nền tảng hiện có / phần còn thiếu |
 |---|---|---|
-| Task Decomposer | NOT_IMPLEMENTED | WorkflowGraphEngine chạy DAG caller cung cấp, không tự phân rã task |
+| Task Decomposer | PARTIAL | TaskPlaybookPlanner chọn playbook đã duyệt, kiểm tra DAG và tạo plan khai báo; chưa có free-form model planning hoặc execution |
 | Workflow Supervisor | PARTIAL | DAG concurrency/retry/timeout/cancel đã có; thiếu durable jobs, distributed supervision và provider fallback |
 | Human-in-the-Loop Approval | NOT_IMPLEMENTED | Chưa có approval workflow hoặc audit-bound confirmation |
 
@@ -63,7 +63,7 @@ Danh sách này mô tả **21 vai trò mục tiêu** trong sáu nhóm; không ph
 | Ưu tiên | Vai trò | Tình hình |
 |---:|---|---|
 | 1 | Router | Dùng lại intent classifier/registry/pipeline; bổ sung gateway auth và context contract |
-| 2 | Task Decomposer | Xây mới; giai đoạn đầu chuyển task thành plan từ playbook được kiểm duyệt |
+| 2 | Task Decomposer | Đã có deterministic playbook planner; mở rộng registry playbook và tích hợp execution sau khi có gateway/policy |
 | 3 | RAG / Knowledge | Ghép local search, graph, source citations; sau đó mới thêm embeddings/reranking |
 | 4 | Validator | Ghép schema, evidence, policy và output checks thành quality gate |
 
@@ -82,3 +82,10 @@ Danh sách này mô tả **21 vai trò mục tiêu** trong sáu nhóm; không ph
 - Có unit + integration tests cho lỗi, timeout, cancellation và permission boundary.
 - Có provenance/license cho code được chuyển hóa.
 - CI thành công và tài liệu được cập nhật.
+
+
+## Implementation note — first platform runtime components
+
+- `PlatformRequestValidator` validates the shared request contract, input bounds, supported source channels and RFC 3339 timestamps. Its principal-binding method compares the request actor with a trusted principal supplied by an authentication adapter; it does not authenticate users itself.
+- `TaskPlaybookPlanner` matches an explicit intent and requested capability set to a reviewed playbook, rejects ambiguous matches, validates dependencies/cycles and marks approval-required steps. It returns `planned_not_started`; it never executes a tool or invents a new workflow.
+- These two components are foundation modules, not an API Gateway or a complete end-to-end multi-agent platform.

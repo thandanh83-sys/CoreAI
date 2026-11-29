@@ -54,9 +54,9 @@ Model provider và storage backend được inject qua interface; agent không t
 ## 4. Luồng request
 
 1. Client xác thực với gateway và gửi envelope theo `schemas/platform-request-envelope.schema.json`.
-2. Gateway kiểm tra identity, tenant, quota, payload size, idempotency và quyền truy cập asset.
+2. Gateway dùng authentication adapter để xác minh identity; `PlatformRequestValidator` kiểm tra envelope, kích thước payload và actor binding. Quota, idempotency store và asset authorization vẫn là trách nhiệm của service/adapters triển khai.
 3. Router dùng mô tả tác vụ, requested capabilities và context đã xác thực để chọn workflow.
-4. Planner tạo kế hoạch; MVP có thể dùng playbook/DAG định nghĩa sẵn. Không gọi DAG scheduler là tự lập kế hoạch.
+4. `TaskPlaybookPlanner` chọn playbook được duyệt theo intent/capabilities, kiểm tra dependency graph và trả kế hoạch khai báo. Không gọi DAG scheduler là tự lập kế hoạch; hiện chưa có free-form model planner.
 5. Supervisor thực thi node theo dependency, concurrency, timeout, retry/cancellation và budget.
 6. RAG trả đoạn liên quan kèm source references; specialist nhận context đã giới hạn.
 7. Validator kiểm tra schema, evidence, policy và dữ liệu nhạy cảm.
@@ -129,4 +129,4 @@ Do đó, CoreAI lưu cấu hình mẫu ở trạng thái inert; không dùng Pyt
 5. **Mobile adapters:** iOS/Android gọi cùng gateway; không tách logic AI.
 6. **Advanced agents:** ingestion, multimodal, embeddings/reranking, HITL, action bridge và cost optimizer.
 
-Không bật cả 21 vai trò ngay từ đầu. Ưu tiên Router, Task Decomposer, RAG/Knowledge và Validator; trong đó ba vai trò đã có nền tảng một phần, còn Task Decomposer chưa triển khai.
+Không bật cả 21 vai trò ngay từ đầu. Ưu tiên Router, Task Decomposer, RAG/Knowledge và Validator. Task Decomposer hiện ở mức PARTIAL nhờ playbook planner; Router, RAG/Knowledge và Validator có các nền tảng component nhưng chưa phải dịch vụ end-to-end.
