@@ -20,7 +20,7 @@ Danh sách này mô tả **21 vai trò mục tiêu** trong sáu nhóm; không ph
 | Vai trò | Trạng thái | Nền tảng hiện có / phần còn thiếu |
 |---|---|---|
 | Task Decomposer | PARTIAL | TaskPlaybookPlanner chọn playbook đã duyệt, kiểm tra DAG và tạo plan khai báo; chưa có free-form model planning hoặc execution |
-| Workflow Supervisor | PARTIAL | DAG concurrency/retry/timeout/cancel đã có; thiếu durable jobs, distributed supervision và provider fallback |
+| Workflow Supervisor | PARTIAL | `HostAgent` now composes approved playbook planning, injected capability handlers, authorization preflight and local DAG execution; still lacks API ingress, durable jobs, distributed supervision, persisted leases and provider fallback |
 | Human-in-the-Loop Approval | NOT_IMPLEMENTED | Chưa có approval workflow hoặc audit-bound confirmation |
 
 ## 3. Discovery & Ingestion
