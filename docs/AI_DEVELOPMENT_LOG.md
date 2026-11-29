@@ -600,7 +600,7 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 ### Validation
 
 - The new component is included in manifest discovery and the existing recursive Node.js test suite.
-- The GitHub Actions run for the latest repository commit must be checked before claiming CI success.
+- GitHub Actions run [#46233734240](https://github.com/thandanh83-sys/CoreAI/actions/runs/46233734240) passed all seven jobs for the Experience Archive implementation before the subsequent Skill Forge/HostAgent integration changes.
 
 ## 2026-11-29 — Skill Forge proposal-only foundation
 
@@ -623,7 +623,7 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 ### Validation
 
 - Added tests for minimum repeated evidence, distinct-task thresholds, evaluation gating, ordered-sequence grouping, scope/intent filters, deterministic IDs and governance flags.
-- GitHub Actions for the latest component/catalog commit must be checked before marking this addition CI-verified.
+- GitHub Actions run [#46233971588](https://github.com/thandanh83-sys/CoreAI/actions/runs/46233971588) passed all seven jobs for the Skill Forge component/catalog baseline.
 
 ## 2026-11-29 — Host Agent to Experience Archive integration
 
@@ -632,4 +632,4 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Archive write failure does not overwrite or fail the completed workflow result; the response reports the stable `ARCHIVE_WRITE_FAILED` code without leaking exception details.
 - Added HostAgent tests for scoped archive writes and for preserving execution results when archive persistence fails.
 - Updated HostAgent manifest/discovery/search metadata and architecture documentation. ExperienceArchive remains optional and is not required for local HostAgent execution.
-- The GitHub Actions run for the latest commit must be checked before marking this integration CI-verified.
+- GitHub Actions run [#46234229865](https://github.com/thandanh83-sys/CoreAI/actions/runs/46234229865) passed all seven jobs after HostAgent archive integration, including JavaScript tests, agent subsystem tests, generated catalog verification and all platform/catalog validators.
