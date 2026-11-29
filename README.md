@@ -177,3 +177,12 @@ No DeepSeek model weights are included; the eight Git trees contain source/refer
 - [OpenAI Source Review](docs/OPENAI_SOURCE_REVIEW.md)
 - [DeepSeek Source Review](docs/DEEPSEEK_SOURCE_REVIEW.md)
 - [Prompts](prompts/README.md) · [Playbooks](playbooks/README.md) · [Knowledge](knowledge/README.md) · [Experiments](experiments/README.md)
+
+## Google Research, Google Dorks and OSINT source references
+
+Five additional upstream repositories were reviewed and indexed. Their exact source commits, observed licenses, scope boundaries and import decisions are recorded in:
+
+- [Google OSINT and Research Source Review](docs/GOOGLE_OSINT_SOURCE_REVIEW.md)
+- [Pinned source metadata index](sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json)
+
+This pass adds provenance metadata only: no query corpus, person-targeting workflow, book downloader, Google Research code or dependencies were copied into the runtime. Google Research is approximately 1.16 GiB upstream and requires project-level selection. SafariBooks was excluded because no LICENSE file was found and its documented purpose is downloading subscription books. See the review for license and privacy boundaries.
