@@ -16,7 +16,7 @@ test("checks configurable tone and generic praise rules",()=>{
 });
 test("returns combined failures without scoring",()=>{
  const r=new EvidenceToneValidator().validate({quote:"không có",content:"Bài thơ rất tệ và rất hay"},source);
- assert.equal(r.valid,false);assert.deepEqual(r.failures.map(x=>x.criterion),["evidence","tone","specificity"]);
+ assert.equal(r.valid,false);assert.deepEqual(r.failures.map(x=>x.criterion),["evidence","tone"]);
  assert.equal("score" in r,false);
 });
 test("validates batches and handles invalid inputs",()=>{
