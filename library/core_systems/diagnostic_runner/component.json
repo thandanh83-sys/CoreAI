@@ -5,7 +5,7 @@
   "name": "Composable Diagnostic Runner",
   "version": "1.0.0",
   "category": "core_systems",
-  "description": "Runs caller-injected health checks sequentially and returns structured pass/fail/skip reports with cancellation and critical-check short-circuiting. It is not a sandbox or autonomous agent.",
+  "description": "Runs caller-injected health checks sequentially and returns structured pass/fail/skip reports with cooperative cancellation and critical-check short-circuiting. It is not a sandbox or autonomous agent.",
   "enabled": true,
   "entrypoint": "index.js",
   "export": "DiagnosticRunner",
