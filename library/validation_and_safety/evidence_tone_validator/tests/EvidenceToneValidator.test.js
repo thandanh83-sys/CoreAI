@@ -23,3 +23,13 @@ test("validates batches and handles invalid inputs",()=>{
  const v=new EvidenceToneValidator();const batch=v.validateBatch([{content:"Ý kiến riêng"},{content:"Rất hay"}],source);
  assert.equal(batch.totalValid,1);assert.equal(batch.totalInvalid,1);assert.equal(v.validate(null).valid,false);
 });
+test("extracts bold markdown evidence and returns actionable suggestions",()=>{
+ const v=new EvidenceToneValidator();
+ const quoted={content:"Nhận xét từ câu **Quạt giấy khép lại** cho thấy hình ảnh mùa thi."};
+ assert.equal(v.validateEvidence(quoted,source).valid,true);
+ const unsupported=v.validate(quoted,"Một văn bản khác.");
+ assert.equal(unsupported.valid,false);
+ assert.match(unsupported.failures[0].suggestion,/original text|original source/i);
+ const generic=v.validate({content:"Tác phẩm rất hay"},source);
+ assert.match(generic.failures[0].suggestion,/concrete observation/i);
+});
