@@ -1137,5 +1137,9 @@
   "integrated_ecosystem_registry": "CATALOG/integrated-ecosystem-registry.json",
   "integrated_ecosystem_registry_schema": "schemas/integrated-ecosystem-registry.schema.json",
   "ecosystem_registry_guide": "docs/ECOSYSTEM_REGISTRY.md",
-  "ecosystem_registry_validator": "scripts/validate-ecosystem-registry.py"
+  "ecosystem_registry_validator": "scripts/validate-ecosystem-registry.py",
+  "expanded_capability_catalog": "CATALOG/expanded-capabilities.json",
+  "expanded_capability_schema": "schemas/expanded-capabilities.schema.json",
+  "expanded_capability_guide": "docs/EXPANDED_CAPABILITY_CATALOG.md",
+  "expanded_capability_validator": "scripts/validate-expanded-capabilities.py"
 }
