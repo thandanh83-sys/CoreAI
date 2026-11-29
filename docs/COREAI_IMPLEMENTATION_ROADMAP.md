@@ -94,6 +94,19 @@ Important boundaries:
 
 **Exit criteria:** one fixed end-to-end playbook runs locally with structured node status, cancellation, bounded concurrency, timeout behavior and tests proving that approval-required actions do not execute automatically.
 
+### Phase 2 follow-up — Experience Archive
+
+The first local Experience Archive implementation lives at `library/memory_systems/experience_archive/`.
+
+- It composes `VersionedStateStore`; it does not add a database or external service.
+- It stores run/task/scope identifiers, normalized intent and status, optional playbook identity, bounded step status/attempt/duration metadata, optional structured evaluation labels/score and opaque artifact IDs.
+- It requires `scopeId` for every read and deletion operation. The host must bind that scope to an authenticated principal; this module does not authenticate or authorize tenants.
+- Raw prompts, inputs, model outputs and free-form error strings are rejected by the record contract.
+- Retention is bounded by a configurable total record limit. Scoped delete and clear operations support privacy deletion requests.
+- It does not yet perform semantic retrieval, experience replay, automatic skill extraction or long-term memory consolidation.
+
+**Next step:** build Skill Forge as a proposal-only miner over repeated successful and evaluated archive records. A candidate must remain untrusted until independently reviewed and explicitly approved; do not auto-publish it into the active component registry.
+
 ## Phase 3 — Persistence and shared data
 
 **Goal:** separate logical data contracts from physical storage choices.
