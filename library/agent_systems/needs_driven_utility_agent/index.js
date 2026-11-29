@@ -93,7 +93,8 @@ export const NeedsDrivenUtilityAgent = {
     if (Number.isSafeInteger(payload.nowUnix) && payload.nowUnix >= 0) {
       result.state.lastInteractionUnix = payload.nowUnix;
     }
-    return { applied: result.changed.length > 0, state: result.state, changed: result.changed };
+    // A configured action is valid even when all affected metrics are already at their bounds.
+    return { applied: true, state: result.state, changed: result.changed };
   },
 
   capOfflineTime(payload = {}) {
