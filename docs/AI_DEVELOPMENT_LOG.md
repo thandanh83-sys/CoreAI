@@ -572,3 +572,32 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 - Catalog generation checked all 200 numbers are continuous and all related component IDs exist in the enabled component catalog.
 - GitHub Actions run for the commit containing the validator/catalog/documentation wiring is the authoritative CI result; no local execution is claimed by this log entry.
+
+## 2026-11-29 — Experience Archive foundation
+
+### Repository baseline
+
+- Rechecked `main` at `d3be350e5bb2cd8720a5f8fd152e99077841807e`; the prior 200-entry capability catalog and seven-job CI run were present and successful.
+- Confirmed `BoundedTaskMemory` stores opaque task ID, agent key, outcome and timestamp only; `VersionedStateStore` supplies local versioned JSON persistence and recovery. Neither provided scoped execution step traces or structured evaluation retrieval.
+
+### Implemented
+
+- Added `library/memory_systems/experience_archive/` as an experimental system component.
+- Reused `VersionedStateStore`; no new storage infrastructure or runtime dependency was introduced.
+- Added scope-filtered record, list, get, query, statistics, single-record deletion and whole-scope deletion operations.
+- Records contain opaque run/task/scope identifiers, intent/status, optional playbook identity, bounded step metadata, optional evaluator ID/pass/score/rubric labels and opaque artifact references.
+- Added configurable retention and strict field allowlists. Raw prompts, inputs, model outputs and free-form error strings are rejected.
+- Updated component discovery/search/category catalogs, the root/library READMEs, architecture inventory, implementation roadmap and the expanded capability map. Capability #54 now maps to both BoundedTaskMemory and ExperienceArchive without claiming complete coverage.
+- Added tests for metadata storage, privacy field rejection, scope isolation, filtered retrieval, duplicate prevention, bounded retention, scoped deletion, validation, concurrent append and persistence reload.
+
+### Boundaries and next work
+
+- The archive is local JSON metadata storage, not a vector database, semantic memory, replay engine or unified knowledge graph.
+- Scope filtering is only a data-layer guard. A trusted host must derive `scopeId` from authenticated identity and enforce tenant authorization.
+- Artifact IDs are opaque references only; this component does not fetch or store their content.
+- Skill Forge remains unimplemented. The next safe step is proposal-only pattern mining from repeated successful records with explicit evaluation evidence and human review; no automatic registration or code generation is authorized by this work.
+
+### Validation
+
+- The new component is included in manifest discovery and the existing recursive Node.js test suite.
+- The GitHub Actions run for the latest repository commit must be checked before claiming CI success.
