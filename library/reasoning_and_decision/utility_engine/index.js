@@ -1,5 +1,4 @@
-const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
-const finite = (value) => typeof value === "number" && Number.isFinite(value);
+import { isRecord, isFiniteNumber as finite } from "../../shared/runtime_types.js";
 
 function boundsFor(key, bounds, defaultBounds) {
   const selected = bounds?.[key] ?? defaultBounds;

@@ -1,5 +1,4 @@
-const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
-const finite = value => typeof value === "number" && Number.isFinite(value);
+import { isRecord, isFiniteNumber } from "../../shared/runtime_types.js";
 
 function normalizeMetric(state, entry, index) {
   const metric = typeof entry === "string" ? { key: entry } : entry;
@@ -13,9 +12,9 @@ function normalizeMetric(state, entry, index) {
   const weight = metric.weight === undefined ? 1 : metric.weight;
   const direction = metric.direction ?? "higher";
 
-  if (!finite(value)) throw new TypeError("State metric must be a finite number: " + key);
-  if (!finite(min) || !finite(max) || max <= min) throw new RangeError("Metric range must have finite min < max: " + key);
-  if (!finite(weight) || weight < 0) throw new RangeError("Metric weight must be finite and non-negative: " + key);
+  if (!isFiniteNumber(value)) throw new TypeError("State metric must be a finite number: " + key);
+  if (!isFiniteNumber(min) || !isFiniteNumber(max) || max <= min) throw new RangeError("Metric range must have finite min < max: " + key);
+  if (!isFiniteNumber(weight) || weight < 0) throw new RangeError("Metric weight must be finite and non-negative: " + key);
   if (direction !== "higher" && direction !== "lower") throw new TypeError("Metric direction must be 'higher' or 'lower': " + key);
 
   const ratio = Math.min(1, Math.max(0, (value - min) / (max - min)));
@@ -26,7 +25,7 @@ function normalizeMetric(state, entry, index) {
 function normalizeBands(bands) {
   if (!Array.isArray(bands) || bands.length === 0) throw new TypeError("bands must be a non-empty array");
   const result = bands.map((band, index) => {
-    if (!isRecord(band) || !finite(band.minScore) || band.minScore < 0 || band.minScore > 100 ||
+    if (!isRecord(band) || !isFiniteNumber(band.minScore) || band.minScore < 0 || band.minScore > 100 ||
         typeof band.label !== "string" || !band.label.trim()) {
       throw new TypeError("Each band needs minScore in [0, 100] and a non-empty label");
     }

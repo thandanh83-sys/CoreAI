@@ -60,3 +60,10 @@ npm --prefix library run catalog:build
 npm --prefix library test
 python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 ```
+
+
+## Shared internal helpers
+
+- `shared/runtime_types.js` provides the common `isRecord` and `isFiniteNumber` predicates used by reasoning components.
+- `shared/` contains implementation utilities, not registered runtime components; it has no `component.json` and is not counted as an active component or agent.
+- Add a shared helper only when behavior is identical and its contract can remain provider-independent. Keep domain-specific validation inside the owning component.

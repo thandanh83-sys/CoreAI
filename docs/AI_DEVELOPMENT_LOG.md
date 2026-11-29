@@ -304,3 +304,13 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 ### Audit document
 
 - Added `docs/COREAI_REPOSITORY_AUDIT.md` with the full verified inventory, source reuse map, licensing boundaries, consolidation decisions, CI baseline and audit limitations.
+
+
+## 2026-11-29 — Shared reasoning type guards
+
+- Audited repeated runtime type predicates and confirmed an exact duplicate pair in `UtilityEngine` and `StateAssessmentEngine`.
+- Extracted `isRecord` and `isFiniteNumber` into `library/shared/runtime_types.js`; both engines now import the same helpers without changing their public interfaces or domain-specific scoring logic.
+- Added focused Node tests for accepted/rejected values, finite numbers, NaN and infinities.
+- Documented `library/shared/` as internal helper code without a component manifest; it does not increase the active component/agent inventory.
+- This change deliberately does not bulk-rewrite every similar object guard across unrelated systems.
+- GitHub Actions validation for this commit will be recorded after the run completes.

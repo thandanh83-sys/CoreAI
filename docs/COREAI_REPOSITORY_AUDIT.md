@@ -124,3 +124,14 @@ The remote `main` branch exposes committed Git objects and Actions runs only. It
 4. Appended a timestamped, evidence-based entry to `docs/AI_DEVELOPMENT_LOG.md`.
 
 No source code from upstream was copied wholesale, no license status was guessed, and no active runtime component was deleted without evidence.
+
+
+## 8. Implementation-level helper consolidation
+
+After the baseline audit, an exact duplicate pair was confirmed in `UtilityEngine` and `StateAssessmentEngine`: both contained the same non-null/non-array object predicate and finite-number predicate.
+
+- Extracted those predicates to `library/shared/runtime_types.js`.
+- Both reasoning engines now import the shared functions; `StateAssessmentEngine` keeps the same public API and validation outcomes.
+- Added `library/shared/runtime_types.test.js` for null/array/primitive handling, null-prototype objects, finite numbers, NaN and infinities.
+- The helper folder has no component manifest. It is an internal implementation detail, so active manifest and agent counts remain unchanged.
+- Other copies of `isRecord` in components have not been mass-rewritten: their consumers span unrelated domains, and a broader migration should be performed only with subsystem-specific test coverage.
