@@ -426,5 +426,59 @@
     "tree_inventory_files": [
       "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json"
     ]
+  },
+  {
+    "id": "nextcloud-ios",
+    "repository": "nextcloud/ios",
+    "branch": "master",
+    "source_path": "sources/apple-platforms/nextcloud-ios",
+    "license": "GPL-3.0-or-later; COPYING.iOS Apple App Store exception; LICENSES and REUSE metadata apply",
+    "status": "IMPORTED_PINNED_SUBMODULE",
+    "source_commit": "aa4acf95d2d15acfc386423ff058e2cc10a3ed58",
+    "tree_sha": "3a69db48424453879f961223a678bf8919b8c912",
+    "tree_entries": 1569,
+    "blob_count": 1195,
+    "blob_bytes": 27873562,
+    "submodule": true,
+    "submodule_url": "https://github.com/nextcloud/ios.git",
+    "review_doc": "docs/APPLE_PLATFORM_SOURCE_REVIEW.md",
+    "inventory": "Complete non-truncated recursive Git tree pinned as a submodule. Source remains reference-only; dependencies, credentials and platform build setup are not imported.",
+    "function": "Nextcloud iOS client; file synchronization, File Provider extensions, sharing, widgets and related Apple-platform integration."
+  },
+  {
+    "id": "home-assistant-ios",
+    "repository": "home-assistant/iOS",
+    "branch": "main",
+    "source_path": "sources/apple-platforms/home-assistant-ios",
+    "license": "Apache-2.0; AI_POLICY.md prohibits autonomous contributions",
+    "status": "IMPORTED_PINNED_SUBMODULE",
+    "source_commit": "097ab3533c2717004769ec263cb528590a443d8a",
+    "tree_sha": "893573a4854fdbfdeb7a7453f46f5f73457b8659",
+    "tree_entries": 6364,
+    "blob_count": 5540,
+    "blob_bytes": 343427175,
+    "submodule": true,
+    "submodule_url": "https://github.com/home-assistant/iOS.git",
+    "review_doc": "docs/APPLE_PLATFORM_SOURCE_REVIEW.md",
+    "inventory": "Complete non-truncated recursive Git tree pinned as a submodule. Source remains reference-only; dependencies, credentials and platform build setup are not imported.",
+    "function": "Home Assistant Apple-platform companion app; Swift app, widgets, watch app, integrations and frontend WebView."
+  },
+  {
+    "id": "duckduckgo-ios",
+    "repository": "duckduckgo/iOS",
+    "branch": "main",
+    "source_path": "sources/apple-platforms/duckduckgo-ios",
+    "license": "Apache-2.0; archived; README points to duckduckgo/apple-browsers",
+    "status": "IMPORTED_PINNED_SUBMODULE_ARCHIVED",
+    "source_commit": "7b3f6010d27a3a69fe92a2ad698543f2e67c8900",
+    "tree_sha": "d74293ec8647294d2b8c7d334ce3494666d7163c",
+    "tree_entries": 5318,
+    "blob_count": 4077,
+    "blob_bytes": 52369249,
+    "submodule": true,
+    "submodule_url": "https://github.com/duckduckgo/iOS.git",
+    "review_doc": "docs/APPLE_PLATFORM_SOURCE_REVIEW.md",
+    "inventory": "Complete recursive tree pinned as a submodule; archived upstream; README says active development moved to duckduckgo/apple-browsers; nested privacy-reference-tests submodule retained.",
+    "function": "Archived DuckDuckGo iOS privacy browser; historical reference for browser UI, WebKit, autofill, privacy protections and extensions."
   }
 ]

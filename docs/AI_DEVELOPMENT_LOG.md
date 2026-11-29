@@ -750,3 +750,40 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - GitHub returned non-truncated recursive trees for all five pinned commits; tree/blob/byte counts were computed from those responses.
 - JSON inventory files were generated from the exact returned Git object metadata.
 - CI for this documentation/index update is to be checked on the resulting commit; no test success is claimed before that run completes.
+
+## 2026-11-29 — Apple-platform iOS source repositories
+
+### Verified CoreAI baseline
+
+- Checked `thandanh83-sys/CoreAI` before changes; `main` was `bd1d590aa72c41dcf7ee3c09bfedeade1bbdc0f7` (tree `56dfba3dcc24051a47dfca046cd51f065b757e09`).
+- Confirmed the existing source policy and DeepSeek submodule pattern in `.gitmodules`, `sources/README.md`, `docs/IMPORT_STATUS.md` and `CATALOG/repositories.json`.
+
+### Upstream pins and recursive inventories
+
+| Repository | Branch | Commit | Tree SHA | Entries | Blobs | Tracked blob bytes |
+|---|---|---|---|---:|---:|---:|
+| [nextcloud/ios](https://github.com/nextcloud/ios) | `master` | `aa4acf95d2d15acfc386423ff058e2cc10a3ed58` | `3a69db48424453879f961223a678bf8919b8c912` | 1569 | 1195 | 27,873,562 |
+| [home-assistant/iOS](https://github.com/home-assistant/iOS) | `main` | `097ab3533c2717004769ec263cb528590a443d8a` | `893573a4854fdbfdeb7a7453f46f5f73457b8659` | 6364 | 5540 | 343,427,175 |
+| [duckduckgo/iOS](https://github.com/duckduckgo/iOS) | `main` | `7b3f6010d27a3a69fe92a2ad698543f2e67c8900` | `d74293ec8647294d2b8c7d334ce3494666d7163c` | 5318 | 4077 | 52,369,249 |
+
+- Combined: 13251 entries, 10812 blobs, 2438 directories, 423,669,986 tracked blob bytes.
+- All recursive trees were non-truncated. DuckDuckGo contains nested gitlink `submodules/privacy-reference-tests` at `6133e7d9d9cd5f1b925cab1971b4d785dc639df7`.
+
+### Changes
+
+- Added three pinned full-source submodules under `sources/apple-platforms/` and registered their URLs/branches in `.gitmodules`.
+- Added complete path/mode/type/blob-SHA/size inventories split into JSON parts, plus `sources/apple-platforms/SOURCE_IMPORT.json`.
+- Added `docs/APPLE_PLATFORM_SOURCE_REVIEW.md`; updated `sources/README.md`, `docs/IMPORT_STATUS.md` and `CATALOG/repositories.json`.
+- Kept upstream projects reference-only. No source was activated in CoreAI runtime, no dependencies installed, no Xcode build run, and no credentials/signing configuration imported.
+
+### License, policy and maintenance boundaries
+
+- Nextcloud README declares GPLv3 with Apple App Store exception; `LICENSES/` and per-file REUSE metadata remain in its submodule.
+- Home Assistant declares Apache-2.0. Its `AI_POLICY.md` prohibits autonomous agents from contributing; CoreAI will not automate issues, PRs, reviews or comments for this project.
+- DuckDuckGo declares Apache-2.0 and is archived; its README directs contributors to `duckduckgo/apple-browsers`. The requested archived repository is retained as a historical reference.
+- Current tree blob bytes do not include upstream Git history, external package downloads or hosted release artifacts. Submodules are not flattened into CoreAI's own Git object database.
+
+### Validation boundary
+
+- Tree-index part counts, offsets, source commit/tree identities and JSON parsing are checked during generation.
+- GitHub CI must be checked after this commit is pushed. No local Xcode build or iOS simulator test is claimed.

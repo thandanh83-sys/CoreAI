@@ -78,3 +78,17 @@ Five upstream repositories were inspected at pinned commits. Full recursive tree
 | [safaribooks](https://github.com/lorenzodifuccia/safaribooks) | 7 entries | WTFPL-2.0 applies to repository code; downloader not imported and publisher book rights are separate |
 
 No upstream file payloads, dependencies, query automation, person lookup or book downloader were added to CoreAI runtime. Dork/OSINT research remains limited to authorized, privacy-respecting defensive work.
+
+## Apple-platform iOS applications — pinned full-source submodules
+
+Three requested iOS repositories are preserved as full-source Git submodules under `sources/apple-platforms/`, pinned to the exact upstream default-branch commits inspected on 2026-11-29. Recursive tree inventories are stored alongside the source manifest; no upstream source files are flattened into CoreAI's runtime.
+
+| Upstream | Branch / pinned commit | Tree entries | Blobs | Tracked blob bytes | License / status |
+|---|---|---:|---:|---:|---|
+| [nextcloud/ios](https://github.com/nextcloud/ios) | `master` / `aa4acf95d2d1` | 1,569 | 1,195 | 27,873,562 | GPL-3.0-or-later; COPYING.iOS Apple App Store exception; LICENSES and REUSE metadata apply |
+| [home-assistant/iOS](https://github.com/home-assistant/iOS) | `main` / `097ab3533c27` | 6,364 | 5,540 | 343,427,175 | Apache-2.0; AI_POLICY.md prohibits autonomous contributions |
+| [duckduckgo/iOS](https://github.com/duckduckgo/iOS) | `main` / `7b3f6010d27a` | 5,318 | 4,077 | 52,369,249 | Apache-2.0; archived; README points to duckduckgo/apple-browsers |
+
+Combined pinned tree: **13,251 entries, 10,812 blobs, 2,438 directories, 423,669,986 tracked blob bytes**. These counts describe the current Git trees, not complete Git histories, external package dependencies or release artifacts.
+
+Initialize the complete upstream working trees with `git submodule update --init --recursive`. See [Apple Platform Source Review](../docs/APPLE_PLATFORM_SOURCE_REVIEW.md) and `apple-platforms/SOURCE_IMPORT.json` for exact tree hashes, index files, license notes, archived status and limitations. Home Assistant's upstream AI policy prohibits autonomous contributions; its source is read-only research material. DuckDuckGo's archived repository points to `duckduckgo/apple-browsers` as its successor; the requested archived repository was retained rather than silently replaced.

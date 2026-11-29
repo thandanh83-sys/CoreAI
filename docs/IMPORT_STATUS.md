@@ -133,3 +133,21 @@ The pinned SecOps README currently reports 16,271 unique dorks; earlier recorded
 Indexes: [source metadata](../sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json), [tree manifest](../sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_TREE_INDEX.json), [small-repository tree index](../sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json), and Google Research parts `PART_01`–`PART_08`. See [Google OSINT Source Review](GOOGLE_OSINT_SOURCE_REVIEW.md).
 
 No bulk dork queries, person-targeting workflows, credential searches, browser automation, dependencies, book downloader or runtime components were imported. Dork/OSINT research is restricted to explicitly authorized, privacy-respecting defensive work. The SafariBooks code license does not grant rights to publisher book content; CoreAI will not package or facilitate subscription/access-control circumvention.
+
+## Apple-platform iOS repositories — pinned full-source submodules
+
+The three requested repositories are pinned under `sources/apple-platforms/` and recorded in `CATALOG/repositories.json`:
+
+| Upstream | Branch / commit | Tree entries / blobs | Tracked blob bytes | License / status |
+|---|---|---:|---:|---|
+| [nextcloud/ios](https://github.com/nextcloud/ios) | `master` / `aa4acf95d2d15acfc386423ff058e2cc10a3ed58` | 1569 / 1195 | 27,873,562 | GPL-3.0-or-later; COPYING.iOS Apple App Store exception; LICENSES and REUSE metadata apply |
+| [home-assistant/iOS](https://github.com/home-assistant/iOS) | `main` / `097ab3533c2717004769ec263cb528590a443d8a` | 6364 / 5540 | 343,427,175 | Apache-2.0; AI_POLICY.md prohibits autonomous contributions |
+| [duckduckgo/iOS](https://github.com/duckduckgo/iOS) | `main` / `7b3f6010d27a3a69fe92a2ad698543f2e67c8900` | 5318 / 4077 | 52,369,249 | Apache-2.0; archived; README points to duckduckgo/apple-browsers |
+
+Combined current-tree inventory: 13251 entries, 10812 blobs, 423,669,986 tracked blob bytes. All three recursive tree responses were complete (not truncated). Run `git submodule update --init --recursive` to materialize the pinned trees. Submodules preserve upstream commits; they do not flatten upstream source into CoreAI's own Git object database.
+
+- Nextcloud declares GPL-3.0-or-later and an Apple App Store exception in `COPYING.iOS`; preserve its `LICENSES/` and REUSE metadata. No Firebase configuration or credentials were copied.
+- Home Assistant declares Apache-2.0. Its upstream `AI_POLICY.md` prohibits autonomous agents from contributing; treat this source as read-only.
+- DuckDuckGo declares Apache-2.0, includes `NOTICE`, and is archived. Its README says active development moved to [duckduckgo/apple-browsers](https://github.com/duckduckgo/apple-browsers). Its nested privacy-reference-tests submodule is preserved recursively.
+
+No iOS application is built, signed, run or activated as a CoreAI component by this import. Apple build dependencies, signing identities, Firebase credentials, App Store assets and external package artifacts are not installed or copied. See [Apple Platform Source Review](APPLE_PLATFORM_SOURCE_REVIEW.md).

@@ -37,3 +37,18 @@
 	path = sources/deepseek/DeepSeek-VL2
 	url = https://github.com/deepseek-ai/DeepSeek-VL2.git
 	branch = main
+
+[submodule "sources/apple-platforms/nextcloud-ios"]
+	path = sources/apple-platforms/nextcloud-ios
+	url = https://github.com/nextcloud/ios.git
+	branch = master
+
+[submodule "sources/apple-platforms/home-assistant-ios"]
+	path = sources/apple-platforms/home-assistant-ios
+	url = https://github.com/home-assistant/iOS.git
+	branch = main
+
+[submodule "sources/apple-platforms/duckduckgo-ios"]
+	path = sources/apple-platforms/duckduckgo-ios
+	url = https://github.com/duckduckgo/iOS.git
+	branch = main
