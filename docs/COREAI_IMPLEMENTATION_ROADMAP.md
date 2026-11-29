@@ -79,13 +79,15 @@ Suggested flow:
 1. Gateway authenticates and validates the request.
 2. Intent classifier and agent registry identify eligible capabilities.
 3. `TaskPlaybookPlanner` chooses a reviewed playbook and validates its DAG.
-4. `WorkflowGraphEngine` executes the supplied plan with bounded concurrency, timeout and cancellation.
-5. `AgentPipelineOrchestrator` invokes registered specialist agents where the plan requires them.
-6. Evidence and output validators check the result before it is returned or stored.
+4. `HostAgent` performs local supervision: it maps each approved capability to a host-injected handler, authorizes every step before execution and blocks unverified approval-required steps.
+5. `WorkflowGraphEngine` executes the supplied plan with bounded concurrency, timeout and cancellation.
+6. `AgentPipelineOrchestrator` invokes registered specialist agents where the plan requires them.
+7. Evidence and output validators check the result before it is returned or stored.
 
 Important boundaries:
 - `TaskPlaybookPlanner` selects and validates a plan; it does not execute nodes.
 - `WorkflowGraphEngine` executes a supplied graph; it does not invent a plan.
+- `HostAgent` composes the approved planner and local DAG engine with explicit host policy callbacks; it does not authenticate users, create free-form plans, persist tasks or launch remote agents.
 - `AgentPipelineOrchestrator` routes registered agents; it is not a durable cross-process supervisor.
 - Retry only operations whose idempotency and replay behavior are explicit. Do not silently replay external writes or provider calls.
 - Approval-required nodes must stop at a checkpoint until a trusted approval service exists.
