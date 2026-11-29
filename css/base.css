@@ -41,14 +41,14 @@ body::after {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background-image: url("../assets/anh_nen.jpg");
+  background-image: url("../assets/illustrations/background-light.svg");
   background-repeat: no-repeat;
-  background-position: 58% top;
-  background-size: auto 100vh;
+  background-position: center top;
+  background-size: cover;
   content: "";
-  opacity: .18;
-  filter: saturate(.62) contrast(.86) brightness(1.08);
-  mix-blend-mode: soft-light;
+  opacity: .72;
+  filter: saturate(.96);
+  mix-blend-mode: normal;
   pointer-events: none;
 }
 
@@ -115,17 +115,18 @@ img, svg { display: block; max-width: 100%; }
 @media (max-width: 790px) {
   body::after {
     background-position: center top;
-    background-size: auto 88vh;
-    opacity: .15;
-    filter: saturate(.56) contrast(.82) brightness(1.12);
+    background-size: cover;
+    background-position: center top;
+    opacity: .68;
+    filter: saturate(.96);
   }
 }
 
 @media (max-width: 560px) {
   body { font-size: 17px; }
   body::after {
-    background-size: auto 96vh;
-    opacity: .13;
+    background-size: cover;
+    opacity: .72;
   }
 }
 
@@ -138,4 +139,12 @@ img, svg { display: block; max-width: 100%; }
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+
+
+html[data-theme="dark"] body::after {
+  background-image: url("../assets/illustrations/background-dark.svg");
+  opacity: .9;
+  filter: none;
+  mix-blend-mode: normal;
 }
