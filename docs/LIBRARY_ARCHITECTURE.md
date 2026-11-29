@@ -4,7 +4,7 @@
 
 CoreAI separates three concerns:
 
-1. Source preservation — `sources/` stores selected source snapshots at their original paths for provenance and review.
+1. Source preservation — `sources/` stores selected source snapshots in capability-named folders; upstream identity, URLs, commits and license status are recorded in `CATALOG/repositories.json` and `docs/IMPORT_STATUS.md`.
 2. Functional taxonomy — `library/` contains adapted, reusable components arranged by technical responsibility, not source project.
 3. Discovery metadata — `CATALOG/` maps stable IDs, functions, keywords, dependencies, status and source paths.
 
