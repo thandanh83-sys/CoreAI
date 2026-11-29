@@ -91,3 +91,35 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Re-scanned all 43 component manifests and updated every remaining local source-path reference. The generated discovery catalogs were already updated to the same functional paths.
 - Follow-up CI run [46222583017](https://github.com/thandanh83-sys/CoreAI/actions/runs/46222583017) completed successfully: JavaScript tests, Python tests and generated catalog verification all passed.
 - The successful run validates the commit `00767150b3d143257505fd2232056c5105eec77e`; this log-only follow-up is a separate documentation commit.
+
+
+## 2026-11-29 — Functional source taxonomy and remote repository health
+
+### Verified remote baseline
+
+- Current main before this documentation pass: `39e0ee70090fb9ee53c5bc8cd8d26b38363e6902`.
+- Recursive tree: 656 entries, 481 tracked files, response not truncated.
+- `sources/`: 262 tracked files across the four selected project snapshots and the preserved document-extraction/grounding archive.
+- Active library: 43 enabled component manifests; 5 agent manifests.
+- Latest baseline CI: [46222613395](https://github.com/thandanh83-sys/CoreAI/actions/runs/46222613395), success.
+- Several earlier provenance-path commits had failed catalog validation; the failure was corrected in commit `00767150b3d143257505fd2232056c5105eec77e`, whose CI passed. The latest main CI also passed.
+
+### Source organization and provenance
+
+- All source group names are capability-oriented rather than upstream project names: Vietnamese knowledge/retrieval, prompt quality evaluation, game content validation, simulation/agent behavior, and document extraction/grounding.
+- The document extraction archive is being moved from the generic vendor namespace to `sources/document-extraction-grounding/`. Its original upstream-relative paths, pinned commit, license and blob hashes are retained.
+- Added the upstream project to `CATALOG/repositories.json` with the archive path, source commit, Apache-2.0 status and review report.
+- Source code remains reference-only; the registry does not import or execute archived projects.
+
+### Consolidation review
+
+- No exact duplicate active implementation was established.
+- Agent intent dispatch, dependency-aware DAG execution and sequential scheduling remain separate because their contracts differ.
+- Event pub/sub and correlated request/reply remain distinct messaging patterns.
+- Prompt/game validation cores remain separate from their agent facades; knowledge retrieval, graph traversal, structured data indexing/cache and memory scopes remain separate layers.
+- No active module or source archive is removed based only on naming similarity.
+
+### Audit boundary and uncommitted files
+
+- The remote GitHub tree and commit history were checked. The remote main branch has committed files only; it cannot expose files that exist only in a local working tree and have not been pushed.
+- The current remote CI status is verified, but this pass does not claim a line-by-line manual review of every tracked file. Existing source reports are subsystem reviews; unreviewed upstream code stays archived and inactive.
