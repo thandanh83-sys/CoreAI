@@ -313,4 +313,4 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Added focused Node tests for accepted/rejected values, finite numbers, NaN and infinities.
 - Documented `library/shared/` as internal helper code without a component manifest; it does not increase the active component/agent inventory.
 - This change deliberately does not bulk-rewrite every similar object guard across unrelated systems.
-- GitHub Actions validation for this commit will be recorded after the run completes.
+- GitHub Actions run [46228328051](https://github.com/thandanh83-sys/CoreAI/actions/runs/46228328051) for commit `cae25506c1c227238f4f4b8efb7ed4cf25f64612` completed successfully: both JavaScript and Python jobs passed.
