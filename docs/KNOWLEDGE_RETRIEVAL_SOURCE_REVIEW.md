@@ -6,7 +6,7 @@
 - Branch inspected: `main`
 - Source commit: `20773fd140206d99466d43082165cb46a99cd0f6`
 - Recursive Git tree: 317 entries, including 299 blobs; `truncated=false`.
-- The current source snapshot under `sources/van_hien/` contains 44 selected text/code/workflow/PWA files. It is deliberately not a full repository mirror: binary assets and the full author/work/dictionary corpus are not copied.
+- The current source snapshot under `sources/vietnamese-knowledge-and-retrieval/` contains 44 selected text/code/workflow/PWA files. It is deliberately not a full repository mirror: binary assets and the full author/work/dictionary corpus are not copied.
 - Review method: source-tree inventory followed by targeted reading of the entry facade, master orchestrator, core, input/parser/NLP, entity extraction, search, memory, dialogue, literary/contemplative engines, validators, all 11 specialist agent modules, DataHub, VDBus, IndexedDB dictionary adapter, PWA/offline code and relevant validation/normalization/enrichment/manifest workflows. This is a subsystem review, not a line-by-line audit of every one of the 299 source blobs.
 
 The GitHub repository metadata inspected here did not provide a license field. Reuse/redistribution permissions therefore remain **unverified**; no license is inferred.
@@ -88,7 +88,7 @@ All new components are manifest-discovered under `library/`; no central agent li
 
 ### System diagnostics (`js/audit.js`)
 
-The source `audit.js` was read and is now preserved at `sources/van_hien/js/audit.js` for reference. It provides useful diagnostic coverage (static-file checks, DataHub/agent registry checks, corpus checks, IndexedDB checks and AI-pipeline smoke tests), but the implementation is tightly coupled to the Văn Đạo application: it imports `APP_DATA`, `STATE`, `DataHub`, `AgentRegistry` and browser-only `DictionaryDB`; it performs `fetch`/DOM operations and writes reports to `console`. It is therefore not copied into active `library/` as a generic health-monitor or autonomous agent. A future reusable diagnostic runner should accept caller-injected checks and return structured results; this source file itself is an application-specific diagnostic suite.
+The source `audit.js` was read and is now preserved at `sources/vietnamese-knowledge-and-retrieval/js/audit.js` for reference. It provides useful diagnostic coverage (static-file checks, DataHub/agent registry checks, corpus checks, IndexedDB checks and AI-pipeline smoke tests), but the implementation is tightly coupled to the Văn Đạo application: it imports `APP_DATA`, `STATE`, `DataHub`, `AgentRegistry` and browser-only `DictionaryDB`; it performs `fetch`/DOM operations and writes reports to `console`. It is therefore not copied into active `library/` as a generic health-monitor or autonomous agent. A future reusable diagnostic runner should accept caller-injected checks and return structured results; this source file itself is an application-specific diagnostic suite.
 
 ## Second-pass review and additional extraction
 
