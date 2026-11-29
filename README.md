@@ -21,6 +21,7 @@ Kho thành phần AI được tổ chức theo **chức năng kỹ thuật**, kh
 | Knowledge | Knowledge Graph | Quan hệ thực thể và tìm đường đi có giới hạn |
 | Memory | Conversation Context Memory | Nhớ ID thực thể/intent tạm thời, có giới hạn; không lưu raw conversation |
 | Core | Request Response Bus | Giao tiếp event và request/response qua transport được inject |
+| Core | Diagnostic Runner | Chạy health checks do caller cung cấp, trả báo cáo có cấu trúc và hỗ trợ hủy |
 | Output | Response Normalizer | Chuẩn hóa cấu trúc kết quả, không phụ thuộc DOM |
 | Validation | Evidence Tone Validator | Kiểm tra trích dẫn nguyên văn và quy tắc tone cấu hình |
 | Validation | Dataset Integrity Validator | Kiểm tra index/detail, ID thiếu/trùng/mồ côi ở chế độ chỉ đọc |
@@ -35,7 +36,7 @@ Kho thành phần AI được tổ chức theo **chức năng kỹ thuật**, kh
 - Utility Decision Engine, Metric State Assessment Engine và Needs-Driven Utility Agent.
 - Local Agent Runtime, Versioned State Store, JSON Content Registry và Cached JSON Data Hub.
 - Lifecycle State Machine, Condition Evaluation Engine, Objective Evaluator, Spatial Grid Memory và Dialogue Rule Engine.
-- Event Bus, Game Content Validator/QA Agent, Game Content Role Catalog và Sequence Scheduler.
+- Event Bus, Diagnostic Runner, Game Content Validator/QA Agent, Game Content Role Catalog và Sequence Scheduler.
 
 ## Thêm thành phần mới
 
@@ -58,7 +59,7 @@ python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 
 ## Nguồn đã nghiên cứu
 
-- [van_hien — source review](docs/VAN_HIEN_SOURCE_REVIEW.md): 11 specialist modules được phân loại theo hành vi thực tế; 14 component độc lập được tách/tích hợp.
+- [van_hien — source review](docs/VAN_HIEN_SOURCE_REVIEW.md): 11 specialist modules được phân loại theo hành vi thực tế; 15 component độc lập được tách/tích hợp.
 - [Plants-vs.-Zombies — source review](docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md): provider-free content QA, role metadata, event bus và sequence scheduler.
 - [Dungeon — source review](docs/DUNGEON_SOURCE_REVIEW.md): state/utility systems, local runtime và dialogue rules.
 - [Import status](docs/IMPORT_STATUS.md): số lượng source snapshots và phạm vi còn thiếu.
