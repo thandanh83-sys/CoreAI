@@ -1363,5 +1363,18 @@
   "expanded_capability_validator": "scripts/validate-expanded-capabilities.py",
   "deepseek_source_import": "sources/deepseek/SOURCE_IMPORT.json",
   "deepseek_source_review": "docs/DEEPSEEK_SOURCE_REVIEW.md",
-  "deepseek_submodule_manifest": ".gitmodules"
+  "deepseek_submodule_manifest": ".gitmodules",
+  "google_osint_research_source_index": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json",
+  "google_osint_research_tree_index": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_TREE_INDEX.json",
+  "google_osint_small_repositories_tree_index": "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json",
+  "google_research_tree_index_parts": [
+    "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_01.json",
+    "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_02.json",
+    "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_03.json",
+    "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_04.json",
+    "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_05.json",
+    "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_06.json",
+    "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_07.json",
+    "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_08.json"
+  ]
 }
