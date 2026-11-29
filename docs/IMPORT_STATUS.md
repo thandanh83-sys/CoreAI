@@ -3,7 +3,7 @@
 ## Snapshot hiện tại
 
 - Nguồn tham khảo: 4 repository.
-- Source snapshot trong CoreAI sau lần nhập này: **105 tệp được chọn**, không tính catalog/tài liệu CoreAI.
+- Source snapshot trong CoreAI sau lần nhập này: **106 tệp được chọn**, không tính catalog/tài liệu CoreAI.
 - Phân bổ đã kiểm tra trực tiếp từ cây Git của CoreAI:
   - `sources/van_hien/`: 44 tệp
   - `sources/Prompt/`: 6 tệp
@@ -12,7 +12,7 @@
 - Đây là snapshot tham khảo có chọn lọc, không phải bản mirror đầy đủ. Binary assets, game art/audio và corpus JSON lớn không được sao chép chỉ để tăng số lượng file.
 - `sources/` không được component registry quét hoặc thực thi; mã hoạt động đã được viết lại/điều chỉnh trong `library/`.
 
-## van_hien — 43 tệp snapshot; source commit `20773fd140206d99466d43082165cb46a99cd0f6`
+## van_hien — 44 tệp snapshot; source commit `20773fd140206d99466d43082165cb46a99cd0f6`
 
 - Đã kiểm kê recursive Git tree: 317 entries, 299 blobs, không bị truncate.
 - Đã đọc theo cụm subsystem: AI facade/master/core, NLP/input/parser, entity extraction, search, memory, dialogue, literary/contemplative engines, validator, đủ 11 specialist agent modules, DataHub, VDBus, IndexedDB dictionary, PWA/offline và data workflows.
