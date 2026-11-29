@@ -52,7 +52,6 @@ svg{display:block;max-width:100%}::selection{color:#fff;background:var(--blue-de
 .view-home{display:flex;align-items:center}.view-functions{display:block}
 .home-layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);align-items:center;gap:clamp(30px,5vw,78px);width:min(var(--page-width),calc(100% - 56px));min-height:100%;margin:0 auto;padding:clamp(38px,6vh,76px) 0}
 .home-copy{max-width:650px;padding:18px 0}
-.eyebrow{margin:0 0 19px;color:var(--blue-deep);font-size:.75rem;font-weight:700;letter-spacing:.13em}
 .home-copy h1{margin:0 0 23px;color:var(--text);font-size:clamp(2.8rem,5.1vw,4.8rem);font-weight:700;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
 .home-copy h1 em,.section-intro h1 em{color:var(--blue-deep);font-style:italic}
 .home-description{max-width:600px;margin:0;color:var(--muted);font-size:clamp(1.03rem,1.25vw,1.18rem);line-height:1.8}
@@ -70,9 +69,8 @@ svg{display:block;max-width:100%}::selection{color:#fff;background:var(--blue-de
 .art-frame::before,.art-frame::after{position:absolute;content:"";border:1px solid var(--blue-line);border-radius:50%;pointer-events:none}
 .art-frame::before{inset:8% 2%;transform:rotate(-25deg)}.art-frame::after{inset:2% 10%;transform:rotate(28deg)}
 .ai-network-art{width:94%;height:94%;overflow:visible;color:var(--blue-deep)}
-.art-caption{margin:18px 0 0;color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-align:center}
 .functions-content{width:min(1080px,calc(100% - 52px));margin:0 auto;padding:clamp(34px,5vh,58px) 0 64px}
-.section-intro{max-width:760px;margin:0 auto 32px;text-align:center}.section-intro .eyebrow{margin-bottom:12px}
+.section-intro{max-width:760px;margin:0 auto 32px;text-align:center}
 .section-intro h1{margin:0 0 14px;color:var(--text);font-size:clamp(2.55rem,4.8vw,4rem);font-weight:700;line-height:1.1}
 .section-intro>p:last-child{max-width:690px;margin:0 auto;color:var(--muted);font-size:1.08rem;line-height:1.75}
 .function-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
@@ -117,7 +115,7 @@ svg{display:block;max-width:100%}::selection{color:#fff;background:var(--blue-de
 @media(max-width:640px){
  :root{--header-height:64px}
  .home-layout{width:calc(100% - 34px);gap:20px;padding:28px 0 36px}
- .home-copy{padding:10px 0}.eyebrow{font-size:.68rem;letter-spacing:.1em}
+ .home-copy{padding:10px 0}
  .home-copy h1{font-size:clamp(2.35rem,9.4vw,3.3rem);line-height:1.12}
  .home-description{font-size:1rem;line-height:1.7}
  .home-actions{flex-direction:column;gap:10px;margin-top:24px}
