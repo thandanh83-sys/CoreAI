@@ -117,7 +117,7 @@
 .hero h1 span { display: block; margin-top: 7px; }
 .hero h1 em {
   color: var(--accent-deep);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-weight: 400;
 }
 .hero-description {
@@ -484,6 +484,9 @@
 }
 
 @media (max-width: 1050px) {
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: .88rem; }
+  .nav-github { min-height: 46px; padding-inline: 16px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(330px, .9fr); gap: 30px; }
   .hero h1 { font-size: clamp(3.1rem, 6vw, 4.6rem); }
   .nav-links { gap: 17px; }
@@ -491,6 +494,27 @@
   .principle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .principle-card:nth-child(2) { transform: none; }
   .principle-card:nth-child(2):hover { transform: translateY(-5px); }
+}
+@media (max-width: 880px) {
+  .nav { min-height: 72px; }
+  .menu-button { display: grid; }
+  .nav-github { display: none !important; }
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    padding: 12px 28px 20px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(230,241,250,.94);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-links.open { display: grid; gap: 0; }
+  .nav-links a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 1.04rem; }
+  .nav-links a:last-child { border-bottom: 0; }
+  .nav-links a[aria-current="page"] { color: var(--accent-deep); }
 }
 @media (max-width: 790px) {
   .nav { min-height: 72px; }
