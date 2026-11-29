@@ -9,6 +9,7 @@
       "modules": [
         "ai-entry-facade",
         "core-cache-text-utils",
+        "event-bus",
         "lifecycle-state-machine",
         "local-agent-runtime"
       ]
@@ -19,6 +20,7 @@
       "purpose": "Agent lifecycle, registration, coordination, routing and orchestration.",
       "modules": [
         "agent-registry",
+        "game-content-qa-agent",
         "master-orchestrator",
         "needs-driven-utility-agent"
       ]
@@ -53,6 +55,7 @@
       "path": "library/memory_systems/",
       "purpose": "Conversation memory, persistence, retrieval and memory policy.",
       "modules": [
+        "bounded-task-memory",
         "memory-engine",
         "versioned-state-store"
       ]
@@ -62,6 +65,7 @@
       "path": "library/knowledge_systems/",
       "purpose": "Knowledge representation, domain knowledge, data retrieval and knowledge agents.",
       "modules": [
+        "cached-json-data-hub",
         "json-content-registry",
         "knowledge-agent-and-data-hub"
       ]
@@ -108,7 +112,8 @@
       "path": "library/tools_and_automation/",
       "purpose": "AI-powered utilities, tool execution, workflow and automation integrations.",
       "modules": [
-        "ai-content-studio"
+        "ai-content-studio",
+        "sequence-scheduler"
       ]
     },
     {
@@ -116,6 +121,8 @@
       "path": "library/specialized_ai/",
       "purpose": "Agents and engines specialized for a domain or bounded task.",
       "modules": [
+        "game-content-role-catalog",
+        "game-content-validator",
         "specialized-agents"
       ]
     },

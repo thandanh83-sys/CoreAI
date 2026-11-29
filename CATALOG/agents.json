@@ -5,6 +5,25 @@
   "registry_contract": "Agents expose agentInfo.key, capabilities, canRead, canDelegate and intentPatterns. This is compatible in shape with the source registry convention while remaining independent of the source application runtime.",
   "agents": [
     {
+      "id": "game-content-qa-agent",
+      "key": "game-content-qa",
+      "name": "Game Content QA Agent",
+      "module": "library/agent_systems/game_content_qa_agent/index.js",
+      "status": "LOCAL_ONLY_DETERMINISTIC_QA",
+      "category": "specialized-ai",
+      "intents": [
+        "validate-game-content",
+        "validate-plant-content",
+        "validate-zombie-content",
+        "validate-level-content",
+        "list-game-content-contracts"
+      ],
+      "safety_mode": "READ_ONLY_NO_MODEL_OR_FILE_WRITES",
+      "source_repository": "thandanh83-sys/Plants-vs.-Zombies",
+      "component_manifest": "library/agent_systems/game_content_qa_agent/component.json",
+      "runtime": "JavaScript/ESM; validates caller-provided JSON and reference collections; no model inference"
+    },
+    {
       "id": "needs-driven-utility-agent",
       "key": "needs-driven-utility",
       "name": "Needs-Driven Utility Agent",
@@ -68,7 +87,8 @@
     "Provider-specific source agents remain reference-only until rewritten as CoreAI-native components without external model APIs.",
     "Refresh catalog snapshots with npm --prefix library run catalog:build.",
     "NeedsDrivenUtilityAgent optionally exposes deterministic state assessment when stateAssessment configuration is supplied.",
-    "PromptLinterAgent does not generate model-based reports; it prepares the evaluation contract and validates/scorers reports supplied by a CoreAI-native reasoning system."
+    "PromptLinterAgent does not generate model-based reports; it prepares the evaluation contract and validates/scorers reports supplied by a CoreAI-native reasoning system.",
+    "GameContentQAAgent is deterministic schema QA, not a generative agent; role catalog entries are metadata-only profiles."
   ],
   "discovery": "Recursive manifest discovery under library/. Only components with enabled:true are loaded; no central import list is maintained."
 }

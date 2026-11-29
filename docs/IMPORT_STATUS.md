@@ -53,3 +53,13 @@
 2. Hoàn tất dependency map và kiểm tra secrets/network side effects.
 3. Hoàn tất kiểm thử các module mới và adapter runtime Python/GDScript nếu cần thực thi native.
 4. Chỉ triển khai các adapter native sau khi interface, quyền sử dụng và dependency được xác nhận.
+
+
+## Plants-vs.-Zombies (reviewed source commit `712f3f76094d9ad27f3947141a7eac5b6ea0a358`)
+
+- Recursively reviewed 89 tracked files across AI Content Studio, Godot runtime, game data, assets, docs and CI.
+- Adapted: CachedJsonDataHub, GameContentValidator, GameContentQAAgent, GameContentRoleCatalog, BoundedTaskMemory, EventBus and SequenceScheduler.
+- Existing overlap reused: AgentRegistry, Agent Contract Builder, Prompt Linter, JsonContentRegistry and VersionedStateStore.
+- Excluded: OpenAI-compatible HTTP provider, model-based generation/review, Godot scenes/gameplay scripts and art/audio assets.
+- Selected text/code/docs/CI source snapshots are preserved; binary art/audio and the full JSON game-data set remain upstream-only.
+- Full audit: `docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md`.

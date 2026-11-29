@@ -21,7 +21,10 @@
     "branch": "main",
     "source_path": "sources/Plants-vs.-Zombies/",
     "license": "Không thấy trường license trong metadata GitHub; cần xác minh",
-    "status": "IMPORTED_PARTIAL"
+    "status": "IMPORTED_PARTIAL_REVIEWED",
+    "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+    "review_doc": "docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md",
+    "inventory": "89 tracked files recursively reviewed; selected text/code/docs/CI snapshot preserved under sources/ (binary assets and full game-data set excluded); AI Content Studio, EventBus and SequenceScheduler patterns partly adapted."
   },
   {
     "id": "Dungeon",

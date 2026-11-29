@@ -199,6 +199,65 @@
     ],
     "metric classification": [
       "state-assessment-engine"
+    ],
+    "game content": [
+      "game-content-validator",
+      "game-content-qa-agent",
+      "game-content-role-catalog"
+    ],
+    "content QA": [
+      "game-content-qa-agent",
+      "game-content-validator"
+    ],
+    "plant data": [
+      "game-content-validator",
+      "game-content-qa-agent"
+    ],
+    "zombie data": [
+      "game-content-validator",
+      "game-content-qa-agent"
+    ],
+    "level validation": [
+      "game-content-validator",
+      "game-content-qa-agent"
+    ],
+    "data hub": [
+      "cached-json-data-hub",
+      "json-content-registry"
+    ],
+    "JSON cache": [
+      "cached-json-data-hub"
+    ],
+    "task memory": [
+      "bounded-task-memory",
+      "versioned-state-store"
+    ],
+    "agent roles": [
+      "game-content-role-catalog"
+    ],
+    "specialist roles": [
+      "game-content-role-catalog"
+    ],
+    "event bus": [
+      "event-bus"
+    ],
+    "pub sub": [
+      "event-bus"
+    ],
+    "event hub": [
+      "event-bus"
+    ],
+    "async sequence": [
+      "sequence-scheduler"
+    ],
+    "scheduler": [
+      "sequence-scheduler"
+    ],
+    "cancellation token": [
+      "sequence-scheduler"
+    ],
+    "workflow cancellation": [
+      "sequence-scheduler"
     ]
   },
   "notes": [
@@ -234,6 +293,46 @@
         "structured-output-validation"
       ],
       "manifest_path": "library/prompt_engineering/agent_contract_builder/component.json"
+    },
+    {
+      "id": "bounded-task-memory",
+      "type": "system",
+      "name": "Bounded Task Memory",
+      "category": "memory_systems",
+      "keywords": [
+        "task memory",
+        "agent history",
+        "bounded memory",
+        "outcome log",
+        "local metadata"
+      ],
+      "capabilities": [
+        "record-task-outcome",
+        "read-task-history",
+        "clear-task-history",
+        "bound-memory-retention"
+      ],
+      "manifest_path": "library/memory_systems/bounded_task_memory/component.json"
+    },
+    {
+      "id": "cached-json-data-hub",
+      "type": "system",
+      "name": "Cached JSON Data Hub",
+      "category": "knowledge_systems",
+      "keywords": [
+        "data hub",
+        "JSON cache",
+        "local data gateway",
+        "collection context",
+        "mtime cache"
+      ],
+      "capabilities": [
+        "read-json-collections",
+        "cache-local-json",
+        "invalidate-collection-cache",
+        "build-data-context"
+      ],
+      "manifest_path": "library/knowledge_systems/cached_json_data_hub/component.json"
     },
     {
       "id": "condition-engine",
@@ -276,6 +375,84 @@
         "state-flag-conditions"
       ],
       "manifest_path": "library/conversation_systems/dialogue_rule_engine/component.json"
+    },
+    {
+      "id": "event-bus",
+      "type": "system",
+      "name": "Event Bus",
+      "category": "core_systems",
+      "keywords": [
+        "event bus",
+        "pub sub",
+        "event hub",
+        "signals",
+        "decoupled components"
+      ],
+      "capabilities": [
+        "subscribe-to-events",
+        "publish-events",
+        "once-listeners",
+        "unsubscribe-listeners"
+      ],
+      "manifest_path": "library/core_systems/event_bus/component.json"
+    },
+    {
+      "id": "game-content-qa-agent",
+      "type": "agent",
+      "name": "Game Content QA Agent",
+      "category": "agent_systems",
+      "keywords": [
+        "game content QA",
+        "structured validation",
+        "content reviewer",
+        "cross-reference checks"
+      ],
+      "capabilities": [
+        "validate-game-content",
+        "validate-plant-content",
+        "validate-zombie-content",
+        "validate-level-content",
+        "list-game-content-contracts"
+      ],
+      "manifest_path": "library/agent_systems/game_content_qa_agent/component.json"
+    },
+    {
+      "id": "game-content-role-catalog",
+      "type": "module",
+      "name": "Game Content Role Catalog",
+      "category": "specialized_ai",
+      "keywords": [
+        "specialist roles",
+        "agent blueprints",
+        "game design roles",
+        "role catalog"
+      ],
+      "capabilities": [
+        "list-game-content-roles",
+        "lookup-game-content-role"
+      ],
+      "manifest_path": "library/specialized_ai/game_content_role_catalog/component.json"
+    },
+    {
+      "id": "game-content-validator",
+      "type": "module",
+      "name": "Game Content Validator",
+      "category": "specialized_ai",
+      "keywords": [
+        "game content",
+        "schema validation",
+        "plant data",
+        "zombie data",
+        "level data",
+        "cross reference QA"
+      ],
+      "capabilities": [
+        "validate-plant-data",
+        "validate-zombie-data",
+        "validate-level-data",
+        "check-content-references"
+      ],
+      "manifest_path": "library/specialized_ai/game_content_validator/component.json"
     },
     {
       "id": "grid-memory",
@@ -483,6 +660,26 @@
         "output-bounds"
       ],
       "manifest_path": "library/core_systems/python_runtime_adapter/component.json"
+    },
+    {
+      "id": "sequence-scheduler",
+      "type": "system",
+      "name": "Sequence Scheduler",
+      "category": "tools_and_automation",
+      "keywords": [
+        "sequence scheduler",
+        "wave manager",
+        "async workflow",
+        "cancellation token",
+        "run token"
+      ],
+      "capabilities": [
+        "run-async-sequence",
+        "cancel-active-sequence",
+        "delay-between-steps",
+        "guard-sequence-progress"
+      ],
+      "manifest_path": "library/tools_and_automation/sequence_scheduler/component.json"
     },
     {
       "id": "state-assessment-engine",

@@ -88,7 +88,7 @@
       "source_repository": [
         "thandanh83-sys/Plants-vs.-Zombies"
       ],
-      "status": "REFERENCE_ONLY_PROVIDER_ADAPTER_EXCLUDED",
+      "status": "PARTIALLY_EXTRACTED_PROVIDER_ADAPTER_EXCLUDED",
       "keywords": [
         "AI content studio",
         "content generation",
@@ -97,15 +97,17 @@
         "draft workflow"
       ],
       "capabilities": [
-        "Domain-specific content drafting",
-        "Prompt linting",
-        "Schema validation",
-        "Optional provider adapter"
+        "Specialist role metadata",
+        "Local JSON data hub",
+        "Deterministic game-content validation",
+        "Bounded task outcome memory",
+        "Event publication",
+        "Cancellable sequence scheduling"
       ],
       "dependencies": [
         "Python standard library; original optional provider adapter is excluded from active CoreAI."
       ],
-      "reuse_notes": "Useful local prompt builder, agent/task registry and schema validation patterns may be studied. The OpenAI-compatible network provider class is not imported or activated; adapt provider-free components separately."
+      "reuse_notes": "Provider-free parts adapted into cached-json-data-hub, game-content-validator, game-content-qa-agent, game-content-role-catalog, bounded-task-memory, event-bus and sequence-scheduler. The original OpenAI-compatible provider adapter and model-based generation/review are excluded. Source role entries are metadata, not 12 autonomous agents."
     },
     {
       "id": "ai-entry-facade",
@@ -135,6 +137,74 @@
         "Master and core modules"
       ],
       "reuse_notes": "Inspect exported API and callers before extracting."
+    },
+    {
+      "id": "bounded-task-memory",
+      "name": "Bounded Task Memory",
+      "primary_category": "memory_systems",
+      "library_path": "library/memory_systems/bounded_task_memory/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "task memory",
+        "agent history",
+        "bounded memory",
+        "outcome log",
+        "local metadata"
+      ],
+      "capabilities": [
+        "Store opaque task IDs and outcome metadata",
+        "Bound retention",
+        "Reuse VersionedStateStore for recovery"
+      ],
+      "dependencies": [
+        "versioned-state-store",
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Safer adaptation of source MemoryEngine. Does not persist task text, prompts, model outputs or credentials."
+    },
+    {
+      "id": "cached-json-data-hub",
+      "name": "Cached JSON Data Hub",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/cached_json_data_hub/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "data hub",
+        "JSON cache",
+        "local data gateway",
+        "collection context",
+        "mtime cache"
+      ],
+      "capabilities": [
+        "Read filename-keyed JSON collections",
+        "Detect per-file changes",
+        "Return defensive copies",
+        "Build local data context"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Complements JsonContentRegistry: this hub uses filename stems as IDs, while JsonContentRegistry indexes records with embedded IDs."
     },
     {
       "id": "condition-engine",
@@ -272,6 +342,139 @@
       ],
       "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
       "reuse_notes": "Generalizes first-meeting/repeat dialogue and portal access conditions. It chooses pre-authored lines; it does not generate dialogue."
+    },
+    {
+      "id": "event-bus",
+      "name": "Event Bus",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/event_bus/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/core/GameEvents.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "event bus",
+        "pub sub",
+        "event hub",
+        "signals",
+        "decoupled components"
+      ],
+      "capabilities": [
+        "Publish/subscribe events",
+        "One-shot listeners",
+        "Unsubscribe handles",
+        "Isolated listener errors"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Generalizes the source's Godot signal hub into a host-neutral event bus."
+    },
+    {
+      "id": "game-content-qa-agent",
+      "name": "Game Content QA Agent",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/game_content_qa_agent/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
+        "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "game content QA",
+        "structured validation",
+        "content reviewer",
+        "cross-reference checks"
+      ],
+      "capabilities": [
+        "Validate Plant content",
+        "Validate Zombie content",
+        "Validate Level content",
+        "List supported game data contracts"
+      ],
+      "dependencies": [
+        "game-content-validator"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Deterministic QA agent. It validates caller-supplied JSON and references; it does not generate content or invoke a model."
+    },
+    {
+      "id": "game-content-role-catalog",
+      "name": "Game Content Role Catalog",
+      "primary_category": "specialized_ai",
+      "library_path": "library/specialized_ai/game_content_role_catalog/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_METADATA_ONLY",
+      "keywords": [
+        "specialist roles",
+        "agent blueprints",
+        "game design roles",
+        "role catalog"
+      ],
+      "capabilities": [
+        "List 12 specialist role descriptors",
+        "Look up role metadata"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Metadata-only role blueprints. Not 12 implemented agents and contains no model inference."
+    },
+    {
+      "id": "game-content-validator",
+      "name": "Game Content Validator",
+      "primary_category": "specialized_ai",
+      "library_path": "library/specialized_ai/game_content_validator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "game content",
+        "schema validation",
+        "plant data",
+        "zombie data",
+        "level data",
+        "cross reference QA"
+      ],
+      "capabilities": [
+        "Validate Plant schema and ability keys",
+        "Validate Zombie schema and summon references",
+        "Validate Level waves and content references"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Deterministic domain validator; intentionally not a general-purpose reasoning engine."
     },
     {
       "id": "grid-memory",
@@ -982,6 +1185,40 @@
         "Application data assets and globals"
       ],
       "reuse_notes": "The import does not yet contain a general model registry, LLM adapter framework or embedding implementation."
+    },
+    {
+      "id": "sequence-scheduler",
+      "name": "Sequence Scheduler",
+      "primary_category": "tools_and_automation",
+      "library_path": "library/tools_and_automation/sequence_scheduler/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/core/WaveManager.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "sequence scheduler",
+        "wave manager",
+        "async workflow",
+        "cancellation token",
+        "run token"
+      ],
+      "capabilities": [
+        "Run ordered asynchronous steps",
+        "Delay between steps",
+        "Cancel active sequence",
+        "Guard stale runs"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Generalizes WaveManager's run-token and cancellation checks. It does not know about waves, lanes or game entities."
     },
     {
       "id": "specialized-agents",

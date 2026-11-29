@@ -50,3 +50,11 @@ python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 ## Nguồn Dungeon
 
 [docs/DUNGEON_SOURCE_REVIEW.md](docs/DUNGEON_SOURCE_REVIEW.md) ghi kiểm kê cây nguồn, các hệ thống đã tách, phần giữ nguyên làm nguồn tham khảo và phần không đưa vào AI library.
+
+## Plants-vs.-Zombies source extraction
+
+The source AI Content Studio was split into provider-independent pieces: Cached JSON Data Hub, Game Content Validator, Game Content QA Agent, bounded task metadata memory and a metadata-only catalog of its 12 specialist roles. These roles are not represented as 12 autonomous agents. The original OpenAI-compatible provider adapter and model-based generation/review are excluded from active CoreAI.
+
+The source's Godot event hub and wave-run cancellation pattern were generalized into [Event Bus](library/core_systems/event_bus/) and [Sequence Scheduler](library/tools_and_automation/sequence_scheduler/). Gameplay-specific Godot code remains source-only.
+
+See [the detailed source review](docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md) for the audit of the source subsystems and deferred candidates.

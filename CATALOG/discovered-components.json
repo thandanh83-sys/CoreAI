@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 16,
-  "enabled_count": 16,
+  "component_count": 23,
+  "enabled_count": 23,
   "components": [
     {
       "schema_version": 1,
@@ -36,6 +36,79 @@
       "manifest_path": "library/prompt_engineering/agent_contract_builder/component.json",
       "component_path": "library/prompt_engineering/agent_contract_builder",
       "entrypoint_path": "library/prompt_engineering/agent_contract_builder/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "bounded-task-memory",
+      "type": "system",
+      "name": "Bounded Task Memory",
+      "version": "1.0.0",
+      "category": "memory_systems",
+      "description": "A bounded local outcome log for agent task IDs and status metadata, persisted through VersionedStateStore without retaining prompts or secrets.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "BoundedTaskMemory",
+      "capabilities": [
+        "record-task-outcome",
+        "read-task-history",
+        "clear-task-history",
+        "bound-memory-retention"
+      ],
+      "keywords": [
+        "task memory",
+        "agent history",
+        "bounded memory",
+        "outcome log",
+        "local metadata"
+      ],
+      "dependencies": [
+        "versioned-state-store",
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+      ],
+      "manifest_path": "library/memory_systems/bounded_task_memory/component.json",
+      "component_path": "library/memory_systems/bounded_task_memory",
+      "entrypoint_path": "library/memory_systems/bounded_task_memory/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "cached-json-data-hub",
+      "type": "system",
+      "name": "Cached JSON Data Hub",
+      "version": "1.0.0",
+      "category": "knowledge_systems",
+      "description": "A read-only local JSON collection gateway with filename IDs, per-file change detection, cache invalidation and defensive copies.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "CachedJsonDataHub",
+      "capabilities": [
+        "read-json-collections",
+        "cache-local-json",
+        "invalidate-collection-cache",
+        "build-data-context"
+      ],
+      "keywords": [
+        "data hub",
+        "JSON cache",
+        "local data gateway",
+        "collection context",
+        "mtime cache"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+      ],
+      "manifest_path": "library/knowledge_systems/cached_json_data_hub/component.json",
+      "component_path": "library/knowledge_systems/cached_json_data_hub",
+      "entrypoint_path": "library/knowledge_systems/cached_json_data_hub/index.js"
     },
     {
       "schema_version": 1,
@@ -110,6 +183,156 @@
       "manifest_path": "library/conversation_systems/dialogue_rule_engine/component.json",
       "component_path": "library/conversation_systems/dialogue_rule_engine",
       "entrypoint_path": "library/conversation_systems/dialogue_rule_engine/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "event-bus",
+      "type": "system",
+      "name": "Event Bus",
+      "version": "1.0.0",
+      "category": "core_systems",
+      "description": "A small provider-independent publish/subscribe event hub with once listeners, unsubscribe handles and isolated listener errors.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "EventBus",
+      "capabilities": [
+        "subscribe-to-events",
+        "publish-events",
+        "once-listeners",
+        "unsubscribe-listeners"
+      ],
+      "keywords": [
+        "event bus",
+        "pub sub",
+        "event hub",
+        "signals",
+        "decoupled components"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/core/GameEvents.gd"
+      ],
+      "manifest_path": "library/core_systems/event_bus/component.json",
+      "component_path": "library/core_systems/event_bus",
+      "entrypoint_path": "library/core_systems/event_bus/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "game-content-qa-agent",
+      "type": "agent",
+      "name": "Game Content QA Agent",
+      "version": "1.0.0",
+      "category": "agent_systems",
+      "description": "A deterministic QA agent that validates caller-supplied Plant, Zombie and Level JSON against supported game contracts and references.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "GameContentQAAgent",
+      "agent_key": "game-content-qa",
+      "keywords": [
+        "game content QA",
+        "structured validation",
+        "content reviewer",
+        "cross-reference checks"
+      ],
+      "capabilities": [
+        "validate-game-content",
+        "validate-plant-content",
+        "validate-zombie-content",
+        "validate-level-content",
+        "list-game-content-contracts"
+      ],
+      "tags": [
+        "deterministic",
+        "provider-independent",
+        "no-inference",
+        "read-only"
+      ],
+      "dependencies": [
+        "game-content-validator"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "manifest_path": "library/agent_systems/game_content_qa_agent/component.json",
+      "component_path": "library/agent_systems/game_content_qa_agent",
+      "entrypoint_path": "library/agent_systems/game_content_qa_agent/index.js",
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
+        "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "game-content-role-catalog",
+      "type": "module",
+      "name": "Game Content Role Catalog",
+      "version": "1.0.0",
+      "category": "specialized_ai",
+      "description": "Metadata-only blueprints for the 12 task roles declared by the source AI Content Studio; these are not autonomous agents or model implementations.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "GameContentRoleCatalog",
+      "capabilities": [
+        "list-game-content-roles",
+        "lookup-game-content-role"
+      ],
+      "keywords": [
+        "specialist roles",
+        "agent blueprints",
+        "game design roles",
+        "role catalog"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+      ],
+      "manifest_path": "library/specialized_ai/game_content_role_catalog/component.json",
+      "component_path": "library/specialized_ai/game_content_role_catalog",
+      "entrypoint_path": "library/specialized_ai/game_content_role_catalog/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "game-content-validator",
+      "type": "module",
+      "name": "Game Content Validator",
+      "version": "1.0.0",
+      "category": "specialized_ai",
+      "description": "Deterministic validation for Plants-vs.-Zombies-style Plant, Zombie and Level JSON content, including cross-references.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "GameContentValidator",
+      "capabilities": [
+        "validate-plant-data",
+        "validate-zombie-data",
+        "validate-level-data",
+        "check-content-references"
+      ],
+      "keywords": [
+        "game content",
+        "schema validation",
+        "plant data",
+        "zombie data",
+        "level data",
+        "cross reference QA"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+      ],
+      "manifest_path": "library/specialized_ai/game_content_validator/component.json",
+      "component_path": "library/specialized_ai/game_content_validator",
+      "entrypoint_path": "library/specialized_ai/game_content_validator/index.js"
     },
     {
       "schema_version": 1,
@@ -492,6 +715,42 @@
       "manifest_path": "library/core_systems/python_runtime_adapter/component.json",
       "component_path": "library/core_systems/python_runtime_adapter",
       "entrypoint_path": "library/core_systems/python_runtime_adapter/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "sequence-scheduler",
+      "type": "system",
+      "name": "Sequence Scheduler",
+      "version": "1.0.0",
+      "category": "tools_and_automation",
+      "description": "Runs ordered asynchronous steps with configurable delays, cancellation signals and stale-run protection.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "SequenceScheduler",
+      "capabilities": [
+        "run-async-sequence",
+        "cancel-active-sequence",
+        "delay-between-steps",
+        "guard-sequence-progress"
+      ],
+      "keywords": [
+        "sequence scheduler",
+        "wave manager",
+        "async workflow",
+        "cancellation token",
+        "run token"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "source_paths": [
+        "sources/Plants-vs.-Zombies/core/WaveManager.gd"
+      ],
+      "manifest_path": "library/tools_and_automation/sequence_scheduler/component.json",
+      "component_path": "library/tools_and_automation/sequence_scheduler",
+      "entrypoint_path": "library/tools_and_automation/sequence_scheduler/index.js"
     },
     {
       "schema_version": 1,

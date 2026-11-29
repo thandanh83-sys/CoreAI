@@ -43,3 +43,13 @@ npm --prefix library run catalog:build
 npm --prefix library test
 python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 ```
+
+## Components adapted from Plants-vs.-Zombies
+
+- `knowledge_systems/cached_json_data_hub/`: filename-keyed local JSON collections with per-file cache signatures.
+- `specialized_ai/game_content_validator/`: deterministic Plant/Zombie/Level data validation.
+- `agent_systems/game_content_qa_agent/`: manifest-discovered validation agent; no model inference.
+- `specialized_ai/game_content_role_catalog/`: 12 metadata-only role blueprints, not autonomous agents.
+- `memory_systems/bounded_task_memory/`: bounded task outcome metadata built on VersionedStateStore.
+- `core_systems/event_bus/`: provider-neutral publish/subscribe event hub adapted from Godot signals.
+- `tools_and_automation/sequence_scheduler/`: cancellable ordered async sequence runner adapted from WaveManager run-token logic.

@@ -11,8 +11,8 @@
   },
   {
     "module": "Plants-vs.-Zombies/tools/game_ai_studio.py",
-    "status": "NOT_AUDITED",
-    "required": "Python runtime và dependencies theo imports"
+    "status": "PARTIALLY_ADAPTED_PROVIDER_EXCLUDED",
+    "required": "Provider-free DataHub, role metadata, deterministic schema validation and bounded task metadata were adapted. The OpenAI-compatible HTTP adapter and model generation/review are excluded from active CoreAI."
   },
   {
     "module": "Dungeon/pet/*",
@@ -53,5 +53,25 @@
     "module": "Dungeon/pet/pet_agent_coordinator.gd",
     "status": "ADAPTED",
     "required": "Local Agent Runtime Coordinator connects the Utility Agent, Versioned State Store and Lifecycle State Machine. Godot Node lifecycle and scene UI remain source-only."
+  },
+  {
+    "module": "sources/Plants-vs.-Zombies/core/GameEvents.gd",
+    "status": "ADAPTED_PROVIDER_INDEPENDENT",
+    "required": "Event Bus extracts the generic publish/subscribe boundary; Godot signals and gameplay-specific event names remain source-only."
+  },
+  {
+    "module": "sources/Plants-vs.-Zombies/core/WaveManager.gd",
+    "status": "ADAPTED_PROVIDER_INDEPENDENT",
+    "required": "Sequence Scheduler extracts ordered async steps, cancellation signals and stale-run protection; wave spawning and Godot timers remain source-only."
+  },
+  {
+    "module": "sources/Plants-vs.-Zombies/core/SaveSystem.gd + core/DataLoader.gd",
+    "status": "OVERLAP_REVIEWED",
+    "required": "General persistence and JSON access overlap VersionedStateStore, JsonContentRegistry and CachedJsonDataHub; no second save/data system was added."
+  },
+  {
+    "module": "sources/Plants-vs.-Zombies/behaviors/* + scenes/Main.gd",
+    "status": "SOURCE_ONLY",
+    "required": "Godot gameplay entities, combat rules, scene composition and UI are engine/domain-specific, not general AI agents."
   }
 ]

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "game-content-qa-agent",
+  "type": "agent",
+  "name": "Game Content QA Agent",
+  "version": "1.0.0",
+  "category": "agent_systems",
+  "description": "A deterministic QA agent that validates caller-supplied Plant, Zombie and Level JSON against supported game contracts and references.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "GameContentQAAgent",
+  "agent_key": "game-content-qa",
+  "capabilities": [
+    "validate-game-content",
+    "validate-plant-content",
+    "validate-zombie-content",
+    "validate-level-content",
+    "list-game-content-contracts"
+  ],
+  "keywords": [
+    "game content QA",
+    "structured validation",
+    "content reviewer",
+    "cross-reference checks"
+  ],
+  "tags": [
+    "deterministic",
+    "provider-independent",
+    "no-inference",
+    "read-only"
+  ],
+  "dependencies": [
+    "game-content-validator"
+  ],
+  "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+  "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+  "source_paths": [
+    "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
+    "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py"
+  ]
+}

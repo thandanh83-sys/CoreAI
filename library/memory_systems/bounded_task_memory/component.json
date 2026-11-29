@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "bounded-task-memory",
+  "type": "system",
+  "name": "Bounded Task Memory",
+  "version": "1.0.0",
+  "category": "memory_systems",
+  "description": "A bounded local outcome log for agent task IDs and status metadata, persisted through VersionedStateStore without retaining prompts or secrets.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "BoundedTaskMemory",
+  "capabilities": [
+    "record-task-outcome",
+    "read-task-history",
+    "clear-task-history",
+    "bound-memory-retention"
+  ],
+  "keywords": [
+    "task memory",
+    "agent history",
+    "bounded memory",
+    "outcome log",
+    "local metadata"
+  ],
+  "dependencies": [
+    "versioned-state-store",
+    "nodejs-standard-library"
+  ],
+  "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+  "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+  "source_paths": [
+    "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+  ]
+}
