@@ -14,5 +14,5 @@
   "dependencies": ["nodejs-standard-library"],
   "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
   "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
-  "source_paths": ["sources/Plants-vs.-Zombies/core/WaveManager.gd"]
+  "source_paths": ["sources/game-content-validation/core/WaveManager.gd"]
 }
