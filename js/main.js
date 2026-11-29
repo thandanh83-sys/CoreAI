@@ -21,10 +21,8 @@ function applyTheme(theme, persist = false) {
   themeToggle?.setAttribute("aria-label", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
   themeToggle?.setAttribute("title", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
   themeColorMeta?.setAttribute("content", dark ? "#07152b" : "#f3f9ff");
-  const lightIcon = document.getElementById("favicon-light");
-  const darkIcon = document.getElementById("favicon-dark");
-  if (lightIcon) lightIcon.disabled = dark;
-  if (darkIcon) darkIcon.disabled = !dark;
+  const favicon = document.getElementById("favicon");
+  if (favicon) favicon.href = dark ? "assets/illustrations/coreai-logo-dark.svg" : "assets/illustrations/coreai-logo-light.svg";
   if (persist) {
     userSelectedTheme = true;
     try { localStorage.setItem("coreai-theme", dark ? "dark" : "light"); } catch {}
