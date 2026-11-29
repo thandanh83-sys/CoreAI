@@ -46,24 +46,26 @@
   </svg>
   <header class="app-header">
     <nav class="topbar" aria-label="Thanh điều hướng chính">
-      <div class="menu-anchor">
-        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="dropdown-menu" title="Mở menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-menu"/></svg>
-        </button>
-        <nav class="menu-dropdown" id="dropdown-menu" aria-label="Menu chính" aria-hidden="true" hidden>
-          <a class="menu-item active" href="#home" data-view-link="home" aria-current="page">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-home"/></svg><span>Trang chủ</span>
-          </a>
-          <a class="menu-item" href="#functions" data-view-link="functions">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-functions"/></svg><span>Chức năng</span>
-          </a>
-        </nav>
-      </div>
       <a class="brand-name" href="#home" data-view-link="home" aria-label="OpenMind — Trang chủ">OpenMind</a>
-      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Chuyển chế độ sáng và tối">
-        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-sun"/></svg>
-        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-moon"/></svg>
-      </button>
+      <div class="topbar-actions">
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Chuyển chế độ sáng và tối">
+          <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-sun"/></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-moon"/></svg>
+        </button>
+        <div class="menu-anchor">
+          <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="dropdown-menu" title="Mở menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-menu"/></svg>
+          </button>
+          <nav class="menu-dropdown" id="dropdown-menu" aria-label="Menu chính" aria-hidden="true" hidden>
+            <a class="menu-item active" href="#home" data-view-link="home" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-home"/></svg><span>Trang chủ</span>
+            </a>
+            <a class="menu-item" href="#functions" data-view-link="functions">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-functions"/></svg><span>Chức năng</span>
+            </a>
+          </nav>
+        </div>
+      </div>
     </nav>
   </header>
   <div class="menu-overlay" id="menu-overlay" hidden></div>
@@ -71,7 +73,7 @@
     <section class="view view-home active" id="home" data-view="home" aria-labelledby="home-title" aria-hidden="false">
       <div class="home-layout">
         <div class="home-copy">
-          <p class="eyebrow">NGHIÊN CỨU · KIẾN TẠO · KIỂM CHỨNG</p>
+          
           <h1 id="home-title">Mở rộng tư duy.<br><em>Kiến tạo AI</em> có cấu trúc.</h1>
           <p class="home-description">OpenMind là dự án nghiên cứu và phát triển trí tuệ nhân tạo. Chúng tôi tổ chức tri thức, xây dựng thành phần có hợp đồng rõ ràng và kết nối chúng thành những quy trình có thể kiểm tra.</p>
           <div class="home-actions">
@@ -86,14 +88,14 @@
         </div>
         <div class="home-art" aria-hidden="true">
           <div class="art-frame"><svg class="ai-network-art" viewBox="0 0 620 560"><use href="assets/svg-library/shared/sprite.svg#openmind-ai-network"/></svg></div>
-          <p class="art-caption">TRI THỨC · HỆ THỐNG · TRÍ TUỆ</p>
+          
         </div>
       </div>
     </section>
     <section class="view view-functions" id="functions" data-view="functions" aria-labelledby="functions-title" aria-hidden="true" hidden>
       <div class="functions-content">
         <header class="section-intro">
-          <p class="eyebrow">OPENMIND · NĂNG LỰC CỐT LÕI</p>
+          
           <h1 id="functions-title">Tập trung vào <em>AI</em>.</h1>
           <p>Những lớp nền tảng đang được xây dựng để nghiên cứu, tổ chức và vận hành các thành phần trí tuệ nhân tạo.</p>
         </header>
