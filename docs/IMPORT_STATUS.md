@@ -114,3 +114,18 @@ See [DeepSeek Source Review](DEEPSEEK_SOURCE_REVIEW.md) for repository-by-reposi
 4. Không copy provider/network/browser/database side effects vào CoreAI runtime khi chưa có adapter, contract và security review.
 5. Không tuyên bố subsystem review là line-by-line audit toàn bộ upstream source.
 6. License chưa xác minh đồng nghĩa chưa có kết luận quyền tái phân phối; không tự suy đoán giấy phép.
+
+
+## Google Search, OSINT and Google Research — reviewed 2026-11-29
+
+Five sources have provenance records and a dedicated review report. **No source payloads were copied and no runtime component was activated in this pass.**
+
+| Upstream | Pinned commit | License observed | Status |
+|---|---|---|---|
+| [Awesome-Google-Dorks](https://github.com/Tobee1406/Awesome-Google-Dorks) | `54d3e4295e10535863f04a31601bc070c4ef7666` | AGPL-3.0 | Metadata reference only |
+| [SecOps-Google-Dork-Collection](https://github.com/frknaykc/SecOps-Google-Dork-Collection) | `50424f7174909c3ee609b78c25e99e137b56cf01` | 0BSD | Metadata reference only; README count conflict (16,233 vs 16,242) |
+| [Google-OSINT](https://github.com/Nervi0z/Google-OSINT) | `73547505d745761430fe82d6742473e0b3a9d98b` | MIT | Metadata reference only |
+| [google-research](https://github.com/google-research/google-research) | `215d34f3e54ac2151a866002fdbe6243a6a04631` | Apache-2.0 source; CC BY 4.0 datasets per README | Metadata reference only; upstream size 1,218,569 KiB; no full tree index generated |
+| [safaribooks](https://github.com/lorenzodifuccia/safaribooks) | `01f4a4e5645c8634f2bfb921b17e818dcad1415b` | No LICENSE found | Not imported; no verified redistribution rights and book-download/SSO-cookie workflow |
+
+Dork/OSINT source material can surface sensitive information; no bulk query corpus, person-targeting workflow or automated search runner is added. Any later defensive review must be explicitly authorized and privacy-minimizing. SafariBooks is not packaged or used to bypass publisher access controls, subscriptions or copyright terms. See [Google OSINT Source Review](GOOGLE_OSINT_SOURCE_REVIEW.md) and the [source provenance index](../sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json).
