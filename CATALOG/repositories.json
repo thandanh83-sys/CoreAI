@@ -1,43 +1,48 @@
 [
   {
-    "id": "van_hien",
+    "id": "vietnamese-knowledge-retrieval",
     "repository": "thandanh83-sys/van_hien",
     "branch": "main",
-    "source_path": "sources/van_hien/",
+    "source_path": "sources/vietnamese-knowledge-and-retrieval/",
     "license": "Không thấy trường license trong metadata GitHub; cần xác minh",
     "status": "IMPORTED_PARTIAL_REVIEWED",
     "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
-    "review_doc": "docs/VAN_HIEN_SOURCE_REVIEW.md",
-    "inventory": "317 Git tree entries, 299 blobs, non-truncated; 44 selected text/code/workflow/PWA source files preserved. Binary assets and full author/work corpus excluded."
+    "review_doc": "docs/KNOWLEDGE_RETRIEVAL_SOURCE_REVIEW.md",
+    "inventory": "317 Git tree entries, 299 blobs, non-truncated; 44 selected text/code/workflow/PWA source files preserved. Binary assets and full author/work corpus excluded.",
+    "function": "Vietnamese NLP, local knowledge retrieval, dialogue and data workflows."
   },
   {
-    "id": "Prompt",
+    "id": "prompt-quality-evaluation",
     "repository": "thandanh83-sys/Prompt",
     "branch": "main",
-    "source_path": "sources/Prompt/",
+    "source_path": "sources/prompt-quality-evaluation/",
     "license": "Không thấy trường license trong metadata GitHub; cần xác minh",
-    "status": "IMPORTED_PARTIAL"
+    "status": "IMPORTED_PARTIAL",
+    "review_doc": "docs/PROMPT_QUALITY_SOURCE_REVIEW.md",
+    "function": "Prompt classification, rubric selection, evidence validation and deterministic scoring."
   },
   {
-    "id": "Plants-vs.-Zombies",
+    "id": "game-content-validation",
     "repository": "thandanh83-sys/Plants-vs.-Zombies",
     "branch": "main",
-    "source_path": "sources/Plants-vs.-Zombies/",
+    "source_path": "sources/game-content-validation/",
     "license": "Không thấy trường license trong metadata GitHub; cần xác minh",
     "status": "IMPORTED_PARTIAL_REVIEWED",
     "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
     "review_doc": "docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md",
-    "inventory": "89 tracked files recursively reviewed; selected text/code/docs/CI snapshot preserved under sources/ (binary assets and full game-data set excluded); AI Content Studio, EventBus and SequenceScheduler patterns partly adapted."
+    "inventory": "89 tracked files recursively reviewed; selected text/code/docs/CI snapshot preserved under sources/ (binary assets and full game-data set excluded); AI Content Studio, EventBus and SequenceScheduler patterns partly adapted.",
+    "function": "Game content schemas, cross-reference validation and QA patterns."
   },
   {
-    "id": "Dungeon",
+    "id": "simulation-agent-behavior",
     "repository": "thandanh83-sys/Dungeon",
     "branch": "main",
-    "source_path": "sources/Dungeon/",
+    "source_path": "sources/simulation-agent-behavior/",
     "license": "Không tìm thấy LICENSE trong cây nguồn đã rà soát; cần xác minh quyền tái sử dụng trước khi phân phối.",
     "status": "IMPORTED_SELECTED_SNAPSHOTS",
     "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
     "review_doc": "docs/DUNGEON_SOURCE_REVIEW.md",
-    "inventory": "800 Git-tree files; 126 text/code/docs/scene candidates reviewed; selected source snapshots preserved, binary game assets excluded."
+    "inventory": "800 Git-tree files; 126 text/code/docs/scene candidates reviewed; selected source snapshots preserved, binary game assets excluded.",
+    "function": "Agent simulation, needs-driven utility, state and behavior patterns."
   }
 ]
