@@ -14,8 +14,8 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
 | Git-tracked files | 546 | Toàn bộ blob trong cây `main` sau khi đồng bộ source indexes và thêm ModelProviderRouter |
-| Component manifests | 49 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
-| Enabled components | 49 | Thành phần được bật trong catalog phát hiện |
+| Component manifests | 50 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
+| Enabled components | 50 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
@@ -33,6 +33,9 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 
 ### `data_and_model_adapters`
 `model-provider-router`
+
+### `evolution`
+`skill-forge` — chỉ sinh đề xuất kỹ năng có chứng cứ; chưa phát hành skill
 
 ### `conversation_systems`
 `contemplative-question-engine`, `dialogue-rule-engine`
@@ -90,6 +93,7 @@ Các lớp trên có thể phối hợp nhưng không phải bản sao nhau. Xem
 - **CachedJsonDataHub:** cache collection JSON theo tên file.
 - **VersionedStateStore:** persistence có version/schema/migration/backup.
 - **ExperienceArchive:** bounded, scope-filtered run metadata, step status traces and evaluator outcomes; raw prompts/outputs are rejected.
+- **SkillForge:** mines recurring ordered capability patterns from completed, evaluator-approved runs and emits non-executable proposals; no code or registry publication.
 - **ConversationContextMemory / BoundedTaskMemory / GridMemory:** các phạm vi memory khác nhau, không gom thành một store chung.
 
 ## 7. Prompt, validation và grounding
