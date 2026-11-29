@@ -1,0 +1,183 @@
+# CoreAI Implementation Roadmap
+
+## Purpose and status
+
+This document turns the target architecture into an implementation sequence. It distinguishes existing library capabilities from services that still need to be built.
+
+CoreAI is currently a Node.js/ESM component and research foundation. It is **not yet** a deployed multi-platform AI service: there is no verified API Gateway, authentication service, durable distributed workflow supervisor, shared database, live model-provider adapter, mobile client adapter, or approval service.
+
+Read this roadmap together with:
+- [Unified Multi-platform AI Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md)
+- [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md)
+- [Request envelope schema](../schemas/platform-request-envelope.schema.json)
+- [Configuration pack](../configs/README.md)
+- [OpenAI source review](OPENAI_SOURCE_REVIEW.md)
+
+## Architecture principles
+
+1. **Contracts before services.** Keep request, response, task, event, error, identity and tool contracts versioned and independently testable.
+2. **One backend; thin clients.** Web, iOS, Android and CLI submit the same request envelope. Do not place provider credentials or AI orchestration logic in clients.
+3. **Reuse existing components by their actual scope.** A planner is not a supervisor; a component registry is not a gateway; lexical retrieval is not vector RAG.
+4. **Default deny for side effects.** Tools, external writes, source discovery, code execution and dependency installation remain disabled until they have explicit policies and host-side controls.
+5. **Provider-neutral core.** Provider SDKs and network calls belong in optional adapters injected by a trusted host.
+6. **Incremental deployment.** Build a local MVP first. Add distributed services only when durability, concurrency, tenancy or scale requirements justify them.
+
+## Current capability baseline
+
+| Capability | Existing foundation | Still required |
+|---|---|---|
+| Request validation | `PlatformRequestValidator`, JSON Schema | Gateway, trusted identity source, quota and idempotency service |
+| Routing | Intent classifier, registry, `AgentPipelineOrchestrator` | End-to-end ingress/session/context service |
+| Planning | `TaskPlaybookPlanner` selects reviewed playbooks | Additional curated playbooks; no free-form model planner today |
+| Workflow execution | `WorkflowGraphEngine` supports supplied DAG execution | Durable jobs, leases, distributed recovery and operational supervisor |
+| Model selection | `ModelProviderRouter` chooses caller-injected adapters | Concrete provider adapter, transport, secret isolation and model runtime |
+| Retrieval | Local lexical search, knowledge graph, local knowledge agent | Ingestion lifecycle; embeddings/vector search only when separately designed |
+| Persistence | JSON content/cache and `VersionedStateStore` | Shared transactional store, object storage and cross-device session service |
+| Governance | Contract/schema/evidence validators and static network policy checks | Central policy enforcement, approval service, DLP and audit lifecycle |
+| Operations | Diagnostic runner and CI checks | Service health, metrics, tracing, alerting, SLOs and deployment automation |
+
+## Phase 0 — Freeze the contracts
+
+**Goal:** agree on the data and policy boundary before creating network services.
+
+Deliverables:
+- Versioned request/response envelopes and stable error codes.
+- Authenticated principal contract; client-provided `actor` is untrusted until bound to a host-verified identity.
+- Task lifecycle, idempotency, cancellation and event contracts.
+- Capability and tool manifests with read/write classification.
+- Asset reference contract for large uploads; avoid embedding large binary payloads in task envelopes.
+- Tenant, retention, provenance and audit metadata rules.
+
+Reuse `schemas/platform-request-envelope.schema.json` and `PlatformRequestValidator`. Add compatibility tests and explicit migration policy before changing required fields.
+
+**Exit criteria:** schemas validate representative success/failure cases; unknown fields and oversized inputs are rejected; the validator receives a trusted principal from the host and never authenticates a user on its own.
+
+## Phase 1 — Local API Gateway and identity
+
+**Goal:** create one controlled ingress for Web/CLI first; add mobile clients later.
+
+Implementation decisions:
+- Keep the service in the Node.js ecosystem unless an architecture decision record justifies a separate Python or Go service.
+- Evaluate a lightweight Node HTTP framework (for example Fastify) against the existing ESM library; record the choice in an ADR before adding dependencies.
+- Start with `POST /v1/execute` and `GET /v1/tasks/{taskId}`. Add asset-upload and event endpoints only when their contracts are ready.
+
+Required controls:
+- Verify identity at the server boundary using the chosen trusted authentication provider.
+- Bind the validated envelope actor to the authenticated principal; never trust a client-supplied actor ID.
+- Enforce request size, deadlines, rate limits, tenant quotas and idempotency.
+- Authorize asset references and prevent cross-tenant reads.
+- Return stable error envelopes and correlation IDs.
+- Keep provider/API credentials on the server; do not ship them to browser or mobile clients.
+
+**Exit criteria:** integration tests cover unauthenticated requests, wrong tenant, invalid envelopes, rate limits, duplicate idempotency keys, deadline expiry and safe error handling.
+
+## Phase 2 — Orchestration and task lifecycle
+
+**Goal:** compose existing components into one explicit request path.
+
+Suggested flow:
+1. Gateway authenticates and validates the request.
+2. Intent classifier and agent registry identify eligible capabilities.
+3. `TaskPlaybookPlanner` chooses a reviewed playbook and validates its DAG.
+4. `WorkflowGraphEngine` executes the supplied plan with bounded concurrency, timeout and cancellation.
+5. `AgentPipelineOrchestrator` invokes registered specialist agents where the plan requires them.
+6. Evidence and output validators check the result before it is returned or stored.
+
+Important boundaries:
+- `TaskPlaybookPlanner` selects and validates a plan; it does not execute nodes.
+- `WorkflowGraphEngine` executes a supplied graph; it does not invent a plan.
+- `AgentPipelineOrchestrator` routes registered agents; it is not a durable cross-process supervisor.
+- Retry only operations whose idempotency and replay behavior are explicit. Do not silently replay external writes or provider calls.
+- Approval-required nodes must stop at a checkpoint until a trusted approval service exists.
+
+**Exit criteria:** one fixed end-to-end playbook runs locally with structured node status, cancellation, bounded concurrency, timeout behavior and tests proving that approval-required actions do not execute automatically.
+
+## Phase 3 — Persistence and shared data
+
+**Goal:** separate logical data contracts from physical storage choices.
+
+Local MVP:
+- Keep `VersionedStateStore` for local development and bounded state.
+- Keep `CachedJsonDataHub` and `JSONContentRegistry` for deterministic local fixtures and curated content.
+- Keep retrieval indexes rebuildable from source-of-truth documents.
+
+Production options to evaluate:
+- Relational database (for example PostgreSQL) for users, tenants, permissions, task metadata, provenance and transactions.
+- Object storage for uploaded documents and media, with scoped IDs and retention.
+- Redis or a durable queue only if rate limiting, leases, distributed claims or event fan-out require it.
+- pgvector or a dedicated vector database only after an embedding model, ingestion pipeline, deletion semantics and retrieval evaluation exist.
+
+Required controls:
+- Schema migrations, transaction boundaries, backup/restore tests and disaster-recovery targets.
+- Tenant isolation and access checks at every query boundary.
+- Encryption in transit and host-managed encryption at rest.
+- Retention/deletion policies for sessions, uploaded assets and task metadata.
+- Do not persist raw prompts, full conversations or model outputs by default.
+
+**Exit criteria:** storage adapters pass contract tests; migrations and restore are tested; retention and tenant-isolation tests pass. Do not claim distributed storage until it is actually deployed and exercised.
+
+## Phase 4 — Provider and client adapters
+
+**Model provider adapters**
+- Implement one optional adapter behind `ModelProviderRouter`; do not put provider-specific code in generic reasoning components.
+- Define transport, supported operations, model identifiers, timeout/cancellation, error mapping, usage metadata and version pinning.
+- Resolve credentials through a host secret manager. A config entry containing an environment-variable name is not itself a secret loader.
+- Make retry/fallback policy explicit and idempotency-aware; the current router intentionally does not retry or fail over.
+
+**Client adapters**
+- Start with Web or CLI and keep both thin.
+- iOS/Android should use the same gateway contracts and upload references rather than embedding model keys or orchestration.
+- Long-running tasks should return a task ID and use polling or authenticated event delivery.
+
+**Exit criteria:** adapter contract tests cover success, provider errors, timeout, cancellation, malformed response, credential absence and usage metadata. Client tests verify that credentials are never embedded in shipped bundles.
+
+## Phase 5 — Governance and guardrails
+
+**Goal:** enforce policy at trust boundaries, not only in prompts.
+
+Implement in this order:
+1. Default-deny tool registry and capability authorization.
+2. Separate read tools from write/action tools.
+3. Validate structured outputs and source/evidence references.
+4. Treat retrieved documents, browser results and tool output as untrusted data.
+5. Add PII/secret redaction before logs and external calls.
+6. Introduce an approval workflow for external writes, installs, account changes and other privileged actions.
+7. Add content policy classifiers only after provider, privacy, latency and failure-mode review.
+
+Do not treat regex, a prompt instruction or a static INI flag as a complete security boundary. Shell/code execution, remote code loading, unrestricted egress and anti-bot/access-control bypass are not part of the initial MVP.
+
+**Exit criteria:** tests prove denied tools cannot run, untrusted input cannot change policy, tenant boundaries hold, sensitive payloads are redacted, and write actions require an auditable approval decision.
+
+## Phase 6 — Observability, evaluation and release
+
+**Goal:** make the system diagnosable before increasing autonomy or scale.
+
+- Structured logs should contain request/task IDs, component IDs, timings and status—not raw prompts, credentials or personal payloads by default.
+- Add metrics for request rate, errors, latency, queue depth, provider usage and budget.
+- Add traces across gateway, orchestration, retrieval, provider adapter and storage boundaries.
+- Build evaluation sets for routing, retrieval relevance, evidence coverage, tool policy and output schema validity.
+- Test retries, cancellation, concurrency, degraded providers, storage recovery and rate-limit behavior.
+- Define deployment rollbacks, configuration versioning, alert thresholds and service ownership.
+
+**Exit criteria:** each service has health checks, dashboards/alerts, repeatable evaluations, rollback instructions and CI coverage. A passing unit test is not a production-readiness assessment.
+
+## Reuse map for the six OpenAI references
+
+| Reference | CoreAI use | Boundary |
+|---|---|---|
+| OpenAI Symphony | Work-item eligibility, isolated-workspace and orchestration design | Keep the upstream Elixir service source-only; do not treat its tracker/workspace integrations as an active CoreAI service |
+| OpenAI Agents SDK (Python) | Agent contracts, handoffs, guardrails, sessions and tracing patterns | Do not import the Python SDK into the Node.js/ESM runtime |
+| OpenAI Python SDK | Optional future API adapter contract and transport behavior | Keep SDK-specific transport and credentials outside provider-neutral CoreAI components |
+| OpenAI Cookbook | Evaluation, security review, tracing and workflow examples | Examples are selective references with per-example dependencies, not one installable runtime package |
+| gpt-oss | Optional open-weight inference backend research | No model weights are stored in this repository; verify model-specific usage terms before deployment |
+| OpenAI.fm | TTS request flow, voice catalog and browser UX reference | The demo is not a CoreAI speech runtime or provider adapter |
+
+Pinned upstream commits, tree indexes and license notices are maintained in `docs/OPENAI_SOURCE_REVIEW.md`, `docs/IMPORT_STATUS.md`, `sources/research-source-indexes/` and `docs/THIRD_PARTY_NOTICES.md`.
+
+## Recommended first milestone
+
+Build only this thin vertical slice:
+
+`Web/CLI → authenticated local gateway → PlatformRequestValidator → one reviewed playbook → WorkflowGraphEngine → local retrieval/validator → response`.
+
+Do not start by deploying all 21 roadmap roles, a vector database, multi-provider failover or unrestricted agent tools. Once the vertical slice has integration tests and a documented trust boundary, extend it one adapter or service at a time.

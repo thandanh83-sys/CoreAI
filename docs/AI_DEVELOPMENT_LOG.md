@@ -447,3 +447,36 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 ### Validation boundary
 - GitHub Actions will validate the committed profiles and existing platform contract. A passing config validator confirms file structure and policy defaults; it does not prove that an unimplemented service is deployable or active.
+
+
+## 2026-11-29 — Repository hygiene, source index reconciliation and implementation roadmap
+
+### Verified baseline on main
+- Baseline commit before this pass: `4302f5d45eaf97392ca0a9b18db2ed882c9cfec9`.
+- Recursive Git tree: **804 entries**, **578 tracked file blobs**, response not truncated.
+- `library/`: **47 component manifests**, all 47 enabled in `CATALOG/discovered-components.json`.
+- Agent catalog: **5 agents** in `CATALOG/discovered-agents.json`.
+- `CATALOG/modules.json`: **55 historical/research ledger records**, not the runtime component count.
+- `CATALOG/duplicates.json` already reported `AUDITED_NO_EXACT_DUPLICATES`; the workflow, messaging, validation, memory, search and utility groups were already documented as adjacent/complementary layers. No module deletion or duplicate-status rewrite was required.
+- The earlier baseline commit `64d1e62a0718a3fa817fa0eb99e7a973396f0aa2` and its 477-file / 43-manifest snapshot belong to the prior audit period; they are not the current main counts.
+
+### Source archive reconciliation
+- Confirmed 11 functional source snapshot directories under `sources/`; all directory names use lowercase kebab-case.
+- Confirmed the additional `research-source-indexes/` directory contains two JSON provenance indexes for six OpenAI repositories.
+- `docs/IMPORT_STATUS.md` already contains the six OpenAI source records, pinned commits, snapshot sizes and source-only decisions; it was retained rather than duplicating its content.
+- Corrected `sources/README.md`: `openai/openai-python` is **Apache-2.0**, not MIT. The local snapshot's `LICENSE`, `CATALOG/repositories.json` and `docs/THIRD_PARTY_NOTICES.md` agree on Apache-2.0.
+- Added explicit links and scope notes for both recursive provenance indexes. They index upstream paths/blob IDs; they do not mean all upstream file contents were mirrored or reviewed line-by-line.
+
+### Repository hygiene and presentation
+- `.gitignore` already covers Python caches/bytecode, virtual environments, Node dependencies, editor/OS artifacts, local environment files, secrets and common temporary files; no broader `*.local` ignore rule was added because it could hide unrelated project data.
+- The recursive Git tree contained no tracked `.tmp`, `.bak`, `.swp` or `.DS_Store` artifacts. This check applies to committed files only.
+- Updated README badges to use the actual `coreai-checks.yml` workflow and verified counts (47 components, 5 agents).
+- Added `docs/COREAI_IMPLEMENTATION_ROADMAP.md` with phased implementation order and exit criteria. It preserves current runtime boundaries and does not claim that the planned gateway, distributed storage, provider adapters, approval service or mobile clients already exist.
+
+### Duplicate audit and local working tree boundary
+- No change was made to `CATALOG/duplicates.json` because the requested audited state was already present and documented.
+- GitHub repository APIs expose committed remote state only. Local uncommitted files and local `git status` cannot be inferred from the remote tree; run `git status --short` on the workstation before any local-only synchronization.
+
+### Validation boundary
+- Static counts, paths, licenses and tracked temporary-file checks were derived from the non-truncated recursive `main` tree and committed repository files.
+- The README, source index and roadmap updates are documentation changes; CI for this commit is the validation result to consult. No runtime service or external integration was activated by this pass.

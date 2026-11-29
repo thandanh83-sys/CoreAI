@@ -2,6 +2,10 @@
 
 **Kho nghiên cứu và thư viện thành phần AI độc lập.** CoreAI phân loại theo năng lực kỹ thuật, giữ mã nguồn tham khảo riêng, và chỉ đưa thành phần đã được chuyển hóa vào runtime sau khi có hợp đồng và kiểm thử.
 
+[![CI](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml/badge.svg?branch=main)](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml)
+![Components](https://img.shields.io/badge/components-47-brightgreen)
+![Agents](https://img.shields.io/badge/agents-5-blue)
+
 ## Bản đồ repository
 
 | Đường dẫn | Vai trò |
@@ -28,6 +32,7 @@
 
 - [Unified AI Platform Architecture](docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md): kiến trúc đích cho iOS, Android, Web, CLI và automation dùng chung gateway, orchestration và data contracts.
 - [Platform Agent Roadmap](docs/PLATFORM_AGENT_ROADMAP.md): 6 nhóm, 21 vai trò; đánh dấu phần có sẵn một phần và phần chưa triển khai.
+- [CoreAI Implementation Roadmap](docs/COREAI_IMPLEMENTATION_ROADMAP.md): thứ tự triển khai gateway, orchestration, storage, adapters, guardrails và operations với tiêu chí hoàn thành từng giai đoạn.
 - [Platform request schema](schemas/platform-request-envelope.schema.json): hợp đồng JSON đầu vào thống nhất.
 - [Configuration pack](configs/README.md): bộ profile platform, provider, storage, agent, retrieval, tool policy, security và observability; các file mẫu chưa được runtime tự nạp.
 - [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tổng hợp có liên kết tới các profile con.
