@@ -83,3 +83,11 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Remote tracked files and catalog references were updated. Local-only uncommitted changes cannot be inspected through the GitHub repository view.
 - Existing source reviews are subsystem reviews, not line-by-line audits of every upstream file.
 - CI for the refactor commits must be checked separately; baseline CI success is not evidence for these later changes.
+
+
+### Follow-up validation and correction
+
+- CI run `46222466588` initially failed at `Verify generated component catalogs`: several component manifests still referenced the pre-rename source folders. The JavaScript unit tests and Python tests had already passed in that run.
+- Re-scanned all 43 component manifests and updated every remaining local source-path reference. The generated discovery catalogs were already updated to the same functional paths.
+- Follow-up CI run [46222583017](https://github.com/thandanh83-sys/CoreAI/actions/runs/46222583017) completed successfully: JavaScript tests, Python tests and generated catalog verification all passed.
+- The successful run validates the commit `00767150b3d143257505fd2232056c5105eec77e`; this log-only follow-up is a separate documentation commit.
