@@ -25,6 +25,6 @@
   "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
   "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
   "source_paths": [
-    "sources/Plants-vs.-Zombies/tools/game_ai_studio.py"
+    "sources/game-content-validation/tools/game_ai_studio.py"
   ]
 }
