@@ -28,6 +28,7 @@
   --shadow-lg: 0 25px 75px rgba(41, 82, 119, .13);
   --grid-line: rgba(74, 117, 153, .045);
   --content-width: 1200px;
+  --font-body: "Times New Roman", Times, serif;
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 30px;
