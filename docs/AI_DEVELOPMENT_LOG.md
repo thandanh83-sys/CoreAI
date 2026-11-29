@@ -404,3 +404,28 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Agent frameworks, durable runtimes, workflow/data orchestrators, cloud providers, inference engines, databases/extensions/search libraries, API gateways, client frameworks, game engines and infrastructure are separate platform classes.
 - Vendor version, pricing, account eligibility, license, preview/GA status and uptime have not been individually audited for all 200 names. Entries without lifecycle research are marked `NOT_REVIEWED_IN_THIS_PASS`.
 - Selected source snapshots and review documents do not constitute a complete upstream SDK mirror or an active integration.
+
+
+## 2026-11-29 — Unified Platform, Proxy & Metadata registry
+
+### Baseline and reconciliation
+
+- Verified current `main` at `2f945f0a8450085dcbd11d82fd09450ca975c5b8`; the recursive tree was non-truncated.
+- Confirmed the individual registries were already tracked on `main`: 200 platform entries, 200 proxy categories, 200 AI metadata fields and 210 submitted HTML metadata examples.
+- Confirmed that HTML metadata examples are normalized into eight policy groups; the reference does not claim 210 independent tags are embedded into every web page.
+- Confirmed 14 AI metadata namespaces with 200 optional fields.
+
+### Consolidation changes
+
+- Added `CATALOG/integrated-ecosystem-registry.json` as the single entry point for the four catalog families.
+- Added `schemas/integrated-ecosystem-registry.schema.json`, `docs/ECOSYSTEM_REGISTRY.md` and `scripts/validate-ecosystem-registry.py`.
+- Added the combined registry to `CATALOG/index.json` and linked it from the root README.
+- Added a GitHub Actions job to check inventory sizes, unique identifiers, namespace totals, HTML metadata rule groups and referenced paths.
+- Kept each detailed catalog and its existing schema/policy document intact; no vendor runtime, proxy service or telemetry collection was activated.
+
+### Runtime boundaries
+
+- Platform items remain reference-only until a dedicated, version-pinned adapter and tests exist.
+- Proxy items remain classified proposals or supporting capabilities; no proxy listener/tunnel/egress service was deployed.
+- AI metadata definitions remain optional contracts and do not enable collection or persistence.
+- HTML metadata remains a web-client policy reference; security headers must be configured at the server/edge layer.

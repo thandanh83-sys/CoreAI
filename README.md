@@ -32,6 +32,17 @@
 - [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tham khảo, chưa được runtime hiện tại tự nạp.
 - [Resource taxonomy](CATALOG/resource-taxonomy.json): nhãn đa chiều AI_TYPE, IND, SUB và USE.
 
+## Unified Platform, Proxy & Metadata Registry
+
+CoreAI now has one navigation and validation entry point for its platform ecosystem, proxy capability catalog and metadata definitions.
+
+- [Integrated ecosystem registry](CATALOG/integrated-ecosystem-registry.json): index linking all four detailed catalog families.
+- [Registry guide](docs/ECOSYSTEM_REGISTRY.md): counts, boundaries and update rules.
+- [Registry schema](schemas/integrated-ecosystem-registry.schema.json): combined catalog contract.
+- Validation: `python scripts/validate-ecosystem-registry.py`.
+
+Inventory: **200 platforms**, **200 proxy types**, **200 AI metadata fields**, and **210 submitted HTML metadata examples** normalized into eight rule groups. These are catalog records, not claims of deployed services or active data collection.
+
 ## Platform ecosystem registry
 
 - [Platform registry](CATALOG/platform-registry.json): 200 user-listed platforms across 8 domains, with technology type, lifecycle notes, lineage and CoreAI capability references.

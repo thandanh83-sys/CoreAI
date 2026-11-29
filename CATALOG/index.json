@@ -1104,5 +1104,9 @@
   "proxy_architecture": "docs/PROXY_ARCHITECTURE.md",
   "platform_registry": "CATALOG/platform-registry.json",
   "platform_registry_schema": "schemas/platform-registry.schema.json",
-  "platform_ecosystem_map": "docs/PLATFORM_ECOSYSTEM_MAP.md"
+  "platform_ecosystem_map": "docs/PLATFORM_ECOSYSTEM_MAP.md",
+  "integrated_ecosystem_registry": "CATALOG/integrated-ecosystem-registry.json",
+  "integrated_ecosystem_registry_schema": "schemas/integrated-ecosystem-registry.schema.json",
+  "ecosystem_registry_guide": "docs/ECOSYSTEM_REGISTRY.md",
+  "ecosystem_registry_validator": "scripts/validate-ecosystem-registry.py"
 }
