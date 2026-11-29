@@ -10,6 +10,7 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
+.nav.nav-minimal { justify-content: flex-end; }
 .nav {
   display: flex;
   min-height: 82px;
