@@ -105,7 +105,9 @@ The first local Experience Archive implementation lives at `library/memory_syste
 - Retention is bounded by a configurable total record limit. Scoped delete and clear operations support privacy deletion requests.
 - It does not yet perform semantic retrieval, experience replay, automatic skill extraction or long-term memory consolidation.
 
-**Next step:** build Skill Forge as a proposal-only miner over repeated successful and evaluated archive records. A candidate must remain untrusted until independently reviewed and explicitly approved; do not auto-publish it into the active component registry.
+**Skill Forge foundation:** `library/evolution/skill_forge/` now mines repeated ordered capability sequences from completed runs with passing evaluator evidence. It requires at least three successful runs across three distinct tasks by default, preserves source run IDs and evaluator/rubric provenance, and emits non-executable proposals only. It does not generate code, infer missing DAG dependencies, create manifests or write to the active registry.
+
+**Next step:** add an explicit review/approval lifecycle and schema-checked skill packaging. Keep publication disabled until review, contract tests and regression evaluation are complete.
 
 ## Phase 3 — Persistence and shared data
 
