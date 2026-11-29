@@ -320,7 +320,16 @@
     "last_commit_at": "2024-07-01T15:19:22Z",
     "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
     "function": "Google search operators and public-index search reference; contains dork examples for documents, devices, directories and login surfaces.",
-    "scope_note": "Metadata/reference only in CoreAI; query payloads are not copied into the active runtime. Use only for authorized, privacy-respecting defensive review."
+    "scope_note": "Metadata/reference only in CoreAI; query payloads are not copied into the active runtime. Use only for authorized, privacy-respecting defensive review.",
+    "tree_sha": "cbbf3440acc0cb709116b2205f32654cc2f115df",
+    "tree_entries": 2,
+    "blob_count": 2,
+    "tree_count": 0,
+    "blob_bytes": 52499,
+    "tree_inventory_status": "FULL_RECURSIVE_TREE_INDEXED",
+    "tree_inventory_files": [
+      "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json"
+    ]
   },
   {
     "id": "secops-google-dork-collection",
@@ -333,7 +342,16 @@
     "last_commit_at": "2026-11-26T16:59:23Z",
     "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
     "function": "Categorized Google search-query reference for defensive exposure review, threat hunting, cloud/DevOps/API inventory and OSINT.",
-    "scope_note": "README reports both 16,233 and 16,242 unique queries; count requires upstream reconciliation. Query payloads are not copied into CoreAI; search matches are leads, not confirmed exposures."
+    "scope_note": "Current pinned README reports 16,271 unique dorks; earlier recorded README versions reported 16,233 and 16,242. Exact unique count remains unverified until all CSVs are reconciled. Query payloads are not copied into CoreAI; search matches are leads, not confirmed exposures.",
+    "tree_sha": "382a549b009545dda0495850a8ad0be93908e2c9",
+    "tree_entries": 67,
+    "blob_count": 45,
+    "tree_count": 22,
+    "blob_bytes": 3827827,
+    "tree_inventory_status": "FULL_RECURSIVE_TREE_INDEXED",
+    "tree_inventory_files": [
+      "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json"
+    ]
   },
   {
     "id": "google-osint-guide",
@@ -346,7 +364,16 @@
     "last_commit_at": "2026-03-15T18:19:46Z",
     "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
     "function": "Google ecosystem OSINT guide covering search operators, image search, geospatial research, Scholar, Patents, Trends and Alerts.",
-    "scope_note": "Reference only; any person-related research requires a legitimate purpose, minimization and respect for privacy. No targeting workflow is integrated into CoreAI."
+    "scope_note": "Reference only; any person-related research requires a legitimate purpose, minimization and respect for privacy. No targeting workflow is integrated into CoreAI.",
+    "tree_sha": "e898f854777d9cfa961eb0a6d7434a38188d5e11",
+    "tree_entries": 16,
+    "blob_count": 11,
+    "tree_count": 5,
+    "blob_bytes": 77723,
+    "tree_inventory_status": "FULL_RECURSIVE_TREE_INDEXED",
+    "tree_inventory_files": [
+      "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json"
+    ]
   },
   {
     "id": "google-research",
@@ -357,22 +384,47 @@
     "status": "REFERENCE_INDEXED_NOT_MIRRORED",
     "source_commit": "215d34f3e54ac2151a866002fdbe6243a6a04631",
     "last_commit_at": "2026-11-27T16:02:20Z",
-    "repository_size_kib": 1218569,
+    "repository_size_kib": 1218595,
     "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
     "function": "Broad Google Research code and dataset collection across machine learning and AI research.",
-    "scope_note": "Upstream repository size is 1,218,569 KiB (~1.16 GiB). No full mirror or complete recursive tree inventory was created in this pass; select individual projects only after per-project license, dependency, dataset and security review."
+    "scope_note": "Upstream repository size is 1,218,595 KiB. Full recursive tree metadata is indexed (26,982 entries / 23,570 blobs / 1,339,725,608 bytes); no source or dataset payloads are copied. Select individual projects only after per-project license, dependency, dataset and security review.",
+    "tree_sha": "8b04f8c4e87b4a0fe7f9cf2a2d9391bc5f128f3f",
+    "tree_entries": 26982,
+    "blob_count": 23570,
+    "tree_count": 3412,
+    "blob_bytes": 1339725608,
+    "tree_inventory_status": "FULL_RECURSIVE_TREE_INDEXED",
+    "tree_inventory_files": [
+      "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_01.json",
+      "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_02.json",
+      "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_03.json",
+      "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_04.json",
+      "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_05.json",
+      "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_06.json",
+      "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_07.json",
+      "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_08.json"
+    ]
   },
   {
     "id": "safaribooks-downloader",
     "repository": "lorenzodifuccia/safaribooks",
-    "branch": "main",
+    "branch": "master",
     "source_path": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json",
-    "license": "No LICENSE file found at inspected path; redistribution rights unverified",
+    "license": "WTFPL-2.0 (LICENSE.md checked; applies to repository code, not publisher book content)",
     "status": "REFERENCE_ONLY_NOT_IMPORTED",
     "source_commit": "01f4a4e5645c8634f2bfb921b17e818dcad1415b",
     "last_commit_at": "2025-09-12T21:32:39Z",
     "review_doc": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
     "function": "Legacy utility described upstream as downloading O'Reilly/Safari Books Online titles and generating EPUB files.",
-    "scope_note": "Not copied or added as a submodule: upstream README describes SSO-cookie-based access and the project is unmaintained; CoreAI will not package a book-download workflow or facilitate access-control/terms circumvention."
+    "scope_note": "Not copied or added as a submodule: the upstream utility downloads subscription book content using an SSO-cookie workflow and is unmaintained. The repository-code license does not grant rights to publisher books; CoreAI will not package a book-download workflow or facilitate access-control/terms circumvention.",
+    "tree_sha": "6e99f8113f0e61dde61b915542cf897f7429f16d",
+    "tree_entries": 7,
+    "blob_count": 7,
+    "tree_count": 0,
+    "blob_bytes": 58949,
+    "tree_inventory_status": "FULL_RECURSIVE_TREE_INDEXED",
+    "tree_inventory_files": [
+      "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json"
+    ]
   }
 ]
