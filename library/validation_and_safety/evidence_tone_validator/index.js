@@ -5,6 +5,8 @@ function normalize(value){return String(value||"").toLocaleLowerCase().replace(/
 function extractQuote(insight) {
  if(typeof insight?.quote==="string"&&insight.quote.trim()) return insight.quote.trim();
  const content=typeof insight?.content==="string"?insight.content:"";
+ const bold = content.match(/\\*\\*([^*]+)\\*\\*/);
+ if (bold) return bold[1].trim();
  return content.match(/"([^"]{3,})"/)?.[1]?.trim()||content.match(/“([^”]{3,})”/)?.[1]?.trim()||"";
 }
 function findPhrase(content,phrases){const text=normalize(content);return phrases.find(phrase=>text.includes(normalize(phrase)))||null;}
@@ -13,21 +15,21 @@ export class EvidenceToneValidator {
   this.judgmentalWords=[...judgmentalWords];this.genericPraise=[...genericPraise];this.contemplativePhrases=[...contemplativePhrases];
  }
  validateEvidence(insight,originalText="") {
-  if(!insight||typeof insight!=="object"||Array.isArray(insight)) return {valid:false,reason:"insight must be an object"};
+  if(!insight||typeof insight!=="object"||Array.isArray(insight)) return {valid:false,reason:"insight must be an object",suggestion:"Pass an insight object with content or quote."};
   const quote=extractQuote(insight);if(!quote)return {valid:true,hasQuote:false};
-  if(typeof originalText!=="string"||!originalText.trim()) return {valid:false,hasQuote:true,reason:"quote supplied without original text"};
-  if(!normalize(originalText).includes(normalize(quote))) return {valid:false,hasQuote:true,quote,reason:"quote is not present in original text"};
+  if(typeof originalText!=="string"||!originalText.trim()) return {valid:false,hasQuote:true,reason:"quote supplied without original text",suggestion:"Provide the original source text so the quote can be checked."};
+  if(!normalize(originalText).includes(normalize(quote))) return {valid:false,hasQuote:true,quote,reason:"quote is not present in original text",suggestion:"Only use quotations that can be found in the supplied original text."};
   return {valid:true,hasQuote:true,quote};
  }
  validateTone(insight) {
   if(!insight||typeof insight!=="object"||Array.isArray(insight)) return {valid:false,reason:"insight must be an object"};
   const found=findPhrase(insight.content||"",this.judgmentalWords);
-  return found?{valid:false,reason:"configured judgmental phrase found",foundPhrase:found}:{valid:true};
+  return found?{valid:false,reason:"configured judgmental phrase found",foundPhrase:found,suggestion:"Rephrase the judgment as a specific, evidence-based observation or an open question."}:{valid:true};
  }
  validateSpecificity(insight) {
   if(!insight||typeof insight!=="object"||Array.isArray(insight)) return {valid:false,reason:"insight must be an object"};
   const found=findPhrase(insight.content||"",this.genericPraise);
-  if(found&&!extractQuote(insight)) return {valid:false,reason:"generic praise requires a concrete quote",foundPhrase:found};
+  if(found&&!extractQuote(insight)) return {valid:false,reason:"generic praise requires a concrete quote",foundPhrase:found,suggestion:"Replace generic praise with a concrete observation tied to a verifiable quotation."};
   return {valid:true};
  }
  validate(insight,originalText="") {
@@ -37,7 +39,7 @@ export class EvidenceToneValidator {
    ["tone",this.validateTone(insight)],
    ["specificity",this.validateSpecificity(insight)]
   ];
-  const failures=checks.filter(([,result])=>!result.valid).map(([criterion,result])=>({criterion,reason:result.reason,foundPhrase:result.foundPhrase,quote:result.quote}));
+  const failures=checks.filter(([,result])=>!result.valid).map(([criterion,result])=>({criterion,reason:result.reason,suggestion:result.suggestion,foundPhrase:result.foundPhrase,quote:result.quote}));
   const content=insight.content||"";
   return {valid:failures.length===0,failures,isContemplative:!!findPhrase(content,this.contemplativePhrases),hasQuote:!!extractQuote(insight)};
  }
