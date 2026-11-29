@@ -115,6 +115,7 @@ svg{display:block;max-width:100%}::selection{color:#fff;background:var(--blue-de
  .functions-content{width:min(760px,calc(100% - 42px))}
 }
 @media(max-width:640px){
+ :root{--header-height:64px}
  .home-layout{width:calc(100% - 34px);gap:20px;padding:28px 0 36px}
  .home-copy{padding:10px 0}.eyebrow{font-size:.68rem;letter-spacing:.1em}
  .home-copy h1{font-size:clamp(2.35rem,9.4vw,3.3rem);line-height:1.12}
