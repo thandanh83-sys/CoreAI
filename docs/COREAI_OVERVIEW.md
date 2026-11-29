@@ -13,7 +13,7 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Git-tracked files | 624 | Blob trong recursive Git tree sau khi hoàn thiện category guides và governance/adapters foundations |
+| Git-tracked files | 625 | Blob trong recursive Git tree sau khi bổ sung README riêng cho evolution category |
 | Component manifests | 56 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
 | Enabled components | 56 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
