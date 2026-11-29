@@ -34,6 +34,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`js/main.js`](js/main.js) | Chuyển màn hình, menu, theme và trạng thái điều hướng |
 | [`assets/svg-library/`](assets/svg-library/README.md) | Thư viện SVG dùng chung, phẳng, có registry nguồn |
 | [`library/`](library/README.md) | Component và agent manifest được registry nhận diện |
+| [`library/machine_learning/`](library/machine_learning/README.md) | Các thuật toán Bayesian, KNN, Decision Tree, K-Means, Q-Learning và recommender |
 | [`sources/`](sources/README.md) | Snapshot, submodule và tư liệu upstream để nghiên cứu |
 | [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
 | [`docs/`](docs/OPENMIND_OVERVIEW.md) | Kiến trúc, audit, governance, review nguồn và lộ trình |
@@ -51,6 +52,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 - **Prompt và hợp đồng:** Prompt Linter và Agent Contract Builder chuẩn hóa yêu cầu, cấu trúc thông điệp và kiểm tra output.
 - **Tri thức và bộ nhớ:** LocalTextSearch, KnowledgeGraph và UnifiedMemory hỗ trợ tra cứu cục bộ, quan hệ tường minh và dữ liệu có nguồn.
 - **Kết nối mô hình:** ModelProviderRouter chọn adapter do bên gọi cung cấp; *không tự tạo API client hay tự quản lý credential*.
+- **Học máy:** các thuật toán phân loại, clustering, reinforcement learning và recommendation chạy cục bộ; không phải LLM.
 - **Thư viện thành phần:** các component được phân loại theo trách nhiệm và trạng thái manifest.
 - **Kiểm định và an toàn:** schema, validator, policy và audit hỗ trợ kiểm tra trước khi tích hợp.
 
@@ -106,6 +108,7 @@ Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`
 - [Kiểm toán repository](docs/OPENMIND_REPOSITORY_AUDIT.md)
 - [Trạng thái import](docs/IMPORT_STATUS.md)
 - [Governance](docs/GOVERNANCE.md)
+- [Các trường phái AI và nghiên cứu nguồn](docs/AI_PARADIGMS_AND_RESEARCH.md)
 - [Thông báo bản quyền bên thứ ba](docs/THIRD_PARTY_NOTICES.md)
 
 *OpenMind không được định nghĩa bởi số lượng mục trong catalog, mà bởi những gì có thể giải thích, kiểm tra và vận hành một cách có trách nhiệm.*

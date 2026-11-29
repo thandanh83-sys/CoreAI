@@ -9,19 +9,19 @@ OpenMind là kho nghiên cứu + thư viện component độc lập. Repository 
 
 Registry chỉ quét `library/`; archive không được tự động import hoặc chạy.
 
-## 2. Inventory tại lần rà soát 2026-11-29
+## 2. Inventory cập nhật 2026-11-30
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Git-tracked blobs | 682 | Blob ở baseline commit `f4b810e`; nội dung bên trong submodule không tính vào tree gốc |
-| Component manifests | 56 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
-| Enabled components | 56 | Thành phần được bật trong catalog phát hiện |
+| Component manifests | 64 | Manifest tìm thấy dưới `library/`, có 1 adapter Transformers.js đang disabled |
+| Enabled components | 63 | Thành phần được bật trong catalog phát hiện |
+| Machine-learning modules | 6 | Naive Bayes, KNN, Decision Tree, K-Means, Q-Learning và Collaborative Filtering |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component; baseline tree có 16 gitlinks trỏ tới submodule |
 | Pinned source submodules | 16 | 8 DeepSeek + 3 Apple + 2 Android + 3 Claude ecosystem; reference-only, initialize recursively |
 
-Baseline tree tại `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` có 955 entries: 682 blobs, 257 directory entries và 16 gitlinks. Các số liệu component/agent được đối chiếu với `CATALOG/discovered-components.json` và `discovered-agents.json`. Component count bao gồm các module experimental đang `enabled` trong manifest; điều đó không đồng nghĩa chúng đã sẵn sàng production. Agent manifests vẫn là **5**.
+Số liệu hiện tại được đối chiếu với `CATALOG/discovered-components.json` và `CATALOG/discovered-agents.json`. Snapshot Git-tree 955 entries ở commit `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` là baseline lịch sử, không phải số file của HEAD hiện tại. Component count bao gồm module experimental bật trong manifest; điều đó không đồng nghĩa chúng đã sẵn sàng production. Agent manifests vẫn là **5**.
 
 
 Lộ trình đọc khuyến nghị được tập trung tại [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md). Đây là điểm vào để phân biệt implementation hiện tại, capability mới có nền tảng, đề xuất chưa làm và source tham khảo.
@@ -55,7 +55,10 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 `document-chunker`, `entity-extractor`, `intent-classifier`, `text-preprocessor`
 
 ### `knowledge_systems`
-`cached-json-data-hub`, `json-content-registry`, `knowledge-graph`, `local-text-search`
+`cached-json-data-hub`, `json-content-registry`, `knowledge-graph`, `local-text-search`, `vector-similarity-index`
+
+### `machine_learning`
+`naive-bayes-text-classifier`, `knn-classifier`, `decision-tree-classifier`, `kmeans-clustering`, `q-learning-agent`, `collaborative-filtering-recommender`
 
 ### `governance`
 `audit-logger`, `safety-invariant-checker`, `scope-router` — local preflight/audit foundations
@@ -92,13 +95,14 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 - **SequenceScheduler:** chạy chuỗi bước tuần tự có delay/cancel.
 - **LocalAgentRuntime:** coordinator vòng đời/trạng thái cục bộ; không phải model runtime.
 
-Các lớp trên có thể phối hợp nhưng không phải bản sao nhau. Xem `CATALOG/duplicates.json`.
+Các lớp trên có thể phối hợp nhưng không phải bản sao nhau. Xem `CATALOG/duplicates.json`. Bản phân loại các phương pháp đã nghiên cứu nằm tại [AI Paradigms & Research](AI_PARADIGMS_AND_RESEARCH.md).
 
 ## 6. Giao tiếp và dữ liệu
 
 - **EventBus:** publish/subscribe event.
 - **RequestResponseBus:** request/reply có correlation và transport được inject.
 - **LocalTextSearch:** lexical retrieval (inverted index/TF-IDF), không phải vector database.
+- **VectorSimilarityIndex:** xếp hạng vector in-memory theo cosine/dot/Euclidean; caller phải cung cấp embedding.
 - **KnowledgeGraph:** quan hệ thực thể và traversal có giới hạn.
 - **JsonContentRegistry:** record ID index.
 - **CachedJsonDataHub:** cache collection JSON theo tên file.
@@ -119,8 +123,10 @@ Prompt Linter Core là logic kiểm định; Prompt Linter Agent chỉ là facad
 ## 8. Các năng lực không được tuyên bố quá mức
 
 - Có `ModelProviderRouter` để chọn adapter được inject theo operation/model/capability; chưa có provider adapter cụ thể hoặc model runtime hoạt động.
-- Không có embedding/vector search chuyên dụng đã xác minh.
+- Có `VectorSimilarityIndex` cho vector đã có sẵn; chưa có embedding model, text-to-embedding pipeline hay persistent vector database.
 - UnifiedMemory hiện là local provenance fact ledger và ExperienceArchive là execution metadata archive; chưa có vector/semantic retrieval, distributed memory, automatic consolidation hay continual model learning.
+- Các module ML mới là thuật toán cổ điển có contract/test; chưa có neural-network training stack hoặc model weights.
+- Transformers.js adapter được catalog nhưng đang disabled; chưa có inference runtime/model asset được xác minh.
 - Các agent hiện tại chủ yếu là deterministic/local wrappers; không tự suy luận bằng model nếu không có provider integration rõ ràng.
 - `NetworkPolicyAgent` hiện là read-only static analysis, trạng thái cần adaptation; không được xem là hệ thống bảo mật đã kiểm định.
 
