@@ -78,7 +78,7 @@ Bốn snapshot dự án đầu có tổng **106 tệp chọn lọc**. Kho LangEx
 |---|---|---:|---:|---|
 | [openai/symphony](https://github.com/openai/symphony) | `sources/continuous-work-orchestration/` | 132 blobs | 8 files | Dispatch selection adapted; Elixir runner/tracker/workspace remain reference-only |
 | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | `sources/agent-runtime-framework/` | 1,706 blobs | 7 files | Runner/tools/handoffs/guardrails/session/tracing patterns reviewed; Python SDK not loaded by JS runtime |
-| [openai/openai-python](https://github.com/openai/openai-python) | `sources/model-api-client-contracts/` | 2,692 blobs | 5 files | Typed client/Responses/audio patterns; provider-specific transport remains outside core |
+| [openai/openai-python](https://github.com/openai/openai-python) | `sources/model-api-client-contracts/` | 2,692 blobs | 5 files | Apache-2.0; typed client/Responses/audio patterns; provider-specific transport remains outside core |
 | [openai/openai-cookbook](https://github.com/openai/openai-cookbook) | `sources/ai-workflow-reference-library/` | 3,800 blobs | 5 files | Select examples only; notebooks/media/data are not bulk-copied |
 | [openai/gpt-oss](https://github.com/openai/gpt-oss) / [Open Models](https://openai.com/open-models/) | `sources/open-weight-model-runtime/` | 160 blobs | 6 files | Inference/Harmony/tool serving references; model weights remain external |
 | [openai/openai-fm](https://github.com/openai/openai-fm) | `sources/speech-generation-interface/` | 54 blobs | 5 files | TTS API/UI reference only; Next.js demo is not core runtime |

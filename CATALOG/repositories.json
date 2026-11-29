@@ -19,7 +19,9 @@
     "license": "Không thấy trường license trong metadata GitHub; cần xác minh",
     "status": "IMPORTED_PARTIAL",
     "review_doc": "docs/PROMPT_QUALITY_SOURCE_REVIEW.md",
-    "function": "Prompt classification, rubric selection, evidence validation and deterministic scoring."
+    "function": "Prompt classification, rubric selection, evidence validation and deterministic scoring.",
+    "source_commit": "b7d73c10b95bd5359ace43fb0f4505da8e114cc5",
+    "inventory": "Six selected upstream files: main.py, deterministic rule/validation modules, requirements and source tests. The local README records the pinned source and unverified license status."
   },
   {
     "id": "game-content-validation",
@@ -92,7 +94,7 @@
     "repository": "openai/openai-python",
     "branch": "main",
     "source_path": "sources/model-api-client-contracts/",
-    "license": "MIT",
+    "license": "Apache-2.0",
     "status": "IMPORTED_SELECTED_SOURCE_SNAPSHOT",
     "source_commit": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
     "tree_sha": "3c1792f4689a39866b710bc2c1c8432f8aaa55ae",

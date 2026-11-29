@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test network_policy_agent/tests/*.test.js"
+    "test": "node --test"
   },
   "engines": {
     "node": ">=18"

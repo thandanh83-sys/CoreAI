@@ -242,3 +242,30 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Verified inventory after this change: 771 tree entries / 546 tracked blobs, 47 enabled component manifests and 5 agent manifests; the recursive tree was not truncated.
 - GitHub Actions run [46226270394](https://github.com/thandanh83-sys/CoreAI/actions/runs/46226270394) completed successfully. Both JavaScript and Python jobs passed, including the full Node test suite, generated catalog comparison, platform config/schema validation and Prompt Linter tests.
 - This audit covers every upstream tree path and metadata entry plus focused code review of the relevant orchestration, agent, provider-client, model-runtime and speech subsystems. It is not a line-by-line correctness/security audit of all 8,544 upstream files.
+
+## 2026-11-29 — Post-integration source and repository hygiene audit
+
+### Verified remote baseline
+
+- Audited `main` at `29bd1f2c9bda19c2a4049a15ab99ed16660ace72` before this change.
+- Recursive Git tree: 771 entries / 546 tracked blobs; response not truncated.
+- Active library inventory: 47 enabled manifests (20 modules, 21 systems, 5 agents and 1 adapter); the agent catalog contains 5 entries.
+- `CATALOG/modules.json` contains 55 research/history records and is not the active runtime inventory.
+- `sources/` contains 300 tracked files, including 11 capability-named source folders, the research source indexes and the source index README.
+- The six OpenAI upstream inventories cover 8,544 tracked upstream blobs. The corresponding CoreAI snapshots are selective (36 files in total); the indexes record upstream paths and blob SHAs, not local copies of every upstream file.
+
+### Source and provenance corrections
+
+- Confirmed the OpenAI Python SDK snapshot's archived `LICENSE` at pinned commit `f2b2399c8615bcc667660b5a014b8f34792e37c5` is Apache-2.0. Corrected the previously inaccurate MIT labels in `docs/OPENAI_SOURCE_REVIEW.md`, `docs/THIRD_PARTY_NOTICES.md`, `CATALOG/repositories.json` and the import-status source row.
+- Added the verified pinned source commit and a scoped inventory description to the Prompt source record in `CATALOG/repositories.json`; the source license remains explicitly unverified.
+- Confirmed source folder names describe capabilities (for example, Vietnamese knowledge/retrieval, prompt quality evaluation, agent runtime, model API contracts and speech-generation interface), while upstream repository identity and commit provenance remain in the catalog.
+- The existing duplicate audit remains `AUDITED_NO_EXACT_DUPLICATES`. Similar names do not establish duplicate behavior: orchestration, message transport, prompt validation, game QA, retrieval, memory and dispatch layers retain distinct contracts. No active component was deleted or merged without evidence of identical behavior.
+- The source review is based on complete upstream tree/path indexes and focused subsystem/code reviews. It is not represented as a line-by-line correctness audit of every file in the 8,544-file upstream inventory.
+
+### Repository hygiene and test coverage
+
+- Added a root `.gitignore` for local credentials/configuration, Python and Node caches, build outputs, logs and editor/OS artifacts.
+- Expanded `library/agent_systems/package.json` test discovery from only `network_policy_agent` to the full agent subsystem test tree, and added that scoped package test to GitHub Actions.
+- Reviewed recent failed CI history: run `46225243759` failed one JavaScript fixture test in WorkItemDispatchPlanner while its Python job passed. Commit `326d53f433b90b8c9c4f460e354f1aedafc74185` corrected the blocked-work-item fixture labels; its follow-up run `46225286900` passed. The pre-change main-head run `46226385057` also passed both jobs.
+- Local-only files that have never been pushed remain outside GitHub's view; this remote audit cannot inspect a developer machine's working tree. No claim is made that unpushed local changes were recovered.
+- Validation for this commit will be recorded after its GitHub Actions run completes.

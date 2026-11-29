@@ -21,6 +21,8 @@ jobs:
           python-version: "3.12"
       - name: Run JavaScript and local Python bridge tests
         run: npm --prefix library test
+      - name: Run agent subsystem package tests
+        run: npm --prefix library/agent_systems test
       - name: Verify generated component catalogs
         run: |
           npm --prefix library run catalog:build

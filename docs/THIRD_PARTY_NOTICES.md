@@ -50,7 +50,7 @@ CoreAI's `WorkflowGraphEngine` is a newly written provider-independent DAG execu
 
 - Project: https://github.com/openai/openai-python
 - Reviewed commit: `f2b2399c8615bcc667660b5a014b8f34792e37c5`
-- License: MIT
+- License: Apache-2.0
 - Focused source snapshots: `sources/model-api-client-contracts/`
 - Provider-specific client code is not a CoreAI runtime dependency.
 

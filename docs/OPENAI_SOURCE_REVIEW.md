@@ -48,7 +48,7 @@ The inventories cover **8,544 tracked files** across six GitHub repositories. Th
 
 - Upstream: https://github.com/openai/openai-python
 - Pinned commit: `f2b2399c8615bcc667660b5a014b8f34792e37c5`
-- License: MIT
+- License: Apache-2.0
 - Tree: 2,692 files; complete recursive tree.
 - Focused review: base HTTP client, Responses resource and audio speech resource.
 - Local snapshots: `sources/model-api-client-contracts/`
