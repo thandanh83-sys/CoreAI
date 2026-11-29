@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 47,
-  "enabled_count": 47,
+  "component_count": 48,
+  "enabled_count": 48,
   "components": [
     {
       "schema_version": 1,
@@ -801,6 +801,51 @@
       "manifest_path": "library/memory_systems/grid_memory/component.json",
       "component_path": "library/memory_systems/grid_memory",
       "entrypoint_path": "library/memory_systems/grid_memory/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "host-agent",
+      "type": "system",
+      "name": "Reviewed-Playbook Host Agent",
+      "version": "0.1.0",
+      "category": "agent_systems",
+      "description": "Composes approved playbook planning, host-injected capability handlers, explicit authorization and bounded local DAG execution; does not autonomously invent plans or invoke remote agents.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "HostAgent",
+      "capabilities": [
+        "coordinate-reviewed-task-playbooks",
+        "match-approved-capability-handlers",
+        "authorize-task-capabilities-before-execution",
+        "gate-approval-required-workflow-steps",
+        "execute-bounded-local-task-dags"
+      ],
+      "keywords": [
+        "host agent",
+        "task orchestration",
+        "harness coordination",
+        "capability matching",
+        "approved playbooks",
+        "workflow supervisor"
+      ],
+      "tags": [
+        "experimental",
+        "provider-independent",
+        "host-injected-handlers",
+        "authorization-required",
+        "approval-default-deny",
+        "local-execution-only",
+        "no-autonomous-planning"
+      ],
+      "dependencies": [
+        "task-playbook-planner",
+        "workflow-graph-engine",
+        "nodejs-standard-library"
+      ],
+      "status": "EXPERIMENTAL",
+      "manifest_path": "library/agent_systems/host_agent/component.json",
+      "component_path": "library/agent_systems/host_agent",
+      "entrypoint_path": "library/agent_systems/host_agent/index.js"
     },
     {
       "schema_version": 1,
