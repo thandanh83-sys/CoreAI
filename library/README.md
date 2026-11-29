@@ -22,8 +22,9 @@ Không cần sửa danh sách import/agent trung tâm để thêm component. Age
 - `knowledge_systems/knowledge_graph/`: local entity/relation graph and bounded traversal.
 - `memory_systems/conversation_context_memory/`: ephemeral entity/intent context; no raw query/answer persistence.
 - `core_systems/request_response_bus/`: transport-injected event and correlation-ID request/response layer, complementary to Event Bus.
+- `core_systems/diagnostic_runner/`: caller-injected sequential health checks with structured reports, cancellation and critical-check handling.
 - `output_processing/response_normalizer/`: plain result envelope normalization without DOM.
-- `validation_and_safety/evidence_tone_validator/`: configured literal quote/tone/specificity checks, not a general hallucination detector.
+- `validation_and_safety/evidence_tone_validator/`: configured literal quote/tone/specificity checks with Markdown quote extraction and actionable suggestions; not a general hallucination detector.
 - `validation_and_safety/dataset_integrity_validator/`: read-only index/detail consistency checks.
 - `specialized_ai/vietnamese_poetry_surface_analyzer/`: written tone-mark and line-context heuristics, not semantic or rhyme analysis.
 - `conversation_systems/contemplative_question_engine/`: bounded prompt/template question selection.
