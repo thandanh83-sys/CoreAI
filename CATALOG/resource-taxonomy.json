@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent multi-dimensional labels for AI tools, models, datasets, services and workflows. One resource may have multiple labels in each dimension.",
+  "dimensions": {
+    "AI_TYPE": [
+      {
+        "id": "language-model-chat",
+        "label": "Mô hình Ngôn ngữ & Chatbot",
+        "keywords": [
+          "llm",
+          "chatbot",
+          "conversational-ai",
+          "assistant"
+        ]
+      },
+      {
+        "id": "image-generation-editing",
+        "label": "AI Tạo & Sửa Hình ảnh",
+        "keywords": [
+          "text-to-image",
+          "image-generation",
+          "diffusion",
+          "inpainting"
+        ]
+      },
+      {
+        "id": "video-generation",
+        "label": "AI Tạo & Dựng Video",
+        "keywords": [
+          "text-to-video",
+          "video-generation",
+          "lip-sync",
+          "motion"
+        ]
+      },
+      {
+        "id": "speech-audio",
+        "label": "AI Giọng nói & Âm thanh",
+        "keywords": [
+          "text-to-speech",
+          "voice-cloning",
+          "stt",
+          "whisper",
+          "tts"
+        ]
+      },
+      {
+        "id": "music-generation",
+        "label": "AI Sáng tác Âm nhạc",
+        "keywords": [
+          "music-generation",
+          "beat-maker",
+          "stem-separation",
+          "midi"
+        ]
+      },
+      {
+        "id": "coding",
+        "label": "AI Lập trình & Mã nguồn",
+        "keywords": [
+          "code-assistant",
+          "copilot",
+          "code-review",
+          "bug-fixer",
+          "sql-gen"
+        ]
+      },
+      {
+        "id": "agent-automation",
+        "label": "AI Agent Tự động hóa",
+        "keywords": [
+          "autonomous-agent",
+          "multi-agent",
+          "workflow-automation",
+          "rpa"
+        ]
+      },
+      {
+        "id": "3d-modeling",
+        "label": "AI Mô hình hóa 3D",
+        "keywords": [
+          "3d-generation",
+          "nerf",
+          "gaussian-splatting",
+          "mesh",
+          "cad-ai"
+        ]
+      },
+      {
+        "id": "knowledge-rag",
+        "label": "AI Quản trị Tri thức & Tài liệu",
+        "keywords": [
+          "rag",
+          "knowledge-base",
+          "chat-with-pdf",
+          "second-brain"
+        ]
+      },
+      {
+        "id": "computer-robotics",
+        "label": "AI Điều khiển Máy tính & Robot",
+        "keywords": [
+          "embodied-ai",
+          "robotics",
+          "computer-use",
+          "gui-agent"
+        ]
+      }
+    ],
+    "IND": [
+      {
+        "id": "marketing",
+        "label": "Marketing & Quảng cáo",
+        "keywords": [
+          "marketing",
+          "seo",
+          "copywriting",
+          "social-media",
+          "branding"
+        ]
+      },
+      {
+        "id": "sales",
+        "label": "Bán hàng & Kinh doanh",
+        "keywords": [
+          "sales",
+          "crm",
+          "lead-generation",
+          "cold-email",
+          "negotiation"
+        ]
+      },
+      {
+        "id": "ecommerce",
+        "label": "Thương mại điện tử",
+        "keywords": [
+          "ecommerce",
+          "dropshipping",
+          "product-photo",
+          "shopify"
+        ]
+      },
+      {
+        "id": "customer-support",
+        "label": "Chăm sóc khách hàng",
+        "keywords": [
+          "customer-support",
+          "call-center",
+          "live-chat",
+          "ticketing"
+        ]
+      },
+      {
+        "id": "software-engineering",
+        "label": "Phát triển Phần mềm",
+        "keywords": [
+          "software-engineering",
+          "devops",
+          "cloud",
+          "kubernetes",
+          "testing"
+        ]
+      },
+      {
+        "id": "data-science",
+        "label": "Khoa học Dữ liệu & Phân tích",
+        "keywords": [
+          "data-science",
+          "analytics",
+          "bi",
+          "visualization",
+          "big-data"
+        ]
+      },
+      {
+        "id": "cybersecurity",
+        "label": "An ninh mạng & Bảo mật",
+        "keywords": [
+          "cybersecurity",
+          "pentest",
+          "threat-detection",
+          "firewall"
+        ]
+      },
+      {
+        "id": "game-development",
+        "label": "Phát triển Game",
+        "keywords": [
+          "game-dev",
+          "unity",
+          "unreal",
+          "npc",
+          "level-design"
+        ]
+      },
+      {
+        "id": "design-uiux",
+        "label": "Thiết kế Đồ họa & UI/UX",
+        "keywords": [
+          "graphic-design",
+          "ui-ux",
+          "figma",
+          "logo",
+          "typography"
+        ]
+      },
+      {
+        "id": "film-media",
+        "label": "Điện ảnh & Sản xuất Phim",
+        "keywords": [
+          "filmmaking",
+          "vfx",
+          "storyboarding",
+          "color-grading",
+          "dubbing"
+        ]
+      },
+      {
+        "id": "architecture",
+        "label": "Kiến trúc & Nội thất",
+        "keywords": [
+          "architecture",
+          "interior-design",
+          "landscape",
+          "bim",
+          "floorplan"
+        ]
+      },
+      {
+        "id": "fashion",
+        "label": "Thời trang & May mặc",
+        "keywords": [
+          "fashion",
+          "virtual-try-on",
+          "textile",
+          "apparel-design"
+        ]
+      },
+      {
+        "id": "healthcare",
+        "label": "Y tế & Chăm sóc Sức khỏe",
+        "keywords": [
+          "healthcare",
+          "medical",
+          "radiology",
+          "drug-discovery",
+          "mental-health"
+        ]
+      },
+      {
+        "id": "legal",
+        "label": "Luật & Pháp lý",
+        "keywords": [
+          "legal",
+          "contract-review",
+          "compliance",
+          "patent",
+          "litigation"
+        ]
+      },
+      {
+        "id": "finance",
+        "label": "Tài chính, Ngân hàng & Kế toán",
+        "keywords": [
+          "finance",
+          "fintech",
+          "trading",
+          "accounting",
+          "tax",
+          "audit"
+        ]
+      },
+      {
+        "id": "human-resources",
+        "label": "Nhân sự & Tuyển dụng",
+        "keywords": [
+          "hr",
+          "recruiting",
+          "resume-screening",
+          "interview",
+          "training"
+        ]
+      },
+      {
+        "id": "real-estate",
+        "label": "Bất động sản",
+        "keywords": [
+          "real-estate",
+          "property-valuation",
+          "virtual-tour"
+        ]
+      },
+      {
+        "id": "agriculture",
+        "label": "Nông nghiệp Công nghệ cao",
+        "keywords": [
+          "agriculture",
+          "precision-farming",
+          "crop-monitoring",
+          "agritech"
+        ]
+      },
+      {
+        "id": "manufacturing-logistics",
+        "label": "Sản xuất & Chuỗi cung ứng",
+        "keywords": [
+          "manufacturing",
+          "supply-chain",
+          "logistics",
+          "predictive-maintenance"
+        ]
+      },
+      {
+        "id": "journalism-publishing",
+        "label": "Báo chí & Xuất bản",
+        "keywords": [
+          "journalism",
+          "news",
+          "fact-checking",
+          "podcasting",
+          "publishing"
+        ]
+      }
+    ],
+    "SUB": [
+      {
+        "id": "mathematics-statistics",
+        "label": "Toán học & Thống kê",
+        "keywords": [
+          "mathematics",
+          "algebra",
+          "calculus",
+          "geometry",
+          "statistics"
+        ]
+      },
+      {
+        "id": "physics",
+        "label": "Vật lý học",
+        "keywords": [
+          "physics",
+          "quantum",
+          "mechanics",
+          "astrophysics",
+          "thermodynamics"
+        ]
+      },
+      {
+        "id": "chemistry",
+        "label": "Hóa học",
+        "keywords": [
+          "chemistry",
+          "organic",
+          "molecular",
+          "biochemistry",
+          "lab"
+        ]
+      },
+      {
+        "id": "biology",
+        "label": "Sinh học",
+        "keywords": [
+          "biology",
+          "genetics",
+          "ecology",
+          "anatomy",
+          "microbiology"
+        ]
+      },
+      {
+        "id": "computer-science",
+        "label": "Khoa học Máy tính",
+        "keywords": [
+          "computer-science",
+          "algorithms",
+          "machine-learning",
+          "networks"
+        ]
+      },
+      {
+        "id": "earth-environment",
+        "label": "Khoa học Trái đất & Môi trường",
+        "keywords": [
+          "earth-science",
+          "geology",
+          "meteorology",
+          "environmental"
+        ]
+      },
+      {
+        "id": "english-exams",
+        "label": "Tiếng Anh & Luyện thi",
+        "keywords": [
+          "english",
+          "ielts",
+          "toeic",
+          "toefl",
+          "grammar",
+          "pronunciation"
+        ]
+      },
+      {
+        "id": "foreign-languages",
+        "label": "Ngoại ngữ Đa quốc gia",
+        "keywords": [
+          "languages",
+          "chinese",
+          "japanese",
+          "korean",
+          "french",
+          "german",
+          "spanish"
+        ]
+      },
+      {
+        "id": "linguistics-translation",
+        "label": "Ngôn ngữ học & Biên phiên dịch",
+        "keywords": [
+          "linguistics",
+          "translation",
+          "interpretation",
+          "phonetics"
+        ]
+      },
+      {
+        "id": "history-archaeology",
+        "label": "Lịch sử & Khảo cổ",
+        "keywords": [
+          "history",
+          "archaeology",
+          "world-history",
+          "genealogy"
+        ]
+      },
+      {
+        "id": "geography",
+        "label": "Địa lý học",
+        "keywords": [
+          "geography",
+          "gis",
+          "cartography",
+          "demographics"
+        ]
+      },
+      {
+        "id": "literature",
+        "label": "Văn học & Sáng tác",
+        "keywords": [
+          "literature",
+          "creative-writing",
+          "poetry",
+          "literary-analysis"
+        ]
+      },
+      {
+        "id": "philosophy-logic",
+        "label": "Triết học & Tư duy phản biện",
+        "keywords": [
+          "philosophy",
+          "ethics",
+          "logic",
+          "critical-thinking"
+        ]
+      },
+      {
+        "id": "psychology",
+        "label": "Tâm lý học",
+        "keywords": [
+          "psychology",
+          "cognitive",
+          "behavioral",
+          "counseling"
+        ]
+      },
+      {
+        "id": "economics",
+        "label": "Kinh tế học",
+        "keywords": [
+          "economics",
+          "macroeconomics",
+          "microeconomics",
+          "econometrics"
+        ]
+      },
+      {
+        "id": "academic-research",
+        "label": "Nghiên cứu Khoa học & Luận văn",
+        "keywords": [
+          "academic-research",
+          "literature-review",
+          "citation",
+          "latex",
+          "arxiv"
+        ]
+      },
+      {
+        "id": "exam-prep",
+        "label": "Ôn thi & Giải bài tập",
+        "keywords": [
+          "exam-prep",
+          "flashcards",
+          "quiz",
+          "tutor",
+          "homework-solver"
+        ]
+      },
+      {
+        "id": "stem-education",
+        "label": "Giáo dục STEM",
+        "keywords": [
+          "stem-kids",
+          "coding-for-kids",
+          "interactive-learning"
+        ]
+      }
+    ],
+    "USE": [
+      {
+        "id": "productivity-office",
+        "label": "Năng suất Cá nhân & Văn phòng",
+        "keywords": [
+          "productivity",
+          "note-taking",
+          "meeting-summary",
+          "calendar",
+          "email"
+        ]
+      },
+      {
+        "id": "presentations",
+        "label": "Làm Slide & Thuyết trình",
+        "keywords": [
+          "presentation",
+          "slide-deck",
+          "pitch-deck",
+          "infographic"
+        ]
+      },
+      {
+        "id": "career-documents",
+        "label": "Viết CV & Tìm việc",
+        "keywords": [
+          "resume",
+          "cv-builder",
+          "cover-letter",
+          "career-advice"
+        ]
+      },
+      {
+        "id": "travel-planning",
+        "label": "Du lịch & Lên lịch trình",
+        "keywords": [
+          "travel",
+          "itinerary",
+          "flight-finder",
+          "local-guide"
+        ]
+      },
+      {
+        "id": "fitness-nutrition",
+        "label": "Thể hình & Dinh dưỡng",
+        "keywords": [
+          "fitness",
+          "workout-plan",
+          "nutrition",
+          "meal-prep",
+          "calorie"
+        ]
+      },
+      {
+        "id": "parenting-education",
+        "label": "Nuôi dạy con cái",
+        "keywords": [
+          "parenting",
+          "bedtime-stories",
+          "kids-education"
+        ]
+      },
+      {
+        "id": "lifestyle-entertainment",
+        "label": "Đời sống & Giải trí",
+        "keywords": [
+          "dating",
+          "social-skills",
+          "gift-ideas",
+          "astrology"
+        ]
+      },
+      {
+        "id": "no-code-builders",
+        "label": "Xây dựng Web/App Không cần Code",
+        "keywords": [
+          "no-code",
+          "website-builder",
+          "app-builder",
+          "automation"
+        ]
+      }
+    ]
+  },
+  "rules": [
+    "AI_TYPE, IND, SUB và USE là bốn chiều độc lập; một resource có thể có nhiều nhãn ở từng chiều.",
+    "Nhãn phải đi cùng source, method, confidence và thời điểm kiểm tra.",
+    "Không biến một keyword đơn lẻ thành kết luận chắc chắn; nhãn suy ra phải ghi rõ rule/model và confidence.",
+    "Giữ nhãn do người duyệt gán tách biệt khỏi nhãn suy ra tự động."
+  ]
+}

@@ -1,0 +1,84 @@
+# Platform Agent Roadmap
+
+## Cách đọc trạng thái
+
+Danh sách này mô tả **21 vai trò mục tiêu** trong sáu nhóm; không phải danh sách agent đang chạy.
+
+- `PARTIAL`: có component nền tảng nhưng chưa hoàn thành vai trò end-to-end.
+- `NOT_IMPLEMENTED`: chưa có implementation hoạt động cho vai trò.
+
+## 1. Gateway & Routing
+
+| Vai trò | Trạng thái | Nền tảng hiện có / phần còn thiếu |
+|---|---|---|
+| Intent & Context Router | PARTIAL | Intent Classifier, AgentRegistry, AgentPipelineOrchestrator; chưa có gateway/session context đa thiết bị |
+| Multimodal Normalizer | NOT_IMPLEMENTED | Chưa có pipeline chung cho image/audio/video/PDF |
+| Session & Device Sync | NOT_IMPLEMENTED | BroadcastChannel transport không phải cross-device service |
+
+## 2. Planning & Orchestration
+
+| Vai trò | Trạng thái | Nền tảng hiện có / phần còn thiếu |
+|---|---|---|
+| Task Decomposer | NOT_IMPLEMENTED | WorkflowGraphEngine chạy DAG caller cung cấp, không tự phân rã task |
+| Workflow Supervisor | PARTIAL | DAG concurrency/retry/timeout/cancel đã có; thiếu durable jobs, distributed supervision và provider fallback |
+| Human-in-the-Loop Approval | NOT_IMPLEMENTED | Chưa có approval workflow hoặc audit-bound confirmation |
+
+## 3. Discovery & Ingestion
+
+| Vai trò | Trạng thái | Nền tảng hiện có / phần còn thiếu |
+|---|---|---|
+| Source Crawler & API Sync | NOT_IMPLEMENTED | Chưa có crawler/scheduler/API sync service |
+| Document & Media Extractor | PARTIAL | Document Chunker, Source Span Aligner, Extraction Pass Merger; chưa có multimodal extraction |
+| Deduplication & Change Detector | PARTIAL | JSON registry/dataset consistency checks; thiếu fingerprint, snapshots và change feed |
+
+## 4. Knowledge & Memory
+
+| Vai trò | Trạng thái | Nền tảng hiện có / phần còn thiếu |
+|---|---|---|
+| Taxonomy & Auto-Tagging | PARTIAL | Có taxonomy tĩnh; chưa có tagging pipeline, provenance và confidence |
+| Embedding & Graph Linker | PARTIAL | KnowledgeGraph đã có; embedding/vector indexing chưa có |
+| Long-Term Memory Curator | PARTIAL | Có bounded/local memory và VersionedStateStore; chưa có profile curation và distributed consent lifecycle |
+| RAG Retrieval & Reranker | PARTIAL | LocalTextSearch + KnowledgeGraph + LocalKnowledgeAgent; chưa có vector retrieval/reranker |
+
+## 5. Specialist & Execution
+
+| Vai trò | Trạng thái | Nền tảng hiện có / phần còn thiếu |
+|---|---|---|
+| Reasoning & Analysis | PARTIAL | Objective/Utility/State engines deterministic; chưa có model-backed reasoning agent |
+| Code & Automation Builder | NOT_IMPLEMENTED | PythonRuntimeAdapter không phải code-generation agent hay sandbox tổng quát |
+| Creative & Localization | PARTIAL | Có text preprocessing/normalization và poetry heuristics; chưa có generation/translation runtime |
+| Client Action Bridge | NOT_IMPLEMENTED | Chưa có mobile actions, push, webhook executor hoặc permission broker |
+
+## 6. Governance, QA & Ops
+
+| Vai trò | Trạng thái | Nền tảng hiện có / phần còn thiếu |
+|---|---|---|
+| Validator & Guardrail | PARTIAL | AgentContractBuilder, Prompt Linter, Evidence Tone và Dataset Integrity; chưa có policy/DLP tập trung |
+| Critic & Hallucination Checker | PARTIAL | Source-span/few-shot grounding; không phải general fact-checker |
+| Health Monitor & Link Auditor | PARTIAL | DiagnosticRunner chạy checks được inject; chưa có scheduled external link auditor |
+| Cost & Latency Optimizer | NOT_IMPLEMENTED | Concurrency/timeout không thay thế cost metering, latency telemetry hoặc model optimizer |
+
+## 4 agent xương sống: thứ tự triển khai
+
+| Ưu tiên | Vai trò | Tình hình |
+|---:|---|---|
+| 1 | Router | Dùng lại intent classifier/registry/pipeline; bổ sung gateway auth và context contract |
+| 2 | Task Decomposer | Xây mới; giai đoạn đầu chuyển task thành plan từ playbook được kiểm duyệt |
+| 3 | RAG / Knowledge | Ghép local search, graph, source citations; sau đó mới thêm embeddings/reranking |
+| 4 | Validator | Ghép schema, evidence, policy và output checks thành quality gate |
+
+## Giai đoạn phát triển
+
+1. **MVP local:** CLI hoặc Web, request schema, router, predefined workflow, local retrieval và validator.
+2. **Platform backend:** API gateway, identity/permissions, task/session storage, asset upload và event delivery.
+3. **Provider/model layer:** provider-neutral interfaces, quotas, telemetry, retry/fallback policy và budget.
+4. **Mobile:** iOS/Android client gọi cùng API, upload asset reference và nhận task updates.
+5. **Expansion:** multimodal ingestion, scheduled discovery, embeddings/reranking, approval gate, client action bridge.
+
+## Điều kiện chuyển một vai trò sang ACTIVE
+
+- Có owner duy nhất cho capability; không sao chép logic component khác.
+- Có manifest, contract và request/response schema.
+- Có unit + integration tests cho lỗi, timeout, cancellation và permission boundary.
+- Có provenance/license cho code được chuyển hóa.
+- CI thành công và tài liệu được cập nhật.
