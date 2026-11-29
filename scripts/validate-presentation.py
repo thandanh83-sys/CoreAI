@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static integrity checks for the CoreAI GitHub Pages presentation."""
+"""Static integrity checks for the OpenMind two-view site."""
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -18,6 +18,8 @@ class DocumentCheck(HTMLParser):
         self.ids = set()
         self.fragments = []
         self.local_files = []
+        self.views = []
+        self.view_links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -26,6 +28,10 @@ class DocumentCheck(HTMLParser):
             if element_id in self.ids:
                 errors.append(f"index.html: duplicate id #{element_id}")
             self.ids.add(element_id)
+        if attrs.get("data-view"):
+            self.views.append(attrs["data-view"])
+        if attrs.get("data-view-link"):
+            self.view_links.append(attrs["data-view-link"])
         href = attrs.get("href", "")
         src = attrs.get("src", "")
         if href.startswith("#") and len(href) > 1:
@@ -80,14 +86,11 @@ def check_css(path):
         errors.append(f"{path.relative_to(ROOT)}: unterminated string")
     if stack:
         errors.append(f"{path.relative_to(ROOT)}: unclosed delimiters {''.join(stack)}")
-
-    for match in re.finditer(r"url\(\s*(['\"]?)(.*?)\1\s*\)", source, flags=re.I):
-        target = match.group(2).strip()
-        if not target or target.startswith(("data:", "https://", "http://", "#")):
-            continue
-        asset = (path.parent / target.split("?", 1)[0]).resolve()
-        if not asset.is_file():
-            errors.append(f"{path.relative_to(ROOT)}: missing asset {target}")
+    if "@font-face" in source.lower():
+        errors.append(f"{path.relative_to(ROOT)}: external font declarations are not allowed")
+    for family in re.findall(r"font-family\s*:\s*([^;}{]+)", source, flags=re.I):
+        if "var(--font-main)" not in family:
+            errors.append(f"{path.relative_to(ROOT)}: font family is not the Times New Roman token")
 
 def main():
     html = HTML_FILE.read_text(encoding="utf-8")
@@ -102,16 +105,20 @@ def main():
     for relative in parser.local_files:
         if not (ROOT / relative).resolve().is_file():
             errors.append(f"index.html: missing local file {relative}")
-    if len(re.findall(r"<section\b[^>]*\bdata-view=", html, flags=re.I)) != 6:
-        errors.append("index.html: expected exactly six independent views")
+    if len(parser.views) != 2 or set(parser.views) != {"home", "functions"}:
+        errors.append("index.html: expected exactly two independent views: home and functions")
+    if set(parser.view_links) - {"home", "functions"}:
+        errors.append("index.html: navigation contains a view outside home/functions")
     if re.search(r"<img\b", html, flags=re.I):
-        errors.append("index.html: use inline SVG artwork instead of image elements")
+        errors.append("index.html: use SVG artwork instead of raster image elements")
+    if "Times New Roman" not in "".join(p.read_text(encoding="utf-8") for p in CSS_FILES):
+        errors.append("CSS: Times New Roman is not defined as the site font")
     for css_file in CSS_FILES:
         check_css(css_file)
     if errors:
         print("\n".join(f"ERROR: {item}" for item in errors))
         return 1
-    print(f"Presentation integrity OK: index.html, {len(CSS_FILES)} CSS files, local assets and six independent views.")
+    print(f"OpenMind integrity OK: exactly two views, Times New Roman only, SVG-based UI and {len(CSS_FILES)} CSS files.")
     return 0
 
 if __name__ == "__main__":

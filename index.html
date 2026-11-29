@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7fcf9" id="theme-color">
+  <meta name="theme-color" content="#eef6ff" id="theme-color">
   <script>
     (() => {
       let theme = "light";
@@ -16,194 +16,134 @@
       document.documentElement.dataset.theme = theme;
     })();
   </script>
-  <meta name="description" content="OpenMind — không gian nghiên cứu và phát triển trí tuệ nhân tạo.">
+  <meta name="description" content="OpenMind — nghiên cứu, tổ chức tri thức và phát triển các thành phần trí tuệ nhân tạo có cấu trúc.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://thandanh83-sys.github.io/OpenMind/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenMind">
-  <meta property="og:title" content="OpenMind — Một nền móng cho trí tuệ có cấu trúc">
-  <meta property="og:description" content="OpenMind — không gian nghiên cứu và phát triển trí tuệ nhân tạo.">
+  <meta property="og:title" content="OpenMind — Trí tuệ nhân tạo có cấu trúc">
+  <meta property="og:description" content="Nghiên cứu, tổ chức tri thức và phát triển các thành phần AI có thể kiểm chứng.">
   <meta property="og:url" content="https://thandanh83-sys.github.io/OpenMind/">
-  <meta name="twitter:card" content="summary">
-  <title>OpenMind — AI Workspace</title>
-  <link id="favicon" rel="icon" type="image/svg+xml" href="assets/illustrations/openmind-logo-light.svg">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/themes.css">
-  <link rel="stylesheet" href="css/layouts.css">
+  <title>OpenMind — Trí tuệ nhân tạo</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="assets/svg-library/openmind/mark-light.svg">
+  <link rel="stylesheet" href="css/openmind.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Bỏ qua nội dung trình bày</a>
-  <div class="ambient-wash" aria-hidden="true"></div>
-  <svg class="ambient-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ambientStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".08"/><stop offset=".52" stop-color="var(--accent)" stop-opacity=".3"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".04"/></linearGradient><radialGradient id="ambientOrb"><stop stop-color="var(--accent)" stop-opacity=".09"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient></defs><circle cx="1160" cy="140" r="350" fill="url(#ambientOrb)"/><circle cx="250" cy="800" r="340" fill="url(#ambientOrb)"/><g fill="none" stroke="url(#ambientStroke)" stroke-width="1.4"><ellipse cx="1100" cy="270" rx="270" ry="130" transform="rotate(-24 1100 270)"/><ellipse cx="1100" cy="270" rx="210" ry="92" transform="rotate(28 1100 270)"/><ellipse cx="300" cy="730" rx="260" ry="118" transform="rotate(18 300 730)"/><path d="M0 420C260 280 400 570 660 430S1090 170 1440 360"/></g><g fill="var(--accent)" opacity=".38"><circle cx="930" cy="174" r="3"/><circle cx="1260" cy="350" r="3"/><circle cx="190" cy="690" r="3"/><circle cx="520" cy="775" r="2.5"/></g></svg>
-  <div class="theme-light-spill" aria-hidden="true"></div>
-
-  <header id="app-header">
-  <nav class="navbar" aria-label="Thanh công cụ">
-    <a class="nav-brand" href="#intro" data-view-link="intro" aria-label="OpenMind — Trang chủ">
-      
-      <span>OpenMind</span>
-    </a>
-    <div class="nav-actions">
-      <button class="nav-icon-btn" id="search-open" type="button" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="search-panel" title="Tìm kiếm">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+  <a class="skip-link" href="#main-content">Bỏ qua nội dung</a>
+  <svg class="page-atmosphere" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="atmosphereBlue"><stop offset="0" stop-color="var(--blue)" stop-opacity=".18"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="atmosphereLine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--blue)" stop-opacity="0"/><stop offset=".5" stop-color="var(--blue)" stop-opacity=".2"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient>
+    </defs>
+    <circle cx="1190" cy="150" r="370" fill="url(#atmosphereBlue)"/>
+    <circle cx="190" cy="790" r="340" fill="url(#atmosphereBlue)"/>
+    <g fill="none" stroke="url(#atmosphereLine)" stroke-width="1.2">
+      <path d="M-80 500C180 300 340 670 610 500S1090 170 1520 390"/>
+      <ellipse cx="1180" cy="260" rx="280" ry="125" transform="rotate(-22 1180 260)"/>
+      <ellipse cx="230" cy="710" rx="245" ry="105" transform="rotate(19 230 710)"/>
+    </g>
+  </svg>
+  <header class="app-header">
+    <nav class="topbar" aria-label="Thanh điều hướng chính">
+      <div class="menu-anchor">
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="dropdown-menu" title="Mở menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-menu"/></svg>
+        </button>
+        <nav class="menu-dropdown" id="dropdown-menu" aria-label="Menu chính" aria-hidden="true" hidden>
+          <a class="menu-item active" href="#home" data-view-link="home" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-home"/></svg><span>Trang chủ</span>
+          </a>
+          <a class="menu-item" href="#functions" data-view-link="functions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-functions"/></svg><span>Chức năng</span>
+          </a>
+        </nav>
+      </div>
+      <a class="brand-name" href="#home" data-view-link="home" aria-label="OpenMind — Trang chủ">OpenMind</a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Chuyển chế độ sáng và tối">
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-sun"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-moon"/></svg>
       </button>
-      <button class="nav-icon-btn sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Mở thanh bên" aria-expanded="false" aria-controls="app-sidebar" title="Mở thanh bên">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18"/></svg>
-      </button>
-    </div>
-  </nav>
-</header>
-<div class="ui-backdrop" id="ui-backdrop" hidden></div>
-<aside class="app-sidebar" id="app-sidebar" aria-label="Thanh điều hướng" aria-hidden="true" hidden>
-  <div class="sidebar-top">
-    <span class="sidebar-heading">Không gian</span>
-    <button class="nav-icon-btn" id="sidebar-close" type="button" aria-label="Đóng thanh bên" title="Đóng">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
-  <nav class="sidebar-nav" aria-label="Các không gian OpenMind">
-    <a class="sidebar-link active" href="#intro" data-view-link="intro" aria-current="page"><span class="sidebar-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Trang chủ</span></a>
-    <a class="sidebar-link" href="#overview" data-view-link="overview"><span class="sidebar-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="m7 7.5 3.2 3m3.6 0 3.2-3M7 16.5l3.2-3m3.6 0 3.2 3"/></svg></span><span>Tổng quan AI</span></a>
-    <a class="sidebar-link" href="#architecture" data-view-link="architecture"><span class="sidebar-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span><span>Kiến trúc</span></a>
-    <a class="sidebar-link" href="#library" data-view-link="library"><span class="sidebar-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5a2.5 2.5 0 0 1 2.5 2z"/><path d="M6 7h2m-2 4h2m8-4h2m-2 4h2"/></svg></span><span>Thư viện</span></a>
-    <a class="sidebar-link" href="#process" data-view-link="process"><span class="sidebar-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 1M4 17l2 1a7 7 0 0 0 12.5-3"/></svg></span><span>Phát triển</span></a>
-    <a class="sidebar-link" href="#current" data-view-link="current"><span class="sidebar-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1.4"/></svg></span><span>Tiến độ</span></a>
-  </nav>
-  <div class="sidebar-bottom">
-    <button class="sidebar-theme" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false">
-      <span class="theme-choice-icon">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.1A8.5 8.5 0 0 1 8.9 3.3 8.8 8.8 0 1 0 20.7 15.1Z"/></svg>
-      </span>
-      <span class="theme-label">Chế độ sáng / tối</span>
-    </button>
-  </div>
-</aside>
-<section class="search-panel" id="search-panel" role="dialog" aria-modal="false" aria-label="Tìm kiếm trong OpenMind" hidden>
-  <label for="site-search">Tìm kiếm trong OpenMind</label>
-  <div class="search-input-wrap">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-    <input id="site-search" type="search" placeholder="Tìm kiến trúc, mô hình, thư viện..." autocomplete="off">
-    <kbd>ESC</kbd>
-  </div>
-  <div class="search-results" id="search-results" aria-live="polite">
-    <p class="search-hint">Nhập từ khóa để tìm trong các không gian của OpenMind.</p>
-  </div>
-</section>
-
-  <main id="main-content" class="presentation-shell">
-    <section class="view slide slide-intro active" id="intro" data-view="intro" aria-labelledby="intro-title" aria-hidden="false">
-      <h1 class="home-project-title" id="intro-title">OPENMIND</h1>
-    </section>
-
-    <section class="view slide slide-overview" id="overview" data-view="overview" aria-labelledby="overview-title" aria-hidden="true" hidden>
-      <div class="wrap slide-inner">
-        <div class="slide-heading reveal">
-          <h2 id="overview-title">Không chỉ là một bộ sưu tập mã nguồn.</h2>
-          <p>OpenMind thu thập, phân loại, chuyển hóa và kiểm thử những thành phần phù hợp với kiến trúc chung.</p>
-        </div>
-        <div class="slide-cards three-cards">
-          <article class="slide-card reveal">
-            <span>RESEARCH</span>
-            <h3>Khảo cứu có nguồn gốc</h3>
-            <p>Ghi nhận tư liệu upstream, nguồn tham khảo, giấy phép và bối cảnh. Mã được lưu để nghiên cứu không tự động trở thành mã runtime.</p>
-          </article>
-          <article class="slide-card reveal">
-            <span>COMPONENTS</span>
-            <h3>Thành phần có hợp đồng</h3>
-            <p>Chọn lọc những phần phù hợp, tổ chức thành component có manifest, API, giới hạn và kiểm thử tương ứng.</p>
-          </article>
-          <article class="slide-card reveal">
-            <span>VALIDATION</span>
-            <h3>Kiểm chứng trước tuyên bố</h3>
-            <p>Phân biệt rõ phần đã triển khai, phần đang thử nghiệm và ý tưởng mới chỉ nằm trong danh mục định hướng.</p>
-          </article>
-        </div>
-        <p class="slide-footnote">Nguyên tắc xuyên suốt: được liệt kê không có nghĩa là đã được xây dựng.</p>
-      </div>
-    </section>
-
-    <section class="view slide slide-architecture" id="architecture" data-view="architecture" aria-labelledby="architecture-title" aria-hidden="true" hidden>
-      <div class="wrap slide-inner">
-        <div class="slide-heading reveal">
-          <h2 id="architecture-title">Tách lớp để mỗi phần làm đúng trách nhiệm.</h2>
-          <p>Các nhóm dưới đây mô tả những miền năng lực chính trong hệ thống, không phải một pipeline cố định cho mọi tác vụ.</p>
-        </div>
-        <div class="architecture-flow reveal">
-          <article><span>INPUT</span><h3>Tiếp nhận</h3><p>Chuẩn hóa văn bản, tài liệu và ý định đầu vào.</p></article>
-          <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></i>
-          <article><span>KNOWLEDGE</span><h3>Tri thức & bộ nhớ</h3><p>Tổ chức dữ liệu, quan hệ và ngữ cảnh.</p></article>
-          <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></i>
-          <article><span>WORKFLOW</span><h3>Điều phối</h3><p>Kết nối component thành chuỗi hoặc đồ thị tác vụ.</p></article>
-          <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></i>
-          <article><span>QUALITY</span><h3>Kiểm định</h3><p>Kiểm tra hợp đồng, phạm vi và điều kiện an toàn.</p></article>
-        </div>
-        <div class="architecture-note reveal">
-          <strong>Ranh giới quan trọng</strong>
-          <p>Registry chỉ quét thư viện hoạt động trong <code>library/</code>. Mã tham khảo trong <code>sources/</code> được giữ để học hỏi và truy xuất nguồn gốc; không tự động import hoặc thực thi.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="view slide slide-library" id="library" data-view="library" aria-labelledby="library-title" aria-hidden="true" hidden>
-      <div class="wrap slide-inner">
-        <div class="slide-heading reveal">
-          <h2 id="library-title">Một repository, những vùng trách nhiệm riêng.</h2>
-          <p>Cấu trúc thư mục giúp phân biệt mã hoạt động, tư liệu nghiên cứu, hợp đồng dữ liệu và tài liệu vận hành.</p>
-        </div>
-        <div class="folder-list reveal">
-          <div><svg class="folder-illustration folder-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h13l5 6h26v34H10z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 27h9v19h-9zM29 24h9v22h-9zM40 30h9v16h-9z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M21 32h3m-3 5h3m8-8h3m-3 5h3m8 1h3" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/></svg><strong>library/</strong><p>Component runtime đã được chuyển hóa.</p></div>
-          <div><svg class="folder-illustration folder-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M17 9h23l9 9v37H17z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 9v10h9M24 29h18M24 36h18M24 43h12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="14" cy="48" r="4" fill="var(--bg-base)" stroke="var(--accent)" stroke-width="2.5"/><path d="M14 43v-5h7" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/></svg><strong>sources/</strong><p>Tư liệu upstream, snapshot và provenance.</p></div>
-          <div><svg class="folder-illustration folder-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="11" width="44" height="42" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 23h44" stroke="currentColor" stroke-width="2.2"/><circle cx="17" cy="17" r="1.5" fill="var(--accent)"/><circle cx="22" cy="17" r="1.5" fill="var(--accent)"/><path d="M19 31h7v7h-7zm13 0h13m-13 7h10M19 43h7v6h-7zm13 3h13" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>CATALOG/</strong><p>Danh mục năng lực, component và khoảng trống.</p></div>
-          <div><svg class="folder-illustration folder-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 18 32 11l14 8v26l-14 8-14-8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m18 18 14 8 14-7M32 26v27M18 45l14-8 14 8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="32" cy="26" r="3.2" fill="var(--bg-base)" stroke="var(--accent)" stroke-width="2.2"/></svg><strong>schemas/</strong><p>Hợp đồng dữ liệu giữa các lớp.</p></div>
-          <div><svg class="folder-illustration folder-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 13h44v31H30l-11 8v-8h-9z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 24h26M19 31h18" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="m42 38 3-4 3 4" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>prompts/</strong><p>Prompt có phiên bản và hợp đồng I/O.</p></div>
-          <div><svg class="folder-illustration folder-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="18" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="38" y="41" width="18" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="38" y="10" width="18" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M26 16.5h12M47 23v18M17 23v12a6 6 0 0 0 6 6h15" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><path d="m34 37 4 4-4 4" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>playbooks/</strong><p>Quy trình tác vụ được mô tả và rà soát.</p></div>
-          <div><svg class="folder-illustration folder-art" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="31" r="8" fill="none" stroke="var(--accent)" stroke-width="2.6"/><circle cx="13" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="51" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="13" cy="49" r="4" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="51" cy="49" r="4" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="m16 17 10 9m12 0 10-9M16 46l10-9m12 0 10 9" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><strong>knowledge/</strong><p>Tri thức được tuyển chọn, có nguồn gốc.</p></div>
-          <div><svg class="folder-illustration folder-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8h25l11 11v37H14z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M39 8v12h11M21 29h22M21 36h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M22 48v-5m8 5V39m8 9V33" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/></svg><strong>docs/ · experiments/</strong><p>Tài liệu, thử nghiệm và benchmark.</p></div>
-        </div>
-        <p class="slide-footnote">SOURCE ≠ RUNTIME · Giữ nguồn gốc không đồng nghĩa trao quyền thực thi.</p>
-      </div>
-    </section>
-
-    <section class="view slide slide-process" id="process" data-view="process" aria-labelledby="process-title" aria-hidden="true" hidden>
-      <div class="wrap slide-inner">
-        <div class="slide-heading reveal">
-          <h2 id="process-title">Phát triển bằng quy trình có thể kiểm tra.</h2>
-          <p>Một thành phần chỉ nên tiến gần runtime khi đã làm rõ nguồn gốc, hợp đồng, giới hạn và bằng chứng kiểm thử.</p>
-        </div>
-        <div class="process-steps reveal">
-          <div><span>DISCOVER</span><h3>Khảo cứu</h3><p>Đọc nguồn, xác định vấn đề cần giải quyết và kiểm tra giấy phép, provenance.</p></div>
-          <div><span>ADAPT</span><h3>Chuyển hóa</h3><p>Thiết kế API và manifest phù hợp; không ghép nối tùy tiện hoặc xóa ranh giới.</p></div>
-          <div><span>VERIFY</span><h3>Kiểm chứng</h3><p>Chạy test, xác thực schema và CI; chỉ cập nhật trạng thái khi có bằng chứng.</p></div>
-        </div>
-        <div class="process-footer reveal">
-          <span class="pill"><span class="pill-dot"></span> Contract first</span>
-          <span class="pill"><span class="pill-dot"></span> Least privilege</span>
-          <span class="pill"><span class="pill-dot"></span> Evidence before claims</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="view slide slide-current" id="current" data-view="current" aria-labelledby="current-title" aria-hidden="true" hidden>
-      <div class="wrap slide-inner current-inner">
-        <div class="current-panel reveal">
-          <p class="eyebrow">PROJECT STATUS · REPOSITORY CATALOG</p>
-          <h2 id="current-title">Đang xây dựng, không phóng đại.</h2>
-          <div class="status-metrics">
-            <div><strong>56</strong><span>component enabled trong catalog</span></div>
-            <div><strong>05</strong><span>agent manifests đã khai báo</span></div>
+    </nav>
+  </header>
+  <div class="menu-overlay" id="menu-overlay" hidden></div>
+  <main id="main-content" class="app-main">
+    <section class="view view-home active" id="home" data-view="home" aria-labelledby="home-title" aria-hidden="false">
+      <div class="home-layout">
+        <div class="home-copy">
+          <p class="eyebrow">NGHIÊN CỨU · KIẾN TẠO · KIỂM CHỨNG</p>
+          <h1 id="home-title">Mở rộng tư duy.<br><em>Kiến tạo AI</em> có cấu trúc.</h1>
+          <p class="home-description">OpenMind là dự án nghiên cứu và phát triển trí tuệ nhân tạo. Chúng tôi tổ chức tri thức, xây dựng thành phần có hợp đồng rõ ràng và kết nối chúng thành những quy trình có thể kiểm tra.</p>
+          <div class="home-actions">
+            <a class="primary-button" href="#functions" data-view-link="functions">Khám phá chức năng<svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-arrow-right"/></svg></a>
+            <a class="secondary-link" href="https://github.com/thandanh83-sys/OpenMind" target="_blank" rel="noopener noreferrer">Mã nguồn OpenMind</a>
           </div>
-          <p>Các số liệu phản ánh danh mục repository, không đồng nghĩa mọi thành phần đang chạy production. OpenMind vẫn còn những phần cần triển khai và kiểm chứng.</p>
-          <div class="current-columns">
-            <div><h3>Nền tảng đã hiện diện</h3><p>Thư viện component có manifest, catalog phát hiện, các nhóm xử lý đầu vào, tri thức, bộ nhớ, workflow và kiểm định.</p></div>
-            <div><h3>Những phần còn tiếp tục</h3><p>Runtime hoàn chỉnh, provider adapter, kết nối đa nền tảng, đồng bộ dữ liệu và các pipeline mở rộng vẫn cần được xây dựng, đánh giá.</p></div>
+          <div class="home-status" aria-label="Thông tin hiện tại của dự án">
+            <div><strong>56</strong><span>component enabled</span></div>
+            <span class="status-divider" aria-hidden="true"></span>
+            <div><strong>05</strong><span>agent manifests</span></div>
           </div>
-          <a class="button button-secondary" href="https://github.com/thandanh83-sys/OpenMind" target="_blank" rel="noopener noreferrer">MỞ REPOSITORY <svg class="external-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
+        <div class="home-art" aria-hidden="true">
+          <div class="art-frame"><svg class="ai-network-art" viewBox="0 0 620 560"><use href="assets/svg-library/shared/sprite.svg#openmind-ai-network"/></svg></div>
+          <p class="art-caption">TRI THỨC · HỆ THỐNG · TRÍ TUỆ</p>
+        </div>
+      </div>
+    </section>
+    <section class="view view-functions" id="functions" data-view="functions" aria-labelledby="functions-title" aria-hidden="true" hidden>
+      <div class="functions-content">
+        <header class="section-intro">
+          <p class="eyebrow">OPENMIND · NĂNG LỰC CỐT LÕI</p>
+          <h1 id="functions-title">Tập trung vào <em>AI</em>.</h1>
+          <p>Những lớp nền tảng đang được xây dựng để nghiên cứu, tổ chức và vận hành các thành phần trí tuệ nhân tạo.</p>
+        </header>
+        <div class="function-grid">
+          <article class="function-card">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-agents"/></svg></span>
+            <h2>Tác tử và điều phối</h2>
+            <p>AgentRegistry, HostAgent và WorkflowGraphEngine hỗ trợ đăng ký, điều phối và quản lý các bước tác vụ theo hợp đồng.</p>
+            <span class="function-tag">AGENT SYSTEMS</span>
+          </article>
+          <article class="function-card">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-prompt"/></svg></span>
+            <h2>Prompt và hợp đồng</h2>
+            <p>Prompt Linter và Agent Contract Builder giúp chuẩn hóa yêu cầu, cấu trúc đầu vào/đầu ra và kiểm tra chất lượng.</p>
+            <span class="function-tag">PROMPT ENGINEERING</span>
+          </article>
+          <article class="function-card">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-knowledge"/></svg></span>
+            <h2>Tri thức và bộ nhớ</h2>
+            <p>LocalTextSearch, KnowledgeGraph và UnifiedMemory tạo nền tảng cho tra cứu cục bộ, quan hệ dữ liệu và bộ nhớ có nguồn gốc.</p>
+            <span class="function-tag">KNOWLEDGE SYSTEMS</span>
+          </article>
+          <article class="function-card">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-model"/></svg></span>
+            <h2>Kết nối mô hình</h2>
+            <p>ModelProviderRouter định tuyến tới adapter do bên gọi cung cấp. Provider API client và model runtime cụ thể chưa được tích hợp.</p>
+            <span class="function-tag">MODEL ADAPTERS</span>
+          </article>
+          <article class="function-card">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-components"/></svg></span>
+            <h2>Thư viện thành phần</h2>
+            <p>Các component được tổ chức trong thư viện hoạt động, có manifest và trạng thái riêng để tránh nhầm lẫn với mã chỉ lưu trữ tham khảo.</p>
+            <span class="function-tag">56 ENABLED COMPONENTS</span>
+          </article>
+          <article class="function-card">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/shared/sprite.svg#icon-validation"/></svg></span>
+            <h2>Kiểm định và an toàn</h2>
+            <p>Schema, validator, policy và audit hỗ trợ kiểm tra hợp đồng, giới hạn quyền hạn và bằng chứng trước khi tích hợp.</p>
+            <span class="function-tag">VALIDATION & GOVERNANCE</span>
+          </article>
+        </div>
+        <aside class="project-boundary">
+          <strong>Trạng thái được nói đúng theo bằng chứng.</strong>
+          <p>OpenMind hiện có nền tảng component và agent manifest; chưa phải một dịch vụ AI production hoàn chỉnh. Các nguồn upstream trong <code>sources/</code> được lưu để nghiên cứu, không tự động trở thành mã runtime.</p>
+          <div class="function-links">
+            <a href="docs/OPENMIND_OVERVIEW.md">Tổng quan kiến trúc</a>
+            <a href="CATALOG/index.json">Danh mục thành phần</a>
+            <a href="docs/OPENMIND_LEARNING_PATH.md">Lộ trình học</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>

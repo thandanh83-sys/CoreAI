@@ -1,0 +1,65 @@
+{
+  "name": "OpenMind SVG Library",
+  "version": 1,
+  "generated_from": {
+    "van_hien": {
+      "repository": "https://github.com/thandanh83-sys/van_hien",
+      "commit": "20773fd140206d99466d43082165cb46a99cd0f6"
+    },
+    "prompt": {
+      "repository": "https://github.com/thandanh83-sys/Prompt",
+      "commit": "b7d73c10b95bd5359ace43fb0f4505da8e114cc5"
+    },
+    "openmind": {
+      "repository": "https://github.com/thandanh83-sys/OpenMind",
+      "commit": "0199988e6520b4371836c6b43f9dff3d4c3f5c0c"
+    }
+  },
+  "shared_sprite": "shared/sprite.svg",
+  "assets": [
+    {
+      "path": "shared/sprite.svg",
+      "project": "shared",
+      "kind": "original-reusable-symbols",
+      "origin": "New SVG sprite authored for OpenMind."
+    },
+    {
+      "path": "van-hien/favicon.svg",
+      "project": "van_hien",
+      "kind": "source-svg",
+      "origin": "assets/favicon.svg",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "license_status": "Giữ provenance; kiểm tra giấy phép trước khi phân phối ngoài."
+    },
+    {
+      "path": "van-hien/source-icons.svg",
+      "project": "van_hien",
+      "kind": "source-inline-icons",
+      "origin": "index.html first navigation icons",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "license_status": "Giữ provenance; kiểm tra giấy phép trước khi phân phối ngoài."
+    },
+    {
+      "path": "prompt/source-icons.svg",
+      "project": "Prompt",
+      "kind": "source-inline-icons",
+      "origin": "index.html menu and theme icons",
+      "source_commit": "b7d73c10b95bd5359ace43fb0f4505da8e114cc5",
+      "license_status": "Giữ provenance; kiểm tra giấy phép trước khi phân phối ngoài."
+    },
+    {
+      "path": "openmind/mark-light.svg",
+      "project": "OpenMind",
+      "kind": "brand-mark",
+      "origin": "assets/illustrations/openmind-logo-light.svg",
+      "source_commit": "0199988e6520b4371836c6b43f9dff3d4c3f5c0c"
+    },
+    {
+      "path": "openmind/mark-dark.svg",
+      "project": "OpenMind",
+      "kind": "brand-mark",
+      "origin": "assets/illustrations/openmind-logo-dark.svg",
+      "source_commit": "0199988e6520b4371836c6b43f9dff3d4c3f5c0c"
+    }
+  ]
+}

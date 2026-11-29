@@ -1,9 +1,0 @@
-.theme-toggle{position:relative;display:grid;place-items:center}
-.theme-toggle .icon-moon{display:none}
-:root[data-theme="dark"] .theme-toggle .icon-sun{display:none}
-:root[data-theme="dark"] .theme-toggle .icon-moon{display:block}
-:root[data-theme="dark"] .slide-card,:root[data-theme="dark"] .architecture-flow article,:root[data-theme="dark"] .architecture-note,:root[data-theme="dark"] .folder-list>div,:root[data-theme="dark"] .process-steps>div,:root[data-theme="dark"] .current-panel,:root[data-theme="dark"] .intro-file-card{background:var(--card-bg-solid);border-color:var(--border-color)}
-:root[data-theme="dark"] .status-metrics>div{background:rgba(103,181,255,.1)}
-:root[data-theme="dark"] .nav-links{background:var(--card-bg-solid)}
-:root[data-theme="dark"] .arch-frame{background:var(--card-bg-solid)}
-@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
