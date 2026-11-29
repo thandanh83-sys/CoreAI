@@ -526,9 +526,10 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Added `library/agent_systems/host_agent/` as an experimental provider-independent system component.
 - Composed the existing `TaskPlaybookPlanner` and `WorkflowGraphEngine`; the new component does not duplicate DAG validation or scheduling.
 - Added exact capability-to-handler matching through a host-injected map. Missing handlers reject the plan before execution.
-- Required a host-injected authorization callback and completed authorization checks for every step before any handler can run. Authorization errors fail closed.
-- Approval-required steps remain blocked unless a separately trusted approval verifier returns exactly `true`; caller-supplied approval flags are not accepted.
-- Added tests for reviewed-plan selection, successful dependency execution, missing handlers, all-step authorization preflight, authorization errors, approval gating and trusted-principal requirements.
+- Required a host-injected authorization callback and an explicit `read`/`write` policy for every planned capability. Missing policies and authorization errors fail closed; all capabilities are authorized before any handler can run.
+- Write capabilities always require a trusted approval verifier, even if a playbook omits its `requiresApproval` flag. Playbook-marked steps also require verification; caller-supplied approval flags are not accepted.
+- The trusted authorization/approval callbacks receive the task input and context so the host can bind decisions to the intended target and payload; the component does not persist those values.
+- Added tests for reviewed-plan selection, successful dependency execution, missing handlers/policies, all-step authorization preflight, authorization errors, playbook approval gating, mandatory approval for write capabilities and trusted-principal requirements.
 - Updated generated component discovery/search catalogs, the agent-systems category and platform implementation documentation.
 
 ### Runtime boundary
@@ -539,5 +540,6 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 ### Validation boundary
 
-- Source files and Node.js test cases were committed. The GitHub Actions workflow triggered by the `main` pushes must be checked separately.
-- No local test execution is claimed in this log entry.
+- Initial CI run [46232742154](https://github.com/thandanh83-sys/CoreAI/actions/runs/46232742154) exposed four fixture failures because the first test fixtures did not declare the newly required capability policies; no production component regression was indicated by those assertions.
+- Updated the test fixtures and added explicit policy/write-approval coverage. GitHub Actions run [46232755204](https://github.com/thandanh83-sys/CoreAI/actions/runs/46232755204) completed successfully: JavaScript suite, agent subsystem package tests, generated catalog verification, platform config/schema validation, configuration bundle validation, Prompt Linter tests and all catalog validators passed.
+- This CI result is for commit `d2ff6013f5b1344d6206bf148fcd63662a217fa2`; later documentation/manifest metadata edits are separate commits and trigger their own CI.
