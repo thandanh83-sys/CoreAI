@@ -232,18 +232,18 @@
       "entrypoint": "index.js",
       "export": "GameContentQAAgent",
       "agent_key": "game-content-qa",
-      "keywords": [
-        "game content QA",
-        "structured validation",
-        "content reviewer",
-        "cross-reference checks"
-      ],
       "capabilities": [
         "validate-game-content",
         "validate-plant-content",
         "validate-zombie-content",
         "validate-level-content",
         "list-game-content-contracts"
+      ],
+      "keywords": [
+        "game content QA",
+        "structured validation",
+        "content reviewer",
+        "cross-reference checks"
       ],
       "tags": [
         "deterministic",
@@ -256,13 +256,13 @@
       ],
       "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
       "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
-      "manifest_path": "library/agent_systems/game_content_qa_agent/component.json",
-      "component_path": "library/agent_systems/game_content_qa_agent",
-      "entrypoint_path": "library/agent_systems/game_content_qa_agent/index.js",
       "source_paths": [
         "sources/Plants-vs.-Zombies/tools/game_ai_studio.py",
         "sources/Plants-vs.-Zombies/tools/tests/test_game_ai_studio.py"
-      ]
+      ],
+      "manifest_path": "library/agent_systems/game_content_qa_agent/component.json",
+      "component_path": "library/agent_systems/game_content_qa_agent",
+      "entrypoint_path": "library/agent_systems/game_content_qa_agent/index.js"
     },
     {
       "schema_version": 1,
