@@ -86,6 +86,10 @@ All new components are manifest-discovered under `library/`; no central agent li
 - `VersionedStateStore` remains the persistence mechanism for explicit durable state; the new conversation context does not persist by itself.
 - Existing `EventBus` remains the in-process pub/sub layer. `RequestResponseBus` adds an optional injected transport boundary for cross-context/request-response messaging.
 
+### System diagnostics (`js/audit.js`)
+
+The source `audit.js` was read and is now preserved at `sources/van_hien/js/audit.js` for reference. It provides useful diagnostic coverage (static-file checks, DataHub/agent registry checks, corpus checks, IndexedDB checks and AI-pipeline smoke tests), but the implementation is tightly coupled to the Văn Đạo application: it imports `APP_DATA`, `STATE`, `DataHub`, `AgentRegistry` and browser-only `DictionaryDB`; it performs `fetch`/DOM operations and writes reports to `console`. It is therefore not copied into active `library/` as a generic health-monitor or autonomous agent. A future reusable diagnostic runner should accept caller-injected checks and return structured results; this source file itself is an application-specific diagnostic suite.
+
 ### Components deliberately not integrated into active CoreAI
 
 - `js/network/dictionary-db.js`: IndexedDB/browser-specific persistence. Preserved only in the source snapshot.
