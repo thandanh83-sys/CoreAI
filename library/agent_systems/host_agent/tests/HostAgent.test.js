@@ -230,7 +230,7 @@ test("does not mask execution results when archive persistence fails", async () 
   });
   const result = await agent.run(
     {intent: "research-topic"},
-    {principal, runId: "host-run-002", taskId: "host-task-002"}
+    {principal, input: {notes: "valid fixture input"}, runId: "host-run-002", taskId: "host-task-002"}
   );
 
   assert.equal(result.status, "completed");
