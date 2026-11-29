@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 48,
-  "enabled_count": 48,
+  "component_count": 49,
+  "enabled_count": 49,
   "components": [
     {
       "schema_version": 1,
@@ -565,6 +565,51 @@
       "manifest_path": "library/validation_and_safety/evidence_tone_validator/component.json",
       "component_path": "library/validation_and_safety/evidence_tone_validator",
       "entrypoint_path": "library/validation_and_safety/evidence_tone_validator/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "experience-archive",
+      "type": "system",
+      "name": "Bounded Experience Archive",
+      "version": "0.1.0",
+      "category": "memory_systems",
+      "description": "Stores bounded, scope-filtered execution metadata, compact step traces, evaluation outcomes and opaque artifact references through VersionedStateStore; rejects raw prompts, inputs, outputs and free-form error text.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "ExperienceArchive",
+      "capabilities": [
+        "archive-execution-metadata",
+        "record-bounded-step-traces",
+        "record-evaluation-outcomes",
+        "query-experiences-by-scope-and-capability",
+        "delete-experience-records-by-scope",
+        "bound-experience-retention"
+      ],
+      "keywords": [
+        "experience memory",
+        "execution trace archive",
+        "task outcomes",
+        "evaluation history",
+        "scope-isolated memory",
+        "bounded retention"
+      ],
+      "tags": [
+        "experimental",
+        "local-json",
+        "scope-filtered",
+        "no-raw-prompts",
+        "no-raw-outputs",
+        "metadata-only",
+        "versioned-state-store"
+      ],
+      "dependencies": [
+        "versioned-state-store",
+        "nodejs-standard-library"
+      ],
+      "status": "EXPERIMENTAL",
+      "manifest_path": "library/memory_systems/experience_archive/component.json",
+      "component_path": "library/memory_systems/experience_archive",
+      "entrypoint_path": "library/memory_systems/experience_archive/index.js"
     },
     {
       "schema_version": 1,
