@@ -57,3 +57,18 @@ Hai chỉ mục ghi đường dẫn upstream, commit/tree SHA, blob SHA và kíc
 - Nguồn chưa tích hợp vẫn được giữ nếu có giá trị nghiên cứu; ghi rõ lý do source-only trong `docs/IMPORT_STATUS.md`.
 
 Xem [Import Status](../docs/IMPORT_STATUS.md), [Third-party Notices](../docs/THIRD_PARTY_NOTICES.md) và các source-review reports trong `docs/`.
+
+
+## Google Search, OSINT and Google Research — metadata references
+
+Five additional upstream sources were inspected on 2026-11-29. Their provenance and pinned commits are recorded in [GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json](research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json), with decisions in [Google OSINT Source Review](../docs/GOOGLE_OSINT_SOURCE_REVIEW.md).
+
+| Upstream | CoreAI handling |
+|---|---|
+| [Awesome-Google-Dorks](https://github.com/Tobee1406/Awesome-Google-Dorks) | AGPL-3.0; metadata reference only, no query payloads copied |
+| [SecOps-Google-Dork-Collection](https://github.com/frknaykc/SecOps-Google-Dork-Collection) | 0BSD; metadata reference only, query count discrepancy noted |
+| [Google-OSINT](https://github.com/Nervi0z/Google-OSINT) | MIT; conceptual reference only, no person-targeting workflow |
+| [google-research](https://github.com/google-research/google-research) | Apache-2.0 source / CC BY 4.0 datasets per README; ~1.16 GiB upstream, project-by-project review required |
+| [safaribooks](https://github.com/lorenzodifuccia/safaribooks) | Not imported: no LICENSE found; unmaintained book-download utility with SSO-cookie workflow |
+
+These are metadata records, not full mirrors, submodules or active runtime components. Google dork/OSINT material is restricted to authorized, privacy-respecting defensive research.
