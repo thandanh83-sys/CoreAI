@@ -922,5 +922,100 @@
     "review_doc": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
     "inventory": "Official repository reference only; no submodule until source licensing is confirmed.",
     "function": "Candidate open-weight coding model for a future Code Agent; checkpoint terms must be reviewed separately."
+  },
+  {
+    "id": "ai-ecosystem-lightagent",
+    "repository": "wanxingai/LightAgent",
+    "branch": "main",
+    "source_path": "sources/ai-ecosystem/orchestration/lightagent/",
+    "license": "Apache-2.0",
+    "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+    "source_commit": "f8083ab03badffe3331bfc0d35e3ac6dab6812c8",
+    "review_doc": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "inventory": "Pinned upstream submodule at f8083ab03badffe3331bfc0d35e3ac6dab6812c8; 391 tree entries, 340 blobs, 5398851 tracked blob bytes; non-truncated tree. No model weights were downloaded.",
+    "function": "Tham khảo lightweight agent harness, tool generation, memory adapter, self-correction và LightSwarm multi-agent patterns."
+  },
+  {
+    "id": "ai-ecosystem-ai-maestro",
+    "repository": "23blocks-OS/ai-maestro",
+    "branch": "main",
+    "source_path": "sources/ai-ecosystem/orchestration/ai-maestro/",
+    "license": "MIT",
+    "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+    "source_commit": "ae38e1a3a99ea9f880ee2594cf37599236f73982",
+    "review_doc": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "inventory": "Pinned upstream submodule at ae38e1a3a99ea9f880ee2594cf37599236f73982; 2912 tree entries, 2515 blobs, 337006397 tracked blob bytes; non-truncated tree. No model weights were downloaded.",
+    "function": "Tham khảo orchestration cấp cao, skills system, agent-to-agent messaging, multi-machine mesh và quản lý agent process."
+  },
+  {
+    "id": "ai-ecosystem-ms-agent",
+    "repository": "modelscope/ms-agent",
+    "branch": "main",
+    "source_path": "sources/ai-ecosystem/orchestration/ms-agent/",
+    "license": "Apache-2.0",
+    "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+    "source_commit": "d23a926182ff3550309d87f1bdf16f1c51e1006c",
+    "review_doc": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "inventory": "Pinned upstream submodule at d23a926182ff3550309d87f1bdf16f1c51e1006c; 2232 tree entries, 1929 blobs, 65443560 tracked blob bytes; non-truncated tree. No model weights were downloaded.",
+    "function": "Tham khảo long-horizon tasks, context/memory decoupling, skill evolution và đa giao diện CLI/TUI/WebUI."
+  },
+  {
+    "id": "ai-ecosystem-interactiveomni",
+    "repository": "OpenSenseNova/InteractiveOmni",
+    "branch": "main",
+    "source_path": "sources/ai-ecosystem/multimodal/interactiveomni/",
+    "license": "MIT",
+    "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+    "source_commit": "b64f49fb21af5aeb818ba03211943ae5c0f78ae3",
+    "review_doc": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "inventory": "Pinned upstream submodule at b64f49fb21af5aeb818ba03211943ae5c0f78ae3; 13 tree entries, 12 blobs, 4412420 tracked blob bytes; non-truncated tree. No model weights were downloaded.",
+    "function": "Tham khảo omni-modal multi-turn audio-visual dialogue, input image/audio/text/video và sinh text/speech streams."
+  },
+  {
+    "id": "ai-ecosystem-openharness",
+    "repository": "HKUDS/OpenHarness",
+    "branch": "main",
+    "source_path": "sources/ai-ecosystem/agent-harness/openharness/",
+    "license": "MIT",
+    "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+    "source_commit": "6007fcc371541e3d37fc617965378b532e194698",
+    "review_doc": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "inventory": "Pinned upstream submodule at 6007fcc371541e3d37fc617965378b532e194698; 582 tree entries, 482 blobs, 12539787 tracked blob bytes; non-truncated tree. No model weights were downloaded.",
+    "function": "Tham khảo tool/skills/hooks, long-term memory, subagent coordination, context compression và permission/approval boundaries."
+  },
+  {
+    "id": "ai-ecosystem-mangaba-ai",
+    "repository": "Mangaba-ai/mangaba_ai",
+    "branch": "unknown",
+    "source_path": "sources/ai-ecosystem/SOURCE_IMPORT.json",
+    "license": "Not verified",
+    "status": "UPSTREAM_URL_RETURNED_404",
+    "review_doc": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "inventory": "User-supplied GitHub repository URL returned 404 at review time; no substitute repository imported.",
+    "function": "Potential reference for ReAct, Knowledge/Memory separation, flows and guardrails; awaiting a valid canonical upstream URL."
+  },
+  {
+    "id": "ai-ecosystem-openomni",
+    "repository": "RainBowLuoCS/OpenOmni",
+    "branch": "main",
+    "source_path": "sources/ai-ecosystem/SOURCE_IMPORT.json",
+    "license": "Not verified: no LICENSE file found at repository root",
+    "status": "METADATA_ONLY_LICENSE_NOT_VERIFIED",
+    "source_commit": "50ae7f5e4829e6ac027d83aeed47f4c3d0ed4742",
+    "review_doc": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "inventory": "Official repository and README reviewed; no source submodule or model weights imported pending license verification.",
+    "function": "Omni-modal image/speech/text research reference for future multimodal interface work."
+  },
+  {
+    "id": "ai-ecosystem-sotana",
+    "repository": "DeepSoftwareAnalytics/SoTaNa",
+    "branch": "main",
+    "source_path": "sources/ai-ecosystem/SOURCE_IMPORT.json",
+    "license": "Not verified: no LICENSE file found at repository root",
+    "status": "METADATA_ONLY_LICENSE_NOT_VERIFIED",
+    "source_commit": "689cbc3c520b365eed1ec3afe26e19a16e47809c",
+    "review_doc": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "inventory": "Official repository identified; no source import pending confirmation of source reuse terms.",
+    "function": "Software-engineering model candidate for constrained Code Agent research."
   }
 ]

@@ -1,5 +1,33 @@
 # AI Development Log
 
+## 2026-11-30 — Mở rộng nguồn orchestration, multimodal và agent harness
+
+### I. Nguồn mới được ghim
+- Thêm LightAgent, AI Maestro, MS-Agent, InteractiveOmni và OpenHarness dưới dạng Git submodule trong `sources/ai-ecosystem/`.
+- Sử dụng URL canonical `wanxingai/LightAgent` sau khi GitHub chuyển hướng từ URL `wxai-space/LightAgent` trong danh sách đầu vào.
+- Mỗi submodule được ghim theo exact commit đã kiểm tra; bật shallow history để giảm dung lượng tải lịch sử.
+- AI Maestro có khoảng 337 MB tracked Git blobs, vì vậy cần khởi tạo riêng khi thật sự cần dùng.
+
+### II. Nguồn được giữ nguyên hoặc chờ xác minh
+- Không tạo bản sao cho LightRAG, CWM và VibeVoice vì các nguồn này đã có submodule trong OpenMind.
+- Mangaba AI chưa được kéo vì URL được cung cấp trả về 404.
+- OpenOmni và SoTaNa được ghi metadata-only vì chưa xác minh được LICENSE ở repository root.
+- InteractiveOmni được chuyển từ danh sách unresolved sang pinned source sau khi xác minh repository và MIT license.
+
+### III. Catalog và provenance
+- Cập nhật `sources/ai-ecosystem/SOURCE_IMPORT.json`, `sources/ai-ecosystem/README.md`, `sources/README.md` và `CATALOG/repositories.json`.
+- Bổ sung source review cho commit, tree inventory, license và mục đích ánh xạ vào OpenMind.
+- Bổ sung nhật ký nguồn tại ngày 2026-11-30.
+- Các nguồn vẫn là research reference; chưa thêm hoặc bật component trong `library/`.
+
+### IV. Hướng tích hợp và phạm vi
+- LightRAG và VibeVoice được giữ làm ứng viên ưu tiên cho các bước adapter/review tiếp theo; chưa coi là runtime đã hoạt động.
+- Mẫu component LightRAG do người dùng cung cấp là phác thảo ánh xạ, chưa được đăng ký như component hoạt động vì chưa có adapter, host contract và kiểm thử.
+- Không thay đổi HTML, CSS, JavaScript presentation hoặc cấu trúc điều hướng của website.
+- Không tải model weights/checkpoints, training datasets, cài dependencies hoặc cấu hình credentials.
+
+---
+
 ## 2026-11-29 — Times New Roman, night theme and interface review
 
 ### I. Typography and writing

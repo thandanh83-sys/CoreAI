@@ -24,7 +24,7 @@ Tên thư mục thường mô tả năng lực đang nghiên cứu; nó không t
 | `open-weight-model-runtime/` | OpenAI gpt-oss | Open-weight inference và tool interface |
 | `speech-generation-interface/` | OpenAI.fm | Speech route, voice catalog và TTS UI |
 | `deepseek/` | DeepSeek repositories | Submodule được pin và inventory nguồn |
-| `ai-ecosystem/` | 18 nguồn AI upstream: orchestration, multimodal, RAG, code, speech và agent harness | 18 submodule pin commit; 1 nguồn metadata-only do license chưa xác minh; 5 mục chỉ giữ tham chiếu. Xem [AI Ecosystem Source Review](../docs/AI_ECOSYSTEM_SOURCE_REVIEW.md) |
+| `ai-ecosystem/` | 23 nguồn AI upstream: orchestration, multimodal, RAG, code, speech và agent harness | 23 submodule pin commit; 3 nguồn metadata-only do license chưa xác minh; 4 mục chỉ giữ tham chiếu. Xem [AI Ecosystem Source Review](../docs/AI_ECOSYSTEM_SOURCE_REVIEW.md) |
 
 ## Nghiên cứu các trường phái AI
 
@@ -32,7 +32,7 @@ Các source reference cho classical machine learning, reinforcement learning, tr
 
 ## Các nhóm submodule
 
-- **AI Ecosystem:** 18 repository upstream được pin trong `ai-ecosystem/`; có thêm 1 repo metadata-only do chưa xác minh license và 5 mục chưa đủ thông tin để mirror. Xem [AI Ecosystem Source Review](../docs/AI_ECOSYSTEM_SOURCE_REVIEW.md) và manifest trong `ai-ecosystem/SOURCE_IMPORT.json`.
+- **AI Ecosystem:** 23 repository upstream được pin trong `ai-ecosystem/`; có thêm 3 repo metadata-only do chưa xác minh license và 4 mục chưa đủ thông tin để mirror. Xem [AI Ecosystem Source Review](../docs/AI_ECOSYSTEM_SOURCE_REVIEW.md) và manifest trong `ai-ecosystem/SOURCE_IMPORT.json`.
 - **DeepSeek:** 8 repository; xem [DeepSeek Source Review](../docs/DEEPSEEK_SOURCE_REVIEW.md) và manifest trong `deepseek/`.
 - **Apple iOS:** Nextcloud, Home Assistant và DuckDuckGo; xem [Apple Platform Source Review](../docs/APPLE_PLATFORM_SOURCE_REVIEW.md).
 - **Android:** ownCloud và Bitwarden là hai nguồn có license đã xác minh trong lần review; xem [Android Platform Source Review](../docs/ANDROID_PLATFORM_SOURCE_REVIEW.md).

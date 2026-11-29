@@ -186,3 +186,33 @@
 	url = https://github.com/langchain-ai/deepagents.git
 	branch = main
 	shallow = true
+
+[submodule "sources/ai-ecosystem/orchestration/lightagent"]
+	path = sources/ai-ecosystem/orchestration/lightagent
+	url = https://github.com/wanxingai/LightAgent.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/orchestration/ai-maestro"]
+	path = sources/ai-ecosystem/orchestration/ai-maestro
+	url = https://github.com/23blocks-OS/ai-maestro.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/orchestration/ms-agent"]
+	path = sources/ai-ecosystem/orchestration/ms-agent
+	url = https://github.com/modelscope/ms-agent.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/multimodal/interactiveomni"]
+	path = sources/ai-ecosystem/multimodal/interactiveomni
+	url = https://github.com/OpenSenseNova/InteractiveOmni.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/agent-harness/openharness"]
+	path = sources/ai-ecosystem/agent-harness/openharness
+	url = https://github.com/HKUDS/OpenHarness.git
+	branch = main
+	shallow = true

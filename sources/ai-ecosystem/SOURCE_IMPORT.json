@@ -6,15 +6,16 @@
   "clone_command": "git clone --recurse-submodules https://github.com/thandanh83-sys/OpenMind.git",
   "update_command": "git submodule update --init --recursive",
   "summary": {
-    "projects_reviewed": 24,
-    "pinned_submodules": 18,
-    "metadata_only": 6,
-    "license_pending": 1,
-    "unresolved_or_reference_only": 5,
+    "projects_reviewed": 30,
+    "pinned_submodules": 23,
+    "metadata_only": 7,
+    "license_pending": 3,
+    "unresolved_or_reference_only": 4,
     "model_weights_downloaded": false,
     "datasets_downloaded": false,
     "dependencies_installed": false,
-    "runtime_components_created": 0
+    "runtime_components_created": 0,
+    "ai_maestro_tracked_blob_bytes": 337006397
   },
   "repositories": [
     {
@@ -314,6 +315,119 @@
       "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
       "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
       "mapping": "Tham khảo lightweight agent harness, custom tools, instruction và middleware patterns."
+    },
+    {
+      "id": "lightagent",
+      "project": "LightAgent",
+      "repository": "wanxingai/LightAgent",
+      "source_path": "sources/ai-ecosystem/orchestration/lightagent",
+      "submodule_path": "sources/ai-ecosystem/orchestration/lightagent",
+      "url": "https://github.com/wanxingai/LightAgent.git",
+      "branch": "main",
+      "source_commit": "f8083ab03badffe3331bfc0d35e3ac6dab6812c8",
+      "source_tree_sha": "2aae5873b4516111d666f40e1666a8e091ae7a41",
+      "source_license": "Apache-2.0",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 391,
+        "blobs": 340,
+        "tracked_blob_bytes": 5398851,
+        "truncated": false
+      },
+      "mapping": "Tham khảo lightweight agent harness, tool generation, memory adapter, self-correction và LightSwarm multi-agent patterns.",
+      "scope_note": "The user-supplied URL wxai-space/LightAgent resolves to the canonical GitHub repository wanxingai/LightAgent."
+    },
+    {
+      "id": "ai-maestro",
+      "project": "AI Maestro",
+      "repository": "23blocks-OS/ai-maestro",
+      "source_path": "sources/ai-ecosystem/orchestration/ai-maestro",
+      "submodule_path": "sources/ai-ecosystem/orchestration/ai-maestro",
+      "url": "https://github.com/23blocks-OS/ai-maestro.git",
+      "branch": "main",
+      "source_commit": "ae38e1a3a99ea9f880ee2594cf37599236f73982",
+      "source_tree_sha": "242a329e3c202b460340c16e4d48f9cacd44c16c",
+      "source_license": "MIT",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 2912,
+        "blobs": 2515,
+        "tracked_blob_bytes": 337006397,
+        "truncated": false
+      },
+      "mapping": "Tham khảo orchestration cấp cao, skills system, agent-to-agent messaging, multi-machine mesh và quản lý agent process.",
+      "scope_note": "Large upstream tree: 337,006,397 tracked blob bytes (~337 MB decimal). Initialize selectively."
+    },
+    {
+      "id": "ms-agent",
+      "project": "MS-Agent (ModelScope)",
+      "repository": "modelscope/ms-agent",
+      "source_path": "sources/ai-ecosystem/orchestration/ms-agent",
+      "submodule_path": "sources/ai-ecosystem/orchestration/ms-agent",
+      "url": "https://github.com/modelscope/ms-agent.git",
+      "branch": "main",
+      "source_commit": "d23a926182ff3550309d87f1bdf16f1c51e1006c",
+      "source_tree_sha": "2231b2d57960c2d456e0a0bcc9a6f4d9771f3b94",
+      "source_license": "Apache-2.0",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 2232,
+        "blobs": 1929,
+        "tracked_blob_bytes": 65443560,
+        "truncated": false
+      },
+      "mapping": "Tham khảo long-horizon tasks, context/memory decoupling, skill evolution và đa giao diện CLI/TUI/WebUI."
+    },
+    {
+      "id": "interactiveomni",
+      "project": "InteractiveOmni (SenseTime)",
+      "repository": "OpenSenseNova/InteractiveOmni",
+      "source_path": "sources/ai-ecosystem/multimodal/interactiveomni",
+      "submodule_path": "sources/ai-ecosystem/multimodal/interactiveomni",
+      "url": "https://github.com/OpenSenseNova/InteractiveOmni.git",
+      "branch": "main",
+      "source_commit": "b64f49fb21af5aeb818ba03211943ae5c0f78ae3",
+      "source_tree_sha": "19a135336cc09e428f5791f8100d03c812f509ba",
+      "source_license": "MIT",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 13,
+        "blobs": 12,
+        "tracked_blob_bytes": 4412420,
+        "truncated": false
+      },
+      "mapping": "Tham khảo omni-modal multi-turn audio-visual dialogue, input image/audio/text/video và sinh text/speech streams.",
+      "scope_note": "Model artifact terms must be checked independently."
+    },
+    {
+      "id": "openharness",
+      "project": "OpenHarness",
+      "repository": "HKUDS/OpenHarness",
+      "source_path": "sources/ai-ecosystem/agent-harness/openharness",
+      "submodule_path": "sources/ai-ecosystem/agent-harness/openharness",
+      "url": "https://github.com/HKUDS/OpenHarness.git",
+      "branch": "main",
+      "source_commit": "6007fcc371541e3d37fc617965378b532e194698",
+      "source_tree_sha": "f1b75fbc8463b2184e2396eec7fdb95d928e56d1",
+      "source_license": "MIT",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 582,
+        "blobs": 482,
+        "tracked_blob_bytes": 12539787,
+        "truncated": false
+      },
+      "mapping": "Tham khảo tool/skills/hooks, long-term memory, subagent coordination, context compression và permission/approval boundaries."
     }
   ],
   "reference_only": [
@@ -330,20 +444,11 @@
     {
       "id": "mangaba-ai",
       "name": "Mangaba AI",
-      "repository": null,
-      "url": null,
-      "status": "UNVERIFIED_NO_CANONICAL_PUBLIC_REPOSITORY",
-      "reason": "Chưa xác định được repository chính thức khớp với framework được mô tả; không dùng các repo có tên gần giống.",
+      "repository": "Mangaba-ai/mangaba_ai",
+      "url": "https://github.com/Mangaba-ai/mangaba_ai",
+      "status": "UPSTREAM_URL_RETURNED_404",
+      "reason": "The user-supplied repository URL returned GitHub 404 during verification on 2026-11-30. No similarly named repository was substituted.",
       "mapping": "Knowledge/memory separation và guardrails; chờ URL upstream chính thức."
-    },
-    {
-      "id": "interactiveomni",
-      "name": "InteractiveOmni (SenseTime)",
-      "repository": null,
-      "url": null,
-      "status": "UNVERIFIED_NO_CANONICAL_PUBLIC_REPOSITORY",
-      "reason": "Chưa tìm được repository/model card chính thức xác nhận đúng dự án và quyền sử dụng.",
-      "mapping": "Omni-modal normalization; chờ URL upstream chính thức."
     },
     {
       "id": "quivr",
@@ -371,6 +476,26 @@
       "status": "MODEL_ARTICLE_REFERENCE_ONLY",
       "reason": "Hugging Face announcement mô tả model 0.5B và Apache-2.0; chưa xác định được repository code upstream chính thức riêng để submodule.",
       "mapping": "Lightweight ASR candidate; checkpoint không tải và chưa tạo adapter."
+    },
+    {
+      "id": "openomni",
+      "name": "OpenOmni",
+      "repository": "RainBowLuoCS/OpenOmni",
+      "url": "https://github.com/RainBowLuoCS/OpenOmni",
+      "status": "METADATA_ONLY_LICENSE_NOT_VERIFIED",
+      "reason": "The official repository and README were found, but no LICENSE file was present at the checked default-branch root. No submodule was created until code/model terms can be verified.",
+      "mapping": "Candidate omni-modal image/speech/text research reference; not an enabled multimodal normalizer.",
+      "source_commit": "50ae7f5e4829e6ac027d83aeed47f4c3d0ed4742"
+    },
+    {
+      "id": "sotana",
+      "name": "SoTaNa",
+      "repository": "DeepSoftwareAnalytics/SoTaNa",
+      "url": "https://github.com/DeepSoftwareAnalytics/SoTaNa",
+      "status": "METADATA_ONLY_LICENSE_NOT_VERIFIED",
+      "reason": "The upstream repository exists, but no LICENSE file was found at the checked repository root. Keep metadata only until source reuse terms are verified.",
+      "mapping": "Candidate software-engineering model reference; no local Code Agent or checkpoint installed.",
+      "source_commit": "689cbc3c520b365eed1ec3afe26e19a16e47809c"
     }
   ]
 }

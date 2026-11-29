@@ -79,3 +79,46 @@ The mapping is research direction, not implementation status:
 - It does not validate upstream security for production use.
 
 A source may move from sources/ into library/ only after code review, a component manifest, explicit input/output contract, license review, tests, security boundary review and provenance mapping are in place.
+
+
+## 2026-11-30 — Additional orchestration, multimodal and harness sources
+
+### Newly pinned repositories
+
+| Source | Canonical repository | License | Upstream inventory | OpenMind mapping |
+|---|---|---|---|---|
+| LightAgent | [wanxingai/LightAgent](https://github.com/wanxingai/LightAgent) | Apache-2.0 | 391 entries; 5.40 MB tracked blobs | Lightweight harness, API-derived tools, self-correction and LightSwarm patterns |
+| AI Maestro | [23blocks-OS/ai-maestro](https://github.com/23blocks-OS/ai-maestro) | MIT | 2,912 entries; 337.01 MB tracked blobs | High-level agent/process orchestration, skills, messaging and multi-machine mesh |
+| MS-Agent | [modelscope/ms-agent](https://github.com/modelscope/ms-agent) | Apache-2.0 | 2,232 entries; 65.44 MB tracked blobs | Long-horizon tasks, context/memory separation, skill evolution and CLI/TUI/WebUI |
+| InteractiveOmni | [OpenSenseNova/InteractiveOmni](https://github.com/OpenSenseNova/InteractiveOmni) | MIT | 13 entries; 4.41 MB tracked blobs | Multi-turn audio-visual omni-modal dialogue and text/speech streams |
+| OpenHarness | [HKUDS/OpenHarness](https://github.com/HKUDS/OpenHarness) | MIT | 582 entries; 12.54 MB tracked blobs | Skills, tools, hooks, subagents, context compression and permission/approval design |
+
+The LightAgent URL supplied as `wxai-space/LightAgent` resolves to the canonical `wanxingai/LightAgent` repository. Each newly pinned source is set to its exact default-branch commit resolved during this review, with shallow history enabled.
+
+### Existing sources reused rather than duplicated
+
+The supplied clone commands also included LightRAG, Code World Model (CWM) and VibeVoice. These were already pinned in the previous AI Ecosystem import, so no duplicate copy or second submodule was created:
+
+- LightRAG: `sources/ai-ecosystem/retrieval/lightrag`
+- CWM: `sources/ai-ecosystem/coding/cwm`
+- VibeVoice: `sources/ai-ecosystem/speech/vibevoice`
+
+### Sources retained as metadata-only
+
+| Source | Result | Decision |
+|---|---|---|
+| Mangaba AI | `https://github.com/Mangaba-ai/mangaba_ai` returned HTTP 404 | No submodule; waiting for a valid canonical upstream URL |
+| OpenOmni | [RainBowLuoCS/OpenOmni](https://github.com/RainBowLuoCS/OpenOmni) exists, but no LICENSE file was found at the checked repository root | Metadata only pending source and model licensing review |
+| SoTaNa | [DeepSoftwareAnalytics/SoTaNa](https://github.com/DeepSoftwareAnalytics/SoTaNa) exists, but no LICENSE file was found at the checked repository root | Metadata only pending source licensing review |
+
+InteractiveOmni was previously unresolved and has now moved into the pinned set because its official repository and MIT license were verified.
+
+### Import boundary and integration decision
+
+- The five additions increase the pinned AI Ecosystem collection from 18 to 23 submodules.
+- AI Maestro has approximately 337 MB of tracked Git content. It is configured as a shallow submodule and should be initialized selectively rather than downloaded with every source.
+- No model checkpoints, weights, training datasets, runtime dependencies or credentials were downloaded or installed.
+- No component was enabled in `library/`. A source reference is not a runtime component.
+- The supplied LightRAG component sample is an integration sketch only. Its sample runtime entrypoint does not itself provide an OpenMind adapter, host contract or tested implementation.
+- LightRAG and VibeVoice remain priority candidates for future component adaptation after API, dependency, evidence/citation, streaming and security reviews.
+- The existing website presentation files were not changed.
