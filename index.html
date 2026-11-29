@@ -42,14 +42,14 @@
 
   <header id="app-header">
   <nav class="navbar" aria-label="Điều hướng chính">
-    <a class="nav-brand" href="#intro" aria-label="CoreAI — về trang chủ"><img src="assets/illustrations/coreai-logo.jpg" alt="" width="42" height="42"><span>COREAI</span></a>
+    <a class="nav-brand" href="#intro" data-view-link="intro" aria-label="CoreAI — về trang chủ"><img src="assets/illustrations/coreai-logo.jpg" alt="" width="42" height="42"><span>COREAI</span></a>
     <div class="nav-links slide-nav" id="navMenu" role="menubar">
-      <a class="nav-btn active" href="#intro" role="menuitem" aria-current="location">Trang chủ</a>
-      <a class="nav-btn" href="#overview" role="menuitem">Tổng quan</a>
-      <a class="nav-btn" href="#architecture" role="menuitem">Kiến trúc</a>
-      <a class="nav-btn" href="#library" role="menuitem">Mã nguồn</a>
-      <a class="nav-btn" href="#process" role="menuitem">Phát triển</a>
-      <a class="nav-btn" href="#current" role="menuitem">Hiện tại</a>
+      <a class="nav-btn active" href="#intro" data-view-link="intro" role="menuitem" aria-current="page">Trang chủ</a>
+      <a class="nav-btn" href="#overview" data-view-link="overview" role="menuitem">Tổng quan</a>
+      <a class="nav-btn" href="#architecture" data-view-link="architecture" role="menuitem">Kiến trúc</a>
+      <a class="nav-btn" href="#library" data-view-link="library" role="menuitem">Mã nguồn</a>
+      <a class="nav-btn" href="#process" data-view-link="process" role="menuitem">Phát triển</a>
+      <a class="nav-btn" href="#current" data-view-link="current" role="menuitem">Hiện tại</a>
     </div>
     <div class="nav-actions">
       <button class="theme-toggle nav-icon-btn" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Bật chế độ tối">
@@ -64,12 +64,12 @@
 </header>
 
   <main id="main-content" class="presentation-shell">
-    <section class="slide slide-intro" id="intro" data-slide aria-labelledby="intro-title">
+    <section class="view slide slide-intro active" id="intro" data-view="intro" aria-labelledby="intro-title" aria-hidden="false">
       <div class="wrap slide-inner intro-slide-grid">
         <div class="slide-copy reveal">
           <h1 id="intro-title">Một nền móng<br><em>cho trí tuệ có cấu trúc.</em></h1>
           <p class="slide-lead">CoreAI là kho nghiên cứu và thư viện thành phần AI độc lập. Dự án chọn cách đi từng bước: hiểu rõ thành phần, xác định ranh giới và kiểm chứng trước khi mở rộng.</p>
-          <a class="slide-next" href="#overview">BẮT ĐẦU <span aria-hidden="true">↓</span></a>
+          <a class="slide-next" href="#overview" data-view-link="overview">BẮT ĐẦU <span aria-hidden="true">→</span></a>
         </div>
         <div class="intro-art intro-side-layout reveal">
           <div class="arch-frame"><img class="intro-logo-image" src="assets/illustrations/coreai-logo.jpg" alt="Biểu tượng CoreAI" width="420" height="336"></div>
@@ -94,7 +94,7 @@
       </div>
     </section>
 
-    <section class="slide slide-overview" id="overview" data-slide aria-labelledby="overview-title">
+    <section class="view slide slide-overview" id="overview" data-view="overview" aria-labelledby="overview-title" aria-hidden="true" hidden>
       <div class="wrap slide-inner">
         <div class="slide-heading reveal">
           <h2 id="overview-title">Không chỉ là một bộ sưu tập mã nguồn.</h2>
@@ -121,7 +121,7 @@
       </div>
     </section>
 
-    <section class="slide slide-architecture" id="architecture" data-slide aria-labelledby="architecture-title">
+    <section class="view slide slide-architecture" id="architecture" data-view="architecture" aria-labelledby="architecture-title" aria-hidden="true" hidden>
       <div class="wrap slide-inner">
         <div class="slide-heading reveal">
           <h2 id="architecture-title">Tách lớp để mỗi phần làm đúng trách nhiệm.</h2>
@@ -143,7 +143,7 @@
       </div>
     </section>
 
-    <section class="slide slide-library" id="library" data-slide aria-labelledby="library-title">
+    <section class="view slide slide-library" id="library" data-view="library" aria-labelledby="library-title" aria-hidden="true" hidden>
       <div class="wrap slide-inner">
         <div class="slide-heading reveal">
           <h2 id="library-title">Một repository, những vùng trách nhiệm riêng.</h2>
@@ -163,7 +163,7 @@
       </div>
     </section>
 
-    <section class="slide slide-process" id="process" data-slide aria-labelledby="process-title">
+    <section class="view slide slide-process" id="process" data-view="process" aria-labelledby="process-title" aria-hidden="true" hidden>
       <div class="wrap slide-inner">
         <div class="slide-heading reveal">
           <h2 id="process-title">Phát triển bằng quy trình có thể kiểm tra.</h2>
@@ -182,7 +182,7 @@
       </div>
     </section>
 
-    <section class="slide slide-current" id="current" data-slide aria-labelledby="current-title">
+    <section class="view slide slide-current" id="current" data-view="current" aria-labelledby="current-title" aria-hidden="true" hidden>
       <div class="wrap slide-inner current-inner">
         <div class="current-panel reveal">
           <p class="eyebrow">PROJECT STATUS · REPOSITORY CATALOG</p>
