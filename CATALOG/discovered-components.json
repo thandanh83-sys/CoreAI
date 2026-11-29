@@ -894,12 +894,12 @@
         "nodejs-standard-library"
       ],
       "status": "EXPERIMENTAL",
-      "manifest_path": "library/agent_systems/host_agent/component.json",
-      "component_path": "library/agent_systems/host_agent",
-      "entrypoint_path": "library/agent_systems/host_agent/index.js",
       "optional_dependencies": [
         "experience-archive"
-      ]
+      ],
+      "manifest_path": "library/agent_systems/host_agent/component.json",
+      "component_path": "library/agent_systems/host_agent",
+      "entrypoint_path": "library/agent_systems/host_agent/index.js"
     },
     {
       "schema_version": 1,
