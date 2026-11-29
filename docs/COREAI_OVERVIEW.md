@@ -20,7 +20,7 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
 
-Số liệu là snapshot của commit `f448c5609110e87b2b75ef9a3c074a2b8e8eefed`, có thể thay đổi khi thêm component.
+Số liệu là snapshot của commit `00767150b3d143257505fd2232056c5105eec77e`, có thể thay đổi khi thêm component.
 
 ## 3. Source archive
 
