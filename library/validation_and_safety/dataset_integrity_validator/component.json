@@ -7,5 +7,5 @@
  "tags":["read-only","deterministic","no-file-writes","no-network"],
  "dependencies":["nodejs-standard-library"],
  "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
- "source_paths":["sources/van_hien/tools/validate_data.py","sources/van_hien/js/network/data-hub.js"]
+ "source_paths":["sources/vietnamese-knowledge-and-retrieval/tools/validate_data.py","sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"]
 }
