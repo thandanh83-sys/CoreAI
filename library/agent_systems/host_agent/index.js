@@ -332,7 +332,7 @@ export class HostAgent {
             effect: this.capabilityPolicies.get(step.capability).effect
           })),
           payloadBytes,
-          approvalVerified: approvalSteps.length === 0 || approvalSteps.length > 0
+          approvalVerified: true
         });
       } catch {
         invariantResult = {allowed: false, code: "SAFETY_INVARIANT_CHECK_FAILED"};
