@@ -787,3 +787,10 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 - Tree-index part counts, offsets, source commit/tree identities and JSON parsing are checked during generation.
 - GitHub CI must be checked after this commit is pushed. No local Xcode build or iOS simulator test is claimed.
+
+### CI follow-up — coexistence of independent submodule groups
+
+- The first CI run for the Apple-platform import failed only in `Validate pinned DeepSeek source submodules`; the other six jobs passed.
+- Root cause: the existing validator incorrectly required the entire root `.gitmodules` file to contain exactly eight entries, rather than requiring exactly eight entries in the DeepSeek namespace. The repository now legitimately has additional independently pinned Apple-platform submodules.
+- Updated `scripts/validate-deepseek-submodules.py` to count and validate only `sources/deepseek/*` entries. Its DeepSeek manifest, URL, branch, pinned commit, gitlink and model-weight checks remain unchanged.
+- This is a validation-scope correction, not a relaxation of DeepSeek pin integrity. CI must be rerun against the follow-up commit.

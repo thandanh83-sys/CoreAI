@@ -64,8 +64,13 @@ def main() -> int:
     names = [item.get("repository") for item in repositories if isinstance(item, dict)]
     if set(names) != EXPECTED_REPOSITORIES or len(set(names)) != 8:
         fail("repository inventory differs from the eight approved DeepSeek repositories")
-    if len(modules) != 8:
-        fail("root .gitmodules must contain exactly eight submodules")
+    deepseek_modules = {
+        name: module
+        for name, module in modules.items()
+        if name.startswith("sources/deepseek/")
+    }
+    if len(deepseek_modules) != 8:
+        fail("root .gitmodules must contain exactly eight DeepSeek submodules")
 
     try:
         listing = subprocess.run(
