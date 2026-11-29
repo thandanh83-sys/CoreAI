@@ -1,11 +1,17 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Metric State Assessment Engine
 
-A deterministic classifier for caller-supplied state. It turns configured numeric measurements into a bounded aggregate score and categorical label.
+<p align="center"><em>Chuyển các numeric metric thành điểm tổng hợp và nhãn phân loại.</em></p>
 
-It supports metric weights, higher-is-better and lower-is-better directions, and configurable score bands. The result includes the aggregate, selected label and normalized per-metric values.
+Engine xác định phân loại state do caller cung cấp. Hỗ trợ trọng số metric, hướng higher-is-better/lower-is-better và score band cấu hình.
 
-The engine rejects missing or non-finite values, invalid ranges, negative weights and duplicate band thresholds. It does not call a model, access a database or perform network I/O.
+Kết quả gồm aggregate score, label được chọn và giá trị từng metric sau chuẩn hóa.
 
-`NeedsDrivenUtilityAgent.assessState()` exposes the optional capability; `LocalAgentRuntime.snapshot()` includes an assessment when `stateAssessment` is configured.
+Engine từ chối giá trị thiếu/không hữu hạn, range không hợp lệ, trọng số âm và band threshold trùng. Nó không gọi model, truy cập database hay thực hiện network I/O.
 
-The source adaptation is documented in the [Dungeon repository](https://github.com/thandanh83-sys/Dungeon), commit `1beb94974b45d628707259a0e5c1901765f3d729`. Godot state classes and UI are not imported.
+`NeedsDrivenUtilityAgent.assessState()` cung cấp capability tùy chọn; `LocalAgentRuntime.snapshot()` có thể kèm assessment khi cấu hình `stateAssessment`.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

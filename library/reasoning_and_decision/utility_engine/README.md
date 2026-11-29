@@ -1,14 +1,18 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Utility Decision Engine
 
-Deterministic local decision primitives adapted from the Utility AI foundation in `Dungeon/pet/`.
+<p align="center"><em>Chấm điểm và xếp hạng hành động cục bộ bằng rule có thể kiểm tra.</em></p>
 
-## Capabilities
+## Khả năng
 
-- Scores configured goals using threshold and utility weights.
-- Ranks candidate actions with stable tie-breaking.
-- Applies time-based metric decay and bounded state changes.
-- Applies configured numeric action effects.
-- Caps elapsed offline time.
+- Chấm điểm mục tiêu đã cấu hình bằng threshold và utility weight.
+- Xếp hạng action với tie-breaking ổn định.
+- Áp dụng time-based metric decay và state change có giới hạn.
+- Áp dụng numeric effect đã cấu hình.
+- Giới hạn elapsed offline time.
+
+Ví dụ:
 
 ```js
 import { chooseAction } from "./index.js";
@@ -22,4 +26,8 @@ const decision = chooseAction(
 );
 ```
 
-The engine scores only caller-supplied state and goals. It does not invent objectives, execute actions, use a model provider or access a network.
+Engine chỉ chấm state và goal do caller cung cấp. Nó không tự nghĩ ra objective, không thực thi action, không dùng model provider và không truy cập network.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

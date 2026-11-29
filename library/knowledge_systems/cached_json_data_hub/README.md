@@ -1,9 +1,15 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Cached JSON Data Hub
 
-A provider-independent, read-only local data gateway adapted from the DataHub pattern in Plants-vs.-Zombies.
+<p align="center"><em>Cổng dữ liệu JSON cục bộ, chỉ đọc, có cache và change detection.</em></p>
 
-It reads JSON object collections from configured directories, uses each filename stem as the record ID, detects changes through per-file name/size/mtime signatures, and returns defensive copies. Absolute paths and paths escaping the configured root are rejected.
+Hub đọc collection JSON từ thư mục được cấu hình; tên file là record ID. Nó phát hiện thay đổi bằng signature tên/kích thước/mtime cho từng file và trả defensive copy. Absolute path hoặc path thoát khỏi root bị từ chối.
 
-The hub does not write source data, fetch remote records or execute loaded content.
+Hub không ghi source data, không fetch record từ xa và không thực thi nội dung được load.
 
-It complements JsonContentRegistry: this hub treats filenames as IDs, while the registry indexes records that carry their own stable `id`.
+Khác với JsonContentRegistry: **Hub dùng filename làm ID**, còn Registry index record mang stable `id` bên trong.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

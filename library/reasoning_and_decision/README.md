@@ -1,11 +1,17 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Reasoning & Decision
 
-This category contains explicit decision primitives: evaluating conditions, scoring configured goals and classifying bounded metrics.
+<p align="center"><em>Primitive quyết định tường minh trên dữ liệu và luật do caller cung cấp.</em></p>
 
-## Current components
+## Thành phần
 
-- `objective-evaluator` — evaluates declarative objectives and reports progress and unresolved conditions.
-- `state-assessment-engine` — derives categorical assessments from configured numeric metrics.
-- `utility-engine` — scores and ranks configured goals, applies bounded metric dynamics and computes elapsed-time limits.
+- `objective-evaluator` — đánh giá objective khai báo và báo tiến độ/điều kiện chưa đạt.
+- `state-assessment-engine` — phân loại state theo numeric metric đã cấu hình.
+- `utility-engine` — chấm điểm, xếp hạng mục tiêu, áp dụng state dynamics có giới hạn và tính elapsed-time cap.
 
-These components reason over supplied structures and rules. They do not invent goals, call a model or claim general-purpose autonomous reasoning.
+Các component suy luận trên cấu trúc và luật được cung cấp. Chúng không tự nghĩ ra mục tiêu, không gọi model và không phải hệ autonomous reasoning đa dụng.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

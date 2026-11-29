@@ -1,13 +1,19 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Validation & Safety
 
-This category checks whether data and actions satisfy declared contracts. It does not certify that every claim is true or that a host system is secure.
+<p align="center"><em>Kiểm tra contract, evidence và ranh giới dữ liệu trước khi tích hợp.</em></p>
 
-## Current components
+## Thành phần
 
-- `dataset-integrity-validator` — checks index/detail consistency, missing fields, duplicate IDs and unresolved references.
-- `evidence-tone-validator` — checks literal quote presence and configured tone phrases; not a general hallucination detector.
-- `few-shot-alignment-validator` — checks whether labeled few-shot extractions can be grounded in their own source text.
-- `platform-request-validator` — validates the shared request envelope and binds its actor to an externally authenticated principal.
-- `source-span-aligner` — aligns extracted phrases to source text and returns bounded half-open character/token intervals.
+- `dataset-integrity-validator` — kiểm tra consistency giữa index/detail, field thiếu, ID trùng và reference chưa giải quyết.
+- `evidence-tone-validator` — kiểm tra literal quote và tone phrase được cấu hình; không phải hallucination detector tổng quát.
+- `few-shot-alignment-validator` — kiểm tra extraction mẫu có thể grounding trong source text.
+- `platform-request-validator` — validate request envelope và gắn actor với principal đã xác thực bên ngoài.
+- `source-span-aligner` — căn cụm trích xuất với source text và trả interval nửa mở có giới hạn.
 
-Validation results should preserve evidence and explain failures. A passed structural check is not proof of factual correctness.
+Kết quả validation cần giữ evidence và giải thích lỗi. Structural check thành công **không chứng minh sự thật** của mọi claim.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

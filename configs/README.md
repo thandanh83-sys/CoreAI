@@ -1,37 +1,40 @@
-# Configuration Atlas
-### Bản đồ cấu hình cho một hệ thống biết giới hạn của chính mình.
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
 
-`configs/` lưu các profile tham chiếu của CoreAI. Những file `.example.ini` là mẫu có giá trị mặc định để đọc, review và validate; chúng **không được runtime hiện tại tự động nạp**.
+# Bản đồ cấu hình
+
+<p align="center"><em>Cấu hình ghi lại ý định; runtime và policy mới quyết định điều gì được phép chạy.</em></p>
+
+`configs/` lưu các profile tham chiếu của **OpenMind**. Những tệp `.example.ini` dùng để đọc, review và validate; **runtime hiện tại không tự động nạp toàn bộ profile này**.
 
 ## Các lớp cấu hình
 
-| Profile | Vai trò | Trạng thái mặc định |
+| Profile | Nội dung | Ranh giới hiện tại |
 |---|---|---|
-| [Platform](platform/ai-platform.example.ini) | Môi trường, giới hạn thực thi, schema và governance | Development; autonomy tắt |
-| [Providers](platform/providers.example.ini) | Adapter/model do host inject | Chưa đăng ký provider |
-| [Storage](platform/storage.example.ini) | Local state, content registry, backup và storage mở rộng | Local-only |
-| [Agent runtime](platform/agent-runtime.example.ini) | Registry, orchestration và memory | Chỉ manifest đã bật |
-| [Retrieval](platform/retrieval.example.ini) | Lexical search, graph và RAG boundary | Local lexical/graph |
-| [Tool policy](platform/tool-policy.example.ini) | Shell, network và external write | Tắt |
-| [Security](platform/security.example.ini) | Identity, authorization, network và privacy | Default deny |
-| [Observability](platform/observability.example.ini) | Log, metrics, trace và redaction | Exporter tắt |
-| [Network profile](proxy/vietnam-protection-suite.conf) | Domain block, DNS và routing | Profile riêng, cần kiểm tra client |
+| [Platform](platform/ai-platform.example.ini) | Môi trường, execution boundary, schema và governance | Development; autonomy tắt |
+| [Providers](platform/providers.example.ini) | Model/provider adapter do host inject | Chưa đăng ký provider thật |
+| [Storage](platform/storage.example.ini) | Local state, registry, backup và lưu trữ mở rộng | Local-first |
+| [Agent runtime](platform/agent-runtime.example.ini) | Registry, orchestration và memory | Manifest đã bật |
+| [Retrieval](platform/retrieval.example.ini) | Lexical search, graph và RAG boundary | Lexical/graph cục bộ |
+| [Tool policy](platform/tool-policy.example.ini) | Shell, network và external write | Mặc định tắt |
+| [Security](platform/security.example.ini) | Identity, authorization, network và privacy | Default-deny |
+| [Observability](platform/observability.example.ini) | Log, metric, trace và redaction | Exporter tắt |
+| [Network profile](proxy/vietnam-protection-suite.conf) | Domain, DNS và routing policy | Profile riêng, cần review |
 
-## Quy trình sử dụng
+## Cách đọc và sử dụng
 
-1. Sao chép profile mẫu sang cấu hình riêng của môi trường; không sửa mẫu để chứa bí mật.
-2. Chỉ khai báo tên biến môi trường trong file cấu hình. Credentials phải do secret manager của host quản lý.
+1. Sao chép profile mẫu sang cấu hình riêng của môi trường; **không ghi bí mật vào file mẫu**.
+2. Chỉ lưu tên biến môi trường, không lưu giá trị credential.
 3. Chỉ bật provider khi adapter, transport/auth contract, version pinning và test đã tồn tại.
-4. Chỉ bật remote storage, embedding, vector search, network tool hoặc telemetry sau khi thành phần tương ứng được triển khai và review.
-5. Kết hợp profile security với kiểm soát thực tế ở host; một file INI không thay thế authentication, authorization, sandbox hay approval service.
+4. Không bật remote storage, vector search, network tools hay telemetry nếu thành phần tương ứng chưa được triển khai và review.
+5. Dùng kiểm soát ở host cho authentication, authorization, sandbox và approval; INI chỉ mô tả cấu hình.
 
-## Ranh giới đã xác minh
+## Những gì đã được xác định
 
-- Runtime hiện tại là thư viện Node.js/ESM; `ModelProviderRouter` chọn adapter do caller inject, không tự gọi API.
-- Registry nạp component từ `library/`, không thực thi `sources/`.
-- Retrieval hiện có lexical search và knowledge graph; không đồng nghĩa vector RAG hay embedding inference.
-- `VersionedStateStore` lưu JSON cục bộ, không phải shared/distributed database.
-- Chưa có loader chung khiến các profile trong thư mục này tự có hiệu lực.
+- Runtime thư viện chính là Node.js/ESM.
+- `ModelProviderRouter` chọn adapter do caller inject, không tự gọi API.
+- Retrieval có lexical search và knowledge graph; **không đồng nghĩa** embedding hay vector RAG.
+- `VersionedStateStore` lưu JSON cục bộ, không phải distributed database.
+- Không có loader chung khiến mọi profile trong thư mục tự có hiệu lực.
 
 ## Kiểm tra
 
@@ -40,4 +43,8 @@ python scripts/validate-platform-config.py configs/platform/ai-platform.example.
 python scripts/validate-config-bundle.py
 ```
 
-*Trong CoreAI, một năng lực chưa được triển khai phải được thể hiện bằng trạng thái tắt — không phải bằng một dòng cấu hình mang dáng vẻ đã sẵn sàng.*
+*Giữ trạng thái tắt khi năng lực chưa có thật. ~~Một dòng `enabled=true` không thể thay thế một implementation đã được kiểm chứng.~~*
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

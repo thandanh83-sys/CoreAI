@@ -1,7 +1,15 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Lifecycle State Machine
 
-A provider-free state-transition controller extracted from the explicit state and transition pattern in Dungeon's GameManager.
+<p align="center"><em>Kiểm soát vòng đời qua các chuyển trạng thái đã khai báo.</em></p>
 
-Use it for lifecycles such as `idle → running → completed/failed`. Legal transitions are declared explicitly; subscribers receive accepted transitions, while illegal edges are rejected without changing the current state.
+State machine độc lập provider, được tách từ mẫu state/transition trong GameManager của Dungeon.
 
-It does not manage windows, rendering, background execution or application scheduling. Those remain host responsibilities.
+Dùng cho vòng đời như `idle → running → completed/failed`. Chỉ transition đã khai báo mới được chấp nhận; subscriber nhận thông báo về transition hợp lệ. Cạnh không hợp lệ bị từ chối và không thay đổi state.
+
+Component không quản lý cửa sổ, rendering, background execution hay application scheduling. Những phần đó thuộc host.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

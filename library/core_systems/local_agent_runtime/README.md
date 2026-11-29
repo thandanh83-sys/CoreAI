@@ -1,15 +1,21 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Local Agent Runtime Coordinator
 
-An integration layer connecting Dungeon-derived local components without carrying over Godot's scene or node lifecycle.
+<p align="center"><em>Kết nối các component cục bộ mà không mang theo lifecycle của Godot.</em></p>
 
-## Connected foundations
+## Nền tảng kết nối
 
-- NeedsDrivenUtilityAgent and UtilityEngine for deterministic local decisions.
-- VersionedStateStore for validated state loading, saving and backup recovery.
-- LifecycleStateMachine for explicit runtime state.
+- NeedsDrivenUtilityAgent và UtilityEngine cho quyết định xác định.
+- VersionedStateStore cho load/save state đã validate và backup recovery.
+- LifecycleStateMachine cho trạng thái runtime tường minh.
 
-## Runtime contract
+## Contract runtime
 
-The host calls `initialize()` and then controls `tick(elapsedSeconds)`. No hidden timer or background loop is created. Offline elapsed time is capped before configured decay is applied. Interactions are allow-listed by configuration and persisted after state changes. `snapshot()` returns a defensive copy.
+Host gọi `initialize()`, sau đó tự điều khiển `tick(elapsedSeconds)`. Không tạo timer ẩn hay background loop. Offline elapsed time được giới hạn trước khi áp dụng decay cấu hình. Interaction chỉ nhận action trong allowlist và được persist sau thay đổi state. `snapshot()` trả defensive copy.
 
-The caller decides what a selected action means. This coordinator does not call a model, access a network, or execute arbitrary actions.
+Caller quyết định ý nghĩa hành động được chọn. Coordinator không gọi model, không truy cập network và không thực thi action tùy ý.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

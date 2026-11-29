@@ -1,73 +1,83 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # OpenMind
-### Cùng khám phá và xây dựng AI.
 
-> Không phải mọi dòng mã đều là trí tuệ. Không phải mọi lời hứa đều là năng lực.  
-> OpenMind chọn con đường chậm hơn: hiểu rõ từng thành phần, đặt đúng ranh giới, kiểm chứng trước khi trao quyền.
+<p align="center"><em>Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></p>
 
-OpenMind là **không gian nghiên cứu, học hỏi và phát triển trí tuệ nhân tạo**. Dự án thu thập ý tưởng, phân loại năng lực, chuyển hóa những phần phù hợp thành component có hợp đồng rõ ràng, rồi kiểm thử trước khi đưa vào registry hoạt động.
+<p align="center">
+  <a href="https://thandanh83-sys.github.io/OpenMind/"><strong>MỞ WEBSITE</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/thandanh83-sys/OpenMind"><strong>XEM MÃ NGUỒN</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/thandanh83-sys/OpenMind/actions"><strong>KIỂM TRA CI</strong></a>
+</p>
 
-OpenMind không tự nhận mình là một nền tảng AI đa tác tử hoàn chỉnh. Đây là nền móng đang được xây dựng: có những viên gạch đã dùng được, có bản vẽ đang chờ thi công, và có những vùng đất vẫn cần khảo sát.
+OpenMind là dự án nghiên cứu và phát triển trí tuệ nhân tạo. Dự án **tổ chức tri thức**, xây dựng các thành phần có hợp đồng rõ ràng và kết nối chúng thành quy trình có thể kiểm tra. Website được thiết kế như một trang giới thiệu gọn, còn repository lưu toàn bộ tài nguyên, mã nguồn và hồ sơ kỹ thuật phía sau.
 
-[CI checks](https://github.com/thandanh83-sys/OpenMind/actions/workflows/openmind-checks.yml)
-Components: 56
-Agents: 5
+> **Tư tưởng cốt lõi:** *Nói đúng điều đã làm được, giữ rõ điều chưa triển khai và luôn để lại đường truy ngược về nguồn.*
 
-## Bản đồ hành trình
+## Hai không gian trên website
 
-| Thư mục | Vai trò |
+| Màn hình | Nội dung |
 |---|---|
-| [`library/`](library/README.md) | Những thành phần đã được chuyển hóa thành thư viện runtime |
-| [`sources/`](sources/README.md) | Kho tư liệu upstream, snapshot và provenance; không tự động thực thi |
-| [`CATALOG/`](CATALOG/index.json) | Bản đồ năng lực, component, agent, nguồn và khoảng trống |
-| [`docs/`](docs/OPENMIND_LEARNING_PATH.md) | Kiến trúc, lộ trình học, kiểm định và nhật ký phát triển |
-| [`configs/`](configs/README.md) | Các profile cấu hình mẫu và ranh giới vận hành |
-| [`schemas/`](schemas/) | Hợp đồng dữ liệu giữa các lớp |
+| **Trang chủ** | Giới thiệu OpenMind, thông điệp dự án, chỉ số component và agent manifest hiện được hiển thị. |
+| **Chức năng** | Sáu nhóm năng lực: tác tử & điều phối; prompt & hợp đồng; tri thức & bộ nhớ; kết nối mô hình; thư viện thành phần; kiểm định & an toàn. |
+
+Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướng theo hash và bố cục responsive. Typography của website dùng *Times New Roman*; hệ màu xoay quanh sắc xanh, nền sáng và nền xanh đêm. Không có trang tài liệu thứ ba được nhúng vào giao diện chính: hai màn hình trên là toàn bộ luồng điều hướng của website.
+
+## Bản đồ tài nguyên
+
+| Đường dẫn | Vai trò |
+|---|---|
+| [`index.html`](index.html) | Khung giao diện và hai màn hình Trang chủ / Chức năng |
+| [`css/openmind.css`](css/openmind.css) | Design tokens, theme sáng/tối, bố cục và responsive |
+| [`js/main.js`](js/main.js) | Chuyển màn hình, menu, theme và trạng thái điều hướng |
+| [`assets/svg-library/`](assets/svg-library/README.md) | Thư viện SVG dùng chung, phẳng, có registry nguồn |
+| [`library/`](library/README.md) | Component và agent manifest được registry nhận diện |
+| [`sources/`](sources/README.md) | Snapshot, submodule và tư liệu upstream để nghiên cứu |
+| [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
+| [`docs/`](docs/OPENMIND_OVERVIEW.md) | Kiến trúc, audit, governance, review nguồn và lộ trình |
+| [`configs/`](configs/README.md) | Profile cấu hình mẫu và ranh giới vận hành |
+| [`schemas/`](schemas/) | Schema và hợp đồng dữ liệu |
 | [`prompts/`](prompts/README.md) | Prompt có phiên bản và hợp đồng đầu vào/đầu ra |
-| [`playbooks/`](playbooks/README.md) | Quy trình tác vụ được mô tả và rà soát |
-| [`knowledge/`](knowledge/README.md) | Tri thức đã tuyển chọn, có provenance |
-| [`experiments/`](experiments/README.md) | Thử nghiệm, benchmark và kết quả có thể tái lập |
+| [`playbooks/`](playbooks/README.md) | Quy trình tác vụ được mô tả và review |
+| [`knowledge/`](knowledge/README.md) | Tri thức tuyển chọn, có provenance |
+| [`experiments/`](experiments/README.md) | Thử nghiệm và benchmark |
+| [`tools/`](tools/benchmarks/README.md), [`scripts/`](scripts/) | Công cụ kiểm tra và xác thực |
 
-## Bắt đầu từ đâu?
+## Những gì website đang giới thiệu
 
-Nếu mới bước vào OpenMind, đừng đọc mọi thứ cùng lúc. Hãy đi theo một tuyến có chủ đích:
+- **Tác tử và điều phối:** AgentRegistry, HostAgent và WorkflowGraphEngine tổ chức manifest, handler và các bước tác vụ theo hợp đồng.
+- **Prompt và hợp đồng:** Prompt Linter và Agent Contract Builder chuẩn hóa yêu cầu, cấu trúc thông điệp và kiểm tra output.
+- **Tri thức và bộ nhớ:** LocalTextSearch, KnowledgeGraph và UnifiedMemory hỗ trợ tra cứu cục bộ, quan hệ tường minh và dữ liệu có nguồn.
+- **Kết nối mô hình:** ModelProviderRouter chọn adapter do bên gọi cung cấp; *không tự tạo API client hay tự quản lý credential*.
+- **Thư viện thành phần:** các component được phân loại theo trách nhiệm và trạng thái manifest.
+- **Kiểm định và an toàn:** schema, validator, policy và audit hỗ trợ kiểm tra trước khi tích hợp.
 
-1. [Tổng quan kiến trúc](docs/OPENMIND_OVERVIEW.md) — hiểu các lớp và ranh giới.
-2. [Kiến trúc thư viện](docs/LIBRARY_ARCHITECTURE.md) — hiểu component được tổ chức và đăng ký ra sao.
-3. [Thêm component mới](docs/ADDING_COMPONENTS.md) — đi từ ý tưởng đến một thành phần có kiểm thử.
-4. [Lộ trình học OpenMind](docs/OPENMIND_LEARNING_PATH.md) — chọn nhánh chuyên sâu phù hợp.
-5. [Lộ trình triển khai](docs/OPENMIND_IMPLEMENTATION_ROADMAP.md) — phân biệt thứ tự xây dựng với danh mục mong muốn.
+Trang hiện hiển thị **56 component enabled** và **05 agent manifest**. Đây là chỉ số theo catalog/manifest được website công bố, không phải số dịch vụ production đang chạy.
 
-## OpenMind đang có gì?
+## Ranh giới cần đọc trước
 
-- **56 component enabled** được phát hiện từ manifest trong `library/`.
-- **5 agent manifest** có type `agent`; không đánh đồng mọi bộ điều phối hay rule engine với agent.
-- Registry Node.js/ESM quét `library/`; thư mục `sources/` nằm ngoài runtime.
-- Có các nền tảng cục bộ cho xử lý đầu vào, tri thức, bộ nhớ, đánh giá, workflow, governance và kiểm định.
-- Có các catalog mở rộng để ghi nhận năng lực tương lai và khoảng trống triển khai.
+- `library/` là nơi lưu các phần đã được chuyển hóa thành component có manifest; `sources/` là tài liệu nghiên cứu, **không tự động trở thành runtime**.
+- Rule, heuristic, TF-IDF và planner xác định không được gọi nhầm là suy luận LLM.
+- Provider, credential, network, shell và external write cần adapter, policy và quyền do host tin cậy kiểm soát.
+- Catalog tương lai là bản đồ nghiên cứu, **không phải danh sách tính năng đã hoàn thành**. ~~Được liệt kê không có nghĩa là đã được triển khai.~~
 
-Các con số trên mô tả trạng thái catalog tại thời điểm cập nhật, không phải số dịch vụ đang chạy trên hạ tầng production.
+## Chạy website cục bộ
 
-## Bản đồ tương lai không phải công trình đã hoàn thành
+Repository là website tĩnh, không cần cài framework để xem giao diện:
 
-OpenMind lưu nhiều danh mục quy mô lớn để nghiên cứu và hoạch định:
+```bash
+python -m http.server 8000
+```
 
-- 200 năng lực mở rộng — phân biệt nền tảng một phần với phần chưa triển khai.
-- 200 vai trò agent tương lai — các đề xuất được liên kết về nhóm vai trò nền, không phải 200 agent đang hoạt động.
-- 200 nền tảng, 200 loại proxy và 200 trường metadata AI — danh mục tham chiếu, không phải tích hợp đang chạy.
-- 200 helper Godot/GDScript — bản đồ tái sử dụng và khoảng trống, không phải 200 script đã được triển khai.
+Mở `http://localhost:8000`. Dùng web server tĩnh thay vì mở trực tiếp bằng `file:// để các đường dẫn asset hoạt động nhất quán.
 
-Hãy đọc trạng thái trong catalog trước khi xem một mục là tính năng. **Được liệt kê không có nghĩa là đã được xây dựng.**
+## Kiểm tra dự án
 
-## Những nguyên tắc không thương lượng
+Workflow chính: [OpenMind Checks](.github/workflows/openmind-checks.yml). Các nhóm kiểm tra bao gồm JavaScript, catalog tích hợp, Python, GDScript catalog, capability mở rộng, platform registry và proxy catalog.
 
-1. **Nguồn khác runtime.** Mã upstream được lưu để nghiên cứu không tự trở thành dependency.
-2. **Hợp đồng trước tích hợp.** Component cần manifest, API, giới hạn và kiểm thử phù hợp.
-3. **Bằng chứng trước tuyên bố.** Rule, heuristic, TF-IDF hay template không được gọi là suy luận LLM.
-4. **Quyền hạn tối thiểu.** Network, shell, external write, credentials và hành động đặc quyền phải do host kiểm soát.
-5. **Provenance không bị xóa.** Giữ nguồn, commit, license và quyết định import.
-6. **Con người giữ quyền quyết định cuối.** Kết quả đánh giá hay đề xuất không tự cấp quyền triển khai.
-
-## Kiểm tra nhanh
+Một số lệnh kiểm tra thủ công:
 
 ```bash
 npm --prefix library run catalog:build
@@ -78,16 +88,28 @@ python scripts/validate-benchmarks.py
 python scripts/validate-contract-schemas.py
 ```
 
-GitHub Actions chạy các kiểm tra tương ứng khi có thay đổi. Hãy xem workflow để biết chính xác những gì đang được xác thực.
+## Tài nguyên hình ảnh
+
+<p align="center">
+  <img src="assets/svg-library/brand-mark-light.svg" width="52" alt="OpenMind brand mark" />
+  &nbsp;&nbsp;
+  <img src="assets/svg-library/jade-leaf-emblem.svg" width="52" alt="Biểu trưng lá ngọc" />
+</p>
+
+Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`; các SVG khác được quản lý trong cùng một thư mục, không chia theo dự án. Xem [quy ước thư viện SVG](assets/svg-library/README.md).
 
 ## Đọc sâu hơn
 
-- [AI Development Log](docs/AI_DEVELOPMENT_LOG.md) — dấu vết thay đổi và quyết định.
-- [Repository Audit](docs/OPENMIND_REPOSITORY_AUDIT.md) — kiểm kê cấu trúc và giới hạn.
-- [Import Status](docs/IMPORT_STATUS.md) — trạng thái nguồn và quyết định tích hợp.
-- [Governance](docs/GOVERNANCE.md) — nguyên tắc kiểm soát.
-- [Third-party Notices](docs/THIRD_PARTY_NOTICES.md) — giấy phép và thông báo nguồn ngoài.
+- [Tổng quan kiến trúc](docs/OPENMIND_OVERVIEW.md)
+- [Kiến trúc thư viện](docs/LIBRARY_ARCHITECTURE.md)
+- [Thêm component](docs/ADDING_COMPONENTS.md)
+- [Kiểm toán repository](docs/OPENMIND_REPOSITORY_AUDIT.md)
+- [Trạng thái import](docs/IMPORT_STATUS.md)
+- [Governance](docs/GOVERNANCE.md)
+- [Thông báo bản quyền bên thứ ba](docs/THIRD_PARTY_NOTICES.md)
+
+*OpenMind không được định nghĩa bởi số lượng mục trong catalog, mà bởi những gì có thể giải thích, kiểm tra và vận hành một cách có trách nhiệm.*
 
 ---
 
-*OpenMind không được định nghĩa bởi số lượng cái tên trong catalog, mà bởi những gì có thể giải thích, kiểm tra và vận hành một cách có trách nhiệm.*
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

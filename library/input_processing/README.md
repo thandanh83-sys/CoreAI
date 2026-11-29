@@ -1,12 +1,18 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Input Processing
 
-Input Processing turns raw material into bounded, structured signals that later components can inspect.
+<p align="center"><em>Chuyển đầu vào thô thành tín hiệu có cấu trúc và giới hạn.</em></p>
 
-## Current components
+## Thành phần
 
-- `document-chunker` — splits long text into sentence-aware chunks while preserving source offsets.
-- `entity-extractor` — matches entity names and aliases from caller-supplied local records.
-- `intent-classifier` — applies configurable action, relation and question-pattern rules.
-- `text-preprocessor` — performs local Vietnamese-aware normalization, abbreviation expansion, stopword filtering and optional vocabulary correction.
+- `document-chunker` — chia văn bản dài theo câu và giữ source offset.
+- `entity-extractor` — khớp tên/alias từ local record do caller cung cấp.
+- `intent-classifier` — áp dụng rule cho action, relation và question pattern.
+- `text-preprocessor` — chuẩn hóa tiếng Việt cục bộ, mở rộng viết tắt, lọc stopword và sửa từ vựng tùy chọn.
 
-These are local processing components. Their outputs are signals for downstream systems, not proof of intent or factual correctness.
+Đây là các component xử lý cục bộ. Output là tín hiệu cho hệ thống phía sau, **không phải bằng chứng** về intent hay độ đúng của sự kiện.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

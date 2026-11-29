@@ -1,56 +1,66 @@
-# Source Archive
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
 
-**Nguồn tham khảo không phải runtime.** Thư mục này lưu upstream repository, snapshot chọn lọc, submodule và metadata tree index để nghiên cứu, đối chiếu và giữ provenance. Component hoạt động phải được chuyển hóa, review và đặt trong **library/**.
+# Kho tư liệu nguồn
 
-Tên thư mục ở đây thường mô tả năng lực đang nghiên cứu; nó không thay thế tên repository gốc. URL, commit, license và quyết định nhập phải được đối chiếu với manifest hoặc source review tương ứng.
+<p align="center"><em>Giữ bản gốc, dấu vết và giấy phép — không biến snapshot thành runtime.</em></p>
 
-## Bản đồ nguồn
+**Nguồn tham khảo không phải runtime.** Thư mục này giữ upstream repository, snapshot chọn lọc, submodule và metadata tree index để nghiên cứu/đối chiếu. Component hoạt động phải được chuyển hóa, review và đặt trong [`library/`](../library/README.md).
 
-| Đường dẫn | Upstream / chủ đề | Phạm vi giữ lại | Cách xử lý trong CoreAI |
-|---|---|---|---|
-| **vietnamese-knowledge-and-retrieval/** | van_hien | NLP tiếng Việt, retrieval, hội thoại, memory và data workflow | Snapshot chọn lọc; một số logic đã chuyển hóa |
-| **prompt-quality-evaluation/** | Prompt | Prompt classification, rubric, error taxonomy và scoring | Snapshot tham khảo; phần deterministic nằm trong library |
-| **game-content-validation/** | Plants-vs.-Zombies | Game content schema, validation và event pattern | Snapshot chọn lọc; game runtime không được bật |
-| **simulation-agent-behavior/** | Dungeon | Utility AI, state, behavior, save và content pattern | Snapshot chọn lọc; Godot/GDScript chỉ là nguồn nghiên cứu |
-| **document-extraction-grounding/** | google/langextract | Document extraction, source span và grounding | Upstream snapshot có license Apache-2.0 |
-| **continuous-work-orchestration/** | openai/symphony | Work-item orchestration, workspace và tracker lifecycle | Snapshot chọn lọc; tham khảo kiến trúc |
-| **agent-runtime-framework/** | openai/openai-agents-python | Agent runner, tools, guardrails, session, handoff và tracing | Snapshot chọn lọc; MIT |
-| **model-api-client-contracts/** | openai/openai-python | HTTP client, Responses và audio resource contract | Snapshot chọn lọc; Apache-2.0 |
-| **ai-workflow-reference-library/** | openai/openai-cookbook | Evaluation, security review, trace, voice và API example | Snapshot chọn lọc; MIT; không mirror media/notebook nặng |
-| **open-weight-model-runtime/** | openai/gpt-oss | Open-weight inference, Harmony và tool interface | Snapshot chọn lọc; không chứa model weights |
-| **speech-generation-interface/** | openai/openai-fm | Speech route, voice catalog và TTS browser UI | Snapshot chọn lọc; MIT |
+Tên thư mục thường mô tả năng lực đang nghiên cứu; nó không thay thế identity của repository gốc. URL, commit, license và quyết định import phải được đối chiếu với manifest hoặc source review tương ứng.
 
-## Các nhóm submodule được pin
+## Bản đồ nguồn được lưu
 
-Những nhóm dưới đây giữ upstream dưới dạng Git submodule độc lập. Clone repository chính không đồng nghĩa các thư mục con đã được tải về.
+| Đường dẫn | Nguồn / chủ đề | Phạm vi nghiên cứu |
+|---|---|---|
+| `vietnamese-knowledge-and-retrieval/` | Văn Hiến — NLP tiếng Việt, retrieval và tri thức | Snapshot tham khảo; giữ identity nguồn |
+| `prompt-quality-evaluation/` | Prompt — phân loại, rubric, error taxonomy | Snapshot chọn lọc; logic xác định được chuyển hóa vào library |
+| `game-content-validation/` | Vạn Giới Linh Viên | Game content, schema và validation |
+| `simulation-agent-behavior/` | Dungeon / mô phỏng agent | Utility AI, state, behavior và save pattern |
+| `document-extraction-grounding/` | Google LangExtract | Document extraction, source span và grounding |
+| `continuous-work-orchestration/` | OpenAI Symphony | Work-item orchestration và lifecycle |
+| `agent-runtime-framework/` | OpenAI Agents SDK for Python | Agent runner, tools, guardrails, session và tracing |
+| `model-api-client-contracts/` | OpenAI Python SDK | HTTP client và API resource contract |
+| `ai-workflow-reference-library/` | OpenAI Cookbook | Evaluation, security review, trace và API examples |
+| `open-weight-model-runtime/` | OpenAI gpt-oss | Open-weight inference và tool interface |
+| `speech-generation-interface/` | OpenAI.fm | Speech route, voice catalog và TTS UI |
+| `deepseek/` | DeepSeek repositories | Submodule được pin và inventory nguồn |
 
-- **DeepSeek — 8 repositories:** xem [DeepSeek Source Review](../docs/DEEPSEEK_SOURCE_REVIEW.md) và [SOURCE_IMPORT.json](deepseek/SOURCE_IMPORT.json).
-- **Apple iOS — 3 repositories:** Nextcloud, Home Assistant và DuckDuckGo; xem [Apple Platform Source Review](../docs/APPLE_PLATFORM_SOURCE_REVIEW.md) và [manifest](apple-platforms/SOURCE_IMPORT.json).
-- **Android — 2 repositories có license xác minh:** ownCloud và Bitwarden; hai nguồn không có license xác minh chỉ được giữ metadata/index. Xem [Android Platform Source Review](../docs/ANDROID_PLATFORM_SOURCE_REVIEW.md).
-- **Claude Code ecosystem — 3 submodules và 1 metadata-only source:** Claude-Mem, Learn Claude Code và Free Claude Code được pin riêng; repository chính thức Anthropic chỉ có metadata do điều kiện license. Xem [Claude Code Source Review](../docs/CLAUDE_CODE_SOURCE_REVIEW.md).
+## Các nhóm submodule
 
-Khởi tạo các submodule bằng **git submodule update --init --recursive**. Khi clone mới, dùng **git clone --recurse-submodules**.
+- **DeepSeek:** 8 repository; xem [DeepSeek Source Review](../docs/DEEPSEEK_SOURCE_REVIEW.md) và manifest trong `deepseek/`.
+- **Apple iOS:** Nextcloud, Home Assistant và DuckDuckGo; xem [Apple Platform Source Review](../docs/APPLE_PLATFORM_SOURCE_REVIEW.md).
+- **Android:** ownCloud và Bitwarden là hai nguồn có license đã xác minh trong lần review; xem [Android Platform Source Review](../docs/ANDROID_PLATFORM_SOURCE_REVIEW.md).
+- **Claude Code ecosystem:** Claude-Mem, Learn Claude Code và Free Claude Code được pin riêng; repository không đáp ứng điều kiện license chỉ giữ metadata. Xem [Claude Code Source Review](../docs/CLAUDE_CODE_SOURCE_REVIEW.md).
 
-## Chỉ mục OSINT và nghiên cứu Google
+Clone kèm submodule:
 
-Năm upstream repository được lập recursive tree index; inventory gồm 27.074 entries, trong đó có 23.635 blobs. Các chỉ mục lưu path, object type, SHA và kích thước, không phải payload source được sao chép.
+```bash
+git clone --recurse-submodules https://github.com/thandanh83-sys/OpenMind.git
+```
 
-- [Source metadata và license index](research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json).
-- [Tree index manifest](research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_TREE_INDEX.json).
-- [Google Research tree index parts](research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_01.json) đến PART_08.
-- [Google OSINT Source Review](../docs/GOOGLE_OSINT_SOURCE_REVIEW.md).
+Với checkout đã có:
 
-Không đưa bulk dork corpus, credential-search automation, person-targeting workflow hay book downloader vào runtime. License của code trong một repository không tự cấp quyền với sách, dataset hoặc nội dung bên thứ ba mà repository đó tham chiếu.
+```bash
+git submodule update --init --recursive
+```
+
+## Chỉ mục nghiên cứu
+
+Một số nguồn được giữ dưới dạng recursive tree index gồm path, object type, SHA và kích thước; index metadata **không đồng nghĩa payload của mọi file đã được sao chép**. Tham khảo [Google OSINT and Research Source Review](../docs/GOOGLE_OSINT_SOURCE_REVIEW.md) cùng manifest trong `research-source-indexes/`.
+
+Không chuyển corpus nhạy cảm, credential-search workflow hay dữ liệu không rõ quyền sử dụng vào runtime.
 
 ## Quy tắc provenance
 
-1. Ghi upstream repository, URL và exact commit đã kiểm tra.
-2. Giữ nguyên license, NOTICE và điều kiện riêng của từng upstream.
+1. Ghi upstream URL và exact commit đã kiểm tra.
+2. Giữ nguyên LICENSE, NOTICE và điều kiện riêng của upstream.
 3. Không gọi snapshot chọn lọc là mirror đầy đủ.
-4. License chưa xác minh phải được ghi là chưa xác minh; không tự suy đoán quyền phân phối.
-5. Không import hoặc thực thi mã trong source archive.
-6. Mỗi phần chuyển hóa sang library phải có review, contract, test và mapping về nguồn.
+4. License chưa xác minh phải ghi rõ là chưa xác minh.
+5. Không import hay thực thi code trong kho nguồn.
+6. Phần chuyển hóa sang library cần review, contract, test và mapping ngược về nguồn.
 
-Xem thêm [Import Status](../docs/IMPORT_STATUS.md), [Third-party Notices](../docs/THIRD_PARTY_NOTICES.md) và các source review trong docs/.
+*Giữ nguồn gốc không phải thủ tục giấy tờ; đó là cách OpenMind biết mình đang đứng trên vai ai và được phép đi xa đến đâu.*
 
-**Giữ nguồn gốc không phải thủ tục giấy tờ. Đó là cách một dự án biết mình đang đứng trên vai ai — và được phép đi xa đến đâu.**
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

@@ -1,6 +1,10 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Spatial Grid Memory
 
-A local, deterministic component adapted from Dungeon's per-map explored-cell persistence and reveal logic.
+<p align="center"><em>Ghi nhớ cell đã khám phá theo từng bản đồ, không phụ thuộc renderer.</em></p>
+
+Component xác định được chuyển hóa từ logic reveal/persistence cell theo map của Dungeon.
 
 ## API
 
@@ -12,4 +16,8 @@ A local, deterministic component adapted from Dungeon's per-map explored-cell pe
 - `restore(snapshot)`
 - `snapshot()`
 
-The component stores cell indices and map dimensions supplied by the caller. It does not load maps, write save files, render a minimap, infer real-world geography or access a network. Pair it with VersionedStateStore when persistence is required.
+Component lưu cell index và map dimensions do caller cung cấp. Nó không load map, ghi save file, render minimap, suy luận địa lý thật hoặc truy cập network. Có thể kết hợp VersionedStateStore nếu cần persistence.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

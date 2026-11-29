@@ -1,9 +1,21 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Adapters
 
-Adapters define the seam between CoreAI and systems owned by the host. They should make transport, authorization and data contracts explicit rather than hiding network behavior inside domain logic.
+<p align="center"><em>Điểm nối giữa OpenMind và hệ thống do host sở hữu.</em></p>
 
-## Current component
+Adapters định nghĩa ranh giới tích hợp. Chúng phải làm rõ transport, authorization và data contract thay vì giấu network behavior trong domain logic.
 
-- `external_agent_adapter/` — validates scoped, read-only request/response envelopes through transport and authorization supplied by the host.
+## Component hiện có
 
-No adapter here discovers endpoints, reads secrets or grants unrestricted network access. The host is responsible for egress allowlists, TLS, timeouts, cancellation, tenant isolation and credential handling.
+- `external-agent-adapter/` — kiểm tra envelope request/response có scope và chỉ đọc thông qua transport/authorization do host cung cấp.
+
+## Trách nhiệm của host
+
+Host kiểm soát egress allowlist, TLS, timeout, cancellation, tenant isolation và credential. Adapter không tự dò endpoint, đọc secret hay mở quyền network vô hạn.
+
+**Adapter là điểm nối, không phải giấy phép truy cập.**
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

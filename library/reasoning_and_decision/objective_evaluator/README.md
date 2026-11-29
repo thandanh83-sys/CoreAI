@@ -1,14 +1,20 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Objective Evaluation Engine
 
-A provider-independent evaluator adapted from Dungeon's campaign objective tracker.
+<p align="center"><em>Đánh giá tiến độ mục tiêu theo điều kiện khai báo.</em></p>
 
-The reusable core evaluates declarative conditions and optional resolver functions. The Dungeon adapter preserves the source campaign's `talk`, `lore`, `defeat_all`, `defeat` and `story` objective types.
+Core độc lập provider, được chuyển hóa từ campaign objective tracker của Dungeon.
 
 ## API
 
-- `evaluateObjectives(objectives, context, { resolvers })` returns per-objective status, structured failures and a required-progress summary.
-- Objectives may use `when` or `conditions` with the shared Condition Engine schema.
-- Domain-specific types require a resolver supplied by the caller.
-- `createDungeonObjectiveResolvers()` is the optional adapter for the five Dungeon objective types.
+- `evaluateObjectives(objectives, context, { resolvers })` trả status theo objective, structured failures và summary tiến độ bắt buộc.
+- Objective có thể dùng `when` hoặc `conditions` theo schema Condition Engine.
+- Domain-specific type cần resolver do caller cung cấp.
+- `createDungeonObjectiveResolvers()` là adapter tùy chọn cho năm loại objective của Dungeon.
 
-The evaluator is read-only. It does not mutate campaign state, award rewards, change flags, invoke an agent or call a model.
+Evaluator chỉ đọc. Nó không mutate campaign state, không trao reward, đổi flag, gọi agent hay gọi model.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

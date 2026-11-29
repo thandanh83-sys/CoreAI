@@ -1,19 +1,27 @@
-# Agent Systems
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
 
-An agent in CoreAI is a bounded capability with a declared contract—not a license for unrestricted autonomy.
+# Tác tử và điều phối
 
-## Current components
+<p align="center"><em>Agent là năng lực có giới hạn và hợp đồng — không phải quyền tự chủ vô hạn.</em></p>
 
-- `agent-pipeline-orchestrator` — dispatches caller-defined specialist stages through an injected registry.
-- `game-content-qa-agent` — validates supplied game content against explicit contracts.
-- `host-agent` — composes reviewed playbooks, authorized handlers and bounded DAG execution.
-- `local-knowledge-agent` — performs deterministic local search, graph traversal and metadata comparison.
-- `needs-driven-utility-agent` — ranks configured goals and advances bounded numeric state.
-- `network-policy-agent` — statically inspects supplied network-policy text.
-- `task-playbook-planner` — selects reviewed playbooks and validates their dependency graphs.
-- `work-item-dispatch-planner` — identifies eligible work items under explicit queue constraints.
-- `workflow-graph-engine` — executes supplied DAGs with bounded concurrency and cancellation.
+## Thành phần hiện có
 
-## Engineering rule
+- `agent-pipeline-orchestrator` — điều phối các stage chuyên biệt do caller định nghĩa.
+- `game-content-qa-agent` — kiểm tra nội dung game theo contract.
+- `host-agent` — kết hợp playbook đã review, handler được cấp quyền và DAG có giới hạn.
+- `local-knowledge-agent` — tìm kiếm cục bộ, duyệt graph và so metadata.
+- `needs-driven-utility-agent` — xếp hạng mục tiêu đã cấu hình và cập nhật state số trong giới hạn.
+- `network-policy-agent` — kiểm tra tĩnh văn bản network policy được cung cấp.
+- `task-playbook-planner` — chọn playbook đã review và xác thực dependency graph.
+- `work-item-dispatch-planner` — chọn work item đủ điều kiện theo ràng buộc queue.
+- `workflow-graph-engine` — thực thi DAG được cung cấp với concurrency và cancellation có giới hạn.
 
-Every agent must declare its identity and real capabilities in its manifest, have tests for its boundary conditions, and be enabled only after review. Do not execute code from `sources/`. Do not call deterministic wrappers autonomous model agents.
+## Chuẩn tối thiểu
+
+Mỗi agent phải khai báo identity/capability trong manifest, có test cho boundary conditions và chỉ được bật sau review. Không chạy code trong `sources/`; không gọi deterministic wrapper là model agent.
+
+*Agent có trách nhiệm phải biết phạm vi của mình — và dừng đúng lúc.*
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

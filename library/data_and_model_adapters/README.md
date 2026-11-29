@@ -1,9 +1,17 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Data & Model Adapters
 
-This category contains explicit integration seams for data and model providers.
+<p align="center"><em>Ranh giới tích hợp với provider do host cung cấp.</em></p>
 
-## Current component
+## Component
 
-- `model-provider-router` — selects a caller-injected provider adapter using operation, model, capability, preference and exclusion constraints.
+- `model-provider-router` — chọn adapter do caller inject dựa trên operation, model, capability, preference và exclusion constraints.
 
-The router does not create network clients, retrieve credentials or guarantee provider availability. Transport, authentication, retries, rate limits and lifecycle belong to the host adapter and must be tested there.
+Router không tạo network client, không lấy credential và không đảm bảo provider availability. Transport, authentication, retry, rate limit và lifecycle thuộc host adapter; các phần này cần được kiểm thử riêng.
+
+~~Router không phải model runtime.~~
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

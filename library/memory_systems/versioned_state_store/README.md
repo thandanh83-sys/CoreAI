@@ -1,16 +1,22 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Versioned State Store
 
-Local JSON persistence adapted from the crash-recovery and migration strategy in Dungeon's SaveSystem.
+<p align="center"><em>Persistence JSON cục bộ với version, migration và backup recovery.</em></p>
 
-## Guarantees provided by the component
+## Đảm bảo của component
 
-- Saves a versioned JSON envelope.
-- Writes through a temporary file and flushes before replacing the primary file.
-- Preserves a valid previous primary as a backup before replacement.
-- Attempts recovery from primary, backup and temporary data.
-- Applies explicit one-version-at-a-time migrations.
-- Validates loaded and newly saved state.
+- Lưu JSON envelope có version.
+- Ghi qua temporary file và flush trước khi thay primary.
+- Giữ primary hợp lệ trước đó làm backup.
+- Thử recovery từ primary, backup và temporary data.
+- Áp dụng migration từng phiên bản một cách tường minh.
+- Validate state khi load và save.
 
-It uses Node.js built-ins; no hosted database, network or model provider is involved.
+Component dùng Node.js built-ins; không có hosted database, network hay model provider.
 
-The caller owns the data contract and validation rules. Files are not encrypted by this component. Never store credentials or secrets in plain JSON state.
+Caller sở hữu data contract và validation rule. File **không được mã hóa bởi component này**; không lưu credential hoặc secret trong JSON thuần.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

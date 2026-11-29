@@ -1,13 +1,21 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Network Policy Agent
 
-A read-only static inspector for caller-supplied DNS, proxy, domain-blocking and privacy profiles.
+<p align="center"><em>Bộ kiểm tra tĩnh, chỉ đọc cho cấu hình mạng do caller cung cấp.</em></p>
 
-## Capabilities
+## Khả năng
 
-- `inspect-network-profile` — checks recognized sections, rule counts, duplicates and risky settings.
-- `explain-network-rule` — explains rules whose syntax is recognized.
-- Returns findings with severity, detail and recommendations.
+- `inspect-network-profile` — kiểm tra section, số lượng rule, duplicate và thiết lập rủi ro.
+- `explain-network-rule` — giải thích rule có cú pháp được nhận diện.
+- Trả findings kèm severity, chi tiết và khuyến nghị.
 
-## Boundary
+## Ranh giới
 
-The agent reads text supplied by the caller. It does not fetch URLs, execute script paths, send requests, install profiles or modify device configuration. Treat profile content as untrusted input. A host may present the report to a user; applying a change requires a separate, explicitly authorized workflow.
+Agent chỉ đọc nội dung caller truyền vào. Nó **không** fetch URL, chạy script, gửi request, cài profile hay sửa cấu hình thiết bị. Xem profile như dữ liệu không đáng tin cậy.
+
+Host có thể hiển thị báo cáo cho người dùng; áp dụng thay đổi cần một workflow riêng, được cấp quyền rõ ràng.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

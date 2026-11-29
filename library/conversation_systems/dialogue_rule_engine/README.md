@@ -1,7 +1,21 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Dialogue Rule Engine
 
-A deterministic conversation and interaction layer adapted from Dungeon's NPC first-meeting dialogue and portal requirement checks.
+<p align="center"><em>Chọn lời thoại và kiểm tra điều kiện tương tác bằng luật tường minh.</em></p>
 
-It selects pre-authored dialogue using known flags, knowledge IDs, context values and priority; resolves first-visit and repeat-visit lines; and evaluates gates with structured missing requirements.
+Component xác định được chuyển hóa từ logic lời thoại lần đầu của NPC và điều kiện portal trong Dungeon.
 
-It does not generate free-form dialogue or call a language model. A future conversation agent may use this component as its state and grounding layer.
+## Hành vi
+
+- Chọn thoại được biên soạn trước theo flag, knowledge ID, context và priority.
+- Phân biệt lần ghé đầu và lần ghé lại.
+- Đánh giá điều kiện mở khóa và trả về yêu cầu còn thiếu dưới dạng cấu trúc.
+
+Component không sinh hội thoại tự do và không gọi language model. Lớp hội thoại tương lai có thể dùng nó làm nền tảng state/grounding.
+
+*Luật rõ ràng giúp biết vì sao một câu thoại được chọn.*
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

@@ -1,13 +1,21 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Needs-Driven Utility Agent
 
-A configurable, provider-independent agent adapted from the pet Utility AI foundation in `Dungeon/pet/`. The reusable contract keeps domain-specific pet names and Godot lifecycle details out of the library.
+<p align="center"><em>Lựa chọn hành động cục bộ dựa trên nhu cầu và cấu hình.</em></p>
 
-## Capabilities
+Agent độc lập provider, được tách từ nền tảng Utility AI của dự án Dungeon. Contract tái sử dụng giữ logic nhu cầu/hành động nhưng không mang theo tên thú cưng hoặc lifecycle Godot.
 
-- `rankNeeds({ state, config })` — ranks configured goal/action candidates.
-- `decideNextAction({ state, config })` — returns the selected action and ranking.
-- `advanceState({ state, config, elapsedSeconds, offline })` — applies bounded time-based decay.
-- `applyInteraction({ state, config, action, nowUnix })` — applies configured numeric effects.
-- `capOfflineTime({ lastSeenUnix, nowUnix, maxOfflineHours })` — caps elapsed offline time.
+## API chính
 
-State, configuration and scheduling belong to the caller. The agent does not own a database, run a background loop, perform external side effects or call an AI API.
+- `rankNeeds({ state, config })` — xếp hạng mục tiêu/hành động.
+- `decideNextAction({ state, config })` — trả về hành động được chọn và bảng xếp hạng.
+- `advanceState({ state, config, elapsedSeconds, offline })` — áp dụng suy giảm theo thời gian có giới hạn.
+- `applyInteraction({ state, config, action, nowUnix })` — áp dụng hiệu ứng số được cấu hình.
+- `capOfflineTime({ lastSeenUnix, nowUnix, maxOfflineHours })` — giới hạn thời gian offline.
+
+Caller sở hữu state, config và lịch chạy. Agent không sở hữu database, không chạy nền, không thực hiện side effect bên ngoài và không gọi AI API.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

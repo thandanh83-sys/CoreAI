@@ -1,14 +1,20 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Memory Systems
 
-Memory components preserve selected state across time without turning every interaction into permanent storage.
+<p align="center"><em>Lưu trạng thái có chọn lọc, không biến mọi tương tác thành dữ liệu vĩnh viễn.</em></p>
 
-## Current components
+## Thành phần
 
-- `bounded-task-memory` — capped task outcome metadata; no prompts or secrets.
-- `conversation-context-memory` — bounded in-memory entity and intent references, not raw messages.
-- `experience-archive` — scoped execution metadata, compact traces and evaluation outcomes; rejects raw input/output content.
-- `grid-memory` — discovered grid-cell state per map.
-- `unified-memory` — provenance-backed fact ledger with explicit retraction and supersession.
-- `versioned-state-store` — local JSON persistence with schema versions and backup recovery.
+- `bounded-task-memory` — metadata kết quả task có giới hạn; không lưu prompt hay secret.
+- `conversation-context-memory` — tham chiếu entity/intent trong bộ nhớ, không lưu raw message.
+- `experience-archive` — execution metadata, trace rút gọn và evaluation outcome theo scope.
+- `grid-memory` — trạng thái cell đã khám phá theo bản đồ.
+- `unified-memory` — fact ledger có provenance, hỗ trợ retract và supersede.
+- `versioned-state-store` — JSON persistence cục bộ, schema version và backup recovery.
 
-Memory is not synonymous with model training. Each store has a declared scope, retention policy and data contract. Do not persist sensitive content merely because a component can store it.
+Memory không đồng nghĩa model training. Mỗi store phải khai báo scope, retention và data contract. Không persist nội dung nhạy cảm chỉ vì component có khả năng lưu trữ.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

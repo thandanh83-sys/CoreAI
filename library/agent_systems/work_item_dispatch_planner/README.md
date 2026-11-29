@@ -1,11 +1,19 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Work Item Dispatch Planner
 
-A deterministic planning primitive for tracker-backed or queue-backed work.
+<p align="center"><em>Chọn việc nào đủ điều kiện được dispatch — không tự khởi chạy công việc.</em></p>
 
-It selects only explicitly dispatchable items, checks active states and blockers, respects labels and existing claims, defers retries until their scheduled time, and applies global and per-state concurrency limits. Eligible items are ordered by numeric priority, creation time and identifier.
+Planner xác định cho tracker/queue. Nó chọn item có trạng thái dispatch hợp lệ, kiểm tra blocker, label, claim hiện hữu, thời điểm retry và giới hạn concurrency tổng/theo trạng thái. Thứ tự dựa trên priority số, thời gian tạo và identifier.
 
-This module does not poll GitHub, Linear or Jira; create workspaces; launch agents; persist scheduler state; retry tasks; or mutate tracker records. The host supervisor owns those operations and supplies normalized items and claims.
+## Ranh giới
 
-Use it to decide *what may be dispatched*. Use TaskPlaybookPlanner to select an approved plan and WorkflowGraphEngine to execute its dependency graph.
+Planner không poll GitHub/Linear/Jira, không tạo workspace, không launch agent, không lưu scheduler state và không mutate tracker. Host supervisor cung cấp item đã chuẩn hóa và claim.
 
-The implementation was informed by the pinned OpenAI Symphony source, but is not a port of Symphony's Elixir service.
+Dùng planner để quyết định *việc nào có thể được dispatch*. TaskPlaybookPlanner chọn kế hoạch đã duyệt; WorkflowGraphEngine thực thi dependency graph.
+
+Implementation được tham khảo kiến trúc từ Symphony nhưng **không phải bản port của dịch vụ Elixir Symphony**.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

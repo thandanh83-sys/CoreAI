@@ -1,13 +1,19 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # JSON Content Registry
 
-A deterministic local registry adapted from Dungeon's ContentRegistry.
+<p align="center"><em>Registry cục bộ xác định cho nội dung JSON có stable ID.</em></p>
 
 ## Contract
 
-- Loads nested JSON directories in alphabetical order.
-- Requires every record to have a stable, non-empty string `id`.
-- Supports named buckets such as lore, entities, policies and knowledge.
-- Handles duplicate IDs through explicit `keep-first`, `replace` or `error` policy.
-- Returns defensive copies and supports lookup, listing and basic text/tag search.
+- Load thư mục JSON lồng nhau theo thứ tự alphabet.
+- Yêu cầu mỗi record có `id` dạng string, không rỗng và ổn định.
+- Hỗ trợ bucket như lore, entities, policies và knowledge.
+- Duplicate ID xử lý theo policy `keep-first`, `replace` hoặc `error`.
+- Trả defensive copy; hỗ trợ lookup, listing và tìm kiếm text/tag cơ bản.
 
-The default duplicate policy keeps the first definition and reports later duplicates. The registry does not interpret domain-specific fields or fetch remote content.
+Policy mặc định giữ record đầu tiên và báo duplicate phía sau. Registry không diễn giải field riêng của domain và không fetch nội dung từ xa.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

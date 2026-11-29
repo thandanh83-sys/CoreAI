@@ -1,7 +1,21 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Sequence Scheduler
 
-A provider-independent extraction of the asynchronous sequencing pattern in WaveManager: ordered steps, waits, active-run checks and cancellation.
+<p align="center"><em>Điều phối các bước async tuần tự, có chờ, hủy và kiểm tra lượt chạy.</em></p>
 
-The scheduler is host-neutral. The caller supplies each step as a function; the component does not spawn entities or understand game waves.
+Component trung lập provider được tách từ mẫu sequencing bất đồng bộ của WaveManager.
 
-Cancellation returns a structured `cancelled` result. Ordinary step errors are rethrown. Only one run is allowed per scheduler instance.
+## Hành vi
+
+- Caller cung cấp từng step dưới dạng function.
+- Hỗ trợ ordered steps, wait/delay và kiểm tra active run.
+- Cancellation trả kết quả có trạng thái `cancelled`.
+- Lỗi thông thường của step được ném lại cho caller.
+- Mỗi scheduler instance chỉ cho phép một run tại một thời điểm.
+
+Scheduler không spawn entity và không hiểu khái niệm game wave. Quyền quyết định side effect thuộc workflow/host gọi nó.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

@@ -1,9 +1,15 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Tools & Automation
 
-This category contains host-neutral scheduling and automation primitives with explicit execution contracts.
+<p align="center"><em>Primitive lịch trình và tự động hóa với execution contract tường minh.</em></p>
 
-## Current component
+## Component
 
-- `sequence-scheduler` — runs ordered asynchronous steps with configurable delays, cancellation signals and stale-run protection.
+- `sequence-scheduler` — chạy các bước bất đồng bộ theo thứ tự, hỗ trợ delay, cancellation signal và stale-run protection.
 
-A scheduler coordinates supplied functions; it does not decide whether an external side effect is authorized. Keep policy and action execution at the host boundary.
+Scheduler điều phối các function do caller cung cấp; nó không tự quyết định side effect bên ngoài có được cấp quyền hay không. Policy và action execution vẫn thuộc host boundary.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>

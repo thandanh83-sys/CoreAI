@@ -1,12 +1,20 @@
+<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+
 # Evolution Components
 
-Evolution components evaluate evidence and prepare proposals. They do not rewrite their own source code or publish changes into the active registry.
+<p align="center"><em>Đánh giá bằng chứng và chuẩn bị đề xuất — không tự sửa hay phát hành code.</em></p>
 
-## Components
+## Thành phần
 
-- `evolution_engine/` — compares host-run baseline and candidate benchmark reports, detects regressions and marks non-regressing candidates as eligible for human review.
-- `skill_forge/` — mines repeated ordered capability sequences from completed, evaluator-approved archive records and emits non-executable proposals with provenance.
+- `evolution_engine/` — so sánh baseline/candidate benchmark report do host chạy, phát hiện regression và đánh dấu candidate không suy giảm để con người review.
+- `skill_forge/` — tìm chuỗi capability lặp lại trong archive đã được evaluator chấp thuận và xuất đề xuất không thực thi kèm provenance.
 
-## Safety boundary
+## Ranh giới an toàn
 
-There is no source generation, repository write, Git commit, pull-request creation or automatic merge. A proposal is not deployment authorization. The host must separately sandbox candidate execution, control filesystem/network access and bind scope identifiers to authenticated identity.
+Không có source generation, repository write, Git commit, pull request creation hay auto-merge. Proposal không phải deployment authorization.
+
+Host phải sandbox việc chạy candidate, kiểm soát filesystem/network và gắn scope với identity đã xác thực.
+
+---
+
+<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
