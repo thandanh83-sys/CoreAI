@@ -44,5 +44,17 @@
     "review_doc": "docs/DUNGEON_SOURCE_REVIEW.md",
     "inventory": "800 Git-tree files; 126 text/code/docs/scene candidates reviewed; selected source snapshots preserved, binary game assets excluded.",
     "function": "Agent simulation, needs-driven utility, state and behavior patterns."
+  },
+  {
+    "id": "document-extraction-grounding",
+    "repository": "google/langextract",
+    "branch": "main",
+    "source_path": "sources/document-extraction-grounding/",
+    "license": "Apache-2.0",
+    "status": "ARCHIVED_FULL_TEXT_SNAPSHOT",
+    "source_commit": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+    "review_doc": "docs/LANGEXTRACT_SOURCE_REVIEW.md",
+    "inventory": "151 upstream text files preserved with exact blob SHA matches; 6 binary images indexed separately; upstream tree 182 entries / 157 blobs. Original upstream-relative paths and source contents preserved.",
+    "function": "Document chunking, structured extraction, source-span alignment, evidence grounding, provider interfaces and extraction review."
   }
 ]
