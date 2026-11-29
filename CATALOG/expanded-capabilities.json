@@ -612,7 +612,7 @@
         "bounded-task-memory",
         "conversation-context-memory"
       ],
-      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+      "coverage_note": "ConversationContextMemory and BoundedTaskMemory provide bounded context/outcome foundations; ExperienceArchive adds scoped run episodes. Milestone semantics, contextual recall and timeline replay remain incomplete."
     },
     {
       "number": 41,
@@ -847,9 +847,10 @@
       ],
       "status": "PARTIAL_FOUNDATION",
       "related_components": [
-        "bounded-task-memory"
+        "bounded-task-memory",
+        "experience-archive"
       ],
-      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+      "coverage_note": "BoundedTaskMemory stores opaque task outcomes; ExperienceArchive adds scoped run metadata, compact step traces and structured evaluator outcomes. Pattern mining, semantic recall and replay remain unimplemented."
     },
     {
       "number": 55,
