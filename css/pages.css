@@ -15,7 +15,7 @@
 .architecture-flow article{min-height:185px;padding:22px 18px;border:1px solid var(--border-color);border-radius:var(--radius-card);background:var(--card-bg-solid);box-shadow:var(--shadow)}
 .architecture-flow article>span{margin-bottom:12px}
 .architecture-flow>i{color:var(--accent-gold);font-size:1.4rem;font-style:normal}
-.architecture-note{max-width:850px;margin:26px auto 0;padding:20px 24px;border:1px solid rgba(201,169,110,.5);border-left:4px solid var(--accent-gold);border-radius:var(--radius-sm) var(--radius-card) var(--radius-card) var(--radius-sm);background:var(--card-bg-solid);box-shadow:var(--shadow)}
+.architecture-note{max-width:850px;margin:26px auto 0;padding:20px 24px;border:1px solid rgba(104,181,255,.38);border-left:4px solid var(--accent-gold);border-radius:var(--radius-sm) var(--radius-card) var(--radius-card) var(--radius-sm);background:var(--card-bg-solid);box-shadow:var(--shadow)}
 .architecture-note strong{color:var(--accent-text)}
 .architecture-note p{margin:6px 0 0;color:var(--text-muted);font-size:.96rem}
 .architecture-note code,.intro-file-row code{color:var(--accent-text);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}
@@ -34,7 +34,7 @@
 .eyebrow{margin:0 0 13px;color:var(--gold-deep);font-size:.72rem;font-weight:800;letter-spacing:.14em}
 .current-panel>h2{max-width:680px;margin:0 0 26px;color:var(--accent-text);font-family:var(--font-calligraphy);font-size:clamp(3rem,5.5vw,4.5rem);font-weight:400;line-height:1.08}
 .status-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
-.status-metrics>div{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid var(--border-color);border-radius:18px;background:rgba(46,139,87,.045)}
+.status-metrics>div{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid var(--border-color);border-radius:18px;background:rgba(75,156,242,.07)}
 .status-metrics strong{color:var(--accent);font-family:var(--font-calligraphy);font-size:3rem;font-weight:400;line-height:1}
 .status-metrics span{color:var(--text-muted);font-size:.92rem}
 .current-panel>p:not(.eyebrow){color:var(--text-muted)}

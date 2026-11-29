@@ -20,7 +20,11 @@ function applyTheme(theme, persist = false) {
   themeToggle?.setAttribute("aria-pressed", String(dark));
   themeToggle?.setAttribute("aria-label", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
   themeToggle?.setAttribute("title", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
-  themeColorMeta?.setAttribute("content", dark ? "#101d17" : "#f7fcf9");
+  themeColorMeta?.setAttribute("content", dark ? "#07152b" : "#f3f9ff");
+  const lightIcon = document.getElementById("favicon-light");
+  const darkIcon = document.getElementById("favicon-dark");
+  if (lightIcon) lightIcon.disabled = dark;
+  if (darkIcon) darkIcon.disabled = !dark;
   if (persist) {
     userSelectedTheme = true;
     try { localStorage.setItem("coreai-theme", dark ? "dark" : "light"); } catch {}

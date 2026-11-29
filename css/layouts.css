@@ -8,7 +8,7 @@
   box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
 }
 .nav-brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;color:var(--accent-text);font-family:var(--font-body);font-size:1.16rem;font-weight:800;letter-spacing:.22em}
-.nav-brand img{width:40px;height:40px;object-fit:contain;border:1px solid var(--border-color);border-radius:50%;background:#fff}
+.nav-brand .brand-mark{width:42px;height:42px;flex:0 0 auto;overflow:visible;filter:drop-shadow(0 4px 10px rgba(42,130,214,.18))}
 .nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,14px);flex:1;min-width:0}
 .nav-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
 .mobile-menu-btn{display:none;width:40px;height:40px;place-items:center;border:0;border-radius:50%;color:var(--text-main);background:transparent;cursor:pointer}
@@ -27,7 +27,7 @@
 .slide-next span{font-size:1.1rem}
 .intro-art{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:16px;min-width:0}
 .arch-frame{position:relative;width:100%;height:420px;min-height:320px;padding:9px;overflow:hidden;border:1px solid var(--border-color);border-radius:180px 180px 24px 24px;background:var(--card-bg-solid);box-shadow:var(--shadow)}
-.arch-frame::after{position:absolute;inset:8px;border:1px solid rgba(201,169,110,.5);border-radius:172px 172px 17px 17px;content:"";pointer-events:none}
+.arch-frame::after{position:absolute;inset:8px;border:1px solid rgba(104,181,255,.38);border-radius:172px 172px 17px 17px;content:"";pointer-events:none}
 .arch-frame img{width:100%;height:100%;border-radius:170px 170px 16px 16px;object-fit:contain;transition:transform 1s var(--ease-silk)}
 .arch-frame:hover img{transform:scale(1.035)}
 .intro-file-card{width:100%;padding:19px 18px;border:1px solid var(--border-color);border-radius:var(--radius-card);background:var(--card-bg-solid);box-shadow:var(--shadow);min-width:0}
@@ -35,7 +35,7 @@
 .intro-file-state{color:var(--accent-text)}
 .intro-file-card h2{margin:12px 0 12px;color:var(--accent-text);font-family:var(--font-calligraphy);font-size:2rem;font-weight:400;line-height:1.1}
 .intro-file-table{display:grid;gap:0}
-.intro-file-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px;padding:8px 0;border-top:1px solid rgba(46,139,87,.13);font-size:.74rem;line-height:1.4}
+.intro-file-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px;padding:8px 0;border-top:1px solid rgba(86,157,225,.17);font-size:.74rem;line-height:1.4}
 .intro-file-row code{overflow-wrap:anywhere;color:var(--accent-text);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em}
 .intro-file-row>span:last-child{color:var(--text-muted)}
 .intro-file-header{color:var(--text-muted);font-size:.58rem;font-weight:800;letter-spacing:.04em}
@@ -43,7 +43,7 @@
 @media(max-width:1000px){
   .navbar{gap:10px;padding-inline:14px}
   .nav-brand{font-size:1rem;letter-spacing:.16em}
-  .nav-brand img{width:36px;height:36px}
+  .nav-brand .brand-mark{width:38px;height:38px}
   .nav-btn{padding-inline:9px;font-size:.84rem}
   .intro-slide-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:25px}
   .intro-art{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
@@ -67,7 +67,7 @@
   .nav-links.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
   .nav-btn{justify-content:flex-start;width:100%;padding:11px 15px;border-radius:12px}
   .nav-btn::after{display:none}
-  .nav-btn:hover,.nav-btn.active{background:rgba(46,139,87,.09)}
+  .nav-btn:hover,.nav-btn.active{background:rgba(75,156,242,.1)}
   .slide-intro{min-height:0;padding-top:20px}
   .intro-slide-grid{grid-template-columns:1fr;gap:34px}
   .slide-copy{max-width:720px;text-align:center;margin-inline:auto}
@@ -81,7 +81,7 @@
   .presentation-shell{padding:calc(88px + env(safe-area-inset-top)) 15px 32px}
   .navbar{width:calc(100% - 20px);min-height:56px;padding:7px 10px}
   .nav-brand{gap:8px;font-size:.9rem;letter-spacing:.12em}
-  .nav-brand img{width:34px;height:34px}
+  .nav-brand .brand-mark{width:36px;height:36px}
   .nav-actions{gap:0}
   .nav-icon-btn,.mobile-menu-btn{width:36px;height:36px}
   .slide{padding:38px 0 45px}

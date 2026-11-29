@@ -8,16 +8,16 @@
 }
 .nav-btn::after{position:absolute;bottom:3px;left:50%;width:22px;height:2px;transform:translateX(-50%) scaleX(0);border-radius:2px;background:var(--accent-gold);content:"";transition:transform var(--transition-base)}
 .nav-btn:hover,.nav-btn.active{color:var(--accent-text)}
-.nav-btn:hover{background:rgba(46,139,87,.055)}
+.nav-btn:hover{background:rgba(75,156,242,.08)}
 .nav-btn.active::after{transform:translateX(-50%) scaleX(1)}
 .nav-icon-btn{display:grid;width:40px;height:40px;place-items:center;border:1px solid transparent;border-radius:50%;color:var(--text-muted);background:transparent;cursor:pointer;transition:all var(--transition-base)}
-.nav-icon-btn:hover{color:var(--accent);background:rgba(46,139,87,.09)}
+.nav-icon-btn:hover{color:var(--accent);background:rgba(75,156,242,.12)}
 .nav-icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 27px;border:1px solid var(--accent);border-radius:var(--radius-pill);color:var(--accent-text);background:var(--bg-base);box-shadow:var(--shadow);font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:all var(--transition-base)}
 .button:hover{transform:translateY(-2px);color:#fff;background:var(--accent);box-shadow:var(--shadow-glow)}
 .button-secondary{color:var(--accent-text);background:var(--card-bg-solid)}
 .pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border:1px solid var(--border-color);border-radius:var(--radius-pill);color:var(--text-muted);background:var(--card-bg);font-size:.82rem;font-weight:700}
-.pill-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(46,139,87,.12)}
+.pill-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(75,156,242,.14)}
 .reveal{opacity:1;transform:none;transition:opacity .65s var(--ease-silk),transform .65s var(--ease-silk)}
 .js-enabled .reveal:not(.visible){opacity:0;transform:translateY(18px);pointer-events:none}
 .js-enabled .reveal.visible{opacity:1;transform:translateY(0)}

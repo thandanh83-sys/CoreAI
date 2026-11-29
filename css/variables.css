@@ -1,69 +1,21 @@
 :root{
-  color-scheme:light;
-  --bg-base:#f7fcf9;
-  --text-main:#112a20;
-  --text-muted:#4a6b5d;
-  --ink-soft:#1b3b2f;
-  --accent:#2e8b57;
-  --accent-hover:#1e6640;
-  --accent-text:#1a5232;
-  --accent-gold:#c9a96e;
-  --gold-soft:#e8dcc4;
-  --gold-deep:#a88b52;
-  --card-bg:rgba(255,255,255,.95);
-  --card-bg-solid:#fff;
-  --veil:rgba(247,252,249,.88);
-  --border-color:rgba(46,139,87,.25);
-  --line-hairline:1px solid rgba(46,139,87,.15);
-  --text-strong:#112a20;
-  --text-soft:#4a6b5d;
-  --surface:rgba(255,255,255,.9);
-  --surface-solid:#fff;
-  --shadow:0 10px 30px rgba(26,82,50,.08);
-  --shadow-heavy:0 20px 50px rgba(0,0,0,.15);
-  --shadow-glow:0 0 15px rgba(46,139,87,.18);
-  --shadow-solid:0 8px 25px rgba(26,82,50,.12);
-  --font-calligraphy:"Alex Brush",cursive;
-  --font-body:"Times New Roman",Times,serif;
-  --font-title:var(--font-calligraphy);
-  --read-font-size:1.08rem;
-  --small-font-size:.85rem;
-  --radius-pill:50px;
-  --radius-card:24px;
-  --radius-sm:8px;
-  --radius-xs:4px;
-  --content-width:1100px;
-  --ease-silk:cubic-bezier(.25,.8,.25,1);
-  --ease-silk-sharp:cubic-bezier(.76,0,.24,1);
-  --transition-fast:.2s var(--ease-silk);
-  --transition-base:.3s var(--ease-silk);
-  --transition-slow:.5s var(--ease-silk);
+ color-scheme:light;--bg-base:#f3f9ff;--bg-deep:#e4f1ff;--text-main:#142b49;--text-muted:#526d8e;--ink-soft:#203d62;
+ --accent:#4b9cf2;--accent-hover:#2879d3;--accent-text:#2468b2;--accent-gold:#8bbff3;--gold-soft:#dcecff;--gold-deep:#4f91d4;
+ --card-bg:rgba(255,255,255,.78);--card-bg-solid:#fbfdff;--veil:rgba(243,249,255,.88);--border-color:rgba(86,157,225,.24);
+ --line-hairline:1px solid rgba(86,157,225,.16);--text-strong:#142b49;--text-soft:#526d8e;--surface:rgba(255,255,255,.74);--surface-solid:#fbfdff;
+ --shadow:0 12px 36px rgba(50,105,165,.09);--shadow-heavy:0 22px 60px rgba(26,70,125,.16);--shadow-glow:0 0 24px rgba(76,158,242,.2);--shadow-solid:0 9px 28px rgba(45,108,177,.12);
+ --logo-start:#174b9a;--logo-mid:#278fe8;--logo-end:#7adfff;
+ --font-calligraphy:"Alex Brush",cursive;--font-body:"Times New Roman",Times,serif;--font-title:var(--font-calligraphy);--read-font-size:1.08rem;--small-font-size:.85rem;
+ --radius-pill:50px;--radius-card:24px;--radius-sm:8px;--radius-xs:4px;--content-width:1100px;
+ --ease-silk:cubic-bezier(.25,.8,.25,1);--ease-silk-sharp:cubic-bezier(.76,0,.24,1);--transition-fast:.2s var(--ease-silk);--transition-base:.3s var(--ease-silk);--transition-slow:.5s var(--ease-silk)
 }
 :root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg-base:#101d17;
-  --text-main:#edf5ef;
-  --text-muted:#c0d2c5;
-  --ink-soft:#dcebe0;
-  --accent:#8bc5a2;
-  --accent-hover:#a6d9b9;
-  --accent-text:#b7e0c4;
-  --accent-gold:#d4bb88;
-  --gold-soft:#453d2d;
-  --gold-deep:#e1c995;
-  --card-bg:rgba(20,39,29,.96);
-  --card-bg-solid:#172b20;
-  --veil:rgba(8,18,12,.88);
-  --border-color:rgba(139,197,162,.25);
-  --line-hairline:1px solid rgba(139,197,162,.18);
-  --text-strong:#f4faf5;
-  --text-soft:#c0d2c5;
-  --surface:rgba(20,39,29,.92);
-  --surface-solid:#172b20;
-  --shadow:0 10px 30px rgba(0,0,0,.2);
-  --shadow-heavy:0 20px 50px rgba(0,0,0,.36);
-  --shadow-glow:0 0 18px rgba(139,197,162,.12);
-  --shadow-solid:0 8px 25px rgba(0,0,0,.25);
+ color-scheme:dark;--bg-base:#07152b;--bg-deep:#0c2142;--text-main:#edf6ff;--text-muted:#b3c9e5;--ink-soft:#dcecff;
+ --accent:#67b5ff;--accent-hover:#8acaff;--accent-text:#9bd1ff;--accent-gold:#69c9f5;--gold-soft:#16365d;--gold-deep:#9bdcff;
+ --card-bg:rgba(9,28,54,.78);--card-bg-solid:#0d2342;--veil:rgba(5,16,34,.9);--border-color:rgba(104,181,255,.24);
+ --line-hairline:1px solid rgba(104,181,255,.17);--text-strong:#f3f9ff;--text-soft:#b3c9e5;--surface:rgba(10,30,57,.82);--surface-solid:#0d2342;
+ --shadow:0 12px 36px rgba(0,0,0,.2);--shadow-heavy:0 22px 60px rgba(0,0,0,.42);--shadow-glow:0 0 26px rgba(63,159,245,.17);--shadow-solid:0 9px 28px rgba(0,0,0,.28);
+ --logo-start:#9bdcff;--logo-mid:#55adff;--logo-end:#2879d3
 }
 html{scroll-behavior:smooth;scroll-padding-top:110px;background:var(--bg-base)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
