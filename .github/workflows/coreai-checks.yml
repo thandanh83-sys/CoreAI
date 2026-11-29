@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate GitHub Pages HTML and CSS
+        run: python scripts/validate-presentation.py
       - name: Run JavaScript and local Python bridge tests
         run: npm --prefix library test
       - name: Run agent subsystem package tests
