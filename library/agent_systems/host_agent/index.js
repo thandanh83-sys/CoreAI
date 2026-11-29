@@ -31,7 +31,7 @@ function normalizeHandlers(capabilityHandlers) {
   return handlers;
 }
 
-async function appendAuditEvents(auditLogger, {principal, scopeId, steps, decision, reasonCode, selectedCapability} = {}) {
+async function appendAuditEvents(auditLogger, {principal, scopeId, steps, decision, reasonCode, selectedCapability, eventType = "host-agent-preflight"} = {}) {
   if (!auditLogger) return true;
   const selected = selectedCapability
     ? steps.filter(step => step.capability === selectedCapability).slice(0, 1)
@@ -40,7 +40,7 @@ async function appendAuditEvents(auditLogger, {principal, scopeId, steps, decisi
     await auditLogger.record({
       scopeId,
       actorId: principal.id,
-      eventType: "host-agent-preflight",
+      eventType,
       actionId: step.id,
       capability: step.capability,
       decision,
@@ -232,6 +232,15 @@ export class HostAgent {
     )].sort();
 
     if (missingPolicies.length) {
+      try {
+        await appendAuditEvents(this.auditLogger, {
+          principal, scopeId, steps, decision: "denied",
+          reasonCode: "capability-policy-missing",
+          selectedCapability: missingPolicies[0]
+        });
+      } catch {
+        // Missing policy remains a denial even when its audit append fails.
+      }
       return {
         ok: false,
         status: "denied",
@@ -262,6 +271,15 @@ export class HostAgent {
       }
 
       if (!allowed) {
+        try {
+          await appendAuditEvents(this.auditLogger, {
+            principal, scopeId, steps, decision: "denied",
+            reasonCode: "host-authorization-denied",
+            selectedCapability: step.capability
+          });
+        } catch {
+          // Authorization denial remains in force even when audit storage fails.
+        }
         return {
           ok: false,
           status: "denied",
@@ -281,6 +299,15 @@ export class HostAgent {
     );
     for (const step of approvalSteps) {
       if (!this.verifyApproval) {
+        try {
+          await appendAuditEvents(this.auditLogger, {
+            principal, scopeId, steps, decision: "approval_required",
+            reasonCode: "approval-verifier-unavailable",
+            selectedCapability: step.capability
+          });
+        } catch {
+          // The approval gate remains closed if audit storage also fails.
+        }
         return {
           ok: false,
           status: "approval_required",
@@ -309,6 +336,15 @@ export class HostAgent {
       }
 
       if (!approved) {
+        try {
+          await appendAuditEvents(this.auditLogger, {
+            principal, scopeId, steps, decision: "approval_required",
+            reasonCode: "approval-not-verified",
+            selectedCapability: step.capability
+          });
+        } catch {
+          // The approval gate remains closed if audit storage also fails.
+        }
         return {
           ok: false,
           status: "approval_required",
@@ -415,6 +451,22 @@ export class HostAgent {
       },
       execution
     };
+
+    if (this.auditLogger) {
+      try {
+        await appendAuditEvents(this.auditLogger, {
+          principal,
+          scopeId,
+          steps,
+          decision: execution.status === "completed" ? "allowed" : "failed",
+          reasonCode: execution.status === "completed" ? "execution-completed" : "execution-not-completed",
+          eventType: "host-agent-execution-result"
+        });
+        response.audit = {recorded: true};
+      } catch {
+        response.audit = {recorded: false, code: "AUDIT_RESULT_WRITE_FAILED"};
+      }
+    }
 
     if (this.experienceArchive) {
       try {
