@@ -999,3 +999,42 @@ html[data-theme="dark"] .intro-file-row code, html[data-theme="dark"] .intro-fil
 }
 html[data-theme="dark"] .presentation-mark img,
 html[data-theme="dark"] .folder-illustration { filter:brightness(1.18) saturate(.9); }
+
+/* Glass artwork cards for the project map. */
+.folder-list > div {
+  position:relative;
+  min-width:0;
+  padding:20px 22px;
+  border:1px solid rgba(103,157,207,.2);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(225,240,255,.52));
+  box-shadow:0 12px 30px rgba(52,103,157,.08);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.folder-list > div:hover {
+  transform:translateY(-4px);
+  border-color:rgba(61,143,221,.48);
+  box-shadow:0 18px 38px rgba(52,103,157,.14);
+}
+.folder-illustration {
+  width:72px;
+  height:72px;
+  object-fit:contain;
+  filter:drop-shadow(0 8px 12px rgba(28,91,167,.16));
+}
+.folder-list strong { letter-spacing:-.02em; }
+.folder-list p { font-size:.94rem; line-height:1.55; }
+html[data-theme="dark"] .folder-list > div {
+  border-color:rgba(112,177,240,.22);
+  background:linear-gradient(145deg,rgba(14,38,72,.88),rgba(9,25,51,.72));
+  box-shadow:0 14px 34px rgba(0,0,0,.18);
+}
+html[data-theme="dark"] .folder-list strong { color:#e7f4ff; }
+html[data-theme="dark"] .folder-list p { color:#b9d2eb; }
+@media(max-width:600px) {
+  .folder-list > div { padding:18px 16px; border-radius:17px; }
+  .folder-illustration { width:58px; height:58px; }
+  .folder-list p { font-size:.88rem; }
+}
