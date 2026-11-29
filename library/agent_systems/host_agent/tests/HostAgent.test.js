@@ -1,5 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {mkdtemp, rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {ExperienceArchive} from "../../../memory_systems/experience_archive/index.js";
 import {HostAgent} from "../index.js";
 
 const playbook = {
@@ -184,4 +188,53 @@ test("rejects requests without a trusted principal", async () => {
 test("requires an explicit authorization policy and valid concurrency bounds", () => {
   assert.throws(() => new HostAgent({playbooks: [playbook]}), /authorizeCapability/);
   assert.throws(() => makeAgent({maxConcurrency: 0}), /maxConcurrency/);
+});
+
+test("archives bounded run metadata when an ExperienceArchive is injected", async () => {
+  const root = await mkdtemp(join(tmpdir(), "coreai-host-archive-"));
+  try {
+    const archive = new ExperienceArchive({filePath: join(root, "archive.json")});
+    const agent = makeAgent({experienceArchive: archive});
+    const result = await agent.run(
+      {intent: "research-topic"},
+      {
+        principal,
+        input: {notes: "do not persist this input"},
+        runId: "host-run-001",
+        taskId: "host-task-001",
+        evaluation: {evaluatorId: "quality-v1", passed: true, score: 0.9}
+      }
+    );
+
+    assert.equal(result.status, "completed");
+    assert.deepEqual(result.archive, {recorded: true});
+    assert.equal(result.runId, "host-run-001");
+    const record = await archive.get("host-run-001", {scopeId: principal.id});
+    assert.equal(record.status, "completed");
+    assert.equal(record.taskId, "host-task-001");
+    assert.equal(record.steps.length, 2);
+    assert.equal(record.steps[0].capability, "retrieve-notes");
+    assert.equal(record.evaluation.passed, true);
+    assert.equal(Object.hasOwn(record, "input"), false);
+    assert.equal(JSON.stringify(record).includes("do not persist this input"), false);
+  } finally {
+    await rm(root, {recursive: true, force: true});
+  }
+});
+
+test("does not mask execution results when archive persistence fails", async () => {
+  const agent = makeAgent({
+    experienceArchive: {
+      record: async () => { throw new Error("archive path or payload detail must not leak"); }
+    }
+  });
+  const result = await agent.run(
+    {intent: "research-topic"},
+    {principal, runId: "host-run-002", taskId: "host-task-002"}
+  );
+
+  assert.equal(result.status, "completed");
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.archive, {recorded: false, code: "ARCHIVE_WRITE_FAILED"});
+  assert.equal(JSON.stringify(result.archive).includes("payload detail"), false);
 });
