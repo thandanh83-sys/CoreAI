@@ -429,3 +429,21 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Proxy items remain classified proposals or supporting capabilities; no proxy listener/tunnel/egress service was deployed.
 - AI metadata definitions remain optional contracts and do not enable collection or persistence.
 - HTML metadata remains a web-client policy reference; security headers must be configured at the server/edge layer.
+
+
+## 2026-11-29 — Complete the configuration profile pack
+
+### Changes
+- Expanded `configs/README.md` and the platform guide into a navigable configuration map.
+- Expanded the unified platform example and linked seven focused profiles: providers, storage, agent runtime, retrieval, tool policy, security and observability.
+- Added safe, explicit defaults: no provider registration, no automatic failover/discovery, no autonomous dispatch, no source-archive execution, no shell/arbitrary-code/external-write tools, no vector/embedding services, and no prompt/response payload logging.
+- Added `scripts/validate-config-bundle.py` to validate linked paths, INI sections, resource bounds, secret-like keys and inactive-by-default capabilities.
+- Added the bundle validator to the existing GitHub Actions JavaScript job and documented both config validation commands.
+
+### Runtime boundary
+- Profiles are complete reference examples, not a live runtime loader. They do not install provider SDKs, create databases, provision secrets, enable API gateways or add unimplemented features.
+- Provider endpoint/credential environment-variable entries are names only; the current CoreAI runtime does not read them automatically.
+- Existing local lexical search, knowledge graph and versioned JSON state are represented separately from planned embedding/vector/distributed services.
+
+### Validation boundary
+- GitHub Actions will validate the committed profiles and existing platform contract. A passing config validator confirms file structure and policy defaults; it does not prove that an unimplemented service is deployable or active.

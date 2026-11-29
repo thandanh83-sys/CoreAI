@@ -29,7 +29,8 @@
 - [Unified AI Platform Architecture](docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md): kiến trúc đích cho iOS, Android, Web, CLI và automation dùng chung gateway, orchestration và data contracts.
 - [Platform Agent Roadmap](docs/PLATFORM_AGENT_ROADMAP.md): 6 nhóm, 21 vai trò; đánh dấu phần có sẵn một phần và phần chưa triển khai.
 - [Platform request schema](schemas/platform-request-envelope.schema.json): hợp đồng JSON đầu vào thống nhất.
-- [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tham khảo, chưa được runtime hiện tại tự nạp.
+- [Configuration pack](configs/README.md): bộ profile platform, provider, storage, agent, retrieval, tool policy, security và observability; các file mẫu chưa được runtime tự nạp.
+- [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tổng hợp có liên kết tới các profile con.
 - [Resource taxonomy](CATALOG/resource-taxonomy.json): nhãn đa chiều AI_TYPE, IND, SUB và USE.
 
 ## Unified Platform, Proxy & Metadata Registry
@@ -99,6 +100,8 @@ Chi tiết tại [Architecture overview](docs/COREAI_OVERVIEW.md) và [Duplicate
 npm --prefix library run catalog:build
 npm --prefix library test
 python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
+python scripts/validate-platform-config.py configs/platform/ai-platform.example.ini
+python scripts/validate-config-bundle.py
 ```
 
 GitHub Actions kiểm tra JavaScript, Python bridge, Prompt Linter và tính nhất quán của catalog trên mỗi push vào `main`.

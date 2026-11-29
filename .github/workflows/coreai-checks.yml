@@ -29,6 +29,8 @@ jobs:
           git diff --exit-code -- CATALOG/discovered-components.json CATALOG/discovered-agents.json CATALOG/index.json
       - name: Validate platform example config and contracts
         run: python scripts/validate-platform-config.py configs/platform/ai-platform.example.ini
+      - name: Validate complete configuration profile bundle
+        run: python scripts/validate-config-bundle.py
 
   python:
     runs-on: ubuntu-latest
