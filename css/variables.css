@@ -36,6 +36,33 @@
   --transition: .25s var(--ease);
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #071421;
+  --bg-soft: #0d1d2c;
+  --bg-blue: #132b42;
+  --blue-mist: #1a3b58;
+  --surface: rgba(15, 31, 48, .78);
+  --surface-solid: #112236;
+  --surface-blue: rgba(20, 43, 65, .82);
+  --text: #d7e7f5;
+  --text-strong: #eff7ff;
+  --muted: #b1c5d8;
+  --subtle: #8faac2;
+  --accent: #90bfe5;
+  --accent-deep: #b4d8f4;
+  --accent-soft: #244968;
+  --accent-pale: #1b3852;
+  --teal: #91c2d5;
+  --seal: #a9d2f2;
+  --line: rgba(162, 198, 228, .18);
+  --line-strong: rgba(157, 199, 234, .34);
+  --header: rgba(7, 18, 31, .84);
+  --shadow-sm: 0 10px 30px rgba(0, 0, 0, .24);
+  --shadow-lg: 0 26px 76px rgba(0, 0, 0, .40);
+  --grid-line: rgba(151, 192, 225, .06);
+}
+
 html {
   color-scheme: light;
   scroll-behavior: smooth;
