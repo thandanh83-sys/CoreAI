@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "audit-logger",
+  "type": "system",
+  "name": "Append-Only Audit Logger",
+  "version": "0.1.0",
+  "category": "governance",
+  "description": "Persists allowlisted audit metadata in a versioned local JSON journal with a SHA-256 hash chain; rejects free-form payloads and fails closed on unrecoverable integrity errors.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "AuditLogger",
+  "capabilities": [
+    "append-structured-audit-events",
+    "verify-audit-hash-chain",
+    "query-audit-events-by-scope",
+    "reject-unstructured-audit-payloads"
+  ],
+  "keywords": [
+    "audit log",
+    "hash chain",
+    "governance",
+    "event provenance",
+    "local audit"
+  ],
+  "tags": [
+    "experimental",
+    "append-only-api",
+    "metadata-only",
+    "hash-chain-not-signature",
+    "local-json"
+  ],
+  "dependencies": [
+    "versioned-state-store",
+    "nodejs-standard-library"
+  ],
+  "status": "EXPERIMENTAL"
+}
