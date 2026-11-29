@@ -1,0 +1,963 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/google/langextract",
+  "commit": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+  "tree_sha": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+  "tree_entries": 182,
+  "blob_count": 157,
+  "text_files_preserved": 151,
+  "binary_images_indexed": 6,
+  "archive_prefix": "sources/vendor/google-langextract/",
+  "files": [
+    {
+      "path": ".github/CODEOWNERS",
+      "upstream_blob_sha": "76358fcc21a0e584e34e8e0af386a5e3da29d7d5",
+      "archived_blob_sha": "76358fcc21a0e584e34e8e0af386a5e3da29d7d5",
+      "size": 96
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/1-bug.md",
+      "upstream_blob_sha": "c292af1dd328a25c55208ef69dc59b036c337435",
+      "archived_blob_sha": "c292af1dd328a25c55208ef69dc59b036c337435",
+      "size": 791
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/2-feature-request.md",
+      "upstream_blob_sha": "0755e5191e4c7e04e472b6fc1b5c3287032f5078",
+      "archived_blob_sha": "0755e5191e4c7e04e472b6fc1b5c3287032f5078",
+      "size": 982
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "upstream_blob_sha": "ceaea0902608544be98b37f0543d952104cd1736",
+      "archived_blob_sha": "ceaea0902608544be98b37f0543d952104cd1736",
+      "size": 1172
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE/pull_request_template.md",
+      "upstream_blob_sha": "e98b755b887ec180c04fa5f2812633e5457c4a98",
+      "archived_blob_sha": "e98b755b887ec180c04fa5f2812633e5457c4a98",
+      "size": 2051
+    },
+    {
+      "path": ".github/scripts/add-new-checks.sh",
+      "upstream_blob_sha": "1b4bf6fb9fc742ff7166658a1977510a8b2c498e",
+      "archived_blob_sha": "1b4bf6fb9fc742ff7166658a1977510a8b2c498e",
+      "size": 1709
+    },
+    {
+      "path": ".github/scripts/add-size-labels.sh",
+      "upstream_blob_sha": "d3e6795c4f123880879e83d1517ee236ea380ab0",
+      "archived_blob_sha": "d3e6795c4f123880879e83d1517ee236ea380ab0",
+      "size": 1925
+    },
+    {
+      "path": ".github/scripts/pr_security_check.py",
+      "upstream_blob_sha": "e31469f1fdfab9188af260196529613ff82e5ae6",
+      "archived_blob_sha": "e31469f1fdfab9188af260196529613ff82e5ae6",
+      "size": 30541
+    },
+    {
+      "path": ".github/scripts/revalidate-all-prs.sh",
+      "upstream_blob_sha": "5bf85c691f6df58969ce9bb55472f2a3597b7d14",
+      "archived_blob_sha": "5bf85c691f6df58969ce9bb55472f2a3597b7d14",
+      "size": 1272
+    },
+    {
+      "path": ".github/scripts/zenodo_publish.py",
+      "upstream_blob_sha": "028ff8129523208679bc7d338fe79bb0bd94bc97",
+      "archived_blob_sha": "028ff8129523208679bc7d338fe79bb0bd94bc97",
+      "size": 7636
+    },
+    {
+      "path": ".github/workflows/auto-update-pr.yaml",
+      "upstream_blob_sha": "56b37aa576520d0aa9ce7fd3e8e8421aca9ce1da",
+      "archived_blob_sha": "56b37aa576520d0aa9ce7fd3e8e8421aca9ce1da",
+      "size": 7528
+    },
+    {
+      "path": ".github/workflows/check-infrastructure-changes.yml",
+      "upstream_blob_sha": "204350c5aca0c810244bc58f08ac66f50039980a",
+      "archived_blob_sha": "204350c5aca0c810244bc58f08ac66f50039980a",
+      "size": 5352
+    },
+    {
+      "path": ".github/workflows/check-linked-issue.yml",
+      "upstream_blob_sha": "6eb895c2355781cc4fb981e3ebb7c8dd0a7fde25",
+      "archived_blob_sha": "6eb895c2355781cc4fb981e3ebb7c8dd0a7fde25",
+      "size": 9341
+    },
+    {
+      "path": ".github/workflows/check-pr-security.yml",
+      "upstream_blob_sha": "c812bba8127b11d4b53833473a1b8a81c8edc228",
+      "archived_blob_sha": "c812bba8127b11d4b53833473a1b8a81c8edc228",
+      "size": 5292
+    },
+    {
+      "path": ".github/workflows/check-pr-size.yml",
+      "upstream_blob_sha": "eb745d87bf39b50cd3a94b1325b10457b2d5e332",
+      "archived_blob_sha": "eb745d87bf39b50cd3a94b1325b10457b2d5e332",
+      "size": 5799
+    },
+    {
+      "path": ".github/workflows/check-pr-up-to-date.yaml",
+      "upstream_blob_sha": "ef4a78bb89af213472a18b8059d5d484c28c0825",
+      "archived_blob_sha": "ef4a78bb89af213472a18b8059d5d484c28c0825",
+      "size": 3572
+    },
+    {
+      "path": ".github/workflows/ci.yaml",
+      "upstream_blob_sha": "196082ed7986f7ecb14d32d23d4037f88e17792c",
+      "archived_blob_sha": "196082ed7986f7ecb14d32d23d4037f88e17792c",
+      "size": 23040
+    },
+    {
+      "path": ".github/workflows/publish.yml",
+      "upstream_blob_sha": "1d58946260d1465bb98368590a1a7d405da896cd",
+      "archived_blob_sha": "1d58946260d1465bb98368590a1a7d405da896cd",
+      "size": 1557
+    },
+    {
+      "path": ".github/workflows/revalidate-pr.yml",
+      "upstream_blob_sha": "349e26ee93437963ac99c989c656db99da9e6887",
+      "archived_blob_sha": "349e26ee93437963ac99c989c656db99da9e6887",
+      "size": 7493
+    },
+    {
+      "path": ".github/workflows/validate-community-providers.yaml",
+      "upstream_blob_sha": "ea82b993441214eab45db38579b5c9186c0a22b6",
+      "archived_blob_sha": "ea82b993441214eab45db38579b5c9186c0a22b6",
+      "size": 1372
+    },
+    {
+      "path": ".github/workflows/validate_pr_template.yaml",
+      "upstream_blob_sha": "09438d3ca303ba6c8e69a17e63dcd95bcbe459d4",
+      "archived_blob_sha": "09438d3ca303ba6c8e69a17e63dcd95bcbe459d4",
+      "size": 5490
+    },
+    {
+      "path": ".github/workflows/zenodo-publish.yml",
+      "upstream_blob_sha": "7f29e75bbcd3e963cd974eca1f9860bfde167487",
+      "archived_blob_sha": "7f29e75bbcd3e963cd974eca1f9860bfde167487",
+      "size": 2515
+    },
+    {
+      "path": ".gitignore",
+      "upstream_blob_sha": "896b7067d1306f775c2ea40dffbd8233f589d96d",
+      "archived_blob_sha": "896b7067d1306f775c2ea40dffbd8233f589d96d",
+      "size": 2414
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "upstream_blob_sha": "0ba0943a39fb38cc2ac36ad731b5b31fdbc11801",
+      "archived_blob_sha": "0ba0943a39fb38cc2ac36ad731b5b31fdbc11801",
+      "size": 1723
+    },
+    {
+      "path": ".pylintrc",
+      "upstream_blob_sha": "f817e78e42299b56826d9f007ce8580c119ee274",
+      "archived_blob_sha": "f817e78e42299b56826d9f007ce8580c119ee274",
+      "size": 13440
+    },
+    {
+      "path": "CITATION.cff",
+      "upstream_blob_sha": "fdac87ca60e9b05ab1ed82c745699fa2a7e13657",
+      "archived_blob_sha": "fdac87ca60e9b05ab1ed82c745699fa2a7e13657",
+      "size": 1589
+    },
+    {
+      "path": "COMMUNITY_PROVIDERS.md",
+      "upstream_blob_sha": "f803236539481f9d1eedcb3a2f00cd00d15eeb9e",
+      "archived_blob_sha": "f803236539481f9d1eedcb3a2f00cd00d15eeb9e",
+      "size": 4335
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "upstream_blob_sha": "a2eda8d3fc26b3e3f7b45a9d846ff9abfe79cedd",
+      "archived_blob_sha": "a2eda8d3fc26b3e3f7b45a9d846ff9abfe79cedd",
+      "size": 8606
+    },
+    {
+      "path": "Dockerfile",
+      "upstream_blob_sha": "e8a74312fcd7e158ca13e77349de93158136ccad",
+      "archived_blob_sha": "e8a74312fcd7e158ca13e77349de93158136ccad",
+      "size": 214
+    },
+    {
+      "path": "LICENSE",
+      "upstream_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "archived_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "size": 11358
+    },
+    {
+      "path": "README.md",
+      "upstream_blob_sha": "7fdba9d5d447e20aeabbf58288ed523d8ef5c43b",
+      "archived_blob_sha": "7fdba9d5d447e20aeabbf58288ed523d8ef5c43b",
+      "size": 21964
+    },
+    {
+      "path": "autoformat.sh",
+      "upstream_blob_sha": "0ac5951e9e93d6816fa9fba97a649dd1d802846c",
+      "archived_blob_sha": "0ac5951e9e93d6816fa9fba97a649dd1d802846c",
+      "size": 3437
+    },
+    {
+      "path": "benchmarks/benchmark.py",
+      "upstream_blob_sha": "ef17f514c288e2a38ee1d6a09c444c5718bbb28a",
+      "archived_blob_sha": "ef17f514c288e2a38ee1d6a09c444c5718bbb28a",
+      "size": 13697
+    },
+    {
+      "path": "benchmarks/config.py",
+      "upstream_blob_sha": "60badaaba6db65f5c98f9e3a70811ca1e4371708",
+      "archived_blob_sha": "60badaaba6db65f5c98f9e3a70811ca1e4371708",
+      "size": 3181
+    },
+    {
+      "path": "benchmarks/fuzzy_benchmark.py",
+      "upstream_blob_sha": "18cc58a9a7133d2528310543faa7997c42ca2fa5",
+      "archived_blob_sha": "18cc58a9a7133d2528310543faa7997c42ca2fa5",
+      "size": 15040
+    },
+    {
+      "path": "benchmarks/plotting.py",
+      "upstream_blob_sha": "e2e8b8516bf04ab69188defb46782abca64f5b45",
+      "archived_blob_sha": "e2e8b8516bf04ab69188defb46782abca64f5b45",
+      "size": 20231
+    },
+    {
+      "path": "benchmarks/utils.py",
+      "upstream_blob_sha": "e36b1c950cb3ab5a69d6e45088d8d1f7a0eebe32",
+      "archived_blob_sha": "e36b1c950cb3ab5a69d6e45088d8d1f7a0eebe32",
+      "size": 5279
+    },
+    {
+      "path": "docs/_static/langextract_concept.html",
+      "upstream_blob_sha": "4b0056280236d3cd1c6b8fd97262399fe531a346",
+      "archived_blob_sha": "4b0056280236d3cd1c6b8fd97262399fe531a346",
+      "size": 26263
+    },
+    {
+      "path": "docs/_static/logo.svg",
+      "upstream_blob_sha": "47a0266eacd0822effe63b55a64827daf9db1c70",
+      "archived_blob_sha": "47a0266eacd0822effe63b55a64827daf9db1c70",
+      "size": 1589
+    },
+    {
+      "path": "docs/examples/batch_api_example.md",
+      "upstream_blob_sha": "3b951e3435c71d5bb876fb690c9e2750022d8256",
+      "archived_blob_sha": "3b951e3435c71d5bb876fb690c9e2750022d8256",
+      "size": 5911
+    },
+    {
+      "path": "docs/examples/japanese_extraction.md",
+      "upstream_blob_sha": "12410144228f4d914b92480756d06cea6c78aa24",
+      "archived_blob_sha": "12410144228f4d914b92480756d06cea6c78aa24",
+      "size": 2310
+    },
+    {
+      "path": "docs/examples/longer_text_example.md",
+      "upstream_blob_sha": "65e7ffd0f70cafb7ee43ae3a7c175fde45480178",
+      "archived_blob_sha": "65e7ffd0f70cafb7ee43ae3a7c175fde45480178",
+      "size": 10195
+    },
+    {
+      "path": "docs/examples/medication_examples.md",
+      "upstream_blob_sha": "fd609ae8c7c6fe3e0fc08e82130baf83a0379d42",
+      "archived_blob_sha": "fd609ae8c7c6fe3e0fc08e82130baf83a0379d42",
+      "size": 10548
+    },
+    {
+      "path": "docs/examples/output_schema.md",
+      "upstream_blob_sha": "94be5173007ddd875b211620015bc011cf14c60e",
+      "archived_blob_sha": "94be5173007ddd875b211620015bc011cf14c60e",
+      "size": 8385
+    },
+    {
+      "path": "examples/custom_provider_plugin/README.md",
+      "upstream_blob_sha": "4fad737332d69d2c813c80c951b93880038086d3",
+      "archived_blob_sha": "4fad737332d69d2c813c80c951b93880038086d3",
+      "size": 7115
+    },
+    {
+      "path": "examples/custom_provider_plugin/langextract_provider_example/__init__.py",
+      "upstream_blob_sha": "abd57fceaabbb8b0a80984638176ba0ab3b668e3",
+      "archived_blob_sha": "abd57fceaabbb8b0a80984638176ba0ab3b668e3",
+      "size": 760
+    },
+    {
+      "path": "examples/custom_provider_plugin/langextract_provider_example/provider.py",
+      "upstream_blob_sha": "37734893e209a5d2743889cab0e1b9e7fb9c0080",
+      "archived_blob_sha": "37734893e209a5d2743889cab0e1b9e7fb9c0080",
+      "size": 6105
+    },
+    {
+      "path": "examples/custom_provider_plugin/langextract_provider_example/schema.py",
+      "upstream_blob_sha": "a06ad6233301ff51793c3152a818a79c8e9aeb27",
+      "archived_blob_sha": "a06ad6233301ff51793c3152a818a79c8e9aeb27",
+      "size": 5601
+    },
+    {
+      "path": "examples/custom_provider_plugin/pyproject.toml",
+      "upstream_blob_sha": "bb1e12ed38b3958947a0d76ae785a7d66d4adf31",
+      "archived_blob_sha": "bb1e12ed38b3958947a0d76ae785a7d66d4adf31",
+      "size": 1391
+    },
+    {
+      "path": "examples/custom_provider_plugin/test_example_provider.py",
+      "upstream_blob_sha": "c2351b8bc6ef17016fdc7e2a204e2aece06c8c9b",
+      "archived_blob_sha": "c2351b8bc6ef17016fdc7e2a204e2aece06c8c9b",
+      "size": 1758
+    },
+    {
+      "path": "examples/notebooks/romeo_juliet_extraction.ipynb",
+      "upstream_blob_sha": "38dbf3646dda5d747c80c840f0507fd14a42f033",
+      "archived_blob_sha": "38dbf3646dda5d747c80c840f0507fd14a42f033",
+      "size": 8007
+    },
+    {
+      "path": "examples/ollama/.dockerignore",
+      "upstream_blob_sha": "773742527e5dc5d748423cb1768a022fd9482fa4",
+      "archived_blob_sha": "773742527e5dc5d748423cb1768a022fd9482fa4",
+      "size": 350
+    },
+    {
+      "path": "examples/ollama/Dockerfile",
+      "upstream_blob_sha": "26534301c4d651b3910b3899840e66d3fae67ce6",
+      "archived_blob_sha": "26534301c4d651b3910b3899840e66d3fae67ce6",
+      "size": 707
+    },
+    {
+      "path": "examples/ollama/README.md",
+      "upstream_blob_sha": "e40db932ae3721eea22a118da0c98a3278053af7",
+      "archived_blob_sha": "e40db932ae3721eea22a118da0c98a3278053af7",
+      "size": 1706
+    },
+    {
+      "path": "examples/ollama/demo_ollama.py",
+      "upstream_blob_sha": "de1bf82c16f5d677a4b8093ce46cc16023c62e83",
+      "archived_blob_sha": "de1bf82c16f5d677a4b8093ce46cc16023c62e83",
+      "size": 17566
+    },
+    {
+      "path": "examples/ollama/docker-compose.yml",
+      "upstream_blob_sha": "32e3be33d6f514ffdcd52018f4d334af2edc520c",
+      "archived_blob_sha": "32e3be33d6f514ffdcd52018f4d334af2edc520c",
+      "size": 1173
+    },
+    {
+      "path": "langextract/__init__.py",
+      "upstream_blob_sha": "d43b8308ba0712d5df19cf26e71923370a8b80e0",
+      "archived_blob_sha": "d43b8308ba0712d5df19cf26e71923370a8b80e0",
+      "size": 2977
+    },
+    {
+      "path": "langextract/_compat/README.md",
+      "upstream_blob_sha": "b15596ac948ca0675255c798647e29c2474b6a88",
+      "archived_blob_sha": "b15596ac948ca0675255c798647e29c2474b6a88",
+      "size": 2050
+    },
+    {
+      "path": "langextract/_compat/__init__.py",
+      "upstream_blob_sha": "f655c2289a61c221453692e6b0b7eb79548229c7",
+      "archived_blob_sha": "f655c2289a61c221453692e6b0b7eb79548229c7",
+      "size": 847
+    },
+    {
+      "path": "langextract/_compat/exceptions.py",
+      "upstream_blob_sha": "31f6a320b20c55b49d6bb8dc6433c41bd0b744dd",
+      "archived_blob_sha": "31f6a320b20c55b49d6bb8dc6433c41bd0b744dd",
+      "size": 1335
+    },
+    {
+      "path": "langextract/_compat/inference.py",
+      "upstream_blob_sha": "eccdb6cf6c8cf7a649638fe456ee5adb5ce205d7",
+      "archived_blob_sha": "eccdb6cf6c8cf7a649638fe456ee5adb5ce205d7",
+      "size": 1870
+    },
+    {
+      "path": "langextract/_compat/registry.py",
+      "upstream_blob_sha": "8b6ed7e4fe221ba0d8d68d7295b138d5b03748a2",
+      "archived_blob_sha": "8b6ed7e4fe221ba0d8d68d7295b138d5b03748a2",
+      "size": 1059
+    },
+    {
+      "path": "langextract/_compat/schema.py",
+      "upstream_blob_sha": "3fadae26ed3c774132d7c8b5ca3fe56db327ad9f",
+      "archived_blob_sha": "3fadae26ed3c774132d7c8b5ca3fe56db327ad9f",
+      "size": 1466
+    },
+    {
+      "path": "langextract/annotation.py",
+      "upstream_blob_sha": "3acbf5e9a9102b4ee751591b3ad52988b92d393a",
+      "archived_blob_sha": "3acbf5e9a9102b4ee751591b3ad52988b92d393a",
+      "size": 22033
+    },
+    {
+      "path": "langextract/chunking.py",
+      "upstream_blob_sha": "f9e914a41f689224d7a80802bc3bd3228e48a2ee",
+      "archived_blob_sha": "f9e914a41f689224d7a80802bc3bd3228e48a2ee",
+      "size": 16352
+    },
+    {
+      "path": "langextract/core/__init__.py",
+      "upstream_blob_sha": "81aa97ceba398c98ff5101d6cbbc4215783075c4",
+      "archived_blob_sha": "81aa97ceba398c98ff5101d6cbbc4215783075c4",
+      "size": 972
+    },
+    {
+      "path": "langextract/core/base_model.py",
+      "upstream_blob_sha": "9337023e747ef07749b90374a402fc9801f7c1f4",
+      "archived_blob_sha": "9337023e747ef07749b90374a402fc9801f7c1f4",
+      "size": 7566
+    },
+    {
+      "path": "langextract/core/data.py",
+      "upstream_blob_sha": "4e610ee988847d14af08f9626495c26040582513",
+      "archived_blob_sha": "4e610ee988847d14af08f9626495c26040582513",
+      "size": 8557
+    },
+    {
+      "path": "langextract/core/debug_utils.py",
+      "upstream_blob_sha": "603dfcefbbd7782458f3cb48348d8d497e8f20f9",
+      "archived_blob_sha": "603dfcefbbd7782458f3cb48348d8d497e8f20f9",
+      "size": 5205
+    },
+    {
+      "path": "langextract/core/exceptions.py",
+      "upstream_blob_sha": "dcdd19bac95e88ac3a5019a84cbf4c959ee55c6b",
+      "archived_blob_sha": "dcdd19bac95e88ac3a5019a84cbf4c959ee55c6b",
+      "size": 4986
+    },
+    {
+      "path": "langextract/core/format_handler.py",
+      "upstream_blob_sha": "0e12e01a7f2f6c204a206a6eb940cd1d4f069c0c",
+      "archived_blob_sha": "0e12e01a7f2f6c204a206a6eb940cd1d4f069c0c",
+      "size": 16176
+    },
+    {
+      "path": "langextract/core/output_schema.py",
+      "upstream_blob_sha": "dc9cf48716798ec92052da8bcb783a4ef350c474",
+      "archived_blob_sha": "dc9cf48716798ec92052da8bcb783a4ef350c474",
+      "size": 10967
+    },
+    {
+      "path": "langextract/core/schema.py",
+      "upstream_blob_sha": "44a61cf4fcf726cfa84b0939794829a1a5f2d244",
+      "archived_blob_sha": "44a61cf4fcf726cfa84b0939794829a1a5f2d244",
+      "size": 5500
+    },
+    {
+      "path": "langextract/core/tokenizer.py",
+      "upstream_blob_sha": "a46e531195b79f611b847f606bfd5d81e24fa4a2",
+      "archived_blob_sha": "a46e531195b79f611b847f606bfd5d81e24fa4a2",
+      "size": 19244
+    },
+    {
+      "path": "langextract/core/types.py",
+      "upstream_blob_sha": "ea68df23320074b5026fd27e29e71464e2f1e54d",
+      "archived_blob_sha": "ea68df23320074b5026fd27e29e71464e2f1e54d",
+      "size": 1989
+    },
+    {
+      "path": "langextract/data.py",
+      "upstream_blob_sha": "0e757abc06d377b1d72194ad21a5a1041bbb75ea",
+      "archived_blob_sha": "0e757abc06d377b1d72194ad21a5a1041bbb75ea",
+      "size": 955
+    },
+    {
+      "path": "langextract/data_lib.py",
+      "upstream_blob_sha": "dadad063c3c37fbfa2a34048638116b16416d44c",
+      "archived_blob_sha": "dadad063c3c37fbfa2a34048638116b16416d44c",
+      "size": 4267
+    },
+    {
+      "path": "langextract/exceptions.py",
+      "upstream_blob_sha": "20ba21e8b15925489179eef77797321f77ade7cf",
+      "archived_blob_sha": "20ba21e8b15925489179eef77797321f77ade7cf",
+      "size": 1491
+    },
+    {
+      "path": "langextract/extraction.py",
+      "upstream_blob_sha": "bec15fd766dcc67e012d9d31af9cc7f2b28e7bc0",
+      "archived_blob_sha": "bec15fd766dcc67e012d9d31af9cc7f2b28e7bc0",
+      "size": 19849
+    },
+    {
+      "path": "langextract/factory.py",
+      "upstream_blob_sha": "3d2882bc200b42613181a9c91df7231cb22c22da",
+      "archived_blob_sha": "3d2882bc200b42613181a9c91df7231cb22c22da",
+      "size": 11725
+    },
+    {
+      "path": "langextract/inference.py",
+      "upstream_blob_sha": "74abd18a225d83e9a318b8accb5d188369682e44",
+      "archived_blob_sha": "74abd18a225d83e9a318b8accb5d188369682e44",
+      "size": 1107
+    },
+    {
+      "path": "langextract/io.py",
+      "upstream_blob_sha": "5b20dde2dc181a93ba175c2ed869590705ea4c28",
+      "archived_blob_sha": "5b20dde2dc181a93ba175c2ed869590705ea4c28",
+      "size": 10783
+    },
+    {
+      "path": "langextract/plugins.py",
+      "upstream_blob_sha": "ab4d2efff4ec0411953b1b22ca9bb137e1d92c82",
+      "archived_blob_sha": "ab4d2efff4ec0411953b1b22ca9bb137e1d92c82",
+      "size": 6663
+    },
+    {
+      "path": "langextract/progress.py",
+      "upstream_blob_sha": "3746339271eb352b2707077f9112de0baa596c89",
+      "archived_blob_sha": "3746339271eb352b2707077f9112de0baa596c89",
+      "size": 9906
+    },
+    {
+      "path": "langextract/prompt_validation.py",
+      "upstream_blob_sha": "566014d6e9edae1f7a1af945bde1cb2ead1d8775",
+      "archived_blob_sha": "566014d6e9edae1f7a1af945bde1cb2ead1d8775",
+      "size": 8665
+    },
+    {
+      "path": "langextract/prompting.py",
+      "upstream_blob_sha": "cdf1c827c858d3dac51fa728147b3f7aaeec2b8a",
+      "archived_blob_sha": "cdf1c827c858d3dac51fa728147b3f7aaeec2b8a",
+      "size": 8647
+    },
+    {
+      "path": "langextract/providers/README.md",
+      "upstream_blob_sha": "c4f9f419509ac5e091769615a0169b2c7ac60df6",
+      "archived_blob_sha": "c4f9f419509ac5e091769615a0169b2c7ac60df6",
+      "size": 22520
+    },
+    {
+      "path": "langextract/providers/__init__.py",
+      "upstream_blob_sha": "eb2af237a04dddf6d316fd8895d31db37aff3ea4",
+      "archived_blob_sha": "eb2af237a04dddf6d316fd8895d31db37aff3ea4",
+      "size": 4830
+    },
+    {
+      "path": "langextract/providers/builtin_registry.py",
+      "upstream_blob_sha": "aef362d89d50bcf4ee27a3e9230805e576e64d9f",
+      "archived_blob_sha": "aef362d89d50bcf4ee27a3e9230805e576e64d9f",
+      "size": 1610
+    },
+    {
+      "path": "langextract/providers/gemini.py",
+      "upstream_blob_sha": "d98c2666e353a46d4fcffb4cb01c9de155b611c3",
+      "archived_blob_sha": "d98c2666e353a46d4fcffb4cb01c9de155b611c3",
+      "size": 23135
+    },
+    {
+      "path": "langextract/providers/gemini_batch.py",
+      "upstream_blob_sha": "37d2092a8344ef6e099cca6739ede3cc8891650c",
+      "archived_blob_sha": "37d2092a8344ef6e099cca6739ede3cc8891650c",
+      "size": 37481
+    },
+    {
+      "path": "langextract/providers/ollama.py",
+      "upstream_blob_sha": "ee9236a630ce33603d7a79cd7de4e97e22a61540",
+      "archived_blob_sha": "ee9236a630ce33603d7a79cd7de4e97e22a61540",
+      "size": 22398
+    },
+    {
+      "path": "langextract/providers/openai.py",
+      "upstream_blob_sha": "cee1a51da6dfbbb72f6f47323d3b73acc884a162",
+      "archived_blob_sha": "cee1a51da6dfbbb72f6f47323d3b73acc884a162",
+      "size": 16160
+    },
+    {
+      "path": "langextract/providers/openai_batch.py",
+      "upstream_blob_sha": "83db4946b1a4403468bc035b77185102429ebd4e",
+      "archived_blob_sha": "83db4946b1a4403468bc035b77185102429ebd4e",
+      "size": 18298
+    },
+    {
+      "path": "langextract/providers/patterns.py",
+      "upstream_blob_sha": "5a9746229335fa91b4fd40db301d2b5ea68e1101",
+      "archived_blob_sha": "5a9746229335fa91b4fd40db301d2b5ea68e1101",
+      "size": 2150
+    },
+    {
+      "path": "langextract/providers/router.py",
+      "upstream_blob_sha": "3e3c2f785e7da5cb1f50212d6ec52d489407d428",
+      "archived_blob_sha": "3e3c2f785e7da5cb1f50212d6ec52d489407d428",
+      "size": 7409
+    },
+    {
+      "path": "langextract/providers/schemas/__init__.py",
+      "upstream_blob_sha": "1f3c9f1cb93288c5a097648143bad91fc26609f5",
+      "archived_blob_sha": "1f3c9f1cb93288c5a097648143bad91fc26609f5",
+      "size": 892
+    },
+    {
+      "path": "langextract/providers/schemas/gemini.py",
+      "upstream_blob_sha": "dda92daab7876f5f83527295bcfae0f3d8bc91c6",
+      "archived_blob_sha": "dda92daab7876f5f83527295bcfae0f3d8bc91c6",
+      "size": 6746
+    },
+    {
+      "path": "langextract/providers/schemas/openai.py",
+      "upstream_blob_sha": "c123e0dee87963fa5d2c6521e8fa4b3976fe362d",
+      "archived_blob_sha": "c123e0dee87963fa5d2c6521e8fa4b3976fe362d",
+      "size": 11274
+    },
+    {
+      "path": "langextract/py.typed",
+      "upstream_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "archived_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "langextract/registry.py",
+      "upstream_blob_sha": "09a3101045376e4e0449b032f092a2a81306f359",
+      "archived_blob_sha": "09a3101045376e4e0449b032f092a2a81306f359",
+      "size": 1129
+    },
+    {
+      "path": "langextract/resolver.py",
+      "upstream_blob_sha": "bf37e9a0dc73ab742068b04cf12a127c9252ad19",
+      "archived_blob_sha": "bf37e9a0dc73ab742068b04cf12a127c9252ad19",
+      "size": 52150
+    },
+    {
+      "path": "langextract/schema.py",
+      "upstream_blob_sha": "91ec34cbf40de84168549dedb7c055540fb779ce",
+      "archived_blob_sha": "91ec34cbf40de84168549dedb7c055540fb779ce",
+      "size": 2671
+    },
+    {
+      "path": "langextract/tokenizer.py",
+      "upstream_blob_sha": "463606b231e0e92788d04cef9f56ccf02a3a3f8d",
+      "archived_blob_sha": "463606b231e0e92788d04cef9f56ccf02a3a3f8d",
+      "size": 980
+    },
+    {
+      "path": "langextract/visualization.py",
+      "upstream_blob_sha": "56870e535d70e421c0fd6fee9c1c440f531aee09",
+      "archived_blob_sha": "56870e535d70e421c0fd6fee9c1c440f531aee09",
+      "size": 21038
+    },
+    {
+      "path": "pyproject.toml",
+      "upstream_blob_sha": "1258200eb65ad58b8b3bd8043169bd7e4e0d6672",
+      "archived_blob_sha": "1258200eb65ad58b8b3bd8043169bd7e4e0d6672",
+      "size": 4429
+    },
+    {
+      "path": "scripts/check_mock_patch_spec.py",
+      "upstream_blob_sha": "6df5a782ee2707608591ca0aae2fa6701519d7b4",
+      "archived_blob_sha": "6df5a782ee2707608591ca0aae2fa6701519d7b4",
+      "size": 3802
+    },
+    {
+      "path": "scripts/create_provider_plugin.py",
+      "upstream_blob_sha": "9204d7d494b769f2f8e15f3aa22c7e08a711acae",
+      "archived_blob_sha": "9204d7d494b769f2f8e15f3aa22c7e08a711acae",
+      "size": 52559
+    },
+    {
+      "path": "scripts/validate_community_providers.py",
+      "upstream_blob_sha": "8c69924ffe6752e3a8172ec52d42c3b0ebd886c1",
+      "archived_blob_sha": "8c69924ffe6752e3a8172ec52d42c3b0ebd886c1",
+      "size": 6482
+    },
+    {
+      "path": "skills/langextract-usage/README.md",
+      "upstream_blob_sha": "667a0984082c3f3fb340545f668cb8c43062b3d8",
+      "archived_blob_sha": "667a0984082c3f3fb340545f668cb8c43062b3d8",
+      "size": 3633
+    },
+    {
+      "path": "skills/langextract-usage/SKILL.md",
+      "upstream_blob_sha": "0b2c706af4b672eab0ebdff18d6e086e849eac0a",
+      "archived_blob_sha": "0b2c706af4b672eab0ebdff18d6e086e849eac0a",
+      "size": 7042
+    },
+    {
+      "path": "skills/langextract-usage/examples/basic_extraction.py",
+      "upstream_blob_sha": "a9147ac5ec9cdea1d463186e14f4ea85096b7482",
+      "archived_blob_sha": "a9147ac5ec9cdea1d463186e14f4ea85096b7482",
+      "size": 1664
+    },
+    {
+      "path": "skills/langextract-usage/examples/multiple_documents.py",
+      "upstream_blob_sha": "0301e5a50e863676837a394e35e990ed5d51326e",
+      "archived_blob_sha": "0301e5a50e863676837a394e35e990ed5d51326e",
+      "size": 1769
+    },
+    {
+      "path": "skills/langextract-usage/examples/relationship_extraction.py",
+      "upstream_blob_sha": "3061b7e2f1b336eb539a330068da1d6b7143fe75",
+      "archived_blob_sha": "3061b7e2f1b336eb539a330068da1d6b7143fe75",
+      "size": 2215
+    },
+    {
+      "path": "skills/langextract-usage/references/prompt-validation.md",
+      "upstream_blob_sha": "7fa98ac60fa4942d6638ef8f0936777748164869",
+      "archived_blob_sha": "7fa98ac60fa4942d6638ef8f0936777748164869",
+      "size": 1847
+    },
+    {
+      "path": "skills/langextract-usage/references/providers.md",
+      "upstream_blob_sha": "b5b0bfe192f5ef239bf4b274d8675e8f534660ed",
+      "archived_blob_sha": "b5b0bfe192f5ef239bf4b274d8675e8f534660ed",
+      "size": 4606
+    },
+    {
+      "path": "skills/langextract-usage/references/resolver-params.md",
+      "upstream_blob_sha": "0c1738e4a180d5b928e7dafc84456fc400b533f3",
+      "archived_blob_sha": "0c1738e4a180d5b928e7dafc84456fc400b533f3",
+      "size": 2866
+    },
+    {
+      "path": "tests/.pylintrc",
+      "upstream_blob_sha": "e91b21f37eb014663997e8400622589d0f42477c",
+      "archived_blob_sha": "e91b21f37eb014663997e8400622589d0f42477c",
+      "size": 2244
+    },
+    {
+      "path": "tests/annotation_test.py",
+      "upstream_blob_sha": "d60e5199b94545c100fb8da5689a4dc700b0d5a3",
+      "archived_blob_sha": "d60e5199b94545c100fb8da5689a4dc700b0d5a3",
+      "size": 50404
+    },
+    {
+      "path": "tests/check_mock_patch_spec_test.py",
+      "upstream_blob_sha": "97a6aeecea7fcf28ab3fa6d89006c06d9e1b6781",
+      "archived_blob_sha": "97a6aeecea7fcf28ab3fa6d89006c06d9e1b6781",
+      "size": 6620
+    },
+    {
+      "path": "tests/chunking_test.py",
+      "upstream_blob_sha": "75e84157d209af77a86e0abee32484cd602d21e6",
+      "archived_blob_sha": "75e84157d209af77a86e0abee32484cd602d21e6",
+      "size": 19012
+    },
+    {
+      "path": "tests/create_provider_plugin_test.py",
+      "upstream_blob_sha": "c00559e1ebee532445ac189e8d53097037a5e0c9",
+      "archived_blob_sha": "c00559e1ebee532445ac189e8d53097037a5e0c9",
+      "size": 81504
+    },
+    {
+      "path": "tests/data_lib_test.py",
+      "upstream_blob_sha": "d69a65fd0b6ec5aef4d2b9dfcfec711e6db3ceff",
+      "archived_blob_sha": "d69a65fd0b6ec5aef4d2b9dfcfec711e6db3ceff",
+      "size": 16014
+    },
+    {
+      "path": "tests/extract_precedence_test.py",
+      "upstream_blob_sha": "c88eb260352f95fceba3eb66c0ade4d21d4eca9a",
+      "archived_blob_sha": "c88eb260352f95fceba3eb66c0ade4d21d4eca9a",
+      "size": 29048
+    },
+    {
+      "path": "tests/extract_schema_integration_test.py",
+      "upstream_blob_sha": "8d0840801749ae08b77dcecde730c72cf38ecd1d",
+      "archived_blob_sha": "8d0840801749ae08b77dcecde730c72cf38ecd1d",
+      "size": 19984
+    },
+    {
+      "path": "tests/factory_schema_test.py",
+      "upstream_blob_sha": "6a5b461906f81f9eb7e544748afbc431affb7e85",
+      "archived_blob_sha": "6a5b461906f81f9eb7e544748afbc431affb7e85",
+      "size": 12972
+    },
+    {
+      "path": "tests/factory_test.py",
+      "upstream_blob_sha": "4a79a764e32a52379f3db6d79f084618149fdfbd",
+      "archived_blob_sha": "4a79a764e32a52379f3db6d79f084618149fdfbd",
+      "size": 22499
+    },
+    {
+      "path": "tests/format_handler_test.py",
+      "upstream_blob_sha": "cd34b90bc097ab7d7c77c73bcf42cb9aac4078d8",
+      "archived_blob_sha": "cd34b90bc097ab7d7c77c73bcf42cb9aac4078d8",
+      "size": 14498
+    },
+    {
+      "path": "tests/fuzzy_alignment_cases_test.py",
+      "upstream_blob_sha": "cf2c3f197e5cb4919daf8d6da93994920c00434e",
+      "archived_blob_sha": "cf2c3f197e5cb4919daf8d6da93994920c00434e",
+      "size": 18562
+    },
+    {
+      "path": "tests/gemini_retry_test.py",
+      "upstream_blob_sha": "71f644021352b265a9c48a1cd5d026a8da7c72e0",
+      "archived_blob_sha": "71f644021352b265a9c48a1cd5d026a8da7c72e0",
+      "size": 30847
+    },
+    {
+      "path": "tests/inference_test.py",
+      "upstream_blob_sha": "855edf15b9e02cd09bd615559b006471cc78e3e2",
+      "archived_blob_sha": "855edf15b9e02cd09bd615559b006471cc78e3e2",
+      "size": 44469
+    },
+    {
+      "path": "tests/init_test.py",
+      "upstream_blob_sha": "cff69406bcff6ff626f063d61b0ad9d2b96ff98b",
+      "archived_blob_sha": "cff69406bcff6ff626f063d61b0ad9d2b96ff98b",
+      "size": 33730
+    },
+    {
+      "path": "tests/io_test.py",
+      "upstream_blob_sha": "9d31bd984d2354fbd3dc6778e62357eb554f3b78",
+      "archived_blob_sha": "9d31bd984d2354fbd3dc6778e62357eb554f3b78",
+      "size": 6553
+    },
+    {
+      "path": "tests/openai_batch_test.py",
+      "upstream_blob_sha": "96a14122799c8adcee9b3cd28a3ff0f8f519e541",
+      "archived_blob_sha": "96a14122799c8adcee9b3cd28a3ff0f8f519e541",
+      "size": 26037
+    },
+    {
+      "path": "tests/plugins_test.py",
+      "upstream_blob_sha": "d18816918096f8279ad768424c3aeb6eb0af8d1b",
+      "archived_blob_sha": "d18816918096f8279ad768424c3aeb6eb0af8d1b",
+      "size": 2861
+    },
+    {
+      "path": "tests/pr_security_check_test.py",
+      "upstream_blob_sha": "fdbaa5334442a5557c8ac9f9a28fd719e47378fd",
+      "archived_blob_sha": "fdbaa5334442a5557c8ac9f9a28fd719e47378fd",
+      "size": 24010
+    },
+    {
+      "path": "tests/progress_test.py",
+      "upstream_blob_sha": "6d6bb83c1f2a1bf43a369c5b5d15cf1a33ee8605",
+      "archived_blob_sha": "6d6bb83c1f2a1bf43a369c5b5d15cf1a33ee8605",
+      "size": 2726
+    },
+    {
+      "path": "tests/prompt_validation_test.py",
+      "upstream_blob_sha": "e3d63bf5b075150ba09fa4ffdc4fe708b99f369c",
+      "archived_blob_sha": "e3d63bf5b075150ba09fa4ffdc4fe708b99f369c",
+      "size": 17732
+    },
+    {
+      "path": "tests/prompting_test.py",
+      "upstream_blob_sha": "37e03ab92b91189acc696c0b2c2e4f71343acccc",
+      "archived_blob_sha": "37e03ab92b91189acc696c0b2c2e4f71343acccc",
+      "size": 20219
+    },
+    {
+      "path": "tests/provider_plugin_test.py",
+      "upstream_blob_sha": "d2d72fb2deeb6f517d00ed0cf56d98b2f55b8a8f",
+      "archived_blob_sha": "d2d72fb2deeb6f517d00ed0cf56d98b2f55b8a8f",
+      "size": 22393
+    },
+    {
+      "path": "tests/provider_schema_test.py",
+      "upstream_blob_sha": "1a8745e0f501edddfdcc4874c5e21df67085df8c",
+      "archived_blob_sha": "1a8745e0f501edddfdcc4874c5e21df67085df8c",
+      "size": 32737
+    },
+    {
+      "path": "tests/registry_test.py",
+      "upstream_blob_sha": "b0c6d70d7dccf8e7d95a1d72bf6bdc3d907eacc0",
+      "archived_blob_sha": "b0c6d70d7dccf8e7d95a1d72bf6bdc3d907eacc0",
+      "size": 10428
+    },
+    {
+      "path": "tests/resolver_test.py",
+      "upstream_blob_sha": "226aecbe21cf6ca7bbc5db54a89c659c04ddd486",
+      "archived_blob_sha": "226aecbe21cf6ca7bbc5db54a89c659c04ddd486",
+      "size": 95976
+    },
+    {
+      "path": "tests/schema_test.py",
+      "upstream_blob_sha": "0b567de083b7277fe6663f5fa20165803fe2f9d3",
+      "archived_blob_sha": "0b567de083b7277fe6663f5fa20165803fe2f9d3",
+      "size": 35580
+    },
+    {
+      "path": "tests/test_gemini_batch_api.py",
+      "upstream_blob_sha": "22107232eda189353d94cee066155a2b08fc17eb",
+      "archived_blob_sha": "22107232eda189353d94cee066155a2b08fc17eb",
+      "size": 68710
+    },
+    {
+      "path": "tests/test_kwargs_passthrough.py",
+      "upstream_blob_sha": "c586d99af69735d285153eef6b45211834af6742",
+      "archived_blob_sha": "c586d99af69735d285153eef6b45211834af6742",
+      "size": 27156
+    },
+    {
+      "path": "tests/test_live_api.py",
+      "upstream_blob_sha": "3761380d892cf73a8ea1ed8f3099722c4b2a0315",
+      "archived_blob_sha": "3761380d892cf73a8ea1ed8f3099722c4b2a0315",
+      "size": 40608
+    },
+    {
+      "path": "tests/test_ollama_integration.py",
+      "upstream_blob_sha": "7232a7e067d41dd21212eedea6cd1f35bc5fe527",
+      "archived_blob_sha": "7232a7e067d41dd21212eedea6cd1f35bc5fe527",
+      "size": 8325
+    },
+    {
+      "path": "tests/tokenizer_test.py",
+      "upstream_blob_sha": "11914ae2161fbceb8ccc0e2970dddfb7d7524d3d",
+      "archived_blob_sha": "11914ae2161fbceb8ccc0e2970dddfb7d7524d3d",
+      "size": 36454
+    },
+    {
+      "path": "tests/visualization_test.py",
+      "upstream_blob_sha": "ae122d17ca96546aba08eaf81e72c57c2f4ff3c8",
+      "archived_blob_sha": "ae122d17ca96546aba08eaf81e72c57c2f4ff3c8",
+      "size": 7485
+    },
+    {
+      "path": "tox.ini",
+      "upstream_blob_sha": "00fc755e07d02b0c767b7647a006d07eed6733fe",
+      "archived_blob_sha": "00fc755e07d02b0c767b7647a006d07eed6733fe",
+      "size": 2255
+    }
+  ],
+  "binary_images": [
+    {
+      "path": "docs/_static/langextract_concept.gif",
+      "upstream_blob_sha": "86f25105d6bcfbd5c5914327a376e75947701495",
+      "size": 971751,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/langextract_concept.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/langextract_concept_still.png",
+      "upstream_blob_sha": "21baa4b9e8b6295cdb23f766c6d9959bd7d69333",
+      "size": 57752,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/langextract_concept_still.png",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/medication_entity.gif",
+      "upstream_blob_sha": "9b89ba5a176730e6ffd79bcc9eb96a4588c5b47f",
+      "size": 197233,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/medication_entity.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/medication_entity_re.gif",
+      "upstream_blob_sha": "85fe5c14c73987f3e97acac5362bf624839601c2",
+      "size": 359580,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/medication_entity_re.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/romeo_juliet_basic.gif",
+      "upstream_blob_sha": "369598196766d8fb44a1aeca32f582c76e3116e1",
+      "size": 389624,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/romeo_juliet_basic.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/romeo_juliet_full.gif",
+      "upstream_blob_sha": "d35e072c474ee9683a7968ccced4d3c328d4f1a3",
+      "size": 9467849,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/romeo_juliet_full.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    }
+  ]
+}

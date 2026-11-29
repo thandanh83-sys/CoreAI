@@ -88,3 +88,10 @@ The source's Godot event hub and wave-run cancellation pattern were generalized 
 
 - [Google ADK JS source review](docs/GOOGLE_ADK_JS_SOURCE_REVIEW.md): focused review of the TypeScript ADK workflow graph, node scheduler, retry, cancellation and execution contracts.
 - The provider-independent workflow graph concepts were implemented as `WorkflowGraphEngine`: validated DAG dependencies, bounded concurrency, conditions, retries, timeouts and cancellation. This is a local deterministic executor, not an LLM planner or a full ADK port.
+
+
+## Preserved upstream source archives
+
+- Full Google LangExtract text source snapshot: `sources/vendor/google-langextract/` (pinned commit `ec15331e72093e5ae7c9fa40c7b508ef2666b824`). The archive includes source, tests, examples, benchmarks, skills, docs, scripts, workflows and configuration; binary image references are indexed separately.
+- See `sources/vendor/google-langextract/ARCHIVE_INFO.md` and `ARCHIVE_MANIFEST.json`. The snapshot is reference-only and is not executed by CoreAI.
+- Selected concepts adapted into native CoreAI components are documented in `docs/LANGEXTRACT_SOURCE_REVIEW.md`.

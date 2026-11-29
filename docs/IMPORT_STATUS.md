@@ -73,3 +73,13 @@ Các module mới có unit tests và được đưa vào workflow CoreAI. Chỉ 
 - CoreAI đã có AgentPipelineOrchestrator, SequenceScheduler, LifecycleStateMachine, ConditionEngine và EventBus. Khoảng trống còn lại là DAG scheduler có kiểm tra phụ thuộc và điều phối concurrency.
 - Đã thêm `workflow-graph-engine`, triển khai độc lập bằng JavaScript; không thêm Gemini/Vertex provider, A2A transport, cloud storage, remote tools hoặc telemetry exporter.
 - Chi tiết và giới hạn: `docs/GOOGLE_ADK_JS_SOURCE_REVIEW.md`.
+
+
+## Full Google LangExtract source archive
+
+- Pinned source commit: `ec15331e72093e5ae7c9fa40c7b508ef2666b824`.
+- Complete Git tree inventory: 182 entries / 157 blobs.
+- Preserved: 151 original text files under `sources/vendor/google-langextract/`, including the Python package, all tests, benchmarks, examples, skills, scripts, docs, workflows and configuration.
+- Indexed but not mirrored: 6 binary image assets. See `sources/vendor/google-langextract/BINARY_ASSETS_NOT_INCLUDED.json`.
+- Archive manifest: `sources/vendor/google-langextract/ARCHIVE_MANIFEST.json`.
+- This is a source archive, not a runtime dependency. Provider APIs, network fetchers, cloud services, scripts and workflows remain inactive.

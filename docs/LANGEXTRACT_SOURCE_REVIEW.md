@@ -113,3 +113,8 @@ The upstream \`pyproject.toml\` includes a broad dependency set (including Googl
 ## Test and readiness status
 
 Each adapted component has focused Node.js unit tests. The GitHub Actions workflow is the authoritative verification; components remain provisional until the commit's workflow completes successfully. The current implementation is intentionally narrower than upstream LangExtract and does not claim equivalent extraction recall, LCS alignment, provider behavior, batch execution or visualization.
+
+
+## Full source preservation update
+
+The complete text-file snapshot from the pinned upstream tree `ec15331e72093e5ae7c9fa40c7b508ef2666b824` is preserved under `sources/vendor/google-langextract/`: 151 files covering package code, tests, examples, benchmarks, skills, docs, scripts, workflows and configuration. Six binary images are inventoried separately. This expands the earlier selected-module adaptation; it does not change the runtime integration boundary. The archive is reference-only and none of its upstream code is automatically executed.
