@@ -660,3 +660,11 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Added `adapters` and `governance` categories and mapped new foundations into the 200-capability catalog without upgrading any capability to COMPLETE.
 - Added category READMEs and validators to CI.
 - CI result for this commit will be recorded after GitHub Actions completes.
+## 2026-11-29 — HostAgent Governance Plane integration
+
+- Added optional `ScopeRouter`, `SafetyInvariantChecker` and `AuditLogger` injection points to HostAgent.
+- ScopeRouter evaluates principal/scope/intent/capabilities before handler dispatch; denied scope/capability requests do not execute handlers.
+- SafetyInvariantChecker runs after authorization and trusted approval verification, checking the complete capability set, declared read/write effects and serialized input size.
+- AuditLogger appends metadata-only preflight events before execution. If that append fails, HostAgent returns `AUDIT_LOG_UNAVAILABLE` and does not start the DAG. Denial and approval decisions are also recorded when possible; execution result events are appended after the DAG.
+- Audit records contain identifiers and controlled reason codes only; they never include the raw input or output payload.
+- Extended HostAgent tests for scope denial, safety denial, metadata-only audit, and fail-closed behavior when audit storage is unavailable. Latest CI result is pending verification.

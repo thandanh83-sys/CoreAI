@@ -975,19 +975,22 @@
       "name": "Reviewed-Playbook Host Agent",
       "version": "0.1.0",
       "category": "agent_systems",
-      "description": "Composes approved playbook planning, host-injected handlers, mandatory read/write capability policies, authorization preflight and bounded local DAG execution; optionally records scoped execution metadata through an injected ExperienceArchive.",
+      "description": "Composes reviewed playbooks and local DAG execution with explicit capability authorization, optional default-deny ScopeRouter, SafetyInvariantChecker, metadata-only AuditLogger and ExperienceArchive hooks; write actions require trusted approval.",
       "enabled": true,
       "entrypoint": "index.js",
       "export": "HostAgent",
       "capabilities": [
         "archive-execution-metadata-with-injected-store",
+        "audit-capability-decisions-before-execution",
         "authorize-task-capabilities-before-execution",
         "coordinate-reviewed-task-playbooks",
         "execute-bounded-local-task-dags",
         "gate-approval-required-workflow-steps",
         "match-approved-capability-handlers",
         "require-approval-for-write-capabilities",
-        "require-explicit-read-write-capability-policies"
+        "require-explicit-read-write-capability-policies",
+        "route-capabilities-through-scope-policy",
+        "run-safety-invariant-preflight"
       ],
       "keywords": [
         "host agent",
@@ -1005,7 +1008,10 @@
         "host-injected-handlers",
         "local-execution-only",
         "no-autonomous-planning",
+        "optional-audit-logger",
         "optional-experience-archive",
+        "optional-safety-invariant-checker",
+        "optional-scope-router",
         "provider-independent",
         "write-approval-required"
       ],
@@ -1016,7 +1022,10 @@
       ],
       "status": "EXPERIMENTAL",
       "optional_dependencies": [
-        "experience-archive"
+        "audit-logger",
+        "experience-archive",
+        "safety-invariant-checker",
+        "scope-router"
       ],
       "manifest_path": "library/agent_systems/host_agent/component.json",
       "component_path": "library/agent_systems/host_agent",

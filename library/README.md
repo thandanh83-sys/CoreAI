@@ -32,7 +32,7 @@ Không cần sửa danh sách import/agent trung tâm để thêm component. Age
 - `agent_systems/agent_pipeline_orchestrator/`: registry-injected sequential/parallel dispatch; no hardcoded agent list.
 - `agent_systems/local_knowledge_agent/`: read-only deterministic search, graph retrieval and metadata comparison.
 - `agent_systems/task_playbook_planner/`: selects reviewed playbooks by explicit intent/capability, validates the DAG and returns a plan without executing it.
-- `agent_systems/host_agent/`: composes reviewed playbook selection, host-injected handlers, mandatory read/write capability policies and bounded local DAG execution; write actions require trusted approval. When an ExperienceArchive is injected, it records scoped run metadata and evaluator outcomes without raw input/output content.
+- `agent_systems/host_agent/`: composes reviewed playbook selection, host-injected handlers, mandatory read/write policies and bounded DAG execution; write actions require trusted approval. Optional ScopeRouter/SafetyInvariantChecker preflight and AuditLogger append decisions before execution; optional ExperienceArchive records scoped run metadata without raw input/output content.
 - `validation_and_safety/platform_request_validator/`: validates the shared cross-platform request envelope and binds its declared actor to an externally authenticated principal.
 
 ## Existing provider-independent components

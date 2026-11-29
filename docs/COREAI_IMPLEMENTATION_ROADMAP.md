@@ -87,7 +87,7 @@ Suggested flow:
 Important boundaries:
 - `TaskPlaybookPlanner` selects and validates a plan; it does not execute nodes.
 - `WorkflowGraphEngine` executes a supplied graph; it does not invent a plan.
-- `HostAgent` composes the approved planner and local DAG engine with explicit read/write capability policies, authorization and approval callbacks; missing policies fail closed, write capabilities require approval, and it does not authenticate users, create free-form plans or launch remote agents. When an ExperienceArchive is injected, it records scoped execution metadata only.
+- `HostAgent` composes the approved planner and local DAG engine with explicit read/write capability policies, authorization and approval callbacks; missing policies fail closed, write capabilities require approval, and it does not authenticate users, create free-form plans or launch remote agents. Optional ScopeRouter and SafetyInvariantChecker hooks preflight scope/action metadata; optional AuditLogger records decisions before execution and a failed pre-execution audit append blocks the run; ExperienceArchive records scoped execution metadata only.
 - `AgentPipelineOrchestrator` routes registered agents; it is not a durable cross-process supervisor.
 - Retry only operations whose idempotency and replay behavior are explicit. Do not silently replay external writes or provider calls.
 - Approval-required nodes must stop at a checkpoint until a trusted approval service exists.

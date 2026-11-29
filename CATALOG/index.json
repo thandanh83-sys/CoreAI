@@ -675,13 +675,16 @@
       ],
       "capabilities": [
         "archive-execution-metadata-with-injected-store",
+        "audit-capability-decisions-before-execution",
         "authorize-task-capabilities-before-execution",
         "coordinate-reviewed-task-playbooks",
         "execute-bounded-local-task-dags",
         "gate-approval-required-workflow-steps",
         "match-approved-capability-handlers",
         "require-approval-for-write-capabilities",
-        "require-explicit-read-write-capability-policies"
+        "require-explicit-read-write-capability-policies",
+        "route-capabilities-through-scope-policy",
+        "run-safety-invariant-preflight"
       ],
       "manifest_path": "library/agent_systems/host_agent/component.json"
     },

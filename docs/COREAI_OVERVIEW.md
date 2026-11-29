@@ -82,7 +82,7 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 - **AgentRegistry:** phát hiện agent qua manifest, kiểm tra key/capability và dispatch intent.
 - **AgentPipelineOrchestrator:** lớp facade cho intent routing và pipeline tuần tự/song song.
 - **WorkflowGraphEngine:** scheduler DAG; kiểm tra node/dependency/cycle, giới hạn concurrency, condition, retry, timeout và cancellation.
-- **HostAgent:** lớp supervisor cục bộ kết nối playbook đã duyệt với handler do host inject; mọi capability phải có chính sách `read`/`write`, được authorization trước khi chạy, và capability `write` luôn cần approval verifier tin cậy. Có thể ghi metadata run/step/evaluation vào ExperienceArchive được inject; không lưu raw input/output, không tự sinh plan hoặc chạy agent từ xa.
+- **HostAgent:** lớp supervisor cục bộ kết nối playbook đã duyệt với handler do host inject; mọi capability phải có chính sách `read`/`write`, được authorization trước khi chạy, và capability `write` luôn cần approval verifier tin cậy. Có thể inject ScopeRouter/SafetyInvariantChecker để chặn trước thực thi, AuditLogger để ghi quyết định metadata trước khi chạy (audit lỗi thì fail-closed), và ExperienceArchive để lưu metadata run; không lưu raw input/output.
 - **TaskPlaybookPlanner:** chọn playbook đã được duyệt theo intent/capabilities và kiểm tra DAG; không tự sinh plan tùy ý, không thực thi node.
 - **PlatformRequestValidator:** kiểm tra request envelope, kích thước dữ liệu và so khớp actor với principal đã xác thực; bản thân validator không thay thế authentication/API gateway.
 - **SequenceScheduler:** chạy chuỗi bước tuần tự có delay/cancel.
@@ -101,8 +101,8 @@ Các lớp trên có thể phối hợp nhưng không phải bản sao nhau. Xem
 - **VersionedStateStore:** persistence có version/schema/migration/backup.
 - **ExperienceArchive:** bounded, scope-filtered run metadata, step status traces and evaluator outcomes; raw prompts/outputs are rejected.
 - **UnifiedMemory:** scoped provenance-backed fact ledger with append-only retract/supersede events and exact-field search; no embeddings or distributed sync.
-- **ScopeRouter / SafetyInvariantChecker:** default-deny scope routing and declarative preflight checks; not authentication, sandboxing or a firewall.
-- **AuditLogger:** local metadata-only hash-chain journal; not a digital signature or immutable remote service.
+- **ScopeRouter / SafetyInvariantChecker:** default-deny scope routing and declarative preflight checks; HostAgent can inject them before handlers run. They are not authentication, sandboxing or a firewall.
+- **AuditLogger:** local metadata-only hash-chain journal; HostAgent can append allow/deny/preflight/result events and fails closed if the pre-execution append fails. It is not a digital signature or immutable remote service.
 - **ExternalAgentAdapter:** read-only request/response contract over host-injected transport; no direct network client.
 - **EvolutionEngine:** baseline/candidate benchmark comparison via host runner; no code generation or repo write.
 - **SkillForge:** mines recurring ordered capability patterns from completed, evaluator-approved runs and emits non-executable proposals; no code or registry publication.
