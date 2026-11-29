@@ -2398,9 +2398,11 @@
         "schema generation",
         "registry publish"
       ],
-      "status": "NOT_IMPLEMENTED",
-      "related_components": [],
-      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "skill-forge"
+      ],
+      "coverage_note": "SkillForge mines repeated ordered capability patterns from completed runs with passing evaluator evidence and emits non-executable proposals for human review. Skill packaging, schema generation, approval workflow and registry publication remain unimplemented."
     },
     {
       "number": 149,
