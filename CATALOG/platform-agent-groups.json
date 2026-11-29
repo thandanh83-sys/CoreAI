@@ -121,11 +121,12 @@
           "id": "long_term_memory_curator",
           "status": "PARTIAL",
           "components": [
-            "conversation-context-memory",
             "bounded-task-memory",
+            "conversation-context-memory",
+            "experience-archive",
             "versioned-state-store"
           ],
-          "gap": "Local/bounded memory exists; no shared profile curator or distributed consent lifecycle."
+          "gap": "Bounded context/task history, versioned local state and scope-filtered execution metadata/evaluation traces exist; no unified profile curator, semantic consolidation, distributed memory or consent lifecycle."
         },
         {
           "id": "rag_retrieval_reranker",
