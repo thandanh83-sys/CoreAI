@@ -1,0 +1,15 @@
+/* Toast entrance/exit adapted from van_hien/css/layouts.css and
+   js/render.js showToast, plus Prompt/landing.html .toast-msg. */
+.effect-toast-slide {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .28s ease, transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.effect-toast-slide.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.effect-toast-slide.is-leaving {
+  opacity: 0;
+  transform: translateY(16px);
+}

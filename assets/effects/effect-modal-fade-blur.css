@@ -1,0 +1,27 @@
+/* Dialog surface adapted from van_hien/css/layouts.css and Prompt/landing.html.
+   This is a reusable recipe; the current OpenMind introduction has no modal. */
+.effect-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(7, 25, 47, .32);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  transition: opacity .24s ease;
+}
+.effect-modal-backdrop.is-open { opacity: 1; }
+.effect-modal-panel {
+  opacity: 0;
+  transform: translateY(18px) scale(.985);
+  transition: opacity .28s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.effect-modal-backdrop.is-open .effect-modal-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .effect-modal-backdrop, .effect-modal-panel { transition: none; }
+}

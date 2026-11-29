@@ -1,3 +1,7 @@
+import { initWaterRipple } from "../assets/effects/effect-water-ripple.js";
+import { initScrollReveal } from "../assets/effects/effect-scroll-reveal.js";
+import { playSilkViewTransition } from "../assets/effects/effect-view-transition.js";
+
 document.documentElement.classList.add("js-enabled");
 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch {}
 
@@ -44,6 +48,8 @@ const viewIds = new Set(views.map(view => view.dataset.view));
 const scrollPositions = Object.fromEntries(views.map(view => [view.dataset.view, 0]));
 let activeView = views.find(view => view.classList.contains("active"))?.dataset.view || "home";
 let viewChangeToken = 0;
+const scrollReveal = initScrollReveal();
+initWaterRipple();
 
 const menuToggle = document.getElementById("menu-toggle");
 const dropdownMenu = document.getElementById("dropdown-menu");
@@ -109,6 +115,7 @@ async function switchView(viewId, options = {}) {
     closeMenu();
     return true;
   }
+  playSilkViewTransition();
   const current = views.find(view => view.dataset.view === activeView);
   if (current) {
     scrollPositions[activeView] = current.scrollTop;
@@ -132,6 +139,7 @@ async function switchView(viewId, options = {}) {
   await new Promise(resolve => requestAnimationFrame(resolve));
   if (token !== viewChangeToken) return false;
   next.scrollTop = restoreScroll ? (scrollPositions[viewId] || 0) : 0;
+  scrollReveal.observe(next);
   return true;
 }
 viewLinks.forEach(link => {
@@ -163,4 +171,6 @@ if (!window.location.hash) {
   url.hash = activeView;
   history.replaceState({ view: activeView }, "", url);
 }
-views.find(view => view.dataset.view === activeView)?.scrollTo(0, 0);
+const initialView = views.find(view => view.dataset.view === activeView);
+initialView?.scrollTo(0, 0);
+scrollReveal.observe(initialView);
