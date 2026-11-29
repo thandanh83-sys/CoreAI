@@ -53,6 +53,11 @@ def main() -> None:
     if dict(risks) != data.get("risk_level_counts"):
         fail("risk level totals mismatch")
     for item in modules:
+        has_mapping = bool(item.get("existing_coreai_components") or item.get("existing_source_or_config_paths"))
+        if item.get("integration_status") == "COREAI_SUPPORT_CAPABILITY_ONLY" and not has_mapping:
+            fail(f"support status without supporting path: {item.get('id')}")
+        if item.get("integration_status") == "PROPOSED_ADAPTER_NOT_IMPLEMENTED" and has_mapping:
+            fail(f"proposed status contains an existing mapping: {item.get('id')}")
         for key in ("existing_coreai_components", "existing_source_or_config_paths"):
             for ref in item.get(key, []):
                 path = ROOT / ref.rstrip("/")

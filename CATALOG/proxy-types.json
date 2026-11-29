@@ -8,15 +8,15 @@
   "inventory_count": 200,
   "group_count": 7,
   "integration_status_counts": {
-    "COREAI_SUPPORT_CAPABILITY_ONLY": 173,
-    "PROPOSED_ADAPTER_NOT_IMPLEMENTED": 2,
+    "COREAI_SUPPORT_CAPABILITY_ONLY": 31,
+    "PROPOSED_ADAPTER_NOT_IMPLEMENTED": 144,
     "RESTRICTED_REVIEW_REQUIRED": 6,
     "PRIVILEGED_INFRASTRUCTURE_REVIEW": 19
   },
   "risk_level_counts": {
-    "low": 0,
-    "medium": 164,
-    "high": 36
+    "low": 88,
+    "medium": 68,
+    "high": 44
   },
   "groups": [
     {
@@ -72,11 +72,16 @@
       "category": "AI Model Inference & Routing",
       "purpose": "llm inference",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/data_and_model_adapters/model_provider_router/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Deterministic selection of caller-injected model adapters; no HTTP proxy transport, upstream authentication, fallback or failover runtime."
+      ]
     },
     {
       "ordinal": 2,
@@ -84,12 +89,13 @@
       "id": "vllm-router-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "vllm router",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 3,
@@ -97,12 +103,13 @@
       "id": "ollama-gateway-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "ollama gateway",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 4,
@@ -110,12 +117,13 @@
       "id": "tensorrt-llm-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "tensorrt llm",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 5,
@@ -123,12 +131,13 @@
       "id": "triton-inference-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "triton inference",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 6,
@@ -136,12 +145,13 @@
       "id": "openai-compatible-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "openai compatible",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 7,
@@ -149,12 +159,13 @@
       "id": "anthropic-api-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "anthropic api",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 8,
@@ -162,12 +173,13 @@
       "id": "gemini-multimodal-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "gemini multimodal",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 9,
@@ -175,12 +187,13 @@
       "id": "model-fallback-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "model fallback",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 10,
@@ -188,12 +201,13 @@
       "id": "model-failover-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "model failover",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 11,
@@ -202,11 +216,16 @@
       "category": "AI Model Inference & Routing",
       "purpose": "multi provider llm",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/data_and_model_adapters/model_provider_router/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Deterministic selection of caller-injected model adapters; no HTTP proxy transport, upstream authentication, fallback or failover runtime."
+      ]
     },
     {
       "ordinal": 12,
@@ -214,12 +233,13 @@
       "id": "latency-aware-model-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "latency aware model",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 13,
@@ -227,12 +247,13 @@
       "id": "cost-aware-model-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "cost aware model",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 14,
@@ -240,12 +261,13 @@
       "id": "token-budget-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "token budget",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 15,
@@ -253,12 +275,13 @@
       "id": "context-window-router-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "context window router",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 16,
@@ -266,12 +289,13 @@
       "id": "prompt-caching-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "prompt caching",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 17,
@@ -279,12 +303,13 @@
       "id": "semantic-cache-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "semantic cache",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 18,
@@ -292,12 +317,13 @@
       "id": "kv-cache-aware-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "kv cache aware",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 19,
@@ -305,12 +331,13 @@
       "id": "speculative-decoding-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "speculative decoding",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 20,
@@ -318,12 +345,13 @@
       "id": "batch-inference-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "batch inference",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 21,
@@ -331,12 +359,13 @@
       "id": "streaming-sse-llm-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "streaming sse llm",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 22,
@@ -344,12 +373,13 @@
       "id": "token-rate-limiter-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "token rate limiter",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 23,
@@ -357,12 +387,13 @@
       "id": "model-ab-test-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "model ab test",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 24,
@@ -370,12 +401,13 @@
       "id": "canary-model-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "canary model",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 25,
@@ -383,12 +415,13 @@
       "id": "shadow-traffic-llm-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "shadow traffic llm",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 26,
@@ -396,12 +429,13 @@
       "id": "quantized-model-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "quantized model",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 27,
@@ -409,12 +443,13 @@
       "id": "lora-adapter-router-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "lora adapter router",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 28,
@@ -422,12 +457,13 @@
       "id": "vision-model-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "vision model",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 29,
@@ -435,12 +471,13 @@
       "id": "audio-speech-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "audio speech",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 30,
@@ -448,12 +485,13 @@
       "id": "code-completion-proxy",
       "category": "AI Model Inference & Routing",
       "purpose": "code completion",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 31,
@@ -462,11 +500,18 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "agent gateway",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/agent_pipeline_orchestrator/",
+        "library/core_systems/local_agent_runtime/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Agent intent dispatch and pipeline coordination only; no network gateway.",
+        "In-process agent lifecycle coordination; no remote agent transport."
+      ]
     },
     {
       "ordinal": 32,
@@ -474,12 +519,13 @@
       "id": "mcp-server-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "mcp server",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 33,
@@ -487,12 +533,13 @@
       "id": "tool-execution-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "tool execution",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 34,
@@ -500,12 +547,13 @@
       "id": "function-calling-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "function calling",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 35,
@@ -514,11 +562,16 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "agent to agent",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/agent_pipeline_orchestrator/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Agent intent dispatch and pipeline coordination only; no network gateway."
+      ]
     },
     {
       "ordinal": 36,
@@ -527,11 +580,18 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "supervisor routing",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/core_systems/local_agent_runtime/",
+        "library/agent_systems/agent_pipeline_orchestrator/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "In-process agent lifecycle coordination; no remote agent transport.",
+        "Agent intent dispatch and pipeline coordination only; no network gateway."
+      ]
     },
     {
       "ordinal": 37,
@@ -540,11 +600,18 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "task queue agent",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/work_item_dispatch_planner/",
+        "library/agent_systems/workflow_graph_engine/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Dispatch eligibility, priority and concurrency planning; no queue broker.",
+        "Dependency-aware workflow execution and configured retries; no circuit-breaker or network relay."
+      ]
     },
     {
       "ordinal": 38,
@@ -553,11 +620,16 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "state checkpoint",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/memory_systems/versioned_state_store/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Versioned persistence and recovery; no remote checkpoint service."
+      ]
     },
     {
       "ordinal": 39,
@@ -566,11 +638,16 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "human approval gate",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/task_playbook_planner/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Plans and approval-step metadata only; no human approval product or workflow UI."
+      ]
     },
     {
       "ordinal": 40,
@@ -580,10 +657,17 @@
       "purpose": "sandbox code exec",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
       "risk_level": "medium",
-      "existing_coreai_components": [],
+      "existing_coreai_components": [
+        "library/core_systems/python_runtime_adapter/",
+        "library/validation_and_safety/platform_request_validator/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Explicit local Python bridge; not a general-purpose remote code execution proxy.",
+        "Request envelope validation and principal binding contract; not an authentication server, WAF or RBAC engine."
+      ]
     },
     {
       "ordinal": 41,
@@ -591,14 +675,15 @@
       "id": "browser-use-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "browser use",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
         "Use only authorized sites and user-approved sessions; respect robots, terms, access controls and rate limits."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 42,
@@ -606,14 +691,15 @@
       "id": "computer-use-gui-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "computer use gui",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
-        "Require user authorization for each consequential action; do not facilitate covert access, credential capture or control of devices without consent."
-      ]
+        "Require user authorization for consequential actions; do not facilitate covert access, credential capture or control of devices without consent."
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 43,
@@ -621,12 +707,13 @@
       "id": "rpa-action-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "rpa action",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 44,
@@ -634,12 +721,13 @@
       "id": "webhook-agent-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "webhook agent",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 45,
@@ -648,11 +736,16 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "event bus agent",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/core_systems/event_bus/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "In-process publish/subscribe; not a broker or network event gateway."
+      ]
     },
     {
       "ordinal": 46,
@@ -661,11 +754,16 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "rpc agent",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/core_systems/request_response_bus/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Injected request/reply transport abstraction; not an RPC server or network proxy."
+      ]
     },
     {
       "ordinal": 47,
@@ -674,11 +772,20 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "memory read",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/memory_systems/conversation_context_memory/",
+        "library/memory_systems/bounded_task_memory/",
+        "library/memory_systems/versioned_state_store/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Bounded in-memory conversation context; not a remote memory service.",
+        "Bounded task outcome memory; not a durable episodic database.",
+        "Versioned persistence and recovery; no remote checkpoint service."
+      ]
     },
     {
       "ordinal": 48,
@@ -687,11 +794,18 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "memory write",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/memory_systems/bounded_task_memory/",
+        "library/memory_systems/versioned_state_store/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Bounded task outcome memory; not a durable episodic database.",
+        "Versioned persistence and recovery; no remote checkpoint service."
+      ]
     },
     {
       "ordinal": 49,
@@ -700,11 +814,16 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "episodic memory",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/memory_systems/bounded_task_memory/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Bounded task outcome memory; not a durable episodic database."
+      ]
     },
     {
       "ordinal": 50,
@@ -713,11 +832,16 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "long term memory",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/memory_systems/versioned_state_store/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Versioned persistence and recovery; no remote checkpoint service."
+      ]
     },
     {
       "ordinal": 51,
@@ -725,12 +849,13 @@
       "id": "agent-quota-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "agent quota",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 52,
@@ -739,11 +864,16 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "agent priority",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/work_item_dispatch_planner/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Dispatch eligibility, priority and concurrency planning; no queue broker."
+      ]
     },
     {
       "ordinal": 53,
@@ -751,12 +881,13 @@
       "id": "agent-circuit-breaker-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "agent circuit breaker",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 54,
@@ -765,11 +896,16 @@
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "agent retry",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/workflow_graph_engine/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Dependency-aware workflow execution and configured retries; no circuit-breaker or network relay."
+      ]
     },
     {
       "ordinal": 55,
@@ -777,12 +913,13 @@
       "id": "agent-dead-letter-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "agent dead letter",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 56,
@@ -790,12 +927,13 @@
       "id": "plugin-auth-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "plugin auth",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 57,
@@ -803,14 +941,15 @@
       "id": "oauth-token-broker-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "oauth token broker",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
-        "Use short-lived scoped tokens, audience binding and secure refresh; never expose bearer tokens to logs or clients that do not need them."
-      ]
+        "Use short-lived scoped tokens, audience binding and secure refresh; never expose bearer tokens to clients that do not need them."
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 58,
@@ -818,14 +957,15 @@
       "id": "secret-vault-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "secret vault",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
         "Secrets must be fetched through a dedicated vault interface; never store or log credentials in proxy configs, catalog metadata or source control."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 59,
@@ -833,14 +973,15 @@
       "id": "api-key-pool-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "api key pool",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
         "Use provider-approved quota allocation, not key cycling to defeat rate limits."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 60,
@@ -848,12 +989,13 @@
       "id": "agent-telemetry-proxy",
       "category": "Multi-Agent, Tools & Agent Protocols",
       "purpose": "agent telemetry",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 61,
@@ -862,11 +1004,16 @@
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "rag gateway",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/local_knowledge_agent/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Composes local retrieval functions; not a hosted RAG gateway."
+      ]
     },
     {
       "ordinal": 62,
@@ -874,12 +1021,13 @@
       "id": "vector-db-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "vector db",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 63,
@@ -887,12 +1035,13 @@
       "id": "pgvector-connection-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "pgvector connection",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 64,
@@ -900,12 +1049,13 @@
       "id": "qdrant-router-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "qdrant router",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 65,
@@ -913,12 +1063,13 @@
       "id": "milvus-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "milvus",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 66,
@@ -926,12 +1077,13 @@
       "id": "weaviate-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "weaviate",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 67,
@@ -939,12 +1091,13 @@
       "id": "chroma-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "chroma",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 68,
@@ -952,12 +1105,13 @@
       "id": "pinecone-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "pinecone",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 69,
@@ -965,12 +1119,13 @@
       "id": "embedding-batch-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "embedding batch",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 70,
@@ -978,12 +1133,13 @@
       "id": "hybrid-search-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "hybrid search",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 71,
@@ -991,12 +1147,13 @@
       "id": "reranker-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "reranker",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 72,
@@ -1005,11 +1162,20 @@
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "chunk retrieval",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/local_knowledge_agent/",
+        "library/knowledge_systems/local_text_search/",
+        "library/input_processing/document_chunker/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Composes local retrieval functions; not a hosted RAG gateway.",
+        "Lexical search and TF-IDF only; no vector database or embedding service.",
+        "Source-preserving document segmentation; not a retrieval proxy."
+      ]
     },
     {
       "ordinal": 73,
@@ -1018,11 +1184,16 @@
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "citation verifier",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/validation_and_safety/source_span_aligner/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Evidence-span alignment; not a guarantee of factual truth or citation authorization."
+      ]
     },
     {
       "ordinal": 74,
@@ -1031,11 +1202,16 @@
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "knowledge graph",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/knowledge_systems/knowledge_graph/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Local entity/relation graph; no graph database network proxy."
+      ]
     },
     {
       "ordinal": 75,
@@ -1044,11 +1220,18 @@
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "graph rag query",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/knowledge_systems/knowledge_graph/",
+        "library/agent_systems/local_knowledge_agent/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Local entity/relation graph; no graph database network proxy.",
+        "Composes local retrieval functions; not a hosted RAG gateway."
+      ]
     },
     {
       "ordinal": 76,
@@ -1056,12 +1239,13 @@
       "id": "document-acl-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "document acl",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 77,
@@ -1069,12 +1253,13 @@
       "id": "tenant-isolation-rag-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "tenant isolation rag",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 78,
@@ -1082,12 +1267,13 @@
       "id": "index-sync-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "index sync",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 79,
@@ -1095,12 +1281,13 @@
       "id": "query-rewriter-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "query rewriter",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 80,
@@ -1108,12 +1295,13 @@
       "id": "hyde-expansion-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "hyde expansion",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 81,
@@ -1121,12 +1309,13 @@
       "id": "context-compressor-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "context compressor",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 82,
@@ -1134,12 +1323,13 @@
       "id": "source-filter-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "source filter",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 83,
@@ -1147,12 +1337,13 @@
       "id": "freshness-ttl-rag-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "freshness ttl rag",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 84,
@@ -1160,12 +1351,13 @@
       "id": "multimodal-rag-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "multimodal rag",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 85,
@@ -1173,14 +1365,13 @@
       "id": "sql-query-guard-proxy",
       "category": "RAG, Vector Databases & Knowledge",
       "purpose": "sql query guard",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "Use parameterized queries and least-privilege DB roles; parsing heuristics alone are not an injection defense."
-      ]
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 86,
@@ -1188,12 +1379,13 @@
       "id": "ai-crawler-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "ai crawler",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 87,
@@ -1201,12 +1393,13 @@
       "id": "scraper-pool-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "scraper pool",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 88,
@@ -1218,10 +1411,11 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
+      "implementation_note": "Restricted category: security review and documented authorization are prerequisites; evasion or bypass behavior is excluded.",
       "safety_constraints": [
         "Restricted: do not use for identity rotation, account abuse, rate-limit evasion or disguising automated traffic. Require documented authorization and stable audit identity."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 89,
@@ -1229,12 +1423,13 @@
       "id": "sticky-session-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "sticky session",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 90,
@@ -1246,8 +1441,9 @@
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "No implementation was verified in the current repository; define transport, authentication, policy, tests and ownership before building.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 91,
@@ -1259,8 +1455,9 @@
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "No implementation was verified in the current repository; define transport, authentication, policy, tests and ownership before building.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 92,
@@ -1272,10 +1469,11 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
+      "implementation_note": "Restricted category: security review and documented authorization are prerequisites; evasion or bypass behavior is excluded.",
       "safety_constraints": [
         "Restricted: cellular egress must be owned/authorized, with transparent identity and usage controls; never rotate identities to evade service restrictions."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 93,
@@ -1287,10 +1485,11 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
+      "implementation_note": "Restricted category: security review and documented authorization are prerequisites; evasion or bypass behavior is excluded.",
       "safety_constraints": [
         "Require a legitimate geolocation testing purpose, consent and disclosure; do not use to misrepresent identity or bypass regional access controls."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 94,
@@ -1302,10 +1501,11 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
+      "implementation_note": "Restricted category: security review and documented authorization are prerequisites; evasion or bypass behavior is excluded.",
       "safety_constraints": [
         "Do not implement bypass of anti-bot controls, access challenges or site restrictions. Support compliant APIs and explicit allowlisting only."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 95,
@@ -1313,12 +1513,13 @@
       "id": "headless-browser-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "headless browser",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 96,
@@ -1326,12 +1527,13 @@
       "id": "playwright-egress-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "playwright egress",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 97,
@@ -1339,12 +1541,13 @@
       "id": "puppeteer-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "puppeteer",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 98,
@@ -1352,12 +1555,13 @@
       "id": "crawl4ai-network-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "crawl4ai network",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 99,
@@ -1365,12 +1569,13 @@
       "id": "rss-aggregator-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "rss aggregator",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 100,
@@ -1378,12 +1583,13 @@
       "id": "github-api-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "github api",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 101,
@@ -1391,12 +1597,13 @@
       "id": "huggingface-hub-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "huggingface hub",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 102,
@@ -1404,12 +1611,13 @@
       "id": "arxiv-fetcher-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "arxiv fetcher",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 103,
@@ -1417,12 +1625,13 @@
       "id": "search-api-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "search api",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 104,
@@ -1430,14 +1639,15 @@
       "id": "media-download-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "media download",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
         "Enforce source rights, access permissions and file-type/malware checks; no unauthorized access circumvention."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 105,
@@ -1445,12 +1655,13 @@
       "id": "dataset-mirror-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "dataset mirror",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 106,
@@ -1459,12 +1670,17 @@
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "domain allowlist",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
-      "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "Enforce allowlist on both destination resolution and redirects to reduce DNS rebinding/redirect escape."
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/network_policy_agent/"
+      ],
+      "existing_source_or_config_paths": [
+        "configs/proxy/vietnam-protection-suite.conf"
+      ],
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Read-only static analysis of proxy/DNS/routing profile text; it does not apply or forward network traffic."
       ]
     },
     {
@@ -1474,12 +1690,17 @@
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "domain blocklist",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
-      "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "Blocklists are advisory unless enforced at the egress boundary; document update source and false-positive handling."
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/network_policy_agent/"
+      ],
+      "existing_source_or_config_paths": [
+        "configs/proxy/vietnam-protection-suite.conf"
+      ],
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Read-only static analysis of proxy/DNS/routing profile text; it does not apply or forward network traffic."
       ]
     },
     {
@@ -1489,11 +1710,18 @@
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "url rewriter",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
-      "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/agent_systems/network_policy_agent/"
+      ],
+      "existing_source_or_config_paths": [
+        "configs/proxy/vietnam-protection-suite.conf"
+      ],
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Read-only static analysis of proxy/DNS/routing profile text; it does not apply or forward network traffic."
+      ]
     },
     {
       "ordinal": 109,
@@ -1501,12 +1729,13 @@
       "id": "dedup-hash-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "dedup hash",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 110,
@@ -1514,12 +1743,13 @@
       "id": "proxy-health-scorer",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "proxy health scorer",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 111,
@@ -1531,10 +1761,11 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
+      "implementation_note": "Restricted category: security review and documented authorization are prerequisites; evasion or bypass behavior is excluded.",
       "safety_constraints": [
         "Do not build automated account/IP rotation or ban evasion. Limit to compliance monitoring and stop-on-block behavior."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 112,
@@ -1546,10 +1777,11 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
+      "implementation_note": "Restricted category: security review and documented authorization are prerequisites; evasion or bypass behavior is excluded.",
       "safety_constraints": [
         "Do not automate CAPTCHA solving or route around challenges. Respect challenge signals and stop/refer to an authorized human process."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 113,
@@ -1557,12 +1789,13 @@
       "id": "bandwidth-cap-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "bandwidth cap",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 114,
@@ -1570,12 +1803,13 @@
       "id": "politeness-delay-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "politeness delay",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 115,
@@ -1583,12 +1817,13 @@
       "id": "source-failover-proxy",
       "category": "Data Acquisition, Crawling & Knowledge Sources",
       "purpose": "source failover",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 116,
@@ -1597,11 +1832,18 @@
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "llm guardrail",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/prompt_engineering/agent_contract_builder/",
+        "library/validation_and_safety/platform_request_validator/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Untrusted-context packaging and structured-output contracts; no complete prompt-injection or jailbreak detector.",
+        "Request envelope validation and principal binding contract; not an authentication server, WAF or RBAC engine."
+      ]
     },
     {
       "ordinal": 117,
@@ -1611,10 +1853,15 @@
       "purpose": "prompt injection shield",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
       "risk_level": "high",
-      "existing_coreai_components": [],
+      "existing_coreai_components": [
+        "library/prompt_engineering/agent_contract_builder/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Untrusted-context packaging and structured-output contracts; no complete prompt-injection or jailbreak detector."
+      ]
     },
     {
       "ordinal": 118,
@@ -1622,12 +1869,13 @@
       "id": "jailbreak-filter-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "jailbreak filter",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 119,
@@ -1635,14 +1883,15 @@
       "id": "pii-redaction-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "pii redaction",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
         "Redaction requires explicit data classes and tests; regex-only redaction is not complete PII protection."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 120,
@@ -1650,14 +1899,15 @@
       "id": "phi-healthcare-guard-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "phi healthcare guard",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
         "Healthcare data needs jurisdiction-specific authorization, minimum-necessary processing and approved retention controls; no claim of regulatory compliance by the proxy name alone."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 121,
@@ -1665,14 +1915,13 @@
       "id": "dlp-egress-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "dlp egress",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "Apply data classification and least-privilege egress policy; provide a safe review path for false positives."
-      ]
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 122,
@@ -1680,12 +1929,13 @@
       "id": "toxicity-moderation-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "toxicity moderation",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 123,
@@ -1694,12 +1944,17 @@
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "hallucination check",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/validation_and_safety/source_span_aligner/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
       "safety_constraints": [
-        "Heuristic and grounding checks cannot guarantee truth; expose evidence and uncertainty instead of a binary truth certification."
+        "Heuristic and grounding checks cannot guarantee truth; expose evidence and uncertainty instead of binary truth certification."
+      ],
+      "mapping_scope": [
+        "Evidence-span alignment; not a guarantee of factual truth or citation authorization."
       ]
     },
     {
@@ -1709,12 +1964,18 @@
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "grounding enforcer",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/validation_and_safety/source_span_aligner/",
+        "library/validation_and_safety/few_shot_alignment_validator/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
       "safety_constraints": [
-        "Require source IDs/spans and fail closed when the configured grounding contract is not met; do not imply that citations alone prove truth."
+        "Require source IDs/spans and fail closed when the configured grounding contract is not met; citations alone do not prove truth."
+      ],
+      "mapping_scope": [
+        "Evidence-span alignment; not a guarantee of factual truth or citation authorization."
       ]
     },
     {
@@ -1723,14 +1984,15 @@
       "id": "zero-data-retention-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "zero data retention",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
         "Zero-retention is a verifiable storage/logging policy, not a name-based guarantee. Include upstream provider behavior and backups."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 126,
@@ -1738,14 +2000,15 @@
       "id": "airgapped-llm-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "airgapped llm",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
       "safety_constraints": [
-        "Must be physically/network isolated and verified by deployment policy; metadata alone cannot establish an air gap."
-      ]
+        "Must be physically/network isolated and verified by deployment policy; catalog metadata alone cannot establish an air gap."
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 127,
@@ -1757,10 +2020,11 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
       "safety_constraints": [
         "High impact: only managed environments with explicit user notice, approved trust roots and auditable policy; no certificate pinning bypass or covert interception."
-      ]
+      ],
+      "mapping_scope": []
     },
     {
       "ordinal": 128,
@@ -1768,12 +2032,13 @@
       "id": "mtls-mesh-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "mtls mesh",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 129,
@@ -1781,14 +2046,13 @@
       "id": "waf-ai-gateway-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "waf ai gateway",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "Protect applications under authorized administration; do not use as a mechanism to evade another party's WAF."
-      ]
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 130,
@@ -1796,14 +2060,13 @@
       "id": "bot-mitigation-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "bot mitigation",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "For protecting owned services; do not provide stealth or evasion functionality."
-      ]
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 131,
@@ -1811,14 +2074,13 @@
       "id": "rbac-model-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "rbac model",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "Bind principal identity to a trusted authentication layer; do not accept roles from caller-controlled request fields."
-      ]
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 132,
@@ -1826,14 +2088,13 @@
       "id": "abac-context-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "abac context",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "Treat policy context as trusted only when issued by a verified identity/control plane."
-      ]
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 133,
@@ -1841,12 +2102,13 @@
       "id": "audit-log-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "audit log",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 134,
@@ -1854,12 +2116,13 @@
       "id": "compliance-policy-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "compliance policy",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 135,
@@ -1867,12 +2130,13 @@
       "id": "watermark-tracker-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "watermark tracker",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 136,
@@ -1881,11 +2145,18 @@
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "output schema validator",
       "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
-      "existing_coreai_components": [],
+      "risk_level": "low",
+      "existing_coreai_components": [
+        "library/prompt_engineering/agent_contract_builder/",
+        "library/validation_and_safety/platform_request_validator/"
+      ],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": [
+        "Untrusted-context packaging and structured-output contracts; no complete prompt-injection or jailbreak detector.",
+        "Request envelope validation and principal binding contract; not an authentication server, WAF or RBAC engine."
+      ]
     },
     {
       "ordinal": 137,
@@ -1893,12 +2164,13 @@
       "id": "json-repair-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "json repair",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "low",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 138,
@@ -1906,14 +2178,13 @@
       "id": "xss-sanitizing-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "xss sanitizing",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "Use context-aware output encoding and maintained sanitizers; string replacement is insufficient."
-      ]
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 139,
@@ -1921,12 +2192,13 @@
       "id": "sql-injection-shield-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "sql injection shield",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 140,
@@ -1934,14 +2206,13 @@
       "id": "rate-abuse-blocker-proxy",
       "category": "AI Security, Guardrails & Compliance",
       "purpose": "rate abuse blocker",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
-      "risk_level": "medium",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+      "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": [
-        "Use transparent quotas, fair-use limits and auditable decisions; avoid covert identity scoring."
-      ]
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 141,
@@ -1949,12 +2220,13 @@
       "id": "http-forward-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "http forward",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 142,
@@ -1962,12 +2234,13 @@
       "id": "https-connect-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "https connect",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 143,
@@ -1975,12 +2248,13 @@
       "id": "reverse-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "reverse",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 144,
@@ -1992,8 +2266,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 145,
@@ -2005,8 +2280,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 146,
@@ -2018,8 +2294,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 147,
@@ -2031,8 +2308,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 148,
@@ -2044,8 +2322,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 149,
@@ -2053,12 +2332,13 @@
       "id": "grpc-http2-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "grpc http2",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 150,
@@ -2066,12 +2346,13 @@
       "id": "websocket-stream-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "websocket stream",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 151,
@@ -2083,8 +2364,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 152,
@@ -2096,8 +2378,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 153,
@@ -2109,8 +2392,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 154,
@@ -2122,8 +2406,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 155,
@@ -2135,8 +2420,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 156,
@@ -2144,12 +2430,13 @@
       "id": "quic-http3-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "quic http3",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 157,
@@ -2157,12 +2444,13 @@
       "id": "dns-over-https-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "dns over https",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 158,
@@ -2170,12 +2458,13 @@
       "id": "dns-over-tls-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "dns over tls",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 159,
@@ -2187,8 +2476,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 160,
@@ -2196,12 +2486,13 @@
       "id": "api-gateway-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "api gateway",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 161,
@@ -2209,12 +2500,13 @@
       "id": "ingress-controller-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "ingress controller",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 162,
@@ -2226,8 +2518,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 163,
@@ -2235,12 +2528,13 @@
       "id": "service-mesh-sidecar-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "service mesh sidecar",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 164,
@@ -2248,12 +2542,13 @@
       "id": "load-balancer-l4-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "load balancer l4",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 165,
@@ -2261,12 +2556,13 @@
       "id": "load-balancer-l7-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "load balancer l7",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 166,
@@ -2274,12 +2570,13 @@
       "id": "tls-termination-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "tls termination",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 167,
@@ -2287,12 +2584,13 @@
       "id": "caching-reverse-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "caching reverse",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 168,
@@ -2300,12 +2598,13 @@
       "id": "pac-autoconfig-proxy",
       "category": "Network, Infrastructure & Transport Protocols",
       "purpose": "pac autoconfig",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 169,
@@ -2317,8 +2616,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 170,
@@ -2330,8 +2630,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 171,
@@ -2343,8 +2644,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 172,
@@ -2352,12 +2654,13 @@
       "id": "ios-urlsession-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "ios urlsession",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 173,
@@ -2369,8 +2672,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 174,
@@ -2382,8 +2686,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 175,
@@ -2391,12 +2696,13 @@
       "id": "ios-shortcut-bridge-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "ios shortcut bridge",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 176,
@@ -2408,8 +2714,9 @@
       "risk_level": "high",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Do not implement or enable without security review, documented authorization, explicit policy and audit controls.",
-      "safety_constraints": []
+      "implementation_note": "Privileged networking category: requires managed infrastructure, explicit owner approval, threat model and audited change control.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 177,
@@ -2417,12 +2724,13 @@
       "id": "android-okhttp-interceptor-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "android okhttp interceptor",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 178,
@@ -2430,12 +2738,13 @@
       "id": "android-intent-bridge-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "android intent bridge",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 179,
@@ -2443,12 +2752,13 @@
       "id": "android-work-profile-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "android work profile",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 180,
@@ -2456,12 +2766,13 @@
       "id": "mobile-offline-queue-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "mobile offline queue",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 181,
@@ -2469,12 +2780,13 @@
       "id": "mobile-push-relay-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "mobile push relay",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 182,
@@ -2482,12 +2794,13 @@
       "id": "mobile-deeplink-router-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "mobile deeplink router",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 183,
@@ -2495,12 +2808,13 @@
       "id": "edge-worker-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "edge worker",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 184,
@@ -2508,12 +2822,13 @@
       "id": "cdn-edge-ai-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "cdn edge ai",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 185,
@@ -2521,12 +2836,13 @@
       "id": "on-device-npu-router-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "on device npu router",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 186,
@@ -2534,12 +2850,13 @@
       "id": "coreml-inference-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "coreml inference",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 187,
@@ -2547,12 +2864,13 @@
       "id": "litert-tflite-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "litert tflite",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 188,
@@ -2560,12 +2878,13 @@
       "id": "webgpu-browser-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "webgpu browser",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 189,
@@ -2573,12 +2892,13 @@
       "id": "wasm-sandbox-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "wasm sandbox",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 190,
@@ -2586,12 +2906,13 @@
       "id": "desktop-local-daemon-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "desktop local daemon",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 191,
@@ -2599,12 +2920,13 @@
       "id": "cli-pipe-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "cli pipe",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 192,
@@ -2618,8 +2940,9 @@
       "existing_source_or_config_paths": [
         "sources/simulation-agent-behavior/"
       ],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "A related component or policy artifact exists. It is supporting functionality only, not an implemented proxy listener, relay, gateway or upstream adapter.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 193,
@@ -2627,12 +2950,13 @@
       "id": "unity-net-bridge-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "unity net bridge",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 194,
@@ -2640,12 +2964,13 @@
       "id": "iot-mqtt-ai-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "iot mqtt ai",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 195,
@@ -2653,12 +2978,13 @@
       "id": "robotics-ros-bridge-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "robotics ros bridge",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 196,
@@ -2666,12 +2992,13 @@
       "id": "low-bandwidth-compression-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "low bandwidth compression",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 197,
@@ -2679,12 +3006,13 @@
       "id": "roaming-network-switcher-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "roaming network switcher",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 198,
@@ -2692,12 +3020,13 @@
       "id": "battery-saver-throttler-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "battery saver throttler",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 199,
@@ -2705,12 +3034,13 @@
       "id": "session-handoff-device-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "session handoff device",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     },
     {
       "ordinal": 200,
@@ -2718,12 +3048,13 @@
       "id": "multi-device-sync-proxy",
       "category": "iOS, Android, Edge & Endpoint Devices",
       "purpose": "multi device sync",
-      "integration_status": "COREAI_SUPPORT_CAPABILITY_ONLY",
+      "integration_status": "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
       "risk_level": "medium",
       "existing_coreai_components": [],
       "existing_source_or_config_paths": [],
-      "implementation_note": "Only an adjacent capability or contract exists; this is not a deployed proxy server, network forwarder or provider-specific gateway.",
-      "safety_constraints": []
+      "implementation_note": "No proxy runtime for this category was verified in the current repository. Define protocol, ownership, identity, policy, tests and failure behavior before building.",
+      "safety_constraints": [],
+      "mapping_scope": []
     }
   ]
 }

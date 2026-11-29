@@ -373,3 +373,11 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - The catalog explicitly excludes CAPTCHA/anti-bot bypass, ban evasion, covert interception and identity rotation used to evade access controls.
 - Privileged network features require a managed environment, explicit authorization, auditability and independent tests.
 - Static catalog validation does not prove network behavior, provider compliance or regulatory compliance.
+
+
+### Proxy catalog mapping precision follow-up
+
+- Tightened evidence mapping after review: generic request validation or event messaging is not treated as evidence that a network proxy exists.
+- Kept only module-to-component links with a concrete responsibility overlap and added per-item mapping-scope notes.
+- Reclassified unmapped categories as not implemented; privileged and access-evasion categories remain gated.
+- Updated the validator to reject support statuses without evidence paths and proposed statuses that still claim existing implementations.

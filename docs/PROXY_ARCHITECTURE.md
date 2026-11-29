@@ -47,3 +47,7 @@ This is an architecture and gap-analysis catalog, **not a claim that CoreAI curr
 ## Validation
 
 `scripts/validate-proxy-catalog.py` checks the 200-item inventory, unique IDs, seven group counts, status/risk totals and repository path references. It validates the catalog, not network behavior. A real proxy implementation requires protocol tests, authorization tests, abuse-case tests and deployment review.
+
+## Mapping precision correction
+
+A supporting component is recorded only when its current contract has a meaningful overlap with the listed proxy category. Generic validation, generic messaging, or the mere existence of a network policy agent is not sufficient evidence for a proxy implementation. Every mapped component is accompanied by a scope note, and each catalog status remains explicit that supporting capability is not a running proxy.
