@@ -601,3 +601,26 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 - The new component is included in manifest discovery and the existing recursive Node.js test suite.
 - The GitHub Actions run for the latest repository commit must be checked before claiming CI success.
+
+## 2026-11-29 — Skill Forge proposal-only foundation
+
+### Implemented
+
+- Added `library/evolution/skill_forge/` as an experimental system component.
+- Reads only through the injected `ExperienceArchive.query()` contract; it has no direct file writes or storage dependency of its own.
+- Groups exact ordered capability sequences by normalized intent.
+- Requires completed runs, all-successful step traces, passing evaluator results, at least three successful runs and at least three distinct task IDs by default.
+- Emits deterministic, non-executable proposal records with run provenance, evaluator IDs, rubric versions, aggregate score and first/last observed timestamps.
+- Updated component discovery/search/category catalogs, the 200-capability catalog (#148 becomes PARTIAL_FOUNDATION), README, architecture overview and roadmap.
+
+### Safety and scope boundaries
+
+- SkillForge does not generate source code, infer unrecorded DAG dependencies, create a runnable playbook, write files, create component manifests, register skills, or auto-publish.
+- Proposals are scoped to the caller-supplied `scopeId`; the host remains responsible for binding that scope to an authenticated principal.
+- Only evaluator-passing completed runs count as positive evidence. Failed, cancelled, unscored and evaluator-rejected records do not contribute to proposals.
+- Human review and a separate approval/promotion workflow are still required. Skill Forge is a pattern miner, not an autonomous self-evolution engine.
+
+### Validation
+
+- Added tests for minimum repeated evidence, distinct-task thresholds, evaluation gating, ordered-sequence grouping, scope/intent filters, deterministic IDs and governance flags.
+- GitHub Actions for the latest component/catalog commit must be checked before marking this addition CI-verified.
