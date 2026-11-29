@@ -109,6 +109,23 @@
         "objective-evaluator": "Objective completion and progress reporting."
       },
       "recommendation": "Keep condition evaluation centralized; consumers should depend on it rather than reimplement predicates."
+    },
+    {
+      "id": "work-dispatch-and-execution",
+      "relationship": "SEPARATE_COORDINATION_LAYERS",
+      "components": [
+        "work-item-dispatch-planner",
+        "task-playbook-planner",
+        "workflow-graph-engine",
+        "agent-pipeline-orchestrator"
+      ],
+      "boundaries": {
+        "work-item-dispatch-planner": "Selects independent tracker/queue work items under eligibility, claims, blockers and concurrency constraints.",
+        "task-playbook-planner": "Selects an approved playbook for one task and validates its DAG.",
+        "workflow-graph-engine": "Executes a supplied dependency graph with bounded concurrency, retry, timeout and cancellation.",
+        "agent-pipeline-orchestrator": "Routes to registered specialist agents and runs sequential or independent stages."
+      },
+      "recommendation": "Keep these as distinct layers; connect them through normalized work-item and plan contracts rather than merging them."
     }
   ],
   "cleanup_actions": [
