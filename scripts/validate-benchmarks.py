@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "tools" / "benchmarks" / "foundation-regression-suite.json"
 ID = re.compile(r"^[a-z0-9][a-z0-9._:-]{0,127}$")
 ALLOWED_METRICS = {"pass_rate"}
