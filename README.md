@@ -3,7 +3,7 @@
 **Kho nghiên cứu và thư viện thành phần AI độc lập.** CoreAI phân loại theo năng lực kỹ thuật, giữ mã nguồn tham khảo riêng, và chỉ đưa thành phần đã được chuyển hóa vào runtime sau khi có hợp đồng và kiểm thử.
 
 [![CI](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml/badge.svg?branch=main)](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml)
-![Components](https://img.shields.io/badge/components-48-brightgreen)
+![Components](https://img.shields.io/badge/components-49-brightgreen)
 ![Agents](https://img.shields.io/badge/agents-5-blue)
 
 ## Bản đồ repository
@@ -23,7 +23,7 @@
 
 ## Trạng thái hiện tại
 
-- **48 component enabled** được phát hiện từ manifest trong `library/`, bao gồm HostAgent ở trạng thái experimental.
+- **49 component enabled** được phát hiện từ manifest trong `library/`, bao gồm HostAgent ở trạng thái experimental.
 - **5 agent** có type `agent`; system điều phối không bị tính nhầm thành agent.
 - **55 mục** trong `CATALOG/modules.json` là ledger lịch sử/nguồn tham khảo, không phải số component đang chạy.
 - Không có kết luận rằng các heuristic/rule engine là mô hình LLM hay autonomous reasoning.
@@ -37,6 +37,12 @@
 - [Configuration pack](configs/README.md): bộ profile platform, provider, storage, agent, retrieval, tool policy, security và observability; các file mẫu chưa được runtime tự nạp.
 - [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tổng hợp có liên kết tới các profile con.
 - [Resource taxonomy](CATALOG/resource-taxonomy.json): nhãn đa chiều AI_TYPE, IND, SUB và USE.
+
+## Experience Memory foundation
+
+- [Experience Archive](library/memory_systems/experience_archive/): bounded, scope-filtered run metadata, compact step traces and structured evaluation outcomes.
+- [Experience Archive guide](docs/EXPERIENCE_ARCHIVE.md): record contract, privacy rules, retention and integration boundary.
+- The archive is metadata-only: raw prompts, inputs, model outputs and free-form error strings are rejected. It does not yet perform skill extraction, semantic consolidation or execution replay.
 
 ## Expanded capability catalog
 
