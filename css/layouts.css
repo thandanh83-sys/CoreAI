@@ -432,7 +432,7 @@
   border-radius: 32px;
   background:
     radial-gradient(ellipse at 90% 5%, rgba(192,221,241,.68), transparent 24rem),
-    linear-gradient(120deg, rgba(255,255,255,.95), rgba(237,246,253,.94));
+    linear-gradient(120deg, rgba(255,255,255,.84), rgba(224,239,250,.78));
   box-shadow: var(--shadow-lg);
 }
 .closing-panel::after {
