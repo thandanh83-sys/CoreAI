@@ -13,15 +13,18 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Git-tracked blobs | 630 | Blob thuộc CoreAI; không tính 8 gitlink trỏ tới submodule DeepSeek |
+| Git-tracked blobs | 682 | Blob ở baseline commit `f4b810e`; nội dung bên trong submodule không tính vào tree gốc |
 | Component manifests | 56 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
 | Enabled components | 56 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
-| Source archive | Separate | Không tính là runtime component |
-| Pinned source submodules | 8 | Complete tracked upstream Git trees at pinned commits; initialize recursively |
+| Source archive | Separate | Không tính là runtime component; baseline tree có 16 gitlinks trỏ tới submodule |
+| Pinned source submodules | 16 | 8 DeepSeek + 3 Apple + 2 Android + 3 Claude ecosystem; reference-only, initialize recursively |
 
-Số liệu trên được đối chiếu với recursive Git tree và `CATALOG/discovered-components.json` sau lần rà soát hiện tại. Component count bao gồm các module experimental đang `enabled` trong manifest; điều đó không đồng nghĩa chúng đã sẵn sàng production. Agent manifests vẫn là **5**.
+Baseline tree tại `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` có 955 entries: 682 blobs, 257 directory entries và 16 gitlinks. Các số liệu component/agent được đối chiếu với `CATALOG/discovered-components.json` và `discovered-agents.json`. Component count bao gồm các module experimental đang `enabled` trong manifest; điều đó không đồng nghĩa chúng đã sẵn sàng production. Agent manifests vẫn là **5**.
+
+
+Lộ trình đọc khuyến nghị được tập trung tại [CoreAI Learning Path](COREAI_LEARNING_PATH.md). Đây là điểm vào để phân biệt implementation hiện tại, capability mới có nền tảng, đề xuất chưa làm và source tham khảo.
 
 ## 3. Source archive
 

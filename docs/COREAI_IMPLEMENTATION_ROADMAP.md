@@ -7,6 +7,7 @@ This document turns the target architecture into an implementation sequence. It 
 CoreAI is currently a Node.js/ESM component and research foundation. It is **not yet** a deployed multi-platform AI service: there is no verified API Gateway, authentication service, durable distributed workflow supervisor, shared database, live model-provider adapter, mobile client adapter, or approval service.
 
 Read this roadmap together with:
+- [CoreAI Learning Path](COREAI_LEARNING_PATH.md) — recommended reading order and map of extension catalogs.
 - [Unified Multi-platform AI Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md)
 - [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md)
 - [Request envelope schema](../schemas/platform-request-envelope.schema.json)

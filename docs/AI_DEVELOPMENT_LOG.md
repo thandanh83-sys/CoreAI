@@ -870,3 +870,32 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - No package/dependency install, model download, credential/token import, OAuth session, screenshot, user memory, cloud sync, analytics setting, service startup, provider connection or app execution occurred.
 - Tree-index and source metadata checks are implemented in the CI validator. CI for the resulting documentation/catalog commit must be checked before claiming validation success.
 - This work is a README/license/provenance/tree inspection, not a line-by-line code audit, dependency audit, secure-code review, installation test or provider-terms determination.
+
+
+## 2026-11-29 — Repository-wide consolidation and learning map
+
+### Audited baseline
+- Re-fetched the full recursive tree for `thandanh83-sys/CoreAI` at `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a`: 955 entries, 682 blobs, 257 directory entries and 16 gitlinks; tree response was not truncated.
+- Rechecked generated component inventory: 56 enabled components and 5 agent manifests. Historical `CATALOG/modules.json` remains a 55-record research ledger, not an active component inventory.
+- Corrected stale inventory values in `docs/COREAI_OVERVIEW.md`: previous text listed 630 blobs and 8 source submodules; the audited baseline has 682 blobs and 16 gitlinks (8 DeepSeek, 3 Apple, 2 Android and 3 Claude ecosystem).
+
+### Extension catalog reconciliation
+- `expanded-capabilities.json`: 200 capability records; 125 partial-foundation mappings and 75 with no directly mapped enabled component.
+- `gdscript-support-modules.json`: 200 entries; 8 existing GDScript source mappings, 61 existing CoreAI capability mappings and 131 planned Godot-native entries.
+- `platform-registry.json`: 200 platform references; 194 are marked `NOT_REVIEWED_IN_THIS_PASS`.
+- `proxy-types.json`: 200 records; 31 capability-only, 144 proposed/not implemented, 6 restricted-review and 19 privileged-infrastructure-review records.
+- `ai-metadata-fields.json`: 200 optional fields (196 internal, 3 sensitive, 1 restricted).
+- `html-meta-reference.json`: 210 submitted HTML metadata examples normalized into 8 rule groups.
+- `platform-agent-groups.json`: 21 target roles in 6 groups, not 21 active agents.
+- `integrated-ecosystem-registry.json` is a navigation/index layer for four detailed catalogs, not a runtime system.
+- `CATALOG/duplicates.json` is marked `AUDITED_NO_EXACT_DUPLICATES`; adjacent layers have explicit boundaries and should not be merged just to reduce file count.
+
+### Consolidation changes
+- Added `docs/COREAI_LEARNING_PATH.md` as the canonical reading order and extension-map entry point. It separates core runtime study, vertical-slice practice, specialist tracks, reference-only catalogs and upstream source archive navigation.
+- Added direct links to the guide from root README, architecture overview, implementation roadmap and expanded-capability guide.
+- Kept the detailed catalogs and source-review files in their existing canonical paths. No large reference dataset was copied into a second aggregate file, no catalog records were deleted, and no component/source submodule was changed.
+- Established an explicit learning rule: complete and test one local end-to-end workflow before selecting one specialization; do not treat the 200-entry catalogs or 21 role roadmap as required implementations.
+
+### Validation boundary
+- This commit changes documentation and a corrected inventory table only; no runtime component, manifest, dependency, source pin, credential or network configuration changed.
+- CI must be checked on the resulting commit. The guide consolidates navigation and verified status semantics; it is not a line-by-line audit of all 56 implementations or all upstream source files.

@@ -21,6 +21,12 @@
 | `knowledge/` | Tri thức đã tuyển chọn, có nguồn và phiên bản |
 | `experiments/` | Benchmark, thử nghiệm và log nghiên cứu |
 
+## Bắt đầu học CoreAI theo một lộ trình
+
+- **[Lộ trình học tập và bản đồ catalog mở rộng](docs/COREAI_LEARNING_PATH.md)** là trang điều hướng chính: học core trước, chọn một nhánh chuyên sâu sau, và phân biệt phần đã có với phần chỉ là đề xuất/tham khảo.
+- Trình tự ngắn: [Architecture Overview](docs/COREAI_OVERVIEW.md) → [Library Architecture](docs/LIBRARY_ARCHITECTURE.md) → [Adding Components](docs/ADDING_COMPONENTS.md) → [Implementation Roadmap](docs/COREAI_IMPLEMENTATION_ROADMAP.md).
+
+
 ## Trạng thái hiện tại
 
 - **56 component enabled** được phát hiện từ manifest trong `library/`, bao gồm HostAgent ở trạng thái experimental.
