@@ -83,3 +83,28 @@ The new JavaScript components are covered by the existing GitHub Actions Node te
 The current pet foundation already maps its state, needs, interactions, time progression, orchestration and persistence into the utility engine, needs-driven agent, local runtime and versioned store. A focused re-review identified one remaining reusable deterministic behavior in `PetState.get_mood()`: it averages five bounded needs and maps the result to a categorical label. This is now generalized as `state-assessment-engine`, which supports weighted metrics, configurable ranges, higher/lower-is-better directions and threshold bands. The needs-driven agent exposes it as an optional `assess-state` capability, and Local Agent Runtime includes the assessment in snapshots when `stateAssessment` is configured.
 
 This is a deterministic state classifier, not a language model or autonomous reasoning model. Pet UI rendering, Godot scene lifecycle and the source's frame-based autosave loop remain outside the reusable AI library. CoreAI retains host-driven ticks and explicit persistence rather than importing Godot's `_process()` loop.
+
+## Second-pass review — 2026-11-29
+
+The source tree was rechecked at the current `main` commit (`1beb94974b45d628707259a0e5c1901765f3d729`). The recursive inventory contains 800 entries, including 39 GDScript files and 126 text/code/documentation/scene candidates. This pass compared the pet subsystem, state/needs/time logic, interactions, coordinator, persistence, content registry, lifecycle, dialogue/portal conditions, campaign objectives, minimap discovery, and the existing CoreAI adapters.
+
+### Extraction decision
+
+No additional standalone AI agent or system was added in this pass. The reusable behavior from the pet subsystem is already represented by `utility-engine`, `state-assessment-engine`, `needs-driven-utility-agent`, `local-agent-runtime`, `versioned-state-store`, and `lifecycle-state-machine`. The remaining coordinator and facade logic is application orchestration; the UI, map rendering, asset pipeline, and Godot scene/physics code require the original engine and should not be enabled in the Node.js component registry.
+
+The source's save routine is not a better replacement for CoreAI's Versioned State Store: the latter already has schema validation, migrations, temporary writes, backup recovery, and a defined load-recovery order. The source's content registry, dialogue gates, campaign checks, and spatial discovery patterns are also already represented by existing components. Re-importing these as new modules would create overlapping implementations rather than add capability.
+
+### Correctness fix from source parity review
+
+A valid configured interaction in the source returns success even when the affected need is already at its upper/lower bound; the interaction timestamp is still updated. CoreAI previously returned `applied: false` whenever the effect produced no changed metric. This incorrectly conflated “valid action accepted” with “numeric state changed”. The Needs-Driven Utility Agent now returns `applied: true` for any configured action, while retaining an empty `changed` list when clamping means no metric value changed. A regression test covers this boundary case.
+
+### Retention and exclusions
+
+- Keep the 22-file Dungeon source snapshot as a traceable, selected reference set; it is not a full mirror of the 800-entry source tree.
+- Do not copy binary art/audio, bulk game data, or application-specific scene/UI code into the active AI library.
+- Keep engine-bound or game-specific behaviors in source/reference form until a separate, concrete cross-domain contract justifies adaptation.
+- No component was disabled or deleted: the second pass found no duplicate active component that should be removed, and no evidence that a current module is unused.
+
+### Verification
+
+The source behavior and CoreAI adapter were inspected directly. The regression test was added to the CoreAI Node test suite. GitHub Actions result must be checked against the final commit before marking the change as passing.
