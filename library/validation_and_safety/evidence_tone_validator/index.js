@@ -5,8 +5,9 @@ function normalize(value){return String(value||"").toLocaleLowerCase().replace(/
 function extractQuote(insight) {
  if(typeof insight?.quote==="string"&&insight.quote.trim()) return insight.quote.trim();
  const content=typeof insight?.content==="string"?insight.content:"";
- const bold = content.match(/\\*\\*([^*]+)\\*\\*/);
- if (bold) return bold[1].trim();
+ const boldStart = content.indexOf("**");
+ const boldEnd = boldStart >= 0 ? content.indexOf("**", boldStart + 2) : -1;
+ if (boldEnd > boldStart + 2) return content.slice(boldStart + 2, boldEnd).trim();
  return content.match(/"([^"]{3,})"/)?.[1]?.trim()||content.match(/“([^”]{3,})”/)?.[1]?.trim()||"";
 }
 function findPhrase(content,phrases){const text=normalize(content);return phrases.find(phrase=>text.includes(normalize(phrase)))||null;}
