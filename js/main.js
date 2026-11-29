@@ -19,7 +19,7 @@ function applyTheme(theme, persist = false) {
   themeToggle?.setAttribute("aria-label", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
   themeToggle?.setAttribute("title", dark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối");
   themeColor?.setAttribute("content", dark ? "#08172c" : "#eef6ff");
-  if (favicon) favicon.href = dark ? "assets/svg-library/openmind/mark-dark.svg" : "assets/svg-library/openmind/mark-light.svg";
+  if (favicon) favicon.href = dark ? "assets/svg-library/brand-mark-dark.svg" : "assets/svg-library/brand-mark-light.svg";
   if (persist) {
     userThemeChoice = true;
     try { localStorage.setItem("openmind-theme", dark ? "dark" : "light"); } catch {}
