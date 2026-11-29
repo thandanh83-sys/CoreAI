@@ -40,23 +40,28 @@
   <div class="ambient-wash" aria-hidden="true"></div>
   <div class="theme-light-spill" aria-hidden="true"></div>
 
-  <header class="topbar presentation-bar">
-    <div class="wrap presentation-nav">
-      <a class="presentation-mark" href="#intro" aria-label="CoreAI — về phần bắt đầu"><img src="assets/illustrations/coreai-logo.jpg" alt="" width="42" height="42"></a>
-      <nav class="slide-nav" aria-label="Điều hướng sáu phần">
-        <a href="#intro" class="active" aria-current="location">BẮT ĐẦU</a>
-        <a href="#overview">TỔNG QUAN</a>
-        <a href="#architecture">KIẾN TRÚC</a>
-        <a href="#library">MÃ NGUỒN</a>
-        <a href="#process">PHÁT TRIỂN</a>
-        <a href="#current">HIỆN TẠI</a>
-      </nav>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Bật chế độ tối">
+  <header id="app-header">
+  <nav class="navbar" aria-label="Điều hướng chính">
+    <a class="nav-brand" href="#intro" aria-label="CoreAI — về trang chủ"><img src="assets/illustrations/coreai-logo.jpg" alt="" width="42" height="42"><span>COREAI</span></a>
+    <div class="nav-links slide-nav" id="navMenu" role="menubar">
+      <a class="nav-btn active" href="#intro" role="menuitem" aria-current="location">Trang chủ</a>
+      <a class="nav-btn" href="#overview" role="menuitem">Tổng quan</a>
+      <a class="nav-btn" href="#architecture" role="menuitem">Kiến trúc</a>
+      <a class="nav-btn" href="#library" role="menuitem">Mã nguồn</a>
+      <a class="nav-btn" href="#process" role="menuitem">Phát triển</a>
+      <a class="nav-btn" href="#current" role="menuitem">Hiện tại</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle nav-icon-btn" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Bật chế độ tối">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.1A8.5 8.5 0 0 1 8.9 3.3 8.8 8.8 0 1 0 20.7 15.1Z"/></svg>
       </button>
+      <button class="mobile-menu-btn" id="btn-toggle-menu" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="navMenu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
     </div>
-  </header>
+  </nav>
+</header>
 
   <main id="main-content" class="presentation-shell">
     <section class="slide slide-intro" id="intro" data-slide aria-labelledby="intro-title">
@@ -67,7 +72,7 @@
           <a class="slide-next" href="#overview">BẮT ĐẦU <span aria-hidden="true">↓</span></a>
         </div>
         <div class="intro-art intro-side-layout reveal">
-          <img class="intro-logo-image" src="assets/illustrations/coreai-logo.jpg" alt="Biểu tượng CoreAI" width="420" height="336">
+          <div class="arch-frame"><img class="intro-logo-image" src="assets/illustrations/coreai-logo.jpg" alt="Biểu tượng CoreAI" width="420" height="336"></div>
           <div class="intro-file-card">
             <div class="intro-file-heading">
               <span>COREAI / PROJECT MAP</span>
