@@ -3,7 +3,7 @@
 **Kho nghiên cứu và thư viện thành phần AI độc lập.** CoreAI phân loại theo năng lực kỹ thuật, giữ mã nguồn tham khảo riêng, và chỉ đưa thành phần đã được chuyển hóa vào runtime sau khi có hợp đồng và kiểm thử.
 
 [![CI](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml/badge.svg?branch=main)](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml)
-![Components](https://img.shields.io/badge/components-47-brightgreen)
+![Components](https://img.shields.io/badge/components-48-brightgreen)
 ![Agents](https://img.shields.io/badge/agents-5-blue)
 
 ## Bản đồ repository
@@ -23,7 +23,7 @@
 
 ## Trạng thái hiện tại
 
-- **47 component enabled** được phát hiện từ manifest trong `library/`.
+- **48 component enabled** được phát hiện từ manifest trong `library/`, bao gồm HostAgent ở trạng thái experimental.
 - **5 agent** có type `agent`; system điều phối không bị tính nhầm thành agent.
 - **55 mục** trong `CATALOG/modules.json` là ledger lịch sử/nguồn tham khảo, không phải số component đang chạy.
 - Không có kết luận rằng các heuristic/rule engine là mô hình LLM hay autonomous reasoning.
@@ -85,7 +85,7 @@ These entries are **not 200 implemented scripts**. Existing CoreAI components ar
 2. **Knowledge:** JSON registry/cache, lexical search, knowledge graph và local retrieval.
 3. **Memory:** context/task/spatial memory và versioned state persistence.
 4. **Reasoning:** utility scoring, objective evaluation và metric-state assessment.
-5. **Agent & workflow:** agent registry, pipeline facade và DAG workflow engine.
+5. **Agent & workflow:** agent registry, HostAgent supervisor, pipeline facade và DAG workflow engine.
 6. **Conversation & prompt:** dialogue rules, question templates, prompt contracts và prompt linting.
 7. **Validation & output:** evidence/span alignment, dataset checks, response normalization và extraction merge.
 8. **Core runtime:** lifecycle, conditions, diagnostics, messaging và Python bridge có kiểm soát.
