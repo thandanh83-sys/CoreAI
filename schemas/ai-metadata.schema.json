@@ -46,14 +46,16 @@
           "description": "Optional hub metadata; validate against the owning subsystem contract."
         },
         "ai.hub.updated_at": {
-          "type": "integer",
+          "type": "string",
           "description": "Optional hub metadata; validate against the owning subsystem contract.",
-          "minimum": 0
+          "minimum": 0,
+          "format": "date-time"
         },
         "ai.hub.created_at": {
-          "type": "integer",
+          "type": "string",
           "description": "Optional hub metadata; validate against the owning subsystem contract.",
-          "minimum": 0
+          "minimum": 0,
+          "format": "date-time"
         },
         "ai.hub.owner": {
           "type": "string",
@@ -77,7 +79,8 @@
         },
         "ai.hub.checksum": {
           "type": "string",
-          "description": "Optional hub metadata; validate against the owning subsystem contract."
+          "description": "Optional hub metadata; validate against the owning subsystem contract.",
+          "pattern": "^[a-fA-F0-9]{64}$"
         },
         "ai.hub.schema_version": {
           "type": "string",
@@ -144,8 +147,9 @@
           "description": "Optional model metadata; validate against the owning subsystem contract."
         },
         "ai.model.context_window": {
-          "type": "string",
-          "description": "Optional model metadata; validate against the owning subsystem contract."
+          "type": "integer",
+          "description": "Optional model metadata; validate against the owning subsystem contract.",
+          "minimum": 0
         },
         "ai.model.max_tokens": {
           "type": "integer",
@@ -216,12 +220,14 @@
           "minimum": 0
         },
         "ai.agent.concurrency": {
-          "type": "string",
-          "description": "Optional agent metadata; validate against the owning subsystem contract."
+          "type": "integer",
+          "description": "Optional agent metadata; validate against the owning subsystem contract.",
+          "minimum": 0
         },
         "ai.agent.priority": {
-          "type": "string",
-          "description": "Optional agent metadata; validate against the owning subsystem contract."
+          "type": "integer",
+          "description": "Optional agent metadata; validate against the owning subsystem contract.",
+          "minimum": 0
         },
         "ai.agent.memory_scope": {
           "type": "string",
@@ -385,8 +391,9 @@
           "description": "Optional rag metadata; validate against the owning subsystem contract."
         },
         "ai.rag.top_k": {
-          "type": "string",
-          "description": "Optional rag metadata; validate against the owning subsystem contract."
+          "type": "integer",
+          "description": "Optional rag metadata; validate against the owning subsystem contract.",
+          "minimum": 0
         },
         "ai.rag.score_threshold": {
           "type": "number",
@@ -428,9 +435,10 @@
           "minimum": 0
         },
         "ai.rag.indexed_at": {
-          "type": "integer",
+          "type": "string",
           "description": "Optional rag metadata; validate against the owning subsystem contract.",
-          "minimum": 0
+          "minimum": 0,
+          "format": "date-time"
         },
         "ai.rag.doc_hash": {
           "type": "string",
@@ -581,26 +589,29 @@
           "minimum": 0
         },
         "ai.obs.latency_ms": {
-          "type": "number",
+          "type": "integer",
           "description": "Optional obs metadata; validate against the owning subsystem contract.",
           "minimum": 0
         },
         "ai.obs.ttft_ms": {
-          "type": "number",
+          "type": "integer",
           "description": "Optional obs metadata; validate against the owning subsystem contract.",
           "minimum": 0
         },
         "ai.obs.tokens_in": {
-          "type": "string",
-          "description": "Optional obs metadata; validate against the owning subsystem contract."
+          "type": "integer",
+          "description": "Optional obs metadata; validate against the owning subsystem contract.",
+          "minimum": 0
         },
         "ai.obs.tokens_out": {
-          "type": "string",
-          "description": "Optional obs metadata; validate against the owning subsystem contract."
+          "type": "integer",
+          "description": "Optional obs metadata; validate against the owning subsystem contract.",
+          "minimum": 0
         },
         "ai.obs.tokens_total": {
-          "type": "string",
-          "description": "Optional obs metadata; validate against the owning subsystem contract."
+          "type": "integer",
+          "description": "Optional obs metadata; validate against the owning subsystem contract.",
+          "minimum": 0
         },
         "ai.obs.cost_usd": {
           "type": "number",
@@ -652,8 +663,9 @@
           "description": "Optional source metadata; validate against the owning subsystem contract."
         },
         "ai.source.http_status": {
-          "type": "string",
-          "description": "Optional source metadata; validate against the owning subsystem contract."
+          "type": "integer",
+          "description": "Optional source metadata; validate against the owning subsystem contract.",
+          "minimum": 0
         },
         "ai.source.etag": {
           "type": "string",
@@ -661,7 +673,8 @@
         },
         "ai.source.last_modified": {
           "type": "string",
-          "description": "Optional source metadata; validate against the owning subsystem contract."
+          "description": "Optional source metadata; validate against the owning subsystem contract.",
+          "format": "date-time"
         },
         "ai.source.crawl_depth": {
           "type": "integer",
@@ -669,12 +682,12 @@
           "minimum": 0
         },
         "ai.source.stars": {
-          "type": "number",
+          "type": "integer",
           "description": "Optional source metadata; validate against the owning subsystem contract.",
           "minimum": 0
         },
         "ai.source.downloads": {
-          "type": "number",
+          "type": "integer",
           "description": "Optional source metadata; validate against the owning subsystem contract.",
           "minimum": 0
         },
@@ -871,9 +884,10 @@
           "description": "Optional pipe metadata; validate against the owning subsystem contract."
         },
         "ai.pipe.completed_at": {
-          "type": "integer",
+          "type": "string",
           "description": "Optional pipe metadata; validate against the owning subsystem contract.",
-          "minimum": 0
+          "minimum": 0,
+          "format": "date-time"
         }
       }
     }
