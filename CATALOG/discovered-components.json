@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 49,
-  "enabled_count": 49,
+  "component_count": 50,
+  "enabled_count": 50,
   "components": [
     {
       "schema_version": 1,
@@ -1626,6 +1626,49 @@
       "manifest_path": "library/tools_and_automation/sequence_scheduler/component.json",
       "component_path": "library/tools_and_automation/sequence_scheduler",
       "entrypoint_path": "library/tools_and_automation/sequence_scheduler/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "skill-forge",
+      "type": "system",
+      "name": "Evidence-Gated Skill Proposal Miner",
+      "version": "0.1.0",
+      "category": "evolution",
+      "description": "Finds repeated ordered capability patterns across completed, evaluator-approved ExperienceArchive records and emits non-executable review proposals; never generates code or publishes to the component registry.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "SkillForge",
+      "capabilities": [
+        "mine-repeated-evaluated-capability-patterns",
+        "require-distinct-successful-task-evidence",
+        "generate-non-executable-skill-proposals",
+        "preserve-experience-run-provenance",
+        "require-human-review-before-skill-promotion"
+      ],
+      "keywords": [
+        "skill forge",
+        "experience mining",
+        "procedural skills",
+        "evidence gated evolution",
+        "skill proposal",
+        "human review"
+      ],
+      "tags": [
+        "experimental",
+        "proposal-only",
+        "non-executable",
+        "no-code-generation",
+        "no-registry-write",
+        "human-review-required"
+      ],
+      "dependencies": [
+        "experience-archive",
+        "nodejs-standard-library"
+      ],
+      "status": "EXPERIMENTAL",
+      "manifest_path": "library/evolution/skill_forge/component.json",
+      "component_path": "library/evolution/skill_forge",
+      "entrypoint_path": "library/evolution/skill_forge/index.js"
     },
     {
       "schema_version": 1,
