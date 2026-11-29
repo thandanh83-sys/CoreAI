@@ -29,6 +29,30 @@ function normalizeHandlers(capabilityHandlers) {
   return handlers;
 }
 
+function normalizePolicies(capabilityPolicies) {
+  const entries = capabilityPolicies instanceof Map
+    ? [...capabilityPolicies.entries()]
+    : isRecord(capabilityPolicies)
+      ? Object.entries(capabilityPolicies)
+      : null;
+
+  if (!entries) {
+    throw new TypeError("capabilityPolicies must be a Map or object");
+  }
+
+  const policies = new Map();
+  for (const [capability, policy] of entries) {
+    if (typeof capability !== "string" || !capability.trim() || !isRecord(policy)) {
+      throw new TypeError("each capability policy must be an object keyed by a capability");
+    }
+    if (!["read", "write"].includes(policy.effect)) {
+      throw new TypeError("capability policy effect must be read or write: " + capability);
+    }
+    policies.set(capability, {effect: policy.effect});
+  }
+  return policies;
+}
+
 /**
  * Local host supervisor for reviewed CoreAI playbooks.
  *
@@ -36,14 +60,16 @@ function normalizeHandlers(capabilityHandlers) {
  * not invent workflows, authenticate principals, discover tools, call model
  * providers, persist tasks, or launch remote agents.
  *
- * The host must inject trusted capability handlers and an authorization
- * decision function. Approval-required steps are denied unless a trusted
- * approval verifier is injected and returns exactly true.
+ * The host must inject trusted capability handlers, explicit read/write
+ * policies and an authorization decision function. Write capabilities and
+ * playbook-marked approval steps are denied unless a trusted approval
+ * verifier is injected and returns exactly true.
  */
 export class HostAgent {
   constructor({
     playbooks = [],
     capabilityHandlers = new Map(),
+    capabilityPolicies = new Map(),
     authorizeCapability,
     verifyApproval,
     maxConcurrency = 4,
@@ -64,6 +90,7 @@ export class HostAgent {
 
     this.planner = new TaskPlaybookPlanner({playbooks});
     this.capabilityHandlers = normalizeHandlers(capabilityHandlers);
+    this.capabilityPolicies = normalizePolicies(capabilityPolicies);
     this.authorizeCapability = authorizeCapability;
     this.verifyApproval = verifyApproval ?? null;
     this.maxConcurrency = maxConcurrency;
@@ -115,6 +142,23 @@ export class HostAgent {
       };
     }
 
+    const missingPolicies = [...new Set(
+      steps
+        .filter(step => !this.capabilityPolicies.has(step.capability))
+        .map(step => step.capability)
+    )].sort();
+
+    if (missingPolicies.length) {
+      return {
+        ok: false,
+        status: "denied",
+        code: "CAPABILITY_POLICY_MISSING",
+        missingPolicies,
+        plan: planned.plan,
+        playbook: planned.playbook
+      };
+    }
+
     // Authorize every step before any handler is allowed to execute.
     const authorizedSteps = [];
     for (const step of steps) {
@@ -125,7 +169,10 @@ export class HostAgent {
           capability: step.capability,
           stepId: step.id,
           intent: goal.intent,
-          playbook: planned.playbook
+          playbook: planned.playbook,
+          capabilityPolicy: this.capabilityPolicies.get(step.capability),
+          input,
+          context
         }) === true;
       } catch {
         allowed = false;
@@ -146,7 +193,9 @@ export class HostAgent {
     }
 
     // Approval is verified by a trusted host service, never by a caller flag.
-    const approvalSteps = steps.filter(step => step.requiresApproval);
+    const approvalSteps = steps.filter(step =>
+      step.requiresApproval || this.capabilityPolicies.get(step.capability).effect === "write"
+    );
     for (const step of approvalSteps) {
       if (!this.verifyApproval) {
         return {
@@ -167,7 +216,10 @@ export class HostAgent {
           playbook: planned.playbook,
           plan: planned.plan,
           stepId: step.id,
-          capability: step.capability
+          capability: step.capability,
+          capabilityPolicy: this.capabilityPolicies.get(step.capability),
+          input,
+          context
         }) === true;
       } catch {
         approved = false;
