@@ -7,5 +7,5 @@
  "tags":["ephemeral","privacy-conscious","bounded","no-automatic-persistence"],
  "dependencies":["nodejs-standard-library"],
  "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
- "source_paths":["sources/van_hien/js/ai/memory-engine.js","sources/van_hien/js/ai/input-ai.js"]
+ "source_paths":["sources/vietnamese-knowledge-and-retrieval/js/ai/memory-engine.js","sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js"]
 }
