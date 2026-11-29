@@ -381,3 +381,26 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Kept only module-to-component links with a concrete responsibility overlap and added per-item mapping-scope notes.
 - Reclassified unmapped categories as not implemented; privileged and access-evasion categories remain gated.
 - Updated the validator to reject support statuses without evidence paths and proposed statuses that still claim existing implementations.
+
+
+## 2026-11-29 — Platform ecosystem registry (200 entries)
+
+### Reconciliation
+
+- Verified the recursive CoreAI main tree and current component inventory before adding the catalog.
+- Reused source evidence only where present: selected OpenAI Agents SDK source snapshot, Google ADK TypeScript source-review document, and Godot-related game/simulation source snapshots.
+- Confirmed lifecycle/naming exceptions from current official documentation: Vertex AI → Gemini Enterprise Agent Platform; Azure AI Foundry → Microsoft Foundry; Microsoft's AutoGen repository archived 2026-11-20; AG2 remains a separate project; Microsoft Agent Framework is the successor path; original BabyAGI archived while the current project is experimental; Paperspace remains documented by DigitalOcean.
+
+### Changes
+
+- Added `CATALOG/platform-registry.json` with 200 unique platforms across 8 user-provided groups.
+- Added per-record technology kind, canonical/current display name where verified, lifecycle notes, product relationships, source evidence and CoreAI capability-overlap references.
+- Added `schemas/platform-registry.schema.json`, `docs/PLATFORM_ECOSYSTEM_MAP.md` and `scripts/validate-platform-registry.py`.
+- Updated root README and catalog index; added a dedicated GitHub Actions validation job.
+- Kept all 200 entries reference-only. Related CoreAI components are capability overlaps, not vendor-specific adapters. No third-party packages were installed and no cloud accounts/credentials were connected.
+
+### Important boundaries
+
+- Agent frameworks, durable runtimes, workflow/data orchestrators, cloud providers, inference engines, databases/extensions/search libraries, API gateways, client frameworks, game engines and infrastructure are separate platform classes.
+- Vendor version, pricing, account eligibility, license, preview/GA status and uptime have not been individually audited for all 200 names. Entries without lifecycle research are marked `NOT_REVIEWED_IN_THIS_PASS`.
+- Selected source snapshots and review documents do not constitute a complete upstream SDK mirror or an active integration.

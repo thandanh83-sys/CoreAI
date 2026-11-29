@@ -32,6 +32,14 @@
 - [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tham khảo, chưa được runtime hiện tại tự nạp.
 - [Resource taxonomy](CATALOG/resource-taxonomy.json): nhãn đa chiều AI_TYPE, IND, SUB và USE.
 
+## Platform ecosystem registry
+
+- [Platform registry](CATALOG/platform-registry.json): 200 user-listed platforms across 8 domains, with technology type, lifecycle notes, lineage and CoreAI capability references.
+- [Platform ecosystem map](docs/PLATFORM_ECOSYSTEM_MAP.md): distinctions between frameworks, workflow runtimes, cloud platforms, model runtimes, databases, gateways and endpoint platforms.
+- [Platform registry schema](schemas/platform-registry.schema.json): validates the 200-entry catalog.
+
+The registry is reference-only. It does not mean these platforms are installed, connected, licensed or integrated into CoreAI.
+
 ## Proxy capability catalog
 
 - [Proxy types catalog](CATALOG/proxy-types.json): 200 proxy categories in 7 groups, reconciled against current CoreAI components and configurations.

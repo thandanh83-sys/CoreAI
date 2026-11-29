@@ -59,3 +59,13 @@ jobs:
           python-version: "3.12"
       - name: Validate proxy capability catalog
         run: python scripts/validate-proxy-catalog.py
+
+  platform-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate platform ecosystem registry
+        run: python scripts/validate-platform-registry.py

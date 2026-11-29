@@ -1101,5 +1101,8 @@
   "gdscript_module_plan": "docs/GDSCRIPT_MODULE_ARCHITECTURE.md",
   "proxy_types": "CATALOG/proxy-types.json",
   "proxy_types_schema": "schemas/proxy-types.schema.json",
-  "proxy_architecture": "docs/PROXY_ARCHITECTURE.md"
+  "proxy_architecture": "docs/PROXY_ARCHITECTURE.md",
+  "platform_registry": "CATALOG/platform-registry.json",
+  "platform_registry_schema": "schemas/platform-registry.schema.json",
+  "platform_ecosystem_map": "docs/PLATFORM_ECOSYSTEM_MAP.md"
 }
