@@ -125,11 +125,11 @@
           <p>Đi theo từng phần để hiểu cách CoreAI được tổ chức, thư viện đang có gì và đâu là giới hạn cần tôn trọng.</p>
         </div>
         <div class="path-grid">
-          <a class="path-card reveal" href="pages/architecture.html"><span class="path-number">01 / KIẾN TRÚC</span><h3>Nhìn hệ thống từ các lớp</h3><p>Vai trò, luồng xử lý và ranh giới giữa những thành phần chính.</p><span class="path-more">Khám phá kiến trúc <b>→</b></span></a>
-          <a class="path-card reveal" href="pages/library.html"><span class="path-number">02 / THƯ VIỆN</span><h3>Những gì đã được chuyển hóa</h3><p>Các nhóm component, agent manifest và nguyên tắc đưa module vào registry.</p><span class="path-more">Xem thư viện <b>→</b></span></a>
-          <a class="path-card reveal" href="pages/repository.html"><span class="path-number">03 / MÃ NGUỒN</span><h3>Hiểu bản đồ repository</h3><p>Phân biệt thư viện hoạt động, kho nghiên cứu, catalog và tài liệu.</p><span class="path-more">Xem cấu trúc <b>→</b></span></a>
-          <a class="path-card reveal" href="pages/principles.html"><span class="path-number">04 / NGUYÊN TẮC</span><h3>Học hỏi mà không sao chép</h3><p>Chắt lọc điều tốt, giữ xuất xứ và phát triển theo bản sắc riêng.</p><span class="path-more">Đọc nguyên tắc <b>→</b></span></a>
-          <a class="path-card reveal" href="pages/status.html"><span class="path-number">05 / TRẠNG THÁI</span><h3>Phân biệt hiện tại và tương lai</h3><p>Nền tảng đã có, phần còn thiếu và những điều chưa thể tuyên bố.</p><span class="path-more">Xem trạng thái <b>→</b></span></a>
+          <a class="path-card reveal" href="pages/architecture.html" data-view="architecture"><span class="path-number">01 / KIẾN TRÚC</span><h3>Nhìn hệ thống từ các lớp</h3><p>Vai trò, luồng xử lý và ranh giới giữa những thành phần chính.</p><span class="path-more">Khám phá kiến trúc <b>→</b></span></a>
+          <a class="path-card reveal" href="pages/library.html" data-view="library"><span class="path-number">02 / THƯ VIỆN</span><h3>Những gì đã được chuyển hóa</h3><p>Các nhóm component, agent manifest và nguyên tắc đưa module vào registry.</p><span class="path-more">Xem thư viện <b>→</b></span></a>
+          <a class="path-card reveal" href="pages/repository.html" data-view="repository"><span class="path-number">03 / MÃ NGUỒN</span><h3>Hiểu bản đồ repository</h3><p>Phân biệt thư viện hoạt động, kho nghiên cứu, catalog và tài liệu.</p><span class="path-more">Xem cấu trúc <b>→</b></span></a>
+          <a class="path-card reveal" href="pages/principles.html" data-view="principles"><span class="path-number">04 / NGUYÊN TẮC</span><h3>Học hỏi mà không sao chép</h3><p>Chắt lọc điều tốt, giữ xuất xứ và phát triển theo bản sắc riêng.</p><span class="path-more">Đọc nguyên tắc <b>→</b></span></a>
+          <a class="path-card reveal" href="pages/status.html" data-view="status"><span class="path-number">05 / TRẠNG THÁI</span><h3>Phân biệt hiện tại và tương lai</h3><p>Nền tảng đã có, phần còn thiếu và những điều chưa thể tuyên bố.</p><span class="path-more">Xem trạng thái <b>→</b></span></a>
         </div>
       </div>
     </section>
@@ -149,7 +149,7 @@
     <section class="view" id="view-architecture" role="region" aria-label="Kiến trúc" hidden>
 <section class="page-hero">
       <div class="wrap">
-        <p class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span>Kiến trúc</p>
+        <p class="breadcrumb"><a href="index.html" data-view="home">Trang chủ</a><span>›</span>Kiến trúc</p>
         <p class="eyebrow">COREAI / ARCHITECTURE</p>
         <h1>Kiến trúc có <em>ranh giới rõ ràng.</em></h1>
         <p class="page-lead">CoreAI chia hệ thống thành những nhóm thành phần có trách nhiệm riêng. Cách phân lớp giúp dễ hiểu luồng dữ liệu, kiểm tra từng phần và hạn chế việc một module làm quá nhiều việc.</p>
@@ -175,7 +175,7 @@
           <article class="detail-card"><span class="detail-label">LEXICAL ≠ VECTOR</span><h3>LocalTextSearch</h3><p>Cơ chế tìm kiếm hiện tại dựa trên chỉ mục từ khóa. Không nên mô tả nó như tìm kiếm ngữ nghĩa bằng embedding hoặc vector database.</p></article>
           <article class="detail-card"><span class="detail-label">ROUTER ≠ MODEL RUNTIME</span><h3>ModelProviderRouter</h3><p>Bộ định tuyến chọn adapter đã được bên gọi đăng ký. Repository chưa có provider adapter cụ thể hoặc model runtime hoàn chỉnh được xác minh.</p></article>
         </div>
-        <div class="page-next"><div><span class="eyebrow">ĐỌC TIẾP</span><h3>Muốn biết các nhóm component nằm ở đâu?</h3></div><a class="button button-secondary" href="library.html">Khám phá thư viện →</a></div>
+        <div class="page-next"><div><span class="eyebrow">ĐỌC TIẾP</span><h3>Muốn biết các nhóm component nằm ở đâu?</h3></div><a class="button button-secondary" href="pages/library.html" data-view="library">Khám phá thư viện →</a></div>
       </div>
     </section>
     </section>
@@ -183,7 +183,7 @@
     <section class="view" id="view-library" role="region" aria-label="Thư viện" hidden>
 <section class="page-hero">
       <div class="wrap">
-        <p class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span>Thư viện</p>
+        <p class="breadcrumb"><a href="index.html" data-view="home">Trang chủ</a><span>›</span>Thư viện</p>
         <p class="eyebrow">COREAI / ACTIVE LIBRARY</p>
         <h1>Thành phần nhỏ.<em> Trách nhiệm cụ thể.</em></h1>
         <p class="page-lead">Thư viện hoạt động chứa những module được chuyển hóa sang contract và runtime của CoreAI. Mỗi component cần có manifest, hợp đồng, kiểm thử và nguồn gốc rõ ràng.</p>
@@ -218,7 +218,7 @@
           <article class="detail-card"><span class="detail-label">03 / PROVENANCE</span><h3>Giữ nguồn gốc</h3><p>Ghi nhận repository, commit nguồn, giấy phép và quyết định chuyển hóa để có thể đối chiếu về sau.</p></article>
         </div>
         <div class="notice-panel"><strong>Ranh giới quan trọng</strong><p>Registry chỉ quét <code>library/</code>. Nội dung trong <code>sources/</code> là tư liệu tham khảo, không tự động trở thành component runtime.</p></div>
-        <div class="page-next"><div><span class="eyebrow">ĐỌC TIẾP</span><h3>Xem thư viện được đặt trong repository ra sao.</h3></div><a class="button button-secondary" href="repository.html">Bản đồ mã nguồn →</a></div>
+        <div class="page-next"><div><span class="eyebrow">ĐỌC TIẾP</span><h3>Xem thư viện được đặt trong repository ra sao.</h3></div><a class="button button-secondary" href="pages/repository.html" data-view="repository">Bản đồ mã nguồn →</a></div>
       </div>
     </section>
     </section>
@@ -226,7 +226,7 @@
     <section class="view" id="view-repository" role="region" aria-label="Mã nguồn" hidden>
 <section class="page-hero">
       <div class="wrap">
-        <p class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span>Mã nguồn</p>
+        <p class="breadcrumb"><a href="index.html" data-view="home">Trang chủ</a><span>›</span>Mã nguồn</p>
         <p class="eyebrow">COREAI / REPOSITORY MAP</p>
         <h1>Một repository.<em> Nhiều vùng trách nhiệm.</em></h1>
         <p class="page-lead">Bản đồ này giúp người đọc hiểu mỗi thư mục dùng để làm gì trước khi đi vào mã. Hai vùng cần phân biệt đầu tiên là thư viện đang hoạt động và kho mã nguồn tham khảo.</p>
@@ -282,7 +282,7 @@
     <section class="view" id="view-principles" role="region" aria-label="Nguyên tắc" hidden>
 <section class="page-hero">
       <div class="wrap">
-        <p class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span>Nguyên tắc</p>
+        <p class="breadcrumb"><a href="index.html" data-view="home">Trang chủ</a><span>›</span>Nguyên tắc</p>
         <p class="eyebrow">COREAI / DESIGN PHILOSOPHY</p>
         <h1>Học cái tinh túy.<em> Giữ bản sắc của mình.</em></h1>
         <p class="page-lead">Tham khảo nhiều công trình là cách mở rộng hiểu biết. Nhưng một hệ thống có giá trị không được tạo ra bằng cách ghép mọi thứ lại; nó cần chọn lọc, chuyển hóa và chịu trách nhiệm về từng quyết định.</p>
@@ -314,7 +314,7 @@
     <section class="view" id="view-status" role="region" aria-label="Trạng thái" hidden>
 <section class="page-hero">
       <div class="wrap">
-        <p class="breadcrumb"><a href="../index.html">Trang chủ</a><span>›</span>Trạng thái</p>
+        <p class="breadcrumb"><a href="index.html" data-view="home">Trang chủ</a><span>›</span>Trạng thái</p>
         <p class="eyebrow">COREAI / PROJECT STATUS</p>
         <h1>Đang xây dựng.<em> Không phóng đại.</em></h1>
         <p class="page-lead">Một bản đồ trung thực cần chỉ rõ phần đã có, phần mới ở mức nền tảng và phần chưa được triển khai. Trạng thái dưới đây phản ánh tài liệu và catalog repository tại lần rà soát gần nhất.</p>
