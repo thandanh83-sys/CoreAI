@@ -2,8 +2,16 @@
   "schema_version": 2,
   "taxonomy_basis": "Technical responsibility and reusable capability; generated from enabled component.json manifests.",
   "source_of_truth": "CATALOG/discovered-components.json",
-  "enabled_component_count": 50,
+  "enabled_component_count": 56,
   "categories": [
+    {
+      "id": "adapters",
+      "path": "library/adapters/",
+      "purpose": "Protocol adapters cho agent bên ngoài; transport và authorization phải do host tin cậy inject.",
+      "modules": [
+        "external-agent-adapter"
+      ]
+    },
     {
       "id": "agent_systems",
       "path": "library/agent_systems/",
@@ -56,7 +64,18 @@
       "path": "library/evolution/",
       "purpose": "Đề xuất kỹ năng tái sử dụng từ các lần chạy đã đánh giá; không tự sinh mã hoặc tự đăng ký.",
       "modules": [
+        "evolution-engine",
         "skill-forge"
+      ]
+    },
+    {
+      "id": "governance",
+      "path": "library/governance/",
+      "purpose": "Scope routing, safety preflight và audit metadata; không thay thế authentication, approval service hay OS sandbox.",
+      "modules": [
+        "audit-logger",
+        "safety-invariant-checker",
+        "scope-router"
       ]
     },
     {
@@ -90,6 +109,7 @@
         "conversation-context-memory",
         "experience-archive",
         "grid-memory",
+        "unified-memory",
         "versioned-state-store"
       ]
     },

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 50,
-  "enabled_count": 50,
+  "component_count": 56,
+  "enabled_count": 56,
   "components": [
     {
       "schema_version": 1,
@@ -81,6 +81,46 @@
       "manifest_path": "library/agent_systems/agent_pipeline_orchestrator/component.json",
       "component_path": "library/agent_systems/agent_pipeline_orchestrator",
       "entrypoint_path": "library/agent_systems/agent_pipeline_orchestrator/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "audit-logger",
+      "type": "system",
+      "name": "Append-Only Audit Logger",
+      "version": "0.1.0",
+      "category": "governance",
+      "description": "Persists allowlisted audit metadata in a versioned local JSON journal with a SHA-256 hash chain; rejects free-form payloads and fails closed on unrecoverable integrity errors.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "AuditLogger",
+      "capabilities": [
+        "append-structured-audit-events",
+        "verify-audit-hash-chain",
+        "query-audit-events-by-scope",
+        "reject-unstructured-audit-payloads"
+      ],
+      "keywords": [
+        "audit log",
+        "hash chain",
+        "governance",
+        "event provenance",
+        "local audit"
+      ],
+      "tags": [
+        "experimental",
+        "append-only-api",
+        "metadata-only",
+        "hash-chain-not-signature",
+        "local-json"
+      ],
+      "dependencies": [
+        "versioned-state-store",
+        "nodejs-standard-library"
+      ],
+      "status": "EXPERIMENTAL",
+      "manifest_path": "library/governance/audit_logger/component.json",
+      "component_path": "library/governance/audit_logger",
+      "entrypoint_path": "library/governance/audit_logger/index.js"
     },
     {
       "schema_version": 1,
@@ -568,6 +608,46 @@
     },
     {
       "schema_version": 1,
+      "id": "evolution-engine",
+      "type": "system",
+      "name": "Evidence-Gated Evolution Evaluator",
+      "version": "0.1.0",
+      "category": "evolution",
+      "description": "Compares host-executed baseline and candidate benchmark reports and returns regression evidence for human review; does not generate code, create commits, modify files or merge changes.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "EvolutionEngine",
+      "capabilities": [
+        "compare-baseline-and-candidate-benchmarks",
+        "detect-evaluation-regressions",
+        "gate-improvement-proposals-on-evidence",
+        "require-human-review-before-promotion"
+      ],
+      "keywords": [
+        "evolution engine",
+        "benchmark evaluation",
+        "regression gate",
+        "self improvement",
+        "human review"
+      ],
+      "tags": [
+        "experimental",
+        "evaluation-only",
+        "host-benchmark-runner-required",
+        "no-code-generation",
+        "no-repository-write",
+        "no-auto-merge"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "status": "EXPERIMENTAL",
+      "manifest_path": "library/evolution/evolution_engine/component.json",
+      "component_path": "library/evolution/evolution_engine",
+      "entrypoint_path": "library/evolution/evolution_engine/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "experience-archive",
       "type": "system",
       "name": "Bounded Experience Archive",
@@ -610,6 +690,47 @@
       "manifest_path": "library/memory_systems/experience_archive/component.json",
       "component_path": "library/memory_systems/experience_archive",
       "entrypoint_path": "library/memory_systems/experience_archive/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "external-agent-adapter",
+      "type": "adapter",
+      "name": "Read-Only External Agent Protocol Adapter",
+      "version": "0.1.0",
+      "category": "adapters",
+      "description": "Validates scoped, allowlisted read-only external-agent requests and delegates transport to a trusted host-injected function; no network client, credentials or write actions are bundled.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "ExternalAgentAdapter",
+      "capabilities": [
+        "validate-external-agent-request-envelope",
+        "route-allowlisted-read-only-agent-calls",
+        "bind-external-calls-to-trusted-scope",
+        "validate-external-agent-responses",
+        "bound-external-agent-payload-size"
+      ],
+      "keywords": [
+        "external agent",
+        "execution adapter",
+        "agent protocol",
+        "transport injection",
+        "allowlist"
+      ],
+      "tags": [
+        "experimental",
+        "read-only",
+        "host-transport-required",
+        "authorization-required",
+        "no-embedded-credentials",
+        "no-direct-network"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "status": "EXPERIMENTAL",
+      "manifest_path": "library/adapters/external_agent_adapter/component.json",
+      "component_path": "library/adapters/external_agent_adapter",
+      "entrypoint_path": "library/adapters/external_agent_adapter/index.js"
     },
     {
       "schema_version": 1,
@@ -1598,6 +1719,84 @@
     },
     {
       "schema_version": 1,
+      "id": "safety-invariant-checker",
+      "type": "system",
+      "name": "Safety Invariant Checker",
+      "version": "0.1.0",
+      "category": "governance",
+      "description": "Performs fail-closed preflight checks on capability and action metadata, payload bounds, write approval and network hostname allowlists; it is not a sandbox or firewall.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "SafetyInvariantChecker",
+      "capabilities": [
+        "check-declarative-safety-invariants",
+        "deny-explicitly-prohibited-capabilities",
+        "require-approval-for-write-actions",
+        "enforce-network-host-allowlist",
+        "enforce-request-payload-bounds"
+      ],
+      "keywords": [
+        "safety invariant",
+        "policy preflight",
+        "action guard",
+        "network allowlist",
+        "approval gate"
+      ],
+      "tags": [
+        "experimental",
+        "fail-closed",
+        "no-execution",
+        "not-a-sandbox",
+        "host-enforcement-required"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "status": "EXPERIMENTAL",
+      "manifest_path": "library/governance/safety_invariant_checker/component.json",
+      "component_path": "library/governance/safety_invariant_checker",
+      "entrypoint_path": "library/governance/safety_invariant_checker/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "scope-router",
+      "type": "system",
+      "name": "Default-Deny Scope Router",
+      "version": "0.1.0",
+      "category": "governance",
+      "description": "Evaluates trusted-principal scope, intent and capability allow/deny rules; deny overrides allow and missing rules fail closed. Does not authenticate principals.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "ScopeRouter",
+      "capabilities": [
+        "route-requests-by-trusted-scope",
+        "enforce-default-deny-capability-rules",
+        "deny-cross-scope-requests",
+        "prioritize-explicit-deny-rules"
+      ],
+      "keywords": [
+        "scope router",
+        "tenant scope",
+        "capability policy",
+        "default deny",
+        "governance"
+      ],
+      "tags": [
+        "experimental",
+        "default-deny",
+        "host-authentication-required",
+        "no-side-effects"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "status": "EXPERIMENTAL",
+      "manifest_path": "library/governance/scope_router/component.json",
+      "component_path": "library/governance/scope_router",
+      "entrypoint_path": "library/governance/scope_router/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "sequence-scheduler",
       "type": "system",
       "name": "Sequence Scheduler",
@@ -1838,6 +2037,50 @@
       "manifest_path": "library/input_processing/text_preprocessor/component.json",
       "component_path": "library/input_processing/text_preprocessor",
       "entrypoint_path": "library/input_processing/text_preprocessor/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "unified-memory",
+      "type": "system",
+      "name": "Provenance-Aware Unified Memory Ledger",
+      "version": "0.1.0",
+      "category": "memory_systems",
+      "description": "Local append-only fact memory with explicit source provenance, scope filtering, non-destructive retraction/supersession and an exact-field query API; no embeddings or model learning.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "UnifiedMemory",
+      "capabilities": [
+        "store-provenance-backed-facts",
+        "query-scoped-memory-facts",
+        "retract-facts-with-history",
+        "supersede-facts-non-destructively",
+        "export-facts-to-knowledge-graph",
+        "bound-memory-event-capacity"
+      ],
+      "keywords": [
+        "unified memory",
+        "knowledge graph",
+        "fact provenance",
+        "continual memory",
+        "active forgetting",
+        "append-only facts"
+      ],
+      "tags": [
+        "experimental",
+        "local-json",
+        "provenance-required",
+        "non-destructive-updates",
+        "exact-query-only"
+      ],
+      "dependencies": [
+        "versioned-state-store",
+        "knowledge-graph",
+        "nodejs-standard-library"
+      ],
+      "status": "EXPERIMENTAL",
+      "manifest_path": "library/memory_systems/unified_memory/component.json",
+      "component_path": "library/memory_systems/unified_memory",
+      "entrypoint_path": "library/memory_systems/unified_memory/index.js"
     },
     {
       "schema_version": 1,

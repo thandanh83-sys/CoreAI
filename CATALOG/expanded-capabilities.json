@@ -592,9 +592,10 @@
       ],
       "status": "PARTIAL_FOUNDATION",
       "related_components": [
-        "knowledge-graph"
+        "knowledge-graph",
+        "unified-memory"
       ],
-      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+      "coverage_note": "KnowledgeGraph stores local relations; UnifiedMemory adds scoped, source-backed scalar fact records and non-destructive updates. Fact validation, semantic retrieval and conflict adjudication remain incomplete."
     },
     {
       "number": 40,
@@ -610,9 +611,11 @@
       "status": "PARTIAL_FOUNDATION",
       "related_components": [
         "bounded-task-memory",
-        "conversation-context-memory"
+        "conversation-context-memory",
+        "experience-archive",
+        "unified-memory"
       ],
-      "coverage_note": "ConversationContextMemory and BoundedTaskMemory provide bounded context/outcome foundations; ExperienceArchive adds scoped run episodes. Milestone semantics, contextual recall and timeline replay remain incomplete."
+      "coverage_note": "BoundedTaskMemory, ExperienceArchive and UnifiedMemory provide separate local episode/fact foundations; milestone indexing, cross-memory contextual recall and timeline replay remain incomplete."
     },
     {
       "number": 41,
@@ -677,9 +680,10 @@
       "status": "PARTIAL_FOUNDATION",
       "related_components": [
         "bounded-task-memory",
-        "conversation-context-memory"
+        "conversation-context-memory",
+        "unified-memory"
       ],
-      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+      "coverage_note": "UnifiedMemory supports explicit retraction and supersession events; automatic time decay, relevance-based forgetting and compaction are not implemented."
     },
     {
       "number": 45,
@@ -694,10 +698,12 @@
       ],
       "status": "PARTIAL_FOUNDATION",
       "related_components": [
+        "host-agent",
         "platform-request-validator",
-        "host-agent"
+        "safety-invariant-checker",
+        "scope-router"
       ],
-      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+      "coverage_note": "PlatformRequestValidator, HostAgent, ScopeRouter and SafetyInvariantChecker provide request/principal binding and default-deny capability preflight; a centralized authenticated ACL service and policy administration plane remain absent."
     },
     {
       "number": 46,
@@ -727,10 +733,11 @@
       ],
       "status": "PARTIAL_FOUNDATION",
       "related_components": [
+        "few-shot-alignment-validator",
         "source-span-aligner",
-        "few-shot-alignment-validator"
+        "unified-memory"
       ],
-      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+      "coverage_note": "SourceSpanAligner, FewShotAlignmentValidator and UnifiedMemory preserve local source references; citation generation, source trust evaluation and evidence lifecycle are not end-to-end."
     },
     {
       "number": 48,
@@ -782,9 +789,10 @@
       ],
       "status": "PARTIAL_FOUNDATION",
       "related_components": [
+        "unified-memory",
         "versioned-state-store"
       ],
-      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+      "coverage_note": "VersionedStateStore and UnifiedMemory retain timestamps and non-destructive fact state transitions; temporal reasoning, validity intervals and historical query APIs remain limited."
     },
     {
       "number": 51,
@@ -1532,9 +1540,11 @@
         "error mapping",
         "session bridging"
       ],
-      "status": "NOT_IMPLEMENTED",
-      "related_components": [],
-      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "external-agent-adapter"
+      ],
+      "coverage_note": "ExternalAgentAdapter validates a scoped read-only envelope and delegates to host-injected transport/authorization. It does not provide a concrete network client, session bridging, remote write actions or production egress controls."
     },
     {
       "number": 96,
@@ -2222,10 +2232,12 @@
       "status": "PARTIAL_FOUNDATION",
       "related_components": [
         "host-agent",
+        "network-policy-agent",
         "platform-request-validator",
-        "network-policy-agent"
+        "safety-invariant-checker",
+        "scope-router"
       ],
-      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+      "coverage_note": "HostAgent, PlatformRequestValidator, NetworkPolicyAgent, ScopeRouter and SafetyInvariantChecker provide partial policy checks; there is no centralized approval service, external oversight or complete safety enforcement plane."
     },
     {
       "number": 138,
@@ -2257,9 +2269,10 @@
       ],
       "status": "PARTIAL_FOUNDATION",
       "related_components": [
-        "diagnostic-runner"
+        "diagnostic-runner",
+        "evolution-engine"
       ],
-      "coverage_note": "Related CoreAI foundations exist, but the requested end-to-end capability is not established by those components."
+      "coverage_note": "DiagnosticRunner executes caller-injected checks and EvolutionEngine compares host-supplied baseline/candidate benchmark reports; a sandboxed benchmark execution service is not bundled."
     },
     {
       "number": 140,
@@ -2353,9 +2366,11 @@
         "latency regressions",
         "alert thresholds"
       ],
-      "status": "NOT_IMPLEMENTED",
-      "related_components": [],
-      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "evolution-engine"
+      ],
+      "coverage_note": "EvolutionEngine detects score/pass regressions between host-evaluated baseline and candidate reports. Continuous drift telemetry, canary rollout and production feedback ingestion are not implemented."
     },
     {
       "number": 146,
@@ -2479,9 +2494,11 @@
         "retention policies",
         "export queries"
       ],
-      "status": "NOT_IMPLEMENTED",
-      "related_components": [],
-      "coverage_note": "No directly related enabled component was mapped in the current discovered-components catalog."
+      "status": "PARTIAL_FOUNDATION",
+      "related_components": [
+        "audit-logger"
+      ],
+      "coverage_note": "AuditLogger stores structured local decision metadata with a SHA-256 hash chain. Signed audit attestations, remote immutable storage, retention/legal-hold controls and compliance reporting are not implemented."
     },
     {
       "number": 154,

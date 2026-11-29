@@ -18,6 +18,7 @@
   "search_hints": {
     "agent": [
       "agent-pipeline-orchestrator",
+      "external-agent-adapter",
       "game-content-qa-agent",
       "host-agent",
       "local-knowledge-agent",
@@ -60,6 +61,7 @@
       "conversation-context-memory",
       "experience-archive",
       "grid-memory",
+      "unified-memory",
       "versioned-state-store"
     ],
     "reasoning": [
@@ -133,6 +135,7 @@
       "agent-pipeline-orchestrator"
     ],
     "adapters": [
+      "external-agent-adapter",
       "model-provider-router",
       "python-runtime-adapter"
     ],
@@ -147,7 +150,33 @@
       "skill-forge"
     ],
     "evolution": [
+      "evolution-engine",
       "skill-forge"
+    ],
+    "external": [
+      "external-agent-adapter"
+    ],
+    "governance": [
+      "audit-logger",
+      "safety-invariant-checker",
+      "scope-router"
+    ],
+    "scope": [
+      "scope-router",
+      "unified-memory"
+    ],
+    "safety": [
+      "safety-invariant-checker",
+      "scope-router"
+    ],
+    "audit": [
+      "audit-logger"
+    ],
+    "unified": [
+      "unified-memory"
+    ],
+    "benchmark": [
+      "evolution-engine"
     ]
   },
   "component_search": [
@@ -189,6 +218,26 @@
         "normalize-agent-stage-results"
       ],
       "manifest_path": "library/agent_systems/agent_pipeline_orchestrator/component.json"
+    },
+    {
+      "id": "audit-logger",
+      "type": "system",
+      "name": "Append-Only Audit Logger",
+      "category": "governance",
+      "keywords": [
+        "audit log",
+        "hash chain",
+        "governance",
+        "event provenance",
+        "local audit"
+      ],
+      "capabilities": [
+        "append-structured-audit-events",
+        "verify-audit-hash-chain",
+        "query-audit-events-by-scope",
+        "reject-unstructured-audit-payloads"
+      ],
+      "manifest_path": "library/governance/audit_logger/component.json"
     },
     {
       "id": "bounded-task-memory",
@@ -430,6 +479,26 @@
       "manifest_path": "library/validation_and_safety/evidence_tone_validator/component.json"
     },
     {
+      "id": "evolution-engine",
+      "type": "system",
+      "name": "Evidence-Gated Evolution Evaluator",
+      "category": "evolution",
+      "keywords": [
+        "evolution engine",
+        "benchmark evaluation",
+        "regression gate",
+        "self improvement",
+        "human review"
+      ],
+      "capabilities": [
+        "compare-baseline-and-candidate-benchmarks",
+        "detect-evaluation-regressions",
+        "gate-improvement-proposals-on-evidence",
+        "require-human-review-before-promotion"
+      ],
+      "manifest_path": "library/evolution/evolution_engine/component.json"
+    },
+    {
       "id": "experience-archive",
       "type": "system",
       "name": "Bounded Experience Archive",
@@ -451,6 +520,27 @@
         "bound-experience-retention"
       ],
       "manifest_path": "library/memory_systems/experience_archive/component.json"
+    },
+    {
+      "id": "external-agent-adapter",
+      "type": "adapter",
+      "name": "Read-Only External Agent Protocol Adapter",
+      "category": "adapters",
+      "keywords": [
+        "external agent",
+        "execution adapter",
+        "agent protocol",
+        "transport injection",
+        "allowlist"
+      ],
+      "capabilities": [
+        "validate-external-agent-request-envelope",
+        "route-allowlisted-read-only-agent-calls",
+        "bind-external-calls-to-trusted-scope",
+        "validate-external-agent-responses",
+        "bound-external-agent-payload-size"
+      ],
+      "manifest_path": "library/adapters/external_agent_adapter/component.json"
     },
     {
       "id": "extraction-pass-merger",
@@ -942,6 +1032,47 @@
       "manifest_path": "library/output_processing/response_normalizer/component.json"
     },
     {
+      "id": "safety-invariant-checker",
+      "type": "system",
+      "name": "Safety Invariant Checker",
+      "category": "governance",
+      "keywords": [
+        "safety invariant",
+        "policy preflight",
+        "action guard",
+        "network allowlist",
+        "approval gate"
+      ],
+      "capabilities": [
+        "check-declarative-safety-invariants",
+        "deny-explicitly-prohibited-capabilities",
+        "require-approval-for-write-actions",
+        "enforce-network-host-allowlist",
+        "enforce-request-payload-bounds"
+      ],
+      "manifest_path": "library/governance/safety_invariant_checker/component.json"
+    },
+    {
+      "id": "scope-router",
+      "type": "system",
+      "name": "Default-Deny Scope Router",
+      "category": "governance",
+      "keywords": [
+        "scope router",
+        "tenant scope",
+        "capability policy",
+        "default deny",
+        "governance"
+      ],
+      "capabilities": [
+        "route-requests-by-trusted-scope",
+        "enforce-default-deny-capability-rules",
+        "deny-cross-scope-requests",
+        "prioritize-explicit-deny-rules"
+      ],
+      "manifest_path": "library/governance/scope_router/component.json"
+    },
+    {
       "id": "sequence-scheduler",
       "type": "system",
       "name": "Sequence Scheduler",
@@ -1064,6 +1195,29 @@
         "correct-known-vocabulary"
       ],
       "manifest_path": "library/input_processing/text_preprocessor/component.json"
+    },
+    {
+      "id": "unified-memory",
+      "type": "system",
+      "name": "Provenance-Aware Unified Memory Ledger",
+      "category": "memory_systems",
+      "keywords": [
+        "unified memory",
+        "knowledge graph",
+        "fact provenance",
+        "continual memory",
+        "active forgetting",
+        "append-only facts"
+      ],
+      "capabilities": [
+        "store-provenance-backed-facts",
+        "query-scoped-memory-facts",
+        "retract-facts-with-history",
+        "supersede-facts-non-destructively",
+        "export-facts-to-knowledge-graph",
+        "bound-memory-event-capacity"
+      ],
+      "manifest_path": "library/memory_systems/unified_memory/component.json"
     },
     {
       "id": "utility-engine",
