@@ -32,7 +32,7 @@ function applyTheme(theme, persist = false) {
   themeToggle?.setAttribute("aria-pressed", String(dark));
   themeToggle?.setAttribute("aria-label", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
   themeToggle?.setAttribute("title", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
-  themeColorMeta?.setAttribute("content", dark ? "#071421" : "#dcebf7");
+  themeColorMeta?.setAttribute("content", dark ? "#101d17" : "#f7fcf9");
   if (persist) {
     userSelectedTheme = true;
     try { localStorage.setItem("coreai-theme", dark ? "dark" : "light"); } catch {}
@@ -45,6 +45,28 @@ if (themeMedia?.addEventListener) {
     if (!userSelectedTheme) applyTheme(event.matches ? "dark" : "light");
   });
 }
+
+const menuToggle = document.getElementById("btn-toggle-menu");
+const navMenu = document.getElementById("navMenu");
+function closeMobileMenu() {
+  navMenu?.classList.remove("show");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  menuToggle?.setAttribute("aria-label", "Mở menu");
+}
+menuToggle?.addEventListener("click", () => {
+  const isOpen = navMenu?.classList.toggle("show") ?? false;
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Đóng menu" : "Mở menu");
+});
+navMenu?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMobileMenu));
+document.addEventListener("click", event => {
+  if (!navMenu?.classList.contains("show")) return;
+  if (navMenu.contains(event.target) || menuToggle?.contains(event.target)) return;
+  closeMobileMenu();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMobileMenu();
+});
 
 const links = [...document.querySelectorAll(".slide-nav a")];
 const slides = [...document.querySelectorAll("[data-slide]")];
