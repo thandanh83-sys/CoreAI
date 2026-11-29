@@ -1,6 +1,6 @@
 # AI Ecosystem — Upstream Source Collection
 
-This directory pins **23 upstream repositories** from the AI resource list. The repository content is stored as Git submodules at exact commits, not copied into OpenMind's own source tree. Initialize them when you need to inspect or work with a source:
+This directory pins **37 upstream repositories** from the AI resource list. The repository content is stored as Git submodules at exact commits, not copied into OpenMind's own source tree. Initialize them when you need to inspect or work with a source:
 
 ~~~bash
 git submodule update --init --recursive
@@ -16,41 +16,46 @@ All new submodules are configured as shallow references to reduce unnecessary Gi
 
 ## Selective initialization
 
-A normal clone does not need to download every source tree. Initialize only the resources required for a task:
+The AI Ecosystem contains 37 shallow submodules. Do not initialize every source automatically. Select only the resources required for the current task:
 
 ~~~bash
+# RAG references
 git submodule update --init \
-  sources/ai-ecosystem/orchestration/lightagent \
-  sources/ai-ecosystem/orchestration/ai-maestro \
-  sources/ai-ecosystem/orchestration/ms-agent \
-  sources/ai-ecosystem/multimodal/interactiveomni \
-  sources/ai-ecosystem/agent-harness/openharness
+  sources/ai-ecosystem/retrieval/piragi \
+  sources/ai-ecosystem/retrieval/semantixrag
+
+# Multimodal and speech references
+git submodule update --init \
+  sources/ai-ecosystem/multimodal/qwen3-omni \
+  sources/ai-ecosystem/multimodal/longcat-flash-omni \
+  sources/ai-ecosystem/speech/fun-asr \
+  sources/ai-ecosystem/speech/fun-cosyvoice3
 ~~~
 
-AI Maestro alone contains about 337 MB of tracked Git blobs. Avoid initializing every submodule recursively unless you need the entire upstream collection.
-
+Large repositories such as Captain (~130 MB of tracked blobs), vLLM-Omni (~131 MB), VibeX (~72 MB), and Mistral Vibe (~54 MB) should be initialized separately only when they are being studied. These are source-tree sizes, not model-weight sizes.
 
 ## Source groups
 
 | Group | Upstream sources | Intended research use |
 |---|---|---|
-| Orchestration | CrewAI, Coagent, Stirrup, LightAgent, AI Maestro, MS-Agent | Agent roles, task delegation, distributed workflows and lightweight harness design |
-| Multimodal | MiniCPM-o 4.5, Qwen2.5-Omni, LLaVA-OneVision-2, InteractiveOmni | Multimodal input normalization, vision/audio/video understanding and model backend seams |
-| Retrieval | LightRAG, LEANN, haiku.rag | Graph RAG, on-device retrieval, hybrid search and document citations |
-| Coding | StarCoder2, Code World Model, Stable-DiffCoder | Code model interfaces, execution-trace reasoning and diffusion-based code modeling |
-| Speech | Omnilingual ASR, VibeVoice, Moonshine | Multilingual, long-form, streaming and on-device speech recognition |
-| Agent harnesses | OxyGent, selectools, deepagents, OpenHarness | Modular tool/model/agent composition, guardrails, audit and harness patterns |
+| Orchestration | CrewAI, Coagent, Stirrup, LightAgent, AI Maestro, MS-Agent, Captain, VibeX | Agent roles, task delegation, distributed workflows and lightweight harness design |
+| Multimodal | MiniCPM-o 4.5, Qwen2.5-Omni, LLaVA-OneVision-2, InteractiveOmni, Qwen3-Omni, LongCat-Flash-Omni | Multimodal input normalization, vision/audio/video understanding and model backend seams |
+| Retrieval | LightRAG, LEANN, haiku.rag, piragi, SemantixRAG | Graph RAG, on-device retrieval, hybrid search and document citations |
+| Coding | StarCoder2, Code World Model, Stable-DiffCoder, Mistral Vibe CLI | Code model interfaces, execution-trace reasoning and diffusion-based code modeling |
+| Speech | Omnilingual ASR, VibeVoice, Moonshine, VoxCPM2, Fun-CosyVoice3, WhisperSpeech, Vocal, Fun-ASR | Multilingual, long-form, streaming and on-device speech recognition |
+| Model serving | vLLM-Omni | Omni-modal inference serving and runtime scheduling |
+| Agent harnesses | OxyGent, selectools, deepagents, OpenHarness, HarnessX | Modular tool/model/agent composition, guardrails, audit and harness patterns |
 
 ## Before reuse
 
 - A submodule is an upstream source reference, **not an enabled OpenMind component**.
 - No model checkpoints, weights, datasets, Docker images or runtime dependencies are included by this import.
 - Model artifacts can have different terms from the code repository. Review each model card and dataset license independently.
-- Coagent is AGPL-3.0. Review its obligations before copying or distributing derivatives.
+- Coagent and VibeX use AGPL-family licenses. Review their obligations before copying, modifying or distributing derivatives.
 - Code World Model's software repository is BSD-3-Clause, while its model weights use a separate CWM License.
 - Moonshine's LICENSE identifies exceptions for certain legacy non-streaming non-English models and third-party TTS/G2P assets.
-- Qwen3-Coder-Next, OpenOmni and SoTaNa are held as metadata-only because their source licensing could not be confirmed. Mangaba's supplied URL returned 404.
-- The exact upstream URL, branch, commit, tree SHA, license note and OpenMind mapping are recorded in SOURCE_IMPORT.json. AI Maestro contains about 337 MB of tracked content; initialize it selectively when needed.
+- Qwen3-Coder-Next, OpenOmni, SoTaNa and OmniNoval are held as metadata-only because source licensing could not be confirmed. Vocal uses SSPL-1.0 (source-available, not OSI-approved open source), so it is pinned for review only.
+- The exact upstream URL, branch, commit, tree SHA, license note and OpenMind mapping are recorded in SOURCE_IMPORT.json. AI Maestro, Captain, vLLM-Omni, VibeX and Mistral Vibe contain large tracked source trees; initialize them selectively when needed.
 
 ## Not yet mirrored
 

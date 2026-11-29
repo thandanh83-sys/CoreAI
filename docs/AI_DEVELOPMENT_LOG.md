@@ -1,5 +1,32 @@
 # AI Development Log
 
+## 2026-11-30 — Bổ sung 14 nguồn AI upstream
+
+### I. Nguồn đã ghim
+- Thêm Captain, VibeX, Qwen3-Omni, LongCat-Flash-Omni, vLLM-Omni, piragi, SemantixRAG, Mistral Vibe, VoxCPM, Fun-CosyVoice 3.0, WhisperSpeech, Vocal, Fun-ASR và HarnessX.
+- Mỗi nguồn được đặt trong nhóm chức năng tương ứng của `sources/ai-ecosystem/`, ghim theo exact upstream commit và bật shallow history.
+- Các nguồn lớn như Captain, vLLM-Omni, VibeX và Mistral Vibe cần được khởi tạo chọn lọc.
+
+### II. Nguồn tái sử dụng và nguồn chưa xác minh
+- Tái sử dụng MS-Agent, LightAgent, AI Maestro, InteractiveOmni, LightRAG, CWM và HKUDS/OpenHarness đã có; không tạo bản sao.
+- OmniNoval được ghi metadata-only do chưa xác minh được LICENSE.
+- LLMaven, Ming-Omni, GENIE.AI, Rust Coder và orcakit-harness-agent không có canonical clone URL đã xác minh.
+- Devstral model cards, WhisperSpeech2 label và Chatterbox Turbo được giữ dưới dạng reference-only do khác biệt giữa tên/phiên bản được nêu và nguồn có thể xác minh.
+- Exact URL `openharness-ai/openharness` trả về 404; không nhầm với HKUDS/OpenHarness đã có.
+
+### III. License và ranh giới tái sử dụng
+- VibeX dùng AGPL-3.0-or-later; Vocal dùng SSPL-1.0 (source-available, không phải OSI-approved open source).
+- Các nguồn khác được ghi license theo upstream LICENSE/LICENCE đã kiểm tra.
+- Không tải model weights, checkpoint, training corpus, voice dataset hoặc cài dependencies.
+- Không tạo component runtime trong `library/`; toàn bộ nguồn mới chỉ mang trạng thái research reference.
+
+### IV. Cập nhật tài liệu và phạm vi
+- Cập nhật `CATALOG/repositories.json`, `sources/ai-ecosystem/SOURCE_IMPORT.json`, README và source review.
+- Ghi nhật ký phát triển tại ngày 2026-11-30.
+- Không thay đổi HTML, CSS, JavaScript presentation hoặc điều hướng website.
+
+---
+
 ## 2026-11-30 — Mở rộng nguồn orchestration, multimodal và agent harness
 
 ### I. Nguồn mới được ghim

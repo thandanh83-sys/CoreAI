@@ -6,16 +6,22 @@
   "clone_command": "git clone --recurse-submodules https://github.com/thandanh83-sys/OpenMind.git",
   "update_command": "git submodule update --init --recursive",
   "summary": {
-    "projects_reviewed": 30,
-    "pinned_submodules": 23,
-    "metadata_only": 7,
-    "license_pending": 3,
-    "unresolved_or_reference_only": 4,
+    "projects_reviewed": 54,
+    "pinned_submodules": 37,
+    "metadata_only": 17,
+    "license_pending": 4,
+    "unresolved_or_reference_only": 13,
     "model_weights_downloaded": false,
     "datasets_downloaded": false,
     "dependencies_installed": false,
     "runtime_components_created": 0,
-    "ai_maestro_tracked_blob_bytes": 337006397
+    "ai_maestro_tracked_blob_bytes": 337006397,
+    "large_source_blob_bytes": {
+      "kstevica/captain-claw": 130519295,
+      "vllm-project/vllm-omni": 131332037,
+      "vibex-ai/vibex": 72312784,
+      "mistralai/mistral-vibe": 53814736
+    }
   },
   "repositories": [
     {
@@ -428,6 +434,326 @@
         "truncated": false
       },
       "mapping": "Tham khảo tool/skills/hooks, long-term memory, subagent coordination, context compression và permission/approval boundaries."
+    },
+    {
+      "id": "captain-claw",
+      "project": "Captain / Captain Claw",
+      "repository": "kstevica/captain-claw",
+      "source_path": "sources/ai-ecosystem/orchestration/captain-claw",
+      "submodule_path": "sources/ai-ecosystem/orchestration/captain-claw",
+      "url": "https://github.com/kstevica/captain-claw.git",
+      "branch": "main",
+      "source_commit": "f474ef64cb8e4f6a1f133c4b0fb6cd1b72245c03",
+      "source_tree_sha": "4d51d4b2b7f34761c5bea6adf1de0c4b43b5f28c",
+      "source_license": "MIT",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 3707,
+        "blobs": 3500,
+        "tracked_blob_bytes": 130519295,
+        "truncated": false
+      },
+      "mapping": "Multi-agent fleet orchestration, approval gates, checkpoint/resume, retries and audit patterns.",
+      "scope_note": "Current repository branding is Captain (formerly Captain Claw); current README describes 85 built-in tools, not 44."
+    },
+    {
+      "id": "vibex",
+      "project": "VibeX",
+      "repository": "vibex-ai/vibex",
+      "source_path": "sources/ai-ecosystem/orchestration/vibex",
+      "submodule_path": "sources/ai-ecosystem/orchestration/vibex",
+      "url": "https://github.com/vibex-ai/vibex.git",
+      "branch": "main",
+      "source_commit": "1bea7b515424b92c49101c98a368d45da39e898b",
+      "source_tree_sha": "2335dcaa0a41b6acdfd890d68c2c7a27e7af4fbf",
+      "source_license": "AGPL-3.0-or-later",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 2122,
+        "blobs": 1811,
+        "tracked_blob_bytes": 72312784,
+        "truncated": false
+      },
+      "mapping": "Local-first agent workbench, ACP session transport, agent-team delegation, multi-machine runtime and explicit approval controls.",
+      "scope_note": "Rust/GPUI workbench and ACP control plane, not a drop-in Python role-based swarm. AGPL-3.0-or-later."
+    },
+    {
+      "id": "qwen3-omni",
+      "project": "Qwen3-Omni",
+      "repository": "QwenLM/Qwen3-Omni",
+      "source_path": "sources/ai-ecosystem/multimodal/qwen3-omni",
+      "submodule_path": "sources/ai-ecosystem/multimodal/qwen3-omni",
+      "url": "https://github.com/QwenLM/Qwen3-Omni.git",
+      "branch": "main",
+      "source_commit": "e4235853125589c789f06a2dd83e9f4126df5e9d",
+      "source_tree_sha": "82ff58ba337bce7f1c897f99dbb43adc7ec0749e",
+      "source_license": "Apache-2.0",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 34,
+        "blobs": 28,
+        "tracked_blob_bytes": 43131637,
+        "truncated": false
+      },
+      "mapping": "Omni-modal Thinker-Talker, real-time audio/video input and text/speech output.",
+      "scope_note": "Upstream README lists 119 text languages, 19 speech-input languages and 10 speech-output languages; no checkpoints downloaded."
+    },
+    {
+      "id": "longcat-flash-omni",
+      "project": "LongCat-Flash-Omni",
+      "repository": "meituan-longcat/LongCat-Flash-Omni",
+      "source_path": "sources/ai-ecosystem/multimodal/longcat-flash-omni",
+      "submodule_path": "sources/ai-ecosystem/multimodal/longcat-flash-omni",
+      "url": "https://github.com/meituan-longcat/LongCat-Flash-Omni.git",
+      "branch": "main",
+      "source_commit": "f6f1f0fbe40da06b25d08033bd8c6d27f352dff0",
+      "source_tree_sha": "383ea7e93a15612540b5a70de093925387453812",
+      "source_license": "MIT",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 43,
+        "blobs": 36,
+        "tracked_blob_bytes": 9485746,
+        "truncated": false
+      },
+      "mapping": "Real-time multimodal perception/generation and speech reconstruction research.",
+      "scope_note": "Model checkpoints are separately hosted and were not downloaded."
+    },
+    {
+      "id": "vllm-omni",
+      "project": "vLLM-Omni",
+      "repository": "vllm-project/vllm-omni",
+      "source_path": "sources/ai-ecosystem/multimodal/vllm-omni",
+      "submodule_path": "sources/ai-ecosystem/multimodal/vllm-omni",
+      "url": "https://github.com/vllm-project/vllm-omni.git",
+      "branch": "main",
+      "source_commit": "3edf4f64367e0729443b7a1e3d9537e2877da013",
+      "source_tree_sha": "5e6a80f4b4f1c91ec29223ac31c9d1db94613881",
+      "source_license": "Apache-2.0",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 7869,
+        "blobs": 6837,
+        "tracked_blob_bytes": 131332037,
+        "truncated": false
+      },
+      "mapping": "Multimodal inference serving, scheduler and runtime patterns.",
+      "scope_note": "Large source tree: about 131.3 MB tracked blobs; no model weights or serving service installed."
+    },
+    {
+      "id": "piragi",
+      "project": "piragi",
+      "repository": "hemanth/piragi",
+      "source_path": "sources/ai-ecosystem/retrieval/piragi",
+      "submodule_path": "sources/ai-ecosystem/retrieval/piragi",
+      "url": "https://github.com/hemanth/piragi.git",
+      "branch": "main",
+      "source_commit": "ded1d083c0471b91f44c30cc5a9f7bfb79a4f397",
+      "source_tree_sha": "e290798a26bd5f664ea80ddde8a30ac17f94a2ec",
+      "source_license": "MIT",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 407,
+        "blobs": 299,
+        "tracked_blob_bytes": 7194242,
+        "truncated": false
+      },
+      "mapping": "Sync/async RAG API, metadata filtering, local vector store adapters and optional graph retrieval"
+    },
+    {
+      "id": "semantixrag",
+      "project": "SemantixRAG",
+      "repository": "SemantixRAG/SemantixRAG",
+      "source_path": "sources/ai-ecosystem/retrieval/semantixrag",
+      "submodule_path": "sources/ai-ecosystem/retrieval/semantixrag",
+      "url": "https://github.com/SemantixRAG/SemantixRAG.git",
+      "branch": "main",
+      "source_commit": "d289acd58a63178e17faa3a0663a111f35fb7188",
+      "source_tree_sha": "ad69473d240fead14bcbc205914677b05478d270",
+      "source_license": "MIT",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 83,
+        "blobs": 64,
+        "tracked_blob_bytes": 240746,
+        "truncated": false
+      },
+      "mapping": "Local-first RAG ingestion, knowledge graph/entity linking, multimodal extraction and API surface.",
+      "scope_note": "Small/early-stage source reference; review implementation depth and dependencies before adopting production-readiness claims."
+    },
+    {
+      "id": "mistral-vibe",
+      "project": "Mistral Vibe",
+      "repository": "mistralai/mistral-vibe",
+      "source_path": "sources/ai-ecosystem/coding/mistral-vibe",
+      "submodule_path": "sources/ai-ecosystem/coding/mistral-vibe",
+      "url": "https://github.com/mistralai/mistral-vibe.git",
+      "branch": "main",
+      "source_commit": "fb7511a791f80516a57b06525707215b6a00ebd1",
+      "source_tree_sha": "c06caf0a88386ec474992f12169b85b8faf8403f",
+      "source_license": "Apache-2.0",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 7798,
+        "blobs": 6183,
+        "tracked_blob_bytes": 53814736,
+        "truncated": false
+      },
+      "mapping": "Terminal coding-agent CLI, permission prompts, file edits, tool execution and human approval flow.",
+      "scope_note": "CLI source only, not Devstral model weights."
+    },
+    {
+      "id": "voxcpm",
+      "project": "VoxCPM / VoxCPM2",
+      "repository": "OpenBMB/VoxCPM",
+      "source_path": "sources/ai-ecosystem/speech/voxcpm",
+      "submodule_path": "sources/ai-ecosystem/speech/voxcpm",
+      "url": "https://github.com/OpenBMB/VoxCPM.git",
+      "branch": "main",
+      "source_commit": "300e4260b509066151d623dc9c0aa922cf82232b",
+      "source_tree_sha": "6853a6744403f106ed212ff4e3ddaec344b400bc",
+      "source_license": "Apache-2.0",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 105,
+        "blobs": 82,
+        "tracked_blob_bytes": 5970793,
+        "truncated": false
+      },
+      "mapping": "Tokenizer-free TTS, multilingual speech generation and expressive speech synthesis.",
+      "scope_note": "Current README describes VoxCPM2. Model artifacts and separately licensed dataset terms are not included."
+    },
+    {
+      "id": "fun-cosyvoice3",
+      "project": "Fun-CosyVoice 3.0",
+      "repository": "QwenAudio/CosyVoice",
+      "source_path": "sources/ai-ecosystem/speech/fun-cosyvoice3",
+      "submodule_path": "sources/ai-ecosystem/speech/fun-cosyvoice3",
+      "url": "https://github.com/QwenAudio/CosyVoice.git",
+      "branch": "main",
+      "source_commit": "074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc",
+      "source_tree_sha": "8a32a505b2a7bb81e4847cb658b66fa93832c3f0",
+      "source_license": "Apache-2.0",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 232,
+        "blobs": 164,
+        "tracked_blob_bytes": 3073492,
+        "truncated": false
+      },
+      "mapping": "Multilingual TTS, dialect/accent conditioning, prosody and speech generation controls.",
+      "scope_note": "Canonical repository is QwenAudio/CosyVoice; its README explicitly lists Fun-CosyVoice 3.0. No checkpoints downloaded."
+    },
+    {
+      "id": "whisperspeech",
+      "project": "WhisperSpeech",
+      "repository": "WhisperSpeech/WhisperSpeech",
+      "source_path": "sources/ai-ecosystem/speech/whisperspeech",
+      "submodule_path": "sources/ai-ecosystem/speech/whisperspeech",
+      "url": "https://github.com/WhisperSpeech/WhisperSpeech.git",
+      "branch": "main",
+      "source_commit": "a45964589f0a5c7b8518b2fda1b60e334872c4bd",
+      "source_tree_sha": "0425be1d6dbcc94cd93d71dcb238c09962901bbb",
+      "source_license": "MIT",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 93,
+        "blobs": 86,
+        "tracked_blob_bytes": 14222097,
+        "truncated": false
+      },
+      "mapping": "Token-based TTS pipeline, vocoder interfaces and inference acceleration research.",
+      "scope_note": "Verified repo is WhisperSpeech; no distinct WhisperSpeech2 release/repository was verified."
+    },
+    {
+      "id": "vocal",
+      "project": "Vocal",
+      "repository": "niradler/vocal",
+      "source_path": "sources/ai-ecosystem/speech/vocal",
+      "submodule_path": "sources/ai-ecosystem/speech/vocal",
+      "url": "https://github.com/niradler/vocal.git",
+      "branch": "master",
+      "source_commit": "c312704d91c38aa884d127afd5ac7f31e18b8177",
+      "source_tree_sha": "d3b2f730ee4b6312b33a59a246380ef9ff6b573d",
+      "source_license": "SSPL-1.0",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 291,
+        "blobs": 243,
+        "tracked_blob_bytes": 3907884,
+        "truncated": false
+      },
+      "mapping": "Unified self-hosted speech service, OpenAI-compatible STT/TTS API, SDK, CLI and model lifecycle.",
+      "scope_note": "SSPL-1.0 is source-available but not OSI-approved open source; service-provider obligations require separate review. Reference only."
+    },
+    {
+      "id": "fun-asr",
+      "project": "Fun-ASR",
+      "repository": "QwenAudio/Fun-ASR",
+      "source_path": "sources/ai-ecosystem/speech/fun-asr",
+      "submodule_path": "sources/ai-ecosystem/speech/fun-asr",
+      "url": "https://github.com/QwenAudio/Fun-ASR.git",
+      "branch": "main",
+      "source_commit": "5df2b86c73d19fb9afca24411e4a052d9113e619",
+      "source_tree_sha": "e10c18b6ee2c178a9b0614eaefeeab9ce2c63e6b",
+      "source_license": "Apache-2.0",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 136,
+        "blobs": 112,
+        "tracked_blob_bytes": 7570248,
+        "truncated": false
+      },
+      "mapping": "Multilingual ASR, dialect coverage, model serving and speech-normalization interfaces.",
+      "scope_note": "Canonical current organization is QwenAudio; model checkpoints are external assets and were not downloaded."
+    },
+    {
+      "id": "harnessx",
+      "project": "HarnessX",
+      "repository": "datagol/agent-harness-x",
+      "source_path": "sources/ai-ecosystem/agent-harness/harnessx",
+      "submodule_path": "sources/ai-ecosystem/agent-harness/harnessx",
+      "url": "https://github.com/datagol/agent-harness-x.git",
+      "branch": "main",
+      "source_commit": "bd93d209ad2bd17150291ad02723159b8d976669",
+      "source_tree_sha": "91480245453f9c871f4917fcb44dddd03abd8e65",
+      "source_license": "MIT",
+      "model_weights_included": false,
+      "status": "PINNED_SUBMODULE_REFERENCE_ONLY",
+      "integration_state": "RESEARCH_SOURCE_NOT_RUNTIME",
+      "upstream_tree_inventory": {
+        "entries": 259,
+        "blobs": 222,
+        "tracked_blob_bytes": 3086974,
+        "truncated": false
+      },
+      "mapping": "Provider-agnostic agent loop, typed tools, guardrails, execution backends, MCP, tracing and evaluation"
     }
   ],
   "reference_only": [
@@ -496,6 +822,98 @@
       "reason": "The upstream repository exists, but no LICENSE file was found at the checked repository root. Keep metadata only until source reuse terms are verified.",
       "mapping": "Candidate software-engineering model reference; no local Code Agent or checkpoint installed.",
       "source_commit": "689cbc3c520b365eed1ec3afe26e19a16e47809c"
+    },
+    {
+      "id": "omninova",
+      "name": "OmniNova / OmniNoval",
+      "repository": "Superagentsys/OmniNoval",
+      "url": "https://github.com/Superagentsys/OmniNoval",
+      "status": "SOURCE_FOUND_LICENSE_NOT_VERIFIED",
+      "reason": "The paper's source link resolves to Superagentsys/OmniNoval (not the exact OmniNova spelling supplied). Source code exists, but no LICENSE file was found at the checked repository root; no submodule was added.",
+      "mapping": "Potential hierarchical multimodal multi-agent orchestration reference for HostAgent and WorkflowGraphEngine.",
+      "source_commit": "e9d6655d53dbf08b949f4dd79cec82c90ffc7fc9"
+    },
+    {
+      "id": "llmaven",
+      "name": "LLMaven",
+      "repository": null,
+      "url": null,
+      "status": "NO_CANONICAL_PUBLIC_REPOSITORY_VERIFIED",
+      "reason": "No authoritative repository matching the described A2A/MCP scientific-agent platform was verified. No similarly named project was substituted.",
+      "mapping": "Potential A2A/MCP and cloud-native deployment design reference."
+    },
+    {
+      "id": "ming-omni",
+      "name": "Ming-Omni",
+      "repository": null,
+      "url": null,
+      "status": "NO_CANONICAL_PUBLIC_REPOSITORY_VERIFIED",
+      "reason": "No canonical source repository or model card matching the supplied Ming-Omni description was verified.",
+      "mapping": "Potential unified image/text/audio/video research reference."
+    },
+    {
+      "id": "genie-ai",
+      "name": "GENIE.AI",
+      "repository": null,
+      "url": "https://genie-ai-7e342b.opensource.unicc.org/docs/get-started/welcome/",
+      "status": "DOCUMENTATION_REFERENCE_ONLY_NO_SOURCE_REPOSITORY_VERIFIED",
+      "reason": "Official documentation describes a sovereign public-sector RAG platform and its repository layout, but the inspected documentation did not expose a canonical clone URL. Documentation only; no code submodule.",
+      "mapping": "Sovereign/local RAG, hybrid retrieval, OPEA integration, observability and access-control architecture."
+    },
+    {
+      "id": "devstral-2",
+      "name": "Devstral 2 / Devstral Small 2",
+      "repository": "mistralai/Devstral-2-123B-Instruct-2512",
+      "url": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512",
+      "status": "MODEL_CARD_REFERENCE_ONLY",
+      "reason": "Model cards are hosted on Hugging Face rather than a source-code repository. Mistral Vibe CLI source is pinned separately; no model weights were downloaded.",
+      "mapping": "Code Agent model candidates. Review each model artifact license and hardware requirements before local inference."
+    },
+    {
+      "id": "rust-coder",
+      "name": "Rust Coder",
+      "repository": null,
+      "url": null,
+      "status": "NO_CANONICAL_PUBLIC_REPOSITORY_VERIFIED",
+      "reason": "No authoritative public repository matching the described Rust project generator/API/MCP service was verified.",
+      "mapping": "Potential Rust-specific project-generation and compiler-feedback research."
+    },
+    {
+      "id": "whisperspeech2",
+      "name": "WhisperSpeech2",
+      "repository": "WhisperSpeech/WhisperSpeech",
+      "url": "https://github.com/WhisperSpeech/WhisperSpeech",
+      "status": "VERSION_NOT_VERIFIED_SOURCE_PINNED_AS_WHISPERSPEECH",
+      "reason": "The official repository is named WhisperSpeech and is pinned as such. No distinct WhisperSpeech2 release or repository was verified.",
+      "mapping": "The pinned WhisperSpeech project is a TTS research reference, not a separate WhisperSpeech2 runtime."
+    },
+    {
+      "id": "chatterbox-turbo",
+      "name": "Chatterbox Turbo",
+      "repository": "resemble-ai/chatterbox",
+      "url": "https://github.com/resemble-ai/chatterbox",
+      "status": "RETIRED_RESEARCH_NOT_MATCHING_TURBO_LABEL",
+      "reason": "The repository is MIT-licensed but its current README says it is retired research and no longer maintained; it does not verify the specific Chatterbox Turbo release named in the list. No submodule was added.",
+      "mapping": "Historical TTS research reference only; no model checkpoint downloaded.",
+      "source_commit": "ab55923c27757c90cfcc407baa57dc25a7d25217"
+    },
+    {
+      "id": "openharness-ai",
+      "name": "OpenHarness (openharness-ai)",
+      "repository": "openharness-ai/openharness",
+      "url": "https://github.com/openharness-ai/openharness",
+      "status": "USER_SUPPLIED_REPOSITORY_URL_RETURNED_404",
+      "reason": "The supplied owner/repository URL returned GitHub 404. OpenMind already pins the distinct HKUDS/OpenHarness repository; the two identities were not conflated.",
+      "mapping": "Use the existing HKUDS/OpenHarness reference for the already imported harness."
+    },
+    {
+      "id": "orcakit-harness-agent",
+      "name": "orcakit-harness-agent",
+      "repository": null,
+      "url": null,
+      "status": "NO_CANONICAL_PUBLIC_REPOSITORY_VERIFIED",
+      "reason": "The exact repository could not be identified from the supplied project name and description. No similarly named source was substituted.",
+      "mapping": "Potential layered L0-L3 agent-harness architecture reference."
     }
   ]
 }

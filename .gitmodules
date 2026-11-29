@@ -216,3 +216,87 @@
 	url = https://github.com/HKUDS/OpenHarness.git
 	branch = main
 	shallow = true
+
+[submodule "sources/ai-ecosystem/orchestration/captain-claw"]
+	path = sources/ai-ecosystem/orchestration/captain-claw
+	url = https://github.com/kstevica/captain-claw.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/orchestration/vibex"]
+	path = sources/ai-ecosystem/orchestration/vibex
+	url = https://github.com/vibex-ai/vibex.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/multimodal/qwen3-omni"]
+	path = sources/ai-ecosystem/multimodal/qwen3-omni
+	url = https://github.com/QwenLM/Qwen3-Omni.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/multimodal/longcat-flash-omni"]
+	path = sources/ai-ecosystem/multimodal/longcat-flash-omni
+	url = https://github.com/meituan-longcat/LongCat-Flash-Omni.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/multimodal/vllm-omni"]
+	path = sources/ai-ecosystem/multimodal/vllm-omni
+	url = https://github.com/vllm-project/vllm-omni.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/retrieval/piragi"]
+	path = sources/ai-ecosystem/retrieval/piragi
+	url = https://github.com/hemanth/piragi.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/retrieval/semantixrag"]
+	path = sources/ai-ecosystem/retrieval/semantixrag
+	url = https://github.com/SemantixRAG/SemantixRAG.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/coding/mistral-vibe"]
+	path = sources/ai-ecosystem/coding/mistral-vibe
+	url = https://github.com/mistralai/mistral-vibe.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/voxcpm"]
+	path = sources/ai-ecosystem/speech/voxcpm
+	url = https://github.com/OpenBMB/VoxCPM.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/fun-cosyvoice3"]
+	path = sources/ai-ecosystem/speech/fun-cosyvoice3
+	url = https://github.com/QwenAudio/CosyVoice.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/whisperspeech"]
+	path = sources/ai-ecosystem/speech/whisperspeech
+	url = https://github.com/WhisperSpeech/WhisperSpeech.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/vocal"]
+	path = sources/ai-ecosystem/speech/vocal
+	url = https://github.com/niradler/vocal.git
+	branch = master
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/fun-asr"]
+	path = sources/ai-ecosystem/speech/fun-asr
+	url = https://github.com/QwenAudio/Fun-ASR.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/agent-harness/harnessx"]
+	path = sources/ai-ecosystem/agent-harness/harnessx
+	url = https://github.com/datagol/agent-harness-x.git
+	branch = main
+	shallow = true

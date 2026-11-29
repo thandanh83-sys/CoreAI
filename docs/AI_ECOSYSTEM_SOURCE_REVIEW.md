@@ -122,3 +122,73 @@ InteractiveOmni was previously unresolved and has now moved into the pinned set 
 - The supplied LightRAG component sample is an integration sketch only. Its sample runtime entrypoint does not itself provide an OpenMind adapter, host contract or tested implementation.
 - LightRAG and VibeVoice remain priority candidates for future component adaptation after API, dependency, evidence/citation, streaming and security reviews.
 - The existing website presentation files were not changed.
+
+
+## 2026-11-30 — Further source expansion: orchestration, multimodal, RAG, coding and speech
+
+### Newly pinned sources
+
+| Source | Canonical repository | License | Tracked upstream tree | OpenMind mapping |
+|---|---|---|---|---|
+| Captain (formerly Captain Claw) | [kstevica/captain-claw](https://github.com/kstevica/captain-claw) | MIT | 3,707 entries; 130.52 MB | Multi-agent orchestration, approval gates, resumable tasks, retries and audit patterns |
+| VibeX | [vibex-ai/vibex](https://github.com/vibex-ai/vibex) | AGPL-3.0-or-later | 2,122 entries; 72.31 MB | Local-first agent workbench, ACP transport, child-agent delegation and approval controls |
+| Qwen3-Omni | [QwenLM/Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) | Apache-2.0 | 34 entries; 43.13 MB | Omni-modal Thinker-Talker, streaming audio/video, text and speech output |
+| LongCat-Flash-Omni | [meituan-longcat/LongCat-Flash-Omni](https://github.com/meituan-longcat/LongCat-Flash-Omni) | MIT | 43 entries; 9.49 MB | Real-time multimodal perception and speech reconstruction research |
+| vLLM-Omni | [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | Apache-2.0 | 7,869 entries; 131.33 MB | Multimodal inference serving and scheduler/runtime patterns |
+| piragi | [hemanth/piragi](https://github.com/hemanth/piragi) | MIT | 407 entries; 7.19 MB | Async/sync RAG API, metadata filtering, vector-store adapters and optional graph retrieval |
+| SemantixRAG | [SemantixRAG/SemantixRAG](https://github.com/SemantixRAG/SemantixRAG) | MIT | 83 entries; 0.24 MB | Local-first RAG, knowledge graph and multimodal extraction; verify maturity before adoption |
+| Mistral Vibe | [mistralai/mistral-vibe](https://github.com/mistralai/mistral-vibe) | Apache-2.0 | 7,798 entries; 53.81 MB | Terminal coding agent, tool loop, permission prompts and approval flow |
+| VoxCPM / VoxCPM2 | [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) | Apache-2.0 | 105 entries; 5.97 MB | Tokenizer-free multilingual TTS and expressive speech research |
+| Fun-CosyVoice 3.0 | [QwenAudio/CosyVoice](https://github.com/QwenAudio/CosyVoice) | Apache-2.0 | 232 entries; 3.07 MB | Multilingual TTS, prosody and dialect/accent conditioning |
+| WhisperSpeech | [WhisperSpeech/WhisperSpeech](https://github.com/WhisperSpeech/WhisperSpeech) | MIT | 93 entries; 14.22 MB | Token-based TTS pipeline and vocoder interfaces |
+| Vocal | [niradler/vocal](https://github.com/niradler/vocal) | SSPL-1.0 | 291 entries; 3.91 MB | Self-hosted STT/TTS service API and model lifecycle; source-available, not OSI-approved open source |
+| Fun-ASR | [QwenAudio/Fun-ASR](https://github.com/QwenAudio/Fun-ASR) | Apache-2.0 | 136 entries; 7.57 MB | Multilingual ASR, dialect coverage and serving interfaces |
+| HarnessX | [datagol/agent-harness-x](https://github.com/datagol/agent-harness-x) | MIT | 259 entries; 3.09 MB | Provider-agnostic harness, typed tools, guardrails, sandbox backends, MCP and observability |
+
+The Git trees above were recursively inspected and were not truncated. Submodules are shallow, pinned to exact commits and marked as research references only. Model checkpoints, voice datasets, training corpora and runtime dependencies were not downloaded.
+
+### Reused sources — no duplicate submodules
+
+- **MS-Agent:** `sources/ai-ecosystem/orchestration/ms-agent`
+- **LightAgent:** `sources/ai-ecosystem/orchestration/lightagent`
+- **AI Maestro:** `sources/ai-ecosystem/orchestration/ai-maestro`
+- **InteractiveOmni:** `sources/ai-ecosystem/multimodal/interactiveomni`
+- **LightRAG:** `sources/ai-ecosystem/retrieval/lightrag`
+- **Code World Model:** `sources/ai-ecosystem/coding/cwm`
+- **OpenHarness:** `sources/ai-ecosystem/agent-harness/openharness`
+
+The supplied `openharness-ai/openharness` URL returned 404; the existing HKUDS/OpenHarness source is a distinct repository and is not represented as the same upstream.
+
+### Metadata-only / unresolved sources
+
+| Source | Verification result | Decision |
+|---|---|---|
+| OmniNova | The paper's source link resolves to [Superagentsys/OmniNoval](https://github.com/Superagentsys/OmniNoval), but the checked repository root has no LICENSE file | Metadata-only pending licensing clarification |
+| LLMaven | No authoritative public repository matching the described A2A/MCP scientific-agent platform verified | Metadata only |
+| Ming-Omni | No canonical source repository or model card verified | Metadata only |
+| GENIE.AI | [Official documentation](https://genie-ai-7e342b.opensource.unicc.org/docs/get-started/welcome/) is available, but no canonical clone URL was identified in the inspected documentation | Documentation reference only |
+| Devstral 2 / Small 2 | Official [Devstral 2](https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512) and [Devstral Small 2](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512) model cards are on Hugging Face; the code companion Mistral Vibe is pinned separately | Model-card reference only; no weights downloaded |
+| Rust Coder | No authoritative public repository matching the described Rust project generator/API/MCP service verified | Metadata only |
+| WhisperSpeech2 | The verified upstream is named WhisperSpeech; no separate version-2 repository/release verified | Original WhisperSpeech pinned; separate v2 label remains metadata-only |
+| Chatterbox Turbo | [resemble-ai/chatterbox](https://github.com/resemble-ai/chatterbox) exists and is MIT-licensed, but its current README says it is retired research and does not verify a Turbo-specific source | Historical repository reference only; not pinned |
+| openharness-ai/openharness | The exact supplied GitHub URL returned 404 | Existing HKUDS/OpenHarness source retained without conflating identities |
+| orcakit-harness-agent | No canonical public repository verified | Metadata only |
+
+### License and size cautions
+
+- **VibeX:** AGPL-3.0-or-later; review copyleft obligations before copying or distributing derivatives.
+- **Vocal:** SSPL-1.0; source-available but not an OSI-approved open-source license. Service-provider obligations require independent review. It is pinned only as a research reference.
+- **Captain, vLLM-Omni, VibeX and Mistral Vibe** have large tracked source trees. Their submodules use shallow history, but initializing them still downloads the tracked files; select only when needed.
+- **VoxCPM** currently points to a repository whose README documents VoxCPM2. Model weights and separately licensed datasets remain outside this import.
+- **Fun-CosyVoice 3.0** is documented in the canonical QwenAudio/CosyVoice repository. Checkpoint weights have not been downloaded.
+- **WhisperSpeech** is the original project; this import does not rename it to WhisperSpeech2.
+- **Devstral** source code and model weights are separate: Mistral Vibe is the pinned CLI implementation; Devstral checkpoints remain model-card references only.
+
+### Import boundary and integration state
+
+- The pinned AI Ecosystem collection grows from 23 to **37 submodules**.
+- No new component was created or enabled in `library/`; no component manifest was written for any upstream source.
+- No model weights, checkpoints, datasets, credentials, package dependencies or runtime services were installed.
+- The source import does not claim that the listed projects have been integrated into HostAgent, WorkflowGraphEngine, UnifiedMemory, KnowledgeGraph or Governance.
+- Future adaptation requires a separate license review, adapter, explicit input/output contract, host permission boundary, tests and provenance mapping.
+- No website HTML, CSS, JavaScript presentation or page navigation files were changed.
