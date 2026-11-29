@@ -4,7 +4,7 @@
 - Reviewed branch: `main`
 - Reviewed source commit: `712f3f76094d9ad27f3947141a7eac5b6ea0a358`
 - Source tree: 89 tracked files; the tree was inspected recursively.
-- Destination: CoreAI functional library. Selected text/code/docs/CI snapshots are preserved under `sources/Plants-vs.-Zombies/`; the upstream repository remains the canonical full source. The source directory is never scanned or executed by the component registry.
+- Destination: CoreAI functional library. Selected text/code/docs/CI snapshots are preserved under `sources/game-content-validation/`; the upstream repository remains the canonical full source. The source directory is never scanned or executed by the component registry.
 
 ## Executive result
 
