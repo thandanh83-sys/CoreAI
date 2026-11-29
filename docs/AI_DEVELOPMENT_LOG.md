@@ -1,5 +1,30 @@
 # AI Development Log
 
+## 2026-11-29 — Times New Roman, night theme and interface review
+
+### I. Typography and writing
+- Unified the main reading typeface with the `Times New Roman, Times, serif` token, following the body-font approach used in Văn Hiến.
+- Kept monospace only for code identifiers and directory-tree samples, where it improves distinction from explanatory prose.
+- Organized this entry with numbered sections and purpose-led headings, following the reference repository's documentation structure without copying its claims or wording.
+
+### II. Light and dark themes
+- Added a persistent theme switch to the main application and each standalone page fallback.
+- The first visit follows the operating-system color preference; a user selection is saved as `coreai-theme` and reused on later visits.
+- Dark mode uses a deep blue-night palette with readable text, translucent panels and a soft light spill from the switch toward the interface frame.
+- Added a short lamp-like glow when dark mode is enabled, with reduced-motion support and matching browser theme-color metadata.
+
+### III. Review and correction
+- Rechecked the six independent workspaces, all standalone HTML fallbacks, CSS references, local asset paths, canonical URLs and theme controls.
+- Kept only one workspace visible at a time; navigation still supports direct hash links, browser history and remembered scroll positions.
+- Removed the remaining warm accent from the seal outline so the visual identity remains within the blue family.
+- Kept contrast and surface colors explicit in dark mode instead of relying only on automatic inversion.
+
+### IV. Scope and validation
+- Changes are limited to presentation HTML, CSS, theme behavior and this development log.
+- No CoreAI runtime component, manifest, catalog record, source archive, schema, dependency or workflow definition was modified.
+- Static checks and GitHub Actions are used to validate file structure and repository checks; the Pages deployment result is checked separately.
+
+
 ## 2026-11-29 — Independent CoreAI workspaces
 
 - Restructured the root presentation as six independent views: Home, Architecture, Library, Repository, Principles and Status.
