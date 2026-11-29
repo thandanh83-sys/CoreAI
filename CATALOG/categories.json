@@ -62,7 +62,7 @@
     {
       "id": "evolution",
       "path": "library/evolution/",
-      "purpose": "Đề xuất kỹ năng tái sử dụng từ các lần chạy đã đánh giá; không tự sinh mã hoặc tự đăng ký.",
+      "purpose": "Khai thác proposal kỹ năng và đánh giá benchmark/regression; không tự sinh mã, ghi repo hoặc tự merge.",
       "modules": [
         "evolution-engine",
         "skill-forge"
@@ -103,7 +103,7 @@
     {
       "id": "memory_systems",
       "path": "library/memory_systems/",
-      "purpose": "Ngữ cảnh ngắn hạn, bộ nhớ tác vụ, dữ liệu không gian và lưu trạng thái có phiên bản.",
+      "purpose": "Bộ nhớ ngữ cảnh/tác vụ, archive kinh nghiệm, fact ledger có provenance, memory không gian và lưu trạng thái phiên bản.",
       "modules": [
         "bounded-task-memory",
         "conversation-context-memory",

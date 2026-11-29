@@ -5,7 +5,7 @@ Agent chuyên trách, planner, workflow scheduler và host supervisor.
 ## Component hiện có
 - `agent-pipeline-orchestrator` — Dispatches through an injected CoreAI AgentRegistry and runs caller-defined specialist stages with isolated failures and normalized outputs.
 - `game-content-qa-agent` — A deterministic QA agent that validates caller-supplied Plant, Zombie and Level JSON against supported game contracts and references.
-- `host-agent` — Composes approved playbook planning, host-injected handlers, mandatory read/write capability policies, authorization preflight and bounded local DAG execution; optionally records scoped execution metadata through an injected ExperienceArchive.
+- `host-agent` — Composes reviewed playbooks and bounded DAG execution with explicit capability authorization. Optional ScopeRouter and SafetyInvariantChecker hooks run before handlers; AuditLogger records metadata-only decisions before execution (audit append failure is fail-closed); ExperienceArchive stores scoped run metadata.
 - `local-knowledge-agent` — A deterministic retrieval agent that searches caller-provided records, follows caller-provided entity relations and compares explicit metadata fields.
 - `needs-driven-utility-agent` — A deterministic, provider-independent agent that ranks configurable goals, advances bounded state metrics and applies explicit interaction effects.
 - `network-policy-agent` — Read-only static analysis for proxy, DNS, ad-block and privacy profiles.
