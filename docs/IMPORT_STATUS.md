@@ -2,7 +2,7 @@
 
 ## Snapshot hiện tại
 
-- Nguồn tham khảo: 5 repository.
+- Nguồn tham khảo: 6 repository.
 - Source snapshot trong CoreAI sau lần nhập này: **106 tệp được chọn**, không tính catalog/tài liệu CoreAI.
 - Phân bổ đã kiểm tra trực tiếp từ cây Git của CoreAI:
   - `sources/van_hien/`: 44 tệp
@@ -64,3 +64,12 @@
 ## Trạng thái kiểm thử
 
 Các module mới có unit tests và được đưa vào workflow CoreAI. Chỉ đánh dấu tests passed khi GitHub Actions của commit tương ứng kết thúc thành công. Module được phát hiện không đồng nghĩa đã được đánh giá là READY.
+
+
+## Google ADK TypeScript — focused workflow review
+
+- Reviewed repository `google/adk-js` at commit `a0522e55d450e42082e80b7ce74dcda54eb01351`; recursive tree contains 1,802 entries.
+- Tập trung vào workflow graph, node contracts/runner, graph validation, retry, cancellation, bounded parallel workers, session write ordering, context compaction và tool contracts; đây không phải line-by-line audit toàn bộ repository.
+- CoreAI đã có AgentPipelineOrchestrator, SequenceScheduler, LifecycleStateMachine, ConditionEngine và EventBus. Khoảng trống còn lại là DAG scheduler có kiểm tra phụ thuộc và điều phối concurrency.
+- Đã thêm `workflow-graph-engine`, triển khai độc lập bằng JavaScript; không thêm Gemini/Vertex provider, A2A transport, cloud storage, remote tools hoặc telemetry exporter.
+- Chi tiết và giới hạn: `docs/GOOGLE_ADK_JS_SOURCE_REVIEW.md`.

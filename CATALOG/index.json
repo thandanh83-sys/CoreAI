@@ -1114,6 +1114,32 @@
         "compare-written-line-endings"
       ],
       "manifest_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/component.json"
+    },
+    {
+      "id": "workflow-graph-engine",
+      "type": "system",
+      "name": "Dependency Graph Workflow Engine",
+      "category": "agent_systems",
+      "keywords": [
+        "workflow graph",
+        "DAG scheduler",
+        "agent workflow",
+        "task orchestration",
+        "dependency graph",
+        "bounded concurrency",
+        "retry policy",
+        "workflow cancellation"
+      ],
+      "capabilities": [
+        "validate-workflow-dependency-graphs",
+        "schedule-dependent-workflow-nodes",
+        "run-independent-nodes-concurrently",
+        "evaluate-node-conditions",
+        "retry-failed-nodes",
+        "enforce-node-timeouts",
+        "cancel-workflow-execution"
+      ],
+      "manifest_path": "library/agent_systems/workflow_graph_engine/component.json"
     }
   ]
 }

@@ -82,3 +82,9 @@ The source's Godot event hub and wave-run cancellation pattern were generalized 
 
 - [LangExtract source review](docs/LANGEXTRACT_SOURCE_REVIEW.md): kiểm kê 117 tệp code/config, phân loại pipeline, provider, test, workflow và tooling tại commit `ec15331e72093e5ae7c9fa40c7b508ef2666b824`.
 - Các năng lực provider-independent được chuyển hóa thành Document Chunker, Source Span Aligner, Few-Shot Alignment Validator và Extraction Pass Merger. Không mirror toàn bộ LangExtract hoặc đưa model provider/API vào runtime CoreAI.
+
+
+## Google ADK TypeScript source extraction
+
+- [Google ADK JS source review](docs/GOOGLE_ADK_JS_SOURCE_REVIEW.md): focused review of the TypeScript ADK workflow graph, node scheduler, retry, cancellation and execution contracts.
+- The provider-independent workflow graph concepts were implemented as `WorkflowGraphEngine`: validated DAG dependencies, bounded concurrency, conditions, retries, timeouts and cancellation. This is a local deterministic executor, not an LLM planner or a full ADK port.
