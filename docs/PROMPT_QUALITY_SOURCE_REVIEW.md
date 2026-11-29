@@ -20,7 +20,7 @@ The source `main.py` constructs a Groq client and calls its chat-completions end
 
 These are source-project integrations, not CoreAI-native intelligence. CoreAI does not import or execute this source `main.py`. The adapted Prompt Linter package has no provider SDK, API key, HTTP client, database SDK, or network call.
 
-The source snapshot remains under `sources/Prompt/` for reference and provenance; it is not scanned as an executable component. Do not add the source `main.py` or its provider-dependent requirements to the active library.
+The source snapshot remains under `sources/prompt-quality-evaluation/` for reference and provenance; it is not scanned as an executable component. Do not add the source `main.py` or its provider-dependent requirements to the active library.
 
 ## Scope and known boundary
 
