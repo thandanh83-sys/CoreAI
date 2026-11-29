@@ -1,10 +1,10 @@
 # OpenMind
-### Một nền móng cho trí tuệ có cấu trúc.
+### Cùng khám phá và xây dựng AI.
 
 > Không phải mọi dòng mã đều là trí tuệ. Không phải mọi lời hứa đều là năng lực.  
 > OpenMind chọn con đường chậm hơn: hiểu rõ từng thành phần, đặt đúng ranh giới, kiểm chứng trước khi trao quyền.
 
-OpenMind là **kho nghiên cứu và thư viện thành phần AI độc lập**. Dự án thu thập ý tưởng, phân loại năng lực, chuyển hóa những phần phù hợp thành component có hợp đồng rõ ràng, rồi kiểm thử trước khi đưa vào registry hoạt động.
+OpenMind là **không gian nghiên cứu, học hỏi và phát triển trí tuệ nhân tạo**. Dự án thu thập ý tưởng, phân loại năng lực, chuyển hóa những phần phù hợp thành component có hợp đồng rõ ràng, rồi kiểm thử trước khi đưa vào registry hoạt động.
 
 OpenMind không tự nhận mình là một nền tảng AI đa tác tử hoàn chỉnh. Đây là nền móng đang được xây dựng: có những viên gạch đã dùng được, có bản vẽ đang chờ thi công, và có những vùng đất vẫn cần khảo sát.
 
