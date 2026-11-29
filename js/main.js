@@ -1,14 +1,11 @@
 /*
- * CoreAI landing page interactions:
- * accessible mobile navigation, current section and subtle reveal.
+ * CoreAI multi-page navigation and small presentation interactions.
  */
 const menuButton = document.getElementById("menu-toggle");
 const navigation = document.getElementById("site-nav");
 const yearElement = document.getElementById("current-year");
 
-if (yearElement) {
-  yearElement.textContent = String(new Date().getFullYear());
-}
+if (yearElement) yearElement.textContent = String(new Date().getFullYear());
 
 function setMenuOpen(open) {
   if (!menuButton || !navigation) return;
@@ -18,8 +15,7 @@ function setMenuOpen(open) {
 }
 
 menuButton?.addEventListener("click", () => {
-  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-  setMenuOpen(!isOpen);
+  setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
 });
 
 navigation?.querySelectorAll("a").forEach((link) => {
@@ -34,39 +30,18 @@ const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").mat
 const revealTargets = document.querySelectorAll(".reveal");
 
 if (!reduceMotion && "IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+  const observer = new IntersectionObserver((entries, activeObserver) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+      activeObserver.unobserve(entry.target);
     });
   }, { threshold: 0.12 });
-
-  revealTargets.forEach((element) => revealObserver.observe(element));
+  revealTargets.forEach((element) => observer.observe(element));
 } else {
   revealTargets.forEach((element) => element.classList.add("visible"));
 }
 
-const navLinks = [...(navigation?.querySelectorAll('a[href^="#"]') ?? [])];
-const observedSections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
-
-if ("IntersectionObserver" in window && observedSections.length) {
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach((link) => {
-        const active = link.getAttribute("href") === `#${entry.target.id}`;
-        if (active) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    });
-  }, { rootMargin: "-28% 0px -60% 0px" });
-
-  observedSections.forEach((section) => sectionObserver.observe(section));
-}
-
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 790) setMenuOpen(false);
+  if (window.innerWidth > 880) setMenuOpen(false);
 });
