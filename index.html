@@ -42,109 +42,120 @@
   <a class="skip-link" href="#main-content">Bỏ qua nội dung trình bày</a>
   <div class="ambient-wash" aria-hidden="true"></div>
   <div class="theme-light-spill" aria-hidden="true"></div>
-  <header class="topbar"><div class="wrap nav nav-minimal"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Bật chế độ tối">
+
+  <header class="topbar presentation-bar">
+    <div class="wrap presentation-nav">
+      <a class="presentation-mark" href="#intro" aria-label="CoreAI — đầu trang">C<span>.</span></a>
+      <nav class="slide-nav" aria-label="Các phần trình bày">
+        <a href="#intro" class="active" aria-current="location">Mở đầu</a>
+        <a href="#overview">Tổng quan</a>
+        <a href="#architecture">Kiến trúc</a>
+        <a href="#library">Mã nguồn</a>
+        <a href="#process">Phát triển</a>
+        <a href="#current">Hiện tại</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Bật chế độ tối">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.1A8.5 8.5 0 0 1 8.9 3.3 8.8 8.8 0 1 0 20.7 15.1Z"/></svg>
-        </button></div></header>
+        </button>
+    </div>
+  </header>
 
   <main id="main-content" class="presentation-shell">
-    <section class="hero home-hero" id="top">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy reveal">
-            <p class="eyebrow">GIỚI THIỆU DỰ ÁN</p>
-            <h1>CoreAI — trí tuệ có nền móng.<span>Vững từ <em>cấu trúc.</em></span></h1>
-            <p class="hero-description">CoreAI là dự án nghiên cứu và phát triển các thành phần AI độc lập. Mỗi phần được chọn lọc từ nguồn tham khảo, chuyển hóa theo kiến trúc riêng và kiểm chứng trước khi được xem là năng lực đã hoàn thiện.</p>
-            <div class="hero-actions">
-              <a class="button button-secondary" href="#repository">Xem cách tổ chức <span aria-hidden="true">↓</span></a>
-            </div>
-            <p class="hero-note"><span></span> Tập trung vào cấu trúc rõ ràng và bằng chứng có thể đối chiếu.</p>
-          </div>
-
-          <div class="hero-visual reveal" aria-label="Sơ đồ bốn lớp trách nhiệm của CoreAI">
-            <article class="architecture-card">
-              <div class="card-heading"><span class="card-micro">BẢN ĐỒ KIẾN TRÚC</span><span class="card-state">PHÂN LỚP</span></div>
-              <h2>Mỗi lớp, một trách nhiệm.</h2>
-              <ol class="system-layers">
-                <li><span class="system-number">01</span><span class="system-copy"><strong>Tiếp nhận</strong><small>Chuẩn hóa đầu vào và tài liệu</small></span><span class="system-tag">INPUT</span></li>
-                <li><span class="system-number">02</span><span class="system-copy"><strong>Tri thức</strong><small>Dữ liệu, quan hệ và ngữ cảnh</small></span><span class="system-tag">DATA</span></li>
-                <li><span class="system-number">03</span><span class="system-copy"><strong>Điều phối</strong><small>Kết nối các bước công việc</small></span><span class="system-tag">FLOW</span></li>
-                <li><span class="system-number">04</span><span class="system-copy"><strong>Kiểm định</strong><small>Hợp đồng, phạm vi và chất lượng</small></span><span class="system-tag">CHECK</span></li>
-              </ol>
-              <div class="card-foot"><span>RÕ TRÁCH NHIỆM</span><span>RÕ GIỚI HẠN</span></div>
-            </article>
-          </div>
+    <section class="slide slide-intro" id="intro" data-slide>
+      <div class="wrap slide-inner intro-slide-grid">
+        <div class="slide-copy reveal">
+          <p class="slide-index">COREAI <span> / 01</span></p>
+          <h1>Một không gian<br><em>nghiên cứu AI.</em></h1>
+          <p class="slide-lead">Tập hợp các thành phần, ý tưởng và công cụ được phát triển qua từng giai đoạn.</p>
+          <a class="slide-next" href="#overview">Bắt đầu <span aria-hidden="true">↓</span></a>
         </div>
-
-        <div class="hero-stats">
-          <div class="stat"><strong>56</strong><span>component đang bật<br>trong catalog</span></div>
-          <div class="stat"><strong>05</strong><span>agent manifest<br>đã khai báo</span></div>
-          <p class="stat-note">Số liệu từ catalog tại lần rà soát gần nhất. Component đang bật có cả module thử nghiệm, không đồng nghĩa tất cả đã sẵn sàng cho production.</p>
+        <div class="intro-art reveal" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-core">C<span>.</span></div>
+          <span class="art-label art-label-top">IDEAS</span>
+          <span class="art-label art-label-bottom">SYSTEMS</span>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="repository">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <p class="section-kicker"><span>01</span> TỔ CHỨC MÃ NGUỒN</p>
-          <h2>Phân biệt phần đang hoạt động và phần dùng để nghiên cứu.</h2>
-          <p>Repository được chia theo mục đích. Việc đặt mã trong một thư mục không tự động biến mã đó thành tính năng của CoreAI.</p>
+    <section class="slide slide-overview" id="overview" data-slide>
+      <div class="wrap slide-inner">
+        <p class="slide-index">02 <span>/ TỔNG QUAN</span></p>
+        <div class="slide-heading reveal">
+          <h2>CoreAI gồm những gì?</h2>
+          <p>Một dự án được hình thành từ nhiều phần nhỏ, cùng phát triển theo thời gian.</p>
         </div>
-        <div class="detail-grid">
-          <article class="detail-card reveal">
-            <span class="detail-label">RUNTIME</span>
-            <h3>library/</h3>
-            <p>Chứa component đã được chuyển hóa, có manifest và được registry phát hiện. Đây là vùng thư viện hoạt động của dự án.</p>
-          </article>
-          <article class="detail-card reveal">
-            <span class="detail-label">REFERENCE</span>
-            <h3>sources/</h3>
-            <p>Lưu mã nguồn tham khảo, snapshot và thông tin xuất xứ. Nội dung ở đây phục vụ nghiên cứu, không tự động được import hoặc thực thi.</p>
-          </article>
-          <article class="detail-card reveal">
-            <span class="detail-label">DOCUMENTATION</span>
-            <h3>CATALOG/ · schemas/ · docs/</h3>
-            <p>Ghi nhận danh mục thành phần, cấu trúc dữ liệu, hợp đồng, giới hạn và quyết định kỹ thuật để có thể đối chiếu.</p>
-          </article>
+        <div class="slide-cards three-cards">
+          <article class="slide-card reveal"><span>01</span><h3>Thành phần</h3><p>Các module và công cụ có thể kết hợp.</p></article>
+          <article class="slide-card reveal"><span>02</span><h3>Tài liệu</h3><p>Ghi chú, cấu trúc và nguồn tham khảo.</p></article>
+          <article class="slide-card reveal"><span>03</span><h3>Thử nghiệm</h3><p>Những hướng tiếp cận đang được tìm hiểu.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="principles">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <p class="section-kicker"><span>02</span> CÁCH PHÁT TRIỂN</p>
-          <h2>Học có chọn lọc. Chuyển hóa có trách nhiệm.</h2>
-          <p>CoreAI không hướng đến việc gom càng nhiều mã nguồn càng tốt. Mỗi quyết định cần có lý do và giới hạn rõ ràng.</p>
+    <section class="slide slide-architecture" id="architecture" data-slide>
+      <div class="wrap slide-inner">
+        <p class="slide-index">03 <span>/ KIẾN TRÚC</span></p>
+        <div class="slide-heading reveal">
+          <h2>Các phần kết nối với nhau.</h2>
+          <p>Có thể nhìn tổng thể qua một luồng xử lý đơn giản.</p>
         </div>
-        <div class="detail-grid">
-          <article class="detail-card reveal">
-            <span class="detail-label">01 / KHẢO CỨU</span>
-            <h3>Hiểu nguồn trước khi dùng</h3>
-            <p>Đọc cách triển khai, giấy phép, lịch sử và giới hạn của nguồn tham khảo.</p>
-          </article>
-          <article class="detail-card reveal">
-            <span class="detail-label">02 / CHUYỂN HÓA</span>
-            <h3>Thiết kế theo kiến trúc riêng</h3>
-            <p>Xác định đầu vào, đầu ra, dependency và phạm vi trách nhiệm của từng component.</p>
-          </article>
-          <article class="detail-card reveal">
-            <span class="detail-label">03 / KIỂM CHỨNG</span>
-            <h3>Chỉ tuyên bố điều có bằng chứng</h3>
-            <p>Đối chiếu implementation, contract, kiểm thử và kết quả CI trước khi nâng trạng thái.</p>
-          </article>
+        <div class="architecture-flow reveal">
+          <article><span>01</span><h3>Đầu vào</h3><p>Yêu cầu và dữ liệu</p></article>
+          <i aria-hidden="true">→</i>
+          <article><span>02</span><h3>Xử lý</h3><p>Phân tích và tổ chức</p></article>
+          <i aria-hidden="true">→</i>
+          <article><span>03</span><h3>Điều phối</h3><p>Kết nối thành phần</p></article>
+          <i aria-hidden="true">→</i>
+          <article><span>04</span><h3>Kết quả</h3><p>Đầu ra phù hợp</p></article>
+        </div>
+        <p class="slide-footnote">Sơ đồ khái quát, không đại diện cho một pipeline cố định.</p>
+      </div>
+    </section>
+
+    <section class="slide slide-library" id="library" data-slide>
+      <div class="wrap slide-inner">
+        <p class="slide-index">04 <span>/ MÃ NGUỒN</span></p>
+        <div class="slide-heading reveal">
+          <h2>Mỗi thư mục có một vai trò.</h2>
+          <p>Các phần được sắp xếp để tiện theo dõi và tiếp tục phát triển.</p>
+        </div>
+        <div class="folder-list reveal">
+          <div><span class="folder-symbol">▰</span><strong>library/</strong><p>Các thành phần của dự án</p></div>
+          <div><span class="folder-symbol">▱</span><strong>sources/</strong><p>Nguồn tham khảo</p></div>
+          <div><span class="folder-symbol">▤</span><strong>CATALOG/</strong><p>Danh mục và thông tin</p></div>
+          <div><span class="folder-symbol">▧</span><strong>docs/</strong><p>Tài liệu dự án</p></div>
         </div>
       </div>
     </section>
 
-    <section class="closing-section">
-      <div class="wrap">
-        <div class="closing-panel reveal">
-          <p class="eyebrow">TỔNG KẾT</p>
-          <h2>Đi xa bằng nền móng vững, không bằng những lời hứa lớn.</h2>
-          <p>CoreAI được phát triển từng bước, với cấu trúc có thể giải thích, giới hạn có thể nhận diện và kết quả có thể kiểm tra.</p>
+    <section class="slide slide-process" id="process" data-slide>
+      <div class="wrap slide-inner">
+        <p class="slide-index">05 <span>/ PHÁT TRIỂN</span></p>
+        <div class="slide-heading reveal">
+          <h2>Từng bước hoàn thiện.</h2>
+          <p>Quá trình phát triển xoay quanh ba hoạt động chính.</p>
         </div>
+        <div class="process-steps reveal">
+          <div><span>01</span><h3>Tìm hiểu</h3><p>Đọc và chọn lọc ý tưởng.</p></div>
+          <div><span>02</span><h3>Xây dựng</h3><p>Điều chỉnh cho phù hợp.</p></div>
+          <div><span>03</span><h3>Kiểm tra</h3><p>Thử nghiệm và cập nhật.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide-current" id="current" data-slide>
+      <div class="wrap slide-inner current-inner">
+        <p class="slide-index">06 <span>/ HIỆN TẠI</span></p>
+        <div class="current-panel reveal">
+          <p class="eyebrow">COREAI</p>
+          <h2>Vẫn đang được xây dựng.</h2>
+          <p>Các thành phần và tài liệu sẽ tiếp tục được bổ sung, điều chỉnh qua từng phiên bản.</p>
+          <a class="button button-secondary" href="https://github.com/thandanh83-sys/CoreAI" target="_blank" rel="noopener noreferrer">Xem repository <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="presentation-end">COREAI <span>·</span> 2026</p>
       </div>
     </section>
   </main>
