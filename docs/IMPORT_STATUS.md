@@ -33,15 +33,18 @@
 
 ## Dungeon — 22 tệp snapshot
 
+- Source commit đã rà soát: `1beb94974b45d628707259a0e5c1901765f3d729`; recursive tree có 800 entries, gồm 39 GDScript và 126 text/code/documentation/scene candidates.
 - Nhóm pet: coordinator, behavior agent, interaction agent, needs, runtime, state, time, home, test và config.
 - Core nền: content registry, save system, game manager, campaign manager.
 - Behavior tham khảo: enemy, village NPC và portal.
 - Công cụ hợp đồng: `tools/dungeon_content_contract.py`.
-- Các tệp gốc vẫn là snapshot; phần tái sử dụng được viết lại thành module JavaScript trong `library/`.
+- Second-pass review không tìm thấy một agent/system tổng quát mới chưa được đại diện trong library. Các phần tái sử dụng đã được chuyển hóa; Godot UI/runtime, game-specific behavior và binary assets vẫn ở source/reference.
+- Đã sửa `NeedsDrivenUtilityAgent.applyInteraction`: action hợp lệ vẫn được xác nhận khi metric đã chạm giới hạn; thêm regression test cho trường hợp `changed=[]`.
+- Chi tiết: `docs/DUNGEON_SOURCE_REVIEW.md`.
 
 ## Phạm vi và giới hạn
 
-- Tổng 105 source snapshot files là con số đã kiểm tra trong cây CoreAI, không phải tổng số file của các upstream repository.
+- Tổng 106 source snapshot files là con số đã kiểm tra trong cây CoreAI, không phải tổng số file của các upstream repository.
 - van_hien có 299 Git blobs ở source commit nêu trên; chỉ 43 tệp chọn lọc được lưu trong CoreAI.
 - GitHub repository metadata được kiểm tra không trả về trường license cho các nguồn; quyền tái sử dụng/phân phối vẫn cần xác minh. Không suy đoán license.
 - Rà soát subsystem không đồng nghĩa với line-by-line audit mọi file, secret scan toàn diện, hay kiểm thử đầy đủ upstream applications.
