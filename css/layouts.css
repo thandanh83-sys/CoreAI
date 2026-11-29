@@ -902,3 +902,84 @@ html[data-theme="dark"] .status-metrics strong { color: var(--accent); }
   .current-columns { grid-template-columns: 1fr; }
   .process-footer { gap: 7px; }
 }
+
+
+/* Intro file map beside the CoreAI mark. */
+.intro-side-layout {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-height: 0;
+}
+.intro-side-logo {
+  width: 92px;
+  height: 92px;
+  border-radius: 28px;
+  font-size: 2.8rem;
+}
+.intro-file-card {
+  min-width: 0;
+  padding: 21px 22px 17px;
+  border: 1px solid rgba(48,91,127,.24);
+  border-radius: 20px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 18px 42px rgba(35,75,111,.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.intro-file-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--subtle);
+  font: 700 .64rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .08em;
+}
+.intro-file-state { color: var(--accent-deep); }
+.intro-file-card h2 {
+  margin: 15px 0 10px;
+  color: var(--text-strong);
+  font-size: 1.2rem;
+}
+.intro-file-table { display: grid; }
+.intro-file-row {
+  display: grid;
+  grid-template-columns: minmax(130px,.92fr) minmax(0,1.08fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .77rem;
+  line-height: 1.4;
+}
+.intro-file-row code {
+  color: var(--accent-deep);
+  font: 650 .72rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.intro-file-header {
+  padding-top: 0;
+  color: var(--subtle);
+  font-size: .62rem;
+  font-weight: 750;
+  letter-spacing: .07em;
+}
+.intro-file-foot { margin: 12px 0 0; color: var(--subtle); font-size: .7rem; line-height: 1.5; }
+html[data-theme="dark"] .intro-file-card { border-color: rgba(162,198,228,.24); background: rgba(12,28,44,.9); }
+html[data-theme="dark"] .intro-file-card h2 { color: #eff7ff; }
+html[data-theme="dark"] .intro-file-row { color: #c0d2e2; border-color: rgba(162,198,228,.18); }
+html[data-theme="dark"] .intro-file-row code, html[data-theme="dark"] .intro-file-state { color: #b4d8f4; }
+@media (max-width: 820px) {
+  .intro-side-layout { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
+  .intro-file-card { width: 100%; }
+}
+@media (max-width: 600px) {
+  .intro-side-layout { gap: 12px; }
+  .intro-side-logo { width: 70px; height: 70px; border-radius: 22px; font-size: 2.2rem; }
+  .intro-file-card { padding: 17px 15px 14px; }
+  .intro-file-row { grid-template-columns: minmax(105px,.9fr) minmax(0,1.1fr); gap: 8px; font-size: .7rem; }
+  .intro-file-row code { font-size: .66rem; }
+}
