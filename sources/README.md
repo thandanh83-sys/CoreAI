@@ -59,16 +59,22 @@ Hai chỉ mục ghi đường dẫn upstream, commit/tree SHA, blob SHA và kíc
 Xem [Import Status](../docs/IMPORT_STATUS.md), [Third-party Notices](../docs/THIRD_PARTY_NOTICES.md) và các source-review reports trong `docs/`.
 
 
-## Google Search, OSINT and Google Research — metadata references
+## Google Search, OSINT and Google Research — complete tree indexes
 
-Five additional upstream sources were inspected on 2026-11-29. Their provenance and pinned commits are recorded in [GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json](research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json), with decisions in [Google OSINT Source Review](../docs/GOOGLE_OSINT_SOURCE_REVIEW.md).
+Five upstream repositories were inspected at pinned commits. Full recursive tree metadata is indexed: 27,074 entries (23,635 blobs, 3,439 directories; 1,343,742,606 blob bytes). The inventories contain paths and Git object metadata, not copied source payloads.
 
-| Upstream | CoreAI handling |
-|---|---|
-| [Awesome-Google-Dorks](https://github.com/Tobee1406/Awesome-Google-Dorks) | AGPL-3.0; metadata reference only, no query payloads copied |
-| [SecOps-Google-Dork-Collection](https://github.com/frknaykc/SecOps-Google-Dork-Collection) | 0BSD; metadata reference only, query count discrepancy noted |
-| [Google-OSINT](https://github.com/Nervi0z/Google-OSINT) | MIT; conceptual reference only, no person-targeting workflow |
-| [google-research](https://github.com/google-research/google-research) | Apache-2.0 source / CC BY 4.0 datasets per README; ~1.16 GiB upstream, project-by-project review required |
-| [safaribooks](https://github.com/lorenzodifuccia/safaribooks) | Not imported: no LICENSE found; unmaintained book-download utility with SSO-cookie workflow |
+- [Source metadata and license index](research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json)
+- [Tree index manifest](research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_TREE_INDEX.json)
+- [Small repositories: complete tree index](research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json)
+- [Google Research tree index part 01](research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_01.json) through `PART_08.json`
+- [Detailed source review](../docs/GOOGLE_OSINT_SOURCE_REVIEW.md)
 
-These are metadata records, not full mirrors, submodules or active runtime components. Google dork/OSINT material is restricted to authorized, privacy-respecting defensive research.
+| Upstream | Tree inventory | License / handling |
+|---|---:|---|
+| [Awesome-Google-Dorks](https://github.com/Tobee1406/Awesome-Google-Dorks) | 2 entries | AGPL-3.0; no query payloads copied |
+| [SecOps-Google-Dork-Collection](https://github.com/frknaykc/SecOps-Google-Dork-Collection) | 67 entries | 0BSD; no bulk dork CSVs copied |
+| [Google-OSINT](https://github.com/Nervi0z/Google-OSINT) | 16 entries | MIT; no person-targeting workflow copied |
+| [google-research](https://github.com/google-research/google-research) | 26,982 entries | Apache-2.0 source / CC BY 4.0 datasets per README; metadata only, project-by-project review required |
+| [safaribooks](https://github.com/lorenzodifuccia/safaribooks) | 7 entries | WTFPL-2.0 applies to repository code; downloader not imported and publisher book rights are separate |
+
+No upstream file payloads, dependencies, query automation, person lookup or book downloader were added to CoreAI runtime. Dork/OSINT research remains limited to authorized, privacy-respecting defensive work.
