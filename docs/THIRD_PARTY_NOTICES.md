@@ -25,6 +25,6 @@ CoreAI's `WorkflowGraphEngine` is a newly written provider-independent DAG execu
 - Repository: https://github.com/google/langextract
 - Archived commit: `ec15331e72093e5ae7c9fa40c7b508ef2666b824`
 - License: Apache License 2.0
-- The original `LICENSE`, copyright headers and source files are preserved under `sources/vendor/google-langextract/`.
+- The original `LICENSE`, copyright headers and source files are preserved under `sources/document-extraction-grounding/`.
 - The archive contains 151 text files. Six binary images are indexed but not mirrored; see `BINARY_ASSETS_NOT_INCLUDED.json`.
 - The archived source is reference-only and is not loaded or executed by CoreAI. Any later adapted files must retain required attribution and clearly mark modifications.
