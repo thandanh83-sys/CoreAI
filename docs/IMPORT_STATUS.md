@@ -18,6 +18,7 @@
 - Đã đọc theo cụm subsystem: AI facade/master/core, NLP/input/parser, entity extraction, search, memory, dialogue, literary/contemplative engines, validator, đủ 11 specialist agent modules, DataHub, VDBus, IndexedDB dictionary, PWA/offline và data workflows.
 - Snapshot gồm các AI/NLP/agent/source support files ban đầu và thêm `js/search.js`, `js/network/bus.js`, `js/network/dictionary-db.js`, `js/network/index.js`, `js/offline.js`, `sw.js`, `tools/validate_data.py`, `tools/normalize_all.py`, `.github/workflows/validate-data.yml`. `js/audit.js` cũng được bổ sung vào snapshot để giữ nguyên bộ chẩn đoán nguồn; file này không được nạp vào runtime.
 - Các phần đã chuyển hóa được ghi ở `docs/VAN_HIEN_SOURCE_REVIEW.md` và catalog.
+- Rà soát vòng hai: thêm `DiagnosticRunner` từ pattern kiểm tra độc lập trong `js/audit.js`; mở rộng `EvidenceToneValidator` với trích dẫn Markdown-bold và gợi ý sửa lỗi. IndexedDB, PWA/offline và các script ghi/làm giàu corpus tiếp tục source-only vì phụ thuộc browser, tác dụng phụ hoặc heuristic domain-specific.
 
 ## Prompt — 6 tệp snapshot
 
