@@ -1,77 +1,80 @@
-/*
- * CoreAI presentation interactions: theme control, slide navigation and reveals.
- */
+/* CoreAI presentation: theme, reliable opening position and slide navigation. */
 document.documentElement.classList.add("js-enabled");
+
+/* Ignore a previous browser scroll position and stale section hash on reload. */
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch {}
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+const root = document.documentElement;
+const oldScrollBehavior = root.style.scrollBehavior;
+root.style.scrollBehavior = "auto";
+window.scrollTo(0, 0);
+requestAnimationFrame(() => { root.style.scrollBehavior = oldScrollBehavior; });
 
 const themeToggle = document.getElementById("theme-toggle");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const themeMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 let userSelectedTheme = false;
-
 try {
-  const savedTheme = localStorage.getItem("coreai-theme");
-  userSelectedTheme = savedTheme === "light" || savedTheme === "dark";
-} catch {
-  userSelectedTheme = false;
-}
+  const saved = localStorage.getItem("coreai-theme");
+  userSelectedTheme = saved === "light" || saved === "dark";
+} catch {}
 
 function applyTheme(theme, persist = false) {
-  const nextTheme = theme === "dark" ? "dark" : "light";
-  document.documentElement.dataset.theme = nextTheme;
-  const darkEnabled = nextTheme === "dark";
-  if (persist && darkEnabled && !reduceMotion && document.body) {
+  const dark = theme === "dark";
+  root.dataset.theme = dark ? "dark" : "light";
+  if (persist && dark && !reduceMotion && document.body) {
     document.body.classList.remove("theme-illuminating");
     void document.body.offsetWidth;
     document.body.classList.add("theme-illuminating");
     window.setTimeout(() => document.body?.classList.remove("theme-illuminating"), 1000);
   }
-  themeToggle?.setAttribute("aria-pressed", String(darkEnabled));
-  themeToggle?.setAttribute("aria-label", darkEnabled ? "Bật chế độ sáng" : "Bật chế độ tối");
-  themeToggle?.setAttribute("title", darkEnabled ? "Bật chế độ sáng" : "Bật chế độ tối");
-  themeColorMeta?.setAttribute("content", darkEnabled ? "#071421" : "#dcecf8");
+  themeToggle?.setAttribute("aria-pressed", String(dark));
+  themeToggle?.setAttribute("aria-label", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
+  themeToggle?.setAttribute("title", dark ? "Bật chế độ sáng" : "Bật chế độ tối");
+  themeColorMeta?.setAttribute("content", dark ? "#071421" : "#dcebf7");
   if (persist) {
     userSelectedTheme = true;
-    try { localStorage.setItem("coreai-theme", nextTheme); } catch {}
+    try { localStorage.setItem("coreai-theme", dark ? "dark" : "light"); } catch {}
   }
 }
-applyTheme(document.documentElement.dataset.theme || "light");
-themeToggle?.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true));
-
+applyTheme(root.dataset.theme || "light");
+themeToggle?.addEventListener("click", () => applyTheme(root.dataset.theme !== "dark", true));
 if (themeMedia?.addEventListener) {
   themeMedia.addEventListener("change", event => {
     if (!userSelectedTheme) applyTheme(event.matches ? "dark" : "light");
   });
 }
 
-const navLinks = [...document.querySelectorAll(".slide-nav a")];
+const links = [...document.querySelectorAll(".slide-nav a")];
 const slides = [...document.querySelectorAll("[data-slide]")];
+function activate(id) {
+  links.forEach(link => {
+    const active = link.getAttribute("href") === "#" + id;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+activate("intro");
+slides[0]?.querySelectorAll(".reveal").forEach(node => node.classList.add("visible"));
+
 if ("IntersectionObserver" in window) {
   const slideObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const id = entry.target.id;
-      navLinks.forEach(link => {
-        const active = link.getAttribute("href") === "#" + id;
-        link.classList.toggle("active", active);
-        if (active) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    });
-  }, { rootMargin: "-28% 0px -58% 0px", threshold: 0 });
+    const candidates = entries.filter(entry => entry.isIntersecting);
+    candidates.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    if (candidates[0]) activate(candidates[0].target.id);
+  }, { rootMargin: "-84px 0px -58% 0px", threshold: [0, .1, .25, .5] });
   slides.forEach(slide => slideObserver.observe(slide));
-}
 
-const revealElements = [...document.querySelectorAll(".reveal")];
-if (reduceMotion || !("IntersectionObserver" in window)) {
-  revealElements.forEach(element => element.classList.add("visible"));
-} else {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("visible");
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.12 });
-  revealElements.forEach(element => revealObserver.observe(element));
+  }, { threshold: .08, rootMargin: "0px 0px -5% 0px" });
+  document.querySelectorAll(".reveal:not(.visible)").forEach(node => revealObserver.observe(node));
+} else {
+  document.querySelectorAll(".reveal").forEach(node => node.classList.add("visible"));
 }
