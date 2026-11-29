@@ -21,6 +21,7 @@ Không cần sửa danh sách import/agent trung tâm để thêm component. Age
 - `knowledge_systems/local_text_search/`: exact field weighting, inverted index and TF-IDF; no embeddings.
 - `knowledge_systems/knowledge_graph/`: local entity/relation graph and bounded traversal.
 - `memory_systems/conversation_context_memory/`: ephemeral entity/intent context; no raw query/answer persistence.
+- `memory_systems/experience_archive/`: bounded, scope-filtered execution metadata, step traces and evaluation labels; rejects raw input/output content and free-form errors.
 - `core_systems/request_response_bus/`: transport-injected event and correlation-ID request/response layer, complementary to Event Bus.
 - `core_systems/diagnostic_runner/`: caller-injected sequential health checks with structured reports, cancellation and critical-check handling.
 - `output_processing/response_normalizer/`: plain result envelope normalization without DOM.
@@ -38,7 +39,7 @@ Không cần sửa danh sách import/agent trung tâm để thêm component. Age
 
 - Prompt Linter Core and Agent Contract Builder.
 - Utility Decision Engine, Metric State Assessment Engine and Needs-Driven Utility Agent.
-- Local Agent Runtime, Versioned State Store, JSON Content Registry and Cached JSON Data Hub.
+- Local Agent Runtime, Versioned State Store, Bounded Task Memory, Experience Archive, JSON Content Registry and Cached JSON Data Hub.
 - Lifecycle State Machine, Condition Engine, Objective Evaluator, Spatial Grid Memory and Dialogue Rule Engine.
 - Event Bus, Game Content Validator, Game Content QA Agent, Game Content Role Catalog and Sequence Scheduler.
 
