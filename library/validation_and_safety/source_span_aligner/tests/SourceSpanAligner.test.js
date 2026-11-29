@@ -6,7 +6,7 @@ test("returns exact half-open offsets for literal evidence", () => {
   const source = "A quiet river crosses the old town.";
   const result = new SourceSpanAligner().align("river crosses", source);
   assert.equal(result.status, "MATCH_EXACT");
-  assert.deepEqual(result.charInterval, {start: 8, end: 22});
+  assert.deepEqual(result.charInterval, {start: 8, end: 21});
   assert.equal(source.slice(result.charInterval.start, result.charInterval.end), "river crosses");
 });
 
