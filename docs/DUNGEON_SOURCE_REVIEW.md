@@ -48,7 +48,7 @@ The relevant Dungeon AI foundation is explicitly documented as local Utility AI 
 
 ## Kept as source-only or excluded from the AI library
 
-- `sources/Dungeon/` keeps selected exact original scripts, data, tests and architecture notes for traceability.
+- `sources/simulation-agent-behavior/` keeps selected exact original scripts, data, tests and architecture notes for traceability.
 - Enemy/player combat behaviors, projectiles and combat state/status-effect code remain game-specific and are not adapted as general-purpose AI modules.
 - Godot UI, scenes, rendering, input, audio, animation, dungeon grid, asset workbench and asset extraction tools remain outside the AI library.
 - Game-specific lore, campaign, map and entity JSON remain source context; they are not silently promoted into CoreAI's general knowledge base.
@@ -71,7 +71,7 @@ The relevant Dungeon AI foundation is explicitly documented as local Utility AI 
 
 ## Runtime boundary
 
-CoreAI's dynamic component registry currently executes reviewed JavaScript/ESM entrypoints. The source GDScript and Python files under `sources/Dungeon/` remain reference snapshots. Adapted JavaScript components have their own `component.json` manifests and tests; the original Godot project is never loaded or executed by CoreAI.
+CoreAI's dynamic component registry currently executes reviewed JavaScript/ESM entrypoints. The source GDScript and Python files under `sources/simulation-agent-behavior/` remain reference snapshots. Adapted JavaScript components have their own `component.json` manifests and tests; the original Godot project is never loaded or executed by CoreAI.
 
 ## Verification status
 
