@@ -63,6 +63,10 @@ python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 - [Dungeon — source review](docs/DUNGEON_SOURCE_REVIEW.md): state/utility systems, local runtime và dialogue rules.
 - [Import status](docs/IMPORT_STATUS.md): số lượng source snapshots và phạm vi còn thiếu.
 
+## van_hien second-pass extraction
+
+The second review extracted a provider-independent Diagnostic Runner from the source audit pattern and strengthened Evidence Tone Validator with Markdown quote extraction and actionable failure suggestions. Browser IndexedDB, PWA/offline cache management, and corpus-writing/enrichment scripts remain source-only because they are browser-bound, application-specific, or heuristic data mutations.
+
 ## Plants-vs.-Zombies source extraction
 
 The source AI Content Studio was split into provider-independent pieces: Cached JSON Data Hub, Game Content Validator, Game Content QA Agent, Bounded Task Memory and a metadata-only catalog of its 12 specialist roles. Those roles are not autonomous agents. The original OpenAI-compatible provider adapter and model-based generation/review remain excluded from active CoreAI.
