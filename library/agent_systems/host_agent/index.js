@@ -1,4 +1,5 @@
 import {randomUUID} from "node:crypto";
+import {Buffer} from "node:buffer";
 import {TaskPlaybookPlanner} from "../task_playbook_planner/index.js";
 import {WorkflowGraphEngine} from "../workflow_graph_engine/index.js";
 
@@ -30,6 +31,25 @@ function normalizeHandlers(capabilityHandlers) {
   return handlers;
 }
 
+async function appendAuditEvents(auditLogger, {principal, scopeId, steps, decision, reasonCode, selectedCapability} = {}) {
+  if (!auditLogger) return true;
+  const selected = selectedCapability
+    ? steps.filter(step => step.capability === selectedCapability).slice(0, 1)
+    : steps;
+  for (const step of selected) {
+    await auditLogger.record({
+      scopeId,
+      actorId: principal.id,
+      eventType: "host-agent-preflight",
+      actionId: step.id,
+      capability: step.capability,
+      decision,
+      reasonCode
+    });
+  }
+  return true;
+}
+
 function normalizePolicies(capabilityPolicies) {
   const entries = capabilityPolicies instanceof Map
     ? [...capabilityPolicies.entries()]
@@ -59,8 +79,9 @@ function normalizePolicies(capabilityPolicies) {
  *
  * This class composes existing planning and DAG execution components. It does
  * not invent workflows, authenticate principals, discover tools, call model
- * providers or launch remote agents. When an ExperienceArchive is injected,
- * it records only bounded execution metadata and evaluator results.
+ * providers or launch remote agents. Optional ScopeRouter,
+ * SafetyInvariantChecker and AuditLogger hooks can enforce a further local
+ * governance preflight; ExperienceArchive records bounded run metadata only.
  *
  * The host must inject trusted capability handlers, explicit read/write
  * policies and an authorization decision function. Write capabilities and
@@ -75,6 +96,9 @@ export class HostAgent {
     authorizeCapability,
     verifyApproval,
     experienceArchive = null,
+    scopeRouter = null,
+    safetyInvariantChecker = null,
+    auditLogger = null,
     maxConcurrency = 4,
     timeoutMs = 0
   } = {}) {
@@ -86,6 +110,15 @@ export class HostAgent {
     }
     if (experienceArchive !== null && typeof experienceArchive.record !== "function") {
       throw new TypeError("experienceArchive must implement record() when provided");
+    }
+    if (scopeRouter !== null && typeof scopeRouter.route !== "function") {
+      throw new TypeError("scopeRouter must implement route() when provided");
+    }
+    if (safetyInvariantChecker !== null && typeof safetyInvariantChecker.check !== "function") {
+      throw new TypeError("safetyInvariantChecker must implement check() when provided");
+    }
+    if (auditLogger !== null && typeof auditLogger.record !== "function") {
+      throw new TypeError("auditLogger must implement record() when provided");
     }
     if (!Number.isInteger(maxConcurrency) || maxConcurrency < 1) {
       throw new RangeError("maxConcurrency must be a positive integer");
@@ -100,6 +133,9 @@ export class HostAgent {
     this.authorizeCapability = authorizeCapability;
     this.verifyApproval = verifyApproval ?? null;
     this.experienceArchive = experienceArchive;
+    this.scopeRouter = scopeRouter;
+    this.safetyInvariantChecker = safetyInvariantChecker;
+    this.auditLogger = auditLogger;
     this.maxConcurrency = maxConcurrency;
     this.timeoutMs = timeoutMs;
   }
@@ -136,6 +172,42 @@ export class HostAgent {
     if (!planned.ok) return planned;
 
     const steps = planned.plan.nodes;
+    const scopeId = principal.scopeId ?? principal.id;
+    const requestedCapabilities = [...new Set(steps.map(step => step.capability))];
+
+    if (this.scopeRouter) {
+      let route;
+      try {
+        route = this.scopeRouter.route({
+          principal,
+          scopeId,
+          intent: goal.intent,
+          capabilities: requestedCapabilities
+        });
+      } catch {
+        route = {allowed: false, code: "SCOPE_ROUTER_FAILED"};
+      }
+      if (!route || route.allowed !== true) {
+        try {
+          await appendAuditEvents(this.auditLogger, {
+            principal, scopeId, steps, decision: "denied",
+            reasonCode: "scope-policy-denied",
+            selectedCapability: route?.deniedCapability
+          });
+        } catch {
+          // A denial remains a denial even when its audit append fails.
+        }
+        return {
+          ok: false,
+          status: "denied",
+          code: route?.code || "SCOPE_POLICY_DENIED",
+          deniedCapability: route?.deniedCapability,
+          plan: planned.plan,
+          playbook: planned.playbook
+        };
+      }
+    }
+
     const missingCapabilities = [...new Set(
       steps
         .filter(step => !this.capabilityHandlers.has(step.capability))
@@ -248,6 +320,61 @@ export class HostAgent {
       }
     }
 
+    if (this.safetyInvariantChecker) {
+      let invariantResult;
+      try {
+        const payloadBytes = Buffer.byteLength(JSON.stringify(input ?? null), "utf8");
+        invariantResult = this.safetyInvariantChecker.check({
+          capabilities: requestedCapabilities,
+          actions: steps.map(step => ({
+            id: step.id,
+            capability: step.capability,
+            effect: this.capabilityPolicies.get(step.capability).effect
+          })),
+          payloadBytes,
+          approvalVerified: approvalSteps.length === 0 || approvalSteps.length > 0
+        });
+      } catch {
+        invariantResult = {allowed: false, code: "SAFETY_INVARIANT_CHECK_FAILED"};
+      }
+      if (!invariantResult || invariantResult.allowed !== true) {
+        try {
+          await appendAuditEvents(this.auditLogger, {
+            principal, scopeId, steps, decision: "denied",
+            reasonCode: "safety-preflight-denied",
+            selectedCapability: invariantResult?.capability
+          });
+        } catch {
+          // Do not replace the primary safety denial with audit failure details.
+        }
+        return {
+          ok: false,
+          status: "denied",
+          code: invariantResult?.code || "SAFETY_INVARIANT_DENIED",
+          deniedCapability: invariantResult?.capability,
+          plan: planned.plan,
+          playbook: planned.playbook
+        };
+      }
+    }
+
+    if (this.auditLogger) {
+      try {
+        await appendAuditEvents(this.auditLogger, {
+          principal, scopeId, steps, decision: "allowed",
+          reasonCode: "preflight-passed"
+        });
+      } catch {
+        return {
+          ok: false,
+          status: "denied",
+          code: "AUDIT_LOG_UNAVAILABLE",
+          plan: planned.plan,
+          playbook: planned.playbook
+        };
+      }
+    }
+
     const nodes = steps.map(step => ({
       id: step.id,
       dependsOn: [...step.dependsOn],
@@ -292,7 +419,6 @@ export class HostAgent {
     if (this.experienceArchive) {
       try {
         const stepById = new Map(steps.map(step => [step.id, step]));
-        const scopeId = principal.scopeId ?? principal.id;
         await this.experienceArchive.record({
           runId,
           taskId,
