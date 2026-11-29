@@ -123,3 +123,13 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 - The remote GitHub tree and commit history were checked. The remote main branch has committed files only; it cannot expose files that exist only in a local working tree and have not been pushed.
 - The current remote CI status is verified, but this pass does not claim a line-by-line manual review of every tracked file. Existing source reports are subsystem reviews; unreviewed upstream code stays archived and inactive.
+
+
+### Final verification after the source move
+
+- Final commit: `d38c0060986788ac168145caf7d2fbc55d81661d`.
+- Moved 154 archived blobs from `sources/vendor/google-langextract/` to `sources/document-extraction-grounding/`; the old directory has zero remaining tree entries.
+- Compared all 151 upstream text-file entries in `ARCHIVE_MANIFEST.json` against the final Git tree: **151/151 SHA matches; 0 mismatches**. The other three files are CoreAI archive metadata.
+- The recursive tree still contains 481 tracked files; the move changed paths, not file count.
+- Final CI run [46222880402](https://github.com/thandanh83-sys/CoreAI/actions/runs/46222880402) completed successfully. JavaScript tests, Python tests and generated catalog verification all passed.
+- The remote `main` branch is committed and CI-verified. Files that exist only in a local, unpushed working tree remain outside GitHub's visibility and cannot be confirmed from this remote audit.
