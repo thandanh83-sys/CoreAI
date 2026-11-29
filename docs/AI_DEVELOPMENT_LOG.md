@@ -518,3 +518,26 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 
 - This is a documentation-only review based on the committed repository files and the supplied proposal.
 - No runtime tests were run by this log update. CI for the resulting documentation commit must be checked separately; this entry does not claim a passing workflow.
+
+## 2026-11-29 — Host Agent local supervision foundation
+
+### Implemented
+
+- Added `library/agent_systems/host_agent/` as an experimental provider-independent system component.
+- Composed the existing `TaskPlaybookPlanner` and `WorkflowGraphEngine`; the new component does not duplicate DAG validation or scheduling.
+- Added exact capability-to-handler matching through a host-injected map. Missing handlers reject the plan before execution.
+- Required a host-injected authorization callback and completed authorization checks for every step before any handler can run. Authorization errors fail closed.
+- Approval-required steps remain blocked unless a separately trusted approval verifier returns exactly `true`; caller-supplied approval flags are not accepted.
+- Added tests for reviewed-plan selection, successful dependency execution, missing handlers, all-step authorization preflight, authorization errors, approval gating and trusted-principal requirements.
+- Updated generated component discovery/search catalogs, the agent-systems category and platform implementation documentation.
+
+### Runtime boundary
+
+- The Host Agent is a local composition/supervision layer, not an API Gateway, authentication provider, model-backed planner, durable workflow service or remote-agent launcher.
+- Capability handlers, trusted principal metadata, authorization and approval decisions are injected by the host. No provider credentials or external write tools are bundled.
+- The component is marked `EXPERIMENTAL`; no new agent manifest was added.
+
+### Validation boundary
+
+- Source files and Node.js test cases were committed. The GitHub Actions workflow triggered by the `main` pushes must be checked separately.
+- No local test execution is claimed in this log entry.
