@@ -14,8 +14,8 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
 | Git-tracked files | 546 | Toàn bộ blob trong cây `main` sau khi đồng bộ source indexes và thêm ModelProviderRouter |
-| Component manifests | 47 | Manifest tìm thấy dưới `library/` |
-| Enabled components | 47 | Thành phần được bật trong catalog phát hiện |
+| Component manifests | 48 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
+| Enabled components | 48 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
@@ -137,3 +137,7 @@ CoreAI hướng tới một hệ thống AI dùng chung cho iOS, Android, Web, C
 CoreAI chưa có API Gateway đa nền tảng, cross-device session service, mobile adapters, concrete provider adapters/model runtime, shared distributed store, vector database, multimodal pipeline hoặc approval service. `RequestResponseBus` có BroadcastChannel transport mẫu, không phải giao thức đồng bộ qua Internet. `ModelProviderRouter` chỉ chọn adapter đã được caller đăng ký, không cung cấp API client hoặc credentials. `WorkflowGraphEngine` thực thi DAG do caller cung cấp; `TaskPlaybookPlanner` chỉ chọn kế hoạch từ playbook đã duyệt, không tự phân rã tác vụ tùy ý và không chạy task. `VersionedStateStore` là local file persistence, không phải shared database.
 
 Không tạo manifest rỗng để đánh dấu agent tương lai là active. Chỉ nâng trạng thái roadmap khi có implementation, contract, test và CI.
+
+## 12. Expanded capability taxonomy
+
+The repository tracks 200 additional capability areas in `CATALOG/expanded-capabilities.json`, numbered 9–208 across seven groups. The records are reference-only and map partial foundations or implementation gaps; they do not register additional runtime components. See [Expanded Capability Catalog](EXPANDED_CAPABILITY_CATALOG.md).
