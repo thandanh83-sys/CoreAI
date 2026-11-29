@@ -17,13 +17,17 @@ Kho thành phần AI được tổ chức theo **chức năng kỹ thuật**, kh
 | Input | Text Preprocessor | Chuẩn hóa văn bản tiếng Việt, viết tắt, stopwords và từ vựng cấu hình |
 | Input | Intent Classifier | Nhận diện intent theo luật có thể cấu hình; không phải ML |
 | Input | Entity Extractor | Dò tên/alias trong tập dữ liệu caller cung cấp |
+| Input | Document Chunker | Chia văn bản theo ranh giới câu, giữ offset nguồn và cửa sổ ngữ cảnh trước |
 | Knowledge | Local Text Search | Exact-field ranking, inverted index, TF-IDF; không phải vector search |
 | Knowledge | Knowledge Graph | Quan hệ thực thể và tìm đường đi có giới hạn |
 | Memory | Conversation Context Memory | Nhớ ID thực thể/intent tạm thời, có giới hạn; không lưu raw conversation |
 | Core | Request Response Bus | Giao tiếp event và request/response qua transport được inject |
 | Core | Diagnostic Runner | Chạy health checks do caller cung cấp, trả báo cáo có cấu trúc và hỗ trợ hủy |
 | Output | Response Normalizer | Chuẩn hóa cấu trúc kết quả, không phụ thuộc DOM |
+| Output | Extraction Pass Merger | Hợp nhất nhiều lượt trích xuất, lượt trước ưu tiên khi span chồng lấn |
 | Validation | Evidence Tone Validator | Kiểm tra trích dẫn nguyên văn và quy tắc tone cấu hình |
+| Validation | Source Span Aligner | Căn chỉnh đoạn trích với văn bản nguồn và trả khoảng ký tự/token |
+| Validation | Few-Shot Alignment Validator | Kiểm tra nhãn trong ví dụ few-shot có căn cứ trong nguồn hay không |
 | Validation | Dataset Integrity Validator | Kiểm tra index/detail, ID thiếu/trùng/mồ côi ở chế độ chỉ đọc |
 | Conversation | Contemplative Question Engine | Chọn câu hỏi gợi mở theo template/corpus và tín hiệu cấu trúc |
 | Specialized | Vietnamese Poetry Surface Analyzer | Thống kê dấu thanh và ngữ cảnh dòng thơ bằng heuristic |
@@ -53,7 +57,7 @@ python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 - Không dùng Groq, OpenAI, DeepSeek, Gemini hoặc API model bên ngoài làm lõi suy luận.
 - Không nhập provider adapter từ source snapshots vào runtime.
 - Registry chỉ quét `library/`; snapshot trong `sources/` không được import hoặc thực thi tự động.
-- Runtime Node.js hiện chỉ thực thi JavaScript/ESM. Component Python được catalog metadata-only đến khi có bridge phù hợp.
+- Runtime Node.js tự nạp JavaScript/ESM. Python chỉ được gọi qua PythonRuntimeAdapter tường minh, giới hạn đường dẫn/kích thước/thời gian; không tự động cài dependency hay nạp mã từ xa.
 - Không coi component được phát hiện là component đã kiểm định.
 - Không gọi TF-IDF, rule matching, template selection hay heuristics là mô hình suy luận.
 
@@ -73,3 +77,8 @@ The second review extracted a provider-independent Diagnostic Runner from the so
 The source AI Content Studio was split into provider-independent pieces: Cached JSON Data Hub, Game Content Validator, Game Content QA Agent, Bounded Task Memory and a metadata-only catalog of its 12 specialist roles. Those roles are not autonomous agents. The original OpenAI-compatible provider adapter and model-based generation/review remain excluded from active CoreAI.
 
 The source's Godot event hub and wave-run cancellation pattern were generalized into Event Bus and Sequence Scheduler. Gameplay-specific Godot code remains source-only.
+
+## Google LangExtract source extraction
+
+- [LangExtract source review](docs/LANGEXTRACT_SOURCE_REVIEW.md): kiểm kê 117 tệp code/config, phân loại pipeline, provider, test, workflow và tooling tại commit `ec15331e72093e5ae7c9fa40c7b508ef2666b824`.
+- Các năng lực provider-independent được chuyển hóa thành Document Chunker, Source Span Aligner, Few-Shot Alignment Validator và Extraction Pass Merger. Không mirror toàn bộ LangExtract hoặc đưa model provider/API vào runtime CoreAI.

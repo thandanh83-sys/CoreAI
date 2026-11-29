@@ -2,7 +2,7 @@
 
 ## Snapshot hiện tại
 
-- Nguồn tham khảo: 4 repository.
+- Nguồn tham khảo: 5 repository.
 - Source snapshot trong CoreAI sau lần nhập này: **106 tệp được chọn**, không tính catalog/tài liệu CoreAI.
 - Phân bổ đã kiểm tra trực tiếp từ cây Git của CoreAI:
   - `sources/van_hien/`: 44 tệp
@@ -42,11 +42,22 @@
 - Đã sửa `NeedsDrivenUtilityAgent.applyInteraction`: action hợp lệ vẫn được xác nhận khi metric đã chạm giới hạn; thêm regression test cho trường hợp `changed=[]`.
 - Chi tiết: `docs/DUNGEON_SOURCE_REVIEW.md`.
 
+## Google LangExtract — source commit `ec15331e72093e5ae7c9fa40c7b508ef2666b824`
+
+- Recursive Git tree: 182 entries, không bị truncate. Kiểm kê đủ **117 tệp code/config**: 46 runtime package files, 32 tests, 18 workflow/CI/repository automation files, 5 benchmark files, 7 example files, 3 developer scripts, 3 usage-skill examples và 3 root build/config files.
+- Phân tích runtime theo các nhóm: extraction/annotation orchestration; chunking/tokenization; source resolver/alignment; data model/serialization; prompt construction/validation; schema/format handling; provider abstraction/routing; visualization; progress/debugging.
+- Đã chuyển hóa thành 4 module JavaScript provider-independent: `document-chunker`, `source-span-aligner`, `few-shot-alignment-validator`, `extraction-pass-merger`. Các module có manifest, unit tests và provenance metadata.
+- Đã đối chiếu với `entity-extractor`, `evidence-tone-validator`, `agent-contract-builder`, `response-normalizer` và Python runtime adapter. Các module cũ chỉ được mở rộng khi có khoảng trống; không tạo bản sao chức năng.
+- Giữ ngoài runtime: Gemini/OpenAI/Ollama adapters, provider registry/factory, batch inference và GCS cache, network URL fetch, interactive HTML visualization, progress UI, benchmark/demo, provider plugin generator và GitHub release/PR workflows. Các phần này либо phụ thuộc dịch vụ/SDK bên ngoài, có tác dụng phụ, hoặc không thuộc lớp năng lực cốt lõi của CoreAI.
+- `fetch_urls=True` trong upstream có cảnh báo SSRF; không mang chức năng tải URL vào CoreAI.
+- Upstream khai báo Apache-2.0. CoreAI ghi nhận nguồn và commit; phần triển khai mới được viết theo hợp đồng/runtime CoreAI, không mirror nguyên thư viện.
+- Chi tiết phân loại: `docs/LANGEXTRACT_SOURCE_REVIEW.md`.
+
 ## Phạm vi và giới hạn
 
 - Tổng 106 source snapshot files là con số đã kiểm tra trong cây CoreAI, không phải tổng số file của các upstream repository.
 - van_hien có 299 Git blobs ở source commit nêu trên; chỉ 43 tệp chọn lọc được lưu trong CoreAI.
-- GitHub repository metadata được kiểm tra không trả về trường license cho các nguồn; quyền tái sử dụng/phân phối vẫn cần xác minh. Không suy đoán license.
+- Giấy phép các nguồn cũ cần được đánh giá riêng theo từng repository; LangExtract khai báo Apache-2.0 tại commit được khảo sát.
 - Rà soát subsystem không đồng nghĩa với line-by-line audit mọi file, secret scan toàn diện, hay kiểm thử đầy đủ upstream applications.
 - Runtime Node.js của CoreAI chỉ thực thi JavaScript/ESM. Python/GDScript và browser-only IndexedDB/Service Worker được giữ ở source/reference hoặc metadata-only trừ khi có adapter chuyên biệt đã được kiểm định.
 

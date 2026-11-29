@@ -1036,6 +1036,84 @@
         "compare-written-line-endings"
       ],
       "manifest_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/component.json"
+    },
+    {
+      "id": "document-chunker",
+      "type": "module",
+      "name": "Source-Preserving Document Chunker",
+      "category": "input_processing",
+      "keywords": [
+        "document chunking",
+        "text segmentation",
+        "source offsets",
+        "context window",
+        "long documents"
+      ],
+      "capabilities": [
+        "split-long-documents",
+        "preserve-source-offsets",
+        "sentence-aware-chunking",
+        "attach-previous-context"
+      ],
+      "manifest_path": "library/input_processing/document_chunker/component.json"
+    },
+    {
+      "id": "source-span-aligner",
+      "type": "module",
+      "name": "Grounded Source Span Aligner",
+      "category": "validation_and_safety",
+      "keywords": [
+        "source grounding",
+        "span alignment",
+        "fuzzy matching",
+        "evidence traceability",
+        "character offsets"
+      ],
+      "capabilities": [
+        "align-extractions-to-source",
+        "return-character-intervals",
+        "classify-alignment-confidence",
+        "support-unicode-token-offsets"
+      ],
+      "manifest_path": "library/validation_and_safety/source_span_aligner/component.json"
+    },
+    {
+      "id": "few-shot-alignment-validator",
+      "type": "module",
+      "name": "Few-Shot Evidence Alignment Validator",
+      "category": "validation_and_safety",
+      "keywords": [
+        "few-shot validation",
+        "prompt example validation",
+        "source grounding",
+        "example alignment"
+      ],
+      "capabilities": [
+        "validate-few-shot-examples",
+        "detect-ungrounded-example-labels",
+        "report-non-exact-alignment",
+        "preserve-input-examples"
+      ],
+      "manifest_path": "library/validation_and_safety/few_shot_alignment_validator/component.json"
+    },
+    {
+      "id": "extraction-pass-merger",
+      "type": "module",
+      "name": "Non-Overlapping Extraction Pass Merger",
+      "category": "output_processing",
+      "keywords": [
+        "multi-pass extraction",
+        "overlap resolution",
+        "source spans",
+        "deduplicate extractions"
+      ],
+      "capabilities": [
+        "merge-multiple-extraction-passes",
+        "prefer-earlier-overlapping-spans",
+        "preserve-ungrounded-extractions",
+        "sort-by-source-position"
+      ],
+      "manifest_path": "library/output_processing/extraction_pass_merger/component.json"
     }
   ]
 }

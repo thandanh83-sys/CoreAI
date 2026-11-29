@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 38,
-  "enabled_count": 38,
+  "component_count": 42,
+  "enabled_count": 42,
   "components": [
     {
       "schema_version": 1,
@@ -403,6 +403,49 @@
     },
     {
       "schema_version": 1,
+      "id": "document-chunker",
+      "type": "module",
+      "name": "Source-Preserving Document Chunker",
+      "version": "1.0.0",
+      "category": "input_processing",
+      "description": "Splits long text into bounded sentence-aware chunks while preserving exact source offsets and optional previous-context windows.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "DocumentChunker",
+      "capabilities": [
+        "split-long-documents",
+        "preserve-source-offsets",
+        "sentence-aware-chunking",
+        "attach-previous-context"
+      ],
+      "keywords": [
+        "document chunking",
+        "text segmentation",
+        "source offsets",
+        "context window",
+        "long documents"
+      ],
+      "tags": [
+        "deterministic",
+        "local-only",
+        "provider-independent"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/google/langextract",
+      "source_commit": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+      "source_paths": [
+        "langextract/chunking.py",
+        "langextract/prompting.py",
+        "tests/chunking_test.py"
+      ],
+      "manifest_path": "library/input_processing/document_chunker/component.json",
+      "component_path": "library/input_processing/document_chunker",
+      "entrypoint_path": "library/input_processing/document_chunker/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "entity-extractor",
       "type": "module",
       "name": "Local Alias Entity Extractor",
@@ -522,6 +565,88 @@
       "manifest_path": "library/validation_and_safety/evidence_tone_validator/component.json",
       "component_path": "library/validation_and_safety/evidence_tone_validator",
       "entrypoint_path": "library/validation_and_safety/evidence_tone_validator/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "extraction-pass-merger",
+      "type": "module",
+      "name": "Non-Overlapping Extraction Pass Merger",
+      "version": "1.0.0",
+      "category": "output_processing",
+      "description": "Merges ordered extraction passes using half-open source spans; earlier passes win on overlap while ungrounded records are preserved.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "ExtractionPassMerger",
+      "capabilities": [
+        "merge-multiple-extraction-passes",
+        "prefer-earlier-overlapping-spans",
+        "preserve-ungrounded-extractions",
+        "sort-by-source-position"
+      ],
+      "keywords": [
+        "multi-pass extraction",
+        "overlap resolution",
+        "source spans",
+        "deduplicate extractions"
+      ],
+      "tags": [
+        "deterministic",
+        "local-only",
+        "provider-independent"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/google/langextract",
+      "source_commit": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+      "source_paths": [
+        "langextract/annotation.py",
+        "tests/annotation_test.py"
+      ],
+      "manifest_path": "library/output_processing/extraction_pass_merger/component.json",
+      "component_path": "library/output_processing/extraction_pass_merger",
+      "entrypoint_path": "library/output_processing/extraction_pass_merger/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "few-shot-alignment-validator",
+      "type": "module",
+      "name": "Few-Shot Evidence Alignment Validator",
+      "version": "1.0.0",
+      "category": "validation_and_safety",
+      "description": "Preflights few-shot extraction examples by checking that each labeled extraction can be grounded to its own source text.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "FewShotAlignmentValidator",
+      "capabilities": [
+        "validate-few-shot-examples",
+        "detect-ungrounded-example-labels",
+        "report-non-exact-alignment",
+        "preserve-input-examples"
+      ],
+      "keywords": [
+        "few-shot validation",
+        "prompt example validation",
+        "source grounding",
+        "example alignment"
+      ],
+      "tags": [
+        "deterministic",
+        "local-only",
+        "provider-independent"
+      ],
+      "dependencies": [
+        "source-span-aligner"
+      ],
+      "source_repository": "https://github.com/google/langextract",
+      "source_commit": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+      "source_paths": [
+        "langextract/prompt_validation.py",
+        "tests/prompt_validation_test.py"
+      ],
+      "manifest_path": "library/validation_and_safety/few_shot_alignment_validator/component.json",
+      "component_path": "library/validation_and_safety/few_shot_alignment_validator",
+      "entrypoint_path": "library/validation_and_safety/few_shot_alignment_validator/index.js"
     },
     {
       "schema_version": 1,
@@ -1311,6 +1436,51 @@
       "manifest_path": "library/tools_and_automation/sequence_scheduler/component.json",
       "component_path": "library/tools_and_automation/sequence_scheduler",
       "entrypoint_path": "library/tools_and_automation/sequence_scheduler/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "source-span-aligner",
+      "type": "module",
+      "name": "Grounded Source Span Aligner",
+      "version": "1.0.0",
+      "category": "validation_and_safety",
+      "description": "Aligns extracted phrases to source text with exact Unicode-aware matching and bounded ordered-token fallback, returning half-open character and token intervals.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "SourceSpanAligner",
+      "capabilities": [
+        "align-extractions-to-source",
+        "return-character-intervals",
+        "classify-alignment-confidence",
+        "support-unicode-token-offsets"
+      ],
+      "keywords": [
+        "source grounding",
+        "span alignment",
+        "fuzzy matching",
+        "evidence traceability",
+        "character offsets"
+      ],
+      "tags": [
+        "deterministic",
+        "local-only",
+        "provider-independent"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/google/langextract",
+      "source_commit": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+      "source_paths": [
+        "langextract/resolver.py",
+        "langextract/core/tokenizer.py",
+        "langextract/core/data.py",
+        "tests/resolver_test.py",
+        "tests/fuzzy_alignment_cases_test.py"
+      ],
+      "manifest_path": "library/validation_and_safety/source_span_aligner/component.json",
+      "component_path": "library/validation_and_safety/source_span_aligner",
+      "entrypoint_path": "library/validation_and_safety/source_span_aligner/index.js"
     },
     {
       "schema_version": 1,
