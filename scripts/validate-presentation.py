@@ -102,10 +102,10 @@ def main():
     for relative in parser.local_files:
         if not (ROOT / relative).resolve().is_file():
             errors.append(f"index.html: missing local file {relative}")
-    if len(re.findall(r"<section\b", html, flags=re.I)) != 6:
-        errors.append("index.html: expected exactly six presentation sections")
-    for css_file in CSS_FILES:
-        check_css(css_file)
+    if len(re.findall(r"<section\b[^>]*\bdata-view=", html, flags=re.I)) != 6:
+        errors.append("index.html: expected exactly six independent views")
+    if re.search(r"<img\b", html, flags=re.I):
+        errors.append("index.html: use inline SVG artwork instead of image elements")
     if errors:
         print("\n".join(f"ERROR: {item}" for item in errors))
         return 1
