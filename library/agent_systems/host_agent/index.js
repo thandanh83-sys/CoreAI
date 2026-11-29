@@ -1,3 +1,4 @@
+import {randomUUID} from "node:crypto";
 import {TaskPlaybookPlanner} from "../task_playbook_planner/index.js";
 import {WorkflowGraphEngine} from "../workflow_graph_engine/index.js";
 
@@ -58,7 +59,8 @@ function normalizePolicies(capabilityPolicies) {
  *
  * This class composes existing planning and DAG execution components. It does
  * not invent workflows, authenticate principals, discover tools, call model
- * providers, persist tasks, or launch remote agents.
+ * providers or launch remote agents. When an ExperienceArchive is injected,
+ * it records only bounded execution metadata and evaluator results.
  *
  * The host must inject trusted capability handlers, explicit read/write
  * policies and an authorization decision function. Write capabilities and
@@ -72,6 +74,7 @@ export class HostAgent {
     capabilityPolicies = new Map(),
     authorizeCapability,
     verifyApproval,
+    experienceArchive = null,
     maxConcurrency = 4,
     timeoutMs = 0
   } = {}) {
@@ -80,6 +83,9 @@ export class HostAgent {
     }
     if (verifyApproval !== undefined && typeof verifyApproval !== "function") {
       throw new TypeError("verifyApproval must be a function when provided");
+    }
+    if (experienceArchive !== null && typeof experienceArchive.record !== "function") {
+      throw new TypeError("experienceArchive must implement record() when provided");
     }
     if (!Number.isInteger(maxConcurrency) || maxConcurrency < 1) {
       throw new RangeError("maxConcurrency must be a positive integer");
@@ -93,6 +99,7 @@ export class HostAgent {
     this.capabilityPolicies = normalizePolicies(capabilityPolicies);
     this.authorizeCapability = authorizeCapability;
     this.verifyApproval = verifyApproval ?? null;
+    this.experienceArchive = experienceArchive;
     this.maxConcurrency = maxConcurrency;
     this.timeoutMs = timeoutMs;
   }
@@ -108,7 +115,11 @@ export class HostAgent {
     context = {},
     signal = null,
     stopOnError = true,
-    retryDelayMs = 0
+    retryDelayMs = 0,
+    runId = randomUUID(),
+    taskId = runId,
+    evaluation,
+    artifactRefs = []
   } = {}) {
     if (!isRecord(goal)) throw new TypeError("goal must be an object");
     if (!isRecord(principal) || typeof principal.id !== "string" || !principal.id.trim()) {
@@ -266,7 +277,7 @@ export class HostAgent {
       retryDelayMs
     });
 
-    return {
+    const response = {
       ok: execution.status === "completed",
       status: execution.status,
       playbook: planned.playbook,
@@ -277,6 +288,40 @@ export class HostAgent {
       },
       execution
     };
+
+    if (this.experienceArchive) {
+      try {
+        const stepById = new Map(steps.map(step => [step.id, step]));
+        const scopeId = principal.scopeId ?? principal.id;
+        await this.experienceArchive.record({
+          runId,
+          taskId,
+          scopeId,
+          intent: goal.intent,
+          status: execution.status,
+          playbook: planned.playbook,
+          steps: execution.nodes.map(node => ({
+            id: node.id,
+            capability: stepById.get(node.id).capability,
+            status: node.status,
+            attempts: node.attempts
+          })),
+          ...(evaluation === undefined ? {} : {evaluation}),
+          artifactRefs
+        });
+        response.runId = runId;
+        response.taskId = taskId;
+        response.archive = {recorded: true};
+      } catch {
+        // The task result remains authoritative; archive failure must not
+        // overwrite successful work or expose raw error details in telemetry.
+        response.runId = runId;
+        response.taskId = taskId;
+        response.archive = {recorded: false, code: "ARCHIVE_WRITE_FAILED"};
+      }
+    }
+
+    return response;
   }
 }
 
