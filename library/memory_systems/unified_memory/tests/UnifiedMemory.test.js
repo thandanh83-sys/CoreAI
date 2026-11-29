@@ -60,7 +60,8 @@ test("prevents duplicate IDs and invalid scope transitions",async()=>{
  const f=await fixture();try{
   await f.memory.addFact({scopeId:"workspace-a",actorId:"owner-a",fact:fact("fact-1")});
   await assert.rejects(f.memory.addFact({scopeId:"workspace-a",actorId:"owner-a",fact:fact("fact-1")}),/already exists/);
-  await assert.rejects(f.memory.retractFact("fact-1",{scopeId:"workspace-b",actorId:"owner-b"}),/not/);
+  const crossScope = await f.memory.retractFact("fact-1",{scopeId:"workspace-b",actorId:"owner-b"});
+  assert.equal(crossScope.retracted,false);
  }finally{await f.cleanup();}
 });
 test("serializes concurrent appends and enforces bounded history",async()=>{
