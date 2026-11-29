@@ -1,85 +1,82 @@
-# Import status
+# Source archive and integration status
 
-## Snapshot hiện tại
+## Cách đọc kho nguồn
 
-- Nguồn tham khảo: 6 repository.
-- Source snapshot trong CoreAI sau lần nhập này: **106 tệp được chọn**, không tính catalog/tài liệu CoreAI.
-- Phân bổ đã kiểm tra trực tiếp từ cây Git của CoreAI:
-  - `sources/van_hien/`: 44 tệp
-  - `sources/Prompt/`: 6 tệp
-  - `sources/Plants-vs.-Zombies/`: 34 tệp
-  - `sources/Dungeon/`: 22 tệp
-- Đây là snapshot tham khảo có chọn lọc, không phải bản mirror đầy đủ. Binary assets, game art/audio và corpus JSON lớn không được sao chép chỉ để tăng số lượng file.
-- `sources/` không được component registry quét hoặc thực thi; mã hoạt động đã được viết lại/điều chỉnh trong `library/`.
+CoreAI tách **nguồn tham khảo** khỏi **thư viện đang hoạt động**:
 
-## van_hien — 44 tệp snapshot; source commit `20773fd140206d99466d43082165cb46a99cd0f6`
+- `sources/`: snapshot hoặc bản lưu nguồn để nghiên cứu, đối chiếu và giữ provenance.
+- `library/`: các component đã được chuyển hóa sang contract của CoreAI, có manifest và test.
+- Không có mã nào trong `sources/` được registry tự động nạp hoặc thực thi.
 
-- Đã kiểm kê recursive Git tree: 317 entries, 299 blobs, không bị truncate.
-- Đã đọc theo cụm subsystem: AI facade/master/core, NLP/input/parser, entity extraction, search, memory, dialogue, literary/contemplative engines, validator, đủ 11 specialist agent modules, DataHub, VDBus, IndexedDB dictionary, PWA/offline và data workflows.
-- Snapshot gồm các AI/NLP/agent/source support files ban đầu và thêm `js/search.js`, `js/network/bus.js`, `js/network/dictionary-db.js`, `js/network/index.js`, `js/offline.js`, `sw.js`, `tools/validate_data.py`, `tools/normalize_all.py`, `.github/workflows/validate-data.yml`. `js/audit.js` cũng được bổ sung vào snapshot để giữ nguyên bộ chẩn đoán nguồn; file này không được nạp vào runtime.
-- Các phần đã chuyển hóa được ghi ở `docs/VAN_HIEN_SOURCE_REVIEW.md` và catalog.
-- Rà soát vòng hai: thêm `DiagnosticRunner` từ pattern kiểm tra độc lập trong `js/audit.js`; mở rộng `EvidenceToneValidator` với trích dẫn Markdown-bold và gợi ý sửa lỗi. IndexedDB, PWA/offline và các script ghi/làm giàu corpus tiếp tục source-only vì phụ thuộc browser, tác dụng phụ hoặc heuristic domain-specific.
+## Tổng quan snapshot
 
-## Prompt — 6 tệp snapshot
+| Nhóm | Thư mục chức năng | Số tệp lưu | Trạng thái |
+|---|---|---:|---|
+| NLP, tri thức và truy xuất tiếng Việt | `sources/vietnamese-knowledge-and-retrieval/` | 44 | Snapshot chọn lọc; đã review theo subsystem |
+| Đánh giá và kiểm định prompt | `sources/prompt-quality-evaluation/` | 6 | Snapshot chọn lọc; logic deterministic đã được chuyển hóa |
+| Kiểm định nội dung game | `sources/game-content-validation/` | 34 | Snapshot chọn lọc; game runtime/assets không thuộc AI runtime |
+| Mô phỏng và hành vi agent | `sources/simulation-agent-behavior/` | 22 | Snapshot chọn lọc; Godot/game-specific code chỉ để tham khảo |
+| Trích xuất có grounding | `sources/vendor/google-langextract/` | 151 tệp văn bản upstream + metadata | Lưu trữ nguồn upstream; 6 ảnh nhị phân được lập chỉ mục riêng |
 
-- `main.py`, `validator.py`, `error_rules.py`, `rules_v38.py`, `requirements.txt`, `tests/test_validator.py`.
-- Provider-backed source integrations are not part of the active CoreAI inference path.
+Bốn snapshot dự án đầu có tổng **106 tệp chọn lọc**. Kho LangExtract giữ **151 tệp văn bản** và metadata; sáu ảnh nhị phân không được mirror, nhưng có path, SHA và kích thước trong `BINARY_ASSETS_NOT_INCLUDED.json`.
 
-## Plants-vs.-Zombies — 34 tệp snapshot
+## Provenance và phạm vi
 
-- Đã review theo subsystem AI Content Studio, Godot runtime, game data, assets, docs và CI tại source commit `712f3f76094d9ad27f3947141a7eac5b6ea0a358`.
-- Đã tích hợp CachedJsonDataHub, GameContentValidator, GameContentQAAgent, GameContentRoleCatalog, BoundedTaskMemory, EventBus và SequenceScheduler.
-- Game gameplay, scene logic và art/audio không được xem là AI library components.
+### NLP, tri thức và truy xuất tiếng Việt
 
-## Dungeon — 22 tệp snapshot
+- Upstream: [thandanh83-sys/van_hien](https://github.com/thandanh83-sys/van_hien)
+- Source commit: `20773fd140206d99466d43082165cb46a99cd0f6`
+- Snapshot: 44 tệp từ tree 317 entries / 299 blobs.
+- License: không thấy trường license trong metadata đã kiểm tra; quyền tái phân phối chưa được xác minh.
+- Đã chuyển hóa: text preprocessing, intent/entity matching, local lexical search, knowledge graph, context memory, request-response messaging, response normalization, evidence validation, dataset checks, question templates, agent pipeline, local knowledge retrieval và diagnostics.
+- Các specialist source modules không mặc định là autonomous AI agents: nhiều module chỉ là retrieval, heuristic, template, random selection hoặc mock behavior.
+- Chi tiết: [Knowledge Retrieval Source Review](../docs/KNOWLEDGE_RETRIEVAL_SOURCE_REVIEW.md).
 
-- Source commit đã rà soát: `1beb94974b45d628707259a0e5c1901765f3d729`; recursive tree có 800 entries, gồm 39 GDScript và 126 text/code/documentation/scene candidates.
-- Nhóm pet: coordinator, behavior agent, interaction agent, needs, runtime, state, time, home, test và config.
-- Core nền: content registry, save system, game manager, campaign manager.
-- Behavior tham khảo: enemy, village NPC và portal.
-- Công cụ hợp đồng: `tools/dungeon_content_contract.py`.
-- Second-pass review không tìm thấy một agent/system tổng quát mới chưa được đại diện trong library. Các phần tái sử dụng đã được chuyển hóa; Godot UI/runtime, game-specific behavior và binary assets vẫn ở source/reference.
-- Đã sửa `NeedsDrivenUtilityAgent.applyInteraction`: action hợp lệ vẫn được xác nhận khi metric đã chạm giới hạn; thêm regression test cho trường hợp `changed=[]`.
-- Chi tiết: `docs/DUNGEON_SOURCE_REVIEW.md`.
+### Đánh giá và kiểm định prompt
 
-## Google LangExtract — source commit `ec15331e72093e5ae7c9fa40c7b508ef2666b824`
+- Upstream: [thandanh83-sys/Prompt](https://github.com/thandanh83-sys/Prompt)
+- Source commit: `b7d73c10b95bd5359ace43fb0f4505da8e114cc5`
+- Snapshot: 6 tệp.
+- License: chưa thấy license được xác minh trong metadata đã kiểm tra.
+- Đã chuyển hóa: rule taxonomy, task classification, report schema validation, evidence checks và deterministic scoring.
+- Không mang backend Groq/Supabase hoặc provider call vào runtime. CoreAI chưa tuyên bố tự sinh phần đánh giá/rewrite bằng model.
+- Chi tiết: [Prompt Quality Source Review](../docs/PROMPT_QUALITY_SOURCE_REVIEW.md).
 
-- Recursive Git tree: 182 entries, không bị truncate. Kiểm kê đủ **117 tệp code/config**: 46 runtime package files, 32 tests, 18 workflow/CI/repository automation files, 5 benchmark files, 7 example files, 3 developer scripts, 3 usage-skill examples và 3 root build/config files.
-- Phân tích runtime theo các nhóm: extraction/annotation orchestration; chunking/tokenization; source resolver/alignment; data model/serialization; prompt construction/validation; schema/format handling; provider abstraction/routing; visualization; progress/debugging.
-- Đã chuyển hóa thành 4 module JavaScript provider-independent: `document-chunker`, `source-span-aligner`, `few-shot-alignment-validator`, `extraction-pass-merger`. Các module có manifest, unit tests và provenance metadata.
-- Đã đối chiếu với `entity-extractor`, `evidence-tone-validator`, `agent-contract-builder`, `response-normalizer` và Python runtime adapter. Các module cũ chỉ được mở rộng khi có khoảng trống; không tạo bản sao chức năng.
-- Giữ ngoài runtime: Gemini/OpenAI/Ollama adapters, provider registry/factory, batch inference và GCS cache, network URL fetch, interactive HTML visualization, progress UI, benchmark/demo, provider plugin generator và GitHub release/PR workflows. Các phần này либо phụ thuộc dịch vụ/SDK bên ngoài, có tác dụng phụ, hoặc không thuộc lớp năng lực cốt lõi của CoreAI.
-- `fetch_urls=True` trong upstream có cảnh báo SSRF; không mang chức năng tải URL vào CoreAI.
-- Upstream khai báo Apache-2.0. CoreAI ghi nhận nguồn và commit; phần triển khai mới được viết theo hợp đồng/runtime CoreAI, không mirror nguyên thư viện.
-- Chi tiết phân loại: `docs/LANGEXTRACT_SOURCE_REVIEW.md`.
+### Kiểm định nội dung game
 
-## Phạm vi và giới hạn
+- Upstream: [thandanh83-sys/Plants-vs.-Zombies](https://github.com/thandanh83-sys/Plants-vs.-Zombies)
+- Source commit: `712f3f76094d9ad27f3947141a7eac5b6ea0a358`
+- Snapshot: 34 tệp được chọn từ cây nguồn 89 tệp.
+- License: chưa xác minh từ metadata được kiểm tra.
+- Đã chuyển hóa: JSON data hub, content validation, QA agent facade, role catalog, event bus và sequence scheduling.
+- Godot gameplay, scene, art/audio và dữ liệu game đầy đủ không phải component AI của CoreAI.
+- Chi tiết: [Plants vs. Zombies Source Review](../docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md).
 
-- Tổng 106 source snapshot files là con số đã kiểm tra trong cây CoreAI, không phải tổng số file của các upstream repository.
-- van_hien có 299 Git blobs ở source commit nêu trên; chỉ 43 tệp chọn lọc được lưu trong CoreAI.
-- Giấy phép các nguồn cũ cần được đánh giá riêng theo từng repository; LangExtract khai báo Apache-2.0 tại commit được khảo sát.
-- Rà soát subsystem không đồng nghĩa với line-by-line audit mọi file, secret scan toàn diện, hay kiểm thử đầy đủ upstream applications.
-- Runtime Node.js của CoreAI chỉ thực thi JavaScript/ESM. Python/GDScript và browser-only IndexedDB/Service Worker được giữ ở source/reference hoặc metadata-only trừ khi có adapter chuyên biệt đã được kiểm định.
+### Mô phỏng và hành vi agent
 
-## Trạng thái kiểm thử
+- Upstream: [thandanh83-sys/Dungeon](https://github.com/thandanh83-sys/Dungeon)
+- Source commit: `1beb94974b45d628707259a0e5c1901765f3d729`
+- Snapshot: 22 tệp chọn lọc từ Git tree 800 entries.
+- License: không tìm thấy LICENSE trong cây nguồn đã rà soát; quyền tái sử dụng/phân phối chưa được xác minh.
+- Đã chuyển hóa: needs-driven utility scoring, bounded task memory và một số state/utility primitives.
+- Godot runtime, GDScript, game-specific behaviors và binary assets chỉ là nguồn tham khảo.
+- Chi tiết: [Dungeon Source Review](../docs/DUNGEON_SOURCE_REVIEW.md).
 
-Các module mới có unit tests và được đưa vào workflow CoreAI. Chỉ đánh dấu tests passed khi GitHub Actions của commit tương ứng kết thúc thành công. Module được phát hiện không đồng nghĩa đã được đánh giá là READY.
+### Trích xuất có grounding — Google LangExtract
 
+- Upstream: [google/langextract](https://github.com/google/langextract)
+- Source commit: `ec15331e72093e5ae7c9fa40c7b508ef2666b824`
+- Git tree: 182 entries; 151 tệp văn bản được lưu và kiểm tra SHA; 6 ảnh nhị phân được lập chỉ mục.
+- License khai báo upstream: Apache-2.0; giữ LICENSE và provenance gốc.
+- Đã chuyển hóa: document chunking, source span alignment, few-shot alignment validation và extraction pass merging.
+- Provider adapters, batch/cloud services, URL fetching, visualization và release automation vẫn source-only.
+- Chi tiết: [LangExtract Source Review](../docs/LANGEXTRACT_SOURCE_REVIEW.md).
 
-## Google ADK TypeScript — focused workflow review
+## Nguyên tắc giữ, chuyển hóa và loại khỏi runtime
 
-- Reviewed repository `google/adk-js` at commit `a0522e55d450e42082e80b7ce74dcda54eb01351`; recursive tree contains 1,802 entries.
-- Tập trung vào workflow graph, node contracts/runner, graph validation, retry, cancellation, bounded parallel workers, session write ordering, context compaction và tool contracts; đây không phải line-by-line audit toàn bộ repository.
-- CoreAI đã có AgentPipelineOrchestrator, SequenceScheduler, LifecycleStateMachine, ConditionEngine và EventBus. Khoảng trống còn lại là DAG scheduler có kiểm tra phụ thuộc và điều phối concurrency.
-- Đã thêm `workflow-graph-engine`, triển khai độc lập bằng JavaScript; không thêm Gemini/Vertex provider, A2A transport, cloud storage, remote tools hoặc telemetry exporter.
-- Chi tiết và giới hạn: `docs/GOOGLE_ADK_JS_SOURCE_REVIEW.md`.
-
-
-## Full Google LangExtract source archive
-
-- Pinned source commit: `ec15331e72093e5ae7c9fa40c7b508ef2666b824`.
-- Complete Git tree inventory: 182 entries / 157 blobs.
-- Preserved: 151 original text files under `sources/vendor/google-langextract/`, including the Python package, all tests, benchmarks, examples, skills, scripts, docs, workflows and configuration.
-- Indexed but not mirrored: 6 binary image assets. See `sources/vendor/google-langextract/BINARY_ASSETS_NOT_INCLUDED.json`.
-- Archive manifest: `sources/vendor/google-langextract/ARCHIVE_MANIFEST.json`.
-- This is a source archive, not a runtime dependency. Provider APIs, network fetchers, cloud services, scripts and workflows remain inactive.
+1. Không xóa snapshot chỉ vì chưa tích hợp; nguồn chưa dùng vẫn có giá trị nghiên cứu nếu provenance và license status được ghi rõ.
+2. Không đưa source-only code vào runtime chỉ vì nó có tên agent/AI.
+3. Chỉ chuyển hóa capability có ranh giới rõ, dependency phù hợp và test độc lập.
+4. Không copy provider/network/browser/database side effects vào CoreAI runtime khi chưa có adapter, contract và security review.
+5. Không tuyên bố subsystem review là line-by-line audit toàn bộ upstream source.
+6. License chưa xác minh đồng nghĩa chưa có kết luận quyền tái phân phối; không tự suy đoán giấy phép.
