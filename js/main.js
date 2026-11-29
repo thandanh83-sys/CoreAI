@@ -10,6 +10,16 @@ const yearElement = document.getElementById("current-year");
 const views = [...document.querySelectorAll(".view[id^='view-']")];
 const viewIds = new Set(views.map((view) => view.id.replace("view-", "")));
 const scrollPositions = new Map();
+const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+const revealObserver = !reduceMotion && "IntersectionObserver" in window
+  ? new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 })
+  : null;
 const titles = {
   home: "CoreAI — Trí tuệ có nền móng",
   architecture: "Kiến trúc | CoreAI",
@@ -60,6 +70,13 @@ function activateView(viewId, options = {}) {
     view.setAttribute("aria-hidden", String(!selected));
   });
 
+  // Observe only the newly active workspace. Hidden workspaces stay out of view.
+  if (reduceMotion || !revealObserver) {
+    target.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
+  } else {
+    target.querySelectorAll(".reveal:not(.visible)").forEach((element) => revealObserver.observe(element));
+  }
+
   navigation?.querySelectorAll("a[data-view]").forEach((link) => {
     const selected = link.dataset.view === viewId;
     link.classList.toggle("active", selected);
@@ -78,7 +95,7 @@ function activateView(viewId, options = {}) {
   }
 
   const nextScroll = restoreScroll ? (scrollPositions.get(viewId) || 0) : 0;
-  requestAnimationFrame(() => window.scrollTo({ top: nextScroll, behavior: "instant" }));
+  requestAnimationFrame(() => window.scrollTo(0, nextScroll));
   return true;
 }
 
@@ -103,6 +120,16 @@ window.addEventListener("popstate", () => {
 // Direct links such as /CoreAI/#architecture open the matching workspace.
 const initialView = hashView();
 if (initialView !== "home") activateView(initialView, { history: false, restoreScroll: false });
+
+// Prepare reveal effects for the initially visible workspace.
+const firstView = document.querySelector(".view.active");
+if (firstView) {
+  if (reduceMotion || !revealObserver) {
+    firstView.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
+  } else {
+    firstView.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+  }
+}
 
 window.addEventListener("resize", () => {
   if (window.innerWidth > 880) setMenuOpen(false);
