@@ -50,11 +50,12 @@
           "id": "workflow_supervisor",
           "status": "PARTIAL",
           "components": [
-            "workflow-graph-engine",
             "agent-pipeline-orchestrator",
-            "sequence-scheduler"
+            "host-agent",
+            "sequence-scheduler",
+            "workflow-graph-engine"
           ],
-          "gap": "Local dependency, concurrency, retry, timeout and cancellation exist; no durable distributed jobs or provider fallback."
+          "gap": "HostAgent composes reviewed playbooks, host-injected capability handlers, authorization preflight and approval verification over the local DAG engine; no API ingress, durable jobs, distributed recovery, persisted leases or provider fallback."
         },
         {
           "id": "human_approval_gate",
