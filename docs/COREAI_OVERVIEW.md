@@ -75,7 +75,7 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 - **AgentRegistry:** phát hiện agent qua manifest, kiểm tra key/capability và dispatch intent.
 - **AgentPipelineOrchestrator:** lớp facade cho intent routing và pipeline tuần tự/song song.
 - **WorkflowGraphEngine:** scheduler DAG; kiểm tra node/dependency/cycle, giới hạn concurrency, condition, retry, timeout và cancellation.
-- **HostAgent:** lớp supervisor cục bộ kết nối playbook đã duyệt với handler do host inject; mọi capability phải có chính sách `read`/`write`, được authorization trước khi chạy, và capability `write` luôn cần approval verifier tin cậy. Không tự sinh plan hoặc chạy agent từ xa.
+- **HostAgent:** lớp supervisor cục bộ kết nối playbook đã duyệt với handler do host inject; mọi capability phải có chính sách `read`/`write`, được authorization trước khi chạy, và capability `write` luôn cần approval verifier tin cậy. Có thể ghi metadata run/step/evaluation vào ExperienceArchive được inject; không lưu raw input/output, không tự sinh plan hoặc chạy agent từ xa.
 - **TaskPlaybookPlanner:** chọn playbook đã được duyệt theo intent/capabilities và kiểm tra DAG; không tự sinh plan tùy ý, không thực thi node.
 - **PlatformRequestValidator:** kiểm tra request envelope, kích thước dữ liệu và so khớp actor với principal đã xác thực; bản thân validator không thay thế authentication/API gateway.
 - **SequenceScheduler:** chạy chuỗi bước tuần tự có delay/cancel.
