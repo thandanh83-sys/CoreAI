@@ -21,6 +21,12 @@ function applyTheme(theme, persist = false) {
   document.documentElement.dataset.theme = nextTheme;
 
   const darkEnabled = nextTheme === "dark";
+  if (persist && darkEnabled && !reduceMotion && document.body) {
+    document.body.classList.remove("theme-illuminating");
+    void document.body.offsetWidth;
+    document.body.classList.add("theme-illuminating");
+    window.setTimeout(() => document.body?.classList.remove("theme-illuminating"), 1000);
+  }
   themeToggle?.setAttribute("aria-pressed", String(darkEnabled));
   themeToggle?.setAttribute("aria-label", darkEnabled ? "Bật chế độ sáng" : "Bật chế độ tối");
   themeToggle?.setAttribute("title", darkEnabled ? "Bật chế độ sáng" : "Bật chế độ tối");
