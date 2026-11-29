@@ -1,5 +1,15 @@
 # AI Development Log
 
+## 2026-11-29 — Continuous blue identity and responsive background treatment
+
+- Unified the page palette from the CoreAI mark through the footer around pale blue, soft blue and navy text; removed the isolated warm-red decorative accent.
+- Added the existing `assets/anh_nen.jpg` as a dedicated fixed background layer. It is softened with reduced saturation, contrast and opacity so the source artwork remains visible without competing with text.
+- Set a page-length blue-to-white gradient: stronger mist blue at the top, progressively lighter through the middle, and near-white at the end.
+- Adjusted background scale and visibility separately for desktop, tablet and mobile; reduced card opacity and added blur where needed so the image can be seen gently through the surfaces.
+- Kept responsive navigation, accessible text contrast, reduced-motion support and the existing in-page section links.
+- Presentation-only update: no runtime components, source archives, manifests, catalog records or dependency versions changed.
+
+
 ## 2026-11-29 — CoreAI presentation redesign
 
 ### Visual direction
