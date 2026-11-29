@@ -177,7 +177,7 @@ test("serializes concurrent appends without losing records", async () => {
     await Promise.all(Array.from({length: 20}, (_, index) =>
       f.archive.record(baseRecord({runId: "run-" + index}))
     ));
-    assert.equal((await f.archive.list({scopeId: "tenant-a", limit: 50})).length, 20);
+    assert.equal((await f.archive.list({scopeId: "tenant-a", limit: 2})).length, 20);
   } finally {
     await f.cleanup();
   }
