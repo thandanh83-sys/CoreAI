@@ -27,7 +27,7 @@
 
 .serif {
   color: var(--accent-deep);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -.045em;
