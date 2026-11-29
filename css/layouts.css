@@ -113,7 +113,7 @@
   color: var(--text-strong);
   font-size: clamp(3.45rem, 6.2vw, 5.55rem);
   font-weight: 790;
-  letter-spacing: -.078em;
+  letter-spacing: -.025em;
   line-height: 1.02;
 }
 .hero h1 span { display: block; margin-top: 7px; }
@@ -242,7 +242,7 @@
   margin: 23px 0 18px;
   color: var(--text-strong);
   font-size: 1.4rem;
-  letter-spacing: -.04em;
+  letter-spacing: -.015em;
 }
 .system-layers {
   position: relative;
@@ -312,7 +312,7 @@
   color: var(--text-strong);
   font-size: 2.25rem;
   font-weight: 800;
-  letter-spacing: -.07em;
+  letter-spacing: -.02em;
   line-height: 1;
 }
 .stat span { color: var(--muted); font-size: .91rem; line-height: 1.4; }
@@ -399,7 +399,7 @@
   margin: 0 0 15px;
   color: var(--text-strong);
   font-size: 1.8rem;
-  letter-spacing: -.05em;
+  letter-spacing: -.02em;
 }
 .source-copy p {
   margin: 0 0 17px;
