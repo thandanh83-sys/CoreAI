@@ -2,7 +2,7 @@
   "schema_version": 2,
   "taxonomy_basis": "Technical responsibility and reusable capability; generated from enabled component.json manifests.",
   "source_of_truth": "CATALOG/discovered-components.json",
-  "enabled_component_count": 48,
+  "enabled_component_count": 49,
   "categories": [
     {
       "id": "agent_systems",
@@ -80,6 +80,7 @@
       "modules": [
         "bounded-task-memory",
         "conversation-context-memory",
+        "experience-archive",
         "grid-memory",
         "versioned-state-store"
       ]
