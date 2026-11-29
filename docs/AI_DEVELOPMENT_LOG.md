@@ -163,3 +163,39 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - New CI step `Validate platform example config and contracts` passed. It parsed the INI with Python `configparser`, resolved the request schema/taxonomy paths, checked six groups and 21 unique roadmap roles, checked all four taxonomy dimensions, and confirmed safe defaults (discovery/autonomous mode off and external writes requiring approval).
 - Final inventory at this stage: 493 tracked files, 43 enabled component manifests and 5 active agent manifests. The 21 platform roles remain roadmap entries, not active runtime agents.
 - The platform foundation change adds schemas, catalog, documentation and config validation only; it does not activate the future gateway, providers, mobile adapters, distributed store or unimplemented agents.
+
+
+## 2026-11-29 — Platform request contract and approved task planner
+
+### Implemented on main
+
+- Added `PlatformRequestValidator` under `library/validation_and_safety/platform_request_validator/`.
+  - Checks the shared request envelope for iOS, Android, Web, CLI and automation.
+  - Validates source channel, request/session/task fields, text/asset/event parts, RFC 3339 timestamps, optional output/context fields and unknown properties.
+  - Enforces serialized input byte and part-count limits.
+  - Binds the declared actor and tenant exactly to a trusted principal supplied by an external authentication adapter. It does not perform authentication itself.
+- Added `TaskPlaybookPlanner` under `library/agent_systems/task_playbook_planner/`.
+  - Matches explicit intent and requested capabilities against reviewed playbooks.
+  - Rejects missing or ambiguous matches; validates step IDs, capability allowlists, dependencies and cycles.
+  - Returns a declarative DAG marked `planned_not_started`; it does not execute tools or invent a free-form plan.
+- Added the sample `playbooks/grounded-document-review.json` as a curated plan template.
+- Updated the generated component catalog, search index, categories, six-group roadmap, platform architecture and library documentation.
+- Upgraded the Task Decomposer roadmap role from `NOT_IMPLEMENTED` to `PARTIAL`; it is not marked ACTIVE or treated as an LLM planner.
+
+### Verification
+
+- Main after implementation: `d213b3cc6e6862c80e05d589c8c273eb5f7ef633`.
+- Recursive tree: 685 entries / 500 tracked files, not truncated.
+- Active component manifests: 45 enabled; active agent manifests remain 5. The 21 platform roles remain a separate roadmap and are not counted as registered agents.
+- JavaScript suite: **217 tests passed**, including request validation, actor/tenant binding, payload bounds, playbook selection, ambiguous selection and DAG validation.
+- Python Prompt Linter tests: success.
+- Generated catalog verification: success.
+- Platform INI/schema/taxonomy/6-group/21-role validation: success.
+- Final CI: [run 46224081289](https://github.com/thandanh83-sys/CoreAI/actions/runs/46224081289), success.
+
+### Deliberately not activated
+
+- The provided Python orchestrator remains a non-runtime example because it only simulates successful agents with sleeps; it does not call model APIs, a crawler, storage or real agents.
+- Autonomous discovery, external API crawling, model providers, vector embeddings, mobile clients, API gateway, distributed sessions/storage, approval service and client-side action bridges remain unimplemented.
+- The INI remains an example configuration, not a runtime loader. Discovery stays disabled; autonomous mode stays false; provider credentials are not stored in the repository.
+- The current changes create tested local contracts/planning foundations, not a complete deployed iOS/Android/Web AI service.
