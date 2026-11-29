@@ -1,28 +1,29 @@
 /*
- * CoreAI — Lam Ngoc visual system
- * Palette: mist blue, ink, porcelain and a restrained seal-red accent.
+ * CoreAI — continuous pale-blue identity.
+ * The same blue family runs from the mark through the final section.
  */
 :root {
   color-scheme: light;
-  --bg: #f8fbff;
-  --bg-soft: #edf5fc;
-  --bg-blue: #e5f1fb;
-  --surface: rgba(255, 255, 255, .82);
+  --bg: #ffffff;
+  --bg-soft: #f2f7fc;
+  --bg-blue: #e5f1fa;
+  --blue-mist: #d7e9f7;
+  --surface: rgba(255, 255, 255, .70);
   --surface-solid: #ffffff;
-  --surface-blue: #f0f7fd;
-  --text: #18324d;
+  --surface-blue: rgba(239, 247, 253, .76);
+  --text: #18334e;
   --text-strong: #102b47;
   --muted: #526d87;
   --subtle: #7189a1;
-  --accent: #477da9;
-  --accent-deep: #285d88;
+  --accent: #6f9fc7;
+  --accent-deep: #3e76a3;
   --accent-soft: #d7e9f7;
-  --accent-pale: #edf6fc;
-  --teal: #6b9eaa;
-  --seal: #b96f63;
+  --accent-pale: #eaf4fb;
+  --teal: #83aeca;
+  --seal: #6f9fc7;
   --line: rgba(54, 94, 128, .14);
   --line-strong: rgba(54, 112, 158, .28);
-  --header: rgba(249, 252, 255, .82);
+  --header: rgba(230, 241, 250, .78);
   --shadow-sm: 0 10px 30px rgba(39, 79, 117, .07);
   --shadow-lg: 0 25px 75px rgba(41, 82, 119, .13);
   --grid-line: rgba(74, 117, 153, .045);
