@@ -41,6 +41,10 @@ Không cần sửa danh sách import/agent trung tâm để thêm component. Age
 - Lifecycle State Machine, Condition Engine, Objective Evaluator, Spatial Grid Memory and Dialogue Rule Engine.
 - Event Bus, Game Content Validator, Game Content QA Agent, Game Content Role Catalog and Sequence Scheduler.
 
+## Godot-native helper catalog
+
+The proposed Godot 4.2+ / GDScript helper inventory is documented in `../CATALOG/gdscript-support-modules.json`. It is a separate native runtime track, not a JavaScript component package. Its implementation plan and reuse policy are documented in `../docs/GDSCRIPT_MODULE_ARCHITECTURE.md`. Do not enable GDScript entries in the Node.js component registry.
+
 ## Runtime and safety boundaries
 
 - Node.js currently imports local JavaScript/ESM. Python bridges must be explicitly reviewed and invoked; GDScript and browser-only modules remain reference-only unless a native runtime is deliberately added.

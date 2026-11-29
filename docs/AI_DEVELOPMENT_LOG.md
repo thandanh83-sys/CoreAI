@@ -325,3 +325,26 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - No user/device telemetry, push token, location or preference collection is activated by defining metadata fields. Collection requires a separate purpose, consent/legal basis, access and retention policy.
 - Integrated schema and policy references into the root README. Existing component manifest and platform request contracts remain backward-compatible.
 - Validation status: schema/catalog consistency and CI are pending the workflow for this commit.
+
+
+## 2026-11-29 — Godot-native GDScript helper catalog
+
+### Reconciliation
+
+- Reviewed the complete recursive Git tree at baseline `5f4f9254ffcf545c9f7560402936ffa4f662d7a6`: 780 tree entries and 33 tracked `.gd` files.
+- The existing GDScript files are concentrated in `sources/game-content-validation` and `sources/simulation-agent-behavior`; source snapshots remain reference-only.
+- Reconciled the proposed 200 filenames against the active component catalog and source tree. The result is recorded per module as `EXISTING_GDSCRIPT_SOURCE`, `EXISTING_COREAI_CAPABILITY` or `PLANNED_GODOT_NATIVE`.
+- Preserved CoreAI's runtime boundary: the active component registry is Node.js/ESM, so Godot scripts must be hosted in a separate native Godot project/add-on and must not be imported as JavaScript entrypoints.
+
+### Changes
+
+- Added `CATALOG/gdscript-support-modules.json` with all 200 unique proposed filenames grouped into 8 functional areas.
+- Added JSON Schema, integration architecture, and a Python catalog validator.
+- Added a GitHub Actions job to verify counts, uniqueness, reuse paths and state consistency.
+- Added README links and explicit disclosure that the catalog is an inventory/roadmap, not evidence that 200 GDScript implementations exist.
+- Marked credential rotation, push tokens, chain-of-thought handling, PII detection, hallucination heuristics, vector search and pricing/token estimates with explicit safety or accuracy constraints.
+
+### Validation scope
+
+- Static catalog validation is run by the new CI job.
+- Godot headless import/runtime tests are not claimed by this change; actual native scripts must be implemented and tested before activation.

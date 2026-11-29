@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thandanh83-sys.github.io/CoreAI/gdscript-support-modules.schema.json",
+  "title": "CoreAI GDScript support module catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "runtime",
+    "inventory_count",
+    "group_count",
+    "implementation_state_counts",
+    "groups",
+    "modules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "catalog_id": {
+      "const": "coreai-godot-native-helpers"
+    },
+    "runtime": {
+      "const": "Godot 4.2+ / GDScript"
+    },
+    "inventory_count": {
+      "const": 200
+    },
+    "group_count": {
+      "const": 8
+    },
+    "implementation_state_counts": {
+      "type": "object",
+      "required": [
+        "EXISTING_GDSCRIPT_SOURCE",
+        "EXISTING_COREAI_CAPABILITY",
+        "PLANNED_GODOT_NATIVE"
+      ],
+      "properties": {
+        "EXISTING_GDSCRIPT_SOURCE": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "EXISTING_COREAI_CAPABILITY": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "PLANNED_GODOT_NATIVE": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "module_count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "module_count": {
+            "const": 25
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 200,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [
+          "ordinal",
+          "group",
+          "filename",
+          "module_id",
+          "purpose",
+          "target_path",
+          "implementation_state",
+          "existing_gdscript_sources",
+          "existing_coreai_components",
+          "constraints"
+        ],
+        "properties": {
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "group": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string",
+            "pattern": "^ai_[a-z0-9_]+\\.gd$"
+          },
+          "module_id": {
+            "type": "string",
+            "pattern": "^ai_[a-z0-9_]+$"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "target_path": {
+            "type": "string"
+          },
+          "implementation_state": {
+            "enum": [
+              "EXISTING_GDSCRIPT_SOURCE",
+              "EXISTING_COREAI_CAPABILITY",
+              "PLANNED_GODOT_NATIVE"
+            ]
+          },
+          "existing_gdscript_sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "existing_coreai_components": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -32,6 +32,14 @@
 - [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tham khảo, chưa được runtime hiện tại tự nạp.
 - [Resource taxonomy](CATALOG/resource-taxonomy.json): nhãn đa chiều AI_TYPE, IND, SUB và USE.
 
+## Godot / GDScript helper catalog
+
+- [GDScript module catalog](CATALOG/gdscript-support-modules.json): inventory of 200 proposed Godot-native helpers in 8 groups, with reuse mappings and implementation states.
+- [GDScript integration plan](docs/GDSCRIPT_MODULE_ARCHITECTURE.md): runtime boundaries, deduplication rules and implementation order.
+- [Catalog schema](schemas/gdscript-support-modules.schema.json): validates the inventory contract.
+
+These entries are **not 200 implemented scripts**. Existing CoreAI components are reused through native adapters; proposed GDScript files are not loaded by the Node.js registry.
+
 ## Metadata thống nhất
 
 - [AI Metadata Schema](schemas/ai-metadata.schema.json): hợp đồng metadata namespaced, tùy chọn cho 200 trường AI.
