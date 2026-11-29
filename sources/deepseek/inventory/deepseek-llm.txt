@@ -1,0 +1,39 @@
+# deepseek-ai/DeepSeek-LLM
+# pinned_commit=6712a86bfb7dd25c73383c5ad2eb7a8db540258b
+# root_tree=2817f487f00d2664e85531130015d2c90407e172
+# files=34
+# Full paths relative to upstream repository root.
+.editorconfig
+.flake8
+.gitattributes
+.gitignore
+.pre-commit-config.yaml
+.pylintrc
+LICENSE-CODE
+LICENSE-MODEL
+Makefile
+README.md
+evaluation/IFEval/baichuan13B.jsonl
+evaluation/IFEval/chatglm.jsonl
+evaluation/IFEval/deepseek67B.jsonl
+evaluation/IFEval/qwen14B.jsonl
+evaluation/IFEval/yi34B.jsonl
+evaluation/deepseek-67b-1206-no-sp.jsonl
+evaluation/hungarian_national_hs_solutions/exam_Baichuan2-13B-Chat.csv
+evaluation/hungarian_national_hs_solutions/exam_ChatGLM3-6B.csv
+evaluation/hungarian_national_hs_solutions/exam_DeepSeek-66B.csv
+evaluation/hungarian_national_hs_solutions/exam_Qwen-14B-Chat.csv
+evaluation/hungarian_national_hs_solutions/exam_Yi-34B-Chat.csv
+evaluation/more_results.md
+images/badge.svg
+images/home.png
+images/if_eval.png
+images/leetcode.png
+images/llm_radar.png
+images/logo.png
+images/logo.svg
+images/mathexam.png
+images/pretrain_loss.png
+images/pretrain_metric.png
+images/qr.jpeg
+requirements.txt
