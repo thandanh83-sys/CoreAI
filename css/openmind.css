@@ -30,9 +30,10 @@ svg{display:block;max-width:100%}::selection{color:#fff;background:var(--blue-de
 .page-atmosphere{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.8}
 :root[data-theme="dark"] .page-atmosphere{opacity:.42}
 .app-header{position:fixed;top:0;left:0;right:0;z-index:100;padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--blue-line);background:var(--surface);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(var(--page-width),calc(100% - 48px));height:var(--header-height);margin:0 auto}
+.topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(var(--page-width),calc(100% - 48px));height:var(--header-height);margin:0 auto;}
 .menu-anchor{position:relative;flex:0 0 auto}
-.brand-name{flex:0 0 auto;color:var(--text);font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:700;letter-spacing:-.025em}\n.topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto}
+.brand-name{flex:0 0 auto;color:var(--text);font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:700;letter-spacing:-.025em}
+.topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto}
 .icon-button{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;padding:0;border:1px solid transparent;border-radius:50%;color:var(--muted);background:transparent;transition:color .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease)}
 .icon-button:hover{color:var(--blue-deep);background:rgba(67,143,225,.09);border-color:var(--blue-line)}
 .icon-button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -44,7 +45,7 @@ svg{display:block;max-width:100%}::selection{color:#fff;background:var(--blue-de
 .menu-item{display:flex;align-items:center;gap:13px;min-height:50px;padding:11px 14px;border-radius:12px;color:var(--muted);font-size:1rem;font-weight:600;transition:background .18s var(--ease),color .18s var(--ease)}
 .menu-item:hover,.menu-item.active{color:var(--blue-deep);background:rgba(67,143,225,.1)}
 .menu-item svg{width:21px;height:21px;flex:0 0 21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.menu-overlay{position:fixed;inset:var(--header-height) 0 0;z-index:80;background:rgba(6,23,44,.22);backdrop-filter:blur(2px);opacity:0;transition:opacity .18s var(--ease)}
+.menu-overlay{position:fixed;inset:calc(var(--header-height) + env(safe-area-inset-top)) 0 0;z-index:80;background:rgba(6,23,44,.22);backdrop-filter:blur(2px);opacity:0;transition:opacity .18s var(--ease)}
 .menu-overlay.is-visible{opacity:1}
 .app-main{position:fixed;inset:calc(var(--header-height) + env(safe-area-inset-top)) 0 0;z-index:1;overflow:hidden}
 .view{position:absolute;inset:0;width:100%;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--blue-line) transparent;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .24s var(--ease),transform .24s var(--ease),visibility .24s}
