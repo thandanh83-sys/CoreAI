@@ -13,12 +13,13 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Git-tracked files | 625 | Blob trong recursive Git tree sau khi bổ sung README riêng cho evolution category |
+| Git-tracked blobs | 630 | Blob thuộc CoreAI; không tính 8 gitlink trỏ tới submodule DeepSeek |
 | Component manifests | 56 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
 | Enabled components | 56 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
+| Pinned source submodules | 8 | Complete tracked upstream Git trees at pinned commits; initialize recursively |
 
 Số liệu trên được đối chiếu với recursive Git tree và `CATALOG/discovered-components.json` sau lần rà soát hiện tại. Component count bao gồm các module experimental đang `enabled` trong manifest; điều đó không đồng nghĩa chúng đã sẵn sàng production. Agent manifests vẫn là **5**.
 
@@ -158,3 +159,6 @@ Không tạo manifest rỗng để đánh dấu agent tương lai là active. Ch
 ## 12. Expanded capability taxonomy
 
 The repository tracks 200 additional capability areas in `CATALOG/expanded-capabilities.json`, numbered 9–208 across seven groups. The records are reference-only and map partial foundations or implementation gaps; they do not register additional runtime components. See [Expanded Capability Catalog](EXPANDED_CAPABILITY_CATALOG.md).
+## 13. DeepSeek source archive
+
+Eight official DeepSeek repositories are pinned as Git submodules under `sources/deepseek/`. The full default-branch tracked trees are referenced by exact commit SHA; use `git clone --recurse-submodules` or `git submodule update --init --recursive` to materialize the source code. Model weights are not included. See `docs/DEEPSEEK_SOURCE_REVIEW.md`.

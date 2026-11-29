@@ -668,3 +668,26 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - AuditLogger appends metadata-only preflight events before execution. If that append fails, HostAgent returns `AUDIT_LOG_UNAVAILABLE` and does not start the DAG. Denial and approval decisions are also recorded when possible; execution result events are appended after the DAG.
 - Audit records contain identifiers and controlled reason codes only; they never include the raw input or output payload.
 - Extended HostAgent tests for scope denial, safety denial, metadata-only audit, and fail-closed behavior when audit storage is unavailable. GitHub Actions run [#46235592634](https://github.com/thandanh83-sys/CoreAI/actions/runs/46235592634) passed all seven jobs; library tests passed 310/310 and agent subsystem tests passed 66/66.
+## 2026-11-29 — Import eight official DeepSeek source repositories
+
+### Imported and pinned
+
+- Added eight Git submodules under `sources/deepseek/`, each pinned to the inspected default-branch commit: deepseek-harness, DeepSeek-V3, DeepSeek-R1, awesome-deepseek-integration, DeepSeek-Coder, DeepSeek-OCR, DeepSeek-LLM and DeepSeek-VL2.
+- The eight non-truncated upstream Git trees contain 28,793 tree entries, 25,131 blobs and 374,005,419 bytes of tracked blob content. Parent CoreAI stores eight gitlinks plus `.gitmodules`; a recursive clone materializes every tracked file at the pinned commits.
+- Added `sources/deepseek/SOURCE_IMPORT.json`, submodule setup guide, `docs/DEEPSEEK_SOURCE_REVIEW.md`, source inventory/catalog records and third-party license notes.
+- Added `scripts/validate-deepseek-submodules.py` to compare `.gitmodules`, source import manifest and committed mode-160000 gitlinks; wired it into the Python CI job.
+
+### License and runtime boundaries
+
+- Preserved upstream license files and notices inside each submodule. Code and model licenses are listed separately where DeepSeek publishes both.
+- `awesome-deepseek-integration` is a CC0 catalog; linked projects and embedded third-party assets remain independently licensed.
+- Upstream DeepSeek Harness is experimental and explicitly not security-audited; it was not installed or activated in CoreAI.
+- Model weights/checkpoints, external datasets not tracked in Git, hosted services and credentials were not imported. No dependencies were installed and no runtime components/agents were added.
+- All imported code remains source-only under `sources/`; the active component count and agent count do not change.
+
+### Validation
+
+- GitHub Actions run [#46236914389](https://github.com/thandanh83-sys/CoreAI/actions/runs/46236914389) passed all seven jobs.
+- The new source validator confirmed eight pinned gitlinks and the full inventory (25,131 blobs / 374,005,419 bytes).
+- JavaScript suite: 310/310 library tests and 66/66 agent subsystem tests passed.
+- This is a complete default-branch tracked-tree import at pinned commits, not a line-by-line security review of every source file or a copy of externally hosted model weights.
