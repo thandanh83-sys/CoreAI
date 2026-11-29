@@ -1,0 +1,885 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thandanh83-sys.github.io/CoreAI/schemas/ai-metadata.schema.json",
+  "title": "CoreAI Unified AI Metadata Envelope",
+  "description": "Optional, namespaced metadata registry for AI hubs, models, agents, taxonomy, RAG, prompts, safety, observability, sources, clients, tools, memory, evaluation and pipelines. This is a metadata contract, not a credential store or telemetry collection mandate.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ai.hub.id": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.name": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.version": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.tier": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.domain": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.scope": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.locale": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.encoding": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.updated_at": {
+          "type": "integer",
+          "description": "Optional hub metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.hub.created_at": {
+          "type": "integer",
+          "description": "Optional hub metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.hub.owner": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.maintainer": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.visibility": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.status": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.license": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.checksum": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.schema_version": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.taxonomy_version": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.namespace": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.hub.cluster_id": {
+          "type": "string",
+          "description": "Optional hub metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.primary": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.reasoning": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.embedding": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.vision": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.audio": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.code": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.reranker": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.classifier": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.translator": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.guardrail": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.fallback": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.provider": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.context_window": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.max_tokens": {
+          "type": "integer",
+          "description": "Optional model metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.model.temperature": {
+          "type": "number",
+          "description": "Optional model metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.model.top_p": {
+          "type": "number",
+          "description": "Optional model metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.model.top_k": {
+          "type": "number",
+          "description": "Optional model metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.model.quantization": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.weights_format": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.model.latency_tier": {
+          "type": "string",
+          "description": "Optional model metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.id": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.role": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.group": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.mode": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.max_steps": {
+          "type": "integer",
+          "description": "Optional agent metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.agent.timeout_sec": {
+          "type": "integer",
+          "description": "Optional agent metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.agent.retry_limit": {
+          "type": "integer",
+          "description": "Optional agent metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.agent.backoff_ms": {
+          "type": "integer",
+          "description": "Optional agent metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.agent.concurrency": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.priority": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.memory_scope": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.tool_access": {
+          "type": "array",
+          "description": "Optional agent metadata; validate against the owning subsystem contract.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ai.agent.approval_required": {
+          "type": "boolean",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.parent_id": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.trace_id": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.span_id": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.session_id": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.state": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.checkpoint_id": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.agent.version": {
+          "type": "string",
+          "description": "Optional agent metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.ai_type": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.industry": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.subject": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.topic": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.use_case": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.modality": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.platform": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.deployment": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.pricing_model": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.skill_level": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.language": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.region": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.compliance": {
+          "type": "array",
+          "description": "Optional tax metadata; validate against the owning subsystem contract.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ai.tax.data_format": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.integration": {
+          "type": "array",
+          "description": "Optional tax metadata; validate against the owning subsystem contract.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ai.tax.workflow_stage": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.output_format": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.input_format": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.automation_level": {
+          "type": "string",
+          "description": "Optional tax metadata; validate against the owning subsystem contract."
+        },
+        "ai.tax.confidence_score": {
+          "type": "number",
+          "description": "Optional tax metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.rag.index_name": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.vector_db": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.vector_dim": {
+          "type": "integer",
+          "description": "Optional rag metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.rag.metric": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.chunk_size": {
+          "type": "integer",
+          "description": "Optional rag metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.rag.chunk_overlap": {
+          "type": "integer",
+          "description": "Optional rag metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.rag.splitter": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.top_k": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.score_threshold": {
+          "type": "number",
+          "description": "Optional rag metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.rag.rerank_enabled": {
+          "type": "boolean",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.hybrid_search": {
+          "type": "boolean",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.source_doc_id": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.source_uri": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.page_number": {
+          "type": "integer",
+          "description": "Optional rag metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.rag.section_path": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.citation_key": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.freshness_ttl": {
+          "type": "integer",
+          "description": "Optional rag metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.rag.indexed_at": {
+          "type": "integer",
+          "description": "Optional rag metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.rag.doc_hash": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.rag.acl_group": {
+          "type": "string",
+          "description": "Optional rag metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.id": {
+          "type": "string",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.template": {
+          "type": "string",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.version": {
+          "type": "string",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.variables": {
+          "type": "array",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ai.prompt.system_hash": {
+          "type": "string",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.few_shot_count": {
+          "type": "integer",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.prompt.output_schema": {
+          "type": "object",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.eval_score": {
+          "type": "number",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.prompt.locale": {
+          "type": "string",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.author": {
+          "type": "string",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.deprecated": {
+          "type": "boolean",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.channel": {
+          "type": "string",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.safety_profile": {
+          "type": "string",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract."
+        },
+        "ai.prompt.cost_est": {
+          "type": "number",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.prompt.tags": {
+          "type": "array",
+          "description": "Optional prompt metadata; validate against the owning subsystem contract.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ai.safety.risk_level": {
+          "type": "string",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.pii_detected": {
+          "type": "boolean",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.policy_id": {
+          "type": "string",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.filter_action": {
+          "type": "string",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.hallucination_risk": {
+          "type": "number",
+          "description": "Optional safety metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.safety.grounded": {
+          "type": "boolean",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.audit_flag": {
+          "type": "boolean",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.redacted_fields": {
+          "type": "array",
+          "description": "Optional safety metadata; validate against the owning subsystem contract.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ai.safety.moderation_verdict": {
+          "type": "string",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.allowed_domains": {
+          "type": "array",
+          "description": "Optional safety metadata; validate against the owning subsystem contract.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ai.safety.blocked_domains": {
+          "type": "array",
+          "description": "Optional safety metadata; validate against the owning subsystem contract.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ai.safety.sandbox_mode": {
+          "type": "boolean",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.rate_limit_key": {
+          "type": "string",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.quota_tier": {
+          "type": "string",
+          "description": "Optional safety metadata; validate against the owning subsystem contract."
+        },
+        "ai.safety.retention_days": {
+          "type": "integer",
+          "description": "Optional safety metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.obs.latency_ms": {
+          "type": "number",
+          "description": "Optional obs metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.obs.ttft_ms": {
+          "type": "number",
+          "description": "Optional obs metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.obs.tokens_in": {
+          "type": "string",
+          "description": "Optional obs metadata; validate against the owning subsystem contract."
+        },
+        "ai.obs.tokens_out": {
+          "type": "string",
+          "description": "Optional obs metadata; validate against the owning subsystem contract."
+        },
+        "ai.obs.tokens_total": {
+          "type": "string",
+          "description": "Optional obs metadata; validate against the owning subsystem contract."
+        },
+        "ai.obs.cost_usd": {
+          "type": "number",
+          "description": "Optional obs metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.obs.cache_hit": {
+          "type": "boolean",
+          "description": "Optional obs metadata; validate against the owning subsystem contract."
+        },
+        "ai.obs.error_code": {
+          "type": "string",
+          "description": "Optional obs metadata; validate against the owning subsystem contract."
+        },
+        "ai.obs.worker_id": {
+          "type": "string",
+          "description": "Optional obs metadata; validate against the owning subsystem contract."
+        },
+        "ai.obs.queue_name": {
+          "type": "string",
+          "description": "Optional obs metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.type": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.url": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.repo": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.branch": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.commit_sha": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.feed_url": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.api_endpoint": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.http_status": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.etag": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.last_modified": {
+          "type": "string",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.crawl_depth": {
+          "type": "integer",
+          "description": "Optional source metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.source.stars": {
+          "type": "number",
+          "description": "Optional source metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.source.downloads": {
+          "type": "number",
+          "description": "Optional source metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.source.is_open_source": {
+          "type": "boolean",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.source.is_deprecated": {
+          "type": "boolean",
+          "description": "Optional source metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.os": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.os_version": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.device_model": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.app_version": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.network_type": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.push_token": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.intent": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.action_type": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.deeplink": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.client.timezone": {
+          "type": "string",
+          "description": "Optional client metadata; validate against the owning subsystem contract."
+        },
+        "ai.tool.name": {
+          "type": "string",
+          "description": "Optional tool metadata; validate against the owning subsystem contract."
+        },
+        "ai.tool.version": {
+          "type": "string",
+          "description": "Optional tool metadata; validate against the owning subsystem contract."
+        },
+        "ai.tool.transport": {
+          "type": "string",
+          "description": "Optional tool metadata; validate against the owning subsystem contract."
+        },
+        "ai.tool.auth_type": {
+          "type": "string",
+          "description": "Optional tool metadata; validate against the owning subsystem contract."
+        },
+        "ai.tool.side_effect": {
+          "type": "boolean",
+          "description": "Optional tool metadata; validate against the owning subsystem contract."
+        },
+        "ai.tool.idempotent": {
+          "type": "boolean",
+          "description": "Optional tool metadata; validate against the owning subsystem contract."
+        },
+        "ai.tool.schema_ref": {
+          "type": "string",
+          "description": "Optional tool metadata; validate against the owning subsystem contract."
+        },
+        "ai.tool.sandboxed": {
+          "type": "boolean",
+          "description": "Optional tool metadata; validate against the owning subsystem contract."
+        },
+        "ai.mem.short_term_id": {
+          "type": "string",
+          "description": "Optional mem metadata; validate against the owning subsystem contract."
+        },
+        "ai.mem.long_term_id": {
+          "type": "string",
+          "description": "Optional mem metadata; validate against the owning subsystem contract."
+        },
+        "ai.mem.episodic_id": {
+          "type": "string",
+          "description": "Optional mem metadata; validate against the owning subsystem contract."
+        },
+        "ai.mem.semantic_id": {
+          "type": "string",
+          "description": "Optional mem metadata; validate against the owning subsystem contract."
+        },
+        "ai.mem.ttl_sec": {
+          "type": "integer",
+          "description": "Optional mem metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.mem.importance": {
+          "type": "number",
+          "description": "Optional mem metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.mem.user_pref_hash": {
+          "type": "string",
+          "description": "Optional mem metadata; validate against the owning subsystem contract."
+        },
+        "ai.eval.benchmark": {
+          "type": "string",
+          "description": "Optional eval metadata; validate against the owning subsystem contract."
+        },
+        "ai.eval.accuracy": {
+          "type": "number",
+          "description": "Optional eval metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.eval.f1_score": {
+          "type": "number",
+          "description": "Optional eval metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.eval.bleu": {
+          "type": "number",
+          "description": "Optional eval metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.eval.rouge": {
+          "type": "number",
+          "description": "Optional eval metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.eval.pass_at_1": {
+          "type": "number",
+          "description": "Optional eval metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.eval.arena_elo": {
+          "type": "number",
+          "description": "Optional eval metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        },
+        "ai.eval.dataset_version": {
+          "type": "string",
+          "description": "Optional eval metadata; validate against the owning subsystem contract."
+        },
+        "ai.eval.judge_model": {
+          "type": "string",
+          "description": "Optional eval metadata; validate against the owning subsystem contract."
+        },
+        "ai.eval.run_id": {
+          "type": "string",
+          "description": "Optional eval metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.stage": {
+          "type": "string",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.dag_id": {
+          "type": "string",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.batch_id": {
+          "type": "string",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.partition_key": {
+          "type": "string",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.dedup_key": {
+          "type": "string",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.rewrite_applied": {
+          "type": "boolean",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.validator_verdict": {
+          "type": "string",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.next_agent": {
+          "type": "string",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.prev_agent": {
+          "type": "string",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract."
+        },
+        "ai.pipe.completed_at": {
+          "type": "integer",
+          "description": "Optional pipe metadata; validate against the owning subsystem contract.",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "metadata"
+  ]
+}

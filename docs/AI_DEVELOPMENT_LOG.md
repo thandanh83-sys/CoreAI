@@ -314,3 +314,14 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Documented `library/shared/` as internal helper code without a component manifest; it does not increase the active component/agent inventory.
 - This change deliberately does not bulk-rewrite every similar object guard across unrelated systems.
 - GitHub Actions run [46228328051](https://github.com/thandanh83-sys/CoreAI/actions/runs/46228328051) for commit `cae25506c1c227238f4f4b8efb7ed4cf25f64612` completed successfully: both JavaScript and Python jobs passed.
+
+
+## 2026-11-29 — Unified AI and HTML metadata registry
+
+- Added a provider-neutral JSON Schema for the 200 proposed namespaced AI metadata keys across hub, model, agent, taxonomy, RAG, prompt, safety, observability, source, client, tool, memory, evaluation and pipeline namespaces.
+- Added a field registry with data types, optionality, classification and privacy/security handling notes. All fields are optional; credentials and raw secrets are explicitly excluded.
+- Reviewed the 210 proposed HTML meta examples as a web-document reference rather than runtime configuration. Documented recommended, conditional, legacy/low-value, invalid-as-meta HTTP header, placeholder and duplicate/conflicting categories.
+- Security controls such as CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy are not treated as effective arbitrary meta http-equiv directives; they belong in HTTP response headers.
+- No user/device telemetry, push token, location or preference collection is activated by defining metadata fields. Collection requires a separate purpose, consent/legal basis, access and retention policy.
+- Integrated schema and policy references into the root README. Existing component manifest and platform request contracts remain backward-compatible.
+- Validation status: schema/catalog consistency and CI are pending the workflow for this commit.

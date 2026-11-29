@@ -32,6 +32,12 @@
 - [Platform configuration example](configs/platform/ai-platform.example.ini): cấu hình tham khảo, chưa được runtime hiện tại tự nạp.
 - [Resource taxonomy](CATALOG/resource-taxonomy.json): nhãn đa chiều AI_TYPE, IND, SUB và USE.
 
+## Metadata thống nhất
+
+- [AI Metadata Schema](schemas/ai-metadata.schema.json): hợp đồng metadata namespaced, tùy chọn cho 200 trường AI.
+- [AI Metadata Field Registry](CATALOG/ai-metadata-fields.json): từ điển trường, kiểu dữ liệu và phân loại quyền riêng tư.
+- [HTML Metadata Policy](docs/HTML_METADATA_POLICY.md): đánh giá 210 ví dụ HTML meta, phân biệt metadata hợp lệ, legacy, placeholder và HTTP security headers.
+
 ## Các lớp năng lực
 
 1. **Input:** text preprocessing, intent/entity extraction, document chunking.
