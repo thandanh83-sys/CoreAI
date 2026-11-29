@@ -10,7 +10,7 @@ Kho lưu trữ nghiên cứu của CoreAI. Tên thư mục phản ánh **năng l
 | `prompt-quality-evaluation/` | [thandanh83-sys/Prompt](https://github.com/thandanh83-sys/Prompt) | Rule taxonomy, prompt classification, report validation và scoring | 6 tệp; phần deterministic đã được chuyển hóa |
 | `game-content-validation/` | [thandanh83-sys/Plants-vs.-Zombies](https://github.com/thandanh83-sys/Plants-vs.-Zombies) | Content schema, validation và game event examples | 34 tệp chọn lọc; game runtime không được kích hoạt |
 | `simulation-agent-behavior/` | [thandanh83-sys/Dungeon](https://github.com/thandanh83-sys/Dungeon) | Agent simulation, needs, state, behavior và save/content patterns | 22 tệp chọn lọc; GDScript/Godot chỉ để tham khảo |
-| `vendor/google-langextract/` | [google/langextract](https://github.com/google/langextract) | Structured extraction, source grounding, provider adapters, tests và docs | 151 tệp văn bản upstream; Apache-2.0; 6 ảnh được lập chỉ mục riêng |
+| `document-extraction-grounding/` | [google/langextract](https://github.com/google/langextract) | Phân đoạn tài liệu, trích xuất có cấu trúc, căn chỉnh span và grounding theo nguồn | 151 tệp văn bản upstream; Apache-2.0; 6 ảnh được lập chỉ mục riêng |
 
 ## Quy tắc lưu trữ
 
