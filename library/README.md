@@ -39,13 +39,29 @@ Không cần sửa danh sách import/agent trung tâm để thêm component. Age
 
 - Prompt Linter Core and Agent Contract Builder.
 - Utility Decision Engine, Metric State Assessment Engine and Needs-Driven Utility Agent.
-- Local Agent Runtime, Versioned State Store, Bounded Task Memory, Experience Archive, JSON Content Registry and Cached JSON Data Hub.
+- Local Agent Runtime, Versioned State Store, Bounded Task Memory, Experience Archive, Unified Memory, JSON Content Registry and Cached JSON Data Hub.
 - Lifecycle State Machine, Condition Engine, Objective Evaluator, Spatial Grid Memory and Dialogue Rule Engine.
 - Event Bus, Game Content Validator, Game Content QA Agent, Game Content Role Catalog and Sequence Scheduler.
 
 ## Evolution proposal components
 
 - `evolution/skill_forge/`: mines repeated ordered capability sequences from completed, evaluator-approved ExperienceArchive records; emits non-executable proposals only and never writes to the active registry.
+
+## Memory foundations
+
+- `memory_systems/unified_memory/`: scoped, source-backed fact ledger with append-only assertion/retraction/supersession events; exact-field queries and KnowledgeGraph projection, not vector search or model learning.
+
+## Governance components
+
+- `governance/scope_router/`: default-deny scope, principal, intent and capability rules; principal authentication remains external.
+- `governance/safety_invariant_checker/`: fail-closed action metadata preflight for denied capabilities, payload bounds, write approval and network hostname allowlists; not a sandbox/firewall.
+- `governance/audit_logger/`: append-only local metadata journal with a SHA-256 hash chain; not a digital signature or tamper-proof remote ledger.
+
+## Adapter and evolution foundations
+
+- `adapters/external_agent_adapter/`: read-only envelope adapter with injected transport and authorization; no direct networking or credentials.
+- `evolution/evolution_engine/`: compares benchmark reports from a host-injected runner and flags regressions; it cannot generate code, write to Git or merge.
+- `evolution/skill_forge/`: mines repeated evaluated capability sequences into non-executable human-review proposals.
 
 ## Godot-native helper catalog
 
@@ -54,7 +70,7 @@ The proposed Godot 4.2+ / GDScript helper inventory is documented in `../CATALOG
 ## Runtime and safety boundaries
 
 - Node.js currently imports local JavaScript/ESM. Python bridges must be explicitly reviewed and invoked; GDScript and browser-only modules remain reference-only unless a native runtime is deliberately added.
-- No source provider adapter is enabled in active library.
+- No concrete model-provider network adapter is enabled. ExternalAgentAdapter is a read-only protocol boundary with a host-injected transport, not a live provider or agent connection.
 - `sources/` is not scanned/executed by component registry.
 - `PlatformRequestValidator` does not provide authentication; the API/platform adapter must supply a trusted principal.
 - `TaskPlaybookPlanner` only selects curated plans; it is not an LLM planner or execution engine.

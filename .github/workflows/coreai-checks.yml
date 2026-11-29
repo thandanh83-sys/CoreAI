@@ -41,6 +41,10 @@ jobs:
           python-version: "3.12"
       - name: Run provider-independent Prompt Linter tests
         run: python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
+      - name: Validate benchmark registry and safe evolution defaults
+        run: python scripts/validate-benchmarks.py
+      - name: Validate governance and adapter contract schemas
+        run: python scripts/validate-contract-schemas.py
 
   gdscript-catalog:
     runs-on: ubuntu-latest

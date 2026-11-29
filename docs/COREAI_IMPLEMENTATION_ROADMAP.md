@@ -30,11 +30,11 @@ Read this roadmap together with:
 | Routing | Intent classifier, registry, `AgentPipelineOrchestrator` | End-to-end ingress/session/context service |
 | Planning | `TaskPlaybookPlanner` selects reviewed playbooks | Additional curated playbooks; no free-form model planner today |
 | Workflow execution | `WorkflowGraphEngine` supports supplied DAG execution | Durable jobs, leases, distributed recovery and operational supervisor |
-| Model selection | `ModelProviderRouter` chooses caller-injected adapters | Concrete provider adapter, transport, secret isolation and model runtime |
-| Retrieval | Local lexical search, knowledge graph, local knowledge agent | Ingestion lifecycle; embeddings/vector search only when separately designed |
-| Persistence | JSON content/cache and `VersionedStateStore` | Shared transactional store, object storage and cross-device session service |
-| Governance | Contract/schema/evidence validators and static network policy checks | Central policy enforcement, approval service, DLP and audit lifecycle |
-| Operations | Diagnostic runner and CI checks | Service health, metrics, tracing, alerting, SLOs and deployment automation |
+| Model selection | `ModelProviderRouter` chooses caller-injected adapters; ExternalAgentAdapter is a read-only protocol boundary | Concrete provider adapter, controlled network transport, secret isolation and model runtime |
+| Retrieval | Local lexical search, KnowledgeGraph, UnifiedMemory exact-field fact ledger | Ingestion lifecycle, source trust, embeddings/vector search and retrieval evaluation |
+| Persistence | JSON content/cache, `VersionedStateStore`, ExperienceArchive and UnifiedMemory local provenance ledger | Shared transactional store, object storage, cross-device sessions and distributed memory |
+| Governance | ScopeRouter, SafetyInvariantChecker, AuditLogger, signed goal-contract schema, HostAgent authorization preflight | Trusted signature verifier, approval service, DLP/redaction lifecycle, external oversight and remote immutable audit |
+| Operations | Diagnostic runner, six benchmark contracts and EvolutionEngine baseline/candidate evaluator | Sandboxed runner, production telemetry, metrics/tracing, alerting, SLOs and deployment automation |
 
 ## Phase 0 — Freeze the contracts
 
@@ -133,6 +133,12 @@ Required controls:
 
 **Exit criteria:** storage adapters pass contract tests; migrations and restore are tested; retention and tenant-isolation tests pass. Do not claim distributed storage until it is actually deployed and exercised.
 
+### Phase 3 follow-up — Unified Memory local foundation
+
+`library/memory_systems/unified_memory/` now provides an append-only, scope-filtered fact ledger with source IDs, confidence and timestamps. Retraction and supersession are additional events, not destructive overwrites. It can project active facts into the existing `KnowledgeGraph`.
+
+This is not vector memory, semantic search, distributed synchronization, automatic memory consolidation, sheaf consistency, MARL or continual model training. Source trust, privacy classification, principal authentication and scope binding remain caller/host responsibilities.
+
 ## Phase 4 — Provider and client adapters
 
 **Model provider adapters**
@@ -147,6 +153,10 @@ Required controls:
 - Long-running tasks should return a task ID and use polling or authenticated event delivery.
 
 **Exit criteria:** adapter contract tests cover success, provider errors, timeout, cancellation, malformed response, credential absence and usage metadata. Client tests verify that credentials are never embedded in shipped bundles.
+
+### Phase 4 follow-up — External agent protocol boundary
+
+`library/adapters/external_agent_adapter/` validates a scoped, read-only request and delegates to host-injected transport and authorization functions. There is no bundled HTTP client, endpoint discovery, credential loader, remote write action or unrestricted egress. The host transport must enforce destination allowlists, TLS, deadlines and response validation.
 
 ## Phase 5 — Governance and guardrails
 
@@ -165,6 +175,12 @@ Do not treat regex, a prompt instruction or a static INI flag as a complete secu
 
 **Exit criteria:** tests prove denied tools cannot run, untrusted input cannot change policy, tenant boundaries hold, sensitive payloads are redacted, and write actions require an auditable approval decision.
 
+### Phase 5 follow-up — Local governance foundations
+
+Implemented `ScopeRouter` (default-deny scope/capability rules), `SafetyInvariantChecker` (action metadata preflight) and `AuditLogger` (append-only local hash-chain metadata). Added `schemas/goal-contract.schema.json` and structural schema validation.
+
+These modules do not authenticate users, verify Ed25519 signatures, issue approvals, provide a process sandbox/firewall, redact arbitrary PII or create tamper-proof remote audit storage. Do not treat their presence as a complete production Governance Plane.
+
 ## Phase 6 — Observability, evaluation and release
 
 **Goal:** make the system diagnosable before increasing autonomy or scale.
@@ -177,6 +193,12 @@ Do not treat regex, a prompt instruction or a static INI flag as a complete secu
 - Define deployment rollbacks, configuration versioning, alert thresholds and service ownership.
 
 **Exit criteria:** each service has health checks, dashboards/alerts, repeatable evaluations, rollback instructions and CI coverage. A passing unit test is not a production-readiness assessment.
+
+### Phase 6 follow-up — Benchmark and evolution evaluator
+
+`tools/benchmarks/foundation-regression-suite.json` records six deterministic benchmark contracts. `scripts/validate-benchmarks.py` validates the registry. `EvolutionEngine` compares baseline/candidate reports returned by a host-injected runner and flags regressions.
+
+The runner must itself be sandboxed by the host. EvolutionEngine cannot generate source code, write files, create Git commits, open or merge pull requests, or bypass human review. A non-regressing report is only eligible for review, not deployment approval.
 
 ## Reuse map for the six OpenAI references
 

@@ -633,3 +633,30 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Added HostAgent tests for scoped archive writes and for preserving execution results when archive persistence fails.
 - Updated HostAgent manifest/discovery/search metadata and architecture documentation. ExperienceArchive remains optional and is not required for local HostAgent execution.
 - GitHub Actions run [#46234229865](https://github.com/thandanh83-sys/CoreAI/actions/runs/46234229865) passed all seven jobs after HostAgent archive integration, including JavaScript tests, agent subsystem tests, generated catalog verification and all platform/catalog validators.
+## 2026-11-29 — Governance, unified memory, adapter and evolution foundations
+
+### Implemented
+
+- Added `ScopeRouter` with default-deny scope/principal/intent/capability rules and explicit deny precedence.
+- Added `SafetyInvariantChecker` for prohibited capabilities, payload limits, write approval preflight and explicit network-host allowlists.
+- Added `AuditLogger` with an append-only local event journal, SHA-256 hash chain, scope-filtered reads and capacity fail-closed behavior.
+- Added JSON Schema contracts for goal contracts, reviewed skill manifests, provenance-backed memory facts and external-agent request envelopes.
+- Added `UnifiedMemory`: scoped source-backed facts, confidence/timestamps, exact-field retrieval, append-only retraction/supersession and KnowledgeGraph projection.
+- Added read-only `ExternalAgentAdapter` using host-injected transport and authorization; no direct network client or credential loader.
+- Added `EvolutionEngine` to compare host-executed baseline/candidate benchmark reports and flag regressions; no code generation, repository writes or automatic merge.
+- Added six foundation benchmark contracts and Python validators for benchmark registry and governance schema structure.
+
+### Runtime and trust boundaries
+
+- ScopeRouter expects an already authenticated principal. SafetyInvariantChecker is a policy preflight, not an OS sandbox or firewall.
+- AuditLogger hash chaining detects accidental edits but is not a signature or immutable remote audit.
+- UnifiedMemory is a local fact ledger, not a vector database, semantic retrieval service, distributed memory or continual-learning system.
+- ExternalAgentAdapter is read-only and transport-injected; production DNS/egress/TLS and endpoint security remain host transport responsibilities.
+- EvolutionEngine requires a sandboxed host benchmark runner and only produces review decisions. It cannot create code, commits, PRs or merges.
+
+### Catalog reconciliation
+
+- Registered six new system/adapter components; expected inventory is 56 enabled components and five agent manifests.
+- Added `adapters` and `governance` categories and mapped new foundations into the 200-capability catalog without upgrading any capability to COMPLETE.
+- Added category READMEs and validators to CI.
+- CI result for this commit will be recorded after GitHub Actions completes.

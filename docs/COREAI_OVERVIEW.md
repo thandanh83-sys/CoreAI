@@ -13,14 +13,14 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Git-tracked files | 546 | Toàn bộ blob trong cây `main` sau khi đồng bộ source indexes và thêm ModelProviderRouter |
-| Component manifests | 50 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
-| Enabled components | 50 | Thành phần được bật trong catalog phát hiện |
+| Git-tracked files | 624 | Blob trong recursive Git tree sau khi hoàn thiện category guides và governance/adapters foundations |
+| Component manifests | 56 | Manifest tìm thấy dưới `library/`, bao gồm HostAgent experimental |
+| Enabled components | 56 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
 
-Số liệu trong bảng là snapshot kiểm kê trước HostAgent. Sau thay đổi ở commit `fc709c2fb953d822eba06b1d3e4675911bb6b3cc` và các commit đồng bộ catalog, số component enabled hiện tại là **48** (bao gồm HostAgent experimental); số agent manifests vẫn là **5**. Tổng tracked-file count chưa được kiểm kê lại trong lượt cập nhật này.
+Số liệu trên được đối chiếu với recursive Git tree và `CATALOG/discovered-components.json` sau lần rà soát hiện tại. Component count bao gồm các module experimental đang `enabled` trong manifest; điều đó không đồng nghĩa chúng đã sẵn sàng production. Agent manifests vẫn là **5**.
 
 ## 3. Source archive
 
@@ -31,11 +31,15 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 ### `agent_systems`
 `agent-pipeline-orchestrator`, `game-content-qa-agent`, `host-agent`, `local-knowledge-agent`, `needs-driven-utility-agent`, `network-policy-agent`, `task-playbook-planner`, `work-item-dispatch-planner`, `workflow-graph-engine`
 
+### `adapters`
+`external-agent-adapter` — read-only protocol; transport/authorization do host inject
+
 ### `data_and_model_adapters`
 `model-provider-router`
 
 ### `evolution`
-`skill-forge` — chỉ sinh đề xuất kỹ năng có chứng cứ; chưa phát hành skill
+`evolution-engine` — so sánh benchmark baseline/candidate, không tự sửa repo
+`skill-forge` — đề xuất kỹ năng có chứng cứ; không tự publish
 
 ### `conversation_systems`
 `contemplative-question-engine`, `dialogue-rule-engine`
@@ -49,8 +53,11 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 ### `knowledge_systems`
 `cached-json-data-hub`, `json-content-registry`, `knowledge-graph`, `local-text-search`
 
+### `governance`
+`audit-logger`, `safety-invariant-checker`, `scope-router` — local preflight/audit foundations
+
 ### `memory_systems`
-`bounded-task-memory`, `conversation-context-memory`, `experience-archive`, `grid-memory`, `versioned-state-store`
+`bounded-task-memory`, `conversation-context-memory`, `experience-archive`, `grid-memory`, `unified-memory`, `versioned-state-store`
 
 ### `output_processing`
 `extraction-pass-merger`, `response-normalizer`
@@ -93,6 +100,11 @@ Các lớp trên có thể phối hợp nhưng không phải bản sao nhau. Xem
 - **CachedJsonDataHub:** cache collection JSON theo tên file.
 - **VersionedStateStore:** persistence có version/schema/migration/backup.
 - **ExperienceArchive:** bounded, scope-filtered run metadata, step status traces and evaluator outcomes; raw prompts/outputs are rejected.
+- **UnifiedMemory:** scoped provenance-backed fact ledger with append-only retract/supersede events and exact-field search; no embeddings or distributed sync.
+- **ScopeRouter / SafetyInvariantChecker:** default-deny scope routing and declarative preflight checks; not authentication, sandboxing or a firewall.
+- **AuditLogger:** local metadata-only hash-chain journal; not a digital signature or immutable remote service.
+- **ExternalAgentAdapter:** read-only request/response contract over host-injected transport; no direct network client.
+- **EvolutionEngine:** baseline/candidate benchmark comparison via host runner; no code generation or repo write.
 - **SkillForge:** mines recurring ordered capability patterns from completed, evaluator-approved runs and emits non-executable proposals; no code or registry publication.
 - **ConversationContextMemory / BoundedTaskMemory / GridMemory:** các phạm vi memory khác nhau, không gom thành một store chung.
 
@@ -104,7 +116,7 @@ Prompt Linter Core là logic kiểm định; Prompt Linter Agent chỉ là facad
 
 - Có `ModelProviderRouter` để chọn adapter được inject theo operation/model/capability; chưa có provider adapter cụ thể hoặc model runtime hoạt động.
 - Không có embedding/vector search chuyên dụng đã xác minh.
-- Chưa có long-term semantic memory backend tổng quát; ExperienceArchive hiện chỉ là kho metadata thực thi có giới hạn, không phải unified memory.
+- UnifiedMemory hiện là local provenance fact ledger và ExperienceArchive là execution metadata archive; chưa có vector/semantic retrieval, distributed memory, automatic consolidation hay continual model learning.
 - Các agent hiện tại chủ yếu là deterministic/local wrappers; không tự suy luận bằng model nếu không có provider integration rõ ràng.
 - `NetworkPolicyAgent` hiện là read-only static analysis, trạng thái cần adaptation; không được xem là hệ thống bảo mật đã kiểm định.
 
@@ -116,7 +128,7 @@ npm --prefix library test
 python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 ```
 
-CI workflow `.github/workflows/coreai-checks.yml` chạy JavaScript tests, Python Prompt Linter tests và kiểm tra catalog không bị lệch so với manifests.
+CI workflow `.github/workflows/coreai-checks.yml` chạy JavaScript/agent tests, Python Prompt Linter, catalog generation, platform/config validators, capability catalogs, benchmark registry và governance schema structure checks.
 
 ## 10. Quy tắc mở rộng
 

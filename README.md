@@ -3,7 +3,7 @@
 **Kho nghiên cứu và thư viện thành phần AI độc lập.** CoreAI phân loại theo năng lực kỹ thuật, giữ mã nguồn tham khảo riêng, và chỉ đưa thành phần đã được chuyển hóa vào runtime sau khi có hợp đồng và kiểm thử.
 
 [![CI](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml/badge.svg?branch=main)](https://github.com/thandanh83-sys/CoreAI/actions/workflows/coreai-checks.yml)
-![Components](https://img.shields.io/badge/components-50-brightgreen)
+![Components](https://img.shields.io/badge/components-56-brightgreen)
 ![Agents](https://img.shields.io/badge/agents-5-blue)
 
 ## Bản đồ repository
@@ -23,7 +23,7 @@
 
 ## Trạng thái hiện tại
 
-- **50 component enabled** được phát hiện từ manifest trong `library/`, bao gồm HostAgent ở trạng thái experimental.
+- **56 component enabled** được phát hiện từ manifest trong `library/`, bao gồm HostAgent ở trạng thái experimental.
 - **5 agent** có type `agent`; system điều phối không bị tính nhầm thành agent.
 - **55 mục** trong `CATALOG/modules.json` là ledger lịch sử/nguồn tham khảo, không phải số component đang chạy.
 - Không có kết luận rằng các heuristic/rule engine là mô hình LLM hay autonomous reasoning.
@@ -46,6 +46,19 @@
 - HostAgent can optionally append scoped execution metadata to ExperienceArchive; it still does not persist raw prompts or model outputs.
 - The archive is metadata-only: raw prompts, inputs, model outputs and free-form error strings are rejected. Skill Forge does not generate code or publish components.
 
+## Memory, governance and evolution foundations
+
+- [Unified Memory](library/memory_systems/unified_memory/): local provenance-backed fact ledger with scoped exact queries and non-destructive retraction/supersession ([guide](docs/UNIFIED_MEMORY.md)).
+- [Governance Plane](docs/GOVERNANCE.md): [Scope Router](library/governance/scope_router/), [Safety Invariant Checker](library/governance/safety_invariant_checker/) and [Audit Logger](library/governance/audit_logger/). These are local policy/audit foundations, not a complete authentication, approval or sandbox service.
+- [Goal contract schema](schemas/goal-contract.schema.json), [skill manifest schema](schemas/skill-manifest.schema.json) and [memory fact schema](schemas/memory-fact.schema.json).
+- [Evolution Engine](library/evolution/evolution_engine/): baseline/candidate benchmark comparison only; no code generation, repository writes or automatic merge.
+- [Benchmark registry](tools/benchmarks/foundation-regression-suite.json): six reference benchmark contracts, checked by `python scripts/validate-benchmarks.py`.
+
+## External agent protocol
+
+- [External Agent Adapter](library/adapters/external_agent_adapter/): scoped read-only request/response validation with host-injected transport and authorization ([envelope schema](schemas/external-agent-envelope.schema.json)).
+- No concrete network client, remote credentials, unrestricted egress or remote write action is bundled.
+
 ## Expanded capability catalog
 
 CoreAI now records 200 additional capability areas (numbers **9–208**) across seven groups. This is a reference-only taxonomy and gap analysis, not 200 new runtime components.
@@ -55,7 +68,7 @@ CoreAI now records 200 additional capability areas (numbers **9–208**) across 
 - [Capability catalog schema](schemas/expanded-capabilities.schema.json): JSON Schema contract.
 - Validation: `python scripts/validate-expanded-capabilities.py`.
 
-Initial mapping: **121** records have related foundations (partial coverage only), while **79** have no directly mapped enabled component. The catalog does not promote either group to complete implementation status.
+Initial mapping: **125** records have related foundations (partial coverage only), while **75** have no directly mapped enabled component. The catalog does not promote either group to complete implementation status.
 
 ## Unified Platform, Proxy & Metadata Registry
 
@@ -126,6 +139,8 @@ npm --prefix library test
 python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
 python scripts/validate-platform-config.py configs/platform/ai-platform.example.ini
 python scripts/validate-config-bundle.py
+python scripts/validate-benchmarks.py
+python scripts/validate-contract-schemas.py
 ```
 
 GitHub Actions kiểm tra JavaScript, Python bridge, Prompt Linter và tính nhất quán của catalog trên mỗi push vào `main`.
