@@ -177,6 +177,57 @@
     ],
     "benchmark": [
       "evolution-engine"
+    ],
+    "machine-learning": [
+      "collaborative-filtering-recommender",
+      "decision-tree-classifier",
+      "kmeans-clustering",
+      "knn-classifier",
+      "naive-bayes-text-classifier",
+      "q-learning-agent"
+    ],
+    "bayesian": [
+      "naive-bayes-text-classifier"
+    ],
+    "naive-bayes": [
+      "naive-bayes-text-classifier"
+    ],
+    "knn": [
+      "knn-classifier"
+    ],
+    "decision-tree": [
+      "decision-tree-classifier"
+    ],
+    "clustering": [
+      "kmeans-clustering"
+    ],
+    "kmeans": [
+      "kmeans-clustering"
+    ],
+    "reinforcement-learning": [
+      "q-learning-agent"
+    ],
+    "q-learning": [
+      "q-learning-agent"
+    ],
+    "recommendation": [
+      "collaborative-filtering-recommender"
+    ],
+    "collaborative-filtering": [
+      "collaborative-filtering-recommender"
+    ],
+    "vector-search": [
+      "vector-similarity-index"
+    ],
+    "embedding": [
+      "transformers-js-pipeline-adapter",
+      "vector-similarity-index"
+    ],
+    "transformer": [
+      "transformers-js-pipeline-adapter"
+    ],
+    "multimodal": [
+      "transformers-js-pipeline-adapter"
     ]
   },
   "component_search": [
@@ -280,6 +331,26 @@
       "manifest_path": "library/knowledge_systems/cached_json_data_hub/component.json"
     },
     {
+      "id": "collaborative-filtering-recommender",
+      "type": "module",
+      "name": "User-Based Collaborative Filtering Recommender",
+      "category": "machine_learning",
+      "keywords": [
+        "collaborative filtering",
+        "recommendation system",
+        "user based recommender",
+        "cosine similarity",
+        "user item ratings"
+      ],
+      "capabilities": [
+        "fit-user-item-ratings",
+        "compute-user-neighborhood-similarity",
+        "predict-unseen-item-ratings",
+        "recommend-unrated-items"
+      ],
+      "manifest_path": "library/machine_learning/collaborative_filtering_recommender/component.json"
+    },
+    {
       "id": "condition-engine",
       "type": "system",
       "name": "Condition Evaluation Engine",
@@ -357,6 +428,28 @@
         "report-orphan-data"
       ],
       "manifest_path": "library/validation_and_safety/dataset_integrity_validator/component.json"
+    },
+    {
+      "id": "decision-tree-classifier",
+      "type": "module",
+      "name": "CART Decision Tree Classifier",
+      "category": "machine_learning",
+      "keywords": [
+        "decision tree",
+        "CART",
+        "Gini impurity",
+        "supervised learning",
+        "interpretable classifier",
+        "tree model"
+      ],
+      "capabilities": [
+        "fit-cart-classifier",
+        "split-numeric-features-by-gini",
+        "predict-class-from-tree",
+        "estimate-leaf-class-probabilities",
+        "export-decision-tree"
+      ],
+      "manifest_path": "library/machine_learning/decision_tree_classifier/component.json"
     },
     {
       "id": "diagnostic-runner",
@@ -728,6 +821,48 @@
       "manifest_path": "library/knowledge_systems/json_content_registry/component.json"
     },
     {
+      "id": "kmeans-clustering",
+      "type": "module",
+      "name": "K-Means Clustering",
+      "category": "machine_learning",
+      "keywords": [
+        "k-means",
+        "kmeans++",
+        "unsupervised learning",
+        "clustering",
+        "centroid",
+        "inertia"
+      ],
+      "capabilities": [
+        "cluster-numeric-feature-vectors",
+        "fit-kmeans-centroids",
+        "assign-cluster-labels",
+        "report-clustering-inertia"
+      ],
+      "manifest_path": "library/machine_learning/kmeans_clustering/component.json"
+    },
+    {
+      "id": "knn-classifier",
+      "type": "module",
+      "name": "K-Nearest Neighbors Classifier",
+      "category": "machine_learning",
+      "keywords": [
+        "k-nearest neighbors",
+        "knn",
+        "instance-based learning",
+        "supervised classification",
+        "euclidean distance",
+        "manhattan distance"
+      ],
+      "capabilities": [
+        "fit-nearest-neighbor-classifier",
+        "query-nearest-neighbors",
+        "predict-class-by-neighbor-vote",
+        "estimate-neighbor-vote-probabilities"
+      ],
+      "manifest_path": "library/machine_learning/knn_classifier/component.json"
+    },
+    {
       "id": "knowledge-graph",
       "type": "module",
       "name": "Local Knowledge Graph",
@@ -846,6 +981,27 @@
         "invoke-selected-provider-adapter"
       ],
       "manifest_path": "library/data_and_model_adapters/model_provider_router/component.json"
+    },
+    {
+      "id": "naive-bayes-text-classifier",
+      "type": "module",
+      "name": "Multinomial Naive Bayes Text Classifier",
+      "category": "machine_learning",
+      "keywords": [
+        "naive bayes",
+        "bayesian classification",
+        "multinomial naive bayes",
+        "text classification",
+        "spam classification",
+        "sentiment baseline"
+      ],
+      "capabilities": [
+        "fit-text-classifier",
+        "predict-text-label",
+        "estimate-class-probabilities",
+        "inspect-classifier-vocabulary"
+      ],
+      "manifest_path": "library/machine_learning/naive_bayes_text_classifier/component.json"
     },
     {
       "id": "needs-driven-utility-agent",
@@ -994,6 +1150,27 @@
         "output-bounds"
       ],
       "manifest_path": "library/core_systems/python_runtime_adapter/component.json"
+    },
+    {
+      "id": "q-learning-agent",
+      "type": "module",
+      "name": "Tabular Q-Learning Agent",
+      "category": "machine_learning",
+      "keywords": [
+        "Q-learning",
+        "reinforcement learning",
+        "temporal difference",
+        "epsilon greedy",
+        "Q-table",
+        "discrete action space"
+      ],
+      "capabilities": [
+        "select-epsilon-greedy-action",
+        "update-tabular-q-values",
+        "decay-exploration-rate",
+        "export-and-restore-q-table"
+      ],
+      "manifest_path": "library/machine_learning/q_learning_agent/component.json"
     },
     {
       "id": "request-response-bus",
@@ -1242,6 +1419,27 @@
         "elapsed-time-policy"
       ],
       "manifest_path": "library/reasoning_and_decision/utility_engine/component.json"
+    },
+    {
+      "id": "vector-similarity-index",
+      "type": "system",
+      "name": "Vector Similarity Index",
+      "category": "knowledge_systems",
+      "keywords": [
+        "vector search",
+        "embedding index",
+        "cosine similarity",
+        "nearest vector",
+        "semantic retrieval adapter"
+      ],
+      "capabilities": [
+        "index-caller-provided-vectors",
+        "search-vectors-by-cosine-similarity",
+        "search-vectors-by-dot-product",
+        "search-vectors-by-euclidean-distance",
+        "filter-vector-metadata"
+      ],
+      "manifest_path": "library/knowledge_systems/vector_similarity_index/component.json"
     },
     {
       "id": "versioned-state-store",

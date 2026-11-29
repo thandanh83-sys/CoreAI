@@ -2,7 +2,7 @@
   "schema_version": 2,
   "taxonomy_basis": "Technical responsibility and reusable capability; generated from enabled component.json manifests.",
   "source_of_truth": "CATALOG/discovered-components.json",
-  "enabled_component_count": 56,
+  "enabled_component_count": 63,
   "categories": [
     {
       "id": "adapters",
@@ -97,7 +97,21 @@
         "cached-json-data-hub",
         "json-content-registry",
         "knowledge-graph",
-        "local-text-search"
+        "local-text-search",
+        "vector-similarity-index"
+      ]
+    },
+    {
+      "id": "machine_learning",
+      "path": "library/machine_learning/",
+      "purpose": "Thuật toán học máy cục bộ: Bayesian, instance-based, tree-based, clustering, recommender và reinforcement learning.",
+      "modules": [
+        "collaborative-filtering-recommender",
+        "decision-tree-classifier",
+        "kmeans-clustering",
+        "knn-classifier",
+        "naive-bayes-text-classifier",
+        "q-learning-agent"
       ]
     },
     {

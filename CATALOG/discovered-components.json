@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 56,
-  "enabled_count": 56,
+  "component_count": 64,
+  "enabled_count": 63,
   "components": [
     {
       "schema_version": 1,
@@ -197,6 +197,44 @@
     },
     {
       "schema_version": 1,
+      "id": "collaborative-filtering-recommender",
+      "type": "module",
+      "name": "User-Based Collaborative Filtering Recommender",
+      "version": "1.0.0",
+      "category": "machine_learning",
+      "description": "A local user-based collaborative filtering model using centered cosine similarity, neighborhood-weighted rating deviations and cold-start fallback.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "CollaborativeFilteringRecommender",
+      "capabilities": [
+        "fit-user-item-ratings",
+        "compute-user-neighborhood-similarity",
+        "predict-unseen-item-ratings",
+        "recommend-unrated-items"
+      ],
+      "keywords": [
+        "collaborative filtering",
+        "recommendation system",
+        "user based recommender",
+        "cosine similarity",
+        "user item ratings"
+      ],
+      "tags": [
+        "recommender-system",
+        "neighborhood-model",
+        "local-only",
+        "no-llm"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "status": "ORIGINAL_PROVIDER_INDEPENDENT_IMPLEMENTATION",
+      "manifest_path": "library/machine_learning/collaborative_filtering_recommender/component.json",
+      "component_path": "library/machine_learning/collaborative_filtering_recommender/",
+      "entrypoint_path": "library/machine_learning/collaborative_filtering_recommender/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "condition-engine",
       "type": "system",
       "name": "Condition Evaluation Engine",
@@ -361,6 +399,50 @@
       "manifest_path": "library/validation_and_safety/dataset_integrity_validator/component.json",
       "component_path": "library/validation_and_safety/dataset_integrity_validator",
       "entrypoint_path": "library/validation_and_safety/dataset_integrity_validator/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "decision-tree-classifier",
+      "type": "module",
+      "name": "CART Decision Tree Classifier",
+      "version": "1.0.0",
+      "category": "machine_learning",
+      "description": "A compact numeric CART classifier using Gini impurity, exhaustive threshold candidates, deterministic tie-breaking and bounded tree depth.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "DecisionTreeClassifier",
+      "capabilities": [
+        "fit-cart-classifier",
+        "split-numeric-features-by-gini",
+        "predict-class-from-tree",
+        "estimate-leaf-class-probabilities",
+        "export-decision-tree"
+      ],
+      "keywords": [
+        "decision tree",
+        "CART",
+        "Gini impurity",
+        "supervised learning",
+        "interpretable classifier",
+        "tree model"
+      ],
+      "tags": [
+        "supervised-learning",
+        "tree-based-model",
+        "interpretable",
+        "local-only"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/scikit-learn/scikit-learn",
+      "source_commit": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+      "source_paths": [
+        "sklearn/tree/_classes.py"
+      ],
+      "manifest_path": "library/machine_learning/decision_tree_classifier/component.json",
+      "component_path": "library/machine_learning/decision_tree_classifier/",
+      "entrypoint_path": "library/machine_learning/decision_tree_classifier/index.js"
     },
     {
       "schema_version": 1,
@@ -1110,6 +1192,92 @@
     },
     {
       "schema_version": 1,
+      "id": "kmeans-clustering",
+      "type": "module",
+      "name": "K-Means Clustering",
+      "version": "1.0.0",
+      "category": "machine_learning",
+      "description": "A deterministic seeded K-Means clustering implementation with K-Means++-style initialization, bounded iterations, centroid updates and inertia reporting.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "KMeansClustering",
+      "capabilities": [
+        "cluster-numeric-feature-vectors",
+        "fit-kmeans-centroids",
+        "assign-cluster-labels",
+        "report-clustering-inertia"
+      ],
+      "keywords": [
+        "k-means",
+        "kmeans++",
+        "unsupervised learning",
+        "clustering",
+        "centroid",
+        "inertia"
+      ],
+      "tags": [
+        "unsupervised-learning",
+        "clustering",
+        "local-only",
+        "seeded-deterministic"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/scikit-learn/scikit-learn",
+      "source_commit": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+      "source_paths": [
+        "sklearn/cluster/_kmeans.py"
+      ],
+      "manifest_path": "library/machine_learning/kmeans_clustering/component.json",
+      "component_path": "library/machine_learning/kmeans_clustering/",
+      "entrypoint_path": "library/machine_learning/kmeans_clustering/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "knn-classifier",
+      "type": "module",
+      "name": "K-Nearest Neighbors Classifier",
+      "version": "1.0.0",
+      "category": "machine_learning",
+      "description": "A supervised instance-based classifier with Euclidean or Manhattan distance, stable neighbor ordering and uniform or inverse-distance voting.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "KNearestNeighborsClassifier",
+      "capabilities": [
+        "fit-nearest-neighbor-classifier",
+        "query-nearest-neighbors",
+        "predict-class-by-neighbor-vote",
+        "estimate-neighbor-vote-probabilities"
+      ],
+      "keywords": [
+        "k-nearest neighbors",
+        "knn",
+        "instance-based learning",
+        "supervised classification",
+        "euclidean distance",
+        "manhattan distance"
+      ],
+      "tags": [
+        "supervised-learning",
+        "instance-based-model",
+        "local-only",
+        "no-llm"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/scikit-learn/scikit-learn",
+      "source_commit": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+      "source_paths": [
+        "sklearn/neighbors/_classification.py"
+      ],
+      "manifest_path": "library/machine_learning/knn_classifier/component.json",
+      "component_path": "library/machine_learning/knn_classifier/",
+      "entrypoint_path": "library/machine_learning/knn_classifier/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "knowledge-graph",
       "type": "module",
       "name": "Local Knowledge Graph",
@@ -1360,6 +1528,50 @@
       "manifest_path": "library/data_and_model_adapters/model_provider_router/component.json",
       "component_path": "library/data_and_model_adapters/model_provider_router",
       "entrypoint_path": "library/data_and_model_adapters/model_provider_router/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "naive-bayes-text-classifier",
+      "type": "module",
+      "name": "Multinomial Naive Bayes Text Classifier",
+      "version": "1.0.0",
+      "category": "machine_learning",
+      "description": "A local supervised text classifier using class priors, token counts, log probabilities and Laplace smoothing; no model provider or external dependency.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "NaiveBayesTextClassifier",
+      "capabilities": [
+        "fit-text-classifier",
+        "predict-text-label",
+        "estimate-class-probabilities",
+        "inspect-classifier-vocabulary"
+      ],
+      "keywords": [
+        "naive bayes",
+        "bayesian classification",
+        "multinomial naive bayes",
+        "text classification",
+        "spam classification",
+        "sentiment baseline"
+      ],
+      "tags": [
+        "supervised-learning",
+        "probabilistic-model",
+        "local-only",
+        "deterministic",
+        "no-llm"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/scikit-learn/scikit-learn",
+      "source_commit": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+      "source_paths": [
+        "sklearn/naive_bayes.py"
+      ],
+      "manifest_path": "library/machine_learning/naive_bayes_text_classifier/component.json",
+      "component_path": "library/machine_learning/naive_bayes_text_classifier/",
+      "entrypoint_path": "library/machine_learning/naive_bayes_text_classifier/index.js"
     },
     {
       "schema_version": 1,
@@ -1641,6 +1853,50 @@
       "manifest_path": "library/core_systems/python_runtime_adapter/component.json",
       "component_path": "library/core_systems/python_runtime_adapter",
       "entrypoint_path": "library/core_systems/python_runtime_adapter/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "q-learning-agent",
+      "type": "module",
+      "name": "Tabular Q-Learning Agent",
+      "version": "1.0.0",
+      "category": "machine_learning",
+      "description": "A small tabular Q-learning implementation with epsilon-greedy action selection, terminal-aware temporal-difference updates and serializable Q-table state.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "QLearningAgent",
+      "capabilities": [
+        "select-epsilon-greedy-action",
+        "update-tabular-q-values",
+        "decay-exploration-rate",
+        "export-and-restore-q-table"
+      ],
+      "keywords": [
+        "Q-learning",
+        "reinforcement learning",
+        "temporal difference",
+        "epsilon greedy",
+        "Q-table",
+        "discrete action space"
+      ],
+      "tags": [
+        "reinforcement-learning",
+        "tabular-learning",
+        "local-only",
+        "no-model-provider"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repository": "https://github.com/Farama-Foundation/Gymnasium",
+      "source_commit": "ea0634c3451899530ad8f510d05db0d128901a00",
+      "source_paths": [
+        "gymnasium/core.py"
+      ],
+      "status": "REVIEWED_TABULAR_RL_PRIMITIVE",
+      "manifest_path": "library/machine_learning/q_learning_agent/component.json",
+      "component_path": "library/machine_learning/q_learning_agent/",
+      "entrypoint_path": "library/machine_learning/q_learning_agent/index.js"
     },
     {
       "schema_version": 1,
@@ -2049,6 +2305,52 @@
     },
     {
       "schema_version": 1,
+      "id": "transformers-js-pipeline-adapter",
+      "type": "adapter",
+      "name": "Transformers.js Pipeline Adapter",
+      "version": "0.1.0",
+      "category": "data_and_model_adapters",
+      "description": "An optional host-injected adapter for text, image and audio pipeline tasks; the host supplies the Transformers.js pipeline factory and approved model identifier.",
+      "enabled": false,
+      "entrypoint": "index.js",
+      "export": "TransformersJSPipelineAdapter",
+      "capabilities": [
+        "adapt-transformers-js-text-pipelines",
+        "adapt-transformers-js-vision-pipelines",
+        "adapt-transformers-js-audio-pipelines",
+        "lazy-initialize-host-supplied-pipeline"
+      ],
+      "keywords": [
+        "Hugging Face Transformers.js",
+        "transformer inference",
+        "text classification",
+        "image classification",
+        "speech recognition",
+        "multimodal adapter"
+      ],
+      "tags": [
+        "optional-runtime",
+        "host-injected",
+        "no-implicit-model-download",
+        "not-enabled"
+      ],
+      "dependencies": [
+        "@huggingface/transformers (optional; installed and configured by host)"
+      ],
+      "source_repository": "https://github.com/huggingface/transformers.js",
+      "source_commit": "890e398f3fe99e52e855ffc4f2c81fccbe762dd5",
+      "source_paths": [
+        "packages/transformers/src/pipelines.js",
+        "packages/transformers/src/pipelines/text-classification.js",
+        "packages/transformers/src/pipelines/image-classification.js"
+      ],
+      "status": "REVIEWED_OPTIONAL_RUNTIME_NOT_INSTALLED",
+      "manifest_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/component.json",
+      "component_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/",
+      "entrypoint_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/index.js"
+    },
+    {
+      "schema_version": 1,
       "id": "unified-memory",
       "type": "system",
       "name": "Provenance-Aware Unified Memory Ledger",
@@ -2124,6 +2426,45 @@
       "manifest_path": "library/reasoning_and_decision/utility_engine/component.json",
       "component_path": "library/reasoning_and_decision/utility_engine",
       "entrypoint_path": "library/reasoning_and_decision/utility_engine/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "vector-similarity-index",
+      "type": "system",
+      "name": "Vector Similarity Index",
+      "version": "1.0.0",
+      "category": "knowledge_systems",
+      "description": "A dependency-free in-memory vector index with cosine, dot-product and Euclidean ranking; accepts caller-generated embeddings and does not create embeddings itself.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "VectorSimilarityIndex",
+      "capabilities": [
+        "index-caller-provided-vectors",
+        "search-vectors-by-cosine-similarity",
+        "search-vectors-by-dot-product",
+        "search-vectors-by-euclidean-distance",
+        "filter-vector-metadata"
+      ],
+      "keywords": [
+        "vector search",
+        "embedding index",
+        "cosine similarity",
+        "nearest vector",
+        "semantic retrieval adapter"
+      ],
+      "tags": [
+        "vector-retrieval",
+        "caller-provided-embeddings",
+        "no-embedding-model",
+        "in-memory"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "status": "VECTOR_INDEX_ONLY_NO_EMBEDDING_MODEL",
+      "manifest_path": "library/knowledge_systems/vector_similarity_index/component.json",
+      "component_path": "library/knowledge_systems/vector_similarity_index/",
+      "entrypoint_path": "library/knowledge_systems/vector_similarity_index/index.js"
     },
     {
       "schema_version": 1,
