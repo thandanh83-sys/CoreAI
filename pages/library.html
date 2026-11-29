@@ -3,8 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#dcecf8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dcecf8" id="theme-color">
+  <script>
+    (() => {
+      let theme = "light";
+      try {
+        const saved = localStorage.getItem("coreai-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+        else if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch {
+        theme = "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <meta name="description" content="Các nhóm component và agent manifest trong thư viện hoạt động của CoreAI.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://thandanh83-sys.github.io/CoreAI/pages/library.html">
@@ -22,10 +35,12 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/layouts.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/themes.css">
   <script type="module" src="../js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a><div class="ambient-wash" aria-hidden="true"></div>
+  <div class="theme-light-spill" aria-hidden="true"></div>
   
   <header class="topbar">
     <div class="wrap nav">
@@ -51,6 +66,10 @@
         <a href="../pages/status.html">Trạng thái</a>
       </nav>
       <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Bật chế độ tối">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.1A8.5 8.5 0 0 1 8.9 3.3 8.8 8.8 0 1 0 20.7 15.1Z"/></svg>
+        </button>
         <a class="button button-primary nav-github" href="https://github.com/thandanh83-sys/CoreAI" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         <button class="menu-button" id="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="site-nav">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
