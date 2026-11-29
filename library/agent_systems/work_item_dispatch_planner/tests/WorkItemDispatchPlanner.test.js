@@ -19,7 +19,7 @@ test("excludes non-dispatchable, inactive, claimed and running work", () => {
 
 test("requires all configured labels and blocks unresolved dependencies", () => {
   const planner = new WorkItemDispatchPlanner({requiredLabels:["ai","ready"]});
-  const result = planner.plan({items:[item("a",{labels:["ai"]}),item("b",{blocked_by:[{id:"x",state:"In Progress"}]}),item("c",{labels:["ai","ready"],blocked_by:[{id:"x",state:"Done"}]})]});
+  const result = planner.plan({items:[item("a",{labels:["ai"]}),item("b",{labels:["ai","ready"],blocked_by:[{id:"x",state:"In Progress"}]}),item("c",{labels:["ai","ready"],blocked_by:[{id:"x",state:"Done"}]})]});
   assert.deepEqual(result.dispatch.map(x=>x.id),["c"]);
   assert.deepEqual(result.skipped.map(x=>x.reason),["missing_required_label","blocked"]);
 });
