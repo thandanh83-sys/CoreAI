@@ -543,3 +543,32 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Initial CI run [46232742154](https://github.com/thandanh83-sys/CoreAI/actions/runs/46232742154) exposed four fixture failures because the first test fixtures did not declare the newly required capability policies; no production component regression was indicated by those assertions.
 - Updated the test fixtures and added explicit policy/write-approval coverage. GitHub Actions run [46232755204](https://github.com/thandanh83-sys/CoreAI/actions/runs/46232755204) completed successfully: JavaScript suite, agent subsystem package tests, generated catalog verification, platform config/schema validation, configuration bundle validation, Prompt Linter tests and all catalog validators passed.
 - This CI result is for commit `d2ff6013f5b1344d6206bf148fcd63662a217fa2`; later documentation/manifest metadata edits are separate commits and trigger their own CI.
+
+## 2026-11-29 — Expanded capability taxonomy (200 items)
+
+### Source and reconciliation
+
+- Added the 200 user-supplied additional capability areas, preserving their numbering from **9 through 208** and their seven supplied thematic groupings.
+- Reconciled each record against the 48 enabled component manifests in `CATALOG/discovered-components.json` at the mapping baseline.
+- The mapping identifies **121 PARTIAL_FOUNDATION** records and **79 NOT_IMPLEMENTED** records. A partial mapping means related components cover only part of a target capability; it is not an end-to-end implementation claim.
+- Forty-four distinct enabled components are referenced by at least one partial-foundation record.
+- No empty component manifests, new agents, provider integrations, databases, or runtime services were created for this catalog.
+
+### Repository changes
+
+- Added `CATALOG/expanded-capabilities.json` with stable IDs, original numbering/names, operation scope, status, related component IDs and coverage notes.
+- Added `schemas/expanded-capabilities.schema.json`.
+- Added `scripts/validate-expanded-capabilities.py` to enforce the 200 records, continuous numbering, seven group ranges, unique IDs, allowed status semantics and valid enabled-component references.
+- Added `docs/EXPANDED_CAPABILITY_CATALOG.md`; linked the catalog/schema/guide/validator from `CATALOG/index.json`, the root README and this architecture overview.
+- Added the validator to GitHub Actions as its own job.
+
+### Status interpretation
+
+- `PARTIAL_FOUNDATION` is not a statement that the requested capability is complete or production-ready.
+- `NOT_IMPLEMENTED` means no directly related enabled component was mapped from the current discovered catalog.
+- These 200 records are a capability taxonomy and implementation-gap map, not 200 installed features and not a replacement for the existing eight capability layers.
+
+### Validation boundary
+
+- Catalog generation checked all 200 numbers are continuous and all related component IDs exist in the enabled component catalog.
+- GitHub Actions run for the commit containing the validator/catalog/documentation wiring is the authoritative CI result; no local execution is claimed by this log entry.
