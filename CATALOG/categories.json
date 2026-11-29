@@ -2,7 +2,7 @@
   "schema_version": 2,
   "taxonomy_basis": "Technical responsibility and reusable capability; generated from enabled component.json manifests.",
   "source_of_truth": "CATALOG/discovered-components.json",
-  "enabled_component_count": 46,
+  "enabled_component_count": 47,
   "categories": [
     {
       "id": "agent_systems",
@@ -40,6 +40,14 @@
         "local-agent-runtime",
         "python-runtime-adapter",
         "request-response-bus"
+      ]
+    },
+    {
+      "id": "data_and_model_adapters",
+      "path": "library/data_and_model_adapters/",
+      "purpose": "Chọn và kết nối adapter mô hình/dịch vụ dữ liệu theo contract độc lập provider.",
+      "modules": [
+        "model-provider-router"
       ]
     },
     {
@@ -136,7 +144,7 @@
     }
   ],
   "empty_capability_gaps": [
-    "No general-purpose LLM/model registry or provider adapter framework is verified in the active runtime.",
+    "A provider-independent adapter selector exists, but no concrete model provider adapter or live model runtime is registered.",
     "No dedicated embedding/vector retrieval implementation is verified; LocalTextSearch is lexical TF-IDF/inverted-index retrieval.",
     "No reusable long-term memory backend is verified; current memory modules are bounded, local or explicitly file-backed."
   ]

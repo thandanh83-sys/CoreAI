@@ -11,6 +11,12 @@ Kho lưu trữ nghiên cứu của CoreAI. Tên thư mục phản ánh **năng l
 | `game-content-validation/` | [thandanh83-sys/Plants-vs.-Zombies](https://github.com/thandanh83-sys/Plants-vs.-Zombies) | Content schema, validation và game event examples | 34 tệp chọn lọc; game runtime không được kích hoạt |
 | `simulation-agent-behavior/` | [thandanh83-sys/Dungeon](https://github.com/thandanh83-sys/Dungeon) | Agent simulation, needs, state, behavior và save/content patterns | 22 tệp chọn lọc; GDScript/Godot chỉ để tham khảo |
 | `document-extraction-grounding/` | [google/langextract](https://github.com/google/langextract) | Phân đoạn tài liệu, trích xuất có cấu trúc, căn chỉnh span và grounding theo nguồn | 151 tệp văn bản upstream; Apache-2.0; 6 ảnh được lập chỉ mục riêng |
+| `continuous-work-orchestration/` | [openai/symphony](https://github.com/openai/symphony) | Work-item orchestration, workspace isolation, tracker lifecycle và `WORKFLOW.md` | 8 tệp chọn lọc; Apache-2.0; tree index 132 blob |
+| `agent-runtime-framework/` | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | Agent runner, tools, guardrails, sessions, handoffs và tracing | 7 tệp chọn lọc; MIT; tree index 1.706 blob |
+| `model-api-client-contracts/` | [openai/openai-python](https://github.com/openai/openai-python) | HTTP client, Responses và audio speech resource contracts | 5 tệp chọn lọc; MIT; tree index 2.692 blob |
+| `ai-workflow-reference-library/` | [openai/openai-cookbook](https://github.com/openai/openai-cookbook) | Agent evaluation, security review, traces, voice và API examples | 5 tệp chọn lọc; MIT; tree index 3.800 blob; không mirror 1GB media/notebooks |
+| `open-weight-model-runtime/` | [openai/gpt-oss](https://github.com/openai/gpt-oss) · [Open Models](https://openai.com/open-models/) | Open-weight model inference, Harmony, tool interface và Responses-compatible serving | 6 tệp chọn lọc; Apache-2.0; tree index 160 blob; model weights không lưu trong repo |
+| `speech-generation-interface/` | [openai/openai-fm](https://github.com/openai/openai-fm) | Speech API route, voice catalogue và TTS browser UI | 5 tệp chọn lọc; MIT; tree index 54 blob |
 
 ## Quy tắc lưu trữ
 

@@ -108,6 +108,25 @@
       "task-playbook-planner",
       "workflow-graph-engine",
       "agent-pipeline-orchestrator"
+    ],
+    "model": [
+      "model-provider-router",
+      "gpt-oss",
+      "model-api-client-contracts"
+    ],
+    "provider": [
+      "model-provider-router",
+      "openai-python",
+      "openai-agents-python"
+    ],
+    "llm": [
+      "model-provider-router",
+      "workflow-graph-engine",
+      "agent-pipeline-orchestrator"
+    ],
+    "adapters": [
+      "model-provider-router",
+      "python-runtime-adapter"
     ]
   },
   "component_search": [
@@ -643,6 +662,28 @@
         "rank-tfidf"
       ],
       "manifest_path": "library/knowledge_systems/local_text_search/component.json"
+    },
+    {
+      "id": "model-provider-router",
+      "type": "system",
+      "name": "Model Provider Router",
+      "category": "data_and_model_adapters",
+      "keywords": [
+        "model provider router",
+        "LLM provider selection",
+        "OpenAI SDK adapter",
+        "Responses API",
+        "speech API",
+        "model adapter registry",
+        "provider fallback policy"
+      ],
+      "capabilities": [
+        "register-model-provider-adapters",
+        "resolve-provider-by-operation-and-model",
+        "filter-providers-by-capabilities",
+        "invoke-selected-provider-adapter"
+      ],
+      "manifest_path": "library/data_and_model_adapters/model_provider_router/component.json"
     },
     {
       "id": "needs-driven-utility-agent",

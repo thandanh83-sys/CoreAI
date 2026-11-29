@@ -13,9 +13,9 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Git-tracked files | 500 | Toàn bộ blob trong cây `main` sau khi bổ sung validator và task planner |
-| Component manifests | 45 | Manifest tìm thấy dưới `library/` |
-| Enabled components | 45 | Thành phần được bật trong catalog phát hiện |
+| Git-tracked files | 546 | Toàn bộ blob trong cây `main` sau khi bổ sung validator và task planner |
+| Component manifests | 47 | Manifest tìm thấy dưới `library/` |
+| Enabled components | 47 | Thành phần được bật trong catalog phát hiện |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | Không tính là runtime component |
@@ -29,7 +29,10 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 ## 4. Phân lớp hoạt động
 
 ### `agent_systems`
-`agent-pipeline-orchestrator`, `game-content-qa-agent`, `local-knowledge-agent`, `needs-driven-utility-agent`, `network-policy-agent`, `task-playbook-planner`, `workflow-graph-engine`
+`agent-pipeline-orchestrator`, `game-content-qa-agent`, `local-knowledge-agent`, `needs-driven-utility-agent`, `network-policy-agent`, `task-playbook-planner`, `work-item-dispatch-planner`, `workflow-graph-engine`
+
+### `data_and_model_adapters`
+`model-provider-router`
 
 ### `conversation_systems`
 `contemplative-question-engine`, `dialogue-rule-engine`
@@ -93,7 +96,7 @@ Prompt Linter Core là logic kiểm định; Prompt Linter Agent chỉ là facad
 
 ## 8. Các năng lực không được tuyên bố quá mức
 
-- Không có general-purpose LLM/model registry đã xác minh.
+- Có `ModelProviderRouter` để chọn adapter được inject theo operation/model/capability; chưa có provider adapter cụ thể hoặc model runtime hoạt động.
 - Không có embedding/vector search chuyên dụng đã xác minh.
 - Không có long-term memory backend tổng quát đã xác minh.
 - Các agent hiện tại chủ yếu là deterministic/local wrappers; không tự suy luận bằng model nếu không có provider integration rõ ràng.
@@ -130,6 +133,6 @@ CoreAI hướng tới một hệ thống AI dùng chung cho iOS, Android, Web, C
 
 ### Ranh giới hiện tại
 
-CoreAI chưa có API Gateway đa nền tảng, cross-device session service, mobile adapters, provider/model router, shared distributed store, vector database, multimodal pipeline hoặc approval service. `RequestResponseBus` có BroadcastChannel transport mẫu, không phải giao thức đồng bộ qua Internet. `WorkflowGraphEngine` thực thi DAG do caller cung cấp; `TaskPlaybookPlanner` chỉ chọn kế hoạch từ playbook đã duyệt, không tự phân rã tác vụ tùy ý và không chạy task. `VersionedStateStore` là local file persistence, không phải shared database.
+CoreAI chưa có API Gateway đa nền tảng, cross-device session service, mobile adapters, concrete provider adapters/model runtime, shared distributed store, vector database, multimodal pipeline hoặc approval service. `RequestResponseBus` có BroadcastChannel transport mẫu, không phải giao thức đồng bộ qua Internet. `ModelProviderRouter` chỉ chọn adapter đã được caller đăng ký, không cung cấp API client hoặc credentials. `WorkflowGraphEngine` thực thi DAG do caller cung cấp; `TaskPlaybookPlanner` chỉ chọn kế hoạch từ playbook đã duyệt, không tự phân rã tác vụ tùy ý và không chạy task. `VersionedStateStore` là local file persistence, không phải shared database.
 
 Không tạo manifest rỗng để đánh dấu agent tương lai là active. Chỉ nâng trạng thái roadmap khi có implementation, contract, test và CI.

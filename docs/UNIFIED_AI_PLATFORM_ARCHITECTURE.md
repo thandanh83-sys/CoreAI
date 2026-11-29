@@ -89,9 +89,9 @@ Hiện CoreAI có local JSON registry/cache, lexical search, in-memory graph và
 
 ## 7. Model/provider layer
 
-Model Router tương lai chọn provider theo capability, policy, availability, latency và budget. Cần chuẩn hóa timeout/cancellation, retry/backoff, usage/cost metadata, capability negotiation, model version pinning và fallback theo policy. Không gửi dữ liệu tới provider chưa được cho phép.
+CoreAI có `ModelProviderRouter`: bộ chọn adapter được host inject theo operation, model, capability, provider ưu tiên và provider bị loại trừ. Bộ chọn không tự tạo HTTP request, đọc credentials, khám phá model, retry hoặc failover.
 
-Hiện CoreAI chưa có general model/provider adapter đang bật. Tên model trong file cấu hình mẫu không phải cấu hình thật.
+Chưa có provider adapter cụ thể được đăng ký và chưa có model inference runtime đang hoạt động. Phần triển khai tiếp theo vẫn cần transport adapter, secret isolation, timeout/cancellation, retry/backoff theo idempotency, usage/cost metadata, capability negotiation, model version pinning và fallback theo policy. Tên model trong file cấu hình mẫu không phải cấu hình thật.
 
 ## 8. iOS, Android, Web, CLI
 

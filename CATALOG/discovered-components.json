@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "component.json manifests under library/",
-  "component_count": 46,
-  "enabled_count": 46,
+  "component_count": 47,
+  "enabled_count": 47,
   "components": [
     {
       "schema_version": 1,
@@ -1075,6 +1075,62 @@
       "manifest_path": "library/knowledge_systems/local_text_search/component.json",
       "component_path": "library/knowledge_systems/local_text_search",
       "entrypoint_path": "library/knowledge_systems/local_text_search/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "model-provider-router",
+      "type": "system",
+      "name": "Model Provider Router",
+      "version": "1.0.0",
+      "category": "data_and_model_adapters",
+      "description": "Selects a caller-injected model provider adapter using explicit operation, model, capability, preference and exclusion constraints.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "ModelProviderRouter",
+      "capabilities": [
+        "register-model-provider-adapters",
+        "resolve-provider-by-operation-and-model",
+        "filter-providers-by-capabilities",
+        "invoke-selected-provider-adapter"
+      ],
+      "keywords": [
+        "model provider router",
+        "LLM provider selection",
+        "OpenAI SDK adapter",
+        "Responses API",
+        "speech API",
+        "model adapter registry",
+        "provider fallback policy"
+      ],
+      "tags": [
+        "provider-independent",
+        "deterministic-selection",
+        "adapter-injected",
+        "no-network",
+        "no-credentials",
+        "no-automatic-retry",
+        "no-automatic-failover"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "source_repositories": [
+        "https://github.com/openai/openai-python",
+        "https://github.com/openai/openai-agents-python"
+      ],
+      "source_commits": [
+        "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+        "cecd9eb2152c5b1d617bacb7cedbec726cf7ab45"
+      ],
+      "source_paths": [
+        "src/openai/_base_client.py",
+        "src/agents/models/interface.py",
+        "src/agents/models/multi_provider.py"
+      ],
+      "notes": "New CoreAI-native adapter selector informed by upstream provider/client abstractions. No upstream SDK implementation is copied. Concrete adapters must own their transport, credential handling, schemas, timeout policy and provider-specific tests.",
+      "manifest_path": "library/data_and_model_adapters/model_provider_router/component.json",
+      "component_path": "library/data_and_model_adapters/model_provider_router",
+      "entrypoint_path": "library/data_and_model_adapters/model_provider_router/index.js"
     },
     {
       "schema_version": 1,

@@ -19,7 +19,7 @@
 
 ## Trạng thái hiện tại
 
-- **45 component enabled** được phát hiện từ manifest trong `library/`.
+- **47 component enabled** được phát hiện từ manifest trong `library/`.
 - **5 agent** có type `agent`; system điều phối không bị tính nhầm thành agent.
 - **55 mục** trong `CATALOG/modules.json` là ledger lịch sử/nguồn tham khảo, không phải số component đang chạy.
 - Không có kết luận rằng các heuristic/rule engine là mô hình LLM hay autonomous reasoning.
@@ -78,4 +78,5 @@ GitHub Actions kiểm tra JavaScript, Python bridge, Prompt Linter và tính nh�
 - [Adding Components](docs/ADDING_COMPONENTS.md)
 - [Third-party Notices](docs/THIRD_PARTY_NOTICES.md)
 - [Source Archive Index](sources/README.md)
+- [OpenAI Source Review](docs/OPENAI_SOURCE_REVIEW.md)
 - [Prompts](prompts/README.md) · [Playbooks](playbooks/README.md) · [Knowledge](knowledge/README.md) · [Experiments](experiments/README.md)

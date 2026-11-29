@@ -107,7 +107,7 @@ These components are separate layers, not duplicates:
 4. `WorkflowGraphEngine` — executes a supplied DAG with dependency gates, bounded concurrency, retries, timeouts and cancellation.
 5. `AgentPipelineOrchestrator` — routes to registered specialist agents and runs sequential/parallel stages.
 
-A future deployed supervisor still needs a tracker adapter, durable claims/leases, workspace isolation, a sandboxed agent runner, an authentication/approval service, persistent session/trace storage and operator monitoring.
+A future deployed supervisor still needs a tracker adapter, durable claims/leases, workspace isolation, a sandboxed agent runner, an authentication/approval service, persistent session/trace storage and operator monitoring. A concrete provider adapter must separately implement transport, credential isolation, request/response mapping, timeout/error handling and provider-specific tests.
 
 ## Source handling and limitations
 
@@ -116,3 +116,13 @@ A future deployed supervisor still needs a tracker adapter, durable claims/lease
 - Binary media, model weights and large notebook/data assets are not mirrored wholesale.
 - Third-party source snapshots are reference-only. The CoreAI runtime registry does not scan or execute `sources/`.
 - Preserve upstream license files and provenance. Any adapted implementation must be independently reviewed, tested and attributed where required.
+
+
+## Provider adapter capability added after the source review
+
+`model-provider-router` is a new provider-independent CoreAI component in `library/data_and_model_adapters/`. It applies explicit selection constraints (operation, optional model, required capabilities, preferred provider and excluded providers) to adapters injected by the host application.
+
+- The implementation is original CoreAI code informed by the provider abstractions visible in the OpenAI Python SDK and Agents SDK.
+- The router never reads credentials, constructs HTTP requests, discovers models, retries requests or silently fails over after a provider error.
+- No concrete provider is registered by default; without an injected adapter, model calls are still unavailable.
+- The component is a tested adapter-selection foundation, not a claim that CoreAI already contains a live OpenAI API integration.

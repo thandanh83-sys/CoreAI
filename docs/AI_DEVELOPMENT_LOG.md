@@ -210,3 +210,35 @@ GitHub API chỉ cho thấy trạng thái đã commit trên remote. Không có d
 - Added `WorkItemDispatchPlanner` based on Symphony's work-item dispatch concepts: explicit dispatchability, active-state eligibility, labels, blockers, claims, retry due time, priority ordering, and global/per-state concurrency caps.
 - Kept dispatch planning separate from TaskPlaybookPlanner, WorkflowGraphEngine and AgentPipelineOrchestrator. The new module is a pure planner; it does not poll trackers, persist leases, create workspaces, execute shell hooks or spawn agents.
 - No model weights, API credentials, provider SDK runtime dependencies, or remote execution behavior were added.
+
+
+## 2026-11-29 — Full OpenAI source-tree audit and provider adapter foundation
+
+### Verified baseline
+
+- Audit base: `main` at `326d53f433b90b8c9c4f460e354f1aedafc74185`.
+- CoreAI recursive tree: 760 entries / 537 tracked blobs, not truncated; 46 component manifests and 5 agent manifests.
+- The five user-linked GitHub repositories have complete recursive tree inventories: Symphony 132 blobs, Agents SDK 1,706, Python SDK 2,692, Cookbook 3,800 and OpenAI.fm 54. The open-weight gpt-oss source tree adds 160 blobs. All six source trees were non-truncated; full file paths, blob SHAs and sizes are recorded in the two research index files.
+- The combined unique upstream inventory is 8,544 tracked blobs. The OpenAI.fm inventory appears in both repository and audio index files for navigation; it is counted once in the unique total.
+
+### Source archive and provenance changes
+
+- Populated the previously empty `OPENAI_REPOSITORIES_TREE_INDEX.json` with all tracked file paths, blob SHAs and sizes for the five user-linked GitHub repositories.
+- Corrected the gpt-oss and OpenAI.fm root tree SHAs in `OPENAI_MODELS_AND_AUDIO_TREE_INDEX.json`; those fields now refer to Git tree objects, not commit IDs.
+- Added missing upstream Symphony `NOTICE`, Elixir `README.md` and `WORKFLOW.md`; added the Agents SDK `LICENSE` and `README.md`; added the gpt-oss `USAGE_POLICY`.
+- Registered six OpenAI source repositories in `CATALOG/repositories.json`; added their source folders to `sources/README.md` and `docs/IMPORT_STATUS.md`.
+- The OpenAI source folders currently preserve 36 selected files. Tree indexes are complete, but the source snapshots are intentionally not represented as byte-for-byte full mirrors. The approximately 1 GB Cookbook, its bulk media/notebooks/data, model weights and complete SDK package trees are not copied.
+
+### CoreAI-native integration
+
+- Added `ModelProviderRouter` to `library/data_and_model_adapters/model_provider_router/`.
+- The router selects caller-injected adapters by operation, optional model, capability requirements, explicit preference and exclusion list. Selection is deterministic and exposes only public adapter descriptors.
+- Provider invocation is single-shot: an adapter error is propagated without implicit retry or failover, avoiding unsafe replay of non-idempotent requests.
+- No API credentials, HTTP implementation, SDK dependency or concrete provider registration were added. The model/provider runtime remains incomplete until dedicated adapters and host-side secret handling exist.
+- Updated generated component catalogs and the category taxonomy; the new component is a system, not an agent.
+
+### Updated inventory and verification boundary
+
+- Expected inventory after this change: 546 tracked blobs, 47 enabled component manifests, 5 agent manifests.
+- New ModelProviderRouter tests are included in the existing Node test suite. GitHub Actions must pass before the implementation is considered verified.
+- This audit covers every upstream tree path and metadata entry plus focused code review of the relevant orchestration, agent, provider-client, model-runtime and speech subsystems. It is not a line-by-line correctness/security audit of all 8,544 upstream files.
