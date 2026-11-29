@@ -7,7 +7,7 @@
   "blob_count": 157,
   "text_files_preserved": 151,
   "binary_images_indexed": 6,
-  "archive_prefix": "sources/vendor/google-langextract/",
+  "archive_prefix": "sources/document-extraction-grounding/",
   "files": [
     {
       "path": ".github/CODEOWNERS",
