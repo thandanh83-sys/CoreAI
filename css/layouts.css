@@ -268,7 +268,7 @@
   border-radius: 12px;
   color: var(--accent-deep);
   background: #e3f0fa;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-size: 1rem;
 }
 .system-copy { display: grid; gap: 1px; }
@@ -340,7 +340,7 @@
 }
 .intro-copy h2 em {
   color: var(--accent-deep);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-weight: 400;
 }
 .intro-text {
@@ -355,7 +355,7 @@
   padding-left: 18px;
   border-left: 2px solid rgba(185, 111, 99, .6);
   color: var(--accent-deep);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-size: 1.2rem;
   font-style: italic;
 }
@@ -478,7 +478,7 @@
 }
 .footer-motto {
   color: var(--muted);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-style: italic;
 }
@@ -504,37 +504,24 @@
     top: calc(100% + 1px);
     right: 0;
     left: 0;
-    display: none;
+    display: grid;
     align-items: stretch;
     padding: 12px 28px 20px;
     border-bottom: 1px solid var(--line);
     background: rgba(230,241,250,.94);
     box-shadow: var(--shadow-sm);
   }
-  .nav-links.open { display: grid; gap: 0; }
-  .nav-links a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 1.04rem; }
+  .js-enabled .nav-links { display: none; }
+  .js-enabled .nav-links.open { display: grid; gap: 0; }
+  .nav-links a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.04rem;
+  }
   .nav-links a:last-child { border-bottom: 0; }
   .nav-links a[aria-current="page"] { color: var(--accent-deep); }
 }
 @media (max-width: 790px) {
-  .nav { min-height: 72px; }
-  .menu-button { display: grid; }
-  .nav-links {
-    position: absolute;
-    top: calc(100% + 1px);
-    right: 0;
-    left: 0;
-    display: none;
-    align-items: stretch;
-    padding: 12px 28px 20px;
-    border-bottom: 1px solid var(--line);
-    background: rgba(231,242,251,.90);
-    box-shadow: var(--shadow-sm);
-  }
-  .nav-links.open { display: grid; gap: 0; }
-  .nav-links a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
-  .nav-links a:last-child { border-bottom: 0; }
-  .nav-actions .button { min-height: 46px; padding-inline: 16px; }
   .hero { padding-top: 70px; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-copy { max-width: 760px; }
