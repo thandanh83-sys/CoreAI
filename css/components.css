@@ -338,7 +338,7 @@
   height: 54px;
   place-items: center;
   transform: rotate(-7deg);
-  border: 1px solid rgba(185, 111, 99, .55);
+  border: 1px solid rgba(62, 118, 163, .38);
   border-radius: 10px 10px 13px 10px;
   color: var(--seal);
   font-family: var(--font-body);
