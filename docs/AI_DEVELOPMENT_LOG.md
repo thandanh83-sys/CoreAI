@@ -1,5 +1,23 @@
 # AI Development Log
 
+
+
+## 2026-11-29 — CoreAI landing page refactor and asset rename
+
+### Reference review
+- Reviewed the public van_hien landing page structure: metadata and preload in the document head; ordered CSS layers for design tokens, base rules, components and layouts; behavior isolated in JavaScript modules.
+- Applied the same separation principle to CoreAI without copying the literature application's navigation, content model or service-worker behavior.
+
+### Changes
+- Rebuilt the CoreAI introduction page around the existing repository purpose, capability boundaries, architecture, workflow, current status and related projects.
+- Moved presentation code out of the HTML into css/variables.css, css/base.css, css/components.css and css/layouts.css; moved interactions into js/main.js.
+- Kept the page Vietnamese-first and retained links to the architecture overview, learning path, component guide, development log, GitHub Actions, Văn Hiến and Prompt.
+- Added responsive navigation, a persisted light/dark theme, keyboard-accessible controls, a skip link and reveal effects that respect reduced-motion preferences.
+- Renamed assets/fc24cc0b835f229bd1105c6733e7052c.jpg to assets/anh_nen.jpg by reusing the existing Git blob SHA 83678805c8050608ca721973fb4918938b70c6bb; the image bytes were not rewritten.
+
+### Scope and validation boundary
+- The changes are limited to the landing page, its presentation/interaction files, the image path and this log. The component library, manifests, catalogs, source snapshots and dependencies were not modified.
+- Static references were aligned to the new file structure. GitHub Actions status must be checked on the resulting commit; no local browser rendering or local test run is claimed by this entry.
 Nhật ký thay đổi kiến trúc và quyết định kỹ thuật của CoreAI. Ghi nhận những gì đã kiểm tra, thay đổi và còn chưa xác minh; không dùng nhật ký này để tuyên bố công việc chưa chạy test.
 
 ## 2026-11-29 — Repository audit and catalog cleanup
