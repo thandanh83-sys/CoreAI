@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="vi" data-theme="dark">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0b1711">
-  <meta name="description" content="CoreAI — thư viện component AI độc lập, có cấu trúc và kiểm chứng được.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eaf4fc">
+  <meta name="description" content="CoreAI — kho nghiên cứu và thư viện thành phần AI độc lập, có cấu trúc và kiểm chứng.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CoreAI — Nền móng AI có cấu trúc">
-  <meta property="og:description" content="Tổ chức component AI. Giữ ranh giới rõ ràng. Kiểm chứng trước khi mở rộng.">
+  <meta property="og:title" content="CoreAI — Trí tuệ có nền móng">
+  <meta property="og:description" content="Học hỏi có chọn lọc. Chuyển hóa có nguyên tắc. Kiểm chứng trước khi mở rộng.">
   <meta property="og:url" content="https://thandanh83-sys.github.io/CoreAI/">
   <meta property="og:image" content="https://thandanh83-sys.github.io/CoreAI/assets/anh_nen.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <title>CoreAI — Nền móng AI có cấu trúc</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d2117'/%3E%3Cpath d='M43 17a19 19 0 1 0 0 30' fill='none' stroke='%238de5ae' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M29 32h20' stroke='%2383dbe2' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>CoreAI — Trí tuệ có nền móng</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e4f1fb'/%3E%3Cpath d='M43 15a21 21 0 1 0 0 34M19 32h26' fill='none' stroke='%23285d88' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/anh_nen.jpg" as="image">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
@@ -23,36 +23,34 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
-  <div class="ambient-overlay" aria-hidden="true"></div>
+  <div class="ambient-wash" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="CoreAI">
+      <a class="brand" href="#top" aria-label="CoreAI — về đầu trang">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none">
-            <path d="M22.8 7.8A12 12 0 1 0 22.8 24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M13 16h13" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M23 7.5a12 12 0 1 0 0 17" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M11 16h15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M17 11.5 21.5 16 17 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="brand-copy">
           <span class="brand-name">COREAI</span>
-          <span class="brand-caption">STRUCTURED INTELLIGENCE</span>
+          <span class="brand-caption">NỀN MÓNG TRÍ TUỆ CÓ CẤU TRÚC</span>
         </span>
       </a>
 
-      <nav class="nav-links" id="site-nav" aria-label="Điều hướng">
-        <a href="#about">Giới thiệu</a>
-        <a href="#capabilities">Năng lực</a>
-        <a href="#structure">Cấu trúc</a>
+      <nav class="nav-links" id="site-nav" aria-label="Điều hướng chính">
+        <a href="#overview">Tổng quan</a>
+        <a href="#architecture">Kiến trúc</a>
+        <a href="#source-map">Mã nguồn</a>
+        <a href="#principles">Nguyên tắc</a>
+        <a href="#status">Trạng thái</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-button" id="theme-toggle" type="button" aria-label="Đổi giao diện" title="Đổi giao diện">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <a class="button button-small button-primary nav-cta" href="https://github.com/thandanh83-sys/CoreAI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="button button-primary" href="https://github.com/thandanh83-sys/CoreAI" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         <button class="menu-button" id="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="site-nav">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
@@ -65,104 +63,239 @@
       <div class="wrap">
         <div class="hero-grid">
           <div class="hero-copy reveal">
-            <p class="eyebrow">AI COMPONENT LIBRARY</p>
-            <h1>Nền móng AI.<span>Có cấu trúc. <em>Có kiểm chứng.</em></span></h1>
-            <p class="hero-description">CoreAI tổ chức các thành phần AI thành module độc lập, dễ hiểu, dễ kiểm tra và mở rộng.</p>
+            <span class="pill"><span class="pill-dot"></span> RESEARCH · STRUCTURE · VALIDATION</span>
+            <h1>Trí tuệ có nền móng.<span>Vững từ <em>cấu trúc.</em></span></h1>
+            <p class="hero-description">CoreAI là kho nghiên cứu và thư viện thành phần AI độc lập. Dự án học hỏi từ nhiều nguồn, chắt lọc phần hữu ích thành những thành phần có ranh giới rõ ràng, rồi kiểm chứng trước khi mở rộng.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="https://github.com/thandanh83-sys/CoreAI" target="_blank" rel="noopener noreferrer">Xem mã nguồn ↗</a>
-              <a class="button button-secondary" href="https://github.com/thandanh83-sys/CoreAI/blob/main/docs/COREAI_OVERVIEW.md">Kiến trúc →</a>
+              <a class="button button-primary" href="#architecture">Khám phá kiến trúc <span aria-hidden="true">→</span></a>
+              <a class="button button-secondary" href="#source-map">Bản đồ mã nguồn <span aria-hidden="true">↘</span></a>
             </div>
+            <p class="hero-note"><span></span> Học điều hay, giữ cách làm có bản sắc.</p>
           </div>
 
-          <div class="hero-visual reveal" aria-label="Các lớp của CoreAI">
-            <div class="orbit orbit-one" aria-hidden="true"></div>
-            <div class="orbit orbit-two" aria-hidden="true"></div>
-            <article class="system-card">
-              <div class="system-card-head">
-                <span class="micro-label">COREAI / SYSTEM LAYERS</span>
-                <span class="live-state"><span></span> MODULAR</span>
+          <div class="hero-visual reveal" aria-label="Sơ đồ khái quát các lớp của CoreAI">
+            <svg class="landscape-ornament" viewBox="0 0 620 500" fill="none" aria-hidden="true">
+              <path d="M24 300c65-55 102-70 159-31 47 32 75 31 118-18 47-53 84-61 136-22 47 36 81 37 159-18" stroke="#86aac5" stroke-width="1.4" opacity=".46"/>
+              <path d="M12 328c71-49 109-59 164-23 48 31 80 29 122-12 48-47 84-53 133-18 48 33 84 31 174-26" stroke="#86aac5" stroke-width="1.2" opacity=".34"/>
+              <path d="M42 355c67-35 113-42 163-12 53 31 87 26 129-8 47-37 87-39 130-10 49 32 89 26 150-13" stroke="#86aac5" stroke-width="1" opacity=".28"/>
+              <path d="M128 219 214 114l72 87 56-59 116 118" stroke="#7da5c1" stroke-width="1.2" opacity=".32"/>
+              <path d="M185 153 214 114l33 40M308 171l34-29 39 47" stroke="#7da5c1" stroke-width="1" opacity=".34"/>
+              <circle cx="442" cy="104" r="39" stroke="#b5cddd" stroke-width="1.2" opacity=".5"/>
+              <circle cx="442" cy="104" r="52" stroke="#b5cddd" stroke-width="1" opacity=".27"/>
+              <path d="M416 397c15-17 32-17 46 0 14-17 31-17 46 0M439 397c8-9 15-9 23 0 8-9 16-9 24 0" stroke="#b16f64" stroke-width="1.4" opacity=".5"/>
+            </svg>
+
+            <article class="architecture-card">
+              <div class="card-heading">
+                <span class="card-micro">COREAI / SYSTEM MAP</span>
+                <span class="card-state">MODULAR</span>
               </div>
-              <h2>Các lớp thành phần</h2>
-              <ol class="pipeline">
-                <li><span class="pipeline-index">01</span><span class="pipeline-copy"><strong>Input</strong><small>Tiếp nhận dữ liệu</small></span><span class="pipeline-tag">DATA</span></li>
-                <li><span class="pipeline-index">02</span><span class="pipeline-copy"><strong>Knowledge &amp; Memory</strong><small>Tri thức và trạng thái</small></span><span class="pipeline-tag">MEMORY</span></li>
-                <li><span class="pipeline-index">03</span><span class="pipeline-copy"><strong>Workflow</strong><small>Điều phối tác vụ</small></span><span class="pipeline-tag">FLOW</span></li>
-                <li><span class="pipeline-index">04</span><span class="pipeline-copy"><strong>Quality &amp; Safety</strong><small>Kiểm tra và giới hạn</small></span><span class="pipeline-tag">CHECK</span></li>
+              <h2>Mỗi lớp, một trách nhiệm.</h2>
+              <ol class="system-layers">
+                <li>
+                  <span class="system-number">01</span>
+                  <span class="system-copy"><strong>Input &amp; Processing</strong><small>Tiếp nhận và chuẩn hóa dữ liệu</small></span>
+                  <span class="system-tag">INPUT</span>
+                </li>
+                <li>
+                  <span class="system-number">02</span>
+                  <span class="system-copy"><strong>Knowledge &amp; Memory</strong><small>Tri thức, ngữ cảnh và trạng thái</small></span>
+                  <span class="system-tag">DATA</span>
+                </li>
+                <li>
+                  <span class="system-number">03</span>
+                  <span class="system-copy"><strong>Workflow &amp; Agents</strong><small>Điều phối các bước công việc</small></span>
+                  <span class="system-tag">FLOW</span>
+                </li>
+                <li>
+                  <span class="system-number">04</span>
+                  <span class="system-copy"><strong>Quality &amp; Governance</strong><small>Kiểm tra, giới hạn và ghi nhận</small></span>
+                  <span class="system-tag">CHECK</span>
+                </li>
               </ol>
-              <div class="system-card-foot"><span>MODULAR DESIGN</span><span>TESTABLE COMPONENTS</span></div>
+              <div class="card-foot"><span>SMALL PARTS</span><span>EXPLICIT BOUNDARIES</span></div>
             </article>
           </div>
         </div>
 
-        <div class="hero-metrics" aria-label="Thống kê thư viện">
-          <div class="metric"><strong>56</strong><span>component enabled</span></div>
-          <div class="metric"><strong>05</strong><span>agent manifests</span></div>
+        <div class="hero-stats" aria-label="Số liệu danh mục CoreAI">
+          <div class="stat"><strong>56</strong><span>component enabled<br>trong thư viện</span></div>
+          <div class="stat"><strong>05</strong><span>agent manifests<br>đã khai báo</span></div>
+          <p class="stat-note">Số liệu theo danh mục repository tại lần rà soát 29/11/2026. Trạng thái enabled không đồng nghĩa mọi thành phần đã sẵn sàng production.</p>
         </div>
       </div>
     </section>
 
-    <section class="intro-band" id="about">
+    <section class="intro-band" id="overview">
       <div class="wrap intro-grid">
-        <div>
-          <p class="eyebrow">COREAI LÀ GÌ?</p>
-          <h2>Một thư viện thành phần AI.<br><span class="serif accent-text">Không phải một mô hình AI.</span></h2>
+        <div class="intro-copy reveal">
+          <p class="eyebrow">TƯ DUY CỐT LÕI</p>
+          <h2>Không gom mọi thứ thành một khối. <em>Tách đúng để hiểu sâu.</em></h2>
         </div>
-        <p>CoreAI tập trung vào xử lý dữ liệu, tri thức, bộ nhớ, điều phối và kiểm định — để từng phần có thể được phát triển, thay thế và kiểm thử riêng.</p>
-      </div>
-    </section>
-
-    <section class="section" id="capabilities">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <p class="eyebrow">NĂNG LỰC CHÍNH</p>
-          <h2>Ba việc CoreAI hướng tới.</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card reveal">
-            <span class="card-symbol">01</span>
-            <h3>Tổ chức</h3>
-            <p>Chia hệ thống thành các component có trách nhiệm rõ ràng.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="card-symbol">02</span>
-            <h3>Kết hợp</h3>
-            <p>Tạo nền tảng để ghép các thành phần thành workflow.</p>
-          </article>
-          <article class="feature-card reveal">
-            <span class="card-symbol">03</span>
-            <h3>Kiểm chứng</h3>
-            <p>Dùng manifest, hợp đồng và test để kiểm tra thay đổi.</p>
-          </article>
+        <div class="intro-text reveal">
+          <p>CoreAI phân biệt rõ tư liệu tham khảo với thành phần đang được phát triển. Mã nguồn từ dự án khác được lưu để nghiên cứu; chỉ phần được chuyển hóa, có hợp đồng và kiểm thử mới thuộc thư viện hoạt động.</p>
+          <p>Đích đến không phải là một bộ sưu tập thật nhiều tên gọi, mà là hệ thống có thể giải thích được: mỗi thành phần làm gì, nhận gì, trả gì và chịu giới hạn nào.</p>
+          <p class="intro-quote">“Đi xa bằng nền móng vững, không bằng những lời hứa lớn.”</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="structure">
+    <section class="section" id="architecture">
       <div class="wrap">
         <div class="section-heading reveal">
-          <p class="eyebrow">CẤU TRÚC REPOSITORY</p>
-          <h2>Rõ nguồn. Rõ thư viện. Rõ trạng thái.</h2>
+          <p class="section-kicker"><span>01</span> KIẾN TRÚC</p>
+          <h2>Từ dữ liệu đầu vào đến kết quả có kiểm soát.</h2>
+          <p>Sơ đồ dưới đây gom các nhóm thành phần theo trách nhiệm chính, giúp người đọc hình dung hệ thống trước khi đi sâu vào từng module.</p>
         </div>
-        <div class="architecture-grid">
-          <article class="layer-card reveal"><span class="layer-number">01</span><h3>sources/</h3><p>Mã nguồn tham khảo.</p></article>
-          <article class="layer-card reveal"><span class="layer-number">02</span><h3>library/</h3><p>Component runtime của CoreAI.</p></article>
-          <article class="layer-card reveal"><span class="layer-number">03</span><h3>CATALOG/ · docs/</h3><p>Danh mục, kiến trúc và nhật ký.</p></article>
+
+        <div class="layer-grid">
+          <article class="layer-card reveal">
+            <div class="layer-top"><span class="layer-number">01 / 04</span><span class="layer-category">INPUT</span></div>
+            <h3>Tiếp nhận &amp; xử lý</h3>
+            <p>Chuẩn hóa văn bản, nhận diện thực thể và xác định ý định để các bước tiếp theo làm việc trên dữ liệu có cấu trúc hơn.</p>
+            <div class="code-tags"><span>text-preprocessor</span><span>document-chunker</span><span>intent-classifier</span></div>
+          </article>
+          <article class="layer-card reveal">
+            <div class="layer-top"><span class="layer-number">02 / 04</span><span class="layer-category">KNOWLEDGE</span></div>
+            <h3>Tri thức &amp; bộ nhớ</h3>
+            <p>Tổ chức dữ liệu, quan hệ và ngữ cảnh theo phạm vi riêng; không đánh đồng tìm kiếm từ khóa với tìm kiếm vector.</p>
+            <div class="code-tags"><span>knowledge-graph</span><span>local-text-search</span><span>unified-memory</span></div>
+          </article>
+          <article class="layer-card reveal">
+            <div class="layer-top"><span class="layer-number">03 / 04</span><span class="layer-category">ORCHESTRATION</span></div>
+            <h3>Điều phối &amp; quy trình</h3>
+            <p>Kết nối component thành chuỗi hoặc đồ thị tác vụ. Bộ lập kế hoạch chọn playbook đã duyệt; không tự ý thực thi một kế hoạch tùy biến.</p>
+            <div class="code-tags"><span>agent-registry</span><span>workflow-graph-engine</span><span>task-playbook-planner</span></div>
+          </article>
+          <article class="layer-card reveal">
+            <div class="layer-top"><span class="layer-number">04 / 04</span><span class="layer-category">QUALITY</span></div>
+            <h3>Kiểm định &amp; quản trị</h3>
+            <p>Kiểm tra hợp đồng, phạm vi và các điều kiện an toàn trước khi cho phép một bước công việc tiếp tục.</p>
+            <div class="code-tags"><span>prompt-linter</span><span>scope-router</span><span>safety-invariant-checker</span></div>
+          </article>
+        </div>
+
+        <div class="flow-strip reveal" aria-label="Luồng công việc khái quát">
+          <span>Tiếp nhận</span><b>→</b><span>Chuẩn hóa</span><b>→</b><span>Tri thức &amp; bộ nhớ</span><b>→</b><span>Điều phối</span><b>→</b><span>Kiểm định</span><b>→</b><span>Kết quả</span>
         </div>
       </div>
     </section>
 
-    <section class="section resources-section">
+    <section class="section section-soft" id="source-map">
       <div class="wrap">
         <div class="section-heading reveal">
-          <p class="eyebrow">TÌM HIỂU THÊM</p>
-          <h2>Đi thẳng tới nội dung.</h2>
+          <p class="section-kicker"><span>02</span> BẢN ĐỒ MÃ NGUỒN</p>
+          <h2>Một repository, những vùng trách nhiệm riêng.</h2>
+          <p>Đây là bản đồ để đọc dự án ngay trên trang giới thiệu. Người đọc có thể hiểu nơi lưu mã hoạt động, tư liệu nghiên cứu, danh mục và tài liệu trước khi mở repository.</p>
         </div>
-        <div class="resource-grid">
-          <a class="resource-card reveal" href="https://github.com/thandanh83-sys/CoreAI"><span>GITHUB</span><strong>Mã nguồn</strong><small>Repository CoreAI.</small><b aria-hidden="true">↗</b></a>
-          <a class="resource-card reveal" href="https://github.com/thandanh83-sys/CoreAI/blob/main/docs/COREAI_OVERVIEW.md"><span>OVERVIEW</span><strong>Kiến trúc</strong><small>Các lớp và ranh giới.</small><b aria-hidden="true">↗</b></a>
-          <a class="resource-card reveal" href="https://github.com/thandanh83-sys/CoreAI/blob/main/docs/AI_DEVELOPMENT_LOG.md"><span>LOG</span><strong>Nhật ký</strong><small>Lịch sử phát triển.</small><b aria-hidden="true">↗</b></a>
+
+        <div class="source-grid">
+          <div class="directory-panel reveal" aria-label="Cây thư mục CoreAI">
+            <div class="directory-bar">
+              <span class="directory-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="directory-label">COREAI / MAIN TREE</span>
+            </div>
+            <div class="directory-body">
+<pre class="directory-tree">CoreAI/
+├── <span class="folder">library/</span>       <span class="hint">thư viện component hoạt động</span>
+├── <span class="folder">sources/</span>       <span class="hint">mã nguồn tham khảo upstream</span>
+├── <span class="folder">CATALOG/</span>       <span class="hint">danh mục và bản đồ năng lực</span>
+├── <span class="folder">schemas/</span>       <span class="hint">hợp đồng dữ liệu</span>
+├── <span class="folder">prompts/</span>       <span class="hint">prompt có phiên bản</span>
+├── <span class="folder">playbooks/</span>     <span class="hint">quy trình đã rà soát</span>
+├── <span class="folder">knowledge/</span>     <span class="hint">tri thức được tuyển chọn</span>
+├── <span class="folder">configs/</span>       <span class="hint">cấu hình mẫu</span>
+├── <span class="folder">experiments/</span>   <span class="hint">thử nghiệm và benchmark</span>
+└── <span class="folder">docs/</span>          <span class="hint">kiến trúc và nhật ký</span></pre>
+            </div>
+            <div class="directory-note">
+              <strong>Ranh giới quan trọng</strong>
+              <p>Registry chỉ quét <code>library/</code>. Mã trong <code>sources/</code> được giữ để học hỏi, đối chiếu và truy xuất nguồn gốc; không tự động được import hoặc thực thi.</p>
+            </div>
+          </div>
+
+          <div class="source-copy reveal">
+            <p class="eyebrow">READ THE PROJECT</p>
+            <h3>Đọc cấu trúc trước, đi vào mã sau.</h3>
+            <p><strong>library/</strong> là nơi chứa component đã được chuyển hóa theo contract/runtime của CoreAI, đi kèm manifest và kiểm thử phù hợp.</p>
+            <p><strong>sources/</strong> là kho tham khảo upstream. Giữ nguyên xuất xứ giúp việc học hỏi có căn cứ và tránh nhầm mã được sưu tầm với năng lực đã tích hợp.</p>
+            <p><strong>CATALOG/ · schemas/ · docs/</strong> giúp theo dõi thành phần, hợp đồng, giới hạn và các quyết định kỹ thuật của dự án.</p>
+            <span class="pill"><span class="pill-dot"></span> SOURCE ≠ RUNTIME</span>
+          </div>
         </div>
-        <p class="metrics-note">Dự án tham chiếu: <a href="https://thandanh83-sys.github.io/van_hien/" target="_blank" rel="noopener noreferrer">Văn Hiến</a> · <a href="https://thandanh83-sys.github.io/Prompt/index.html" target="_blank" rel="noopener noreferrer">Prompt</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="section-kicker"><span>03</span> BẢN SẮC &amp; NGUYÊN TẮC</p>
+          <h2>Học cái tinh túy. Không sao chép cả khuôn.</h2>
+          <p>Thiết kế tốt không nằm ở việc thêm thật nhiều hiệu ứng. Giá trị nằm ở lựa chọn có chủ đích: điều gì nên học, điều gì cần thay đổi và điều gì phải được giữ lại.</p>
+        </div>
+
+        <div class="principle-grid">
+          <article class="principle-card info-card reveal">
+            <span class="principle-index">一</span>
+            <h3>Khảo cứu có chọn lọc</h3>
+            <p>Tham khảo các công trình tốt để hiểu cách giải quyết vấn đề; luôn giữ nguồn gốc, giấy phép và bối cảnh của tư liệu.</p>
+          </article>
+          <article class="principle-card info-card reveal">
+            <span class="principle-index">二</span>
+            <h3>Chuyển hóa có bản sắc</h3>
+            <p>Không ghép nối tùy tiện. Thành phần được chọn phải phù hợp với triết lý, ngôn ngữ thiết kế và kiến trúc chung của CoreAI.</p>
+          </article>
+          <article class="principle-card info-card reveal">
+            <span class="principle-index">三</span>
+            <h3>Kiểm chứng trước tuyên bố</h3>
+            <p>Chỉ mô tả năng lực có căn cứ. Những gì mới là đề xuất, thử nghiệm hoặc còn thiếu phải được ghi rõ trạng thái.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="status">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <p class="section-kicker"><span>04</span> TRẠNG THÁI DỰ ÁN</p>
+          <h2>Đang xây dựng, không phóng đại.</h2>
+          <p>CoreAI đã có những nền tảng cục bộ và một cấu trúc thư viện rõ ràng. Tuy vậy, kiến trúc đích còn nhiều phần cần triển khai và kiểm chứng.</p>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-card reveal">
+            <h3>Nền tảng đã hiện diện</h3>
+            <ul class="status-list">
+              <li>Thư viện component có manifest và catalog phát hiện.</li>
+              <li>Các nhóm xử lý đầu vào, tri thức, bộ nhớ và workflow cục bộ.</li>
+              <li>Các lớp kiểm định, quản trị phạm vi và ghi nhận quyết định.</li>
+              <li>Tài liệu kiến trúc, hợp đồng dữ liệu và quy trình kiểm thử.</li>
+            </ul>
+          </article>
+          <article class="status-card is-future reveal">
+            <h3>Chưa tuyên bố hoàn thiện</h3>
+            <ul class="status-list">
+              <li>API Gateway đa nền tảng và các bộ kết nối iOS/Android.</li>
+              <li>Provider adapter cụ thể và model runtime hoàn chỉnh.</li>
+              <li>Kho dữ liệu phân tán, đồng bộ đa thiết bị và vector database.</li>
+              <li>Pipeline đa phương thức và dịch vụ approval dùng chung.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="status-note reveal">Danh mục lớn hay một vai trò được đề xuất không đồng nghĩa tính năng đó đã được triển khai. Mỗi bước nâng trạng thái cần implementation, contract, test và CI tương ứng.</p>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="wrap">
+        <div class="closing-panel reveal">
+          <p class="eyebrow">THE WORK CONTINUES</p>
+          <h2>Nền móng tốt được đo bằng điều có thể giải thích và kiểm chứng.</h2>
+          <p>Trang này là không gian giới thiệu và dẫn dắt người đọc qua tư tưởng, kiến trúc và cấu trúc CoreAI. Khi cần xem toàn bộ mã nguồn, lịch sử thay đổi và các kiểm thử, hãy mở repository chính thức.</p>
+          <div class="closing-actions">
+            <a class="button button-primary" href="https://github.com/thandanh83-sys/CoreAI" target="_blank" rel="noopener noreferrer">Mở repository CoreAI <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -170,7 +303,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© <span id="current-year"></span> CoreAI</span>
-      <div class="footer-links"><a href="https://github.com/thandanh83-sys/CoreAI">GitHub</a><a href="https://github.com/thandanh83-sys/CoreAI/actions">Actions</a></div>
+      <span class="footer-motto">Rõ cấu trúc · Giữ bản sắc · Tôn trọng bằng chứng</span>
     </div>
   </footer>
 </body>
