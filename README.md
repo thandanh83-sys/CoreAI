@@ -7,7 +7,7 @@
 | Đường dẫn | Vai trò |
 |---|---|
 | `library/` | Component/system/agent hoạt động; registry đọc manifest `component.json` |
-| `sources/` | Mã nguồn tham khảo và snapshot upstream; không tự động thực thi |
+| `sources/` | Kho nguồn tham khảo được phân loại theo chức năng; không tự động thực thi ([Source index](sources/README.md)) |
 | `CATALOG/` | Danh mục component đang phát hiện, agent, taxonomy và lịch sử nghiên cứu |
 | `docs/` | Kiến trúc, nhật ký AI, kiểm định nguồn và hướng dẫn |
 | `configs/` | Cấu hình/profile phụ trợ |
@@ -64,3 +64,4 @@ GitHub Actions kiểm tra JavaScript, Python bridge, Prompt Linter và tính nh�
 - [Import Status](docs/IMPORT_STATUS.md)
 - [Adding Components](docs/ADDING_COMPONENTS.md)
 - [Third-party Notices](docs/THIRD_PARTY_NOTICES.md)
+- [Source Archive Index](sources/README.md)
