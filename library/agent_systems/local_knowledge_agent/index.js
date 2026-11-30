@@ -40,7 +40,7 @@ export const LocalKnowledgeAgent={
   return {answer:"Compared "+fields.length+" field(s); "+differences.length+" differ.",
    detail:"Field-by-field metadata comparison, not semantic judgement.",source:"local-knowledge",meta:[],valid:true,
    equal:differences.length===0,differences};
- }
+ },
 
  answerExtractive({
   documents=[],
