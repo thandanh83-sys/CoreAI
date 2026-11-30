@@ -2,14 +2,14 @@
   "schema_version": 1,
   "generated_from": "GitHub recursive Git tree",
   "branch": "main",
-  "snapshot_commit": "8c4c380db0de270c5abf8c2bcf6c9d99a3823f30",
+  "snapshot_commit": "929f98bae166cb27c70a92080830b2bab49902a5",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1151,
-    "tracked_blobs": 792,
+    "tree_entries": 1159,
+    "tracked_blobs": 797,
     "submodule_gitlinks": 64,
-    "tracked_entries": 856
+    "tracked_entries": 861
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -18,7 +18,7 @@
     ".nojekyll": 1,
     "agents": 2,
     "assets": 32,
-    "CATALOG": 22,
+    "CATALOG": 27,
     "configs": 11,
     "css": 1,
     "docs": 48,
@@ -83,16 +83,16 @@
     "speech-generation-interface": 5,
     "vietnamese-knowledge-and-retrieval": 44
   },
-  "size_note": "Sizes are null for files edited in the teacher-data update and for catalog inventory/map snapshots. Regenerate exact sizes from a full Git tree before relying on file-size statistics.",
+  "size_note": "Blob sizes are UTF-8 byte counts from Git; modified files and new architecture shards are measured from their exact contents. The inventory file itself keeps a null size to avoid a self-referential count.",
   "tracked_files": [
     {
       "path": ".github/workflows/openmind-checks.yml",
-      "size": null,
+      "size": 4082,
       "mode": "100644"
     },
     {
       "path": ".gitignore",
-      "size": null,
+      "size": 514,
       "mode": "100644"
     },
     {
@@ -297,12 +297,12 @@
     },
     {
       "path": "CATALOG/discovered-agents.json",
-      "size": null,
+      "size": 8051,
       "mode": "100644"
     },
     {
       "path": "CATALOG/discovered-components.json",
-      "size": null,
+      "size": 97575,
       "mode": "100644"
     },
     {
@@ -317,7 +317,32 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": null,
+      "size": 176934,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-001.json",
+      "size": 163114,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-002.json",
+      "size": 171636,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-003.json",
+      "size": 156044,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-004.json",
+      "size": 148487,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-005.json",
+      "size": 143532,
       "mode": "100644"
     },
     {
@@ -337,7 +362,7 @@
     },
     {
       "path": "CATALOG/index.json",
-      "size": null,
+      "size": 153298,
       "mode": "100644"
     },
     {
@@ -462,7 +487,7 @@
     },
     {
       "path": "docs/AI_DEVELOPMENT_LOG.md",
-      "size": 3216,
+      "size": 22532,
       "mode": "100644"
     },
     {
@@ -472,12 +497,12 @@
     },
     {
       "path": "docs/AI_GENERATIVE_RUNTIME.md",
-      "size": null,
+      "size": 15209,
       "mode": "100644"
     },
     {
       "path": "docs/AI_PARADIGMS_AND_RESEARCH.md",
-      "size": null,
+      "size": 8984,
       "mode": "100644"
     },
     {
@@ -602,12 +627,12 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 5171,
+      "size": 3642,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
-      "size": null,
+      "size": 2831,
       "mode": "100644"
     },
     {
@@ -622,7 +647,7 @@
     },
     {
       "path": "docs/OPENMIND_OVERVIEW.md",
-      "size": 14038,
+      "size": 14854,
       "mode": "100644"
     },
     {
@@ -632,7 +657,7 @@
     },
     {
       "path": "docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md",
-      "size": 18945,
+      "size": 20962,
       "mode": "100644"
     },
     {
@@ -697,7 +722,7 @@
     },
     {
       "path": "experiments/capability-fusion-lab/matrix.json",
-      "size": 54500,
+      "size": 56309,
       "mode": "100644"
     },
     {
@@ -707,7 +732,7 @@
     },
     {
       "path": "experiments/capability-fusion-lab/README.md",
-      "size": 6697,
+      "size": 7046,
       "mode": "100644"
     },
     {
@@ -722,7 +747,7 @@
     },
     {
       "path": "experiments/capability-fusion-lab/tests/composition.integration.test.mjs",
-      "size": 11403,
+      "size": 12332,
       "mode": "100644"
     },
     {
@@ -772,12 +797,12 @@
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "size": null,
+      "size": 14244,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js",
-      "size": null,
+      "size": 12386,
       "mode": "100644"
     },
     {
@@ -807,7 +832,7 @@
     },
     {
       "path": "library/agent_systems/host_agent/index.js",
-      "size": 16353,
+      "size": 16599,
       "mode": "100644"
     },
     {
@@ -817,17 +842,17 @@
     },
     {
       "path": "library/agent_systems/local_knowledge_agent/component.json",
-      "size": 1172,
+      "size": 1680,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/local_knowledge_agent/index.js",
-      "size": 2847,
+      "size": 13240,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/local_knowledge_agent/tests/LocalKnowledgeAgent.test.js",
-      "size": 1335,
+      "size": 4094,
       "mode": "100644"
     },
     {
@@ -892,7 +917,7 @@
     },
     {
       "path": "library/agent_systems/registry.js",
-      "size": null,
+      "size": 11897,
       "mode": "100644"
     },
     {
@@ -902,12 +927,12 @@
     },
     {
       "path": "library/agent_systems/task_playbook_planner/index.js",
-      "size": 5874,
+      "size": 16811,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/task_playbook_planner/tests/TaskPlaybookPlanner.test.js",
-      "size": 3007,
+      "size": 6211,
       "mode": "100644"
     },
     {
@@ -992,7 +1017,7 @@
     },
     {
       "path": "library/core_systems/component_registry.js",
-      "size": null,
+      "size": 14025,
       "mode": "100644"
     },
     {
@@ -1132,7 +1157,7 @@
     },
     {
       "path": "library/core_systems/tests/ComponentRegistry.test.js",
-      "size": null,
+      "size": 8301,
       "mode": "100644"
     },
     {
@@ -1142,12 +1167,12 @@
     },
     {
       "path": "library/data_and_model_adapters/model_provider_router/index.js",
-      "size": null,
+      "size": 28309,
       "mode": "100644"
     },
     {
       "path": "library/data_and_model_adapters/model_provider_router/tests/ModelProviderRouter.test.js",
-      "size": 4722,
+      "size": 11618,
       "mode": "100644"
     },
     {
@@ -1162,7 +1187,7 @@
     },
     {
       "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/index.js",
-      "size": 2645,
+      "size": 7492,
       "mode": "100644"
     },
     {
@@ -1172,7 +1197,7 @@
     },
     {
       "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/tests/TransformersJSPipelineAdapter.test.js",
-      "size": 2572,
+      "size": 4374,
       "mode": "100644"
     },
     {
@@ -1217,22 +1242,22 @@
     },
     {
       "path": "library/foundation_models/openmind_lm.py",
-      "size": null,
+      "size": 31096,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/teacher_data_pipeline.py",
-      "size": null,
+      "size": 17291,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/teacher_prompts.jsonl",
-      "size": null,
+      "size": 4171,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/test_openmind_lm.py",
-      "size": null,
+      "size": 8364,
       "mode": "100644"
     },
     {
@@ -1712,7 +1737,7 @@
     },
     {
       "path": "library/package.json",
-      "size": 209,
+      "size": 543,
       "mode": "100644"
     },
     {
@@ -1817,7 +1842,7 @@
     },
     {
       "path": "library/README.md",
-      "size": 4047,
+      "size": 4983,
       "mode": "100644"
     },
     {
@@ -1892,7 +1917,7 @@
     },
     {
       "path": "library/scripts/build-catalog.js",
-      "size": null,
+      "size": 3058,
       "mode": "100644"
     },
     {
@@ -2142,7 +2167,7 @@
     },
     {
       "path": "README.md",
-      "size": null,
+      "size": 11474,
       "mode": "100644"
     },
     {
@@ -2247,7 +2272,7 @@
     },
     {
       "path": "scripts/validate-file-architecture-map.mjs",
-      "size": 4913,
+      "size": 6514,
       "mode": "100644"
     },
     {
@@ -4306,5 +4331,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Extended inventory for the local open-weight teacher data pipeline and original seed prompts. Teacher weights, generated corpora and checkpoints remain local and ignored by Git."
+  "verification_note": "Reconciled against the complete main-branch Git tree at 929f98bae166cb27c70a92080830b2bab49902a5; five architecture shards are added in the same refactor commit."
 }

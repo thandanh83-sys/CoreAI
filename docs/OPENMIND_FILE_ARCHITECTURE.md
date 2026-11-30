@@ -1,82 +1,70 @@
 # OpenMind — File Architecture Map
 
-**Snapshot:** `1a7f455388bed8a6dbdd5009da83f32788ced837`  
-**Coverage:** 787 tracked file paths; 64 pinned submodule pointers are separately enumerated. The source Git tree is complete and not truncated.
+**Source snapshot:** `929f98bae166cb27c70a92080830b2bab49902a5`  
+**Coverage:** 797 tracked file records and 64 separately pinned submodule references. The source Git tree was complete and not truncated.
 
 ## Purpose
 
-This map assigns every tracked file a stable ID, entity class, architectural role, input/output declaration and composability boundary. It distinguishes native component files from bot blueprints, platform/proxy reference catalogs, source archives, tests, documentation and presentation resources.
+This catalog assigns each tracked file a stable ID, entity class, architectural role, input/output declaration and composability boundary. It separates native components from bot blueprints, reference catalogs, upstream source archives, tests, documentation and presentation resources.
 
-Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG/file-architecture-map.json). CI validator: [`scripts/validate-file-architecture-map.mjs`](../scripts/validate-file-architecture-map.mjs). Path-only inventory: [`OPENMIND_FILE_INVENTORY.md`](OPENMIND_FILE_INVENTORY.md).
+- Manifest and global metadata: [`CATALOG/file-architecture-map.json`](../CATALOG/file-architecture-map.json)
+- Detailed per-file records: [`CATALOG/file-architecture-map/files/`](../CATALOG/file-architecture-map/files/)
+- Complete path inventory: [`CATALOG/repository-file-inventory.json`](../CATALOG/repository-file-inventory.json)
+- CI validator: [`scripts/validate-file-architecture-map.mjs`](../scripts/validate-file-architecture-map.mjs)
+
+## Storage layout
+
+The manifest keeps global policy, summaries, entity registries, I/O profiles, composability profiles and an ordered shard index. The 792 existing records are retained and stored in five JSON arrays, each containing at most 160 records. The five shard files are also represented in the map, bringing the coverage total to 797 files.
+
+The validator loads all five shards, verifies their record counts and path ranges, then checks every record contract and compares the combined path list with the repository inventory.
 
 ## File classification
 
 | Entity class | Files |
 |---|---:|
 | `SourceReference` | 352 |
-| `Documentation` | 84 |
+| `Documentation` | 85 |
 | `SchemaRule` | 78 |
-| `TestBenchmark` | 70 |
+| `TestBenchmark` | 71 |
 | `Module` | 45 |
-| `Asset` | 30 |
+| `Asset` | 31 |
 | `Unknown` | 30 |
 | `MetadataCatalog` | 18 |
-| `Tooling` | 17 |
+| `Tooling` | 18 |
 | `Core` | 14 |
+| `AI` | 12 |
 | `Configuration` | 11 |
 | `Agent` | 10 |
-| `AI` | 11 |
 | `UI` | 8 |
 | `PlatformAdapter` | 3 |
 | `Proxy` | 2 |
-| `ArchitectureMetadata` | 1 |
+| `ArchitectureMetadata` | 6 |
 | `Platform` | 1 |
 | `Bot` | 1 |
 | `Playbook` | 1 |
-| **Total** | **787** |
+| **Total** | **797** |
 
-## Entity registries
+## Registry and review counts
 
-| Registry | Count | What this means |
+| Registry | Count | Meaning |
 |---|---:|---|
-| Component manifests | 65 | 64 enabled, 1 disabled; declarations, not runtime proof |
+| Component manifests | 65 | 64 enabled and 1 disabled; declarations, not runtime proof |
 | Registered agent manifests | 5 | Agent definitions, not separate foundation models |
-| Bot blueprints | 9 | Role-to-component compositions, not running bots |
+| Bot blueprints | 9 | Declarative compositions, not running bots |
 | Platform entries | 200 | Reference taxonomy, not integrated adapters |
 | Proxy entries | 200 | Capability/review taxonomy, not live gateways |
-| Submodule pointers | 64 | Pinned repositories; internal files are not expanded in the parent tree |
+| Submodule pointers | 64 | Pinned repositories; their internal trees are separate |
 
-## Facts verified from current registries
+The library has 30 file records explicitly flagged for content review. Responsibilities must be verified from source code, tests and consumers rather than inferred from filenames.
 
-- Component manifest types: 27 modules, 30 systems, 3 adapters and 5 agents.
-- 63 components are enabled in the manifest catalog; one is disabled. Enabled means discoverable/configured, not deployed.
-- 30 native dependency edges resolve from one component ID to another. 57 non-component dependency labels include runtime libraries, language runtimes and optional host packages; they need typed dependency handling rather than being mistaken for component IDs.
-- The collision generator finds 25 of those dependency edges inside its 1,261 generated component pairs. The remaining dependency edges are not represented by the selected pair families.
-- No duplicate component IDs and no exact duplicate active components were found by the current duplicate audit. Adjacent responsibilities such as agent facade/orchestrator/workflow executor are deliberately separate.
-- The platform registry has 200 entries in 8 groups; all are catalog references, not integrated adapters.
-- The proxy registry has 200 entries in 7 groups: 31 support-capability-only, 144 proposed/not implemented, 6 restricted-review-required and 19 privileged-infrastructure-review.
-- The library's ML implementations include Naive Bayes, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Collaborative Filtering, Q-Learning and vector retrieval. The Transformers.js adapter is disabled; no installed LLM weights or live foundation-model runtime is established by the catalog.
+## Per-file contract
 
-## Per-file contract fields
+Each record preserves its stable `file_id`, exact path, entity class, owner/component association, domain, role, lifecycle state, input/output contract, composability declaration and evidence/review level. A component manifest declares capabilities and dependencies; it does not automatically describe every runtime function signature.
 
-Each entry in the JSON map includes:
-- `file_id` and exact `path`;
-- `entity_class`, `owner_entity_class`, `component_id`, `domain`, `role` and lifecycle state;
-- `input_contract` and `output_contract`;
-- `composability`, including declared component dependencies or reference-only relations;
-- `evidence_level`, `io_evidence`, `content_review` and `review_required`.
+## Maintenance rules
 
-A component manifest declares capability and dependency metadata, not every runtime function signature. The map therefore marks exact entrypoint schemas as requiring source/API/test review. The **30 unmatched files under `library/` are explicitly classified as `Unknown` and need content review**; no responsibilities are invented for them.
-
-Submodules are recorded as pinned Git references. Their internal trees are not included in the 787 parent-repository file records.
-
-## Native-first composition rules
-
-1. Inspect existing component contracts and the duplicate audit before writing a replacement.
-2. Prefer declared dependencies; every peer or cross-layer pairing needs explicit input/output schema, scope ownership and bounded execution.
-3. Agents and bots cannot grant themselves model, shell, network, proxy or external-write permissions.
-4. Platform/proxy catalog entries remain reference-only until native adapters and host authorization exist.
-5. Test positive and negative paths, schema mismatch, duplicate events, timeout, cancellation, permission denial and partial failure where applicable.
-6. Compare accuracy/quality, latency, resource use, failure recovery and portability against a baseline.
-7. Keep only reproducible improvements, preserve provenance and maintain rollback.
-8. Do not delete adjacent components without evidence of exact duplication or dead flow.
+1. Keep adapted OpenMind components in `library/` and upstream snapshots/provenance in `sources/`.
+2. Do not merge active implementations with source/archive copies merely because their bytes match.
+3. Require explicit contracts, bounded execution and tests before composing components.
+4. Keep platform and proxy records reference-only until adapters and host authorization exist.
+5. Preserve provenance and rollback paths; remove components only when code-level evidence proves duplication or a dead flow.
