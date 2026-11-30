@@ -773,6 +773,889 @@
         "Events are not treated as request/reply responses",
         "Cancellation and failures are visible to the supervisor"
       ]
+    },
+    {
+      "id": "retrieval-memory-evidence",
+      "name": "Retrieval + graph + memory + evidence",
+      "kind": "cross_layer",
+      "components": [
+        "local-knowledge-agent",
+        "local-text-search",
+        "knowledge-graph",
+        "unified-memory",
+        "source-span-aligner",
+        "evidence-tone-validator"
+      ],
+      "hypothesis": "Combine lexical/graph retrieval and scoped memory while requiring evidence for claims.",
+      "collision_points": [
+        "freshness vs persistence",
+        "semantic relevance vs exact evidence"
+      ],
+      "failure_cases": [
+        "stale memory",
+        "orphan graph edge",
+        "retrieved prompt injection",
+        "irrelevant but exact quote"
+      ],
+      "metrics": [
+        "source_coverage",
+        "unsupported_claim_rate",
+        "retrieval_precision"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Fixture-based retrieval and adversarial evidence tests."
+    },
+    {
+      "id": "entity-graph-dedup",
+      "name": "Entity extraction + graph integrity",
+      "kind": "cross_layer",
+      "components": [
+        "entity-extractor",
+        "knowledge-graph",
+        "json-content-registry",
+        "dataset-integrity-validator"
+      ],
+      "hypothesis": "Create graph links only after stable identity and record integrity checks.",
+      "collision_points": [
+        "entity similarity vs identity",
+        "edge creation vs provenance"
+      ],
+      "failure_cases": [
+        "homonyms merged",
+        "duplicate ID overwrite",
+        "orphan edge"
+      ],
+      "metrics": [
+        "false_merge_rate",
+        "orphan_edge_count"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Reviewed identity matching; no uncertain automatic merges."
+    },
+    {
+      "id": "model-prompt-output-guard",
+      "name": "Model + prompt contract + output guard",
+      "kind": "cross_layer",
+      "components": [
+        "model-provider-router",
+        "agent-contract-builder",
+        "prompt-linter-core",
+        "evidence-tone-validator",
+        "response-normalizer",
+        "safety-invariant-checker"
+      ],
+      "hypothesis": "Wrap host-injected model adapters with schema, evidence and policy checks.",
+      "collision_points": [
+        "model fluency vs evidence",
+        "prompt vs untrusted retrieval",
+        "partial stream vs schema"
+      ],
+      "failure_cases": [
+        "malformed output",
+        "retrieved injection",
+        "provider timeout",
+        "unsupported claim"
+      ],
+      "metrics": [
+        "schema_pass_rate",
+        "grounded_claim_rate",
+        "timeout_recovery_rate"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Requires concrete host-owned provider adapter and mock tests."
+    },
+    {
+      "id": "provider-routing-budget-governance",
+      "name": "Provider routing + budget + governance",
+      "kind": "source_research_to_native",
+      "components": [
+        "model-provider-router",
+        "platform-request-validator",
+        "scope-router",
+        "safety-invariant-checker",
+        "audit-logger",
+        "diagnostic-runner"
+      ],
+      "hypothesis": "Constrain provider selection by scope, budgets and auditable policy.",
+      "collision_points": [
+        "availability vs quota",
+        "latency vs cost",
+        "retry vs stop-on-denial"
+      ],
+      "failure_cases": [
+        "missing budget",
+        "quota response retry storm",
+        "secret in logs"
+      ],
+      "metrics": [
+        "cost_per_success",
+        "p95_latency",
+        "retry_amplification"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [
+        "provider-transport-adapter",
+        "budget-meter-adapter",
+        "secret-manager-adapter",
+        "rate-limit-adapter",
+        "circuit-breaker-adapter"
+      ],
+      "promotion_gate": "Adapter-gated; bounded retries and secret isolation."
+    },
+    {
+      "id": "agent-memory-handoff",
+      "name": "Agent handoff + scoped memory + workflow",
+      "kind": "cross_layer",
+      "components": [
+        "agent-pipeline-orchestrator",
+        "host-agent",
+        "workflow-graph-engine",
+        "bounded-task-memory",
+        "unified-memory",
+        "response-normalizer"
+      ],
+      "hypothesis": "Exchange typed task results without unrestricted shared memory.",
+      "collision_points": [
+        "agent autonomy vs host scope",
+        "context completeness vs leakage"
+      ],
+      "failure_cases": [
+        "child expands scope",
+        "handoff loses provenance",
+        "cross-task memory leak"
+      ],
+      "metrics": [
+        "handoff_schema_pass_rate",
+        "cross_scope_leak_count",
+        "task_completion_rate"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Host-injected handlers; scope and cancellation tests."
+    },
+    {
+      "id": "agent-critic-consensus",
+      "name": "Agent review + evidence critic",
+      "kind": "cross_layer",
+      "components": [
+        "agent-contract-builder",
+        "workflow-graph-engine",
+        "objective-evaluator",
+        "source-span-aligner",
+        "evidence-tone-validator",
+        "response-normalizer"
+      ],
+      "hypothesis": "Compare independent outputs against evidence and explicit objectives.",
+      "collision_points": [
+        "consensus vs verification",
+        "score vs factual accuracy"
+      ],
+      "failure_cases": [
+        "shared mistaken premise",
+        "majority repeats false claim",
+        "conflict hidden on merge"
+      ],
+      "metrics": [
+        "unsupported_consensus_rate",
+        "contradiction_recall"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Never treat majority vote as truth; require independent evidence."
+    },
+    {
+      "id": "tool-execution-approval-audit",
+      "name": "Tool execution + approval + audit",
+      "kind": "source_research_to_native",
+      "components": [
+        "host-agent",
+        "scope-router",
+        "safety-invariant-checker",
+        "audit-logger",
+        "workflow-graph-engine",
+        "sequence-scheduler"
+      ],
+      "hypothesis": "Stage tool execution behind trusted host approval and audit.",
+      "collision_points": [
+        "approval freshness vs convenience",
+        "retry vs non-idempotent side effect"
+      ],
+      "failure_cases": [
+        "forged approval flag",
+        "approval replay",
+        "workspace escape",
+        "audit failure"
+      ],
+      "metrics": [
+        "unauthorized_execution_count",
+        "approval_replay_rejection_rate"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [
+        "isolated-workspace-runner",
+        "human-approval-service",
+        "signed-goal-verifier",
+        "secret-broker"
+      ],
+      "promotion_gate": "Adapter-gated; no shell or external write before sandbox."
+    },
+    {
+      "id": "platform-request-session-state",
+      "name": "Platform request + session + state",
+      "kind": "source_research_to_native",
+      "components": [
+        "platform-request-validator",
+        "request-response-bus",
+        "versioned-state-store",
+        "conversation-context-memory",
+        "audit-logger"
+      ],
+      "hypothesis": "Share versioned request contracts while keeping identity host-controlled.",
+      "collision_points": [
+        "offline state vs server truth",
+        "retry vs idempotency"
+      ],
+      "failure_cases": [
+        "forged actor ID",
+        "stale state overwrite",
+        "duplicate execution",
+        "cross-device leak"
+      ],
+      "metrics": [
+        "state_conflict_recovery_rate",
+        "duplicate_execution_rate"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [
+        "authenticated-api-gateway",
+        "cross-device-session-store",
+        "identity-provider-adapter"
+      ],
+      "promotion_gate": "Adapter-gated; validator is not authentication."
+    },
+    {
+      "id": "multiplatform-event-client-bridge",
+      "name": "Web + iOS + Android event bridge",
+      "kind": "source_research_to_native",
+      "components": [
+        "request-response-bus",
+        "event-bus",
+        "lifecycle-state-machine",
+        "response-normalizer",
+        "platform-request-validator"
+      ],
+      "hypothesis": "Keep clients thin and share event/response contracts through platform adapters.",
+      "collision_points": [
+        "event ordering vs responsiveness",
+        "push vs privacy"
+      ],
+      "failure_cases": [
+        "stale event replay",
+        "out-of-order delivery",
+        "private push payload"
+      ],
+      "metrics": [
+        "event_order_violation_rate",
+        "reconnect_replay_duplicates"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [
+        "web-client-adapter",
+        "ios-client-adapter",
+        "android-client-adapter",
+        "push-notification-adapter",
+        "realtime-transport-adapter"
+      ],
+      "promotion_gate": "Adapter-gated; BroadcastChannel is not cross-device transport."
+    },
+    {
+      "id": "proxy-egress-zero-trust",
+      "name": "Proxy egress + network policy + governance",
+      "kind": "source_research_to_native",
+      "components": [
+        "network-policy-agent",
+        "platform-request-validator",
+        "scope-router",
+        "safety-invariant-checker",
+        "audit-logger"
+      ],
+      "hypothesis": "Enforce allowlisted egress and host scope without creating a bypass route.",
+      "collision_points": [
+        "DNS freshness vs cache",
+        "availability vs strict allowlist"
+      ],
+      "failure_cases": [
+        "unlisted destination allowed",
+        "DNS rebinding",
+        "TLS weakened",
+        "deny triggers alternate route"
+      ],
+      "metrics": [
+        "unapproved_egress_block_rate",
+        "policy_bypass_count"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [
+        "allowlisted-egress-gateway",
+        "dns-policy-adapter",
+        "tls-policy-adapter",
+        "egress-observability-adapter"
+      ],
+      "promotion_gate": "Adapter-gated; policy denial must stop."
+    },
+    {
+      "id": "proxy-model-rate-observability",
+      "name": "Model gateway + quota + circuit breaker",
+      "kind": "source_research_to_native",
+      "components": [
+        "model-provider-router",
+        "network-policy-agent",
+        "diagnostic-runner",
+        "audit-logger",
+        "response-normalizer"
+      ],
+      "hypothesis": "Wrap approved provider adapters in bounded quota and observable circuit breaking.",
+      "collision_points": [
+        "availability vs quota",
+        "telemetry vs privacy"
+      ],
+      "failure_cases": [
+        "breaker never resets",
+        "tenant quotas mix",
+        "metrics expose secrets"
+      ],
+      "metrics": [
+        "p95_latency",
+        "quota_isolation_failures",
+        "sensitive_telemetry_leak_count"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [
+        "authenticated-model-gateway",
+        "rate-limit-adapter",
+        "circuit-breaker-adapter",
+        "metrics-tracing-adapter",
+        "secret-manager-adapter"
+      ],
+      "promotion_gate": "Adapter-gated; router is not a live proxy."
+    },
+    {
+      "id": "proxy-profile-policy-audit",
+      "name": "Proxy profile static inspection",
+      "kind": "cross_layer",
+      "components": [
+        "network-policy-agent",
+        "safety-invariant-checker",
+        "scope-router",
+        "audit-logger",
+        "diagnostic-runner"
+      ],
+      "hypothesis": "Lint existing network profiles before human application.",
+      "collision_points": [
+        "privacy filtering vs compatibility",
+        "static syntax vs runtime semantics"
+      ],
+      "failure_cases": [
+        "unknown directive accepted",
+        "broad block breaks service",
+        "secret in config"
+      ],
+      "metrics": [
+        "invalid_directive_detection_rate",
+        "secret_pattern_detection_rate"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Read-only until parser compatibility is tested."
+    },
+    {
+      "id": "voice-conversation-loop",
+      "name": "ASR + dialogue + speech synthesis",
+      "kind": "source_research_to_native",
+      "components": [
+        "intent-classifier",
+        "conversation-context-memory",
+        "response-normalizer",
+        "agent-contract-builder"
+      ],
+      "hypothesis": "Connect speech input/output to text contracts while preserving confidence.",
+      "collision_points": [
+        "latency vs transcript accuracy",
+        "speech naturalness vs exact response"
+      ],
+      "failure_cases": [
+        "low-confidence intent executes",
+        "speaker attribution invented",
+        "audio injection"
+      ],
+      "metrics": [
+        "word_error_rate",
+        "intent_accuracy",
+        "speech_response_latency"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [
+        "fun-asr",
+        "omnilingual-asr",
+        "moonshine",
+        "fun-audio-chat",
+        "chatterbox",
+        "voxcpm"
+      ],
+      "future_adapters": [
+        "audio-input-adapter",
+        "speech-generation-adapter"
+      ],
+      "promotion_gate": "Source/adapter-gated; no model weights activated."
+    },
+    {
+      "id": "multimodal-document-knowledge",
+      "name": "Multimodal extraction + grounded knowledge",
+      "kind": "source_research_to_native",
+      "components": [
+        "document-chunker",
+        "entity-extractor",
+        "source-span-aligner",
+        "extraction-pass-merger",
+        "dataset-integrity-validator",
+        "local-text-search"
+      ],
+      "hypothesis": "Convert media observations into evidence records with page/frame/time provenance.",
+      "collision_points": [
+        "vision confidence vs OCR quality",
+        "semantic retrieval vs exact provenance"
+      ],
+      "failure_cases": [
+        "OCR treated as truth",
+        "timestamp drift",
+        "page reference lost"
+      ],
+      "metrics": [
+        "field_extraction_f1",
+        "evidence_recall",
+        "unsupported_extraction_rate"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [
+        "qwen3-omni",
+        "llava-onevision-2",
+        "interactiveomni",
+        "minicpm-o",
+        "lightrag"
+      ],
+      "future_adapters": [
+        "multimodal-ingestion-adapter",
+        "ocr-vision-adapter",
+        "video-frame-extractor",
+        "embedding-provider"
+      ],
+      "promotion_gate": "Source/adapter-gated; licensing and resource tests required."
+    },
+    {
+      "id": "codebase-retrieval-patch-review",
+      "name": "Code retrieval + coding agent + test evidence",
+      "kind": "source_research_to_native",
+      "components": [
+        "agent-contract-builder",
+        "dataset-integrity-validator",
+        "diagnostic-runner",
+        "workflow-graph-engine",
+        "audit-logger"
+      ],
+      "hypothesis": "Map code changes to symbols, tests and review evidence.",
+      "collision_points": [
+        "index freshness vs branch movement",
+        "autonomy vs workspace confinement"
+      ],
+      "failure_cases": [
+        "stale symbol index",
+        "patch scope drift",
+        "tests on wrong revision",
+        "false test success claim"
+      ],
+      "metrics": [
+        "symbol_retrieval_precision",
+        "patch_scope_violation_count",
+        "test_reproducibility_rate"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [
+        "deeprepo",
+        "deepcode",
+        "mistral-vibe",
+        "python-agent-harness",
+        "gitpilot-mcp"
+      ],
+      "future_adapters": [
+        "read-only-code-indexer",
+        "isolated-workspace-runner",
+        "test-execution-adapter",
+        "diff-review-adapter"
+      ],
+      "promotion_gate": "Source/adapter-gated; isolated workspace and approval required."
+    },
+    {
+      "id": "local-ml-intent-routing",
+      "name": "Classical ML ensemble + intent routing",
+      "kind": "cross_layer",
+      "components": [
+        "naive-bayes-text-classifier",
+        "knn-classifier",
+        "decision-tree-classifier",
+        "intent-classifier",
+        "agent-pipeline-orchestrator",
+        "objective-evaluator"
+      ],
+      "hypothesis": "Use calibrated local classifiers as routing hints while deterministic policy remains final.",
+      "collision_points": [
+        "ensemble accuracy vs inference cost",
+        "learned routing vs allowlist"
+      ],
+      "failure_cases": [
+        "class imbalance",
+        "uncalibrated disagreement",
+        "training/test leakage"
+      ],
+      "metrics": [
+        "macro_f1",
+        "calibration_error",
+        "unknown_intent_recall"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Promote only if it beats deterministic baseline on held-out data."
+    },
+    {
+      "id": "simulation-learning-memory",
+      "name": "Utility AI + Q-learning + memory",
+      "kind": "cross_layer",
+      "components": [
+        "needs-driven-utility-agent",
+        "utility-engine",
+        "state-assessment-engine",
+        "q-learning-agent",
+        "versioned-state-store",
+        "lifecycle-state-machine"
+      ],
+      "hypothesis": "Compare bounded learning against rule-based baseline in deterministic simulation.",
+      "collision_points": [
+        "exploration vs safety",
+        "reward vs intended behavior"
+      ],
+      "failure_cases": [
+        "reward hacking",
+        "state migration changes reward",
+        "exploration escapes fixture"
+      ],
+      "metrics": [
+        "task_reward",
+        "constraint_violation_count",
+        "replay_determinism"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Simulation-only until reproducible evaluation and rollback."
+    },
+    {
+      "id": "self-improvement-regression-loop",
+      "name": "Diagnostics + skill proposal + evolution",
+      "kind": "cross_layer",
+      "components": [
+        "diagnostic-runner",
+        "experience-archive",
+        "skill-forge",
+        "evolution-engine",
+        "dataset-integrity-validator",
+        "audit-logger"
+      ],
+      "hypothesis": "Use benchmark evidence to propose improvements without self-authorizing code changes.",
+      "collision_points": [
+        "optimization vs benchmark validity",
+        "memory vs privacy",
+        "evolution vs policy immutability"
+      ],
+      "failure_cases": [
+        "noisy metric promotes regression",
+        "dataset changes between runs",
+        "proposal includes hostile instructions"
+      ],
+      "metrics": [
+        "benchmark_reproducibility",
+        "false_promotion_rate",
+        "rollback_success_rate"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Proposal-only; human review required."
+    },
+    {
+      "id": "diagnostics-resource-budget-scheduler",
+      "name": "Diagnostics + workflow + resource budgets",
+      "kind": "cross_layer",
+      "components": [
+        "diagnostic-runner",
+        "workflow-graph-engine",
+        "sequence-scheduler",
+        "condition-engine",
+        "audit-logger",
+        "objective-evaluator"
+      ],
+      "hypothesis": "Bound time, retries and concurrency across task workflows.",
+      "collision_points": [
+        "throughput vs fairness",
+        "retry vs duplicate side effect"
+      ],
+      "failure_cases": [
+        "retry ignores deadline",
+        "nested workflow bypasses concurrency",
+        "cancel leaves callback"
+      ],
+      "metrics": [
+        "deadline_miss_rate",
+        "retry_amplification",
+        "cancellation_latency"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Stress and cancellation-race tests required."
+    },
+    {
+      "id": "robotics-perception-simulation",
+      "name": "Robotics + multimodal perception + simulation",
+      "kind": "source_research_to_native",
+      "components": [
+        "platform-request-validator",
+        "workflow-graph-engine",
+        "safety-invariant-checker",
+        "audit-logger",
+        "diagnostic-runner"
+      ],
+      "hypothesis": "Use robotics patterns for simulation-first perception while isolating physical control.",
+      "collision_points": [
+        "perception uncertainty vs deterministic control",
+        "simulation fidelity vs hardware assumptions"
+      ],
+      "failure_cases": [
+        "sensor timestamp drift",
+        "uncertainty ignored",
+        "simulation mistaken for hardware validation"
+      ],
+      "metrics": [
+        "sensor_timestamp_integrity",
+        "simulation_replay_determinism",
+        "unsafe_actuation_denials"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [
+        "om1",
+        "qwen3-omni",
+        "vllm-omni"
+      ],
+      "future_adapters": [
+        "robotics-simulation-adapter",
+        "sensor-stream-adapter",
+        "hardware-control-gateway"
+      ],
+      "promotion_gate": "Research/simulation-only; no physical actuation."
+    },
+    {
+      "id": "cross-domain-research-study-tutor",
+      "name": "Research + study tutor + document evidence",
+      "kind": "cross_layer",
+      "components": [
+        "local-knowledge-agent",
+        "local-text-search",
+        "knowledge-graph",
+        "document-chunker",
+        "source-span-aligner",
+        "evidence-tone-validator",
+        "agent-contract-builder"
+      ],
+      "hypothesis": "Share grounded retrieval while separating evidence from teaching explanation.",
+      "collision_points": [
+        "simplification vs precision",
+        "research breadth vs citation depth"
+      ],
+      "failure_cases": [
+        "concept oversimplified",
+        "quote out of context",
+        "source disagreement hidden"
+      ],
+      "metrics": [
+        "citation_precision",
+        "conceptual_accuracy",
+        "source_disagreement_recall"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Subject gold sets and independent review required."
+    },
+    {
+      "id": "content-knowledge-factcheck",
+      "name": "Content writing + retrieval + factual review",
+      "kind": "cross_layer",
+      "components": [
+        "local-knowledge-agent",
+        "local-text-search",
+        "knowledge-graph",
+        "agent-contract-builder",
+        "evidence-tone-validator",
+        "response-normalizer"
+      ],
+      "hypothesis": "Draft from a brief and fact-check material claims against curated knowledge.",
+      "collision_points": [
+        "creativity vs factual constraint",
+        "retrieval coverage vs narrative flow"
+      ],
+      "failure_cases": [
+        "stale source",
+        "invented references",
+        "unattributed copyrighted text"
+      ],
+      "metrics": [
+        "factual_claim_coverage",
+        "unsupported_claim_rate",
+        "attribution_completeness"
+      ],
+      "acceptance": [
+        "Preserve provenance and declared scope",
+        "Fail closed on missing evidence or authorization",
+        "Report measured limitations"
+      ],
+      "source_modules": [],
+      "future_adapters": [],
+      "promotion_gate": "Curated source set and human editorial review required."
     }
-  ]
+  ],
+  "methodology": {
+    "policy": "NO_NEW_UPSTREAM_IMPORTS_BY_DEFAULT",
+    "waves": [
+      {
+        "id": "wave-1",
+        "experiment_count": 31,
+        "scope": "Initial native and adapter-gated compositions"
+      },
+      {
+        "id": "wave-2",
+        "experiment_count": 22,
+        "scope": "22 additional cross-layer collisions across retrieval, models, agents, platform, proxy, speech, multimodal, code, ML, simulation, evolution and robotics"
+      }
+    ],
+    "loop": [
+      "inventory",
+      "form_hypothesis",
+      "compose_contracts",
+      "inject_failures",
+      "measure_against_baseline",
+      "review_conflicts",
+      "keep_revise_split_merge_or_reject",
+      "record_decision"
+    ],
+    "promotion_rule": "READY_FOR_REVIEW is static readiness only. Promote after reproducible tests, benchmark comparison, security and provenance review.",
+    "no_runtime_claim": "The matrix is a plan and analysis artifact; it does not execute models, agents, proxies or external tools."
+  }
 }
