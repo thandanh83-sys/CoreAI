@@ -15,6 +15,38 @@ OM-0 is OpenMind's small, byte-level decoder-only language-model experiment. It 
 
 The RoPE/GQA implementation is native OpenMind code. The architecture choice was informed by public model configurations from [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) (Apache-2.0) and [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) (Apache-2.0). Their learned weights and tokenizer files are not compatible with OM-0's 259-token byte vocabulary and 128-wide model, so they are not copied into OM-0.
 
+## Python virtual environment
+
+OM-0 is an optional Python runtime inside the larger Node.js/ESM repository. Keep its PyTorch dependency isolated from the JavaScript library and from unrelated Python tools.
+
+From the repository root:
+
+~~~bash
+python -m venv .venv
+~~~
+
+Activate it in PowerShell:
+
+~~~powershell
+.\.venv\Scripts\Activate.ps1
+~~~
+
+Or in Git Bash:
+
+~~~bash
+source .venv/Scripts/activate
+~~~
+
+Install the OM-0 dependency:
+
+~~~bash
+python -m pip install --upgrade pip
+python -m pip install -r library/foundation_models/requirements.txt
+python -c "import torch; print(torch.__version__); print('CUDA:', torch.cuda.is_available())"
+~~~
+
+The requirements file declares PyTorch only. For CUDA acceleration, install the PyTorch wheel matching the host's CUDA/driver setup using the official PyTorch selector rather than assuming the CPU/default wheel provides GPU support. The repository does not include or create a user's local virtual environment or model checkpoint.
+
 ## Hugging Face source review
 
 | Repository | What is useful | Why its weights are not loaded into OM-0 |
@@ -39,7 +71,7 @@ The repository includes a small UTF-8 starter corpus in `training-data/om0/`, se
 
 ## Train a new OM-0 checkpoint
 
-From the repository root, after installing PyTorch in the Python environment:
+From the repository root, after activating the virtual environment and installing PyTorch:
 
 ~~~bash
 python library/foundation_models/openmind_lm.py train \
@@ -66,3 +98,5 @@ The resume command restores the checkpoint's architecture configuration. It inte
 ## Verified repository training state
 
 The repository tracks the small subject-separated starter corpus under `training-data/om0/`. It does not track OM-0 checkpoints (.pt/.pth), private datasets or completed user training runs. A real run requires a local Python environment with PyTorch. Expand the starter corpus with accurate, properly licensed material before drawing conclusions about model quality.
+
+CI runs the full OM-0 test suite in a dedicated job that installs the CPU PyTorch wheel. This makes model-forward, backward, generation and training-data tests execute instead of silently skipping when PyTorch is absent from the generic Python job.
