@@ -70,3 +70,8 @@ Không chuyển corpus nhạy cảm, credential-search workflow hay dữ liệu 
 ---
 
 <p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+
+
+## AI Ecosystem — expanded source collection
+
+The AI Ecosystem now contains **48 pinned upstream submodules**. See [the AI Ecosystem source index](ai-ecosystem/README.md), [the exact import manifest](ai-ecosystem/SOURCE_IMPORT.json) and [the source review](../docs/AI_ECOSYSTEM_SOURCE_REVIEW.md). Robotics architecture research is recorded separately from general model and agent runtime sources. Metadata-only projects are not cloned when licensing or canonical ownership is unresolved.

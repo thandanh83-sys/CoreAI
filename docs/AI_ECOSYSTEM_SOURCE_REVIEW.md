@@ -192,3 +192,46 @@ The supplied `openharness-ai/openharness` URL returned 404; the existing HKUDS/O
 - The source import does not claim that the listed projects have been integrated into HostAgent, WorkflowGraphEngine, UnifiedMemory, KnowledgeGraph or Governance.
 - Future adaptation requires a separate license review, adapter, explicit input/output contract, host permission boundary, tests and provenance mapping.
 - No website HTML, CSS, JavaScript presentation or page navigation files were changed.
+
+
+## Addendum — 2026-11-30: OM1 architecture and additional source candidates
+
+This addendum supersedes earlier reference-only decisions for Ming and Chatterbox Turbo after the current upstream repositories and code licenses were rechecked. It does not change the research-only boundary.
+
+### Newly pinned repositories
+
+| Project | Exact upstream | License checked | OpenMind mapping / qualification |
+|---|---|---|---|
+| BeeAI Framework | [i-am-bee/beeai-framework](https://github.com/i-am-bee/beeai-framework) | Apache-2.0 | Python/TypeScript agent framework and interoperability patterns; no runtime activation |
+| Ming | [inclusionAI/Ming](https://github.com/inclusionAI/Ming) | MIT (repository code) | Current README describes Ming-flash-omni 2.0; model/checkpoint terms are separate |
+| DeepCode | [HKUDS/DeepCode](https://github.com/HKUDS/DeepCode) | MIT | Agentic coding harness and Paper-to-Code workflows; PaperBench scores are subset-specific and project-reported |
+| Fun-Audio-Chat | [QwenAudio/Fun-Audio-Chat](https://github.com/QwenAudio/Fun-Audio-Chat) | Apache-2.0 | Audio-language interaction; third-party component and model terms remain separate |
+| Chatterbox | [resemble-ai/chatterbox](https://github.com/resemble-ai/chatterbox) | MIT (repository code) | Current repository includes example_tts_turbo.py; model weights and voice data were not downloaded |
+| python-agent-harness | [beacoder/python-agent-harness](https://github.com/beacoder/python-agent-harness) | MIT | Minimal terminal coding-agent workflow; PyPI provenance identifies this source repository |
+| agent-harness | [akincenk/agent-harness](https://github.com/akincenk/agent-harness) | MIT | Loop budgets, guardrails, workspace-confined tools and sandbox patterns; self-reported tests are not a universal security guarantee |
+| OM1 | [OpenMind/OM1](https://github.com/OpenMind/OM1) | MIT | Modular Go robotics runtime, plugin adapters and ROS2/Zenoh/CycloneDDS; upstream archived on 2026-11-14 |
+| Vi-RAG | [QLong-polax/PBL_2025_Vi-RAG_framework](https://github.com/QLong-polax/PBL_2025_Vi-RAG_framework) | MIT | Vietnamese document RAG candidate; README points to a different owner path, so canonical ownership is not asserted |
+| DeepRepo | [abhishek2432001/deeprepo](https://github.com/abhishek2432001/deeprepo) | MIT | Code-aware RAG, symbol graph and local retrieval; production-readiness and token-saving claims require independent evaluation |
+| GitPilot MCP | [Divyanshu-hash/GitPilot-MCP](https://github.com/Divyanshu-hash/GitPilot-MCP) | Apache-2.0 | Issue-to-PR automation pattern; small early-stage project, not unattended production software |
+
+All eleven gitlinks (including the two upgraded references, Ming and Chatterbox) are pinned to exact upstream commits in .gitmodules and SOURCE_IMPORT.json. They are shallow submodules. The overall AI Ecosystem now has **48 pinned submodules**.
+
+### Metadata-only sources
+
+- **Anemoi / Coral Protocol:** public source and paper identified, but no repository-root LICENSE was found. Retained as metadata-only; no submodule. The 52.73% GAIA result is a project/paper-reported result for the stated model configuration, not a universal benchmark ranking.
+- **Hermes for OpenCode:** README describes 17 specialist agents, but no repository-root LICENSE was found. Retained as metadata-only.
+- **OpenOmni, Devstral 2 and the other pre-existing reference-only entries** remain unchanged unless separately noted in SOURCE_IMPORT.json.
+
+### OM1 architectural guidance for OpenMind
+
+The pinned OM1 repository is an archived MIT-licensed reference, not an active upstream dependency. Its documented design supports modular Go components, plugin-based inputs and hardware connections, multiple model endpoints, ROS2/Zenoh/CycloneDDS and Prometheus/Grafana observability. See the dedicated [OM1 architecture reference](OM1_ARCHITECTURE_REFERENCE.md).
+
+The Mode/Stage/Hook lifecycle is recorded there as a proposed OpenMind design mapping; it is not represented as a confirmed public OM1 API unless verified directly in source. OpenMind's core remains transport- and hardware-neutral; robotics middleware belongs behind optional edge adapters.
+
+### Updated import boundary
+
+- Reviewed projects: **65**; pinned AI Ecosystem submodules: **48**; metadata-only entries: **17**.
+- Six entries require license clarification; no source submodule is created for those entries.
+- No model weights, checkpoints, datasets, voice samples, credentials, package dependencies or runtime services were installed.
+- No component was added to or enabled in library/.
+- No HTML, CSS, JavaScript presentation, navigation or website behavior was changed.

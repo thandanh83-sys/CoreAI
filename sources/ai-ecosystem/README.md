@@ -38,13 +38,14 @@ Large repositories such as Captain (~130 MB of tracked blobs), vLLM-Omni (~131 M
 
 | Group | Upstream sources | Intended research use |
 |---|---|---|
-| Orchestration | CrewAI, Coagent, Stirrup, LightAgent, AI Maestro, MS-Agent, Captain, VibeX | Agent roles, task delegation, distributed workflows and lightweight harness design |
-| Multimodal | MiniCPM-o 4.5, Qwen2.5-Omni, LLaVA-OneVision-2, InteractiveOmni, Qwen3-Omni, LongCat-Flash-Omni | Multimodal input normalization, vision/audio/video understanding and model backend seams |
-| Retrieval | LightRAG, LEANN, haiku.rag, piragi, SemantixRAG | Graph RAG, on-device retrieval, hybrid search and document citations |
-| Coding | StarCoder2, Code World Model, Stable-DiffCoder, Mistral Vibe CLI | Code model interfaces, execution-trace reasoning and diffusion-based code modeling |
-| Speech | Omnilingual ASR, VibeVoice, Moonshine, VoxCPM2, Fun-CosyVoice3, WhisperSpeech, Vocal, Fun-ASR | Multilingual, long-form, streaming and on-device speech recognition |
+| Orchestration | CrewAI, Coagent, Stirrup, LightAgent, AI Maestro, MS-Agent, Captain, VibeX, BeeAI Framework | Agent roles, task delegation, distributed workflows and lightweight harness design |
+| Multimodal | MiniCPM-o 4.5, Qwen2.5-Omni, LLaVA-OneVision-2, InteractiveOmni, Qwen3-Omni, LongCat-Flash-Omni, Ming | Multimodal input normalization, vision/audio/video understanding and model backend seams |
+| Retrieval | LightRAG, LEANN, haiku.rag, piragi, SemantixRAG, Vi-RAG, DeepRepo | Graph RAG, on-device retrieval, hybrid search and document citations |
+| Coding | StarCoder2, Code World Model, Stable-DiffCoder, Mistral Vibe CLI, DeepCode | Code model interfaces, execution-trace reasoning and diffusion-based code modeling |
+| Speech | Omnilingual ASR, VibeVoice, Moonshine, VoxCPM2, Fun-CosyVoice3, WhisperSpeech, Vocal, Fun-ASR, Chatterbox, Fun-Audio-Chat | Multilingual, long-form, streaming and on-device speech recognition |
 | Model serving | vLLM-Omni | Omni-modal inference serving and runtime scheduling |
-| Agent harnesses | OxyGent, selectools, deepagents, OpenHarness, HarnessX | Modular tool/model/agent composition, guardrails, audit and harness patterns |
+| Robotics architecture | OM1 (OpenMind) | Modular robot runtime, sensor/hardware plugins, LLM/VLM endpoints and robotics middleware |
+| Agent harnesses | OxyGent, selectools, deepagents, OpenHarness, HarnessX, python-agent-harness, akincenk/agent-harness, GitPilot MCP | Modular tool/model/agent composition, guardrails, audit and harness patterns |
 
 ## Before reuse
 
@@ -64,3 +65,16 @@ Mangaba AI, Quivr, StarCoder 3 and Rumble-2-Flash remain reference-only because 
 ## OpenMind boundary
 
 The code in this directory is not scanned or executed by the component registry. Only reviewed, adapted code with a component manifest, contract, tests and provenance mapping may move into library/.
+
+
+## Newly added source references — 2026-11-30
+
+- **Orchestration:** BeeAI Framework (Apache-2.0).
+- **Multimodal:** Ming (MIT repository code; model artifact terms separate).
+- **Retrieval:** Vi-RAG (MIT; owner/canonical-source discrepancy noted) and DeepRepo (MIT; early-stage reference).
+- **Coding:** DeepCode (MIT; PaperBench results are task-specific, not a universal coding ranking).
+- **Speech:** Chatterbox (MIT repository code; Turbo example present) and Fun-Audio-Chat (Apache-2.0).
+- **Agent harnesses:** python-agent-harness (MIT), akincenk/agent-harness (MIT) and GitPilot MCP (Apache-2.0; experimental reference).
+- **Robotics:** OpenMind/OM1 (MIT, archived upstream); architecture reference only.
+
+All additions are pinned to exact commits. They remain research references, not active OpenMind components. Anemoi and the OpenCode Hermes repository are recorded as metadata-only because no repository-root license was verified.

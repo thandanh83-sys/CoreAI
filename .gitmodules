@@ -300,3 +300,69 @@
 	url = https://github.com/datagol/agent-harness-x.git
 	branch = main
 	shallow = true
+
+[submodule "sources/ai-ecosystem/orchestration/beeai-framework"]
+	path = sources/ai-ecosystem/orchestration/beeai-framework
+	url = https://github.com/i-am-bee/beeai-framework.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/multimodal/ming"]
+	path = sources/ai-ecosystem/multimodal/ming
+	url = https://github.com/inclusionAI/Ming.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/coding/deepcode"]
+	path = sources/ai-ecosystem/coding/deepcode
+	url = https://github.com/HKUDS/DeepCode.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/fun-audio-chat"]
+	path = sources/ai-ecosystem/speech/fun-audio-chat
+	url = https://github.com/QwenAudio/Fun-Audio-Chat.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/speech/chatterbox"]
+	path = sources/ai-ecosystem/speech/chatterbox
+	url = https://github.com/resemble-ai/chatterbox.git
+	branch = master
+	shallow = true
+
+[submodule "sources/ai-ecosystem/agent-harness/python-agent-harness"]
+	path = sources/ai-ecosystem/agent-harness/python-agent-harness
+	url = https://github.com/beacoder/python-agent-harness.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/agent-harness/akincenk-agent-harness"]
+	path = sources/ai-ecosystem/agent-harness/akincenk-agent-harness
+	url = https://github.com/akincenk/agent-harness.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/robotics/om1"]
+	path = sources/ai-ecosystem/robotics/om1
+	url = https://github.com/OpenMind/OM1.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/retrieval/vi-rag"]
+	path = sources/ai-ecosystem/retrieval/vi-rag
+	url = https://github.com/QLong-polax/PBL_2025_Vi-RAG_framework.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/retrieval/deeprepo"]
+	path = sources/ai-ecosystem/retrieval/deeprepo
+	url = https://github.com/abhishek2432001/deeprepo.git
+	branch = main
+	shallow = true
+
+[submodule "sources/ai-ecosystem/agent-harness/gitpilot-mcp"]
+	path = sources/ai-ecosystem/agent-harness/gitpilot-mcp
+	url = https://github.com/Divyanshu-hash/GitPilot-MCP.git
+	branch = main
+	shallow = true
