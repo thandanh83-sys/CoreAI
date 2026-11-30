@@ -240,3 +240,4 @@ def classify_prompt(prompt_text: str) -> dict:
     return {
         "main_task": main_task,
         "techniques": techniques,
+    }
