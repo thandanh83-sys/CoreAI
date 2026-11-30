@@ -1622,7 +1622,8 @@
         "Catalog JSON, ComponentRegistry/AgentRegistry, optional Master Council and configured provider/conversation."
       ],
       "outputs": [
-        "Catalog-grounded reply, capability-scoped plan delegation, bot composition status and catalog search results; run remains approval/policy gated."
+        "Catalog-grounded replies, search over components, agents, bots, Master/Core profiles, models, teacher references, source modules, proxies, platforms and metadata.",
+        "Capability-scoped plan delegation, bot composition status and catalog search results; run remains approval/policy gated."
       ]
     },
     "manifest:generative-runtime": {

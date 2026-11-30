@@ -169,6 +169,15 @@ test("catalog summary covers bot, platform, proxy and metadata inventories", () 
   assert.equal(summary.libraryCategories, 1);
 });
 
+test("Master and Core profiles are both searchable", () => {
+  const runtime = makeRuntime();
+  const master = runtime.search("openmind primary", { kinds: ["master_profile"] });
+  const core = runtime.search("openmind core", { kinds: ["core_profile"] });
+  assert.equal(master[0].id, "openmind-primary");
+  assert.equal(core[0].id, "openmind-core");
+  assert.equal(core[0].status, "CORE_ROUTING_PROFILE");
+});
+
 test("reply adds a selected bot and read-only catalog evidence to the generation context", async () => {
   let received = null;
   const conversation = {

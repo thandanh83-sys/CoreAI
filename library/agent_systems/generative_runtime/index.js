@@ -137,6 +137,20 @@ function buildCatalogRecords(catalogs, componentRegistry, registry) {
     });
   }
 
+  for (const profile of asArray(index.core_profiles)) {
+    add({
+      id: profile.id,
+      kind: "core_profile",
+      name: profile.id,
+      description: profile.role + " core; scope " + (profile.service_scope || "unspecified"),
+      summary: profile.parent ? "Parent: " + profile.parent : "Root core",
+      status: "CORE_ROUTING_PROFILE",
+      available: true,
+      keywords: [profile.role, profile.service_scope, profile.parent].filter(Boolean),
+      sourcePath: "CATALOG/index.json#core_profiles"
+    });
+  }
+
   for (const model of asArray(index.models)) {
     add({
       id: model.id,

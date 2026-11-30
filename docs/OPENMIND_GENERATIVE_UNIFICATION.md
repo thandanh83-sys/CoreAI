@@ -67,7 +67,7 @@ Các API chính:
 - createOpenMindGenerativeRuntime(options): nạp catalog, dùng ComponentRegistry/AgentRegistry hiện có và tạo Master Council nếu chưa được inject.
 - getStatus(): báo provider/runtime đã được cấu hình hay chưa. Trường providerConnectivity là NOT_PROBED; hàm không giả vờ đã kiểm tra server.
 - getCatalogSummary(): đếm component, agent, bot, platform, proxy, metadata, model và source records.
-- search(query, options): tìm trong catalog theo ID, tên, từ khóa, capability và mô tả.
+- search(query, options): tìm trong catalog theo ID, tên, từ khóa, capability và mô tả, gồm cả Master profiles và Core profiles.
 - listBots(), getBotStatus(id), resolveBot(text): đối chiếu bot blueprint với component và capability agent đang được đăng ký thật.
 - reply(...): sinh câu trả lời qua GenerativeConversation và provider đang cấu hình; thêm bot/catalog evidence ở dạng metadata read-only.
 - plan(goal, options): yêu cầu Master Council tạo DAG; planner chỉ được chọn capability thuộc AgentRegistry thật.

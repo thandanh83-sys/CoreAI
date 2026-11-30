@@ -318,7 +318,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 179839,
+      "size": 179989,
       "mode": "100644"
     },
     {
@@ -653,7 +653,7 @@
     },
     {
       "path": "docs/OPENMIND_GENERATIVE_UNIFICATION.md",
-      "size": 8223,
+      "size": 8269,
       "mode": "100644"
     },
     {
@@ -873,12 +873,12 @@
     },
     {
       "path": "library/agent_systems/generative_runtime/index.js",
-      "size": 30623,
+      "size": 31146,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js",
-      "size": 9181,
+      "size": 9592,
       "mode": "100644"
     },
     {
