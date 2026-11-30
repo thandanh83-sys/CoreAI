@@ -29,3 +29,13 @@ test("detects common Latin-script languages conservatively",()=>{
  assert.equal(detectLanguage("Hola, ¿cómo estás?").language,"es");
  assert.equal(detectLanguage("ภาษาไทย").language,"th");
 });
+
+test("does not confuse common Spanish or French accents with Vietnamese",()=>{
+ assert.equal(detectLanguage("Hola, ¿cómo estás?").language,"es");
+ assert.equal(detectLanguage("Éléphant et forêt").language,"und");
+});
+test("returns an uncertain language for Han-only text without context",()=>{
+ const result=detectLanguage("你好世界");
+ assert.equal(result.language,"und");
+ assert.equal(result.script,"Hani");
+});

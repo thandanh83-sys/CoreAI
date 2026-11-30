@@ -41,7 +41,7 @@ const SCRIPT_RULES = Object.freeze([
   ["Hebr", /[\u0590-\u05ff]/u, "he"],
   ["Cyrl", /[\u0400-\u052f]/u, "und"],
   ["Grek", /[\u0370-\u03ff]/u, "el"],
-  ["Hans", /[\u3400-\u4dbf\u4e00-\u9fff]/u, "zh"]
+  ["Hani", /[\u3400-\u4dbf\u4e00-\u9fff]/u, "und"]
 ]);
 
 const LATIN_HINTS = Object.freeze([
@@ -76,7 +76,7 @@ export function detectLanguage(value, { languageHint = null } = {}) {
       if (script === "Arab" || script === "Cyrl" || script === "Deva" ||
           script === "Beng" || script === "Guru" || script === "Gujr" ||
           script === "Orya" || script === "Taml" || script === "Telu" ||
-          script === "Knda" || script === "Mlym") {
+          script === "Knda" || script === "Mlym" || script === "Hani") {
         return { language, script, confidence: 0.45, source: "script-only-ambiguous" };
       }
       return { language, script, confidence: 0.9, source: "unicode-script" };
@@ -84,7 +84,7 @@ export function detectLanguage(value, { languageHint = null } = {}) {
   }
 
   const normalized = text.normalize("NFC").toLowerCase();
-  if (/[ăâđêôơư]|(?:[áàảãạấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữựíìỉĩịýỳỷỹỵ])/u.test(normalized)) {
+  if (/[ăâđơư]/u.test(normalized) || /\b(tiếng việt|xin chào|không|được|người|những|chúng tôi|bạn|của|một|và|là)\b/u.test(normalized)) {
     return { language: "vi", script: "Latn", confidence: 0.98, source: "vietnamese-orthography" };
   }
   const latin = normalizeUnicodeText(text);
