@@ -110,6 +110,47 @@ test("rejects unknown native component and registered agent references", () => {
   assert.deepEqual(validPair.bot_pairs[0].missing_agent_ids, ["unknown-agent"]);
 });
 
+test("reports invalid platform and proxy references instead of silently accepting them", () => {
+  const report = generateCollisionCandidates({
+    components,
+    bots: [],
+    registeredAgentIds: [],
+    platformGroups: [{
+      id: "bad-platforms",
+      modules: [{
+        id: "platform-x",
+        coreai_related_components: ["missing-component"]
+      }]
+    }],
+    proxyGroups: [{ id: "bad-proxies", title: "Bad proxies", module_count: 1 }],
+    proxyModules: [{
+      id: "proxy-x",
+      group: "bad-proxies",
+      existing_coreai_components: ["library/not-a-real-component/"]
+    }]
+  });
+  assert.equal(report.blocked_platform_group_count, 1);
+  assert.equal(report.blocked_proxy_group_count, 1);
+  assert.deepEqual(report.platform_group_audit[0].missing_component_ids, ["missing-component"]);
+  assert.deepEqual(report.proxy_group_audit[0].missing_component_paths, ["library/not-a-real-component/"]);
+});
+
+test("rejects duplicated IDs inside a bot native composition", () => {
+  const invalid = [{
+    id: "duplicated",
+    native_composition: {
+      component_ids: ["agent", "agent"],
+      registered_agent_ids: [],
+      capability_gaps: []
+    }
+  }];
+  assert.throws(() => generateCollisionCandidates({
+    components,
+    bots: invalid,
+    registeredAgentIds: []
+  }), /duplicate bot duplicated component reference id/);
+});
+
 test("agent-to-agent, platform-to-platform and proxy-to-proxy collisions are explicit", async () => {
   const report = await loadCollisionCandidates();
   assert.equal(report.agent_pair_count, 10);
