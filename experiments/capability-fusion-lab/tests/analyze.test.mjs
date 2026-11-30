@@ -75,7 +75,7 @@ test("requires a non-empty component list", () => {
 
 test("loads the real OpenMind component catalog and fusion matrix", async () => {
   const report = await loadAndAnalyze();
-  assert.equal(report.experiment_count, 31);
+  assert.equal(report.experiment_count, 53);
   assert.equal(report.experiments.some((item) => item.status === "BLOCKED_MISSING_COMPONENT"), false);
   assert.ok(report.experiments.some((item) => item.status === "BLOCKED_DISABLED_COMPONENT"));
   assert.ok(report.experiments.some((item) => item.status === "REFERENCE_OR_ADAPTER_GATED"));
