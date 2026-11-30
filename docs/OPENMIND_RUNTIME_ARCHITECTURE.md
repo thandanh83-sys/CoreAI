@@ -195,3 +195,184 @@ Các stage nên trả một envelope thống nhất thay vì chỉ trả text t�
 - [Governance](GOVERNANCE.md)
 - [Agent systems](../library/agent_systems/README.md)
 - [Catalog index](../CATALOG/index.json)
+
+
+## 9. Master map — toàn bộ hệ sinh thái năng lực
+
+Sơ đồ dưới đây là bản đồ **toàn repository theo miền chức năng**, không phải call graph của một request đơn lẻ. Các nhóm được nối theo vai trò logic; runtime chỉ nạp component đã đăng ký, enabled, tương thích và được host cho phép.
+
+```mermaid
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 28, "rankSpacing": 42}}}%%
+flowchart TB
+    CLIENT["CLIENTS<br/>Web · CLI · future iOS / Android · automation"]
+    EDGE["INGRESS & CONTRACTS<br/>request schema · PlatformRequestValidator<br/>identity binding / gateway (gateway is future work)"]
+    CORE["OPENMIND CORE RUNTIME<br/>Generative Runtime · AgentRegistry<br/>AgentPipelineOrchestrator · LocalAgentRuntime"]
+    REG["CATALOG / COMPONENT REGISTRY<br/>component manifests · agent manifests<br/>bot registry · capability metadata"]
+
+    subgraph CAP["CAPABILITY ECOSYSTEM — reusable library domains"]
+      direction TB
+      subgraph INPUT["1 · INPUT & UNDERSTANDING"]
+        direction LR
+        I1["TextPreprocessor"]
+        I2["IntentClassifier"]
+        I3["DocumentChunker"]
+        I4["EntityExtractor"]
+      end
+      subgraph KNOW["2 · KNOWLEDGE & RETRIEVAL"]
+        direction LR
+        K1["LocalTextSearch<br/>lexical retrieval"]
+        K2["VectorSimilarityIndex<br/>caller-supplied vectors"]
+        K3["KnowledgeGraph"]
+        K4["JSON registry / cache"]
+      end
+      subgraph MEM["3 · MEMORY & STATE"]
+        direction LR
+        M1["Conversation / Task Memory"]
+        M2["UnifiedMemory<br/>scoped fact ledger"]
+        M3["VersionedStateStore"]
+        M4["ExperienceArchive<br/>run metadata"]
+      end
+      subgraph REASON["4 · REASONING & DECISION"]
+        direction LR
+        R1["ObjectiveEvaluator"]
+        R2["StateAssessmentEngine"]
+        R3["UtilityEngine"]
+        R4["TaskPlaybookPlanner<br/>reviewed playbooks"]
+      end
+      subgraph AGENT["5 · AGENTS & WORKFLOW"]
+        direction LR
+        A1["Specialist Agents"]
+        A2["UnifiedBotRuntime"]
+        A3["HostAgent"]
+        A4["WorkflowGraphEngine<br/>supplied DAG execution"]
+      end
+      subgraph MODEL["6 · MODELS & ADAPTERS"]
+        direction LR
+        D1["GenerativeConversation / GenerativeAI"]
+        D2["ModelProviderRouter"]
+        D3["OM-0<br/>native model research"]
+        D4["ExternalAgentAdapter<br/>read-only boundary"]
+      end
+      subgraph QUALITY["7 · VALIDATION & OUTPUT"]
+        direction LR
+        V1["Evidence / Source Span"]
+        V2["Dataset / Few-shot"]
+        V3["Safety / Tone"]
+        V4["ResponseNormalizer"]
+      end
+      subgraph GOV["8 · GOVERNANCE"]
+        direction LR
+        G1["ScopeRouter"]
+        G2["SafetyInvariantChecker"]
+        G3["AuditLogger"]
+        G4["Approval verifier<br/>host-injected"]
+      end
+      subgraph EVOLVE["9 · EVALUATION & EVOLUTION"]
+        direction LR
+        E1["Benchmark contracts"]
+        E2["EvolutionEngine"]
+        E3["SkillForge<br/>non-executable proposals"]
+      end
+    end
+
+    OUT["RESULT<br/>answer · evidence · task status · provenance"]
+    ARCHIVE["RESEARCH / SOURCE ARCHIVE<br/>sources/ · experiments/ · docs/<br/>reference only; not auto-executable"]
+
+    CLIENT --> EDGE --> CORE
+    CORE <--> REG
+    CORE --> INPUT
+    INPUT --> KNOW
+    KNOW <--> MEM
+    CORE --> REASON
+    REASON --> AGENT
+    AGENT <--> MODEL
+    KNOW --> QUALITY
+    AGENT --> QUALITY
+    MODEL --> QUALITY
+    QUALITY --> GOV
+    GOV -->|"permitted capability only"| AGENT
+    QUALITY --> OUT
+    AGENT -->|"run metadata"| MEM
+    MEM -->|"scoped context"| CORE
+    GOV -->|"policy / audit events"| MEM
+    E1 --> E2 --> E3
+    E2 -.->|"reviewed improvement proposals only"| REASON
+    ARCHIVE -.->|"selective research → review → adaptation → tests → manifest"| CAP
+
+    classDef runtime fill:#e8f3ff,stroke:#3976b8,color:#153451,stroke-width:1.4px;
+    classDef capability fill:#edf7f2,stroke:#43866a,color:#173d2c,stroke-width:1.2px;
+    classDef control fill:#f1eaff,stroke:#8060b4,color:#33204f,stroke-width:1.2px;
+    classDef future fill:#fff4df,stroke:#b9822c,color:#533b12,stroke-width:1.2px;
+    class CLIENT,EDGE,CORE,REG,OUT runtime;
+    class I1,I2,I3,I4,K1,K2,K3,K4,M1,M2,M3,M4,R1,R2,R3,R4,A1,A2,A3,A4,D1,D2,D3,D4,V1,V2,V3,V4,E1,E2,E3 capability;
+    class G1,G2,G3,G4 control;
+    class ARCHIVE future;
+```
+
+### 9.1 Cách đọc bản đồ
+
+- **Core Runtime** điều phối; không nên để mỗi capability tự tạo vòng điều phối riêng.
+- **Input** biến request thành intent, entity và tài liệu có cấu trúc.
+- **Knowledge** cung cấp dữ liệu/evidence; lexical search, vector ranking và graph là ba kỹ thuật khác nhau.
+- **Memory** lưu context, facts, state và run metadata theo các scope khác nhau; không gộp mọi loại memory thành một kho không phân biệt.
+- **Reasoning** đánh giá mục tiêu và chọn playbook; planner không phải executor.
+- **Agents/Workflow** thực hiện handler và DAG được cấp; HostAgent giữ authorization boundary.
+- **Models/Adapters** là năng lực suy luận/generation tùy cấu hình; router không tự tạo provider hoặc credentials.
+- **Validation/Output** kiểm tra evidence, schema, chất lượng và chuẩn hóa kết quả.
+- **Governance** kiểm soát scope, invariant, approval và audit ở trust boundary.
+- **Evolution** đo benchmark và đề xuất cải tiến; không tự sửa code, publish skill hay deploy.
+
+### 9.2 Nguồn tham khảo không phải runtime
+
+`sources/` giữ upstream snapshots/submodules để nghiên cứu; `experiments/` giữ thử nghiệm; `docs/` giữ quyết định và hướng dẫn. Chúng chỉ đi vào active library sau quy trình: **chọn vấn đề → review nguồn/license → xác định capability thiếu → thiết kế contract → chuyển hóa tối thiểu → test/benchmark/security review → manifest/registry → enable có kiểm soát**.
+
+## 10. Hướng phát triển — thứ tự ưu tiên
+
+Lộ trình dưới đây ưu tiên một lát cắt chạy được đầu-cuối trước khi mở rộng autonomy hoặc distributed scale. Không triển khai tất cả nhóm agent cùng lúc.
+
+| Giai đoạn | Ưu tiên | Việc cần làm | Điều kiện hoàn thành |
+|---|---|---|---|
+| **P0 — Foundation** | Rất cao | Đóng băng request/response/task/event/error/identity/capability contracts; rà soát manifest, versioning và duplicate | Schema + compatibility tests; principal được host xác thực; không tin actor từ client |
+| **P1 — Local vertical slice** | Rất cao | Một ingress local → validator → intent/router → một reviewed playbook → HostAgent → WorkflowGraphEngine → retrieval/validator → response | Một luồng end-to-end có integration tests, trace/correlation ID, timeout/cancel và structured status |
+| **P2 — Trust & governance** | Rất cao | Default-deny capability registry; read/write separation; approval verifier; redaction; audit; test untrusted tool/retrieval data | Write không thể chạy nếu thiếu approval; fail-closed khi thiếu policy/audit; scope isolation tests |
+| **P3 — Knowledge & memory quality** | Cao | Ingestion lifecycle, source trust, citation/span grounding, deletion/retention, retrieval evaluation; chỉ thêm embeddings khi có model + pipeline | Bộ đánh giá retrieval/evidence; memory có scope/provenance; xóa và retention được test |
+| **P4 — Provider & client adapter** | Cao | Một provider adapter thật sau ModelProviderRouter; bắt đầu Web hoặc CLI client mỏng; giữ credentials ở host | Adapter tests success/error/timeout/cancel; không lộ secret trong client; usage/cost metadata |
+| **P5 — Operations & durability** | Trung bình-cao | Metrics, distributed tracing, alerting, health checks; sau đó mới durable queue/job leases/shared DB khi cần | Recovery/backup/restore, SLO, load test, rollback và vận hành được ghi nhận |
+| **P6 — Multi-platform & advanced collaboration** | Sau MVP ổn định | iOS/Android adapters, authenticated event delivery, bounded multi-agent delegation, multimodal adapters | Cùng contract qua nhiều client; tenant isolation; hop/time/concurrency budgets; modality tests |
+| **P7 — Controlled evolution** | Sau khi có đánh giá đáng tin | Benchmark baselines, evaluator, SkillForge review lifecycle, candidate promotion | Chỉ đề xuất; human review, regression/security tests và approval trước khi publish |
+
+### Việc chưa nên làm sớm
+
+1. Không triển khai 21 vai trò agent như 21 service độc lập.
+2. Không xây vector database trước khi có embedding model, ingestion/deletion lifecycle và retrieval benchmark.
+3. Không triển khai multi-provider failover trước khi có adapter, timeout, usage accounting và retry/idempotency policy.
+4. Không cho agent shell, unrestricted network, arbitrary file write hoặc tự cài dependency.
+5. Không xây distributed memory/session/queue nếu local vertical slice chưa chứng minh cần durability, tenancy hoặc concurrency.
+6. Không gọi source archive, blueprint hoặc catalog record là runtime capability đang hoạt động.
+
+## 11. Bản ghi nhớ định hướng OpenMind
+
+> **OpenMind không phải tập hợp thật nhiều Agent. OpenMind là một hệ thống có cấu trúc, nơi mỗi năng lực có hợp đồng rõ ràng, có thể phối hợp, có thể kiểm chứng và chỉ được thực thi trong phạm vi được cấp phép.**
+
+Ghi nhớ theo chuỗi:
+
+**CONTRACTS → CORE RUNTIME → KNOWLEDGE & MEMORY → CONTROLLED EXECUTION → GOVERNANCE → EVALUATION → SCALE.**
+
+Và theo 5 câu hỏi trước mỗi lần thêm component:
+
+1. Năng lực này giải quyết vấn đề cụ thể nào?
+2. Repository đã có component nào làm gần giống chưa?
+3. Input/output contract và provenance là gì?
+4. Ai được phép gọi; read hay write; cần approval nào?
+5. Test/benchmark nào chứng minh nó tốt hơn mà không làm hỏng năng lực hiện có?
+
+Nếu chưa trả lời được 5 câu hỏi này, chưa nên bật component trong active registry.
+
+## 12. Tài liệu điều hướng
+
+- [Architecture Overview](OPENMIND_OVERVIEW.md) — hiện trạng và ranh giới component.
+- [Generative Runtime Unification](OPENMIND_GENERATIVE_UNIFICATION.md) — runtime tạo sinh, bot và tri thức.
+- [Unified Multi-platform Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md) — kiến trúc triển khai đa nền tảng.
+- [Implementation Roadmap](OPENMIND_IMPLEMENTATION_ROADMAP.md) — kế hoạch triển khai theo phase.
+- [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md) — mapping 6 nhóm / 21 vai trò.
+- [Learning Path](OPENMIND_LEARNING_PATH.md) — thứ tự đọc và học repository.
