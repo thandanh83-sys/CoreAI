@@ -1743,7 +1743,7 @@
       "name": "Probability Averaging Ensemble",
       "version": "1.0.0",
       "category": "machine_learning",
-      "description": "Combines calibrated class-probability outputs from bounded local classifiers with strict class, normalization and failure validation.",
+      "description": "Combines class-probability outputs from bounded local classifiers with strict class, normalization and failure validation; it does not claim to calibrate the input models.",
       "enabled": true,
       "entrypoint": "index.js",
       "export": "ProbabilityAveragingEnsemble",
