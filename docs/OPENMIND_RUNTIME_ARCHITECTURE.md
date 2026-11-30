@@ -15,7 +15,7 @@
 
 ## 2. Sơ đồ tổng thể
 
-Sơ đồ dùng luồng chính từ trên xuống, telemetry đi ngược lên, và các đường feedback/cộng tác nét đứt. Các đường nối thể hiện hợp đồng logic; chúng không khẳng định có network transport hay distributed service nếu repository chưa triển khai.
+Sơ đồ dùng luồng chính từ trên xuống, telemetry đi ngược lên, và các đường feedback/cộng tác nét đứt. Các đường nối thể hiện hợp đồng logic; chúng không khẳng định có network transport hay distributed service nếu repository chưa triển khai. Mũi tên xuống biểu thị propagation/ghi metadata; mũi tên lên biểu thị status và telemetry quay về node nguồn.
 
 ```mermaid
 %%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 34, "rankSpacing": 48}}}%%
@@ -63,11 +63,16 @@ flowchart TB
     EXEC --> OUT
     OUT --> U
 
-    LEDGER <-->|"scoped context refs · candidate provenance<br/>status / latency / audit events"| IN
-    LEDGER <-->|"trace · dispatch · bounded hop count"| ORCH
-    LEDGER <-->|"candidate refs · evidence refs · result status"| FUSE
-    LEDGER <-->|"decision · approval · execution outcome"| QA
-    LEDGER <-->|"run metadata only; no raw secret payload"| EXEC
+    IN -->|"context / request refs ↓"| LEDGER
+    LEDGER -->|"ingress status / validation telemetry ↑"| IN
+    ORCH -->|"dispatch trace / hop budget ↓"| LEDGER
+    LEDGER -->|"latency / routing / dispatch telemetry ↑"| ORCH
+    FUSE -->|"candidate & evidence provenance ↓"| LEDGER
+    LEDGER -->|"synthesis status / conflict telemetry ↑"| FUSE
+    QA -->|"policy decision / approval metadata ↓"| LEDGER
+    LEDGER -->|"gate outcome / rejection telemetry ↑"| QA
+    EXEC -->|"run metadata only; no raw secret payload ↓"| LEDGER
+    LEDGER -->|"execution status / latency telemetry ↑"| EXEC
 
     QA -.->|"feedback loop #2: reject / revise<br/>bounded max_retries; re-check policy"| FUSE
     SPEC -.->|"feedback loop #1: evidence gap / conflict<br/>bounded re-dispatch via orchestrator"| ORCH
