@@ -1,6 +1,6 @@
 # OpenMind — File Architecture Map
 
-**Source snapshot:** `1113d39185fcd4d6553d233ac51e725b93ceb055`  
+**Base snapshot:** `1113d39185fcd4d6553d233ac51e725b93ceb055` · **Post-refactor commit:** `9dab1d9614cd3543d3e1c0971a625b143ead1e02`  
 **Coverage:** 816 tracked file records and 64 separately pinned submodule references. The source Git tree was complete and not truncated.
 
 ## Purpose
