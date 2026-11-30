@@ -264,7 +264,7 @@ The generator records missing/disabled references, duplicate IDs inside bot blue
 
 ## 14. Inventory and development discipline
 
-At the current snapshot the parent repository has 781 tracked blobs and 64 submodule pointers. The submodule internals are not part of the parent tree file count. The complete parent file path list and pin hashes are in [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [repository-file-inventory.json](../CATALOG/repository-file-inventory.json).
+The current parent repository has **785 tracked file blobs and 64 submodule pointers**. The submodule internals are not part of the parent file count. Every tracked path is classified in [OPENMIND_FILE_ARCHITECTURE.md](OPENMIND_FILE_ARCHITECTURE.md); the complete paths and pins are in [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [repository-file-inventory.json](../CATALOG/repository-file-inventory.json).
 
 No new upstream repository is added by default. New development should:
 1. Start from a specific capability gap in the native catalog.
@@ -277,3 +277,17 @@ No new upstream repository is added by default. New development should:
 8. Record rejected combinations and the reason, so the same dead end is not repeatedly explored.
 
 The strongest final system is not the largest combination. It is the smallest coherent composition that reliably covers the task, exposes its limits, handles failure and remains governable.
+
+
+## 15. File-level map and first native AI-to-AI experiment
+
+The file-level architecture map is in `CATALOG/file-architecture-map.json`. It covers all 785 tracked parent-repository paths and records stable file IDs, entity classes, roles, manifest ownership, input/output declarations, composability and evidence level. 30 unmatched `library/` paths are explicitly marked `Unknown`; review their contents before assigning runtime responsibilities. 64 submodule pointers are separate pinned references and their inner files are not part of this count.
+
+A first native AI × AI composition is implemented in `experiments/capability-fusion-lab/native-ensemble.mjs`:
+- `KNearestNeighborsClassifier` + `DecisionTreeClassifier`;
+- probability averaging across two independently fitted classical ML estimators;
+- a maximum of eight estimators, unique IDs and positive finite weights;
+- consistent scalar class labels and normalized finite probabilities;
+- fail-closed behavior if an estimator fails or returns malformed probabilities.
+
+This is a tested experiment, not a production component or proof that it outperforms either baseline. Promotion requires a reproducible holdout benchmark with accuracy, calibration, latency and resource measurements, followed by human review.
