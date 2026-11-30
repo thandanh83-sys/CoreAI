@@ -34,3 +34,22 @@ Trả lời: Một byte có tám bit.
 
 Câu hỏi: Vì sao cần kiểm tra nguồn khi đọc thông tin lịch sử?
 Trả lời: Vì mỗi tư liệu có hoàn cảnh hình thành và giới hạn riêng. Đối chiếu nhiều nguồn giúp giảm nguy cơ hiểu sai hoặc lặp lại thông tin chưa được xác minh.
+
+
+NGÔN NGỮ VÀ XỬ LÝ ĐA NGÔN NGỮ
+
+Trên thế giới hiện có khoảng 7.000 ngôn ngữ sống theo một số thống kê phổ biến. Con số thay đổi tùy thời điểm, nguồn dữ liệu và tiêu chí phân biệt ngôn ngữ với phương ngữ. Không nên xem con số này là số ngôn ngữ mà một mô hình AI cụ thể đã học hoặc hỗ trợ tốt.
+
+Ngôn ngữ là một hệ thống giao tiếp có quy tắc từ vựng, ngữ pháp và cách sử dụng trong cộng đồng. Phương ngữ là biến thể ngôn ngữ gắn với vùng miền hoặc nhóm xã hội; ranh giới giữa ngôn ngữ và phương ngữ không phải lúc nào cũng tuyệt đối. Hệ chữ viết là cách biểu diễn ngôn ngữ bằng ký tự, không đồng nhất với ngôn ngữ: nhiều ngôn ngữ có thể dùng chung một hệ chữ viết và một ngôn ngữ có thể được viết bằng nhiều hệ chữ.
+
+Nhận biết hệ chữ viết không đồng nghĩa nhận biết chính xác ngôn ngữ. Ví dụ, chữ Latin được nhiều ngôn ngữ sử dụng; chữ Ả Rập cũng được dùng cho nhiều ngôn ngữ. Khi văn bản quá ngắn hoặc có nhiều ngôn ngữ trộn lẫn, hệ thống cần trả về trạng thái chưa xác định thay vì đoán chắc chắn. Mã BCP-47 có thể được dùng để chỉ định ngôn ngữ đầu vào hoặc ngôn ngữ đầu ra một cách tường minh.
+
+Quy trình input đa ngôn ngữ cần giữ nguyên văn bản gốc, chuẩn hóa Unicode mà không xóa dấu, nhận biết hệ chữ, ước lượng ngôn ngữ với mức tin cậy và cho phép người dùng chỉ định ngôn ngữ. Không áp dụng từ điển viết tắt, stopword hay sửa lỗi của tiếng Việt lên văn bản ngôn ngữ khác.
+
+Quy trình output cần phân biệt ngôn ngữ đầu vào với ngôn ngữ được yêu cầu cho câu trả lời. Nếu người dùng không chỉ định ngôn ngữ đầu ra, mặc định phản hồi theo ngôn ngữ của yêu cầu mới nhất. Nếu người dùng chỉ định, hệ thống phải chuyển yêu cầu đó cho model provider và ghi rõ ngôn ngữ được yêu cầu trong metadata. Việc gắn nhãn ngôn ngữ không chứng minh câu trả lời đã chính xác; chất lượng phải được đánh giá riêng.
+
+Câu hỏi: Nhận biết chữ viết có đủ để xác định ngôn ngữ không?
+Trả lời: Không. Một hệ chữ viết có thể được nhiều ngôn ngữ sử dụng. Cần thêm ngữ cảnh hoặc bộ nhận biết ngôn ngữ, và nên trả về chưa xác định khi bằng chứng không đủ.
+
+Câu hỏi: Input language và output language khác nhau thế nào?
+Trả lời: Input language là ngôn ngữ của nội dung người dùng gửi. Output language là ngôn ngữ được yêu cầu hoặc sử dụng trong câu trả lời. Hai giá trị có thể khác nhau khi người dùng yêu cầu dịch hoặc trả lời bằng ngôn ngữ khác.

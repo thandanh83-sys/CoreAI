@@ -143,3 +143,15 @@ CI cũng kiểm tra tính đầy đủ của file architecture map. Khi thêm fi
 ## Kết luận triển khai
 
 Đã tạo một điểm vào tạo sinh chung để nối provider, Master Council, agent registry, bot blueprint và các catalog proxy/platform/meta/source. Phần thực thi vẫn chỉ dựa trên capability đã có thật; các mục đề xuất hoặc tham chiếu được giữ nguyên trạng thái. Những adapter còn thiếu cần được triển khai theo từng nhóm và có test riêng, thay vì tuyên bố đã kết hợp xong 200 proxy hoặc 200 platform.
+
+
+## Input / Output đa ngôn ngữ
+
+Input processing hiện cung cấp chuẩn hóa Unicode NFC, giữ nguyên dấu và ký tự của ngôn ngữ gốc, nhận biết một số hệ chữ viết và đưa ra language hint có mức tin cậy. Bộ nhận biết tích hợp là heuristic nhỏ, không phải bộ phân loại đủ 7.000 ngôn ngữ. Khi văn bản mơ hồ, kết quả là `und`; ứng dụng có thể truyền BCP-47 `languageHint` để chỉ định ngôn ngữ chính xác.
+
+- Input contract: văn bản gốc, văn bản chuẩn hóa không phá dấu, token, language tag, script, confidence và nguồn nhận biết.
+- Vietnamese legacy path: vẫn giữ mở rộng teencode và từ viết tắt tiếng Việt.
+- Output contract: `answer`, `detail`, `source`, `meta`, `inputLanguage`, `outputLanguage` và thông tin nhận biết ngôn ngữ đầu ra.
+- Runtime: mặc định yêu cầu trả lời theo ngôn ngữ của tin nhắn mới nhất; có thể truyền `outputLanguage` bằng BCP-47 như `en`, `vi`, `fr`, `ja`. Đây là yêu cầu cho provider, không phải cam kết model yếu đã thành thạo ngôn ngữ đó.
+
+Khoảng 7.000 ngôn ngữ sống là quy mô tham khảo thường gặp, không phải số lượng ngôn ngữ OM-0 đã học. Muốn tuyên bố hỗ trợ một ngôn ngữ cần corpus hợp pháp, tokenizer/encoding phù hợp, dữ liệu huấn luyện đủ đại diện và benchmark riêng cho ngôn ngữ đó.

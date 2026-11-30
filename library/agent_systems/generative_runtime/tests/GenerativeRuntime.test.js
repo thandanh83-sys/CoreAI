@@ -239,3 +239,25 @@ test("reply and plan fail truthfully when generation services are absent", async
   assert.equal((await runtime.reply({ sessionId: "s", message: "Xin chào" })).code, "GENERATIVE_CONVERSATION_UNAVAILABLE");
   assert.equal((await runtime.plan("Lập kế hoạch")).code, "MASTER_COUNCIL_UNAVAILABLE");
 });
+
+test("reply detects input language and carries an explicit output-language contract", async()=>{
+ let received=null;
+ const conversation={async reply(request){received=request;return {ok:true,status:"completed",message:"Bonjour."};}};
+ const runtime=makeRuntime({conversation});
+ const result=await runtime.reply({sessionId:"lang-1",message:"Hello, how are you?",outputLanguage:"fr"});
+ assert.equal(received.inputLanguage.language,"en");
+ assert.equal(received.outputLanguage,"fr");
+ assert.match(received.systemPrompt,/Respond in French/);
+ assert.equal(result.language.input.language,"en");
+ assert.equal(result.language.requestedOutput,"fr");
+});
+test("automatic output language follows the detected input language", async()=>{
+ let received=null;
+ const conversation={async reply(request){received=request;return {ok:true,status:"completed",message:"Xin chào."};}};
+ const runtime=makeRuntime({conversation});
+ const result=await runtime.reply({sessionId:"lang-2",message:"Xin chào, bạn khỏe không?"});
+ assert.equal(received.outputLanguage,"auto");
+ assert.match(received.systemPrompt,/mirror the user's latest message/);
+ assert.equal(result.language.input.language,"vi");
+ assert.equal(result.language.requestedOutput,"match-input");
+});

@@ -20,3 +20,14 @@ test("does not claim or perform HTML rendering",()=>{
  const result=ResponseNormalizer.normalize({answer:"<script>alert(1)</script>"});
  assert.equal(result.rendering,"plain-text");assert.equal(result.answer,"<script>alert(1)</script>");
 });
+test("carries input language and detects output language",()=>{
+ const result=normalizeResponse({answer:"Hello, how are you?",inputLanguage:"vi"});
+ assert.equal(result.inputLanguage,"vi");
+ assert.equal(result.outputLanguage,"en");
+ assert.equal(result.outputLanguageDetection.source,"common-word-heuristic");
+});
+test("explicit output language takes precedence over heuristic detection",()=>{
+ const result=normalizeResponse({answer:"Hello!"},{inputLanguage:"fr",outputLanguage:"fr"});
+ assert.equal(result.inputLanguage,"fr");
+ assert.equal(result.outputLanguage,"fr");
+});
