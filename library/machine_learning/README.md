@@ -35,7 +35,7 @@ console.log(model.classify("bầu trời xanh"));
 ## Phân biệt phạm vi
 
 - **Naive Bayes, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Q-Learning và Collaborative Filtering** là thuật toán học máy/ra quyết định có implementation cục bộ.
-- **ProbabilityAveragingEnsemble** cung cấp factory ghép KNN + Decision Tree nội bộ; benchmark synthetic cố định trong test đo 85/90 dự đoán đúng so với 80/90 của từng baseline trên cùng holdout. Đây là bằng chứng cho fixture benchmark, không phải cam kết ưu thế trên dữ liệu thực tế. Cần benchmark domain thật trước khi chọn model cho production.
+- **ProbabilityAveragingEnsemble** cung cấp factory ghép KNN + Decision Tree nội bộ. Trên bộ benchmark synthetic hai-mặt-trăng cố định gồm 40 holdout (3.600 dự đoán), ensemble đạt 3.225/3.600 (89,583%), KNN đạt 3.213/3.600 (89,25%), Decision Tree đạt 3.176/3.600 (88,222%). Lợi ích so với baseline tốt nhất là 12 dự đoán/3.600 (0,33 điểm phần trăm). Đây chỉ là bằng chứng trên fixture synthetic; cần benchmark theo domain thật trước khi chọn cho production. Ensemble không tự hiệu chỉnh calibration của model đầu vào.
 - **VectorSimilarityIndex** nhận embedding có sẵn; nó không tạo embedding và không tự biến TF-IDF thành semantic embedding.
 - **TransformersJSPipelineAdapter** chỉ gọi factory do host cung cấp. Manifest đang `enabled: false`; chưa có model package, model weights, tokenizer hay inference runtime được cài và xác minh.
 - Các module này không phải LLM, không tự học khi ứng dụng đang chạy trừ khi caller gọi `fit`/ `update`/ `train` tương ứng, và không thay thế đánh giá chất lượng trên dataset thực tế.
