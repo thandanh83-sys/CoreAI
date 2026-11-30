@@ -1090,6 +1090,26 @@
       "manifest_path": "library/validation_and_safety/platform_request_validator/component.json"
     },
     {
+      "id": "probability-averaging-ensemble",
+      "type": "module",
+      "name": "Probability Averaging Ensemble",
+      "category": "machine_learning",
+      "keywords": [
+        "probability averaging",
+        "soft voting",
+        "ensemble learning",
+        "model composition",
+        "classifier ensemble"
+      ],
+      "capabilities": [
+        "combine-classifier-probabilities",
+        "weighted-probability-averaging",
+        "validate-estimator-class-contracts",
+        "fail-closed-on-invalid-probabilities"
+      ],
+      "manifest_path": "library/machine_learning/probability_averaging_ensemble/component.json"
+    },
+    {
       "id": "prompt-linter-agent",
       "type": "agent",
       "name": "Prompt Linter Agent",
