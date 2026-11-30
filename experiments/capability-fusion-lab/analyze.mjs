@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..", "..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 export function analyzeMatrix({ components, matrix }) {
   if (!Array.isArray(components)) throw new TypeError("components must be an array");
@@ -69,5 +69,5 @@ export async function loadAndAnalyze({ rootDirectory = root } = {}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const report = await loadAndAnalyze();
   process.stdout.write(JSON.stringify(report, null, 2) + "\n");
-  if (report.blocked > 0) process.exitCode = 1;
+  if (report.experiments.some((item) => item.status === "BLOCKED_MISSING_COMPONENT")) process.exitCode = 1;
 }

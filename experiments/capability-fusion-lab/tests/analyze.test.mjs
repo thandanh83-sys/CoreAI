@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyzeMatrix } from "../analyze.mjs";
+import { analyzeMatrix, loadAndAnalyze } from "../analyze.mjs";
 
 const base = [
   { id: "router", enabled: true, category: "routing" },
@@ -70,4 +70,12 @@ test("requires a non-empty component list", () => {
     components: base,
     matrix: { experiments: [{ id: "a", components: [] }] }
   }), /needs component references/);
+});
+
+test("loads the real OpenMind component catalog and fusion matrix", async () => {
+  const report = await loadAndAnalyze();
+  assert.equal(report.experiment_count, 24);
+  assert.equal(report.experiments.some((item) => item.status === "BLOCKED_MISSING_COMPONENT"), false);
+  assert.ok(report.experiments.some((item) => item.status === "BLOCKED_DISABLED_COMPONENT"));
+  assert.ok(report.experiments.some((item) => item.status === "REFERENCE_OR_ADAPTER_GATED"));
 });

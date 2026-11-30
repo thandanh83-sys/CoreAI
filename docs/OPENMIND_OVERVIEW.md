@@ -18,13 +18,15 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 | Machine-learning modules | 6 | Naive Bayes, KNN, Decision Tree, K-Means, Q-Learning và Collaborative Filtering |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
-| Source archive | Separate | Không tính là runtime component; baseline tree có 16 gitlinks trỏ tới submodule |
-| Pinned source submodules | 16 | 8 DeepSeek + 3 Apple + 2 Android + 3 Claude ecosystem; reference-only, initialize recursively |
+| Source archive | Separate | 48 AI submodules + 16 submodules nền tảng/nguồn khác; tất cả vẫn là reference cho tới khi được chuyển hóa và kiểm thử |
+| Pinned AI source submodules | 48 | Được quản lý trong `sources/ai-ecosystem/SOURCE_IMPORT.json`; không tự động chạy hoặc cài dependency |
+| AI metadata-only references | 17 | Đã rà soát nhưng chưa nhập mã nguồn |
+| Task-bot blueprints | 9 | Cấu hình vai trò trong `agents/bots/registry.json`; chưa phải bot runtime |
 
 Số liệu hiện tại được đối chiếu với `CATALOG/discovered-components.json` và `CATALOG/discovered-agents.json`. Snapshot Git-tree 955 entries ở commit `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` là baseline lịch sử, không phải số file của HEAD hiện tại. Component count bao gồm module experimental bật trong manifest; điều đó không đồng nghĩa chúng đã sẵn sàng production. Agent manifests vẫn là **5**.
 
 
-Lộ trình đọc khuyến nghị được tập trung tại [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md). Đây là điểm vào để phân biệt implementation hiện tại, capability mới có nền tảng, đề xuất chưa làm và source tham khảo.
+File inventory đầy đủ được ghi tại [OpenMind File Inventory](OPENMIND_FILE_INVENTORY.md); định hướng tự phát triển và kết hợp năng lực nằm trong [Self-Development Master Plan](OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md) và [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md). Lộ trình đọc khuyến nghị được tập trung tại [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md). Đây là điểm vào để phân biệt implementation hiện tại, capability mới có nền tảng, đề xuất chưa làm và source tham khảo.
 
 ## 3. Source archive
 
