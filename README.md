@@ -34,7 +34,10 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`js/main.js`](js/main.js) | Chuyển màn hình, menu, theme và trạng thái điều hướng |
 | [`assets/svg-library/`](assets/svg-library/README.md) | Thư viện SVG dùng chung, phẳng, có registry nguồn |
 | [`library/`](library/README.md) | Component và agent manifest được registry nhận diện |
-| [`library/foundation_models/openmind_lm.py`](library/foundation_models/openmind_lm.py) | Mã mô hình gốc OM-0, huấn luyện và suy luận cục bộ |
+| [`library/foundation_models/openmind_lm.py`](library/foundation_models/openmind_lm.py) | CLI OM-0 và lớp tương thích ngược |
+| [`library/foundation_models/om0_model.py`](library/foundation_models/om0_model.py) | Tokenizer, cấu hình và kiến trúc Transformer OM-0 |
+| [`library/foundation_models/om0_training.py`](library/foundation_models/om0_training.py) | Đọc corpus, kiểm tra dữ liệu, huấn luyện và checkpoint |
+| [`library/foundation_models/om0_server.py`](library/foundation_models/om0_server.py) | API suy luận cục bộ chỉ bind loopback |
 | [`agents/bots/registry.json`](agents/bots/registry.json) | 9 bot blueprint được ánh xạ sang component nội bộ; chưa phải runtime |
 | [`experiments/capability-fusion-lab/`](experiments/capability-fusion-lab/README.md) | Ma trận giả thuyết và phòng thí nghiệm va chạm |
 | [`docs/OPENMIND_FILE_ARCHITECTURE.md`](docs/OPENMIND_FILE_ARCHITECTURE.md) | Bản đồ thực thể và vai trò của từng file |

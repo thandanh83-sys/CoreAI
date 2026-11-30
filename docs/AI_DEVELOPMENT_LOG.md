@@ -1,3 +1,9 @@
+## 2026-11-30 — Tổ chức lại OM-0 và Prompt Linter
+
+- Tách OM-0 thành `om0_model.py` (tokenizer/kiến trúc), `om0_training.py` (corpus/huấn luyện/checkpoint) và `om0_server.py` (API loopback). `openmind_lm.py` tiếp tục là entrypoint CLI và giữ các import công khai cũ.
+- Tách rubric tĩnh của Prompt Linter sang `criteria_catalog.py`; `rules_v38.py` tiếp tục xuất các hằng số và hàm phân loại/kiểm định như trước.
+- Không di chuyển HTML/CSS, không xóa bản upstream trong `sources/`, không gộp các lớp điều phối hoặc bộ nhớ có trách nhiệm khác nhau.
+- Cập nhật inventory và file-architecture map cùng các shard; giữ nguyên 64 submodule pointers.
 ## 2026-11-30 — CLI vận hành AI tạo sinh OpenMind
 
 - Bổ sung lệnh Node.js `ai:status`, `ai:chat`, `ai:ask`, `ai:plan` trong module ModelProviderRouter hiện có.

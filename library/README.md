@@ -44,6 +44,10 @@ Việc phát hiện manifest không tự chứng nhận production-ready. Cần 
 
 OM-0 được quản lý riêng tại [`foundation_models/openmind_lm.py`](foundation_models/openmind_lm.py). Các file cùng miền:
 
+- `om0_model.py`: tokenizer byte, cấu hình và kiến trúc Transformer.
+- `om0_training.py`: đọc corpus, kiểm tra provenance, huấn luyện và quản lý checkpoint.
+- `om0_server.py`: API tương thích OpenAI chỉ bind loopback.
+- `openmind_lm.py`: CLI train/generate/serve và lớp import tương thích ngược.
 - `teacher_data_pipeline.py`: sinh và duyệt mẫu từ các teacher có trọng số mở chạy cục bộ.
 - `teacher_prompts.jsonl`: prompt hạt giống do dự án tự viết.
 - `test_openmind_lm.py`: kiểm thử tokenizer, mô hình và cổng dữ liệu.

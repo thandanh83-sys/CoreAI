@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""OM-0 corpus validation, checkpoint management and model training."""
+from __future__ import annotations
+import json
+import random
+from dataclasses import asdict
+from pathlib import Path
+if __package__:
+    from .om0_model import ByteTokenizer, ModelConfig, OpenMindDecoderLM, CHECKPOINT_SCHEMA_VERSION, TOKENIZER_VERSION, torch
+else:
+    from om0_model import ByteTokenizer, ModelConfig, OpenMindDecoderLM, CHECKPOINT_SCHEMA_VERSION, TOKENIZER_VERSION, torch
+
+def _require_torch():
+    if torch is None:
+        raise RuntimeError("PyTorch is required. Install it in the local Python environment first.")
+
+
+def _read_teacher_jsonl(file_path: Path, tokenizer: ByteTokenizer) -> list[int]:
+    """Load only human-approved, provenance-checked local teacher samples."""
+    if __package__:
+        from .teacher_data_pipeline import load_teacher_registry
+    else:
+        from teacher_data_pipeline import load_teacher_registry
+
+    teachers = load_teacher_registry()
+    token_ids: list[int] = []
+    approved_count = 0
+    with file_path.open("r", encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as error:
+                raise ValueError(f"{file_path}:{line_number}: invalid JSON: {error}") from error
+            if not isinstance(record, dict):
+                raise ValueError(f"{file_path}:{line_number}: each JSONL row must be an object")
+
+            review_status = record.get("review_status")
+            if review_status in ("pending", "rejected"):
+                continue
+            if review_status != "approved":
+                raise ValueError(f"{file_path}:{line_number}: review_status must be pending, approved or rejected")
+
+            reviewer = record.get("reviewed_by")
+            if not isinstance(reviewer, str) or not reviewer.strip():
+                raise ValueError(f"{file_path}:{line_number}: approved rows require reviewed_by")
+
+            prompt = record.get("prompt")
+            response = record.get("response")
+            if not isinstance(prompt, str) or not prompt.strip():
+                raise ValueError(f"{file_path}:{line_number}: approved rows require a non-empty prompt")
+            if not isinstance(response, str) or not response.strip():
+                raise ValueError(f"{file_path}:{line_number}: approved rows require a non-empty response")
+
+            provenance = record.get("provenance")
+            if not isinstance(provenance, dict) or provenance.get("source_kind") != "local-open-weights-teacher":
+                raise ValueError(f"{file_path}:{line_number}: unsupported teacher data provenance")
+            teacher_id = provenance.get("teacher_id")
+            profile = teachers.get(teacher_id)
+            if not profile or not profile.get("enabled") or not profile.get("distillation_allowed"):
+                raise ValueError(f"{file_path}:{line_number}: teacher is not approved in CATALOG/index.json")
+            if provenance.get("provider") != "ollama-local":
+                raise ValueError(f"{file_path}:{line_number}: only local Ollama teacher output is accepted")
+            for field in ("model_tag", "weight_license", "license_url"):
+                if provenance.get(field) != profile.get(field):
+                    raise ValueError(f"{file_path}:{line_number}: teacher {field} does not match catalog")
+
+            conversation = f"User:\n{prompt.strip()}\nAssistant:\n{response.strip()}\n"
+            token_ids.extend(tokenizer.encode(conversation))
+            approved_count += 1
+
+    if approved_count == 0:
+        return []
+    return token_ids
+
+
+def _read_corpus(data_path: Path, tokenizer: ByteTokenizer) -> list[int]:
+    if not data_path.exists():
+        raise FileNotFoundError(f"Training corpus does not exist: {data_path}")
+    if data_path.is_file():
+        if data_path.suffix.lower() not in (".txt", ".jsonl"):
+            raise ValueError("A training file must use .txt or reviewed .jsonl")
+        files = [data_path]
+    else:
+        files = sorted([*data_path.rglob("*.txt"), *data_path.rglob("*.jsonl")])
+    if not files:
+        raise ValueError("No .txt or .jsonl training files found in the supplied corpus directory")
+
+    token_ids: list[int] = []
+    for file_path in files:
+        if file_path.suffix.lower() == ".jsonl":
+            token_ids.extend(_read_teacher_jsonl(file_path, tokenizer))
+            continue
+        text = file_path.read_text(encoding="utf-8")
+        if text.strip():
+            token_ids.extend(tokenizer.encode(text))
+    if not token_ids:
+        raise ValueError(
+            "No usable training text found. Teacher JSONL rows must be manually reviewed and marked approved."
+        )
+    return token_ids
+
+
+def _choose_device(requested: str):
+    _require_torch()
+    if requested != "auto":
+        if requested == "cuda" and not torch.cuda.is_available():
+            raise RuntimeError("CUDA was requested but is unavailable")
+        if requested == "mps" and not (hasattr(torch.backends, "mps") and torch.backends.mps.is_available()):
+            raise RuntimeError("MPS was requested but is unavailable")
+        return torch.device(requested)
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+
+def _sample_batch(tokens, batch_size: int, sequence_length: int, device):
+    if tokens.numel() <= sequence_length + 1:
+        raise ValueError("Corpus split is too small for the configured sequence length")
+    starts = torch.randint(0, tokens.numel() - sequence_length - 1, (batch_size,))
+    x = torch.stack([tokens[start:start + sequence_length] for start in starts])
+    y = torch.stack([tokens[start + 1:start + sequence_length + 1] for start in starts])
+    return x.to(device), y.to(device)
+
+
+def _estimate_loss(model, tokens, *, batch_size: int, sequence_length: int, device, batches: int = 5):
+    model.eval()
+    values = []
+    with torch.no_grad():
+        for _ in range(batches):
+            x, y = _sample_batch(tokens, batch_size, sequence_length, device)
+            _, loss = model(x, y)
+            values.append(float(loss.item()))
+    model.train()
+    return sum(values) / len(values)
+
+
+def _load_checkpoint_file(checkpoint_path: Path, device):
+    if not checkpoint_path.is_file():
+        raise FileNotFoundError("OM-0 checkpoint does not exist: " + str(checkpoint_path))
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
+    if not isinstance(checkpoint, dict):
+        raise ValueError("OM-0 checkpoint must be a dictionary")
+    if checkpoint.get("schema_version") != CHECKPOINT_SCHEMA_VERSION:
+        raise ValueError("Unsupported OM-0 checkpoint schema")
+    if checkpoint.get("model_id") != "openmind-om0" or checkpoint.get("tokenizer") != TOKENIZER_VERSION:
+        raise ValueError("Checkpoint identity or tokenizer version is invalid")
+    if not isinstance(checkpoint.get("model_config"), dict) or not isinstance(checkpoint.get("state_dict"), dict):
+        raise ValueError("Checkpoint is missing model configuration or weights")
+    return checkpoint
+
+def train(args) -> dict:
+    _require_torch()
+    random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
+
+    device = _choose_device(args.device)
+    resume_checkpoint = None
+    if args.resume:
+        resume_checkpoint = _load_checkpoint_file(Path(args.resume), device)
+        config = ModelConfig(**resume_checkpoint["model_config"]).validate()
+        if args.seq_len is not None and args.seq_len != config.max_seq_len:
+            raise ValueError(
+                "Resume checkpoint uses seq_len=" + str(config.max_seq_len)
+                + "; omit --seq-len or use that exact value"
+            )
+        sequence_length = config.max_seq_len
+    else:
+        sequence_length = args.seq_len or 128
+        config = ModelConfig(
+            max_seq_len=sequence_length, d_model=args.d_model, n_layers=args.layers,
+            n_heads=args.heads, dropout=args.dropout,
+        ).validate()
+
+    token_ids = _read_corpus(Path(args.data), ByteTokenizer())
+    split = int(len(token_ids) * 0.9)
+    train_tokens = torch.tensor(token_ids[:split], dtype=torch.long)
+    validation_tokens = torch.tensor(token_ids[split:], dtype=torch.long)
+    if train_tokens.numel() <= sequence_length + 1 or validation_tokens.numel() <= sequence_length + 1:
+        raise ValueError("Corpus must contain enough tokens for 90% training and 10% validation")
+
+    if resume_checkpoint is None:
+        model = OpenMindDecoderLM(config).to(device)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+        start_step = 0
+        best_validation_loss = float("inf")
+    else:
+        model = OpenMindDecoderLM(config).to(device)
+        model.load_state_dict(resume_checkpoint["state_dict"], strict=True)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+        optimizer_state = resume_checkpoint.get("optimizer_state_dict")
+        optimizer_restored = isinstance(optimizer_state, dict)
+        if optimizer_restored:
+            optimizer.load_state_dict(optimizer_state)
+            for group in optimizer.param_groups:
+                group["lr"] = args.learning_rate
+        training_state = resume_checkpoint.get("training", {})
+        start_step = max(0, int(training_state.get("steps", 0)))
+        try:
+            best_validation_loss = float(training_state.get("best_validation_loss", float("inf")))
+        except (TypeError, ValueError):
+            best_validation_loss = float("inf")
+        print(
+            "Resuming OM-0 from " + str(args.resume) + " at step " + str(start_step)
+            + "; optimizer_state="
+            + ("restored" if optimizer_restored else "not present (fresh AdamW state)")
+        )
+
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    if resume_checkpoint is not None and Path(args.resume).resolve() != output_path.resolve():
+        # Preserve the starting checkpoint at the requested destination even if
+        # the new validation loss does not beat the previous run's best value.
+        torch.save(resume_checkpoint, output_path)
+
+    parameter_count = sum(parameter.numel() for parameter in model.parameters())
+    print(
+        "OM-0 training on " + str(device) + "; parameters=" + format(parameter_count, ",")
+        + "; additional_steps=" + str(args.steps)
+        + "; total_target_step=" + str(start_step + args.steps)
+    )
+    print(
+        "Corpus byte-tokens=" + format(len(token_ids), ",")
+        + "; train=" + format(train_tokens.numel(), ",")
+        + "; validation=" + format(validation_tokens.numel(), ",")
+        + "; sequence_length=" + str(sequence_length)
+    )
+
+    for step in range(start_step + 1, start_step + args.steps + 1):
+        x, y = _sample_batch(train_tokens, args.batch_size, sequence_length, device)
+        model.train()
+        _, loss = model(x, y)
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
+        optimizer.step()
+        if step == start_step + 1 or step % args.eval_every == 0 or step == start_step + args.steps:
+            train_loss = _estimate_loss(
+                model, train_tokens, batch_size=args.batch_size,
+                sequence_length=sequence_length, device=device,
+            )
+            validation_loss = _estimate_loss(
+                model, validation_tokens, batch_size=args.batch_size,
+                sequence_length=sequence_length, device=device,
+            )
+            print("step=" + str(step) + " train_loss=" + format(train_loss, ".4f")
+                  + " validation_loss=" + format(validation_loss, ".4f"))
+            if validation_loss < best_validation_loss:
+                best_validation_loss = validation_loss
+                checkpoint = {
+                    "schema_version": CHECKPOINT_SCHEMA_VERSION,
+                    "model_id": "openmind-om0",
+                    "model_config": asdict(config),
+                    "tokenizer": TOKENIZER_VERSION,
+                    "state_dict": model.state_dict(),
+                    "optimizer_state_dict": optimizer.state_dict(),
+                    "training": {
+                        "steps": step,
+                        "seed": args.seed,
+                        "best_validation_loss": best_validation_loss,
+                        "initialization": "random",
+                        "created_by": "OpenMind OM-0",
+                        "continued_from": str(args.resume) if args.resume else None,
+                    },
+                }
+                torch.save(checkpoint, output_path)
+
+    print("Best checkpoint saved to " + str(output_path))
+    return {
+        "ok": True,
+        "checkpoint": str(output_path),
+        "best_validation_loss": best_validation_loss,
+        "completed_steps": start_step + args.steps,
+    }
+
+
+def load_model(checkpoint_path: Path, device):
+    _require_torch()
+    checkpoint = _load_checkpoint_file(checkpoint_path, device)
+    config = ModelConfig(**checkpoint["model_config"]).validate()
+    model = OpenMindDecoderLM(config).to(device)
+    model.load_state_dict(checkpoint["state_dict"], strict=True)
+    model.eval()
+    return model, checkpoint
+
+
+def generate(args) -> str:
+    device = _choose_device(args.device)
+    model, _ = load_model(Path(args.checkpoint), device)
+    tokenizer = ByteTokenizer()
+    prompt_ids = tokenizer.encode(args.prompt, add_bos=True, add_eos=False)
+    input_ids = torch.tensor([prompt_ids], dtype=torch.long, device=device)
+    output = model.generate(input_ids, max_new_tokens=args.max_new_tokens,
+                            temperature=args.temperature, top_k=args.top_k)
+    text = tokenizer.decode(output[0, len(prompt_ids):].tolist())
+    print(text, end="")
+    return text

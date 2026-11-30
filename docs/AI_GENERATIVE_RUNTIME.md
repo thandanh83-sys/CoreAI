@@ -130,7 +130,7 @@ Master routing không tự cấp quyền. Mọi kế hoạch vẫn cần verifie
 
 ### OpenMind OM-0
 
-OM-0 là byte-level decoder Transformer được viết độc lập trong library/foundation_models/openmind_lm.py. Mã gồm tokenizer UTF-8 riêng, causal self-attention, RMSNorm, residual blocks, SwiGLU, vòng huấn luyện AdamW từ random initialization, lưu checkpoint, sinh autoregressive và API cục bộ tương thích OpenAI chat completions.
+OM-0 là byte-level decoder Transformer được viết độc lập và chia theo trách nhiệm: `om0_model.py` chứa tokenizer UTF-8, cấu hình và kiến trúc Transformer; `om0_training.py` xử lý corpus, kiểm tra provenance, huấn luyện AdamW từ random initialization và checkpoint; `om0_server.py` cung cấp API tương thích OpenAI chỉ bind loopback. `openmind_lm.py` giữ CLI train/generate/serve và lớp import tương thích ngược. Các lệnh hiện có không đổi.
 
 Không dùng pretrained weights, tokenizer ngoài hoặc code model upstream. PyTorch được dùng như thư viện tensor/autograd; nó không cung cấp trọng số model đã huấn luyện. Tokenizer byte đơn giản nhưng kém hiệu quả hơn tokenizer subword; OM-0 là baseline nghiên cứu, chưa phải model production.
 
