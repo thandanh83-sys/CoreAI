@@ -47,7 +47,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 - `REQUIRES_CONTRACT_AND_INTEGRATION_TEST`: cặp component mới được sinh; phải bổ sung hợp đồng và kiểm thử tích hợp.
 - `BLUEPRINT_PAIR_REQUIRES_BOT_CONTRACT_AND_INTEGRATION_TEST`: cặp bot mới ở mức blueprint; chưa có runtime thực thi.
 
-Candidate/hypothesis và reference relation đều có `executed: false` và `promotion_status: NOT_EVALUATED`. Bộ sinh không biến cặp component thành một hệ thống chạy được. Tổ hợp AI×AI KNN + Decision Tree đã được promotion thành component chính thức `probability-averaging-ensemble` sau benchmark holdout synthetic tái lập và test contract. Promotion chứng minh tính sẵn sàng dùng lại và hiệu quả trên fixture đó, không tuyên bố ưu thế tổng quát trên dữ liệu thực.
+Candidate/hypothesis và reference relation đều có `executed: false` và `promotion_status: NOT_EVALUATED`. Bộ sinh không biến cặp component thành một hệ thống chạy được. Tổ hợp AI×AI KNN + Decision Tree đã được promotion thành component chính thức `probability-averaging-ensemble` sau benchmark 40 holdout synthetic tái lập: 3.225/3.600 dự đoán đúng so với 3.213/3.600 của KNN và 3.176/3.600 của Decision Tree. Mức tăng so với baseline tốt nhất là 0,33 điểm phần trăm; chưa chứng minh ưu thế trên dữ liệu thực hay domain khác.
 
 ## Chu trình chọn lọc
 
