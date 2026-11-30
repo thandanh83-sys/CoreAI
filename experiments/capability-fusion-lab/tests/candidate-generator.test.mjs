@@ -110,19 +110,48 @@ test("rejects unknown native component and registered agent references", () => {
   assert.deepEqual(validPair.bot_pairs[0].missing_agent_ids, ["unknown-agent"]);
 });
 
+test("agent-to-agent, platform-to-platform and proxy-to-proxy collisions are explicit", async () => {
+  const report = await loadCollisionCandidates();
+  assert.equal(report.agent_pair_count, 10);
+  assert.equal(report.platform_group_pair_count, 28);
+  assert.equal(report.proxy_group_pair_count, 21);
+  assert.equal(report.platform_item_pair_count, 2450);
+  assert.equal(report.proxy_item_pair_count, 2775);
+  assert.ok(report.agent_pairs.every(pair => pair.status === "REGISTERED_AGENT_PAIR_REQUIRES_ROLE_CONTRACT_AND_INTEGRATION_TEST"));
+  assert.ok(report.platform_item_pairs.every(pair => pair.status === "REFERENCE_ONLY_REQUIRES_VENDOR_ADAPTER_REVIEW"));
+  assert.ok(report.proxy_item_pairs.every(pair => pair.status === "REFERENCE_ONLY_REQUIRES_AUTHORIZED_PROXY_OR_GATEWAY_REVIEW"));
+  assert.ok(report.platform_group_pairs.every(pair => pair.executed === false));
+  assert.ok(report.proxy_group_pairs.every(pair => pair.executed === false));
+});
+
+test("platform and proxy component references are audited against the native catalog", async () => {
+  const report = await loadCollisionCandidates();
+  assert.equal(report.blocked_platform_group_count, 0);
+  assert.equal(report.blocked_proxy_group_count, 0);
+  assert.ok(report.platform_group_audit.every(group => group.status === "PLATFORM_REFERENCES_VALID_REFERENCE_ONLY"));
+  assert.ok(report.proxy_group_audit.every(group => group.status === "PROXY_REFERENCES_VALID_REFERENCE_ONLY"));
+});
+
 test("real OpenMind registry produces 36 bot pairs and reference group combinations", async () => {
   const report = await loadCollisionCandidates();
   assert.equal(report.source_bot_blueprint_count, 9);
   assert.equal(report.bot_composition_audit_count, 9);
   assert.ok(report.bot_composition_audit.every(item => item.status === "NATIVE_BLUEPRINT_REFERENCES_VALID_NO_RUNTIME"));
   assert.equal(report.bot_pair_count, 36);
+  assert.equal(report.agent_pair_count, 10);
   assert.equal(report.bot_component_pair_count, 9 * 64);
   assert.equal(report.bot_agent_pair_count, 9 * 5);
   assert.equal(report.bot_platform_pair_count, 9 * 8);
   assert.equal(report.bot_proxy_pair_count, 9 * 7);
   assert.equal(report.platform_proxy_pair_count, 8 * 7);
+  assert.equal(report.platform_item_pair_count, 2450);
+  assert.equal(report.proxy_item_pair_count, 2775);
+  assert.equal(report.platform_group_pair_count, 28);
+  assert.equal(report.proxy_group_pair_count, 21);
+  assert.equal(report.total_candidate_records, 7355);
+  assert.equal(report.blocked_platform_group_count, 0);
+  assert.equal(report.blocked_proxy_group_count, 0);
   assert.ok(report.component_pair_count > 100);
-  assert.ok(report.total_candidate_records > 2000);
   assert.equal(report.blocked_bot_pair_count, 0);
   assert.ok(report.component_pairs.every(pair => pair.executed === false));
   assert.ok(report.bot_pairs.every(pair => pair.executed === false));
