@@ -11,13 +11,14 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 ```
 
 - `analyze.mjs` kiểm tra tính hợp lệ và điều kiện tham chiếu của ma trận giả thuyết.
+- Giả thuyết `grounded-qa-m1-extractive` có một primitive thử nghiệm: truy xuất cục bộ, kiểm SHA-256 nội dung do caller cung cấp, trả câu trích nguyên văn kèm span và từ chối khi độ phủ từ khóa thấp. Đây chưa phải CLI, corpus loader đã pin/xác minh, HostAgent playbook hay semantic fact-checker.
 - `candidate-generator.mjs` sinh va chạm cùng loại, cùng miền, khác miền; bot–bot; bot–component; bot–agent; bot–nhóm platform; bot–nhóm proxy; và platform–proxy ở cấp nhóm.
 - Bộ test kiểm tra thuật toán sinh giả thuyết, audit tham chiếu và các tổ hợp tích hợp cục bộ có fixture xác định. `native-ensemble.mjs` giữ đường dẫn tương thích và chuyển tiếp đến component chính thức `probability-averaging-ensemble` trong `library/`; implementation và test chuẩn nằm tại component này.
 - Không lệnh nào trong phòng thí nghiệm này kích hoạt model, bot, mạng, proxy, thiết bị hoặc external write.
 
 ## Tình trạng đầu vào
 
-- **53 giả thuyết tổ hợp** trong `matrix.json`: 31 tổ hợp ban đầu và 22 va chạm ở đợt hai.
+- **54 giả thuyết tổ hợp** trong `matrix.json`: 31 tổ hợp ban đầu và 22 va chạm ở đợt hai.
 - **9 bot blueprint** đã được ánh xạ sang component nội bộ trong `agents/bots/registry.json`.
 - Các tên repository ngoài chỉ còn ở trường `research_reference_modules`, có trạng thái `ARCHIVE_ONLY_NOT_RUNTIME`.
 - Mỗi bot ghi rõ component nội bộ, agent manifest đã đăng ký (nếu có), khoảng trống năng lực và ranh giới thực thi.

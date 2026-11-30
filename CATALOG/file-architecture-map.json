@@ -51,7 +51,7 @@
     "submodules": 64,
     "files_needing_content_review": 30,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
-    "manifest_dependency_edges": 26,
+    "manifest_dependency_edges": 30,
     "generated_candidate_hypotheses": 1833,
     "reference_only_relation_records": 5465
   },
@@ -8424,7 +8424,7 @@
         "component.json fields: id, type, version, category, enabled, entrypoint, export, capabilities, dependencies."
       ],
       "output_contract": [
-        "Registry declaration for local-knowledge-agent; no runtime instance is created."
+        "Registry declaration for local-knowledge-agent, including deterministic extractive grounded-QA capability; runtime behavior is covered by entrypoint and component tests."
       ],
       "composability": {
         "composable_with": [
@@ -8436,6 +8436,26 @@
           {
             "target_type": "component",
             "target_id": "knowledge-graph",
+            "relation": "DECLARED_DEPENDENCY"
+          },
+          {
+            "target_type": "component",
+            "target_id": "document-chunker",
+            "relation": "DECLARED_DEPENDENCY"
+          },
+          {
+            "target_type": "component",
+            "target_id": "source-span-aligner",
+            "relation": "DECLARED_DEPENDENCY"
+          },
+          {
+            "target_type": "component",
+            "target_id": "evidence-tone-validator",
+            "relation": "DECLARED_DEPENDENCY"
+          },
+          {
+            "target_type": "component",
+            "target_id": "response-normalizer",
             "relation": "DECLARED_DEPENDENCY"
           }
         ],
@@ -8459,7 +8479,9 @@
         "Caller arguments to LocalKnowledgeAgent; exact parameter schema requires entrypoint/test review."
       ],
       "output_contract": [
-        "Declared export LocalKnowledgeAgent; capabilities: search-local-knowledge, find-related-entities, compare-record-metadata; exact return schema is not inferred from manifest."
+        "LocalKnowledgeAgent.search returns deterministic lexical retrieval records and match metadata.",
+        "LocalKnowledgeAgent.findRelated follows caller-supplied graph edges; compareMetadata compares explicit fields.",
+        "LocalKnowledgeAgent.answerExtractive returns only exact source sentences with SHA-256-checked supplied content and source character spans; abstains on insufficient lexical query-term coverage; does not verify semantic entailment or resolve caller-declared Git snapshot paths."
       ],
       "composability": {
         "composable_with": [
@@ -8472,12 +8494,32 @@
             "target_type": "component",
             "target_id": "knowledge-graph",
             "relation": "DECLARED_DEPENDENCY"
+          },
+          {
+            "target_type": "component",
+            "target_id": "document-chunker",
+            "relation": "DECLARED_DEPENDENCY"
+          },
+          {
+            "target_type": "component",
+            "target_id": "source-span-aligner",
+            "relation": "DECLARED_DEPENDENCY"
+          },
+          {
+            "target_type": "component",
+            "target_id": "evidence-tone-validator",
+            "relation": "DECLARED_DEPENDENCY"
+          },
+          {
+            "target_type": "component",
+            "target_id": "response-normalizer",
+            "relation": "DECLARED_DEPENDENCY"
           }
         ],
         "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
       },
-      "evidence_level": "COMPONENT_MANIFEST_PATH",
-      "io_evidence": "ARTIFACT_PROFILE",
+      "evidence_level": "SOURCE_AND_TEST_REVIEW",
+      "io_evidence": "SOURCE_AND_TEST",
       "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
       "review_required": false
     },

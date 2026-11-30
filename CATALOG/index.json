@@ -930,12 +930,17 @@
         "local knowledge agent",
         "entity retrieval",
         "local data search",
-        "knowledge relations"
+        "knowledge relations",
+        "extractive grounded question answering",
+        "source citations",
+        "content hash validation",
+        "abstention"
       ],
       "capabilities": [
         "search-local-knowledge",
         "find-related-entities",
-        "compare-record-metadata"
+        "compare-record-metadata",
+        "answer-extractive-grounded-qa"
       ],
       "manifest_path": "library/agent_systems/local_knowledge_agent/component.json"
     },

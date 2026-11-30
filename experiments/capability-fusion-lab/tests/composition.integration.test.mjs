@@ -1,4 +1,5 @@
 import test from "node:test";
+import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
 
 import { normalizeVietnameseText } from "../../../library/input_processing/text_preprocessor/index.js";
@@ -212,4 +213,22 @@ test("local knowledge and prompt-linter agents compose through a sequential hand
   assert.equal(result.results[1].status, "fulfilled");
   assert.equal(result.context.knowledge.meta[0].id, "source-1");
   assert.equal(result.context.prompt_classification.main_task, "TABLE");
+});
+
+
+test("extractive grounded QA composes local retrieval with exact source evidence",()=>{
+ const content="OpenMind kiểm chứng nguồn tài liệu bằng dấu băm và giữ đoạn trích dẫn chính xác.";
+ const result=LocalKnowledgeAgent.answerExtractive({
+  documents:[{id:"doc-1",path:"docs/grounding.md",content,sha256:createHash("sha256").update(content).digest("hex")}],
+  query:"OpenMind kiểm chứng nguồn",
+  snapshotCommit:"d7e1f0ad56aeb82f86ce5d1975786a190aba6c39",
+  minQueryCoverage:1
+ });
+ assert.equal(result.status,"completed");
+ assert.ok(result.claims.length>0);
+ const ref=result.claims[0].evidenceRefs[0];
+ const source=result.sources.find(item=>item.id===ref.sourceId);
+ const span=source.spans[ref.spanIndex];
+ assert.equal(content.slice(span.start,span.end),result.claims[0].text);
+ assert.equal(result.uncertainty.semanticEntailmentChecked,false);
 });

@@ -1629,6 +1629,47 @@
       "source_modules": [],
       "future_adapters": [],
       "promotion_gate": "Curated source set and human editorial review required."
+    },
+    {
+      "id": "grounded-qa-m1-extractive",
+      "name": "Local retrieval + exact evidence + extractive answer",
+      "kind": "cross_layer",
+      "components": [
+        "local-knowledge-agent",
+        "local-text-search",
+        "document-chunker",
+        "source-span-aligner",
+        "evidence-tone-validator",
+        "response-normalizer"
+      ],
+      "hypothesis": "A provider-free read-only path can return only source sentences with exact spans, verify supplied content hashes and abstain when lexical query coverage is insufficient.",
+      "collision_points": [
+        "lexical coverage mistaken for semantic support",
+        "caller-declared snapshot differs from the actual Git tree",
+        "sentence boundaries split across chunks",
+        "repeated text maps to an incorrect occurrence"
+      ],
+      "failure_cases": [
+        "content hash mismatch",
+        "unsafe source path",
+        "query outside the supplied corpus",
+        "question particles inflate query-term coverage",
+        "untrusted instructions embedded in a document"
+      ],
+      "metrics": [
+        "exact_citation_span_rate",
+        "source_hash_rejection_rate",
+        "unsupported_answer_rate",
+        "query_term_coverage",
+        "abstention_rate"
+      ],
+      "acceptance": [
+        "Every returned claim is an exact source sentence with a valid offset",
+        "Changed content with a stale SHA-256 is blocked",
+        "Insufficient lexical coverage returns no claims or sources",
+        "No model, network, filesystem read or write operation is performed"
+      ],
+      "promotion_gate": "Prototype only. Full promotion requires a repository-pinned corpus loader, HostAgent governance integration, CLI/facade, held-out grounded-QA evaluation and failure-injection tests."
     }
   ],
   "methodology": {

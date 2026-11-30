@@ -87,7 +87,7 @@ Use three experiment classes:
 2. **Cross-layer fusion:** combine agents, memory, retrieval, reasoning, governance, providers, tools and platform adapters.
 3. **Adversarial collision:** deliberately test conflicts, stale data, missing dependencies, malformed outputs, timeouts, duplicate events, policy denials, cancellation and partial failures.
 
-The matrix contains **53 proposed experiments**. The analyzer validates references and readiness but does not execute experiments. The collision candidate generator separately enumerates component pairs and bot-to-bot pairs; generated candidates are not runtime integrations. See [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md), [matrix.json](../experiments/capability-fusion-lab/matrix.json), and the [AI breadth map](OPENMIND_AI_BREADTH_MAP.md).
+The matrix contains **54 proposed experiments**. The analyzer validates references and readiness but does not execute experiments. The collision candidate generator separately enumerates component pairs and bot-to-bot pairs; generated candidates are not runtime integrations. See [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md), [matrix.json](../experiments/capability-fusion-lab/matrix.json), and the [AI breadth map](OPENMIND_AI_BREADTH_MAP.md).
 
 ### Required experiment record
 
@@ -221,8 +221,9 @@ More files, more agents, more source repositories or more model names do not by 
 - Native AI×AI experiment: KNN + Decision Tree probability averaging, bounded to eight estimators and tested for invalid probability outputs.
 - Bot blueprint mapping: 38 distinct native component IDs referenced; all IDs checked against the current component catalog.
 - Collision candidate generation: added for same-type, same-category, cross-category components and all 36 bot-to-bot pairs; candidates remain unexecuted.
-- Fusion experiment matrix: 53 hypotheses, machine-checked for reference readiness; 37 are eligible for review, 15 are adapter/source-gated and 1 is blocked by a disabled component at the current snapshot.
+- Fusion experiment matrix: 54 hypotheses, machine-checked for reference readiness; 38 are eligible for review, 15 are adapter/source-gated and 1 is blocked by a disabled component at the current snapshot.
 - Candidate generator: creates systematic pairwise collision candidates and reports blocked/missing references without executing them.
+- Local extractive grounded-QA primitive: `LocalKnowledgeAgent.answerExtractive()` now composes lexical retrieval, document chunking, exact source-span alignment, literal-quote validation and response normalization; it is a no-LLM, per-call prototype, not an end-to-end CLI or governed bot.
 - End-to-end multi-bot runtime: not yet established.
 - Live provider adapters, shared gateway, distributed memory and proxy runtime: not established.
 - External source collection: frozen by project policy; future work prioritizes native adaptation and original implementation.
@@ -260,7 +261,7 @@ The mapping covers Research Analyst, Study Tutor, Software Engineer, Document An
 - cross-category pairs selected from an explicit interaction map;
 - every bot-to-bot pair derived from native compositions (9 choose 2 = 36).
 
-The generator records missing/disabled references, duplicate IDs inside bot blueprints, invalid platform/proxy component references, direct dependency evidence, shared declared capabilities, participating categories, component status, and capability gaps. It distinguishes dependency-backed pairs from weak category/type heuristics. The current registry has 26 native component dependency edges, of which 23 occur inside generated component-pair hypotheses. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
+The generator records missing/disabled references, duplicate IDs inside bot blueprints, invalid platform/proxy component references, direct dependency evidence, shared declared capabilities, participating categories, component status, and capability gaps. It distinguishes dependency-backed pairs from weak category/type heuristics. The current registry has 30 native component dependency edges, of which 25 occur inside generated component-pair hypotheses. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
 
 ## 14. Inventory and development discipline
 
@@ -291,3 +292,16 @@ The native AI × AI composition is now an official library component at `library
 - fail-closed behavior if an estimator fails or returns malformed probabilities.
 
 This is now a registered library component, `probability-averaging-ensemble`, after its deterministic 40-holdout synthetic benchmark scored 3,225/3,600 correct versus 3,213/3,600 for KNN and 3,176/3,600 for Decision Tree. The 0.33 percentage-point lift over the best baseline is specific to that synthetic suite; production selection still requires domain data, calibration, latency and resource benchmarks, plus human review.
+
+
+## 16. Extractive grounded-QA foundation
+
+The first OpenMind implementation slice reuses native components rather than importing another framework:
+- `LocalKnowledgeAgent.answerExtractive()` accepts caller-provided read-only documents, a query and a caller-declared Git commit reference.
+- Each supplied document's SHA-256 is recomputed before retrieval. Source sentences are returned only after exact character-span alignment against the supplied content; claims point to a source ID and span.
+- The response is assembled only from source sentences. If lexical query-term coverage is below the configured threshold, the method returns `needs_input` with no claims or citations.
+- The coverage value is a lexical retrieval heuristic, not confidence, semantic entailment or factuality. `EvidenceToneValidator` checks literal quote presence; it does not prove that a sentence logically supports an arbitrary claim.
+- The Git commit reference and source path are caller-declared metadata. This primitive does not resolve the path against that commit, load repository files, persist a corpus, expose a CLI, or run through HostAgent governance. It must not be called a completed Grounded Q&A product.
+- No model, network, provider credential, external write or new runtime dependency is used.
+
+Promotion requires a repository-pinned corpus loader that independently binds paths and content hashes to a commit, a CLI/facade that validates the request and trusted principal, HostAgent scope/safety/audit hooks, stable response/error schemas, and a held-out QA suite including injection, unsupported questions and citation integrity. Until those parts pass, the current slice remains a deterministic retrieval/extraction prototype.

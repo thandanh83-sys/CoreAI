@@ -104,6 +104,7 @@ Các lớp trên có thể phối hợp nhưng không phải bản sao nhau. Xem
 - **EventBus:** publish/subscribe event.
 - **RequestResponseBus:** request/reply có correlation và transport được inject.
 - **LocalTextSearch:** lexical retrieval (inverted index/TF-IDF), không phải vector database.
+- **LocalKnowledgeAgent.answerExtractive:** primitive hỏi đáp trích xuất chỉ đọc; kiểm SHA-256 nội dung caller đưa vào, căn span nguyên văn và từ chối khi độ phủ từ khóa thấp. Snapshot Git chỉ là tham chiếu caller khai báo; chưa có corpus loader, CLI, HostAgent pipeline hay kiểm chứng ngữ nghĩa.
 - **VectorSimilarityIndex:** xếp hạng vector in-memory theo cosine/dot/Euclidean; caller phải cung cấp embedding.
 - **KnowledgeGraph:** quan hệ thực thể và traversal có giới hạn.
 - **JsonContentRegistry:** record ID index.

@@ -15,7 +15,7 @@ Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG
 |---|---:|
 | `SourceReference` | 352 |
 | `Documentation` | 84 |
-| `SchemaRule` | 77 |
+| `SchemaRule` | 78 |
 | `TestBenchmark` | 70 |
 | `Module` | 45 |
 | `Asset` | 30 |
@@ -25,7 +25,7 @@ Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG
 | `Core` | 14 |
 | `Configuration` | 11 |
 | `Agent` | 10 |
-| `AI` | 10 |
+| `AI` | 11 |
 | `UI` | 8 |
 | `PlatformAdapter` | 3 |
 | `Proxy` | 2 |
@@ -39,7 +39,7 @@ Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG
 
 | Registry | Count | What this means |
 |---|---:|---|
-| Component manifests | 64 | 63 enabled, 1 disabled; declarations, not runtime proof |
+| Component manifests | 65 | 64 enabled, 1 disabled; declarations, not runtime proof |
 | Registered agent manifests | 5 | Agent definitions, not separate foundation models |
 | Bot blueprints | 9 | Role-to-component compositions, not running bots |
 | Platform entries | 200 | Reference taxonomy, not integrated adapters |
@@ -48,14 +48,14 @@ Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG
 
 ## Facts verified from current registries
 
-- Component manifest types: 26 modules, 30 systems, 3 adapters and 5 agents.
+- Component manifest types: 27 modules, 30 systems, 3 adapters and 5 agents.
 - 63 components are enabled in the manifest catalog; one is disabled. Enabled means discoverable/configured, not deployed.
-- 24 native dependency edges resolve from one component ID to another. 57 non-component dependency labels include runtime libraries, language runtimes and optional host packages; they need typed dependency handling rather than being mistaken for component IDs.
-- The collision generator finds 21 of those dependency edges inside its 1,223 generated component pairs. The remaining dependency edges are not represented by the selected pair families.
+- 30 native dependency edges resolve from one component ID to another. 57 non-component dependency labels include runtime libraries, language runtimes and optional host packages; they need typed dependency handling rather than being mistaken for component IDs.
+- The collision generator finds 25 of those dependency edges inside its 1,261 generated component pairs. The remaining dependency edges are not represented by the selected pair families.
 - No duplicate component IDs and no exact duplicate active components were found by the current duplicate audit. Adjacent responsibilities such as agent facade/orchestrator/workflow executor are deliberately separate.
 - The platform registry has 200 entries in 8 groups; all are catalog references, not integrated adapters.
 - The proxy registry has 200 entries in 7 groups: 31 support-capability-only, 144 proposed/not implemented, 6 restricted-review-required and 19 privileged-infrastructure-review.
-- The library's ML implementations include Naive Bayes, KNN, Decision Tree, K-Means, Collaborative Filtering, Q-Learning and vector retrieval. The Transformers.js adapter is disabled; no installed LLM weights or live foundation-model runtime is established by the catalog.
+- The library's ML implementations include Naive Bayes, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Collaborative Filtering, Q-Learning and vector retrieval. The Transformers.js adapter is disabled; no installed LLM weights or live foundation-model runtime is established by the catalog.
 
 ## Per-file contract fields
 
