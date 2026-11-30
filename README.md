@@ -34,6 +34,9 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`js/main.js`](js/main.js) | Chuyển màn hình, menu, theme và trạng thái điều hướng |
 | [`assets/svg-library/`](assets/svg-library/README.md) | Thư viện SVG dùng chung, phẳng, có registry nguồn |
 | [`library/`](library/README.md) | Component và agent manifest được registry nhận diện |
+| [`agents/bots/registry.json`](agents/bots/registry.json) | 9 bot blueprint được ánh xạ sang component nội bộ; chưa phải runtime |
+| [`experiments/capability-fusion-lab/`](experiments/capability-fusion-lab/README.md) | Ma trận 53 giả thuyết và bộ sinh va chạm component/bot |
+
 | [`library/machine_learning/`](library/machine_learning/README.md) | Các thuật toán Bayesian, KNN, Decision Tree, K-Means, Q-Learning và recommender |
 | [`sources/`](sources/README.md) | Snapshot, submodule và tư liệu upstream để nghiên cứu |
 | [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
@@ -56,7 +59,9 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 - **Thư viện thành phần:** các component được phân loại theo trách nhiệm và trạng thái manifest.
 - **Kiểm định và an toàn:** schema, validator, policy và audit hỗ trợ kiểm tra trước khi tích hợp.
 
-Trang hiện hiển thị **63 component enabled** và **05 agent manifest**. Đây là chỉ số theo catalog/manifest được website công bố, không phải số dịch vụ production đang chạy.
+Catalog hiện có **64 component manifest (63 enabled)**, **05 agent manifest** và **09 bot blueprint**. Các bot đã được ánh xạ sang component nội bộ nhưng chưa được kích hoạt thành runtime. Đây là chỉ số catalog/manifest, không phải số dịch vụ production đang chạy.
+
+OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn bên ngoài theo mặc định; giữ `sources/` làm kho tham khảo; ưu tiên kết hợp component hiện có, kiểm thử va chạm, đo bằng baseline và chỉ giữ tổ hợp có bằng chứng.
 
 ## Ranh giới cần đọc trước
 
@@ -108,6 +113,9 @@ Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`
 - [Kiểm toán repository](docs/OPENMIND_REPOSITORY_AUDIT.md)
 - [Trạng thái import](docs/IMPORT_STATUS.md)
 - [Governance](docs/GOVERNANCE.md)
+- [Bản đồ chiều rộng AI](docs/OPENMIND_AI_BREADTH_MAP.md)
+- [Kế hoạch tự phát triển và kết hợp năng lực](docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md)
+- [Phòng thí nghiệm va chạm năng lực](experiments/capability-fusion-lab/README.md)
 - [Các trường phái AI và nghiên cứu nguồn](docs/AI_PARADIGMS_AND_RESEARCH.md)
 - [Thông báo bản quyền bên thứ ba](docs/THIRD_PARTY_NOTICES.md)
 
