@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive Git tree at parent commit b15469642734fa4677401e715bd7d5b2362c306b plus four tracked integration files.",
+  "generated_from": "GitHub recursive Git tree at parent commit e3d04efda2734c707b18f4e9f70fecc31a820341; reconciled all tracked blobs and 64 submodule gitlinks.",
   "branch": "main",
-  "snapshot_commit": "b15469642734fa4677401e715bd7d5b2362c306b",
+  "snapshot_commit": "e3d04efda2734c707b18f4e9f70fecc31a820341",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1184,
-    "tracked_blobs": 820,
+    "tree_entries": 1195,
+    "tracked_blobs": 829,
     "submodule_gitlinks": 64,
-    "tracked_entries": 884
+    "tracked_entries": 893
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -34,7 +34,8 @@
     "schemas": 12,
     "scripts": 15,
     "sources": 351,
-    "tools": 2
+    "tools": 2,
+    "training-data": 9
   },
   "library_file_counts_by_domain": {
     "(root)": 3,
@@ -317,7 +318,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 179849,
+      "size": 179839,
       "mode": "100644"
     },
     {
@@ -357,7 +358,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-008.json",
-      "size": 12119,
+      "size": 21317,
       "mode": "100644"
     },
     {
@@ -4184,6 +4185,51 @@
       "path": "tools/benchmarks/README.md",
       "size": 1616,
       "mode": "100644"
+    },
+    {
+      "path": "training-data/om0/biology.txt",
+      "size": 2891,
+      "mode": "100644"
+    },
+    {
+      "path": "training-data/om0/chemistry.txt",
+      "size": 2818,
+      "mode": "100644"
+    },
+    {
+      "path": "training-data/om0/english.txt",
+      "size": 2331,
+      "mode": "100644"
+    },
+    {
+      "path": "training-data/om0/general_knowledge.txt",
+      "size": 3862,
+      "mode": "100644"
+    },
+    {
+      "path": "training-data/om0/literature.txt",
+      "size": 3159,
+      "mode": "100644"
+    },
+    {
+      "path": "training-data/om0/mathematics.txt",
+      "size": 2778,
+      "mode": "100644"
+    },
+    {
+      "path": "training-data/om0/physics.txt",
+      "size": 3063,
+      "mode": "100644"
+    },
+    {
+      "path": "training-data/om0/programming.txt",
+      "size": 2916,
+      "mode": "100644"
+    },
+    {
+      "path": "training-data/om0/reasoning.txt",
+      "size": 3191,
+      "mode": "100644"
     }
   ],
   "submodules": [
@@ -4446,5 +4492,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Parent snapshot tree was non-truncated. Four new tracked files are included: one architecture guide and three files for the catalog-aware generative runtime. The 64 pinned submodule pointers are unchanged; submodule contents are outside the parent inventory."
+  "verification_note": "The current parent tree is non-truncated. The nine tracked files under training-data/om0 are included as KnowledgeData records. Four new generative-runtime/documentation paths were added in the parent commit. The 64 pinned submodule pointers are unchanged; submodule contents are outside the parent inventory."
 }

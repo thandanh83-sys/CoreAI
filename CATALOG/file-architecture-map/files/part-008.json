@@ -9,7 +9,7 @@
     "role": "supplemental-per-file-architecture-map-shard",
     "lifecycle_state": "GENERATED_CATALOG",
     "input_contract": [
-      "Sorted architecture records for supplemental runtime, documentation and capability-fusion files."
+      "Sorted architecture records for supplemental runtime, documentation, capability-fusion files and subject-separated OM-0 starter corpora."
     ],
     "output_contract": [
       "Supplemental JSON shard referenced by the architecture-map manifest."
@@ -322,5 +322,221 @@
     "output_contract": [
       "Regression assertions for catalog search/status, bot composition, model references, provider-state honesty and plan delegation."
     ]
+  },
+  {
+    "file_id": "om-file:training-data/om0/biology.txt",
+    "path": "training-data/om0/biology.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:training-data/om0/chemistry.txt",
+    "path": "training-data/om0/chemistry.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:training-data/om0/english.txt",
+    "path": "training-data/om0/english.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:training-data/om0/general_knowledge.txt",
+    "path": "training-data/om0/general_knowledge.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:training-data/om0/literature.txt",
+    "path": "training-data/om0/literature.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:training-data/om0/mathematics.txt",
+    "path": "training-data/om0/mathematics.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:training-data/om0/physics.txt",
+    "path": "training-data/om0/physics.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:training-data/om0/programming.txt",
+    "path": "training-data/om0/programming.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:training-data/om0/reasoning.txt",
+    "path": "training-data/om0/reasoning.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true
   }
 ]
