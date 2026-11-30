@@ -14,6 +14,8 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 
 ## Kiến trúc và thành phần
 
+- [Runtime Architecture & Collaboration Map](OPENMIND_RUNTIME_ARCHITECTURE.md) — sơ đồ luồng request/response, cộng tác Agent, feedback loop, context và governance.
+
 - [Bản đồ kiến trúc toàn bộ file OpenMind](OPENMIND_FILE_ARCHITECTURE.md)
 - [Kiến trúc thư viện](LIBRARY_ARCHITECTURE.md)
 - [Kiến trúc tham chiếu OM1](OM1_ARCHITECTURE_REFERENCE.md)
