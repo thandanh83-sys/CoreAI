@@ -34,7 +34,7 @@ A capability can exist at one layer without the entire end-to-end product capabi
 
 ## 3. Repository truth at the starting snapshot
 
-The inventory report records **769 tracked parent-repository file blobs and 64 submodule gitlinks** at the pre-plan snapshot. Submodule internals are separate repositories and are not expanded into the parent tree inventory.
+The first audited tree contained 769 tracked parent-repository file blobs and 64 submodule gitlinks. After adding the inventory, fusion lab and development plan, the current tree contains **776 tracked file blobs and 64 submodule gitlinks**. Submodule internals are separate repositories and are not expanded into the parent tree inventory.
 
 Current verified repository foundations include:
 - 64 component manifests, 63 enabled components;
