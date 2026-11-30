@@ -29,8 +29,24 @@ const bots = [
   }
 ];
 
+const platformGroups = [
+  { id: "agent-platforms", title: "Agent platforms", platform_kind: "agent_framework", platform_count: 3, modules: [{ coreai_related_components: ["agent"] }] },
+  { id: "client-platforms", title: "Client platforms", platform_kind: "client", platform_count: 2, modules: [{ coreai_related_components: ["agent", "search"] }] }
+];
+const proxyGroups = [
+  { id: "model-routing", title: "Model routing", module_count: 4 }
+];
+const proxyModules = [
+  { id: "proxy-a", group: "model-routing", integration_status: "COREAI_SUPPORT_CAPABILITY_ONLY", existing_coreai_components: ["library/data_and_model_adapters/model_provider_router/"] },
+  { id: "proxy-b", group: "model-routing", integration_status: "PROPOSED_ADAPTER_NOT_IMPLEMENTED", existing_coreai_components: [] }
+];
+
+const fixture = () => generateCollisionCandidates({
+  components, bots, registeredAgentIds: ["agent"], platformGroups, proxyGroups, proxyModules
+});
+
 test("generates same-type, same-domain and cross-domain component collisions", () => {
-  const report = generateCollisionCandidates({ components, bots, registeredAgentIds: ["agent"] });
+  const report = fixture();
   assert.equal(report.mode, "CANDIDATE_GENERATION_ONLY_NOT_EXECUTED");
   assert.ok(report.component_pairs.some(pair => pair.component_ids.join(",") === "knn,nb" && pair.families.includes("same_type:module")));
   assert.ok(report.component_pairs.some(pair => pair.component_ids.join(",") === "knn,nb" && pair.families.includes("same_category:machine_learning")));
@@ -39,17 +55,37 @@ test("generates same-type, same-domain and cross-domain component collisions", (
 });
 
 test("keeps disabled components visible but blocked", () => {
-  const report = generateCollisionCandidates({ components, bots, registeredAgentIds: ["agent"] });
+  const report = fixture();
   assert.ok(report.component_pairs.some(pair => pair.status === "BLOCKED_DISABLED_COMPONENT" && pair.disabled_component_ids.includes("disabled")));
+  assert.ok(report.bot_component_pairs.some(pair => pair.component_id === "disabled" && pair.status === "BLOCKED_DISABLED_COMPONENT"));
 });
 
 test("generates bot-to-bot candidates from native compositions, not archived source references", () => {
-  const report = generateCollisionCandidates({ components, bots, registeredAgentIds: ["agent"] });
+  const report = fixture();
   assert.equal(report.bot_pair_count, 1);
   assert.deepEqual(report.bot_pairs[0].bot_ids, ["research", "tutor"]);
   assert.deepEqual(report.bot_pairs[0].component_ids, ["agent", "nb", "search"]);
   assert.equal(report.bot_pairs[0].status, "BLUEPRINT_PAIR_REQUIRES_BOT_CONTRACT_AND_INTEGRATION_TEST");
   assert.equal(report.bot_pairs[0].executed, false);
+});
+
+test("generates bot + component, bot + agent, bot + platform and bot + proxy collisions", () => {
+  const report = fixture();
+  assert.equal(report.bot_component_pair_count, 10);
+  assert.equal(report.bot_agent_pair_count, 2);
+  assert.equal(report.bot_platform_pair_count, 4);
+  assert.equal(report.bot_proxy_pair_count, 2);
+  assert.ok(report.bot_component_pairs.some(pair => pair.bot_id === "research" && pair.component_id === "nb" && pair.status === "BOT_COMPONENT_EXTENSION_REQUIRES_CONTRACT_AND_INTEGRATION_TEST"));
+  assert.ok(report.bot_agent_pairs.some(pair => pair.bot_id === "tutor" && pair.registered_agent_id === "agent" && pair.status === "BOT_AGENT_EXTENSION_REQUIRES_ROLE_CONTRACT_AND_TEST"));
+  assert.ok(report.bot_platform_pairs.every(pair => pair.status === "REFERENCE_ONLY_REQUIRES_NATIVE_PLATFORM_ADAPTER"));
+  assert.ok(report.bot_proxy_pairs.every(pair => pair.status === "REFERENCE_ONLY_REQUIRES_AUTHORIZED_PROXY_OR_GATEWAY_ADAPTER"));
+});
+
+test("platform + proxy group collisions remain reference-only", () => {
+  const report = fixture();
+  assert.equal(report.platform_proxy_pair_count, 2);
+  assert.equal(report.platform_proxy_pairs[0].status, "REFERENCE_ONLY_REQUIRES_VENDOR_AND_TRANSPORT_ADAPTERS");
+  assert.equal(report.platform_proxy_pairs[0].executed, false);
 });
 
 test("rejects unknown native component and registered agent references", () => {
@@ -62,24 +98,31 @@ test("rejects unknown native component and registered agent references", () => {
     }
   }];
   const report = generateCollisionCandidates({ components, bots: invalidBots, registeredAgentIds: ["agent"] });
-  assert.deepEqual(report.bot_pairs, []);
-  const validPair = generateCollisionCandidates({
-    components,
-    bots: [invalidBots[0], bots[0]],
-    registeredAgentIds: ["agent"]
-  });
+  assert.equal(report.bot_pair_count, 0);
+  assert.equal(report.bot_component_pair_count, components.length);
+  assert.equal(report.bot_pairs.length, 0);
+  const validPair = generateCollisionCandidates({ components, bots: [invalidBots[0], bots[0]], registeredAgentIds: ["agent"] });
   assert.equal(validPair.bot_pairs[0].status, "BLOCKED_UNKNOWN_NATIVE_REFERENCE");
   assert.deepEqual(validPair.bot_pairs[0].missing_component_ids, ["does-not-exist"]);
   assert.deepEqual(validPair.bot_pairs[0].missing_agent_ids, ["unknown-agent"]);
 });
 
-test("real OpenMind registry produces all 36 pairs from nine bot blueprints", async () => {
+test("real OpenMind registry produces 36 bot pairs and reference group combinations", async () => {
   const report = await loadCollisionCandidates();
   assert.equal(report.source_bot_blueprint_count, 9);
   assert.equal(report.bot_pair_count, 36);
+  assert.equal(report.bot_component_pair_count, 9 * 64);
+  assert.equal(report.bot_agent_pair_count, 9 * 5);
+  assert.equal(report.bot_platform_pair_count, 9 * 8);
+  assert.equal(report.bot_proxy_pair_count, 9 * 7);
+  assert.equal(report.platform_proxy_pair_count, 8 * 7);
   assert.ok(report.component_pair_count > 100);
+  assert.ok(report.total_candidate_records > 2000);
   assert.equal(report.blocked_bot_pair_count, 0);
   assert.ok(report.component_pairs.every(pair => pair.executed === false));
   assert.ok(report.bot_pairs.every(pair => pair.executed === false));
-  assert.ok(report.bot_pairs.every(pair => pair.status === "BLUEPRINT_PAIR_REQUIRES_BOT_CONTRACT_AND_INTEGRATION_TEST"));
+  assert.ok(report.bot_component_pairs.every(pair => pair.executed === false));
+  assert.ok(report.bot_platform_pairs.every(pair => pair.status === "REFERENCE_ONLY_REQUIRES_NATIVE_PLATFORM_ADAPTER"));
+  assert.ok(report.bot_proxy_pairs.every(pair => pair.status === "REFERENCE_ONLY_REQUIRES_AUTHORIZED_PROXY_OR_GATEWAY_ADAPTER"));
+  assert.ok(report.platform_proxy_pairs.every(pair => pair.status === "REFERENCE_ONLY_REQUIRES_VENDOR_AND_TRANSPORT_ADAPTERS"));
 });
