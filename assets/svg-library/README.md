@@ -7,7 +7,6 @@
 <p align="center">
   <img src="brand-mark-light.svg" width="52" alt="OpenMind" />
   &nbsp;&nbsp;
-  <img src="jade-leaf-emblem.svg" width="52" alt="Biểu trưng lá ngọc" />
 </p>
 
 Toàn bộ SVG dùng chung của OpenMind nằm trực tiếp trong `assets/svg-library/`. **Không tạo thư mục con theo dự án, sản phẩm hay nguồn nhập.** Tên tệp mô tả nội dung thực tế; provenance được giữ trong [`registry.json`](registry.json).
