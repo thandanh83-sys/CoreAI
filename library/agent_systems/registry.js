@@ -244,11 +244,12 @@ export async function createOpenMindMasterNetwork(options = {}) {
     const specialistCore = profile.core_id && typeof core.createChildCore === "function"
       ? core.createChildCore({id:profile.core_id})
       : core;
-    const specialistOptions = {...masterOptions};
-    delete specialistOptions.providers;
-    delete specialistOptions.openAICompatible;
-    delete specialistOptions.modelProviderRouter;
-    if (sharedRouter) specialistOptions.modelProviderRouter = sharedRouter;
+    const specialistOptions = {
+      ...masterOptions,
+      providers:[],
+      openAICompatible:null,
+      modelProviderRouter:sharedRouter
+    };
     const master = await createProfileMaster(profile,specialistCore,specialistOptions);
     council.register(master,{
       id:profile.id,role:"specialist",priority:profile.priority ?? 0,keywords:profile.keywords || []
