@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_from": "GitHub recursive Git tree",
   "branch": "main",
-  "snapshot_commit": "d25df6a0e63ae9c57b3aac29795eb99fa91ac109",
+  "snapshot_commit": "8e1123326c15d327ab8fcc6fe9357c1039c0b1bc",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
@@ -621,7 +621,7 @@
     },
     {
       "path": "docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md",
-      "size": 15972,
+      "size": 16328,
       "mode": "100644"
     },
     {
@@ -651,7 +651,7 @@
     },
     {
       "path": "docs/README.md",
-      "size": 4305,
+      "size": 4416,
       "mode": "100644"
     },
     {
@@ -681,7 +681,7 @@
     },
     {
       "path": "experiments/capability-fusion-lab/candidate-generator.mjs",
-      "size": 8966,
+      "size": 16067,
       "mode": "100644"
     },
     {
@@ -691,7 +691,7 @@
     },
     {
       "path": "experiments/capability-fusion-lab/README.md",
-      "size": 4364,
+      "size": 5102,
       "mode": "100644"
     },
     {
@@ -701,12 +701,12 @@
     },
     {
       "path": "experiments/capability-fusion-lab/tests/candidate-generator.test.mjs",
-      "size": 4172,
+      "size": 7557,
       "mode": "100644"
     },
     {
       "path": "experiments/capability-fusion-lab/tests/composition.integration.test.mjs",
-      "size": 9361,
+      "size": 11403,
       "mode": "100644"
     },
     {
@@ -2091,7 +2091,7 @@
     },
     {
       "path": "README.md",
-      "size": 7776,
+      "size": 8929,
       "mode": "100644"
     },
     {
@@ -4250,5 +4250,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Path inventory rebuilt from the complete, non-truncated recursive Git tree at snapshot commit d25df6a0e63ae9c57b3aac29795eb99fa91ac109."
+  "verification_note": "Path inventory rebuilt from the complete, non-truncated recursive Git tree at snapshot commit 8e1123326c15d327ab8fcc6fe9357c1039c0b1bc."
 }
