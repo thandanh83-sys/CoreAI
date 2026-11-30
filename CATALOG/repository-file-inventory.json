@@ -2,14 +2,14 @@
   "schema_version": 1,
   "generated_from": "GitHub recursive Git tree",
   "branch": "main",
-  "snapshot_commit": "16e70905099ae5b1e74d40ad91d95029d46c694a",
+  "snapshot_commit": "d25df6a0e63ae9c57b3aac29795eb99fa91ac109",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1136,
-    "tracked_blobs": 779,
+    "tree_entries": 1138,
+    "tracked_blobs": 781,
     "submodule_gitlinks": 64,
-    "tracked_entries": 843
+    "tracked_entries": 845
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -22,7 +22,7 @@
     "configs": 11,
     "css": 1,
     "docs": 46,
-    "experiments": 6,
+    "experiments": 8,
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
@@ -37,9 +37,9 @@
     "tools": 2
   },
   "library_file_counts_by_domain": {
+    "(root)": 3,
     "adapters": 4,
     "agent_systems": 36,
-    "(root)": 3,
     "conversation_systems": 8,
     "core_systems": 29,
     "data_and_model_adapters": 8,
@@ -62,6 +62,7 @@
     "validation_and_safety": 16
   },
   "source_snapshot_file_counts_by_domain": {
+    "(root)": 1,
     "agent-runtime-framework": 7,
     "ai-ecosystem": 2,
     "ai-methods-research": 2,
@@ -76,7 +77,6 @@
     "model-api-client-contracts": 5,
     "open-weight-model-runtime": 6,
     "prompt-quality-evaluation": 7,
-    "(root)": 1,
     "research-source-indexes": 13,
     "simulation-agent-behavior": 22,
     "speech-generation-interface": 5,
@@ -106,7 +106,7 @@
     },
     {
       "path": "agents/bots/registry.json",
-      "size": 15311,
+      "size": 25091,
       "mode": "100644"
     },
     {
@@ -621,7 +621,7 @@
     },
     {
       "path": "docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md",
-      "size": 12321,
+      "size": 15972,
       "mode": "100644"
     },
     {
@@ -680,18 +680,28 @@
       "mode": "100644"
     },
     {
+      "path": "experiments/capability-fusion-lab/candidate-generator.mjs",
+      "size": 8966,
+      "mode": "100644"
+    },
+    {
       "path": "experiments/capability-fusion-lab/matrix.json",
       "size": 54500,
       "mode": "100644"
     },
     {
       "path": "experiments/capability-fusion-lab/README.md",
-      "size": 1543,
+      "size": 4364,
       "mode": "100644"
     },
     {
       "path": "experiments/capability-fusion-lab/tests/analyze.test.mjs",
       "size": 6138,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/capability-fusion-lab/tests/candidate-generator.test.mjs",
+      "size": 4172,
       "mode": "100644"
     },
     {
@@ -4240,5 +4250,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Path inventory rebuilt from the complete, non-truncated recursive Git tree at snapshot commit 16e70905099ae5b1e74d40ad91d95029d46c694a."
+  "verification_note": "Path inventory rebuilt from the complete, non-truncated recursive Git tree at snapshot commit d25df6a0e63ae9c57b3aac29795eb99fa91ac109."
 }
