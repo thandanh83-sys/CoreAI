@@ -104,7 +104,7 @@ function makeCatalogs() {
   };
 }
 
-function makeRuntime({ conversation = null, masterCouncil = null } = {}) {
+function makeRuntime({ conversation = null, masterCouncil = null, eventBus = null } = {}) {
   const component = {
     id: "local-knowledge-agent",
     type: "agent",
@@ -136,7 +136,8 @@ function makeRuntime({ conversation = null, masterCouncil = null } = {}) {
     registry,
     componentRegistry,
     conversation,
-    masterCouncil
+    masterCouncil,
+    eventBus
   });
 }
 
@@ -295,4 +296,83 @@ test("runtime exposes independent bot dispatch and collaboration APIs", async ()
   const result = await runtime.runBot({ text: "Tạo dàn ý" }, { botId: "study-tutor" });
   assert.equal(result.ok, false);
   assert.equal(result.code, "BOT_CAPABILITY_UNAVAILABLE");
+});
+
+test("platform ingress authenticates the actor before dispatching generation", async () => {
+  let calls = 0;
+  const events = [];
+  const runtime = makeRuntime({
+    conversation: {
+      async reply() {
+        calls += 1;
+        return { ok: true, status: "completed", message: "Đã xử lý yêu cầu." };
+      }
+    },
+    eventBus: {
+      publish(name, metadata) { events.push({ name, metadata }); return { delivered: 0, errors: [] }; }
+    }
+  });
+  const envelope = {
+    schemaVersion: "1.0",
+    requestId: "request-0001",
+    source: "cli",
+    createdAt: new Date().toISOString(),
+    actor: { type: "user", id: "user-1" },
+    session: { sessionId: "session-0001" },
+    task: { mode: "sync", description: "Trả lời lời chào", intent: "generative.reply" },
+    input: { parts: [{ type: "text", text: "Xin chào" }] }
+  };
+  const result = await runtime.handlePlatformRequest(envelope, {
+    principal: { type: "user", id: "user-1", scopeId: "user-1" }
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.requestId, "request-0001");
+  assert.equal(calls, 1);
+  assert.deepEqual(events.map(event => event.name), [
+    "openmind.request.started",
+    "openmind.request.completed"
+  ]);
+  assert.equal("message" in events[0].metadata, false);
+});
+
+test("platform ingress rejects an actor that does not match the trusted principal", async () => {
+  let calls = 0;
+  const runtime = makeRuntime({
+    conversation: {
+      async reply() { calls += 1; return { ok: true, message: "unexpected" }; }
+    }
+  });
+  const envelope = {
+    schemaVersion: "1.0",
+    requestId: "request-0002",
+    source: "web",
+    createdAt: new Date().toISOString(),
+    actor: { type: "user", id: "spoofed-user" },
+    task: { mode: "sync", description: "Không được chạy", intent: "generative.reply" },
+    input: { parts: [{ type: "text", text: "Xin chào" }] }
+  };
+  const result = await runtime.handlePlatformRequest(envelope, {
+    principal: { type: "user", id: "trusted-user", scopeId: "trusted-user" }
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "ACTOR_MISMATCH");
+  assert.equal(calls, 0);
+});
+
+test("platform ingress refuses media until a modality adapter is explicitly connected", async () => {
+  const runtime = makeRuntime();
+  const envelope = {
+    schemaVersion: "1.0",
+    requestId: "request-0003",
+    source: "web",
+    createdAt: new Date().toISOString(),
+    actor: { type: "user", id: "user-1" },
+    task: { mode: "sync", description: "Phân tích hình ảnh", intent: "generative.reply" },
+    input: { parts: [{ type: "asset_ref", assetId: "asset-1", mediaType: "image" }] }
+  };
+  const result = await runtime.handlePlatformRequest(envelope, {
+    principal: { type: "user", id: "user-1", scopeId: "user-1" }
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "PLATFORM_MODALITY_ADAPTER_REQUIRED");
 });
