@@ -376,7 +376,7 @@
     },
     {
       "path": "CATALOG/repository-file-inventory.json",
-      "size": 111696,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -596,7 +596,7 @@
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
-      "size": 56835,
+      "size": null,
       "mode": "100644"
     },
     {
