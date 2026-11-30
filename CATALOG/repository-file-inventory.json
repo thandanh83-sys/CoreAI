@@ -2,14 +2,14 @@
   "schema_version": 1,
   "generated_from": "GitHub recursive Git tree",
   "branch": "main",
-  "snapshot_commit": "81fb237e0b279068e776f1dc0410a7704f0e854e",
+  "snapshot_commit": "16e70905099ae5b1e74d40ad91d95029d46c694a",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1135,
-    "tracked_blobs": 778,
+    "tree_entries": 1136,
+    "tracked_blobs": 779,
     "submodule_gitlinks": 64,
-    "tracked_entries": 842
+    "tracked_entries": 843
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -21,7 +21,7 @@
     "CATALOG": 21,
     "configs": 11,
     "css": 1,
-    "docs": 45,
+    "docs": 46,
     "experiments": 6,
     "index.html": 1,
     "js": 1,
@@ -376,7 +376,7 @@
     },
     {
       "path": "CATALOG/repository-file-inventory.json",
-      "size": 111395,
+      "size": 111696,
       "mode": "100644"
     },
     {
@@ -596,7 +596,7 @@
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
-      "size": 57147,
+      "size": 56835,
       "mode": "100644"
     },
     {
@@ -647,6 +647,11 @@
     {
       "path": "docs/PROXY_ARCHITECTURE.md",
       "size": 5303,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/README.md",
+      "size": 4305,
       "mode": "100644"
     },
     {
@@ -2076,7 +2081,7 @@
     },
     {
       "path": "README.md",
-      "size": 7762,
+      "size": 7776,
       "mode": "100644"
     },
     {
@@ -4235,5 +4240,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Path inventory rebuilt from the complete, non-truncated recursive Git tree at snapshot commit 81fb237e0b279068e776f1dc0410a7704f0e854e."
+  "verification_note": "Path inventory rebuilt from the complete, non-truncated recursive Git tree at snapshot commit 16e70905099ae5b1e74d40ad91d95029d46c694a."
 }
