@@ -1,7 +1,7 @@
 # OpenMind — File Architecture Map
 
 **Base snapshot:** `1113d39185fcd4d6553d233ac51e725b93ceb055` · **Post-refactor commit:** `9dab1d9614cd3543d3e1c0971a625b143ead1e02`  
-**Coverage:** 816 tracked file records and 64 separately pinned submodule references. The source Git tree was complete and not truncated.
+**Coverage:** 829 tracked file records and 64 separately pinned submodule references. The source Git tree was complete and not truncated.
 
 ## Purpose
 
@@ -14,7 +14,7 @@ This catalog assigns each tracked file a stable ID, entity class, architectural 
 
 ## Storage layout
 
-The manifest keeps global policy, summaries, entity registries, I/O profiles, composability profiles and an ordered shard index. The five original sorted shards and supplemental part-006 are preserved. Eight new native module/documentation paths and the part-007 shard record are in part-007; four candidate-generator helpers plus part-008 are in the eighth shard, bringing coverage to 816 files.
+The manifest keeps global policy, summaries, entity registries, I/O profiles, composability profiles and an ordered shard index. The five original sorted shards and supplemental part-006/part-007 are preserved. The latest part-008 adds the unified generative runtime, capability-fusion helpers and OM-0 subject corpora, bringing verified coverage to 829 files.
 
 The validator loads all eight shards, verifies their record counts and path ranges, then checks every record contract and compares the combined path list with the repository inventory.
 
@@ -23,10 +23,10 @@ The validator loads all eight shards, verifies their record counts and path rang
 | Entity class | Files |
 |---|---:|
 | `SourceReference` | 352 |
-| `Documentation` | 86 |
-| `SchemaRule` | 78 |
-| `TestBenchmark` | 71 |
-| `Module` | 53 |
+| `Documentation` | 87 |
+| `SchemaRule` | 79 |
+| `TestBenchmark` | 72 |
+| `Module` | 54 |
 | `Asset` | 31 |
 | `Unknown` | 30 |
 | `MetadataCatalog` | 21 |
@@ -35,27 +35,28 @@ The validator loads all eight shards, verifies their record counts and path rang
 | `AI` | 15 |
 | `Configuration` | 11 |
 | `Agent` | 10 |
+| `KnowledgeData` | 9 |
 | `UI` | 8 |
+| `ArchitectureMetadata` | 6 |
 | `PlatformAdapter` | 3 |
 | `Proxy` | 2 |
-| `ArchitectureMetadata` | 6 |
 | `Platform` | 1 |
 | `Bot` | 1 |
 | `Playbook` | 1 |
-| **Total** | **816** |
+| **Total** | **829** |
 
 ## Registry and review counts
 
 | Registry | Count | Meaning |
 |---|---:|---|
-| Component manifests | 65 | 64 enabled and 1 disabled; declarations, not runtime proof |
+| Runtime component descriptors | 66 | 65 enabled and 1 disabled; declarations, not runtime proof |
 | Registered agent manifests | 5 | Agent definitions, not separate foundation models |
 | Bot blueprints | 9 | Declarative compositions, not running bots |
 | Platform entries | 200 | Reference taxonomy, not integrated adapters |
 | Proxy entries | 200 | Capability/review taxonomy, not live gateways |
 | Submodule pointers | 64 | Pinned repositories; their internal trees are separate |
 
-The library has 45 file records explicitly flagged for content review. Responsibilities must be verified from source code, tests and consumers rather than inferred from filenames.
+The library has 54 file records explicitly flagged for content review. Responsibilities must be verified from source code, tests and consumers rather than inferred from filenames.
 
 ## Per-file contract
 
