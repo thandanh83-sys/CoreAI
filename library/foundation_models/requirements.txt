@@ -1,3 +1,0 @@
-# Optional dependency for OM-0 training and local inference.
-# Install this in a dedicated virtual environment; CPU/GPU wheel selection is platform-specific.
-torch>=2.3,<3
