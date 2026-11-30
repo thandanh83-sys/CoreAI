@@ -1,11 +1,11 @@
 # OpenMind — Complete File Inventory
 
 - Branch: `main`
-- Snapshot commit: `8e1123326c15d327ab8fcc6fe9357c1039c0b1bc`
-- Parent-repository tracked file blobs: **781**
+- Snapshot commit: `6e438733aa221c950dbe886b7d5d722543ab19b3`
+- Parent-repository tracked file blobs: **780**
 - Submodule gitlinks: **64**
-- Combined tracked entries (files + submodule pointers): **845**
-- Recursive Git tree entries: **1138**
+- Combined tracked entries (files + submodule pointers): **844**
+- Recursive Git tree entries: **1137**
 - Git tree truncated: **false**
 
 > Complete path inventory for the parent repository. Submodule pointers refer to separate Git repositories; their internal files are not expanded into this list. The machine-readable equivalent is [`CATALOG/repository-file-inventory.json`](../CATALOG/repository-file-inventory.json).
@@ -19,7 +19,7 @@
 | `.gitmodules` | 1 |
 | `.nojekyll` | 1 |
 | `agents` | 2 |
-| `assets` | 33 |
+| `assets` | 32 |
 | `CATALOG` | 21 |
 | `configs` | 11 |
 | `css` | 1 |
@@ -37,7 +37,7 @@
 | `scripts` | 14 |
 | `sources` | 351 |
 | `tools` | 2 |
-| **Total** | **781** |
+| **Total** | **780** |
 
 ## Library domain counts
 
@@ -110,7 +110,7 @@
 - `agents/bots/registry.json`
 - `agents/README.md`
 
-## assets (33)
+## assets (32)
 
 - `assets/effects/effect-accordion-expand.css`
 - `assets/effects/effect-ambient-gradient-backdrop.css`
@@ -141,7 +141,6 @@
 - `assets/svg-library/brand-mark-dark.svg`
 - `assets/svg-library/brand-mark-light.svg`
 - `assets/svg-library/heritage-home-book-analysis-settings-icons.svg`
-- `assets/svg-library/jade-leaf-emblem.svg`
 - `assets/svg-library/navigation-rating-library-profile-theme-icons.svg`
 - `assets/svg-library/README.md`
 - `assets/svg-library/registry.json`
