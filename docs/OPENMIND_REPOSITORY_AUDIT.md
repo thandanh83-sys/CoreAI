@@ -1,6 +1,6 @@
 # OpenMind — Repository Audit
 
-> Verified snapshot: 2026-11-30 · Branch: `main` · Commit: `1da57401ee56efacad21cdcb8b558256a6b1d718`
+> Verified snapshot: 2026-11-30 · Branch: `main` · Commit: `235ad953db9d7e213581bea95e6cbfdaa459c25d`
 > This document replaces the historical 2026-11-29 audit baseline. Counts below refer to the parent repository tree, not the contents of submodules.
 
 ## 1. Verified repository state
@@ -10,7 +10,7 @@
 | Recursive Git tree entries | 1,173 |
 | Tracked file blobs | 811 |
 | Pinned submodule gitlinks | 64 |
-| Files plus submodule pointers | 866 |
+| Files plus submodule pointers | 875 |
 | Tree response truncated | No |
 | Component manifests | 65 |
 | Enabled / disabled components | 64 / 1 |
@@ -19,7 +19,7 @@
 | Platform / proxy reference entries | 200 / 200 |
 | Duplicate audit | `AUDITED_NO_EXACT_DUPLICATES` |
 
-The latest workflow run for this exact commit is [OpenMind checks #177](https://github.com/thandanh83-sys/OpenMind/actions/runs/46385194635), completed successfully. This validates the repository's configured checks; it does not establish that every declared component is deployed or production-ready.
+The latest workflow run for this exact commit is [OpenMind checks #179](https://github.com/thandanh83-sys/OpenMind/actions/runs/46398949628), completed successfully. This validates the repository's configured checks; it does not establish that every declared component is deployed or production-ready.
 
 ## 2. Repository boundaries
 
@@ -79,8 +79,8 @@ Merge only after comparing actual exported APIs, behavior, dependencies and test
 
 ## 6. Recommended next refactoring sequence
 
-1. Split `model_provider_router/index.js` along its existing class/function boundaries, preserving `index.js` as the public entrypoint and CLI compatibility layer.
-2. Split `candidate-generator.mjs` only if its collision taxonomy and generation algorithm can be separated without changing output.
+1. Keep the new ModelProviderRouter modules covered by direct-module and compatibility-entrypoint tests; preserve `index.js` exports and CLI behavior.
+2. Split `candidate-generator.mjs` only after isolating its collision taxonomy and output-family builders behind regression tests.
 3. Add import-compatibility and regression tests before moving either implementation.
 4. Regenerate `CATALOG/repository-file-inventory.json`, the architecture-map manifest and affected shards after every structural change.
 5. Run the full `OpenMind checks` workflow and inspect the resulting run before treating the refactor as complete.
