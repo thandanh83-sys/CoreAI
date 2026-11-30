@@ -1,5 +1,5 @@
 import { readdir, readFile } from "node:fs/promises";
-import { resolve, relative, isAbsolute, sep } from "node:path";
+import { resolve, relative, isAbsolute, sep, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -54,10 +54,28 @@ function resolveEntrypoint(componentDirectory, entrypoint) {
   return resolved;
 }
 
+function resolveWithinRoot(rootDirectory, pathValue, label = "catalog path") {
+  if (typeof pathValue !== "string" || !pathValue.trim() || isAbsolute(pathValue)) {
+    throw new TypeError(label + " must be a non-empty relative path");
+  }
+  const resolved = resolve(rootDirectory,pathValue);
+  const relativePath = relative(rootDirectory,resolved);
+  if (!relativePath || relativePath === ".." || relativePath.startsWith(".." + sep) || isAbsolute(relativePath)) {
+    throw new Error(label + " must stay inside the repository root");
+  }
+  return resolved;
+}
+
 export class ComponentRegistry {
   constructor() {
     this.components = new Map();
     this.loadErrors = [];
+  }
+
+  clear() {
+    this.components.clear();
+    this.loadErrors = [];
+    return this;
   }
 
   register({manifest,instance=null,manifestPath=null}) {
@@ -90,6 +108,89 @@ export class ComponentRegistry {
       ].join(" ").toLocaleLowerCase();
       return haystack.includes(needle);
     });
+  }
+
+  async loadFromCatalog({catalogIndexPath,repositoryRoot} = {}) {
+    if (typeof catalogIndexPath !== "string" || !catalogIndexPath.trim()) {
+      throw new TypeError("catalogIndexPath is required");
+    }
+
+    const indexPath = resolve(catalogIndexPath);
+    const root = resolve(repositoryRoot || resolve(dirname(indexPath),".."));
+    const index = JSON.parse(await readFile(indexPath,"utf8"));
+    if (!index || typeof index !== "object" || Array.isArray(index)) {
+      throw new TypeError("Catalog index must be a JSON object");
+    }
+    if (typeof index.discovered_components !== "string") {
+      throw new Error("Catalog index must reference discovered_components");
+    }
+
+    const catalogPath = resolveWithinRoot(root,index.discovered_components,"discovered_components");
+    const catalog = JSON.parse(await readFile(catalogPath,"utf8"));
+    if (!catalog || typeof catalog !== "object" || !Array.isArray(catalog.components)) {
+      throw new TypeError("Discovered component catalog must contain a components array");
+    }
+
+    const report = {
+      source:"catalog-index",
+      indexPath,
+      discovered:catalog.components.length,
+      loaded:[],
+      skipped:[],
+      errors:[]
+    };
+
+    for (const descriptor of catalog.components) {
+      try {
+        if (!descriptor || typeof descriptor !== "object" || Array.isArray(descriptor)) {
+          throw new TypeError("Catalog component entry must be an object");
+        }
+        const manifestPath = resolveWithinRoot(root,descriptor.manifest_path,"manifest_path");
+        const manifest = validateManifest(JSON.parse(await readFile(manifestPath,"utf8")),manifestPath);
+        if (descriptor.id !== manifest.id || descriptor.type !== manifest.type ||
+            descriptor.enabled !== manifest.enabled) {
+          throw new Error("Catalog entry is stale or does not match its component manifest");
+        }
+        if (!manifest.enabled) {
+          report.skipped.push({id:manifest.id,reason:"disabled"});
+          continue;
+        }
+        if (this.components.has(manifest.id)) {
+          report.skipped.push({id:manifest.id,reason:"already-loaded"});
+          continue;
+        }
+
+        let instance = null;
+        if (manifest.entrypoint) {
+          const componentDirectory = resolveWithinRoot(root,descriptor.component_path,"component_path");
+          const entrypointPath = resolveEntrypoint(componentDirectory,manifest.entrypoint);
+          const declaredEntrypoint = resolveWithinRoot(root,descriptor.entrypoint_path,"entrypoint_path");
+          if (entrypointPath !== declaredEntrypoint) {
+            throw new Error("Catalog entrypoint path does not match its component manifest");
+          }
+          const namespace = await import(pathToFileURL(entrypointPath).href);
+          const exportName = manifest.export || "default";
+          instance = exportName === "*" ? namespace : namespace[exportName];
+          if (instance === undefined) {
+            throw new Error("Export '" + exportName + "' not found in " + manifest.entrypoint);
+          }
+        } else if (descriptor.entrypoint_path !== null && descriptor.entrypoint_path !== undefined) {
+          throw new Error("Catalog declares an entrypoint for a metadata-only component");
+        }
+
+        const record = this.register({manifest,instance,manifestPath});
+        report.loaded.push({id:record.id,type:record.type,name:record.name});
+      } catch (error) {
+        report.errors.push({
+          id:descriptor?.id ?? null,
+          manifest_path:descriptor?.manifest_path ?? null,
+          error:error instanceof Error ? error.message : String(error)
+        });
+      }
+    }
+
+    this.loadErrors = report.errors;
+    return report;
   }
 
   async loadFromDirectory(rootDirectory) {
@@ -128,4 +229,60 @@ export class ComponentRegistry {
 }
 
 export const componentRegistry = new ComponentRegistry();
+
+/**
+ * Shared local core for AI/agent components.
+ * Global services are host-injected; mutable request data stays in run contexts.
+ */
+export class OpenMindCore {
+  constructor({registry = componentRegistry} = {}) {
+    if (!registry || typeof registry.list !== "function" || typeof registry.get !== "function") {
+      throw new TypeError("registry must implement list() and get()");
+    }
+    this.registry = registry;
+    this.services = new Map();
+  }
+
+  registerService(name, service, {replace = false} = {}) {
+    if (typeof name !== "string" || !name.trim()) throw new TypeError("service name is required");
+    if (service === undefined) throw new TypeError("service must not be undefined");
+    if (this.services.has(name) && replace !== true) throw new Error("Shared service already exists: " + name);
+    this.services.set(name,service);
+    return this;
+  }
+
+  getService(name) {
+    return this.services.get(name) ?? null;
+  }
+
+  unregisterService(name) {
+    return this.services.delete(name);
+  }
+
+  listComponents(options = {}) {
+    return this.registry.list(options);
+  }
+
+  searchComponents(query, options = {}) {
+    return this.registry.search(query,options);
+  }
+
+  createRunContext({principal = null,requestId = null,signal = null,metadata = {}} = {}) {
+    if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
+      throw new TypeError("metadata must be an object");
+    }
+    return Object.freeze({
+      core:this,
+      registry:this.registry,
+      services:this.services,
+      principal,
+      requestId,
+      signal,
+      shared:new Map(),
+      metadata:Object.freeze({...metadata})
+    });
+  }
+}
+
+export const openMindCore = new OpenMindCore({registry:componentRegistry});
 export {validateManifest,discoverManifestFiles};

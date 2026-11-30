@@ -1,3 +1,52 @@
+## 2026-11-30 — OpenMind Master, shared Core và generative planning
+
+### I. Kiến trúc điều phối
+
+- Mở rộng `AgentPipelineOrchestrator` bằng lớp `OpenMindMaster`; factory `createOpenMindMaster()` gắn với `AgentRegistry` đang nạp từ catalog.
+- Luồng: request → Master → GenerativePlanCreator → xác thực capability/index và DAG → plan approval → HostAgent → authorization/policy/approval → WorkflowGraphEngine → agent tương ứng.
+- Master không chứa danh sách agent hard-code, không import từng agent và không cần file đăng ký agent riêng.
+
+### II. Core dùng chung
+
+- Bổ sung `OpenMindCore` và singleton `openMindCore` trong `library/core_systems/component_registry.js`, tái sử dụng ComponentRegistry.
+- Core cung cấp component lookup/search, service container do host inject và `createRunContext()` tạo context theo request.
+- `AgentRegistry.dispatch()` tự truyền `core` và `coreContext` vào agent. Agent dùng `coreContext.services`, `coreContext.registry` và `coreContext.shared`; map `shared` được tạo riêng cho từng lượt xử lý.
+- Core không tự tạo model runtime, API credential, network transport hay quyền thực thi.
+
+### III. Discovery chỉ qua index
+
+- `ComponentRegistry.loadFromCatalog()` đọc `CATALOG/index.json`, theo liên kết `discovered_components`, đọc lại manifest và xác minh id/type/enabled/entrypoint trước khi import.
+- `AgentRegistry.load()` mặc định dùng catalog; danh sách agent được dựng động từ component có type `agent`, không khai báo lại trong Master hoặc planner.
+- Đường dẫn catalog/manifest/entrypoint bị giới hạn trong repository root; dữ liệu index lệch manifest được ghi lỗi thay vì âm thầm chấp nhận.
+- Khi thêm agent: thêm implementation và component manifest theo contract hiện hữu, sau đó chạy `npm --prefix library run catalog:build`. Không sửa Master, AgentRegistry, danh sách capability hay route thủ công.
+
+### IV. Generative Plan Creator
+
+- Bổ sung `GenerativePlanCreator` trong planner hiện có; nhận capability list động và gọi hàm sinh hoặc `ModelProviderRouter` được host inject.
+- Kết quả là DAG JSON gồm intent, step ID, capability, agentKey, dependency và cờ approval. Planner kiểm tra capability có trong index, agent sở hữu capability, step trùng, dependency thiếu, chu trình và giới hạn bước.
+- Planner chỉ tạo trạng thái `planned_not_started`, không thực thi agent/tool, không tự thêm capability ngoài index.
+- Khi chưa cấu hình generator/provider, planner trả `PLAN_GENERATOR_UNAVAILABLE` hoặc `PLAN_PROVIDER_UNAVAILABLE`; không giả lập việc đã có AI tạo sinh.
+
+### V. Ranh giới thực thi
+
+- Mọi kế hoạch sinh tự động cần verifier tin cậy duyệt trước khi đưa vào HostAgent; mặc định là từ chối.
+- Mỗi capability phải có policy `read` hoặc `write` và authorization rõ ràng. Thiếu policy/authorization thì HostAgent chặn; write và step yêu cầu approval vẫn cần verifier riêng.
+- WorkflowGraphEngine vẫn thực thi DAG; Master không bỏ qua các cổng kiểm soát hiện có.
+- Đây là kiến trúc điều phối cục bộ, trung lập provider. Repository chưa có provider tạo kế hoạch được cấu hình sẵn; việc có planner class không đồng nghĩa mô hình đã hoạt động.
+
+### VI. Phạm vi thay đổi
+
+- Tái sử dụng file runtime và test hiện có; không tạo manifest mới cho Master hay agent.
+- Chỉ sửa registry/core, planner, orchestrator/master, HostAgent, test tương ứng và nhật ký này.
+- Không sửa HTML, CSS, JavaScript trình bày, pages, menu, điều hướng hoặc cấu trúc website; không sửa catalog sinh tự động.
+
+### VII. Kiểm chứng
+
+- Bổ sung test cho catalog-index loading, shared service/context isolation, validation capability và DAG, agent ambiguity, generator unavailable và plan approval.
+- Chỉ kết luận kiểm thử toàn repository khi CI của commit mới hoàn tất.
+
+---
+
 ## 2026-11-30 — Tổng hợp trao đổi, rà soát repository và cập nhật trạng thái
 
 ### I. Quyết định và nguyên tắc đã thống nhất trong trao đổi

@@ -155,7 +155,8 @@ export class HostAgent {
     runId = randomUUID(),
     taskId = runId,
     evaluation,
-    artifactRefs = []
+    artifactRefs = [],
+    coreContext = null
   } = {}) {
     if (!isRecord(goal)) throw new TypeError("goal must be an object");
     if (!isRecord(principal) || typeof principal.id !== "string" || !principal.id.trim()) {
@@ -263,6 +264,8 @@ export class HostAgent {
           intent: goal.intent,
           playbook: planned.playbook,
           capabilityPolicy: this.capabilityPolicies.get(step.capability),
+          agentKey:step.agentKey ?? null,
+          coreContext,
           input,
           context
         }) === true;
@@ -328,6 +331,8 @@ export class HostAgent {
           stepId: step.id,
           capability: step.capability,
           capabilityPolicy: this.capabilityPolicies.get(step.capability),
+          agentKey:step.agentKey ?? null,
+          coreContext,
           input,
           context
         }) === true;
@@ -418,13 +423,17 @@ export class HostAgent {
         principal,
         intent: goal.intent,
         capability: step.capability,
+        agentKey:step.agentKey ?? null,
         stepId: step.id,
         input: execution.input,
         context: execution.context,
+        coreContext,
         dependencies: execution.dependencies,
         results: execution.results,
         attempt: execution.attempt,
-        signal: execution.signal
+        signal: execution.signal,
+        runId,
+        taskId
       })
     }));
 

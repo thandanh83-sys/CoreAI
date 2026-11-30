@@ -1,8 +1,10 @@
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { componentRegistry } from "../core_systems/component_registry.js";
+import { componentRegistry, openMindCore } from "../core_systems/component_registry.js";
 
 const libraryRoot = resolve(fileURLToPath(new URL("..",import.meta.url)));
+const repositoryRoot = resolve(libraryRoot,"..");
+const catalogIndexPath = resolve(repositoryRoot,"CATALOG/index.json");
 export const ComponentRegistry = componentRegistry;
 export const AgentMap = Object.create(null);
 
@@ -27,8 +29,14 @@ export const AgentRegistry = {
     return info.key;
   },
 
-  async load({rootDirectory=libraryRoot}={}) {
-    const report = await componentRegistry.loadFromDirectory(rootDirectory);
+  async load({rootDirectory=null,catalogIndexPath:catalogPath=catalogIndexPath,repositoryRoot:root=repositoryRoot}={}) {
+    componentRegistry.clear();
+    for (const key of Object.keys(AgentMap)) delete AgentMap[key];
+    for (const key of Object.keys(this.agents)) delete this.agents[key];
+
+    const report = rootDirectory
+      ? await componentRegistry.loadFromDirectory(rootDirectory)
+      : await componentRegistry.loadFromCatalog({catalogIndexPath:catalogPath,repositoryRoot:root});
     report.agentErrors = [];
     for (const component of componentRegistry.list({type:"agent",enabledOnly:true})) {
       if (AgentMap[component.manifest.agent_key]) continue;
@@ -50,6 +58,24 @@ export const AgentRegistry = {
   getAllAgentKeys() { return Object.keys(this.agents); },
   getAgent(key) { return AgentMap[key] || null; },
 
+  listCapabilities() {
+    const components = componentRegistry.list({type:"agent",enabledOnly:true});
+    const componentByAgentKey = new Map(components.map(component => [
+      component.manifest.agent_key,
+      component.id
+    ]));
+    return Object.entries(this.agents).flatMap(([agentKey,info]) =>
+      Object.entries(info.capabilities || {}).map(([capability,methodName]) => ({
+        capability,
+        agentKey,
+        agentName:info.name || agentKey,
+        methodName,
+        componentId:componentByAgentKey.get(agentKey) || null,
+        description:info.description || ""
+      }))
+    ).sort((a,b) => a.capability.localeCompare(b.capability) || a.agentKey.localeCompare(b.agentKey));
+  },
+
   detectIntent(text) {
     const input = String(text || "").toLocaleLowerCase();
     let bestMatch = null;
@@ -68,18 +94,38 @@ export const AgentRegistry = {
     return bestMatch;
   },
 
-  async dispatch(intent,payload={}, {agentKey}={}) {
+  async dispatch(intent,payload={}, {agentKey,coreContext}={}) {
     const candidates = agentKey ? [[agentKey,this.agents[agentKey]]] : Object.entries(this.agents);
     for (const [key,info] of candidates) {
       if (!info) continue;
       const methodName = info.capabilities?.[intent];
-      if (methodName) return AgentMap[key][methodName](payload);
+      if (methodName) {
+        const values = payload && typeof payload === "object" && !Array.isArray(payload)
+          ? {...payload}
+          : {input:payload};
+        const sharedContext = coreContext || values.coreContext ||
+          openMindCore.createRunContext({principal:values.principal ?? null});
+        return AgentMap[key][methodName]({
+          ...values,
+          core:openMindCore,
+          coreContext:sharedContext
+        });
+      }
     }
     throw new Error("No registered agent supports intent: " + intent);
   }
 };
 
 export const componentLoadReport = await AgentRegistry.load();
+
+/**
+ * Creates the system-level master with the live index-backed AgentRegistry.
+ * New agents are discovered through CATALOG/index.json; no list is maintained here.
+ */
+export async function createOpenMindMaster(options = {}) {
+  const {OpenMindMaster} = await import("./agent_pipeline_orchestrator/index.js");
+  return new OpenMindMaster({...options,registry:options.registry || AgentRegistry});
+}
 
 export async function dispatchDetectedIntent(text,payload={}) {
   const detected = AgentRegistry.detectIntent(text);

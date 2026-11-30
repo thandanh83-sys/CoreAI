@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { ComponentRegistry } from "../component_registry.js";
+import { ComponentRegistry,OpenMindCore } from "../component_registry.js";
 
 async function createFixture(root, folder, manifest, source = null) {
   const directory = resolve(root, folder);
@@ -80,4 +80,62 @@ test("rejects duplicate IDs", () => {
   const registry = new ComponentRegistry();
   registry.register({ manifest: baseManifest });
   assert.throws(() => registry.register({ manifest: baseManifest }), /Duplicate component id/);
+});
+
+test("loads enabled components through the central catalog index", async () => {
+  const root = await mkdtemp(resolve(tmpdir(), "coreai-catalog-XXXXXX"));
+  try {
+    const componentDirectory = resolve(root,"library/modules/catalog-module");
+    const catalogDirectory = resolve(root,"CATALOG");
+    await mkdir(componentDirectory,{recursive:true});
+    await mkdir(catalogDirectory,{recursive:true});
+    const manifest = {
+      ...baseManifest,
+      id:"catalog-module",
+      name:"Catalog Module",
+      entrypoint:"index.mjs",
+      export:"default"
+    };
+    await writeFile(resolve(componentDirectory,"component.json"),JSON.stringify(manifest,null,2));
+    await writeFile(resolve(componentDirectory,"index.mjs"),"export default { ping: () => 'catalog-pong' };");
+    const descriptor = {
+      ...manifest,
+      manifest_path:"library/modules/catalog-module/component.json",
+      component_path:"library/modules/catalog-module",
+      entrypoint_path:"library/modules/catalog-module/index.mjs"
+    };
+    await writeFile(resolve(catalogDirectory,"index.json"),JSON.stringify({
+      schema_version:2,
+      discovered_components:"CATALOG/discovered-components.json"
+    },null,2));
+    await writeFile(resolve(catalogDirectory,"discovered-components.json"),JSON.stringify({
+      schema_version:1,
+      component_count:1,
+      enabled_count:1,
+      components:[descriptor]
+    },null,2));
+
+    const registry = new ComponentRegistry();
+    const report = await registry.loadFromCatalog({catalogIndexPath:resolve(catalogDirectory,"index.json")});
+    assert.equal(report.source,"catalog-index");
+    assert.equal(report.loaded.length,1);
+    assert.equal(registry.get("catalog-module").instance.ping(),"catalog-pong");
+  } finally {
+    await rm(root,{recursive:true,force:true});
+  }
+});
+
+test("shared core services are visible across isolated run contexts", () => {
+  const registry = new ComponentRegistry();
+  const core = new OpenMindCore({registry});
+  const service = {name:"shared-model-router"};
+  core.registerService("model-router",service);
+  const first = core.createRunContext({requestId:"request-a"});
+  const second = core.createRunContext({requestId:"request-b"});
+  first.shared.set("scratch","first-request");
+  assert.equal(second.shared.has("scratch"),false);
+  assert.equal(first.core,core);
+  assert.equal(second.core,core);
+  assert.equal(first.services.get("model-router"),service);
+  assert.equal(core.getService("model-router"),service);
 });

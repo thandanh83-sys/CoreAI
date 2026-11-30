@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {AgentPipelineOrchestrator} from "../index.js";
+import {AgentPipelineOrchestrator,OpenMindMaster} from "../index.js";
+import {GenerativePlanCreator} from "../../task_playbook_planner/index.js";
+import {AgentRegistry,componentLoadReport} from "../../registry.js";
+import {openMindCore} from "../../../core_systems/component_registry.js";
 function registry(){
  const agents={a:async payload=>({answer:"A:"+payload.query,source:"a"})};
  return {detectIntent:text=>text.includes("go")?{intent:"task-a",agentKey:"a"}:null,
@@ -31,4 +34,77 @@ test("supports stop-on-error without losing pipeline shape",async()=>{
  const r={detectIntent:()=>null,dispatch:async(intent)=>{if(intent==="bad")throw Error("failure");return {answer:intent};}};
  const result=await new AgentPipelineOrchestrator({registry:r}).runPipeline([{intent:"bad"},{intent:"later"}],{}, {stopOnError:true});
  assert.deepEqual(result.results.map(x=>x.status),["rejected","skipped"]);
+});
+
+test("loads agent capabilities from the catalog index without a code-side agent list",()=>{
+ assert.equal(componentLoadReport.source,"catalog-index");
+ assert.equal(componentLoadReport.errors.length,0);
+ assert.equal(componentLoadReport.agentErrors.length,0);
+ assert.ok(AgentRegistry.getAllAgentKeys().length>0);
+ assert.ok(AgentRegistry.listCapabilities().some(item=>item.capability==="answer-extractive-grounded-qa"));
+});
+
+test("OpenMind Master generates, validates, approves and dispatches through the shared core",async()=>{
+ const calls=[];
+ const registry={
+  listCapabilities:()=>[{capability:"search-local-notes",agentKey:"knowledge-agent",agentName:"Knowledge Agent"}],
+  dispatch:async(capability,payload,{agentKey,coreContext}={})=>{
+   calls.push({capability,payload,agentKey,coreContext});
+   return {answer:"Found: "+payload.query,source:agentKey};
+  }
+ };
+ const planCreator=new GenerativePlanCreator({
+  generate:async()=>({
+   intent:"research-topic",
+   summary:"Search the local notes.",
+   rationale:"A single retrieval stage is enough.",
+   nodes:[{id:"retrieve",capability:"search-local-notes",agentKey:"knowledge-agent",dependsOn:[],requiresApproval:false}]
+  })
+ });
+ const master=new OpenMindMaster({
+  registry,
+  core:openMindCore,
+  planCreator,
+  verifyPlanApproval:async({approval})=>approval==="reviewed-plan",
+  resolveCapabilityPolicy:async()=>({effect:"read"}),
+  authorizeCapability:async()=>true
+ });
+ const result=await master.run(
+  {intent:"research-topic",text:"Find the relevant note"},
+  {principal:{id:"test-user"},input:{query:"OpenMind"},planApproval:"reviewed-plan"}
+ );
+ assert.equal(result.ok,true);
+ assert.equal(result.status,"completed");
+ assert.equal(result.master.id,"openmind-master");
+ assert.equal(result.master.executor,"host-agent");
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].capability,"search-local-notes");
+ assert.equal(calls[0].agentKey,"knowledge-agent");
+ assert.equal(calls[0].coreContext.core,openMindCore);
+ assert.equal(calls[0].payload.coreContext,calls[0].coreContext);
+ assert.equal(calls[0].payload.query,"OpenMind");
+});
+
+test("OpenMind Master never executes a generated plan without trusted plan approval",async()=>{
+ let calls=0;
+ const registry={
+  listCapabilities:()=>[{capability:"search-local-notes",agentKey:"knowledge-agent"}],
+  dispatch:async()=>{calls+=1;return "unexpected";}
+ };
+ const master=new OpenMindMaster({
+  registry,
+  planCreator:new GenerativePlanCreator({generate:async()=>({
+   intent:"research-topic",
+   nodes:[{id:"retrieve",capability:"search-local-notes",agentKey:"knowledge-agent",dependsOn:[],requiresApproval:false}]
+  })}),
+  resolveCapabilityPolicy:async()=>({effect:"read"}),
+  authorizeCapability:async()=>true
+ });
+ const result=await master.run(
+  {intent:"research-topic",text:"Find notes"},
+  {principal:{id:"test-user"},input:{},planApproval:"unverified"}
+ );
+ assert.equal(result.status,"approval_required");
+ assert.equal(result.code,"GENERATED_PLAN_REVIEW_REQUIRED");
+ assert.equal(calls,0);
 });
