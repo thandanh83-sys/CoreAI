@@ -1,3 +1,27 @@
+## 2026-11-30 — Hoàn thiện runtime tạo sinh cục bộ và hội thoại nhiều lượt
+
+### I. Provider inference thực tế
+- Bổ sung createOpenAICompatibleProvider() vào ModelProviderRouter: gửi HTTP POST tới /chat/completions, hỗ trợ endpoint tương thích OpenAI như Ollama local, model pin, structured JSON mode, giới hạn timeout và AbortSignal.
+- API key chỉ được host inject; mặc định không có key cho local server. URL HTTP chỉ được chấp nhận với loopback; endpoint remote phải dùng HTTPS. Không log request body, token hoặc credential, không retry và không tự failover.
+- Provider dùng fetch của host/Node.js; không thêm dependency npm hoặc copy source upstream vào runtime.
+
+### II. AI tạo sinh và hội thoại
+- GenerativeAI chuẩn hóa text, model metadata, usage và lỗi provider.
+- Bổ sung GenerativeConversation: giữ lịch sử user/assistant trong RAM, giới hạn số message, độ dài message và số session; tuần tự hóa lượt trong cùng session; có API đọc/xóa history. Không lưu hidden reasoning và không tự persist hội thoại ra file.
+- Factory createOpenMindMaster() nhận openAICompatible, dựng provider/router và đăng ký generativeAI, generativeConversation vào shared Core. Planner dùng cùng router/model cho operation generate-plan.
+- Planner parse text do provider trả về, kiểm tra JSON, intent, capability/agent sở hữu, dependency, DAG, số bước và cờ phê duyệt trước khi trả draft.
+
+### III. Khởi chạy tham chiếu
+- Host local có thể cung cấp baseURL http://127.0.0.1:11434/v1, model gpt-oss:20b và gọi createOpenMindMaster({openAICompatible:{...}}). Ollama cần được cài và model phải được tải ở ngoài repository trước khi dùng.
+- Không tải model weights vào Git, không expose endpoint local ra Internet và không để credential trong frontend. Chọn model phù hợp phần cứng; dung lượng model trên trang tải không phải cam kết RAM tối thiểu.
+
+### IV. Kiểm thử và phạm vi
+- Bổ sung test HTTP request/response, structured-output mode, auth injection, URL HTTPS, malformed output, conversation isolation/bounds/serialization, factory bootstrap và Master → model plan → approval → HostAgent → agent dispatch.
+- Test provider HTTP dùng fetch giả lập; chứng minh contract và luồng tích hợp, không phải inference model thật trên máy thật.
+- Chưa thể xác nhận host đã cài Ollama, tải model hoặc hoàn tất inference thật. Không nâng trạng thái thành production chỉ từ test tích hợp.
+
+---
+
 ## 2026-11-30 — Nối runtime tạo sinh với Master, Core và Planner
 
 ### I. Luồng tạo sinh mới

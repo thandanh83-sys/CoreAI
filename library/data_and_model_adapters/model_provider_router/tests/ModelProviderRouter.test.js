@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {ModelProviderRouter} from "../index.js";
+import {
+  ModelProviderRouter, GenerativeAI, GenerativeConversation,
+  createOpenAICompatibleProvider
+} from "../index.js";
 
 const adapter = (id, extra = {}) => ({
   id,
@@ -99,4 +102,112 @@ test("registers, lists and unregisters adapters without exposing invocation func
   assert.equal("invoke" in listed[0], false);
   assert.equal(router.unregister("local-provider"), true);
   assert.equal(router.unregister("local-provider"), false);
+});
+
+test("OpenAI-compatible provider sends structured local chat-completions requests", async () => {
+  let captured = null;
+  const provider = createOpenAICompatibleProvider({
+    id:"local-ollama",baseURL:"http://127.0.0.1:11434/v1",model:"gpt-oss:20b",
+    fetchImpl:async (url,options) => {
+      captured = {url,options,body:JSON.parse(options.body)};
+      return {ok:true,status:200,json:async()=>({
+        model:"gpt-oss:20b",
+        choices:[{message:{content:JSON.stringify({intent:"research-topic",nodes:[]})},finish_reason:"stop"}],
+        usage:{prompt_tokens:12,completion_tokens:4}
+      })};
+    }
+  });
+  const router = new ModelProviderRouter({providers:[provider]});
+  const routed = await router.invoke({
+    systemPrompt:"Return JSON only.",input:{goal:"research"},
+    outputSchema:{type:"object",required:["intent","nodes"]}
+  },{
+    operation:"generate-plan",model:"gpt-oss:20b",
+    requiredCapabilities:["text-generation","structured-output"]
+  });
+  assert.equal(captured.url,"http://127.0.0.1:11434/v1/chat/completions");
+  assert.equal(captured.options.headers.authorization,undefined);
+  assert.equal(captured.body.stream,false);
+  assert.equal(captured.body.model,"gpt-oss:20b");
+  assert.deepEqual(captured.body.response_format,{type:"json_object"});
+  assert.equal(captured.body.messages[0].role,"system");
+  assert.match(captured.body.messages[1].content,/INPUT_JSON/);
+  assert.match(captured.body.messages[1].content,/OUTPUT_SCHEMA_JSON/);
+  assert.equal(routed.result.model,"gpt-oss:20b");
+  assert.equal(routed.result.usage.completion_tokens,4);
+});
+
+test("OpenAI-compatible provider uses only host-injected bearer credentials", async () => {
+  let authorization = null;
+  const provider=createOpenAICompatibleProvider({
+    id:"remote-model",baseURL:"https://models.example.test/v1",model:"private-model",apiKey:"host-secret",
+    fetchImpl:async (_url,options)=>{
+      authorization=options.headers.authorization;
+      return {ok:true,status:200,json:async()=>({choices:[{message:{content:"hello"}}]})};
+    }
+  });
+  await provider.invoke({request:{prompt:"hello"}});
+  assert.equal(authorization,"Bearer host-secret");
+});
+
+test("OpenAI-compatible provider rejects insecure remote HTTP and malformed model output", async () => {
+  assert.throws(()=>createOpenAICompatibleProvider({
+    id:"insecure",baseURL:"http://models.example.test/v1",model:"m"
+  }),/HTTPS/);
+  const provider=createOpenAICompatibleProvider({
+    id:"bad-response",model:"local",
+    fetchImpl:async()=>({ok:true,status:200,json:async()=>({choices:[]})})
+  });
+  await assert.rejects(provider.invoke({request:{prompt:"hello"}}),/text/);
+});
+
+test("GenerativeConversation bounds history and isolates sessions", async () => {
+  const seen=[];
+  const router=new ModelProviderRouter({providers:[{
+    id:"conversation-model",operations:["generate-text"],capabilities:["text-generation"],models:["chat-model"],
+    invoke:async({request})=>{
+      seen.push(request.messages.map(message=>({...message})));
+      return {text:"reply-"+seen.length,model:"chat-model"};
+    }
+  }]});
+  const ai=new GenerativeAI({router,model:"chat-model"});
+  const conversation=new GenerativeConversation({
+    generativeAI:ai,systemPrompt:"Use short answers.",maxHistoryMessages:2,maxSessions:2
+  });
+  const first=await conversation.reply({sessionId:"session-a",message:"first"});
+  const second=await conversation.reply({sessionId:"session-a",message:"second"});
+  const third=await conversation.reply({sessionId:"session-b",message:"other"});
+  assert.equal(first.message,"reply-1");
+  assert.equal(second.message,"reply-2");
+  assert.equal(third.message,"reply-3");
+  assert.equal(seen[1].length,4);
+  assert.equal(seen[1][1].content,"first");
+  assert.equal(seen[1][2].content,"reply-1");
+  assert.equal(conversation.getHistory("session-a").length,2);
+  assert.equal(conversation.getHistory("session-b").length,2);
+  assert.equal(conversation.clear("session-a"),true);
+  assert.deepEqual(conversation.getHistory("session-a"),[]);
+});
+
+test("conversation serializes turns per session and stores only successful model replies", async () => {
+  let active=0,maxActive=0,calls=0;
+  const router=new ModelProviderRouter({providers:[{
+    id:"queued-model",operations:["generate-text"],capabilities:["text-generation"],
+    invoke:async()=>{
+      active+=1;maxActive=Math.max(maxActive,active);
+      await new Promise(resolve=>setTimeout(resolve,5));
+      active-=1;calls+=1;
+      if(calls===1)throw new Error("offline");
+      return {text:"ok"};
+    }
+  }]});
+  const conversation=new GenerativeConversation({generativeAI:new GenerativeAI({router})});
+  const [failed,success]=await Promise.all([
+    conversation.reply({sessionId:"queue",message:"one"}),
+    conversation.reply({sessionId:"queue",message:"two"})
+  ]);
+  assert.equal(failed.ok,false);
+  assert.equal(success.ok,true);
+  assert.equal(maxActive,1);
+  assert.equal(conversation.getHistory("queue").length,2);
 });

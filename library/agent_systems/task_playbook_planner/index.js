@@ -162,6 +162,8 @@ function parsePlanOutput(value) {
   let output = value;
   if (isRecord(output) && output.result !== undefined) output = output.result;
   if (isRecord(output) && output.output !== undefined) output = output.output;
+  if (isRecord(output) && typeof output.text === "string") output = output.text;
+  if (isRecord(output) && typeof output.content === "string") output = output.content;
   if (typeof output === "string") {
     try {
       output = JSON.parse(output);

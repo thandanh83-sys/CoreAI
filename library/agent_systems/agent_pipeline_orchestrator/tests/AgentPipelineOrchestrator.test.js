@@ -150,3 +150,56 @@ test("factory wires indexed agents, provider-backed planning and text generation
  assert.ok(planned.master.availableCapabilityCount>0);
  assert.deepEqual(calls,["generate-text","generate-plan"]);
 });
+
+test("local HTTP model provider powers chat, generated plans and approved agent dispatch through Master", async () => {
+ const core=new OpenMindCore();
+ const dispatched=[];
+ const modelCalls=[];
+ const registry={
+  listCapabilities:()=>[{capability:"search-local-notes",agentKey:"knowledge-agent",agentName:"Knowledge Agent"}],
+  dispatch:async(capability,payload,{agentKey,coreContext}={})=>{
+   dispatched.push({capability,payload,agentKey,coreContext});
+   return {answer:"Retrieved note: "+payload.query,source:agentKey};
+  }
+ };
+ const master=await createOpenMindMaster({
+  core,
+  registry,
+  openAICompatible:{
+   id:"local-model",baseURL:"http://127.0.0.1:11434/v1",model:"test-local-model",
+   fetchImpl:async (_url,options)=>{
+    const request=JSON.parse(options.body);
+    modelCalls.push(request);
+    const userText=request.messages.filter(message=>message.role==="user").at(-1)?.content || "";
+    if(userText.includes("OUTPUT_SCHEMA_JSON")) {
+     return {ok:true,status:200,json:async()=>({model:"test-local-model",choices:[{message:{content:JSON.stringify({
+      intent:"research-topic",summary:"Search the indexed local knowledge capability.",
+      rationale:"One read-only capability is enough.",
+      nodes:[{id:"retrieve",capability:"search-local-notes",agentKey:"knowledge-agent",dependsOn:[],requiresApproval:false}]
+     })},finish_reason:"stop"}]})};
+    }
+    return {ok:true,status:200,json:async()=>({model:"test-local-model",choices:[{message:{content:"OpenMind local AI is ready."},finish_reason:"stop"}]})};
+   }
+  },
+  verifyPlanApproval:async({approval})=>approval==="approved",
+  resolveCapabilityPolicy:async()=>({effect:"read"}),
+  authorizeCapability:async()=>true
+ });
+ const conversation=core.getService("generativeConversation");
+ assert.ok(conversation);
+ const reply=await conversation.reply({sessionId:"integration",message:"Explain OpenMind briefly."});
+ assert.equal(reply.ok,true);
+ assert.equal(reply.message,"OpenMind local AI is ready.");
+ const planned=await master.plan({intent:"research-topic",text:"Find a note"});
+ assert.equal(planned.ok,true);
+ assert.equal(planned.plan.nodes[0].agentKey,"knowledge-agent");
+ const executed=await master.run(
+  {intent:"research-topic",text:"Find a note"},
+  {principal:{id:"integration-test"},input:{query:"OpenMind"},planApproval:"approved"}
+ );
+ assert.equal(executed.ok,true);
+ assert.equal(executed.status,"completed");
+ assert.equal(dispatched.length,1);
+ assert.equal(dispatched[0].coreContext.core,core);
+ assert.equal(modelCalls.length,3);
+});

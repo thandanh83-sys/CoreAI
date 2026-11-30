@@ -132,8 +132,10 @@ export async function createOpenMindMaster(options = {}) {
     planCreator:providedPlanCreator = null,
     modelProviderRouter:providedRouter = null,
     providers = null,
+    openAICompatible = null,
     generate = null,
     model = null,
+    conversationOptions = {},
     planOperation = "generate-plan",
     planRequiredCapabilities = ["text-generation"],
     maxPlanSteps = 16,
@@ -144,25 +146,44 @@ export async function createOpenMindMaster(options = {}) {
     throw new TypeError("core must implement run contexts and shared services");
   }
 
-  const [{OpenMindMaster},{GenerativePlanCreator},{ModelProviderRouter,GenerativeAI}] = await Promise.all([
+  const [{OpenMindMaster},{GenerativePlanCreator},{ModelProviderRouter,GenerativeAI,GenerativeConversation,createOpenAICompatibleProvider}] = await Promise.all([
     import("./agent_pipeline_orchestrator/index.js"),
     import("./task_playbook_planner/index.js"),
     import("../data_and_model_adapters/model_provider_router/index.js")
   ]);
 
-  let router = providedRouter || core.getService("modelProviderRouter");
-  if (providers !== null) {
-    if (!Array.isArray(providers)) throw new TypeError("providers must be an array");
-    router = new ModelProviderRouter({providers});
+  if (providers !== null && !Array.isArray(providers)) throw new TypeError("providers must be an array");
+  if (openAICompatible !== null && (!openAICompatible || typeof openAICompatible !== "object" || Array.isArray(openAICompatible))) {
+    throw new TypeError("openAICompatible must be a provider configuration object");
   }
+  if (!conversationOptions || typeof conversationOptions !== "object" || Array.isArray(conversationOptions)) {
+    throw new TypeError("conversationOptions must be an object");
+  }
+  const configuredProviders = [...(providers || [])];
+  if (openAICompatible) configuredProviders.push(createOpenAICompatibleProvider({
+    ...openAICompatible,
+    model:openAICompatible.model || model
+  }));
+
+  let router = providedRouter || core.getService("modelProviderRouter");
+  if (!router && configuredProviders.length) router = new ModelProviderRouter({providers:configuredProviders});
+  else if (router && configuredProviders.length) {
+    if (typeof router.register !== "function") throw new TypeError("modelProviderRouter must implement register() to add providers");
+    configuredProviders.forEach(provider => router.register(provider));
+  }
+  const selectedModel = model || openAICompatible?.model || null;
   if (router) {
     if (typeof router.invoke !== "function") throw new TypeError("modelProviderRouter must implement invoke()");
     core.registerService("modelProviderRouter",router,{
       replace:core.getService("modelProviderRouter") !== null
     });
-    const generativeAI = new GenerativeAI({router,model});
+    const generativeAI = new GenerativeAI({router,model:selectedModel});
     core.registerService("generativeAI",generativeAI,{
       replace:core.getService("generativeAI") !== null
+    });
+    const conversation = new GenerativeConversation({generativeAI,...conversationOptions});
+    core.registerService("generativeConversation",conversation,{
+      replace:core.getService("generativeConversation") !== null
     });
   }
 
@@ -172,7 +193,7 @@ export async function createOpenMindMaster(options = {}) {
     operation:planOperation,
     requiredCapabilities:planRequiredCapabilities,
     maxSteps:maxPlanSteps,
-    model
+    model:selectedModel
   });
   return new OpenMindMaster({...masterOptions,registry,core,planCreator});
 }
