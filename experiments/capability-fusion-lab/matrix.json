@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "id": "openmind-capability-collision-matrix",
+  "status": "EXPERIMENT_PLAN_ONLY",
+  "execution_policy": "No experiment executes tools, network calls, model inference, file writes or external actions. The analyzer only checks composition references and readiness.",
+  "experiments": [
+    {
+      "id": "input-intent-conversation",
+      "name": "Input + intent + conversation",
+      "kind": "intra_and_cross_layer",
+      "components": [
+        "text-preprocessor",
+        "intent-classifier",
+        "contemplative-question-engine",
+        "conversation-context-memory"
+      ],
+      "hypothesis": "Normalized text and intent signals improve contextual dialogue routing.",
+      "failure_cases": [
+        "Vietnamese diacritics and abbreviation normalization collisions",
+        "ambiguous multi-intent request",
+        "expired context incorrectly reused"
+      ],
+      "acceptance": [
+        "Intent routing remains deterministic",
+        "Context expires according to policy",
+        "No unsupported intent is invented"
+      ]
+    },
+    {
+      "id": "agent-host-workflow",
+      "name": "Agent + Host + workflow",
+      "kind": "cross_layer",
+      "components": [
+        "agent-pipeline-orchestrator",
+        "host-agent",
+        "task-playbook-planner",
+        "workflow-graph-engine"
+      ],
+      "hypothesis": "Intent dispatch can feed reviewed playbooks and bounded DAG execution without duplicating orchestration responsibilities.",
+      "failure_cases": [
+        "unknown agent intent",
+        "cyclic dependency",
+        "partial stage failure",
+        "timeout and cancellation"
+      ],
+      "acceptance": [
+        "Planner only selects approved playbooks",
+        "DAG validates before execution",
+        "Failures are normalized and traceable"
+      ]
+    },
+    {
+      "id": "governance-triple-gate",
+      "name": "Scope + safety + audit",
+      "kind": "cross_layer",
+      "components": [
+        "scope-router",
+        "safety-invariant-checker",
+        "audit-logger",
+        "host-agent"
+      ],
+      "hypothesis": "Authorization, invariant checks and audit preflight compose into a default-deny execution boundary.",
+      "failure_cases": [
+        "missing scope rule",
+        "explicit deny conflicts with allow",
+        "audit append failure",
+        "untrusted approval flag"
+      ],
+      "acceptance": [
+        "Unknown capability is denied",
+        "Approval is verified by trusted host callback",
+        "Audit failure blocks execution"
+      ]
+    },
+    {
+      "id": "unified-memory-stack",
+      "name": "Conversation + task + unified memory",
+      "kind": "cross_layer",
+      "components": [
+        "conversation-context-memory",
+        "bounded-task-memory",
+        "unified-memory",
+        "experience-archive",
+        "versioned-state-store"
+      ],
+      "hypothesis": "Distinct memory lifetimes can be composed through provenance and version contracts without merging their storage semantics.",
+      "failure_cases": [
+        "stale context leak",
+        "cross-scope retrieval",
+        "version conflict",
+        "retention overflow"
+      ],
+      "acceptance": [
+        "Memory scope and retention remain explicit",
+        "Version conflicts do not overwrite newer state",
+        "Provenance survives export"
+      ]
+    },
+    {
+      "id": "local-knowledge-stack",
+      "name": "Local retrieval + graph + registry",
+      "kind": "cross_layer",
+      "components": [
+        "local-knowledge-agent",
+        "local-text-search",
+        "knowledge-graph",
+        "json-content-registry",
+        "cached-json-data-hub"
+      ],
+      "hypothesis": "A specialist retrieval agent can combine lexical lookup, entity relations and stable-ID data access.",
+      "failure_cases": [
+        "duplicate entity identifiers",
+        "stale cache",
+        "graph edge to missing entity",
+        "empty lexical result"
+      ],
+      "acceptance": [
+        "Every result traces to caller-supplied records",
+        "No ungrounded facts are generated",
+        "Cache invalidation is deterministic"
+      ]
+    },
+    {
+      "id": "document-evidence-pipeline",
+      "name": "Document extraction + source grounding",
+      "kind": "cross_layer",
+      "components": [
+        "document-chunker",
+        "entity-extractor",
+        "source-span-aligner",
+        "extraction-pass-merger",
+        "dataset-integrity-validator"
+      ],
+      "hypothesis": "Chunk offsets, entity extraction and source-span alignment can produce verifiable document evidence.",
+      "failure_cases": [
+        "Unicode offset mismatch",
+        "overlapping extraction spans",
+        "missing source document",
+        "orphan record"
+      ],
+      "acceptance": [
+        "Offsets map to original source text",
+        "Ungrounded spans are flagged",
+        "Merge preserves source order"
+      ]
+    },
+    {
+      "id": "prompt-quality-contracts",
+      "name": "Prompt linter + contract + validators",
+      "kind": "cross_layer",
+      "components": [
+        "agent-contract-builder",
+        "prompt-linter-core",
+        "prompt-linter-agent",
+        "evidence-tone-validator",
+        "few-shot-alignment-validator"
+      ],
+      "hypothesis": "Prompt contracts and deterministic validators can reject malformed or unsupported agent outputs before use.",
+      "failure_cases": [
+        "schema-valid but semantically unsupported output",
+        "few-shot label mismatch",
+        "tone rule conflicts",
+        "untrusted prompt injection"
+      ],
+      "acceptance": [
+        "Invalid output is rejected or flagged",
+        "Untrusted instructions remain data",
+        "Scores include rule provenance"
+      ]
+    },
+    {
+      "id": "workflow-messaging-scheduler",
+      "name": "DAG + events + request/reply + sequence",
+      "kind": "cross_layer",
+      "components": [
+        "workflow-graph-engine",
+        "event-bus",
+        "request-response-bus",
+        "sequence-scheduler"
+      ],
+      "hypothesis": "Distinct messaging and scheduling primitives can coordinate without collapsing into one ambiguous bus.",
+      "failure_cases": [
+        "duplicate event delivery",
+        "request correlation mismatch",
+        "stale sequence callback",
+        "workflow cancellation race"
+      ],
+      "acceptance": [
+        "Event and request/reply semantics remain distinct",
+        "Correlation IDs are preserved",
+        "Cancellation prevents stale continuation"
+      ]
+    },
+    {
+      "id": "deterministic-decision-stack",
+      "name": "Utility + state + objectives + conditions",
+      "kind": "cross_layer",
+      "components": [
+        "utility-engine",
+        "state-assessment-engine",
+        "objective-evaluator",
+        "condition-engine",
+        "needs-driven-utility-agent"
+      ],
+      "hypothesis": "Utility scoring, state bands, objective progress and declarative conditions can provide a reusable deterministic decision substrate.",
+      "failure_cases": [
+        "NaN metric",
+        "threshold boundary off-by-one",
+        "conflicting objectives",
+        "unknown condition operator"
+      ],
+      "acceptance": [
+        "Invalid values are rejected or ignored by contract",
+        "Tie ordering is stable",
+        "No action is executed by the planner"
+      ]
+    },
+    {
+      "id": "evolution-evidence-loop",
+      "name": "Experience + skill proposal + evaluation",
+      "kind": "cross_layer",
+      "components": [
+        "experience-archive",
+        "skill-forge",
+        "evolution-engine",
+        "audit-logger"
+      ],
+      "hypothesis": "Recorded task evidence can inform skill proposals while benchmark gates prevent unverified self-modification.",
+      "failure_cases": [
+        "duplicate evidence counted twice",
+        "candidate overfits one benchmark",
+        "missing provenance",
+        "attempted auto-promotion"
+      ],
+      "acceptance": [
+        "Skill proposals are non-executable until reviewed",
+        "Candidate must beat baseline on agreed metrics",
+        "Human review remains mandatory"
+      ]
+    },
+    {
+      "id": "game-content-quality",
+      "name": "Game specialist + validator + role catalog",
+      "kind": "cross_layer",
+      "components": [
+        "game-content-qa-agent",
+        "game-content-validator",
+        "game-content-role-catalog",
+        "dataset-integrity-validator"
+      ],
+      "hypothesis": "Domain agent routing can reuse deterministic validators and role metadata rather than duplicating business rules.",
+      "failure_cases": [
+        "unknown role ID",
+        "dangling content reference",
+        "schema mismatch",
+        "validator bypass"
+      ],
+      "acceptance": [
+        "Agent delegates to shared validator",
+        "Invalid content includes precise diagnostics",
+        "No source-only gameplay code is loaded"
+      ]
+    },
+    {
+      "id": "vietnamese-knowledge-specialist",
+      "name": "Vietnamese knowledge + literary analysis",
+      "kind": "cross_layer",
+      "components": [
+        "local-knowledge-agent",
+        "vietnamese-poetry-surface-analyzer",
+        "local-text-search",
+        "knowledge-graph",
+        "unified-memory"
+      ],
+      "hypothesis": "Vietnamese retrieval and narrow poetry analysis can cooperate with source-backed memory without claiming general literary understanding.",
+      "failure_cases": [
+        "poem line segmentation ambiguity",
+        "entity alias collision",
+        "memory fact lacks provenance",
+        "retrieval misses alternate spelling"
+      ],
+      "acceptance": [
+        "Analysis scope is explicit",
+        "Retrieved claims carry source IDs",
+        "Uncertain segmentation is marked"
+      ]
+    },
+    {
+      "id": "provider-routing-governance",
+      "name": "Model router + request validation + governance",
+      "kind": "cross_layer",
+      "components": [
+        "model-provider-router",
+        "platform-request-validator",
+        "safety-invariant-checker",
+        "scope-router",
+        "audit-logger"
+      ],
+      "hypothesis": "Provider selection can sit behind validated request envelopes and trusted capability policy.",
+      "failure_cases": [
+        "client-supplied identity spoof",
+        "provider capability mismatch",
+        "secret leakage in logs",
+        "unbounded retry"
+      ],
+      "acceptance": [
+        "Router receives only host-authorized adapter objects",
+        "Secrets never enter logs or catalog",
+        "No provider is assumed configured"
+      ]
+    },
+    {
+      "id": "external-agent-readonly-bridge",
+      "name": "External agent adapter + host governance",
+      "kind": "cross_layer",
+      "components": [
+        "external-agent-adapter",
+        "host-agent",
+        "scope-router",
+        "safety-invariant-checker",
+        "audit-logger",
+        "response-normalizer"
+      ],
+      "hypothesis": "External agent protocols can be wrapped as bounded read-only capabilities under host authorization.",
+      "failure_cases": [
+        "oversized response",
+        "unexpected redirect",
+        "external tool requests write",
+        "invalid response envelope"
+      ],
+      "acceptance": [
+        "Only allowlisted read-only calls pass",
+        "Payload bounds are enforced",
+        "External output is normalized and untrusted"
+      ]
+    },
+    {
+      "id": "machine-learning-ensemble",
+      "name": "Classifiers + clustering + recommender",
+      "kind": "intra_layer",
+      "components": [
+        "naive-bayes-text-classifier",
+        "knn-classifier",
+        "decision-tree-classifier",
+        "kmeans-clustering",
+        "collaborative-filtering-recommender"
+      ],
+      "hypothesis": "Small classical ML methods can be evaluated as complementary feature, clustering and ranking stages.",
+      "failure_cases": [
+        "incompatible feature scales",
+        "empty training data",
+        "class imbalance",
+        "cold-start user/item"
+      ],
+      "acceptance": [
+        "Train/test split is fixed and reproducible",
+        "Metrics are compared to simple baselines",
+        "No model quality is inferred from module presence"
+      ]
+    },
+    {
+      "id": "learning-simulation-loop",
+      "name": "Q-learning + utility + lifecycle + persistence",
+      "kind": "cross_layer",
+      "components": [
+        "q-learning-agent",
+        "utility-engine",
+        "versioned-state-store",
+        "lifecycle-state-machine",
+        "local-agent-runtime"
+      ],
+      "hypothesis": "A bounded simulation can compare utility-based and tabular reinforcement policies using versioned state.",
+      "failure_cases": [
+        "reward leakage",
+        "unbounded episode",
+        "state restore mismatch",
+        "policy oscillation"
+      ],
+      "acceptance": [
+        "Simulation is offline and bounded",
+        "Reward definition is explicit",
+        "State recovery is tested"
+      ]
+    },
+    {
+      "id": "diagnostics-self-check",
+      "name": "Diagnostics + validators + audit",
+      "kind": "cross_layer",
+      "components": [
+        "diagnostic-runner",
+        "dataset-integrity-validator",
+        "safety-invariant-checker",
+        "audit-logger"
+      ],
+      "hypothesis": "A self-check suite can inspect catalog and policy invariants without mutating runtime state.",
+      "failure_cases": [
+        "validator silently skips missing file",
+        "diagnostic timeout",
+        "audit metadata includes raw payload"
+      ],
+      "acceptance": [
+        "Checks are deterministic",
+        "Failure reports include check IDs",
+        "No repository mutation occurs"
+      ]
+    },
+    {
+      "id": "project-task-coordination",
+      "name": "Work dispatch + playbook planning + DAG",
+      "kind": "cross_layer",
+      "components": [
+        "work-item-dispatch-planner",
+        "task-playbook-planner",
+        "workflow-graph-engine",
+        "bounded-task-memory",
+        "response-normalizer"
+      ],
+      "hypothesis": "Task selection, approved playbook planning and DAG scheduling can form a coherent project coordinator foundation.",
+      "failure_cases": [
+        "duplicate task claim",
+        "blocked dependency selected",
+        "partial DAG completion misreported",
+        "task memory leaks across scopes"
+      ],
+      "acceptance": [
+        "Only dispatchable tasks are selected",
+        "Blockers remain enforced",
+        "Partial completion is explicit"
+      ]
+    },
+    {
+      "id": "proxy-platform-control-plane",
+      "name": "Platform + proxy policy control plane",
+      "kind": "cross_layer",
+      "components": [
+        "network-policy-agent",
+        "platform-request-validator",
+        "model-provider-router",
+        "safety-invariant-checker",
+        "scope-router",
+        "audit-logger"
+      ],
+      "hypothesis": "OpenMind-native policy components can form a control plane for future authorized API gateways and provider adapters.",
+      "future_adapters": [
+        "authenticated-api-gateway",
+        "allowlisted-egress-adapter",
+        "secret-manager-adapter",
+        "rate-limit-adapter",
+        "observability-adapter"
+      ],
+      "failure_cases": [
+        "unknown destination",
+        "private-address redirect",
+        "missing trusted principal",
+        "proxy retry after policy denial"
+      ],
+      "acceptance": [
+        "No identity rotation or access-control bypass",
+        "Allowlist and trusted identity are mandatory",
+        "No proxy service is claimed as implemented"
+      ],
+      "status_note": "Control-plane composition only; no live proxy transport exists."
+    },
+    {
+      "id": "multiplatform-request-bridge",
+      "name": "Web + iOS + Android request contract",
+      "kind": "cross_layer",
+      "components": [
+        "platform-request-validator",
+        "model-provider-router",
+        "external-agent-adapter",
+        "scope-router",
+        "response-normalizer"
+      ],
+      "future_adapters": [
+        "web-client-adapter",
+        "ios-client-adapter",
+        "android-client-adapter",
+        "api-gateway"
+      ],
+      "failure_cases": [
+        "client version mismatch",
+        "untrusted actor field",
+        "duplicate idempotency key",
+        "response schema drift"
+      ],
+      "acceptance": [
+        "All clients share one versioned envelope",
+        "Identity is host-bound",
+        "Clients contain no provider secrets"
+      ],
+      "status_note": "Adapter contracts only; native clients and gateway are not active in this repository."
+    },
+    {
+      "id": "speech-agent-pipeline",
+      "name": "Speech input + task bot + speech output",
+      "kind": "source_research_to_native",
+      "components": [
+        "intent-classifier",
+        "conversation-context-memory",
+        "response-normalizer"
+      ],
+      "source_modules": [
+        "fun-asr",
+        "omnilingual-asr",
+        "moonshine",
+        "fun-audio-chat",
+        "chatterbox",
+        "voxcpm"
+      ],
+      "failure_cases": [
+        "low-confidence transcription",
+        "language mismatch",
+        "speaker consent missing",
+        "audio payload too large"
+      ],
+      "acceptance": [
+        "ASR/TTS adapters remain optional",
+        "No voice cloning without authorization",
+        "Text path works when audio backend is absent"
+      ],
+      "status_note": "Speech models are source references only; no speech runtime is activated."
+    },
+    {
+      "id": "vision-document-agent",
+      "name": "Vision + document grounding",
+      "kind": "source_research_to_native",
+      "components": [
+        "document-chunker",
+        "entity-extractor",
+        "source-span-aligner",
+        "extraction-pass-merger"
+      ],
+      "source_modules": [
+        "minicpm-o",
+        "qwen3-omni",
+        "llava-onevision-2",
+        "interactiveomni"
+      ],
+      "failure_cases": [
+        "OCR hallucination",
+        "page coordinate mismatch",
+        "video frame timestamp drift",
+        "image upload privacy leak"
+      ],
+      "acceptance": [
+        "Every extracted claim links to source page/region",
+        "Uncertain OCR is flagged",
+        "Media is not sent externally without approval"
+      ],
+      "status_note": "Vision source modules are not active runtime providers."
+    },
+    {
+      "id": "multimodal-disabled-adapter",
+      "name": "Disabled Transformers.js adapter readiness",
+      "kind": "blocked_until_enabled",
+      "components": [
+        "transformers-js-pipeline-adapter",
+        "model-provider-router"
+      ],
+      "failure_cases": [
+        "adapter remains disabled",
+        "model not available",
+        "memory budget exceeded",
+        "unsupported task modality"
+      ],
+      "acceptance": [
+        "Disabled adapters are never selected",
+        "Enablement requires runtime tests and resource checks"
+      ],
+      "status_note": "Expected to be blocked because the Transformers.js adapter is currently disabled."
+    },
+    {
+      "id": "automation-approval-boundary",
+      "name": "Automation + approval + audit",
+      "kind": "cross_layer",
+      "components": [
+        "host-agent",
+        "scope-router",
+        "safety-invariant-checker",
+        "audit-logger",
+        "sequence-scheduler"
+      ],
+      "future_adapters": [
+        "scheduler-service",
+        "notification-adapter",
+        "approval-service"
+      ],
+      "failure_cases": [
+        "approval replay",
+        "expired authorization",
+        "duplicate schedule event",
+        "action after cancellation"
+      ],
+      "acceptance": [
+        "Side effects require explicit trusted approval",
+        "Idempotency prevents duplicate action",
+        "Cancellation stops pending actions"
+      ],
+      "status_note": "Local scheduling primitives only; no background service is asserted."
+    }
+  ]
+}
