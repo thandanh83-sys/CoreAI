@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -883,8 +884,13 @@ export class OpenMindGenerativeRuntime {
     try {
       let result;
       if (taskIntent === "generative.reply") {
+        const requestedSessionId = envelope.session?.sessionId || requestId;
+        const isolatedSessionId = "om-" + createHash("sha256")
+          .update([authenticated.tenantId || "", authenticated.id, requestedSessionId].join("\\0"))
+          .digest("hex")
+          .slice(0, 48);
         result = await this.reply({
-          sessionId: envelope.session?.sessionId || requestId,
+          sessionId: isolatedSessionId,
           message,
           signal,
           outputLanguage: envelope.output?.locale || "auto"
