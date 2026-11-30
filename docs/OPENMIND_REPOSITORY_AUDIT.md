@@ -1,6 +1,6 @@
 # OpenMind — Repository Audit
 
-> Verified snapshot: 2026-11-30 · Branch: `main` · Commit: `1113d39185fcd4d6553d233ac51e725b93ceb055`
+> Base snapshot: `1113d39185fcd4d6553d233ac51e725b93ceb055` · Post-refactor commit: `9dab1d9614cd3543d3e1c0971a625b143ead1e02` · Branch: `main`
 > This document replaces the historical 2026-11-29 audit baseline. Counts below refer to the parent repository tree, not the contents of submodules.
 
 ## 1. Verified repository state
@@ -19,7 +19,7 @@
 | Platform / proxy reference entries | 200 / 200 |
 | Duplicate audit | `AUDITED_NO_EXACT_DUPLICATES` |
 
-The immediately preceding native-module refactor passed the configured checks in [OpenMind checks #179](https://github.com/thandanh83-sys/OpenMind/actions/runs/46398949628). This validates the repository's configured checks; it does not establish that every declared component is deployed or production-ready.
+The provider-router and candidate-generator refactors passed all seven configured jobs in [OpenMind checks #182](https://github.com/thandanh83-sys/OpenMind/actions/runs/46399801525). This validates the repository's configured checks; it does not establish that every declared component is deployed or production-ready.
 
 ## 2. Repository boundaries
 
