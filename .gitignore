@@ -1,3 +1,8 @@
+# Local Python environments
+.venv/
+venv/
+ENV/
+
 # Local training outputs and private datasets
 /artifacts/
 *.pt
