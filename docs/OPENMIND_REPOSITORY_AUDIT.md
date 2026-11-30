@@ -1,137 +1,95 @@
-# OpenMind Repository Audit
+# OpenMind — Repository Audit
 
-> Audit snapshot: **2026-11-29** · Branch: `main` · Baseline commit: `48399e93e0576bc698aeac4e880de2e3f7aa541f`
+> Verified snapshot: 2026-11-30 · Branch: `main` · Commit: `1da57401ee56efacad21cdcb8b558256a6b1d718`
+> This document replaces the historical 2026-11-29 audit baseline. Counts below refer to the parent repository tree, not the contents of submodules.
 
 ## 1. Verified repository state
 
 | Area | Verified state |
 |---|---:|
-| Recursive Git tree | 547 tracked files; 225 directories; response not truncated |
-| `library/` | 203 tracked files |
-| `sources/` | 300 tracked files |
-| Enabled component manifests | 47 / 47 |
-| Active agent manifests | 5 |
-| Component types | 20 modules · 21 systems · 5 agents · 1 adapter |
-| `CATALOG/modules.json` | 55 historical/research records, not active runtime components |
-| Functional source groups | 11 |
-| OpenAI upstream tree inventories | 8,544 unique tracked blobs indexed across 6 repositories |
-| Selected OpenAI source snapshot files | 36; not full upstream mirrors |
+| Recursive Git tree entries | 1,164 |
+| Tracked file blobs | 802 |
+| Pinned submodule gitlinks | 64 |
+| Files plus submodule pointers | 866 |
+| Tree response truncated | No |
+| Component manifests | 65 |
+| Enabled / disabled components | 64 / 1 |
+| Registered agent manifests | 5 |
+| Declarative bot blueprints | 9 |
+| Platform / proxy reference entries | 200 / 200 |
+| Duplicate audit | `AUDITED_NO_EXACT_DUPLICATES` |
 
-The active inventory is read from `CATALOG/discovered-components.json` and `CATALOG/discovered-agents.json`. The module ledger is a historical/research catalogue and must not be used as a count of live runtime components.
+The latest workflow run for this exact commit is [OpenMind checks #177](https://github.com/thandanh83-sys/OpenMind/actions/runs/46385194635), completed successfully. This validates the repository's configured checks; it does not establish that every declared component is deployed or production-ready.
 
-### CI baseline
+## 2. Repository boundaries
 
-- Current baseline commit `48399e93e0576bc698aeac4e880de2e3f7aa541f`: GitHub Actions run [46227503323](https://github.com/thandanh83-sys/OpenMind/actions/runs/46227503323) completed with **success**.
-- The preceding source/hygiene validation run [46227467925](https://github.com/thandanh83-sys/OpenMind/actions/runs/46227467925) also completed with **success**.
-- Earlier failed runs were followed by corrective commits and successful runs; a failed CI attempt is not evidence that a commit failed to reach `main`.
+The existing top-level layout is already responsibility-oriented and should be preserved:
 
-## 2. Repository structure and readability
+- `library/`: native OpenMind components, runtime code, adapters and tests.
+- `sources/`: upstream source snapshots, research indexes and imported reference material. Keep these separate from native runtime code.
+- `CATALOG/`: generated inventories, architecture records, registries and duplicate-review metadata.
+- `docs/`: architecture, operations, audits, source reviews, roadmaps and development history.
+- `schemas/` and `configs/`: machine-readable contracts and configuration profiles.
+- `experiments/`: isolated experiments and composition tests.
+- `agents/`, `prompts/`, `playbooks/`, `knowledge/`: declarative agents and curated task/knowledge resources.
+- `assets/`, `css/`, `js/`, `pages/`, `index.html`: presentation resources. These were not changed by this audit.
 
-The main directories already have clear responsibilities:
+Do not flatten these directories or move files based only on extension or repeated basename. For example, the 64 `index.js` files and 65 `component.json` files belong to distinct component directories; they are not duplicates.
 
-- `library/`: active, manifest-driven components.
-- `sources/`: archived upstream snapshots, never scanned or executed by the component registry.
-- `CATALOG/`: generated component/agent inventories, provenance and overlap decisions.
-- `docs/`: architecture, source reviews, import status and AI development history.
-- `schemas/`, `configs/`, `prompts/`, `playbooks/`, `knowledge/`, `experiments/`: contracts and curated platform material.
+## 3. Large-file review
 
-The root README is already a concise navigation page and reports the verified 47/5 inventory. This audit adds a direct link to this document rather than duplicating the README's architecture summary.
+The largest files outside `sources/` and generated `CATALOG/` data were reviewed by path, size and responsibility:
 
-### Source naming
+| File | Approx. size | Assessment |
+|---|---:|---|
+| `experiments/capability-fusion-lab/matrix.json` | 56 KB | Structured experiment data; keep machine-readable |
+| `schemas/ai-metadata.schema.json` | 37 KB | One schema contract; split only if schema composition is introduced |
+| `library/data_and_model_adapters/model_provider_router/index.js` | 28 KB / 608 lines | Largest native JS module; contains router, provider adapter, generative service, conversation, runtime factory and CLI boundaries. Candidate for a staged module split with regression tests |
+| `experiments/capability-fusion-lab/candidate-generator.mjs` | 26 KB / 554 lines | Experiment-only generator; candidate for separating collision definitions from generation logic |
+| `agents/bots/registry.json` | 25 KB | Declarative registry; do not split without changing its loader contract |
+| `docs/AI_DEVELOPMENT_LOG.md` | 23 KB | Chronological log; keep as one timeline |
+| `docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md` | 21 KB | Planning document; split by lifecycle only if navigation becomes difficult |
 
-All 11 source directories already use kebab-case capability names rather than upstream repository names:
+Large JSON research indexes and upstream source files under `sources/` are reference snapshots, not native runtime modules. They should not be mechanically split or merged as part of native-code cleanup.
 
-| Local capability directory | Upstream project | Intended use |
-|---|---|---|
-| `vietnamese-knowledge-and-retrieval/` | `thandanh83-sys/van_hien` | Vietnamese NLP, local knowledge retrieval, conversation context |
-| `prompt-quality-evaluation/` | `thandanh83-sys/Prompt` | Prompt classification, rubric/rule evaluation and report validation |
-| `game-content-validation/` | `thandanh83-sys/Plants-vs.-Zombies` | Game data contracts and deterministic content QA |
-| `simulation-agent-behavior/` | `thandanh83-sys/Dungeon` | Needs, state transitions and simulation behavior |
-| `document-extraction-grounding/` | `google/langextract` | Document extraction, source spans and grounding |
-| `continuous-work-orchestration/` | `openai/symphony` | Work-item orchestration and workspace lifecycle patterns |
-| `agent-runtime-framework/` | `openai/openai-agents-python` | Agent runner, tools, handoffs, guardrails, sessions and tracing |
-| `model-api-client-contracts/` | `openai/openai-python` | Typed API client, Responses and speech request contracts |
-| `ai-workflow-reference-library/` | `openai/openai-cookbook` | Evaluation, security, tracing, RAG and voice examples |
-| `open-weight-model-runtime/` | `openai/gpt-oss` + Open Models | Open-weight inference and Harmony/tool-serving references |
-| `speech-generation-interface/` | `openai/openai-fm` | Text-to-speech UI, voice catalogue and API example |
+## 4. Refactors already present on main
 
-The upstream identity, source URL, pinned commit and license status belong in `CATALOG/repositories.json`, not in the local directory name. The existing naming scheme is appropriate; no unnecessary rename was made.
+The current branch already includes recent structural work:
 
-### Stale path repaired
+- OM-0 is separated into `om0_model.py`, `om0_training.py`, and `om0_server.py`; `openmind_lm.py` remains the CLI and compatibility entrypoint.
+- Prompt Linter rubric constants are separated into `criteria_catalog.py`; `rules_v38.py` retains classification and validation behavior.
+- The file architecture map is stored as a manifest plus six JSON shards.
+- The repository inventory and architecture map cover the same 802 tracked file paths.
+- The 64 submodule pointers remain distinct and pinned.
 
-A code search found one remaining stale path: `library/prompt_engineering/prompt_linter/README.md` pointed to `sources/Prompt/`. The actual snapshot is `sources/prompt-quality-evaluation/`. This reference is corrected in this audit commit.
+Do not repeat these splits or merge components that have different lifecycle, transport, storage, orchestration or validation responsibilities.
 
-No live source folder or tracked reference was found for `sources/van_hien/`, `sources/Dungeon/`, `sources/Plants-vs.-Zombies/` or `sources/google-langextract/`. Historical mentions of `sources/vendor/google-langextract/` in the AI log describe the earlier move and are retained as historical records, not live paths.
+## 5. Duplicate review
 
-## 3. Consolidation and shared responsibilities
+`CATALOG/duplicates.json` is the authoritative component-level audit. Its current status is `AUDITED_NO_EXACT_DUPLICATES`. Similar filenames, repeated component entrypoint names, or adjacent responsibilities are not proof of duplicated implementation.
 
-The active modules do not have a proven exact duplicate based on their contracts and inspected entrypoints. The right cleanup is to keep single-purpose primitives and make facades call them, not to collapse all similarly named systems into one oversized agent.
+In particular, keep separate:
+- Agent pipeline orchestration, dependency-aware workflow execution and ordered sequence scheduling.
+- Publish/subscribe event messaging and correlated request/response messaging.
+- Prompt Linter core logic and its agent-facing facade.
+- Knowledge indexing, lexical retrieval, graph traversal and agent orchestration.
+- Memory components with different retention and storage scopes.
 
-| Capability group | Keep separate because | Composition rule |
-|---|---|---|
-| Intent dispatch, work-item dispatch, playbook planning, DAG execution, sequence scheduling | They decide different things: which agent, which queued work item, which reviewed plan, how to execute a dependency graph, or how to run a simple ordered sequence | Connect using explicit work-item/plan contracts |
-| Event bus and request-response bus | Pub/sub notification differs from correlated request/reply | Reuse message-envelope conventions only if a shared transport contract is introduced |
-| Prompt Linter core and Prompt Linter agent | Deterministic rules/scoring vs registry-facing facade | Keep rule logic in the core; keep agent wrapper thin |
-| Game content validator and Game Content QA agent | Validation primitives vs intent-facing agent wrapper | Agent delegates to validator; do not duplicate rules |
-| Local text search, knowledge graph, JSON registry/cache and Local Knowledge Agent | Lexical ranking, graph traversal, structured indexing/cache and orchestration have different data contracts | Agent composes search and graph; storage stays independent |
-| Conversation, task, spatial and versioned memory | Different retention, persistence and domain scope | Keep explicit memory interfaces; do not create an opaque universal store |
-| Utility Engine, State Assessment Engine and Needs-Driven Utility Agent | Action/metric calculations vs state scoring vs agent facade | Agent composes the two independently tested primitives |
-| Condition Engine, Dialogue Rule Engine and Objective Evaluator | Shared predicate evaluation vs dialogue selection vs objective progress | Consumers reuse Condition Engine; objective evaluation remains separate |
+Merge only after comparing actual exported APIs, behavior, dependencies and tests, then updating all manifests and catalog records.
 
-The state/utility group has been added to `CATALOG/duplicates.json` with the responsibilities checked against the current entrypoints. No active component was deleted or merged solely because its name overlaps another component.
+## 6. Recommended next refactoring sequence
 
-## 4. OpenAI source review and reuse decisions
+1. Split `model_provider_router/index.js` along its existing class/function boundaries, preserving `index.js` as the public entrypoint and CLI compatibility layer.
+2. Split `candidate-generator.mjs` only if its collision taxonomy and generation algorithm can be separated without changing output.
+3. Add import-compatibility and regression tests before moving either implementation.
+4. Regenerate `CATALOG/repository-file-inventory.json`, the architecture-map manifest and affected shards after every structural change.
+5. Run the full `OpenMind checks` workflow and inspect the resulting run before treating the refactor as complete.
 
-The complete upstream tree indexes are stored in `sources/research-source-indexes/`. They record upstream paths, blob SHAs and sizes. They are not a copy of all upstream source contents and do not mean that every upstream line has undergone a manual correctness/security audit. The local OpenAI snapshots contain 36 selected files.
+## 7. Safety rules for repository maintenance
 
-| Upstream | Local source group | Useful patterns for OpenMind | Decision |
-|---|---|---|---|
-| Symphony | `continuous-work-orchestration/` | Eligibility, blockers, claims, retries, bounded concurrency and reconciliation | The deterministic `WorkItemDispatchPlanner` already adapts the policy layer. Keep tracker integrations, Codex App Server, workspace creation and long-running Elixir orchestration reference-only until isolated runtime and authorization contracts exist |
-| Agents SDK (Python) | `agent-runtime-framework/` | Agent/tool contracts, handoffs, input/output guardrails, runner lifecycle, sessions and tracing | Use as design reference. Do not import the Python SDK into the current JavaScript library or create another agent registry |
-| OpenAI Python SDK | `model-api-client-contracts/` | Typed request/response boundaries, HTTP error normalization, pagination/streaming, timeout/retry conventions and audio resource boundary | Keep provider-specific SDK/transport outside provider-independent core. Add a separately tested optional adapter only after the provider contract and secret boundary are implemented |
-| OpenAI Cookbook | `ai-workflow-reference-library/` | Evaluation, security review, trace persistence, RAG and voice-agent examples | Cherry-pick individual patterns only after dependency/security review; do not bulk-copy notebooks, media or example applications |
-| gpt-oss / Open Models | `open-weight-model-runtime/` | Optional local inference backend, Harmony messages, tool-call shape and compatible serving interface | Keep as an optional backend behind the model-provider interface. Do not store model weights or mark inference active without a tested deployment/runtime |
-| OpenAI.fm | `speech-generation-interface/` | TTS request lifecycle, voice catalogue, browser playback and speech UI | Keep as a separate speech UI/API reference; do not merge a Next.js demo into the provider-neutral component library |
-
-### Licensing and redistribution
-
-- The reviewed OpenAI source records identify Symphony and gpt-oss as Apache-2.0, Agents SDK and Cookbook as MIT, OpenAI Python SDK as Apache-2.0, and OpenAI.fm as MIT. The Python SDK license label was previously corrected; it must not be relabelled MIT.
-- The legacy project sources `van_hien`, `Prompt`, `Plants-vs.-Zombies` and `Dungeon` have license metadata that is missing or not verified in the inspected snapshot. Keep their license status explicitly unverified and do not redistribute additional upstream code until permissions are confirmed.
-- Preserve upstream LICENSE/NOTICE files and pinned commits. Keep model weights, secrets, provider credentials and unnecessary binary datasets out of the repository.
-
-## 5. Current runtime boundaries
-
-- `ModelProviderRouter` selects an adapter supplied by the host; it does not itself call OpenAI, read API keys, make HTTP requests, retry, or perform failover.
-- `WorkflowGraphEngine` executes a supplied DAG; `TaskPlaybookPlanner` chooses and validates a curated plan; `WorkItemDispatchPlanner` selects eligible queued work; `AgentPipelineOrchestrator` dispatches registered agents. These are not interchangeable.
-- Local text search uses deterministic lexical/TF-IDF ranking, not vector embeddings. The local knowledge agent is a retrieval facade, not a model-inference agent.
-- The source archive remains reference-only. Only reviewed OpenMind-native implementations with manifests, contracts and tests belong in the active registry.
-
-## 6. Git, uncommitted files and audit limits
-
-The remote `main` branch exposes committed Git objects and Actions runs only. It cannot reveal files that exist only in a developer's local working tree, local staging area, or files never pushed. Therefore:
-
-- The remote baseline and latest commit are verified; a clean local `git status` is **not** asserted.
-- Historical CI failures that were corrected are documented; no failed commit or unmerged patch was found from the remote state examined.
-- The source indexes establish complete upstream tree/path inventories for the pinned revisions, but they do not prove line-by-line review of all 8,544 upstream blobs.
-- The 547-file repository audit checked the recursive tree, manifest/catalog inventory, source paths and selected overlapping implementations. It is not represented as a full manual code review of every line in every file.
-- Runtime tests were not executed on a local checkout in this session. The cited GitHub Actions baseline is the verified test evidence.
-
-## 7. Changes made in this audit
-
-1. Fixed the stale Prompt Linter source path.
-2. Added this repository audit and linked it from the root README.
-3. Added the state-scoring/utility/agent-facade boundary to the duplicate audit.
-4. Appended a timestamped, evidence-based entry to `docs/AI_DEVELOPMENT_LOG.md`.
-
-No source code from upstream was copied wholesale, no license status was guessed, and no active runtime component was deleted without evidence.
-
-
-## 8. Implementation-level helper consolidation
-
-After the baseline audit, an exact duplicate pair was confirmed in `UtilityEngine` and `StateAssessmentEngine`: both contained the same non-null/non-array object predicate and finite-number predicate.
-
-- Extracted those predicates to `library/shared/runtime_types.js`.
-- Both reasoning engines now import the shared functions; `StateAssessmentEngine` keeps the same public API and validation outcomes.
-- Added `library/shared/runtime_types.test.js` for null/array/primitive handling, null-prototype objects, finite numbers, NaN and infinities.
-- The helper folder has no component manifest. It is an internal implementation detail, so active manifest and agent counts remain unchanged.
-- Other copies of `isRecord` in components have not been mass-rewritten: their consumers span unrelated domains, and a broader migration should be performed only with subsystem-specific test coverage.
+- Inspect the current `main` tree before every refactor; never rely on an old inventory as the live tree.
+- Preserve public exports, manifest entrypoints, import paths, schema IDs and submodule gitlinks unless a migration updates every dependent reference.
+- Keep generated catalogs synchronized with the exact source tree they describe.
+- Do not delete source archives, research data, tests or disabled manifests merely because they are not active runtime components.
+- Do not modify HTML, CSS or presentation structure during internal library refactors unless explicitly requested.
+- Prefer small, testable commits over broad file moves.
