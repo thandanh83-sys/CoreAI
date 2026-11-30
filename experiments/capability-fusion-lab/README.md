@@ -12,7 +12,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 
 - `analyze.mjs` kiểm tra tính hợp lệ và điều kiện tham chiếu của ma trận giả thuyết.
 - `candidate-generator.mjs` sinh va chạm cùng loại, cùng miền, khác miền; bot–bot; bot–component; bot–agent; bot–nhóm platform; bot–nhóm proxy; và platform–proxy ở cấp nhóm.
-- Bộ test kiểm tra thuật toán sinh giả thuyết, audit tham chiếu và các tổ hợp tích hợp cục bộ có fixture xác định. `native-ensemble.mjs` ghép KNN và Decision Tree bằng probability averaging; đây là AI×AI giữa hai thuật toán ML cổ điển, không phải hai LLM.
+- Bộ test kiểm tra thuật toán sinh giả thuyết, audit tham chiếu và các tổ hợp tích hợp cục bộ có fixture xác định. `native-ensemble.mjs` giữ đường dẫn tương thích và chuyển tiếp đến component chính thức `probability-averaging-ensemble` trong `library/`; implementation và test chuẩn nằm tại component này.
 - Không lệnh nào trong phòng thí nghiệm này kích hoạt model, bot, mạng, proxy, thiết bị hoặc external write.
 
 ## Tình trạng đầu vào
@@ -36,7 +36,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 6. Bot + platform/proxy group: xác định adapter còn thiếu mà không kích hoạt mạng hoặc dịch vụ.
 7. Platform group + proxy group: phân tích nhu cầu hạ tầng và điểm kiểm soát cần thiết trước khi viết adapter.
 8. Platform + platform và proxy + proxy: so sánh những mục cùng nhóm trước khi xem xét khả năng liên thông khác nhóm.
-9. AI + AI: `ProbabilityAveragingEnsemble` ghép `KNearestNeighborsClassifier` và `DecisionTreeClassifier`; kiểm tra xác suất hợp lệ, nhãn nhất quán, giới hạn tối đa 8 estimator và fail-closed khi một estimator trả kết quả sai.
+9. AI + AI: component chính thức `ProbabilityAveragingEnsemble` ghép `KNearestNeighborsClassifier` và `DecisionTreeClassifier`; kiểm tra xác suất đủ nhãn, hợp lệ, trọng số hữu hạn, giới hạn estimator và fail-closed khi một estimator trả kết quả sai.
 
 ## Ý nghĩa trạng thái
 
@@ -47,7 +47,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 - `REQUIRES_CONTRACT_AND_INTEGRATION_TEST`: cặp component mới được sinh; phải bổ sung hợp đồng và kiểm thử tích hợp.
 - `BLUEPRINT_PAIR_REQUIRES_BOT_CONTRACT_AND_INTEGRATION_TEST`: cặp bot mới ở mức blueprint; chưa có runtime thực thi.
 
-Candidate/hypothesis và reference relation đều có `executed: false` và `promotion_status: NOT_EVALUATED`. Bộ sinh không biến cặp component thành một hệ thống chạy được. Cặp AI×AI trong `native-ensemble.mjs` có unit test thực tế nhưng vẫn là experimental, chưa được promotion vào `library/`.
+Candidate/hypothesis và reference relation đều có `executed: false` và `promotion_status: NOT_EVALUATED`. Bộ sinh không biến cặp component thành một hệ thống chạy được. Tổ hợp AI×AI KNN + Decision Tree đã được promotion thành component chính thức `probability-averaging-ensemble` sau benchmark holdout synthetic tái lập và test contract. Promotion chứng minh tính sẵn sàng dùng lại và hiệu quả trên fixture đó, không tuyên bố ưu thế tổng quát trên dữ liệu thực.
 
 ## Chu trình chọn lọc
 
@@ -62,7 +62,7 @@ Inventory
   -> Repair, split, merge or reject
   -> Regression tests
   -> Human review
-  -> Promote the proven composition into library/
+  -> Promote only measured, contract-tested compositions into library/
   -> Regenerate catalogs and inventory
   -> Repeat
 ```
