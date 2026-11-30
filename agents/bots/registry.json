@@ -12,7 +12,8 @@
       "WorkflowGraphEngine",
       "ProviderAdapter",
       "UnifiedMemory",
-      "Governance"
+      "Governance",
+      "NativeBotCapabilityAgent"
     ],
     "execution_modes": [
       "local",
@@ -35,7 +36,10 @@
       "live-agent-registry-dispatch",
       "no-synthetic-success-fallback",
       "host-agent-mediated-side-effects",
-      "provider-and-modality-readiness-gates"
+      "provider-and-modality-readiness-gates",
+      "per-bot-native-domain-capabilities",
+      "validated-agent-output-envelope",
+      "offline-simulation-boundary"
     ]
   },
   "shared_policy": {
@@ -159,18 +163,20 @@
           "evidence-tone-validator",
           "unified-memory",
           "response-normalizer",
-          "diagnostic-runner"
+          "diagnostic-runner",
+          "native-bot-capability-agent"
         ],
         "registered_agent_ids": [
           "local-knowledge-agent",
-          "prompt-linter-agent"
+          "prompt-linter-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
-          "No live search connector is configured by this blueprint.",
+          "No live search connector is configured.",
           "No general-purpose model inference provider is guaranteed.",
-          "Retrieval is limited to records supplied through approved local inputs."
+          "Caller-supplied source references are structured but not independently verified."
         ],
-        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "execution_boundary": "Native deterministic capabilities run only when explicitly selected; generative, modality and external-tool operations require configured providers/adapters and policy approval.",
         "runtime_id": "openmind-unified-bot-runtime",
         "handler_id": "research-analyst",
         "execution_modes": [
@@ -251,18 +257,20 @@
           "source-span-aligner",
           "evidence-tone-validator",
           "prompt-linter-core",
-          "response-normalizer"
+          "response-normalizer",
+          "native-bot-capability-agent"
         ],
         "registered_agent_ids": [
           "local-knowledge-agent",
-          "prompt-linter-agent"
+          "prompt-linter-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
-          "No complete set of mathematics, physics and chemistry solvers is registered.",
-          "The poetry analyzer is narrow and does not establish broad literature understanding.",
-          "Model-based tutoring requires a separately configured provider adapter."
+          "The local solver supports bounded arithmetic expressions only, not algebra, geometry or full physics/chemistry problem solving.",
+          "Broad model-based tutoring requires a configured provider adapter.",
+          "The poetry analyzer remains domain-limited."
         ],
-        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "execution_boundary": "Native deterministic capabilities run only when explicitly selected; generative, modality and external-tool operations require configured providers/adapters and policy approval.",
         "runtime_id": "openmind-unified-bot-runtime",
         "handler_id": "study-tutor",
         "execution_modes": [
@@ -352,13 +360,17 @@
           "scope-router",
           "safety-invariant-checker",
           "audit-logger",
-          "response-normalizer"
+          "response-normalizer",
+          "native-bot-capability-agent"
         ],
-        "registered_agent_ids": [],
+        "registered_agent_ids": [
+          "native-bot-capability-agent"
+        ],
         "capability_gaps": [
-          "Repository writes, shell execution and test execution require separately registered sandbox tools and explicit approval."
+          "Code review is static-pattern analysis only; no parser, compiler or test runner is wired.",
+          "Repository read/write sandbox and shell runner require separate adapters and explicit approval."
         ],
-        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "execution_boundary": "Native deterministic capabilities run only when explicitly selected; generative, modality and external-tool operations require configured providers/adapters and policy approval.",
         "runtime_id": "openmind-unified-bot-runtime",
         "handler_id": "software-engineer",
         "execution_modes": [
@@ -441,17 +453,18 @@
           "local-text-search",
           "knowledge-graph",
           "unified-memory",
-          "response-normalizer"
+          "response-normalizer",
+          "native-bot-capability-agent"
         ],
         "registered_agent_ids": [
-          "local-knowledge-agent"
+          "local-knowledge-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
-          "Native PDF and DOCX parsing adapters are not established.",
-          "OCR, image-table extraction and vision inference are not established.",
-          "Page-level citations require format-specific source-location adapters."
+          "Only caller-supplied plain text is analyzed; native PDF/DOCX parsing and OCR are not configured.",
+          "Page-level citations and image-table extraction require format-specific adapters."
         ],
-        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "execution_boundary": "Native deterministic capabilities run only when explicitly selected; generative, modality and external-tool operations require configured providers/adapters and policy approval.",
         "runtime_id": "openmind-unified-bot-runtime",
         "handler_id": "document-analyst",
         "execution_modes": [
@@ -531,18 +544,19 @@
           "local-knowledge-agent",
           "evidence-tone-validator",
           "source-span-aligner",
-          "response-normalizer"
+          "response-normalizer",
+          "native-bot-capability-agent"
         ],
         "registered_agent_ids": [
           "prompt-linter-agent",
-          "local-knowledge-agent"
+          "local-knowledge-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
-          "No text-generation model is configured by this blueprint.",
-          "No native publishing or outbound posting adapter is included.",
-          "Evidence validators check declared rules and spans; they are not universal fact detectors."
+          "The local outline generator creates a structural scaffold, not a complete researched draft.",
+          "Model-based writing and publishing require configured providers and approved adapters."
         ],
-        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "execution_boundary": "Native deterministic capabilities run only when explicitly selected; generative, modality and external-tool operations require configured providers/adapters and policy approval.",
         "runtime_id": "openmind-unified-bot-runtime",
         "handler_id": "content-studio",
         "execution_modes": [
@@ -623,13 +637,16 @@
           "agent-pipeline-orchestrator",
           "agent-contract-builder",
           "contemplative-question-engine",
-          "response-normalizer"
+          "response-normalizer",
+          "native-bot-capability-agent"
         ],
-        "registered_agent_ids": [],
+        "registered_agent_ids": [
+          "native-bot-capability-agent"
+        ],
         "capability_gaps": [
-          "Audio capture, speech recognition and speech synthesis require configured audio adapters; text/transcript workflows are available."
+          "Only supplied transcript text can be normalized; audio capture, ASR and TTS are not configured."
         ],
-        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "execution_boundary": "Native deterministic capabilities run only when explicitly selected; generative, modality and external-tool operations require configured providers/adapters and policy approval.",
         "runtime_id": "openmind-unified-bot-runtime",
         "handler_id": "voice-assistant",
         "execution_modes": [
@@ -709,13 +726,16 @@
           "dataset-integrity-validator",
           "local-text-search",
           "knowledge-graph",
-          "response-normalizer"
+          "response-normalizer",
+          "native-bot-capability-agent"
         ],
-        "registered_agent_ids": [],
+        "registered_agent_ids": [
+          "native-bot-capability-agent"
+        ],
         "capability_gaps": [
-          "Image, video and audio perception require configured modality adapters; text-only observation is available."
+          "The local method validates caller-supplied media metadata only; image/video/audio perception requires modality adapters."
         ],
-        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "execution_boundary": "Native deterministic capabilities run only when explicitly selected; generative, modality and external-tool operations require configured providers/adapters and policy approval.",
         "runtime_id": "openmind-unified-bot-runtime",
         "handler_id": "multimodal-observer",
         "execution_modes": [
@@ -803,15 +823,17 @@
           "request-response-bus",
           "versioned-state-store",
           "diagnostic-runner",
-          "audit-logger"
+          "audit-logger",
+          "native-bot-capability-agent"
         ],
-        "registered_agent_ids": [],
+        "registered_agent_ids": [
+          "native-bot-capability-agent"
+        ],
         "capability_gaps": [
-          "Bot blueprints are not yet wired to a shared runtime dispatcher.",
-          "HostAgent execution requires trusted host-injected handlers and policy callbacks.",
-          "Distributed queues, multi-process coordination and persistent run storage are not established."
+          "The local planner validates explicit task dependencies but does not execute distributed jobs or invent missing task details.",
+          "Persistent queues and multi-process coordination are not configured."
         ],
-        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "execution_boundary": "Native deterministic capabilities run only when explicitly selected; generative, modality and external-tool operations require configured providers/adapters and policy approval.",
         "runtime_id": "openmind-unified-bot-runtime",
         "handler_id": "project-coordinator",
         "execution_modes": [
@@ -887,15 +909,18 @@
           "workflow-graph-engine",
           "safety-invariant-checker",
           "dataset-integrity-validator",
-          "diagnostic-runner"
+          "diagnostic-runner",
+          "native-bot-capability-agent"
         ],
         "registered_agent_ids": [
-          "needs-driven-utility-agent"
+          "needs-driven-utility-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
-          "Runtime is research/simulation-only; no physical device control is exposed."
+          "The local simulator models one-dimensional constant acceleration only; it is not a full robotics simulator.",
+          "No sensor, actuator or physical device control is exposed."
         ],
-        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "execution_boundary": "Native deterministic capabilities run only when explicitly selected; generative, modality and external-tool operations require configured providers/adapters and policy approval.",
         "runtime_id": "openmind-unified-bot-runtime",
         "handler_id": "robotics-researcher",
         "execution_modes": [

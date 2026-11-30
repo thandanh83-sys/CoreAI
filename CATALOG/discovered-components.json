@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "CATALOG/index.json#runtime_components",
-  "component_count": 67,
-  "enabled_count": 66,
+  "component_count": 68,
+  "enabled_count": 67,
   "components": [
     {
       "schema_version": 1,
@@ -1637,6 +1637,54 @@
       "manifest_path": "library/machine_learning/naive_bayes_text_classifier/component.json",
       "component_path": "library/machine_learning/naive_bayes_text_classifier",
       "entrypoint_path": "library/machine_learning/naive_bayes_text_classifier/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "native-bot-capability-agent",
+      "type": "agent",
+      "name": "OpenMind Native Bot Capability Agent",
+      "version": "1.0.0",
+      "category": "agent_systems",
+      "description": "Deterministic bounded local capabilities for research source structuring, arithmetic, static code review, plain-text document analysis, content outlines, transcript normalization, modality envelope checks, project dependency validation and offline constant-acceleration simulation. No model inference, network access, file writes, shell execution or media perception.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "NativeBotCapabilityAgent",
+      "agent_key": "native-bot-capabilities",
+      "capabilities": [
+        "structure-research-sources",
+        "solve-arithmetic-expression",
+        "check-numeric-answer",
+        "review-code-snippet",
+        "analyze-text-document",
+        "compare-text-documents",
+        "build-content-outline",
+        "normalize-transcript",
+        "validate-modality-envelope",
+        "validate-project-task-graph",
+        "simulate-constant-acceleration"
+      ],
+      "keywords": [
+        "native bot capability",
+        "arithmetic solver",
+        "static code review",
+        "document text analysis",
+        "content outline",
+        "transcript normalization",
+        "task graph validation",
+        "robotics simulation"
+      ],
+      "tags": [
+        "deterministic",
+        "bounded-input",
+        "offline",
+        "no-model-inference",
+        "no-external-side-effects",
+        "no-media-perception"
+      ],
+      "dependencies": [],
+      "manifest_path": "library/agent_systems/native_bot_capability_agent/component.json",
+      "component_path": "library/agent_systems/native_bot_capability_agent",
+      "entrypoint_path": "library/agent_systems/native_bot_capability_agent/index.js"
     },
     {
       "schema_version": 1,

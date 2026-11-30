@@ -390,6 +390,11 @@ export class UnifiedBotRuntime {
             local.selected.capability,agentPayload,
             {agentKey:local.selected.agentKey,core:this.core||undefined}
           );
+          if (agentResult===undefined||agentResult===null) {
+            return unavailable("BOT_AGENT_INVALID_OUTPUT",selected,{
+              capability:local.selected.capability,agentKey:local.selected.agentKey,taskId:runId
+            });
+          }
           result=isRecord(agentResult)&&agentResult.ok===false
             ? {...agentResult,botId:selected,taskId:runId,mode:"local-agent",capability:local.selected.capability}
             : {

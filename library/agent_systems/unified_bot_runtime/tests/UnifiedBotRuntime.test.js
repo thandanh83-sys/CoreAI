@@ -184,3 +184,41 @@ test("unknown bot and empty inputs are handled",async()=>{
   assert.equal((await runtime.run({botId:"unknown",input:{text:"x"}})).code,"BOT_NOT_FOUND");
   await assert.rejects(()=>runtime.run({botId:"content-studio",input:{}}),/non-empty text/);
 });
+
+
+test("catalog-backed AgentRegistry loads native capabilities and all nine bots execute against it",async()=>{
+  const nativeComponent=ComponentRegistry.get("native-bot-capability-agent");
+  assert.ok(nativeComponent);
+  assert.equal(nativeComponent.enabled,true);
+  assert.equal(nativeComponent.manifest.agent_key,"native-bot-capabilities");
+  assert.ok(AgentRegistry.getAgent("native-bot-capabilities"));
+  assert.equal(componentLoadReport.agentErrors.some(item=>item.id==="native-bot-capability-agent"),false);
+  const registered=AgentRegistry.listCapabilities()
+    .filter(item=>item.agentKey==="native-bot-capabilities")
+    .map(item=>item.capability).sort();
+  assert.deepEqual(registered,Object.keys(NativeBotCapabilityAgent.agentInfo.capabilities).sort());
+  const nativeBots=botIds.map(id=>({
+    id,name:id,mission:"catalog integration test",
+    native_composition:{registered_agent_ids:["native-bot-capability-agent"]}
+  }));
+  const runtime=new UnifiedBotRuntime({
+    bots:nativeBots,registry:AgentRegistry,componentRegistry:ComponentRegistry
+  });
+  const assignments={
+    "research-analyst":["structure-research-sources",{sources:[{title:"Supplied source",url:"https://example.test"}]}],
+    "study-tutor":["solve-arithmetic-expression",{expression:"2 + 3 * 4"}],
+    "software-engineer":["review-code-snippet",{code:"const answer = 42;"}],
+    "document-analyst":["analyze-text-document",{text:"# Heading\nA supplied document."}],
+    "content-studio":["build-content-outline",{brief:"Explain a topic",sections:3}],
+    "voice-assistant":["normalize-transcript",{transcript:"Xin   chào !"}],
+    "multimodal-observer":["validate-modality-envelope",{modality:"image",metadata:{mimeType:"image/png"}}],
+    "project-coordinator":["validate-project-task-graph",{tasks:[{id:"build",dependsOn:[]},{id:"test",dependsOn:["build"]}]}],
+    "robotics-researcher":["simulate-constant-acceleration",{initialVelocity:1,acceleration:2,durationSeconds:2,steps:2}]
+  };
+  for(const [botId,[capability,input]] of Object.entries(assignments)){
+    const result=await runtime.run({botId,input:{...input,capability}});
+    assert.equal(result.ok,true,botId+" must run through the real catalog registry");
+    assert.equal(result.capability,capability);
+    assert.equal(result.result.ok,true);
+  }
+});

@@ -5,8 +5,8 @@
   "generated_from": "Verified parent main snapshot e3d04efda2734c707b18f4e9f70fecc31a820341; reconciled the nine already-tracked OM-0 subject corpus files into part-008.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 846,
-    "architecture_records": 846,
+    "tracked_file_paths": 850,
+    "architecture_records": 850,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,13 +18,13 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 846,
+    "file_count": 850,
     "files_by_entity_class": {
-      "TestBenchmark": 74,
+      "TestBenchmark": 75,
       "Configuration": 11,
       "SourceReference": 352,
-      "MetadataCatalog": 21,
-      "Agent": 10,
+      "MetadataCatalog": 22,
+      "Agent": 12,
       "ArchitectureMetadata": 6,
       "Platform": 1,
       "Proxy": 2,
@@ -42,15 +42,15 @@
       "Playbook": 1,
       "KnowledgeData": 19
     },
-    "components": 66,
-    "enabled_components": 65,
+    "components": 67,
+    "enabled_components": 66,
     "disabled_components": 1,
-    "registered_agents": 5,
+    "registered_agents": 6,
     "bots": 9,
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 64,
+    "files_needing_content_review": 67,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
@@ -3213,6 +3213,32 @@
         "status": "CATALOG_ENABLED"
       },
       {
+        "id": "native-bot-capability-agent",
+        "name": "OpenMind Native Bot Capability Agent",
+        "entity_class": "Agent",
+        "type": "agent",
+        "category": "agent_systems",
+        "enabled": true,
+        "manifest": "library/agent_systems/native_bot_capability_agent/component.json",
+        "entrypoint": "library/agent_systems/native_bot_capability_agent/index.js",
+        "export": "NativeBotCapabilityAgent",
+        "capabilities": [
+          "structure-research-sources",
+          "solve-arithmetic-expression",
+          "check-numeric-answer",
+          "review-code-snippet",
+          "analyze-text-document",
+          "compare-text-documents",
+          "build-content-outline",
+          "normalize-transcript",
+          "validate-modality-envelope",
+          "validate-project-task-graph",
+          "simulate-constant-acceleration"
+        ],
+        "dependencies": [],
+        "status": "CATALOG_ENABLED"
+      },
+      {
         "id": "needs-driven-utility-agent",
         "name": "Needs-Driven Utility Agent",
         "entity_class": "Agent",
@@ -3848,6 +3874,25 @@
         ]
       },
       {
+        "id": "native-bot-capability-agent",
+        "manifest": "library/agent_systems/native_bot_capability_agent/component.json",
+        "entrypoint": "library/agent_systems/native_bot_capability_agent/index.js",
+        "enabled": true,
+        "capabilities": [
+          "structure-research-sources",
+          "solve-arithmetic-expression",
+          "check-numeric-answer",
+          "review-code-snippet",
+          "analyze-text-document",
+          "compare-text-documents",
+          "build-content-outline",
+          "normalize-transcript",
+          "validate-modality-envelope",
+          "validate-project-task-graph",
+          "simulate-constant-acceleration"
+        ]
+      },
+      {
         "id": "needs-driven-utility-agent",
         "manifest": "library/agent_systems/needs_driven_utility_agent/component.json",
         "entrypoint": "library/agent_systems/needs_driven_utility_agent/index.js",
@@ -3902,7 +3947,8 @@
         ],
         "native_agent_ids": [
           "local-knowledge-agent",
-          "prompt-linter-agent"
+          "prompt-linter-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
           "No live search connector is configured by this blueprint.",
@@ -3928,7 +3974,8 @@
         ],
         "native_agent_ids": [
           "local-knowledge-agent",
-          "prompt-linter-agent"
+          "prompt-linter-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
           "No complete set of mathematics, physics and chemistry solvers is registered.",
@@ -3953,7 +4000,9 @@
           "audit-logger",
           "response-normalizer"
         ],
-        "native_agent_ids": [],
+        "native_agent_ids": [
+          "native-bot-capability-agent"
+        ],
         "capability_gaps": [
           "No sandboxed code execution or test runner is registered as a native capability.",
           "No AST-aware code indexer or patch generator is established.",
@@ -3975,7 +4024,8 @@
           "response-normalizer"
         ],
         "native_agent_ids": [
-          "local-knowledge-agent"
+          "local-knowledge-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
           "Native PDF and DOCX parsing adapters are not established.",
@@ -3999,7 +4049,8 @@
         ],
         "native_agent_ids": [
           "prompt-linter-agent",
-          "local-knowledge-agent"
+          "local-knowledge-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
           "No text-generation model is configured by this blueprint.",
@@ -4019,7 +4070,9 @@
           "contemplative-question-engine",
           "response-normalizer"
         ],
-        "native_agent_ids": [],
+        "native_agent_ids": [
+          "native-bot-capability-agent"
+        ],
         "capability_gaps": [
           "Native ASR inference is not configured.",
           "Native text-to-speech inference is not configured.",
@@ -4039,7 +4092,9 @@
           "knowledge-graph",
           "response-normalizer"
         ],
-        "native_agent_ids": [],
+        "native_agent_ids": [
+          "native-bot-capability-agent"
+        ],
         "capability_gaps": [
           "Image and video perception models are not configured.",
           "Audio perception and multimodal alignment are not established.",
@@ -4063,7 +4118,9 @@
           "diagnostic-runner",
           "audit-logger"
         ],
-        "native_agent_ids": [],
+        "native_agent_ids": [
+          "native-bot-capability-agent"
+        ],
         "capability_gaps": [
           "Bot blueprints are not yet wired to a shared runtime dispatcher.",
           "HostAgent execution requires trusted host-injected handlers and policy callbacks.",
@@ -4084,7 +4141,8 @@
           "diagnostic-runner"
         ],
         "native_agent_ids": [
-          "needs-driven-utility-agent"
+          "needs-driven-utility-agent",
+          "native-bot-capability-agent"
         ],
         "capability_gaps": [
           "No native robot simulator adapter is registered.",
@@ -4688,10 +4746,10 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 846,
-    "shard_count": 8,
+    "count": 850,
+    "shard_count": 9,
     "records_per_shard": 160,
-    "strategy": "Preserve the original five sorted shards plus supplemental part-006 and part-007; capability-fusion helpers, unified generative runtime/docs and nine subject-separated OM-0 starter corpora are recorded in part-008.",
+    "strategy": "Preserve original sorted shards and supplemental parts 006-009; part-009 contains native bot capability agent source, manifest and tests.",
     "shards": [
       {
         "path": "CATALOG/file-architecture-map/files/part-001.json",
@@ -4740,6 +4798,12 @@
         "count": 35,
         "first_path": "CATALOG/file-architecture-map/files/part-008.json",
         "last_path": "library/knowledge_systems/vietnamese_literature/data/han-viet.json"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-009.json",
+        "count": 4,
+        "first_path": "CATALOG/file-architecture-map/files/part-009.json",
+        "last_path": "library/agent_systems/native_bot_capability_agent/tests/NativeBotCapabilityAgent.test.js"
       }
     ]
   }
