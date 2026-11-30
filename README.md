@@ -132,6 +132,7 @@ Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`
 
 ## Đọc sâu hơn
 
+- [Sơ đồ runtime và cộng tác Agent](docs/OPENMIND_RUNTIME_ARCHITECTURE.md)
 - [Tổng quan kiến trúc](docs/OPENMIND_OVERVIEW.md)
 - [Kiến trúc thư viện](docs/LIBRARY_ARCHITECTURE.md)
 - [Thêm component](docs/ADDING_COMPONENTS.md)
