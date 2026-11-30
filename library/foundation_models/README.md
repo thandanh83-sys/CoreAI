@@ -17,7 +17,7 @@ The RoPE/GQA implementation is native OpenMind code. The architecture choice was
 
 ## Python virtual environment
 
-OM-0 is an optional Python runtime inside the larger Node.js/ESM repository. Keep its PyTorch dependency isolated from the JavaScript library and from unrelated Python tools.
+OM-0 is an optional Python runtime inside the larger Node.js/ESM repository. Keep its PyTorch dependency isolated from the JavaScript library and unrelated Python tools.
 
 From the repository root:
 
@@ -37,15 +37,15 @@ Or in Git Bash:
 source .venv/Scripts/activate
 ~~~
 
-Install the OM-0 dependency:
+Install PyTorch:
 
 ~~~bash
 python -m pip install --upgrade pip
-python -m pip install -r library/foundation_models/requirements.txt
+python -m pip install torch
 python -c "import torch; print(torch.__version__); print('CUDA:', torch.cuda.is_available())"
 ~~~
 
-The requirements file declares PyTorch only. For CUDA acceleration, install the PyTorch wheel matching the host's CUDA/driver setup using the official PyTorch selector rather than assuming the CPU/default wheel provides GPU support. The repository does not include or create a user's local virtual environment or model checkpoint.
+The default PyPI wheel is not a guarantee of CUDA support on every host. For GPU acceleration, select the PyTorch wheel matching the host OS, Python version, CUDA runtime and driver using the official PyTorch installation selector. The repository does not include or create a user's local virtual environment or model checkpoint.
 
 ## Hugging Face source review
 
