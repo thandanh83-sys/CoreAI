@@ -30,4 +30,5 @@
 - Mở rộng Capability Fusion Lab từ 24 lên 31 tổ hợp, bao phủ platform request, proxy-profile review, provider contracts, document evidence, entity/graph retrieval, memory provenance và agent/workflow messaging.
 - Bổ sung kiểm thử tích hợp cục bộ bằng fixture cho request identity + scope + safety, proxy policy read-only, provider + contract, document offsets + extraction merge và entity + graph + retrieval.
 - Sửa kiểm tra lịch sử UnifiedMemory: từ chối self-supersede và event ID trùng lặp trong dữ liệu đã lưu; bổ sung regression tests để dữ liệu lỗi không được chấp nhận như lịch sử hợp lệ.
+- CI phát hiện lỗi round-trip giữa KnowledgeGraph.toJSON() và LocalKnowledgeAgent.findRelated(): cạnh không có confidence được xuất thành null nhưng bị constructor từ chối. Sửa addEdge để coi null như trường chưa khai báo và thêm regression test round-trip.
 - Các thử nghiệm vẫn không chạy proxy traffic, không gọi model provider thật, không thực thi upstream submodules và không tạo external side effects.

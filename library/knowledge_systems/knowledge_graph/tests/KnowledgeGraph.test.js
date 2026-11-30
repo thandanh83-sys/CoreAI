@@ -27,3 +27,9 @@ test("prevents duplicate IDs and supports removal",()=>{
 test("returns a zero-edge path for the same entity",()=>{
  assert.deepEqual(graph().findPath("x","x"),{found:true,nodes:["x"],edges:[]});
 });
+
+test("round-trips edges with null confidence through the public JSON representation",()=>{
+ const original=graph();
+ const restored=new KnowledgeGraph(original.toJSON());
+ assert.deepEqual(restored.toJSON(),original.toJSON());
+});

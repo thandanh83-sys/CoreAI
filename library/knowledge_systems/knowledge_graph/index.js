@@ -17,7 +17,7 @@ export class KnowledgeGraph {
   const from=idValue(input.from,"edge.from"),to=idValue(input.to,"edge.to"),relation=idValue(input.relation,"edge.relation");
   const id=input.id===undefined?"edge-"+(++this.counter):idValue(input.id,"edge.id");
   if(this.edgeIds.has(id)) throw new Error("duplicate edge id: "+id);
-  if(input.confidence!==undefined&&(typeof input.confidence!=="number"||!Number.isFinite(input.confidence)||input.confidence<0||input.confidence>1))
+  if(input.confidence!==undefined&&input.confidence!==null&&(typeof input.confidence!=="number"||!Number.isFinite(input.confidence)||input.confidence<0||input.confidence>1))
    throw new RangeError("confidence must be between 0 and 1");
   const edge={id,from,relation,to,source:input.source??null,confidence:input.confidence??null,
    metadata:input.metadata&&typeof input.metadata==="object"?structuredClone(input.metadata):{}};
