@@ -77,7 +77,15 @@ class OpenMindModelTests(unittest.TestCase):
         prompt = torch.tensor([prompt_ids])
         output = self.model.generate(prompt, max_new_tokens=32, temperature=0.8, top_k=10, eos_token_id=None)
         generated_ids = output[0, len(prompt_ids):].tolist()
+        # An incomplete final UTF-8 character is replaced with a PAD suffix
+        # by generate(); PAD is a boundary marker, not generated text.
+        if ByteTokenizer.PAD_ID in generated_ids:
+            first_pad = generated_ids.index(ByteTokenizer.PAD_ID)
+            self.assertTrue(all(token_id == ByteTokenizer.PAD_ID for token_id in generated_ids[first_pad:]))
+            generated_ids = generated_ids[:first_pad]
         self.assertTrue(all(0 <= token_id <= 255 for token_id in generated_ids))
+        self.assertNotIn(ByteTokenizer.BOS_ID, generated_ids)
+        self.assertNotIn(ByteTokenizer.EOS_ID, generated_ids)
         bytes(generated_ids).decode("utf-8", errors="strict")
 
 
