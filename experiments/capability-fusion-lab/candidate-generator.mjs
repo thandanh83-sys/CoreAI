@@ -122,7 +122,9 @@ export function generateCollisionCandidates({
   validateUnique(proxyGroups, "id", "proxy group");
 
   const componentById = new Map(components.map(component => [component.id, component]));
+  validateUnique(registeredAgentIds.map(id => ({ id })), "id", "registered agent");
   const knownAgents = new Set(registeredAgentIds);
+  const componentPathSet = new Set(components.map(component => String(component.component_path || "").replace(/\\/$/, "")).filter(Boolean));
   const componentPairs = new Map();
 
   const addPair = (left, right, family) => {
@@ -263,6 +265,122 @@ export function generateCollisionCandidates({
 
   const platformSummaries = platformGroups.map(summarizePlatformGroup);
   const proxySummaries = proxyGroups.map(group => summarizeProxyGroup(group, proxyModules));
+
+  const agentPairs = [];
+  const sortedAgentIds = [...knownAgents].sort((a, b) => a.localeCompare(b));
+  enumeratePairs(sortedAgentIds, (leftId, rightId) => {
+    const left = componentById.get(leftId);
+    const right = componentById.get(rightId);
+    const missing = [leftId, rightId].filter(id => !componentById.has(id));
+    const leftCapabilities = new Set(Array.isArray(left?.capabilities) ? left.capabilities : []);
+    const rightCapabilities = new Set(Array.isArray(right?.capabilities) ? right.capabilities : []);
+    const sharedCapabilities = [...leftCapabilities].filter(value => rightCapabilities.has(value)).sort();
+    const combinedCapabilities = [...new Set([...leftCapabilities, ...rightCapabilities])].sort();
+    const disabled = [left, right].filter(item => item && item.enabled !== true).map(item => item.id);
+    agentPairs.push({
+      id: "agent-pair:" + [leftId, rightId].sort((a, b) => a.localeCompare(b)).join("+"),
+      agent_ids: [leftId, rightId].sort((a, b) => a.localeCompare(b)),
+      missing_component_ids: missing,
+      disabled_component_ids: disabled,
+      shared_capabilities: sharedCapabilities,
+      combined_capabilities: combinedCapabilities,
+      status: missing.length ? "BLOCKED_UNKNOWN_AGENT_COMPONENT" : disabled.length ? "BLOCKED_DISABLED_AGENT" : "REGISTERED_AGENT_PAIR_REQUIRES_ROLE_CONTRACT_AND_INTEGRATION_TEST",
+      executed: false,
+      promotion_status: "NOT_EVALUATED"
+    });
+  });
+
+  const platformModulesByGroup = new Map(platformGroups.map(group => [group.id, group.modules || []]));
+  const platformModules = [...platformModulesByGroup.entries()].flatMap(([group, modules]) => modules.map(module => ({ ...module, group })));
+  validateUnique(platformModules, "id", "platform entry");
+  validateUnique(proxyModules, "id", "proxy entry");
+
+  const platformGroupAudit = platformSummaries.map(group => {
+    const missing = group.related_component_ids.filter(id => !componentById.has(id));
+    return {
+      group_id: group.id,
+      related_component_ids: group.related_component_ids,
+      missing_component_ids: missing,
+      status: missing.length ? "BLOCKED_UNKNOWN_COMPONENT_REFERENCE" : "PLATFORM_REFERENCES_VALID_REFERENCE_ONLY"
+    };
+  });
+  const proxyGroupAudit = proxySummaries.map(group => {
+    const modules = proxyModules.filter(item => item.group === group.id);
+    const paths = [...new Set(modules.flatMap(item => Array.isArray(item.existing_coreai_components) ? item.existing_coreai_components : []))];
+    const normalized = paths.map(path => String(path).replace(/\\/$/, ""));
+    const missing = paths.filter((path, index) => !componentPathSet.has(normalized[index]));
+    return {
+      group_id: group.id,
+      related_component_paths: paths,
+      missing_component_paths: missing,
+      status: missing.length ? "BLOCKED_UNKNOWN_COMPONENT_PATH" : "PROXY_REFERENCES_VALID_REFERENCE_ONLY"
+    };
+  });
+
+  const platformItemPairs = [];
+  for (const group of platformGroups) {
+    const modules = group.modules || [];
+    enumeratePairs(modules, (left, right) => {
+      const leftRefs = new Set(left.coreai_related_components || []);
+      const rightRefs = new Set(right.coreai_related_components || []);
+      const shared = [...leftRefs].filter(id => rightRefs.has(id)).sort();
+      platformItemPairs.push({
+        id: "platform-pair:" + group.id + ":" + [left.id, right.id].sort((a, b) => a.localeCompare(b)).join("+"),
+        group_id: group.id,
+        platform_ids: [left.id, right.id].sort((a, b) => a.localeCompare(b)),
+        platform_kinds: [...new Set([left.platform_kind, right.platform_kind].filter(Boolean))].sort(),
+        shared_component_ids: shared,
+        related_component_ids: [...new Set([...leftRefs, ...rightRefs])].sort(),
+        lifecycle_reviews: [left.lifecycle_review || "UNREVIEWED", right.lifecycle_review || "UNREVIEWED"],
+        status: "REFERENCE_ONLY_REQUIRES_VENDOR_ADAPTER_REVIEW",
+        executed: false,
+        promotion_status: "NOT_EVALUATED"
+      });
+    });
+  }
+
+  const proxyItemPairs = [];
+  for (const group of proxyGroups) {
+    const modules = proxyModules.filter(item => item.group === group.id);
+    enumeratePairs(modules, (left, right) => {
+      const leftPaths = new Set(left.existing_coreai_components || []);
+      const rightPaths = new Set(right.existing_coreai_components || []);
+      const shared = [...leftPaths].filter(path => rightPaths.has(path)).sort();
+      proxyItemPairs.push({
+        id: "proxy-pair:" + group.id + ":" + [left.id, right.id].sort((a, b) => a.localeCompare(b)).join("+"),
+        group_id: group.id,
+        proxy_ids: [left.id, right.id].sort((a, b) => a.localeCompare(b)),
+        risk_levels: [left.risk_level || "UNSPECIFIED", right.risk_level || "UNSPECIFIED"],
+        integration_statuses: [left.integration_status || "UNCLASSIFIED", right.integration_status || "UNCLASSIFIED"],
+        shared_component_paths: shared,
+        related_component_paths: [...new Set([...leftPaths, ...rightPaths])].sort(),
+        status: "REFERENCE_ONLY_REQUIRES_AUTHORIZED_PROXY_OR_GATEWAY_REVIEW",
+        executed: false,
+        promotion_status: "NOT_EVALUATED"
+      });
+    });
+  }
+
+  const platformGroupPairs = [];
+  enumeratePairs(platformSummaries, (left, right) => platformGroupPairs.push({
+    id: "platform-group-pair:" + [left.id, right.id].sort((a, b) => a.localeCompare(b)).join("+"),
+    platform_group_ids: [left.id, right.id].sort((a, b) => a.localeCompare(b)),
+    related_component_ids: [...new Set([...left.related_component_ids, ...right.related_component_ids])].sort(),
+    status: "REFERENCE_ONLY_REQUIRES_PLATFORM_INTEROPERABILITY_REVIEW",
+    executed: false,
+    promotion_status: "NOT_EVALUATED"
+  }));
+
+  const proxyGroupPairs = [];
+  enumeratePairs(proxySummaries, (left, right) => proxyGroupPairs.push({
+    id: "proxy-group-pair:" + [left.id, right.id].sort((a, b) => a.localeCompare(b)).join("+"),
+    proxy_group_ids: [left.id, right.id].sort((a, b) => a.localeCompare(b)),
+    related_component_paths: [...new Set([...left.related_component_paths, ...right.related_component_paths])].sort(),
+    status: "REFERENCE_ONLY_REQUIRES_PROXY_INTEROPERABILITY_REVIEW",
+    executed: false,
+    promotion_status: "NOT_EVALUATED"
+  }));
+
   const botPlatformPairs = [];
   const botProxyPairs = [];
   for (const bot of normalizedBots) {
@@ -308,11 +426,16 @@ export function generateCollisionCandidates({
 
   const sections = {
     component_pairs: sortedPairs,
+    agent_pairs: agentPairs,
     bot_pairs: botPairs,
     bot_component_pairs: botComponentPairs,
     bot_agent_pairs: botAgentPairs,
     bot_platform_pairs: botPlatformPairs,
     bot_proxy_pairs: botProxyPairs,
+    platform_item_pairs: platformItemPairs,
+    proxy_item_pairs: proxyItemPairs,
+    platform_group_pairs: platformGroupPairs,
+    proxy_group_pairs: proxyGroupPairs,
     platform_proxy_pairs: platformProxyPairs
   };
 
@@ -326,12 +449,21 @@ export function generateCollisionCandidates({
     platform_group_count: platformSummaries.length,
     proxy_group_count: proxySummaries.length,
     component_pair_count: sortedPairs.length,
+    agent_pair_count: agentPairs.length,
     bot_pair_count: botPairs.length,
     bot_component_pair_count: botComponentPairs.length,
     bot_agent_pair_count: botAgentPairs.length,
     bot_platform_pair_count: botPlatformPairs.length,
     bot_proxy_pair_count: botProxyPairs.length,
     platform_proxy_pair_count: platformProxyPairs.length,
+    platform_item_pair_count: platformItemPairs.length,
+    proxy_item_pair_count: proxyItemPairs.length,
+    platform_group_pair_count: platformGroupPairs.length,
+    proxy_group_pair_count: proxyGroupPairs.length,
+    platform_group_audit: platformGroupAudit,
+    proxy_group_audit: proxyGroupAudit,
+    blocked_platform_group_count: platformGroupAudit.filter(item => item.status.startsWith("BLOCKED_")).length,
+    blocked_proxy_group_count: proxyGroupAudit.filter(item => item.status.startsWith("BLOCKED_")).length,
     total_candidate_records: Object.values(sections).reduce((sum, value) => sum + value.length, 0),
     bot_composition_audit_count: botCompositionAudit.length,
     bot_composition_audit: botCompositionAudit,
