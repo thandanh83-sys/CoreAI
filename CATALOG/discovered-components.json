@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
-  "source_of_truth": "component.json manifests under library/",
+  "source_of_truth": "CATALOG/index.json#runtime_components",
   "component_count": 65,
   "enabled_count": 64,
   "components": [

@@ -139,3 +139,48 @@ test("shared core services are visible across isolated run contexts", () => {
   assert.equal(first.services.get("model-router"),service);
   assert.equal(core.getService("model-router"),service);
 });
+
+
+test("loads runtime descriptors directly from index without component.json files", async () => {
+  const root = await mkdtemp(resolve(tmpdir(), "coreai-index-runtime-XXXXXX"));
+  try {
+    const componentDirectory = resolve(root,"library/native/index-only");
+    const catalogDirectory = resolve(root,"CATALOG");
+    await mkdir(componentDirectory,{recursive:true});
+    await mkdir(catalogDirectory,{recursive:true});
+    await writeFile(resolve(componentDirectory,"index.mjs"),"export default { ping: () => 'index-only' };");
+    const descriptor = {
+      schema_version:1,id:"index-only-module",type:"module",name:"Index Only Module",
+      version:"1.0.0",category:"native",enabled:true,entrypoint:"index.mjs",export:"default",
+      capabilities:["index-discovery"],component_path:"library/native/index-only",
+      entrypoint_path:"library/native/index-only/index.mjs"
+    };
+    await writeFile(resolve(catalogDirectory,"index.json"),JSON.stringify({
+      schema_version:2,runtime_components:[descriptor]
+    },null,2));
+    const registry = new ComponentRegistry();
+    const report = await registry.loadFromCatalog({catalogIndexPath:resolve(catalogDirectory,"index.json")});
+    assert.equal(report.source,"catalog-index-runtime-components");
+    assert.equal(report.loaded.length,1);
+    assert.equal(registry.get("index-only-module").instance.ping(),"index-only");
+  } finally {
+    await rm(root,{recursive:true,force:true});
+  }
+});
+
+test("child cores inherit shared services and keep scoped overrides", () => {
+  const root = new OpenMindCore({registry:new ComponentRegistry(),id:"root"});
+  const child = root.createChildCore({id:"knowledge"});
+  const shared = {name:"shared"};
+  const local = {name:"child-local"};
+  root.registerService("model-router",shared);
+  child.registerService("retriever",local);
+  const context = child.createRunContext();
+  assert.equal(child.parent,root);
+  assert.equal(child.getService("model-router"),shared);
+  assert.equal(child.getService("retriever"),local);
+  assert.equal(context.core,child);
+  assert.equal(context.services.get("model-router"),shared);
+  assert.equal(context.services.get("retriever"),local);
+  assert.equal(root.getService("retriever"),null);
+});

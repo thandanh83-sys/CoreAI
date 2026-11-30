@@ -203,3 +203,42 @@ test("local HTTP model provider powers chat, generated plans and approved agent 
  assert.equal(dispatched[0].coreContext.core,core);
  assert.equal(modelCalls.length,3);
 });
+
+
+test("Master council routes to specialists and falls back to primary when scope is unavailable", async () => {
+ const primary={id:"primary",plan:async()=>({ok:true,source:"primary"}),run:async()=>({ok:true,source:"primary-run"})};
+ const knowledge={id:"knowledge-master",plan:async()=>({ok:false,code:"NO_AVAILABLE_AGENT_CAPABILITIES"}),run:async()=>({ok:true,source:"knowledge-run"})};
+ const {OpenMindMasterCouncil}=await import("../index.js");
+ const council=new OpenMindMasterCouncil({primary});
+ council.register(knowledge,{id:"knowledge-master",role:"specialist",priority:10,keywords:["tìm kiếm","knowledge"]});
+ const routed=await council.plan({text:"TÌM KIẾM tài liệu"});
+ assert.equal(routed.source,"primary");
+ assert.equal(routed.masterRoute.id,"knowledge-master");
+ assert.equal(routed.masterRoute.fallback,true);
+ const direct=await council.run({text:"knowledge retrieval"});
+ assert.equal(direct.source,"knowledge-run");
+ assert.equal(council.listMasters().length,2);
+});
+
+test("master network builds specialist Masters with child cores from catalog profiles", async () => {
+ const core=new OpenMindCore();
+ const registry={listCapabilities:()=>[{capability:"search-local-knowledge",agentKey:"knowledge",category:"knowledge_systems"}],dispatch:async()=>({ok:true})};
+ const provider={id:"network-test-provider",operations:["generate-plan"],capabilities:["text-generation"],models:["network-model"],invoke:async()=>({
+  intent:"research-topic",summary:"Search local knowledge.",
+  nodes:[{id:"retrieve",capability:"search-local-knowledge",agentKey:"knowledge",dependsOn:[],requiresApproval:false}]
+ })};
+ const {createOpenMindMasterNetwork}=await import("../../registry.js");
+ const network=await createOpenMindMasterNetwork({
+  core,registry,model:"network-model",providers:[provider],
+  masterProfiles:[
+   {id:"primary-network",role:"primary",priority:0,keywords:[],capability_patterns:[]},
+   {id:"knowledge-network",role:"specialist",priority:10,core_id:"knowledge-network-core",keywords:["knowledge","tìm kiếm"],capability_patterns:["search","knowledge"]}
+  ]
+ });
+ assert.equal(network.listMasters().length,2);
+ assert.equal(network.listMasters()[1].coreId,"knowledge-network-core");
+ const plan=await network.plan({text:"tìm kiếm kiến thức"});
+ assert.equal(plan.ok,true);
+ assert.equal(plan.masterRoute.id,"knowledge-network");
+ assert.equal(plan.master.core,"knowledge-network-core");
+});

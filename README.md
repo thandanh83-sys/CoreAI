@@ -60,7 +60,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 - **Thư viện thành phần:** các component được phân loại theo trách nhiệm và trạng thái manifest.
 - **Kiểm định và an toàn:** schema, validator, policy và audit hỗ trợ kiểm tra trước khi tích hợp.
 
-Catalog hiện có **65 component manifest (64 enabled)**, **05 agent manifest** và **09 bot blueprint**. Các bot đã được ánh xạ sang component nội bộ nhưng chưa được kích hoạt thành runtime. Đây là chỉ số catalog/manifest, không phải số dịch vụ production đang chạy.
+Catalog hiện có **65 runtime descriptor (64 enabled)** trong CATALOG/index.json, **05 agent** được registry discovery và **09 bot blueprint**. Các component.json cũ chỉ còn vai trò metadata tương thích, không phải nguồn runtime. Các bot đã được ánh xạ sang component nội bộ nhưng chưa được kích hoạt thành runtime. Đây là chỉ số catalog/manifest, không phải số dịch vụ production đang chạy.
 
 OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn bên ngoài theo mặc định; giữ `sources/` làm kho tham khảo; ưu tiên kết hợp component hiện có, kiểm thử va chạm, đo bằng baseline và chỉ giữ tổ hợp có bằng chứng. Bộ sinh tạo 7.402 bản ghi quan hệ, tách thành 1.833 giả thuyết cần đánh giá, 5.465 quan hệ tham chiếu platform/proxy, 95 quan hệ đã nằm trong blueprint và 9 quan hệ bị chặn do component tắt. Tổ hợp AI×AI KNN + Decision Tree đã thành component chính thức `probability-averaging-ensemble`; benchmark 40 holdout synthetic đạt 3.225/3.600 so với 3.213/3.600 của KNN và 3.176/3.600 của Decision Tree.
 
@@ -73,7 +73,7 @@ OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn b�
 
 ## Chạy AI tạo sinh cục bộ
 
-OpenMind CLI dùng Ollama làm model server mặc định. Cài Ollama, mở server rồi chạy:
+OpenMind CLI có thể dùng model server tương thích OpenAI (mặc định là Ollama) hoặc endpoint OM-0 sau khi huấn luyện. Cài Ollama, mở server rồi chạy:
 
 ```bash
 ollama pull qwen2.5:3b
@@ -88,7 +88,7 @@ npm --prefix library run ai:ask -- "Giải thích cấu trúc tế bào"
 npm --prefix library run ai:plan -- "Tìm kiếm và tổng hợp ghi chú liên quan"
 ```
 
-Mặc định dùng model `qwen2.5:3b` tại `http://127.0.0.1:11434/v1`. Có thể thay model/endpoint bằng `OPENMIND_MODEL`, `OPENMIND_BASE_URL`; `OPENMIND_API_KEY` chỉ dành cho endpoint HTTPS có xác thực. Chat history chỉ lưu trong RAM. Lệnh plan chỉ tạo DAG nháp, không tự thực thi agent. Model weights do Ollama tải riêng, không lưu trong Git. Website GitHub Pages vẫn là trang tĩnh và không tự chạy model.
+Mặc định dùng model `qwen2.5:3b` tại `http://127.0.0.1:11434/v1`. Có thể thay model/endpoint bằng `OPENMIND_MODEL`, `OPENMIND_BASE_URL`; `OPENMIND_API_KEY` chỉ dành cho endpoint HTTPS có xác thực. Chat history chỉ lưu trong RAM. Lệnh plan chỉ tạo DAG nháp, không tự thực thi agent. Model weights của Ollama được tải riêng, không lưu trong Git. OpenMind OM-0 là model native khởi tạo ngẫu nhiên; xem docs/AI_GENERATIVE_RUNTIME.md để biết hướng dẫn runtime và huấn luyện. Website GitHub Pages vẫn là trang tĩnh và không tự chạy model.
 
 ## Chạy website cục bộ
 

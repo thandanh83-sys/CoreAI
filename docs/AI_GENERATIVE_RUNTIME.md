@@ -108,3 +108,52 @@ Factory không bật quyền ghi mặc định. Host phải cấu hình verifier
 ## Điều chưa thể xác nhận từ repository
 
 Repository có code để kết nối provider, nhưng không thể xác minh máy host đã cài model server, đã tải trọng số, đủ bộ nhớ hoặc inference latency/chất lượng đạt yêu cầu. Chỉ đánh dấu runtime hoạt động sau khi chạy smoke test với model thật trên máy triển khai.
+
+
+## Mở rộng kiến trúc: Master network, Core phân tầng và OM-0
+
+### Nguồn discovery duy nhất
+
+CATALOG/index.json là nguồn dữ liệu runtime duy nhất. Mảng runtime_components mô tả component/agent, entrypoint và capability; master_profiles mô tả Master chính cùng các Master chuyên trách; core_profiles mô tả Core gốc và Core con; models chứa metadata model native.
+
+Registry nạp entrypoint trực tiếp từ runtime_components, không đọc component.json. Các component.json cũ được giữ làm metadata tương thích, không còn là nguồn discovery. Script catalog:build chỉ sinh catalog dẫn xuất từ index, không quét manifest.
+
+Khi thêm agent hoặc module, bổ sung descriptor vào CATALOG/index.json. Không cần thêm danh sách agent trong Master hay sửa từng file registry.
+
+### Nhiều Master và Core
+
+createOpenMindMasterNetwork() dựng một Master chính cùng số lượng Master chuyên trách bất kỳ. Council định tuyến theo keyword, còn mỗi Master lọc capability động từ registry. Nếu specialist không có capability phù hợp, council quay về Master chính. Có thể đăng ký thêm Master khi runtime hoạt động.
+
+OpenMindCore có thể tạo Core con bằng createChildCore(). Core con kế thừa service dùng chung từ Core cha nhưng cho phép override cục bộ; mỗi request vẫn có RunContext riêng. master_profiles.core_id liên kết Master chuyên trách với Core con tương ứng.
+
+Master routing không tự cấp quyền. Mọi kế hoạch vẫn cần verifier, authorization, policy và HostAgent trước khi thực thi.
+
+### OpenMind OM-0
+
+OM-0 là byte-level decoder Transformer được viết độc lập trong library/foundation_models/openmind_lm.py. Mã gồm tokenizer UTF-8 riêng, causal self-attention, RMSNorm, residual blocks, SwiGLU, vòng huấn luyện AdamW từ random initialization, lưu checkpoint, sinh autoregressive và API cục bộ tương thích OpenAI chat completions.
+
+Không dùng pretrained weights, tokenizer ngoài hoặc code model upstream. PyTorch được dùng như thư viện tensor/autograd; nó không cung cấp trọng số model đã huấn luyện. Tokenizer byte đơn giản nhưng kém hiệu quả hơn tokenizer subword; OM-0 là baseline nghiên cứu, chưa phải model production.
+
+Cài PyTorch và huấn luyện trên văn bản do bạn sở hữu hoặc có quyền dùng:
+
+~~~bash
+python -m pip install torch
+python library/foundation_models/openmind_lm.py train --data ./my-owned-corpus --output ./artifacts/openmind-om0.pt --steps 1000
+~~~
+
+Sinh văn bản:
+
+~~~bash
+python library/foundation_models/openmind_lm.py generate --checkpoint ./artifacts/openmind-om0.pt --prompt "Xin chào"
+~~~
+
+Khởi chạy API local, sau đó chọn endpoint OM-0 từ terminal thứ hai:
+
+~~~bash
+python library/foundation_models/openmind_lm.py serve --checkpoint ./artifacts/openmind-om0.pt
+OPENMIND_MODEL=openmind-om0 OPENMIND_BASE_URL=http://127.0.0.1:8765/v1 npm --prefix library run ai:chat
+~~~
+
+API chỉ bind 127.0.0.1, không phải dịch vụ production hoặc endpoint cho mạng công cộng.
+
+Chưa có corpus do người dùng cung cấp, checkpoint chưa được huấn luyện và inference bằng checkpoint thật chưa được chạy trên máy triển khai. CI kiểm tra tokenizer; test forward/backward chỉ chạy khi môi trường có PyTorch. Không coi mã training là bằng chứng model đã học được ngôn ngữ.

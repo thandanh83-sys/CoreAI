@@ -51,9 +51,12 @@ export class AgentPipelineOrchestrator {
  */
 export class OpenMindMaster {
  constructor({
+  id="openmind-master",
   registry,
   core=openMindCore,
   planCreator,
+  capabilityCategories=null,
+  capabilityPatterns=null,
   authorizeCapability=async()=>false,
   resolveCapabilityPolicy=()=>null,
   verifyPlanApproval=async()=>false,
@@ -65,6 +68,9 @@ export class OpenMindMaster {
   maxConcurrency=4,
   timeoutMs=0
  }={}) {
+  if(typeof id!=="string"||!id.trim())throw new TypeError("master id is required");
+  if(capabilityCategories!==null&&(!Array.isArray(capabilityCategories)||!capabilityCategories.every(x=>typeof x==="string"&&x.trim())))throw new TypeError("capabilityCategories must be null or strings");
+  if(capabilityPatterns!==null&&(!Array.isArray(capabilityPatterns)||!capabilityPatterns.every(x=>typeof x==="string"&&x.trim())))throw new TypeError("capabilityPatterns must be null or strings");
   if(!registry||typeof registry.listCapabilities!=="function"||typeof registry.dispatch!=="function") {
    throw new TypeError("registry must provide listCapabilities() and dispatch()");
   }
@@ -74,8 +80,11 @@ export class OpenMindMaster {
   if(typeof resolveCapabilityPolicy!=="function")throw new TypeError("resolveCapabilityPolicy must be a function");
   if(typeof verifyPlanApproval!=="function")throw new TypeError("verifyPlanApproval must be a function");
   if(verifyApproval!==null&&typeof verifyApproval!=="function")throw new TypeError("verifyApproval must be a function or null");
+  this.id=id.trim();
   this.registry=registry;
   this.core=core;
+  this.capabilityCategories=capabilityCategories===null?null:new Set(capabilityCategories.map(x=>x.trim()));
+  this.capabilityPatterns=(capabilityPatterns||[]).map(x=>x.trim().toLocaleLowerCase());
   this.planCreator=planCreator;
   this.authorizeCapability=authorizeCapability;
   this.resolveCapabilityPolicy=resolveCapabilityPolicy;
@@ -87,8 +96,14 @@ export class OpenMindMaster {
  async _preparePlan(goal,{principal=null,signal=null,requestId=null,metadata={}}={}) {
   const normalizedGoal=typeof goal==="string"?{text:goal}:goal;
   if(!isRecord(normalizedGoal))throw new TypeError("goal must be an object or string");
-  const availableCapabilities=this.registry.listCapabilities();
-  const coreContext=this.core.createRunContext({principal,requestId,signal,metadata:{...metadata,master:"openmind-master"}});
+  const allCapabilities=this.registry.listCapabilities();
+  const availableCapabilities=allCapabilities.filter(item=>{
+   const categoryAllowed=!this.capabilityCategories||this.capabilityCategories.has(item.category);
+   const haystack=[item.capability,item.description,item.category,item.agentKey].filter(Boolean).join(" ").toLocaleLowerCase();
+   const patternAllowed=!this.capabilityPatterns.length||this.capabilityPatterns.some(pattern=>haystack.includes(pattern));
+   return categoryAllowed&&patternAllowed;
+  });
+  const coreContext=this.core.createRunContext({principal,requestId,signal,metadata:{...metadata,master:this.id}});
   const generated=await this.planCreator.create({
    goal:normalizedGoal,
    availableCapabilities,
@@ -99,8 +114,8 @@ export class OpenMindMaster {
    result:{
     ...generated,
     master:{
-     id:"openmind-master",
-     core:"openmind-core",
+     id:this.id,
+     core:this.core.id || "openmind-core",
      planner:"generative-plan-creator",
      availableAgentCount:new Set(availableCapabilities.map(item=>item.agentKey)).size,
      availableCapabilityCount:availableCapabilities.length
@@ -235,6 +250,70 @@ export class OpenMindMaster {
    }
   };
  }
+}
+
+/**
+ * One primary coordinator with any number of keyword-routed specialist Masters.
+ * Every Master still validates plans against the live capability registry.
+ */
+export class OpenMindMasterCouncil {
+ constructor({primary,id="openmind-master-council",specialists=[]}={}) {
+  if(!primary||typeof primary.plan!=="function"||typeof primary.run!=="function")throw new TypeError("primary Master must implement plan() and run()");
+  this.id=id;this.primaryId=primary.id||"openmind-master";this.masters=new Map();
+  this.register(primary,{id:this.primaryId,role:"primary",priority:0,keywords:[]});
+  for(const item of specialists){
+   if(!item||!item.master)throw new TypeError("specialists must contain Master registrations");
+   this.register(item.master,item);
+  }
+  this.primary=this.masters.get(this.primaryId).master;
+ }
+ register(master,{id=master?.id,role="specialist",priority=0,keywords=[]}={}) {
+  if(!master||typeof master.plan!=="function"||typeof master.run!=="function")throw new TypeError("Master must implement plan() and run()");
+  if(typeof id!=="string"||!id.trim())throw new TypeError("Master id is required");
+  if(!["primary","specialist"].includes(role))throw new TypeError("Master role must be primary or specialist");
+  if(!Number.isSafeInteger(priority))throw new TypeError("Master priority must be a safe integer");
+  if(!Array.isArray(keywords)||!keywords.every(item=>typeof item==="string"&&item.trim()))throw new TypeError("Master keywords must be non-empty strings");
+  if(this.masters.has(id))throw new Error("Duplicate Master id: "+id);
+  if(role==="primary"&&[...this.masters.values()].some(item=>item.role==="primary"))throw new Error("Master council already has a primary");
+  const record=Object.freeze({id,role,priority,keywords:Object.freeze(keywords.map(x=>x.trim())),master});
+  this.masters.set(id,record);
+  if(role==="primary"){this.primaryId=id;this.primary=master;}
+  return id;
+ }
+ _normalizeText(goal) {
+  const value=typeof goal==="string"?goal:[goal?.text,goal?.intent,goal?.description].filter(x=>typeof x==="string").join(" ");
+  return Array.from(value.normalize("NFD"))
+   .filter(char=>{const code=char.codePointAt(0);return code<768||code>879;})
+   .join("").toLocaleLowerCase();
+ }
+ resolve(goal={}) {
+  const text=this._normalizeText(goal);let best=null;
+  for(const record of this.masters.values()){
+   if(record.role!=="specialist")continue;
+   for(const keyword of record.keywords){
+    const normalized=this._normalizeText(keyword);
+    if(normalized&&text.includes(normalized)){
+     const candidate={record,keyword:normalized.length};
+     if(!best||candidate.keyword>best.keyword||(candidate.keyword===best.keyword&&record.priority>best.record.priority))best=candidate;
+    }
+   }
+  }
+  const selected=best?.record||this.masters.get(this.primaryId);
+  return {id:selected.id,role:selected.role,matchedKeyword:best?selected.keywords.find(k=>text.includes(this._normalizeText(k))):null};
+ }
+ listMasters() {
+  return [...this.masters.values()].map(({id,role,priority,keywords,master})=>({id,role,priority,keywords:[...keywords],coreId:master.core?.id||null}));
+ }
+ async _delegate(method,goal,options) {
+  const route=this.resolve(goal);let result=await this.masters.get(route.id).master[method](goal,options);
+  let fallback=false;
+  if(route.role==="specialist"&&result?.ok===false&&result.code==="NO_AVAILABLE_AGENT_CAPABILITIES"){
+   result=await this.primary[method](goal,options);fallback=true;
+  }
+  return {...result,masterRoute:{...route,fallback}};
+ }
+ async plan(goal={},options={}) {return this._delegate("plan",goal,options);}
+ async run(goal={},options={}) {return this._delegate("run",goal,options);}
 }
 
 export default AgentPipelineOrchestrator;

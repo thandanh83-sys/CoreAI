@@ -47,6 +47,8 @@ jobs:
           python-version: "3.12"
       - name: Run provider-independent Prompt Linter tests
         run: python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
+      - name: Test OpenMind OM-0 tokenizer and model contract
+        run: python -m unittest discover -s library/foundation_models -p 'test_*.py' -v
       - name: Validate benchmark registry and safe evolution defaults
         run: python scripts/validate-benchmarks.py
       - name: Validate governance and adapter contract schemas

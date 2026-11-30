@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { componentRegistry, openMindCore } from "../core_systems/component_registry.js";
 
@@ -34,9 +35,8 @@ export const AgentRegistry = {
     for (const key of Object.keys(AgentMap)) delete AgentMap[key];
     for (const key of Object.keys(this.agents)) delete this.agents[key];
 
-    const report = rootDirectory
-      ? await componentRegistry.loadFromDirectory(rootDirectory)
-      : await componentRegistry.loadFromCatalog({catalogIndexPath:catalogPath,repositoryRoot:root});
+    if (rootDirectory) throw new Error("AgentRegistry runtime discovery is index-only; use CATALOG/index.json.");
+    const report = await componentRegistry.loadFromCatalog({catalogIndexPath:catalogPath,repositoryRoot:root});
     report.agentErrors = [];
     for (const component of componentRegistry.list({type:"agent",enabledOnly:true})) {
       if (AgentMap[component.manifest.agent_key]) continue;
@@ -62,7 +62,7 @@ export const AgentRegistry = {
     const components = componentRegistry.list({type:"agent",enabledOnly:true});
     const componentByAgentKey = new Map(components.map(component => [
       component.manifest.agent_key,
-      component.id
+      component
     ]));
     return Object.entries(this.agents).flatMap(([agentKey,info]) =>
       Object.entries(info.capabilities || {}).map(([capability,methodName]) => ({
@@ -70,7 +70,8 @@ export const AgentRegistry = {
         agentKey,
         agentName:info.name || agentKey,
         methodName,
-        componentId:componentByAgentKey.get(agentKey) || null,
+        componentId:componentByAgentKey.get(agentKey)?.id || null,
+        category:componentByAgentKey.get(agentKey)?.manifest.category || null,
         description:info.description || ""
       }))
     ).sort((a,b) => a.capability.localeCompare(b.capability) || a.agentKey.localeCompare(b.agentKey));
@@ -94,7 +95,7 @@ export const AgentRegistry = {
     return bestMatch;
   },
 
-  async dispatch(intent,payload={}, {agentKey,coreContext}={}) {
+  async dispatch(intent,payload={}, {agentKey,coreContext,core=null}={}) {
     const candidates = agentKey ? [[agentKey,this.agents[agentKey]]] : Object.entries(this.agents);
     for (const [key,info] of candidates) {
       if (!info) continue;
@@ -103,11 +104,12 @@ export const AgentRegistry = {
         const values = payload && typeof payload === "object" && !Array.isArray(payload)
           ? {...payload}
           : {input:payload};
+        const selectedCore = core || values.core || coreContext?.core || openMindCore;
         const sharedContext = coreContext || values.coreContext ||
-          openMindCore.createRunContext({principal:values.principal ?? null});
+          selectedCore.createRunContext({principal:values.principal ?? null});
         return AgentMap[key][methodName]({
           ...values,
-          core:openMindCore,
+          core:selectedCore,
           coreContext:sharedContext
         });
       }
@@ -146,7 +148,7 @@ export async function createOpenMindMaster(options = {}) {
     throw new TypeError("core must implement run contexts and shared services");
   }
 
-  const [{OpenMindMaster},{GenerativePlanCreator},{ModelProviderRouter,GenerativeAI,GenerativeConversation,createOpenAICompatibleProvider}] = await Promise.all([
+  const [{OpenMindMaster,OpenMindMasterCouncil},{GenerativePlanCreator},{ModelProviderRouter,GenerativeAI,GenerativeConversation,createOpenAICompatibleProvider}] = await Promise.all([
     import("./agent_pipeline_orchestrator/index.js"),
     import("./task_playbook_planner/index.js"),
     import("../data_and_model_adapters/model_provider_router/index.js")
@@ -203,4 +205,89 @@ export async function dispatchDetectedIntent(text,payload={}) {
   if (!detected) return null;
   const result = await AgentRegistry.dispatch(detected.intent,payload,{agentKey:detected.agentKey});
   return {...detected,result};
+}
+
+
+/**
+ * Builds a primary Master and catalog-defined specialist Masters.
+ * Profiles describe routing policy only; agent identities are resolved live from the index.
+ */
+export async function createOpenMindMasterNetwork(options = {}) {
+  if (!options || typeof options !== "object" || Array.isArray(options)) {
+    throw new TypeError("options must be an object");
+  }
+  const {
+    masterProfiles:providedProfiles = null,
+    catalogIndexPath:catalogPath = catalogIndexPath,
+    core = openMindCore,
+    ...masterOptions
+  } = options;
+  const index = JSON.parse(await readFile(catalogPath,"utf8"));
+  const profiles = providedProfiles || index.master_profiles;
+  if (!Array.isArray(profiles) || !profiles.length) throw new Error("CATALOG/index.json must define master_profiles");
+  const primaryProfiles = profiles.filter(profile => profile?.role === "primary");
+  if (primaryProfiles.length !== 1) throw new Error("Master network requires exactly one primary profile");
+  const primaryProfile = primaryProfiles[0];
+
+  const createProfileMaster = (profile,selectedCore,extra = {}) => createOpenMindMaster({
+    ...masterOptions,...extra,core:selectedCore,id:profile.id,
+    capabilityPatterns:profile.capability_patterns || [],
+    capabilityCategories:profile.capability_categories || null
+  });
+  const primary = await createProfileMaster(primaryProfile,core);
+  const council = new OpenMindMasterCouncil({primary,id:"openmind-master-council"});
+  const sharedRouter = core.getService("modelProviderRouter");
+
+  for (const profile of profiles.filter(item => item.role === "specialist")) {
+    if (typeof profile.id !== "string" || !profile.id.trim()) throw new TypeError("Every specialist Master requires an id");
+    const specialistCore = profile.core_id && typeof core.createChildCore === "function"
+      ? core.createChildCore({id:profile.core_id})
+      : core;
+    const specialistOptions = {...masterOptions};
+    delete specialistOptions.providers;
+    delete specialistOptions.openAICompatible;
+    delete specialistOptions.modelProviderRouter;
+    if (sharedRouter) specialistOptions.modelProviderRouter = sharedRouter;
+    const master = await createProfileMaster(profile,specialistCore,specialistOptions);
+    council.register(master,{
+      id:profile.id,role:"specialist",priority:profile.priority ?? 0,keywords:profile.keywords || []
+    });
+  }
+  return council;
+}
+
+/**
+ * Compose a primary Master and specialist Masters from CATALOG/index.json.
+ * Child Cores inherit shared services while allowing domain-local overrides.
+ */
+export async function createOpenMindMasterNetwork(options = {}) {
+  if (!options || typeof options !== "object" || Array.isArray(options)) throw new TypeError("options must be an object");
+  const {masterProfiles:providedProfiles=null,catalogIndexPath:catalogPath=catalogIndexPath,core=openMindCore,...masterOptions}=options;
+  const index=JSON.parse(await readFile(catalogPath,"utf8"));
+  const profiles=providedProfiles||index.master_profiles;
+  if(!Array.isArray(profiles)||!profiles.length)throw new Error("CATALOG/index.json must define master_profiles");
+  const primaryProfiles=profiles.filter(profile=>profile?.role==="primary");
+  if(primaryProfiles.length!==1)throw new Error("Master network requires exactly one primary profile");
+  const primaryProfile=primaryProfiles[0];
+  const createProfileMaster=(profile,selectedCore,extra={})=>createOpenMindMaster({
+    ...masterOptions,...extra,core:selectedCore,id:profile.id,
+    capabilityPatterns:profile.capability_patterns||[],
+    capabilityCategories:profile.capability_categories||null
+  });
+  const primary=await createProfileMaster(primaryProfile,core);
+  const council=new OpenMindMasterCouncil({primary,id:"openmind-master-council"});
+  const sharedRouter=core.getService("modelProviderRouter");
+  for(const profile of profiles.filter(item=>item.role==="specialist")){
+    if(typeof profile.id!=="string"||!profile.id.trim())throw new TypeError("Every specialist Master requires an id");
+    const specialistCore=profile.core_id&&typeof core.createChildCore==="function"
+      ?core.createChildCore({id:profile.core_id}):core;
+    const specialistOptions={...masterOptions};
+    delete specialistOptions.providers;
+    delete specialistOptions.openAICompatible;
+    delete specialistOptions.modelProviderRouter;
+    if(sharedRouter)specialistOptions.modelProviderRouter=sharedRouter;
+    const master=await createProfileMaster(profile,specialistCore,specialistOptions);
+    council.register(master,{id:profile.id,role:"specialist",priority:profile.priority??0,keywords:profile.keywords||[]});
+  }
+  return council;
 }

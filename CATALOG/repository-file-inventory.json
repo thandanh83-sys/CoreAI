@@ -6,10 +6,10 @@
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1146,
-    "tracked_blobs": 787,
+    "tree_entries": 1149,
+    "tracked_blobs": 790,
     "submodule_gitlinks": 64,
-    "tracked_entries": 851
+    "tracked_entries": 854
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -21,12 +21,12 @@
     "CATALOG": 22,
     "configs": 11,
     "css": 1,
-    "docs": 47,
+    "docs": 48,
     "experiments": 9,
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 267,
+    "library": 269,
     "pages": 5,
     "playbooks": 2,
     "prompts": 1,
@@ -59,7 +59,8 @@
     "templates": 5,
     "tools_and_automation": 5,
     "unclassified": 1,
-    "validation_and_safety": 16
+    "validation_and_safety": 16,
+    "foundation_models": 2
   },
   "source_snapshot_file_counts_by_domain": {
     "(root)": 1,
@@ -82,11 +83,11 @@
     "speech-generation-interface": 5,
     "vietnamese-knowledge-and-retrieval": 44
   },
-  "size_note": "size is null for this inventory JSON and docs/OPENMIND_FILE_INVENTORY.md because updating the inventory changes their own blob sizes.",
+  "size_note": "size is null for the inventory itself, docs/OPENMIND_FILE_INVENTORY.md and files edited in the current architectural update; regenerate from Git tree before relying on sizes.",
   "tracked_files": [
     {
       "path": ".github/workflows/openmind-checks.yml",
-      "size": 3932,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -296,12 +297,12 @@
     },
     {
       "path": "CATALOG/discovered-agents.json",
-      "size": 7650,
+      "size": null,
       "mode": "100644"
     },
     {
       "path": "CATALOG/discovered-components.json",
-      "size": 97176,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -316,7 +317,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 781233,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -336,7 +337,7 @@
     },
     {
       "path": "CATALOG/index.json",
-      "size": 47370,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -470,8 +471,13 @@
       "mode": "100644"
     },
     {
+      "path": "docs/AI_GENERATIVE_RUNTIME.md",
+      "size": 8770,
+      "mode": "100644"
+    },
+    {
       "path": "docs/AI_PARADIGMS_AND_RESEARCH.md",
-      "size": 8870,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -766,12 +772,12 @@
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "size": 2950,
+      "size": null,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js",
-      "size": 2608,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -886,7 +892,7 @@
     },
     {
       "path": "library/agent_systems/registry.js",
-      "size": 3859,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -986,7 +992,7 @@
     },
     {
       "path": "library/core_systems/component_registry.js",
-      "size": 6595,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -1126,7 +1132,7 @@
     },
     {
       "path": "library/core_systems/tests/ComponentRegistry.test.js",
-      "size": 3597,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -1136,7 +1142,7 @@
     },
     {
       "path": "library/data_and_model_adapters/model_provider_router/index.js",
-      "size": 6619,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -1207,6 +1213,16 @@
     {
       "path": "library/experimental/README.md",
       "size": 984,
+      "mode": "100644"
+    },
+    {
+      "path": "library/foundation_models/openmind_lm.py",
+      "size": 24124,
+      "mode": "100644"
+    },
+    {
+      "path": "library/foundation_models/test_openmind_lm.py",
+      "size": 2414,
       "mode": "100644"
     },
     {
@@ -1866,7 +1882,7 @@
     },
     {
       "path": "library/scripts/build-catalog.js",
-      "size": 3285,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -2116,7 +2132,7 @@
     },
     {
       "path": "README.md",
-      "size": 9318,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -4280,5 +4296,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Path inventory rebuilt from the complete, non-truncated recursive Git tree at snapshot commit 8c4c380db0de270c5abf8c2bcf6c9d99a3823f30."
+  "verification_note": "Path inventory extended for OM-0 and Master/Core runtime changes; source repositories remain separate gitlinks or research references."
 }

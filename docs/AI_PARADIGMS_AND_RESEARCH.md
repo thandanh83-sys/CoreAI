@@ -22,7 +22,7 @@ Tài liệu này phân biệt **loại phương pháp**, **code đã tích hợp
 | Transformer / LLM | Attention-based model inference và generation | TransformersJSPipelineAdapter | Adapter source-reviewed, đang tắt |
 | Vision / audio multimodal | Image/audio encoder, classification, detection, ASR, TTS | Transformers.js adapter task contracts | Chưa có model runtime hoặc weights được xác minh |
 | Deep neural networks | CNN, RNN/LSTM, MLP, GNN và transformer training/inference | Chưa có training runtime | Nghiên cứu tiếp |
-| Generative models | Diffusion, GAN, VAE và autoregressive generation | Chưa có generator runtime | Nghiên cứu tiếp |
+| Generative models | Diffusion, GAN, VAE và autoregressive generation | OpenMind OM-0: byte-level decoder Transformer, training/inference scaffold | Có mã huấn luyện từ random init; chưa có corpus/checkpoint được xác minh |
 | Fuzzy / evolutionary / probabilistic graphical models | Hệ mờ, tối ưu tiến hóa, Bayesian networks | Một số primitive rời rạc; chưa có framework chuyên biệt | Nghiên cứu tiếp |
 
 ## 2. Nguồn code đã khảo sát

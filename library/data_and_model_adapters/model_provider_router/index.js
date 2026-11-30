@@ -519,7 +519,7 @@ export async function createOpenMindRuntime({
  model,baseURL,apiKey=null,timeoutMs=120000,maxTokens=2048,
  fetchImpl=globalThis.fetch,registry=null,core=null
 }={}){
- const [{createOpenMindMaster,AgentRegistry},{openMindCore}]=await Promise.all([
+ const [{createOpenMindMasterNetwork,AgentRegistry},{openMindCore}]=await Promise.all([
   import("../../agent_systems/registry.js"),
   import("../../core_systems/component_registry.js")
  ]);
@@ -527,7 +527,7 @@ export async function createOpenMindRuntime({
  const selectedRegistry=registry||AgentRegistry;
  const defaults=resolveOpenMindRuntimeConfig();
  const config={model:model||defaults.model,baseURL:baseURL||defaults.baseURL,apiKey,timeoutMs,maxTokens};
- const master=await createOpenMindMaster({
+ const master=await createOpenMindMasterNetwork({
   registry:selectedRegistry,core:selectedCore,model:config.model,
   openAICompatible:{
    id:"openmind-local-model",baseURL:config.baseURL,model:config.model,

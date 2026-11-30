@@ -121,35 +121,38 @@ export class ComponentRegistry {
     if (!index || typeof index !== "object" || Array.isArray(index)) {
       throw new TypeError("Catalog index must be a JSON object");
     }
-    if (typeof index.discovered_components !== "string") {
-      throw new Error("Catalog index must reference discovered_components");
+    const descriptors = Array.isArray(index.runtime_components) ? index.runtime_components : null;
+    let legacyCatalog = null;
+    if (!descriptors) {
+      if (typeof index.discovered_components !== "string") {
+        throw new Error("Catalog index must contain runtime_components");
+      }
+      const catalogPath = resolveWithinRoot(root,index.discovered_components,"discovered_components");
+      legacyCatalog = JSON.parse(await readFile(catalogPath,"utf8"));
+      if (!legacyCatalog || typeof legacyCatalog !== "object" || !Array.isArray(legacyCatalog.components)) {
+        throw new TypeError("Discovered component catalog must contain a components array");
+      }
     }
-
-    const catalogPath = resolveWithinRoot(root,index.discovered_components,"discovered_components");
-    const catalog = JSON.parse(await readFile(catalogPath,"utf8"));
-    if (!catalog || typeof catalog !== "object" || !Array.isArray(catalog.components)) {
-      throw new TypeError("Discovered component catalog must contain a components array");
-    }
-
+    const catalogComponents = descriptors || legacyCatalog.components;
     const report = {
-      source:"catalog-index",
-      indexPath,
-      discovered:catalog.components.length,
-      loaded:[],
-      skipped:[],
-      errors:[]
+      source: descriptors ? "catalog-index-runtime-components" : "catalog-index-legacy-fallback",
+      indexPath, discovered:catalogComponents.length, loaded:[], skipped:[], errors:[]
     };
 
-    for (const descriptor of catalog.components) {
+    for (const descriptor of catalogComponents) {
       try {
         if (!descriptor || typeof descriptor !== "object" || Array.isArray(descriptor)) {
           throw new TypeError("Catalog component entry must be an object");
         }
-        const manifestPath = resolveWithinRoot(root,descriptor.manifest_path,"manifest_path");
-        const manifest = validateManifest(JSON.parse(await readFile(manifestPath,"utf8")),manifestPath);
+        const manifestPath = descriptors
+          ? indexPath + "#runtime_components/" + String(descriptor.id || "unknown")
+          : resolveWithinRoot(root,descriptor.manifest_path,"manifest_path");
+        const manifest = descriptors
+          ? validateManifest(descriptor,manifestPath)
+          : validateManifest(JSON.parse(await readFile(manifestPath,"utf8")),manifestPath);
         if (descriptor.id !== manifest.id || descriptor.type !== manifest.type ||
             descriptor.enabled !== manifest.enabled) {
-          throw new Error("Catalog entry is stale or does not match its component manifest");
+          throw new Error("Catalog entry is stale or does not match its runtime descriptor");
         }
         if (!manifest.enabled) {
           report.skipped.push({id:manifest.id,reason:"disabled"});
@@ -164,16 +167,16 @@ export class ComponentRegistry {
         if (manifest.entrypoint) {
           const componentDirectory = resolveWithinRoot(root,descriptor.component_path,"component_path");
           const entrypointPath = resolveEntrypoint(componentDirectory,manifest.entrypoint);
-          const declaredEntrypoint = resolveWithinRoot(root,descriptor.entrypoint_path,"entrypoint_path");
-          if (entrypointPath !== declaredEntrypoint) {
-            throw new Error("Catalog entrypoint path does not match its component manifest");
+          if (descriptor.entrypoint_path !== null && descriptor.entrypoint_path !== undefined) {
+            const declaredEntrypoint = resolveWithinRoot(root,descriptor.entrypoint_path,"entrypoint_path");
+            if (entrypointPath !== declaredEntrypoint) {
+              throw new Error("Catalog entrypoint path does not match its runtime descriptor");
+            }
           }
           const namespace = await import(pathToFileURL(entrypointPath).href);
           const exportName = manifest.export || "default";
           instance = exportName === "*" ? namespace : namespace[exportName];
-          if (instance === undefined) {
-            throw new Error("Export '" + exportName + "' not found in " + manifest.entrypoint);
-          }
+          if (instance === undefined) throw new Error("Export '" + exportName + "' not found in " + manifest.entrypoint);
         } else if (descriptor.entrypoint_path !== null && descriptor.entrypoint_path !== undefined) {
           throw new Error("Catalog declares an entrypoint for a metadata-only component");
         }
@@ -235,11 +238,15 @@ export const componentRegistry = new ComponentRegistry();
  * Global services are host-injected; mutable request data stays in run contexts.
  */
 export class OpenMindCore {
-  constructor({registry = componentRegistry} = {}) {
+  constructor({registry = componentRegistry,parent = null,id = "openmind-core"} = {}) {
     if (!registry || typeof registry.list !== "function" || typeof registry.get !== "function") {
       throw new TypeError("registry must implement list() and get()");
     }
+    if (typeof id !== "string" || !id.trim()) throw new TypeError("core id is required");
+    if (parent !== null && !(parent instanceof OpenMindCore)) throw new TypeError("parent must be an OpenMindCore");
+    this.id = id.trim();
     this.registry = registry;
+    this.parent = parent;
     this.services = new Map();
   }
 
@@ -252,7 +259,19 @@ export class OpenMindCore {
   }
 
   getService(name) {
-    return this.services.get(name) ?? null;
+    if (this.services.has(name)) return this.services.get(name);
+    return this.parent ? this.parent.getService(name) : null;
+  }
+
+  listServices() {
+    const inherited = this.parent ? this.parent.listServices() : new Map();
+    for (const [name,service] of this.services) inherited.set(name,service);
+    return inherited;
+  }
+
+  createChildCore({id,registry = this.registry} = {}) {
+    if (typeof id !== "string" || !id.trim()) throw new TypeError("child core id is required");
+    return new OpenMindCore({registry,parent:this,id:id.trim()});
   }
 
   unregisterService(name) {
@@ -274,7 +293,7 @@ export class OpenMindCore {
     return Object.freeze({
       core:this,
       registry:this.registry,
-      services:this.services,
+      services:this.listServices(),
       principal,
       requestId,
       signal,
