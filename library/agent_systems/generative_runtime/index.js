@@ -740,7 +740,8 @@ export class OpenMindGenerativeRuntime {
         botId,
         input: { text: message.trim(), inputLanguage: input.language, outputLanguage },
         sessionId,
-        signal
+        signal,
+        systemPrompt
       });
       const answer = botResult.answer || botResult.message || "";
       const output = answer ? normalizeResponse({ ok: botResult.ok, message: answer }, {
