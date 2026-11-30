@@ -38,6 +38,13 @@ class ByteTokenizerTests(unittest.TestCase):
         self.assertNotIn(ByteTokenizer.BOS_ID, initial)
 
 
+    def test_incomplete_trailing_character_is_trimmed_at_boundary(self):
+        self.assertEqual(
+            ByteTokenizer.complete_prefix_length([ByteTokenizer.BOS_ID, 65, 0xE3, 0x81]),
+            2,
+        )
+
+
 @unittest.skipIf(torch is None, "PyTorch is not installed in this test environment")
 class OpenMindModelTests(unittest.TestCase):
     def setUp(self):

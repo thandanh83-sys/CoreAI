@@ -97,6 +97,24 @@ class ByteTokenizer:
             allowed.append(eos_token_id)
         return allowed
 
+    @staticmethod
+    def complete_prefix_length(token_ids: Iterable[int]) -> int:
+        """Find the token boundary before an incomplete trailing UTF-8 character."""
+        byte_positions: list[int] = []
+        raw = bytearray()
+        values = list(token_ids)
+        for index, token_id in enumerate(values):
+            if isinstance(token_id, int) and 0 <= token_id <= 0xFF:
+                raw.append(token_id)
+                byte_positions.append(index)
+        try:
+            raw.decode("utf-8", errors="strict")
+        except UnicodeDecodeError as error:
+            if error.reason == "unexpected end of data" and error.end == len(raw):
+                return byte_positions[error.start]
+            raise ValueError("Generated output contains an invalid UTF-8 sequence") from error
+        return len(values)
+
 
 @dataclass(frozen=True)
 class ModelConfig:
@@ -332,6 +350,11 @@ if torch is not None:
                 generated = torch.cat((generated, next_token), dim=1)
                 if eos_token_id is not None and torch.all(next_token == eos_token_id):
                     break
+            if constrain_utf8:
+                for row in range(generated.size(0)):
+                    safe_length = ByteTokenizer.complete_prefix_length(generated[row].tolist())
+                    if safe_length < generated.size(1):
+                        generated[row, safe_length:] = ByteTokenizer.PAD_ID
             return generated
 else:
     class OpenMindDecoderLM:
