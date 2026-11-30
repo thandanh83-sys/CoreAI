@@ -37,7 +37,7 @@ A capability can exist at one layer without the entire end-to-end product capabi
 The starting verified parent tree contained **780 tracked file blobs and 64 submodule gitlinks**. The current file map adds its own catalog, documentation, validator and experimental AI ensemble artifacts; the exact updated totals are maintained in [the live inventory](OPENMIND_FILE_INVENTORY.md). The complete Git tree is not truncated. Submodule internals are separate repositories and are not expanded into the parent tree inventory.
 
 Current verified repository foundations include:
-- 64 component manifests, 63 enabled components;
+- 65 component manifests, 64 enabled components;
 - 5 registered native agent manifests;
 - 48 pinned AI ecosystem source submodules and 17 metadata-only AI references;
 - 9 task-bot blueprints in `agents/bots/registry.json`, not 9 running bots;
@@ -247,8 +247,8 @@ The nine bot entries in `agents/bots/registry.json` now distinguish **native com
 
 The mapping covers Research Analyst, Study Tutor, Software Engineer, Document Analyst, Content Studio, Voice Assistant, Multimodal Observer, Project Coordinator and Robotics Researcher. It does not claim that each bot can perform its full mission end to end. For example, native ASR/TTS, PDF/DOCX parsing, sandboxed code execution, multimodal inference, distributed queues and robotics adapters remain gaps.
 
-`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates **7,355 relationship records, separated into 1,786 candidate hypotheses and 5,465 reference-only relations**:
-- 1,223 component-pair hypotheses across same-type, same-category and selected cross-category collisions;
+`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates **7,402 relationship records, separated into 1,833 candidate hypotheses, 5,465 reference-only relations, 95 already-declared blueprint relations and 9 blocked disabled-component relations**:
+- 1,261 component-pair hypotheses across same-type, same-category and selected cross-category collisions;
 - 36 bot-to-bot pairs;
 - 576 bot-to-component extensions;
 - 45 bot-to-agent pairs;
@@ -260,11 +260,11 @@ The mapping covers Research Analyst, Study Tutor, Software Engineer, Document An
 - cross-category pairs selected from an explicit interaction map;
 - every bot-to-bot pair derived from native compositions (9 choose 2 = 36).
 
-The generator records missing/disabled references, duplicate IDs inside bot blueprints, invalid platform/proxy component references, direct dependency evidence, shared declared capabilities, participating categories, component status, and capability gaps. It distinguishes dependency-backed pairs from weak category/type heuristics. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
+The generator records missing/disabled references, duplicate IDs inside bot blueprints, invalid platform/proxy component references, direct dependency evidence, shared declared capabilities, participating categories, component status, and capability gaps. It distinguishes dependency-backed pairs from weak category/type heuristics. The current registry has 26 native component dependency edges, of which 23 occur inside generated component-pair hypotheses. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
 
 ## 14. Inventory and development discipline
 
-The current parent repository has **785 tracked file blobs and 64 submodule pointers**. The submodule internals are not part of the parent file count. Every tracked path is classified in [OPENMIND_FILE_ARCHITECTURE.md](OPENMIND_FILE_ARCHITECTURE.md); the complete paths and pins are in [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [repository-file-inventory.json](../CATALOG/repository-file-inventory.json).
+The current parent repository has **787 tracked file blobs and 64 submodule pointers**. The submodule internals are not part of the parent file count. Every tracked path is classified in [OPENMIND_FILE_ARCHITECTURE.md](OPENMIND_FILE_ARCHITECTURE.md); the complete paths and pins are in [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [repository-file-inventory.json](../CATALOG/repository-file-inventory.json).
 
 No new upstream repository is added by default. New development should:
 1. Start from a specific capability gap in the native catalog.
@@ -279,11 +279,11 @@ No new upstream repository is added by default. New development should:
 The strongest final system is not the largest combination. It is the smallest coherent composition that reliably covers the task, exposes its limits, handles failure and remains governable.
 
 
-## 15. File-level map and first native AI-to-AI experiment
+## 15. File-level map and promoted native AI-to-AI component
 
-The file-level architecture map is in `CATALOG/file-architecture-map.json`. It covers all 785 tracked parent-repository paths and records stable file IDs, entity classes, roles, manifest ownership, input/output declarations, composability and evidence level. 30 unmatched `library/` paths are explicitly marked `Unknown`; review their contents before assigning runtime responsibilities. 64 submodule pointers are separate pinned references and their inner files are not part of this count.
+The file-level architecture map is in `CATALOG/file-architecture-map.json`. It covers all 787 tracked parent-repository paths and records stable file IDs, entity classes, roles, manifest ownership, input/output declarations, composability and evidence level. 30 unmatched `library/` paths are explicitly marked `Unknown`; review their contents before assigning runtime responsibilities. 64 submodule pointers are separate pinned references and their inner files are not part of this count.
 
-A first native AI × AI composition is implemented in `experiments/capability-fusion-lab/native-ensemble.mjs`:
+The native AI × AI composition is now an official library component at `library/machine_learning/probability_averaging_ensemble/`; `experiments/capability-fusion-lab/native-ensemble.mjs` remains a compatibility entrypoint:
 - `KNearestNeighborsClassifier` + `DecisionTreeClassifier`;
 - probability averaging across two independently fitted classical ML estimators;
 - a maximum of eight estimators, unique IDs and positive finite weights;
