@@ -11,6 +11,7 @@ Thư mục này bổ sung các trường phái học máy cổ điển bằng im
 | `naive-bayes-text-classifier` | Bayesian / probabilistic | Supervised | Phân loại văn bản bằng xác suất và Laplace smoothing |
 | `knn-classifier` | Instance-based / distance learning | Supervised | Phân loại theo láng giềng gần nhất |
 | `decision-tree-classifier` | Tree-based learning | Supervised | Tách đặc trưng số bằng Gini impurity |
+| `probability-averaging-ensemble` | Ensemble learning | Supervised | Gộp xác suất từ nhiều classifier cục bộ theo trọng số, kiểm tra đủ nhãn và chuẩn hóa |
 | `kmeans-clustering` | Centroid-based clustering | Unsupervised | Gom nhóm vector số và đo inertia |
 | `collaborative-filtering-recommender` | Recommender systems | Neighborhood-based | Gợi ý item từ rating của người dùng tương đồng |
 | `q-learning-agent` | Reinforcement learning | Model-free, tabular | Cập nhật Q-value bằng temporal difference |
@@ -33,7 +34,8 @@ console.log(model.classify("bầu trời xanh"));
 
 ## Phân biệt phạm vi
 
-- **Naive Bayes, KNN, Decision Tree, K-Means, Q-Learning và Collaborative Filtering** là thuật toán học máy/ra quyết định có implementation cục bộ.
+- **Naive Bayes, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Q-Learning và Collaborative Filtering** là thuật toán học máy/ra quyết định có implementation cục bộ.
+- **ProbabilityAveragingEnsemble** cung cấp factory ghép KNN + Decision Tree nội bộ; benchmark synthetic cố định trong test đo 85/90 dự đoán đúng so với 80/90 của từng baseline trên cùng holdout. Đây là bằng chứng cho fixture benchmark, không phải cam kết ưu thế trên dữ liệu thực tế. Cần benchmark domain thật trước khi chọn model cho production.
 - **VectorSimilarityIndex** nhận embedding có sẵn; nó không tạo embedding và không tự biến TF-IDF thành semantic embedding.
 - **TransformersJSPipelineAdapter** chỉ gọi factory do host cung cấp. Manifest đang `enabled: false`; chưa có model package, model weights, tokenizer hay inference runtime được cài và xác minh.
 - Các module này không phải LLM, không tự học khi ứng dụng đang chạy trừ khi caller gọi `fit`/ `update`/ `train` tương ứng, và không thay thế đánh giá chất lượng trên dataset thực tế.
