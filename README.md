@@ -100,7 +100,6 @@ python scripts/validate-contract-schemas.py
 <p align="center">
   <img src="assets/svg-library/brand-mark-light.svg" width="52" alt="OpenMind brand mark" />
   &nbsp;&nbsp;
-  <img src="assets/svg-library/jade-leaf-emblem.svg" width="52" alt="Biểu trưng lá ngọc" />
 </p>
 
 Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`; các SVG khác được quản lý trong cùng một thư mục, không chia theo dự án. Xem [quy ước thư viện SVG](assets/svg-library/README.md).
