@@ -5,7 +5,8 @@
     "decision-tree-classifier",
     "kmeans-clustering",
     "collaborative-filtering-recommender",
-    "q-learning-agent"
+    "q-learning-agent",
+    "probability-averaging-ensemble"
   ],
   "related_modules": {
     "vector_similarity_index": "library/knowledge_systems/vector_similarity_index/",
