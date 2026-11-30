@@ -16,7 +16,7 @@ This catalog assigns each tracked file a stable ID, entity class, architectural 
 
 The manifest keeps global policy, summaries, entity registries, I/O profiles, composability profiles and an ordered shard index. The five original sorted shards and supplemental part-006 are preserved. Eight new native module/documentation paths and the part-007 shard record are in part-007; four candidate-generator helpers plus part-008 are in the eighth shard, bringing coverage to 816 files.
 
-The validator loads all seven shards, verifies their record counts and path ranges, then checks every record contract and compares the combined path list with the repository inventory.
+The validator loads all eight shards, verifies their record counts and path ranges, then checks every record contract and compares the combined path list with the repository inventory.
 
 ## File classification
 
