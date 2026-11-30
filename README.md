@@ -61,7 +61,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 
 Catalog hiện có **64 component manifest (63 enabled)**, **05 agent manifest** và **09 bot blueprint**. Các bot đã được ánh xạ sang component nội bộ nhưng chưa được kích hoạt thành runtime. Đây là chỉ số catalog/manifest, không phải số dịch vụ production đang chạy.
 
-OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn bên ngoài theo mặc định; giữ `sources/` làm kho tham khảo; ưu tiên kết hợp component hiện có, kiểm thử va chạm, đo bằng baseline và chỉ giữ tổ hợp có bằng chứng. Bộ sinh hiện tạo 2.071 bản ghi ứng viên giữa component, bot, agent và nhóm platform/proxy; tất cả đều chưa thực thi và chưa được đánh giá để promotion.
+OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn bên ngoài theo mặc định; giữ `sources/` làm kho tham khảo; ưu tiên kết hợp component hiện có, kiểm thử va chạm, đo bằng baseline và chỉ giữ tổ hợp có bằng chứng. Bộ sinh hiện tạo 7.355 bản ghi ứng viên giữa component, agent, bot, platform và proxy; tất cả đều chưa thực thi và chưa được đánh giá để promotion.
 
 ## Ranh giới cần đọc trước
 
