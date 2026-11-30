@@ -1435,6 +1435,31 @@
       "manifest_path": "library/input_processing/text_preprocessor/component.json"
     },
     {
+      "id": "unified-bot-runtime",
+      "type": "system",
+      "name": "Unified Bot Runtime",
+      "category": "agent_systems",
+      "keywords": [
+        "unified bot runtime",
+        "task bot registry",
+        "agent dispatch",
+        "capability gating",
+        "bounded delegation",
+        "host agent",
+        "runtime readiness"
+      ],
+      "capabilities": [
+        "register-and-inspect-catalog-bots",
+        "dispatch-only-declared-agent-capabilities",
+        "execute-configured-model-conversations",
+        "execute-configured-modality-adapters",
+        "bound-bot-collaboration-and-delegation",
+        "enforce-task-timeouts-and-retries",
+        "route-side-effects-through-host-agent"
+      ],
+      "manifest_path": "library/agent_systems/unified_bot_runtime/component.json"
+    },
+    {
       "id": "unified-memory",
       "type": "system",
       "name": "Provenance-Aware Unified Memory Ledger",
