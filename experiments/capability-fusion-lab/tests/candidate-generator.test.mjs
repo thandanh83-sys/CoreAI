@@ -30,8 +30,8 @@ const bots = [
 ];
 
 const platformGroups = [
-  { id: "agent-platforms", title: "Agent platforms", platform_kind: "agent_framework", platform_count: 3, modules: [{ coreai_related_components: ["agent"] }] },
-  { id: "client-platforms", title: "Client platforms", platform_kind: "client", platform_count: 2, modules: [{ coreai_related_components: ["agent", "search"] }] }
+  { id: "agent-platforms", title: "Agent platforms", platform_kind: "agent_framework", platform_count: 3, modules: [{ id: "agent-platform-a", coreai_related_components: ["agent"] }] },
+  { id: "client-platforms", title: "Client platforms", platform_kind: "client", platform_count: 2, modules: [{ id: "client-platform-a", coreai_related_components: ["agent", "search"] }] }
 ];
 const proxyGroups = [
   { id: "model-routing", title: "Model routing", module_count: 4 }
