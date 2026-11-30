@@ -7,8 +7,8 @@
 
 | Area | Verified state |
 |---|---:|
-| Recursive Git tree entries | 1,164 |
-| Tracked file blobs | 802 |
+| Recursive Git tree entries | 1,173 |
+| Tracked file blobs | 811 |
 | Pinned submodule gitlinks | 64 |
 | Files plus submodule pointers | 866 |
 | Tree response truncated | No |
@@ -44,8 +44,8 @@ The largest files outside `sources/` and generated `CATALOG/` data were reviewed
 |---|---:|---|
 | `experiments/capability-fusion-lab/matrix.json` | 56 KB | Structured experiment data; keep machine-readable |
 | `schemas/ai-metadata.schema.json` | 37 KB | One schema contract; split only if schema composition is introduced |
-| `library/data_and_model_adapters/model_provider_router/index.js` | 28 KB / 608 lines | Largest native JS module; contains router, provider adapter, generative service, conversation, runtime factory and CLI boundaries. Candidate for a staged module split with regression tests |
-| `experiments/capability-fusion-lab/candidate-generator.mjs` | 26 KB / 554 lines | Experiment-only generator; candidate for separating collision definitions from generation logic |
+| model_provider_router directory | Split into focused modules | Router, OpenAI-compatible transport, generation facade, conversation state, runtime factory and CLI have separate files. index.js remains the compatibility entrypoint. |
+| experiments/capability-fusion-lab/candidate-generator.mjs | 26 KB / 554 lines | Experiment-only candidate-generation pipeline; keep isolated from runtime. Further decomposition should follow output-section boundaries and existing tests. |
 | `agents/bots/registry.json` | 25 KB | Declarative registry; do not split without changing its loader contract |
 | `docs/AI_DEVELOPMENT_LOG.md` | 23 KB | Chronological log; keep as one timeline |
 | `docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md` | 21 KB | Planning document; split by lifecycle only if navigation becomes difficult |
@@ -93,3 +93,10 @@ Merge only after comparing actual exported APIs, behavior, dependencies and test
 - Do not delete source archives, research data, tests or disabled manifests merely because they are not active runtime components.
 - Do not modify HTML, CSS or presentation structure during internal library refactors unless explicitly requested.
 - Prefer small, testable commits over broad file moves.
+
+
+## 8. OM-0 architecture update
+
+OM-0 now supports RoPE positional encoding and grouped-query attention for new training runs. Learned positional embeddings and the original packed QKV shape remain available as defaults when loading older v1 configs, preserving checkpoint compatibility. New CLI training defaults to RoPE with four query heads and two KV heads. See the OM-0 training guide at library/foundation_models/README.md.
+
+The Hugging Face review distinguishes architecture references from loadable weights. GPT-2, SmolLM2 and Qwen2.5 use different vocabularies and dimensions; NlpHUST/gpt2-vietnamese is a Vietnamese comparison model, but its license was not declared in the metadata inspected. No third-party weights or unknown-license source code were imported.

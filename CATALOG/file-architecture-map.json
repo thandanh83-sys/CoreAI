@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "a9832a00860c79e9a8edd99e65f24892544cc9d7",
-  "generated_from": "Verified main-branch tree at a9832a00860c79e9a8edd99e65f24892544cc9d7; original five architecture shards preserved and four new implementation files recorded in a supplemental sixth shard.",
+  "source_snapshot_commit": "cd4b21528292ce52da95e87b7f613d92c7705975",
+  "generated_from": "Verified main-branch tree at cd4b21528292ce52da95e87b7f613d92c7705975; nine new repository paths (including this supplemental shard) are recorded in part-007.json.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 802,
-    "architecture_records": 802,
+    "tracked_file_paths": 811,
+    "architecture_records": 811,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,27 +18,27 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 802,
+    "file_count": 811,
     "files_by_entity_class": {
       "TestBenchmark": 71,
       "Configuration": 11,
       "SourceReference": 352,
-      "MetadataCatalog": 19,
+      "MetadataCatalog": 20,
       "Agent": 10,
       "ArchitectureMetadata": 6,
       "Platform": 1,
       "Proxy": 2,
-      "Documentation": 85,
+      "Documentation": 86,
       "Bot": 1,
       "Asset": 31,
       "UI": 8,
-      "Module": 46,
-      "AI": 13,
+      "Module": 49,
+      "AI": 15,
       "Unknown": 30,
       "SchemaRule": 78,
       "PlatformAdapter": 3,
       "Core": 14,
-      "Tooling": 20,
+      "Tooling": 22,
       "Playbook": 1
     },
     "components": 65,
@@ -49,7 +49,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 34,
+    "files_needing_content_review": 41,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 30,
     "generated_candidate_hypotheses": 1833,
@@ -4609,10 +4609,10 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 802,
-    "shard_count": 6,
+    "count": 811,
+    "shard_count": 7,
     "records_per_shard": 160,
-    "strategy": "Preserve the five original sorted shards unchanged; store newly added native module records and the supplemental shard record in part-006.json.",
+    "strategy": "Preserve the original five sorted shards and supplemental part-006; record eight native module/documentation paths plus the seventh shard record in part-007.json.",
     "shards": [
       {
         "path": "CATALOG/file-architecture-map/files/part-001.json",
@@ -4649,6 +4649,12 @@
         "count": 5,
         "first_path": "CATALOG/file-architecture-map/files/part-006.json",
         "last_path": "library/prompt_engineering/prompt_linter/criteria_catalog.py"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-007.json",
+        "count": 9,
+        "first_path": "CATALOG/file-architecture-map/files/part-007.json",
+        "last_path": "library/foundation_models/README.md"
       }
     ]
   }

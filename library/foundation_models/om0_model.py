@@ -62,6 +62,14 @@ class ModelConfig:
     n_heads: int = 4
     dropout: float = 0.1
     rms_norm_eps: float = 1e-6
+    # Defaults preserve v1 checkpoint shapes. New CLI runs select RoPE + GQA.
+    n_kv_heads: int | None = None
+    position_embedding_type: str = "learned"
+    rope_theta: float = 10000.0
+
+    @property
+    def effective_kv_heads(self) -> int:
+        return self.n_heads if self.n_kv_heads is None else self.n_kv_heads
 
     def validate(self) -> "ModelConfig":
         if self.vocab_size != ByteTokenizer.VOCAB_SIZE:
@@ -70,6 +78,23 @@ class ModelConfig:
             raise ValueError("max_seq_len must be >= 8 and d_model must be >= 16")
         if self.n_layers < 1 or self.n_heads < 1 or self.d_model % self.n_heads:
             raise ValueError("n_layers/n_heads must be positive and d_model divisible by n_heads")
+        if self.n_kv_heads is not None and (
+            isinstance(self.n_kv_heads, bool) or not isinstance(self.n_kv_heads, int)
+        ):
+            raise ValueError("n_kv_heads must be an integer or None")
+        if not 1 <= self.effective_kv_heads <= self.n_heads:
+            raise ValueError("n_kv_heads must be between 1 and n_heads")
+        if self.n_heads % self.effective_kv_heads:
+            raise ValueError("n_kv_heads must divide n_heads for grouped-query attention")
+        head_dim = self.d_model // self.n_heads
+        if self.position_embedding_type not in ("learned", "rotary"):
+            raise ValueError("position_embedding_type must be 'learned' or 'rotary'")
+        if self.position_embedding_type == "rotary" and head_dim % 2:
+            raise ValueError("RoPE requires an even attention head dimension")
+        if isinstance(self.rope_theta, bool) or not isinstance(self.rope_theta, (int, float)):
+            raise ValueError("rope_theta must be a finite positive number")
+        if not math.isfinite(self.rope_theta) or self.rope_theta <= 0:
+            raise ValueError("rope_theta must be a finite positive number")
         if not 0.0 <= self.dropout < 1.0:
             raise ValueError("dropout must be in [0, 1)")
         if self.rms_norm_eps <= 0:
@@ -93,27 +118,63 @@ if torch is not None:
         def __init__(self, config: ModelConfig):
             super().__init__()
             self.heads = config.n_heads
+            self.kv_heads = config.effective_kv_heads
             self.head_dim = config.d_model // config.n_heads
-            self.qkv = nn.Linear(config.d_model, 3 * config.d_model, bias=False)
+            self.groups = self.heads // self.kv_heads
+            self.position_embedding_type = config.position_embedding_type
+            self.rope_theta = float(config.rope_theta)
+            query_width = config.d_model
+            key_value_width = self.kv_heads * self.head_dim
+            # Packed QKV preserves the old parameter shape when kv_heads == heads.
+            self.qkv = nn.Linear(config.d_model, query_width + 2 * key_value_width, bias=False)
             self.projection = nn.Linear(config.d_model, config.d_model, bias=False)
             self.attention_dropout = nn.Dropout(config.dropout)
             self.residual_dropout = nn.Dropout(config.dropout)
 
+        @staticmethod
+        def _split_heads(tensor, batch: int, sequence: int, heads: int, head_dim: int):
+            return tensor.view(batch, sequence, heads, head_dim).transpose(1, 2)
+
+        @staticmethod
+        def _rotate_half(value):
+            first, second = value.chunk(2, dim=-1)
+            return torch.cat((-second, first), dim=-1)
+
+        def _apply_rotary(self, query, key):
+            sequence = query.size(-2)
+            positions = torch.arange(sequence, device=query.device, dtype=torch.float32)
+            frequencies = torch.arange(0, self.head_dim, 2, device=query.device, dtype=torch.float32)
+            inverse_frequency = torch.exp(
+                -math.log(self.rope_theta) * frequencies / self.head_dim
+            )
+            angles = torch.outer(positions, inverse_frequency)
+            embedding = torch.cat((angles, angles), dim=-1)
+            cosine = embedding.cos()[None, None, :, :].to(dtype=query.dtype)
+            sine = embedding.sin()[None, None, :, :].to(dtype=query.dtype)
+            query = query * cosine + self._rotate_half(query) * sine
+            key = key * cosine + self._rotate_half(key) * sine
+            return query, key
+
         def forward(self, value):
             batch, sequence, width = value.shape
-            q, k, v = self.qkv(value).chunk(3, dim=-1)
-
-            def split_heads(tensor):
-                return tensor.view(batch, sequence, self.heads, self.head_dim).transpose(1, 2)
-
-            q, k, v = split_heads(q), split_heads(k), split_heads(v)
-            scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(self.head_dim)
+            key_value_width = self.kv_heads * self.head_dim
+            packed = self.qkv(value)
+            query, key, content = packed.split((width, key_value_width, key_value_width), dim=-1)
+            query = self._split_heads(query, batch, sequence, self.heads, self.head_dim)
+            key = self._split_heads(key, batch, sequence, self.kv_heads, self.head_dim)
+            content = self._split_heads(content, batch, sequence, self.kv_heads, self.head_dim)
+            if self.position_embedding_type == "rotary":
+                query, key = self._apply_rotary(query, key)
+            if self.groups > 1:
+                key = key.repeat_interleave(self.groups, dim=1)
+                content = content.repeat_interleave(self.groups, dim=1)
+            scores = torch.matmul(query, key.transpose(-2, -1)) / math.sqrt(self.head_dim)
             causal = torch.ones(sequence, sequence, device=value.device, dtype=torch.bool).tril()
             scores = scores.masked_fill(~causal, torch.finfo(scores.dtype).min)
             weights = self.attention_dropout(torch.softmax(scores, dim=-1))
-            attended = torch.matmul(weights, v).transpose(1, 2).contiguous().view(batch, sequence, width)
+            attended = torch.matmul(weights, content).transpose(1, 2).contiguous()
+            attended = attended.view(batch, sequence, width)
             return self.residual_dropout(self.projection(attended))
-
 
     class SwiGLU(nn.Module):
         def __init__(self, config: ModelConfig):
@@ -149,7 +210,11 @@ if torch is not None:
             super().__init__()
             self.config = (config or ModelConfig()).validate()
             self.token_embedding = nn.Embedding(self.config.vocab_size, self.config.d_model)
-            self.position_embedding = nn.Embedding(self.config.max_seq_len, self.config.d_model)
+            self.position_embedding = (
+                nn.Embedding(self.config.max_seq_len, self.config.d_model)
+                if self.config.position_embedding_type == "learned"
+                else None
+            )
             self.input_dropout = nn.Dropout(self.config.dropout)
             self.blocks = nn.ModuleList(
                 TransformerBlock(self.config) for _ in range(self.config.n_layers)
@@ -170,10 +235,11 @@ if torch is not None:
             batch, sequence = input_ids.shape
             if sequence < 1 or sequence > self.config.max_seq_len:
                 raise ValueError("sequence length exceeds the model context window")
-            positions = torch.arange(sequence, device=input_ids.device)
-            hidden = self.input_dropout(
-                self.token_embedding(input_ids) + self.position_embedding(positions)[None, :, :]
-            )
+            hidden = self.token_embedding(input_ids)
+            if self.position_embedding is not None:
+                positions = torch.arange(sequence, device=input_ids.device)
+                hidden = hidden + self.position_embedding(positions)[None, :, :]
+            hidden = self.input_dropout(hidden)
             for block in self.blocks:
                 hidden = block(hidden)
             logits = self.lm_head(self.final_norm(hidden))

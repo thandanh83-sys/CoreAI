@@ -1,0 +1,65 @@
+# OM-0 — Foundation model
+
+OM-0 is OpenMind's small, byte-level decoder-only language-model experiment. It is initialized randomly and trained on an explicitly supplied corpus. It does not silently import third-party model weights.
+
+## Current architecture
+
+- UTF-8 byte tokenizer with 259 IDs (including PAD/BOS/EOS).
+- RMSNorm and SwiGLU feed-forward blocks.
+- Causal self-attention.
+- RoPE positional encoding for new runs; learned positional embeddings remain supported for older checkpoints.
+- Grouped-query attention (GQA) with configurable key/value head count.
+- Tied token embedding and output projection.
+- AdamW training, gradient clipping, held-out validation loss and resumable checkpoints.
+
+The RoPE/GQA implementation is native OpenMind code. The architecture choice was informed by public model configurations from [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) (Apache-2.0) and [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) (Apache-2.0). Their learned weights and tokenizer files are not compatible with OM-0's 259-token byte vocabulary and 128-wide model, so they are not copied into OM-0.
+
+## Hugging Face source review
+
+| Repository | What is useful | Why its weights are not loaded into OM-0 |
+|---|---|---|
+| [openai-community/gpt2](https://huggingface.co/openai-community/gpt2) — MIT | Decoder-only causal language-model reference | GPT-2 uses 50,257 tokens, hidden size 768 and learned absolute positions |
+| [HuggingFaceTB/SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) — Apache-2.0 | Llama-family RoPE, RMSNorm, SwiGLU and GQA configuration | 49,152 tokens, hidden size 576, 30 layers and 9 query / 3 KV heads |
+| [Qwen/Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) — Apache-2.0 | GQA and RoPE configuration reference | 151,936 tokens, hidden size 896, 24 layers and 14 query / 2 KV heads |
+| [NlpHUST/gpt2-vietnamese](https://huggingface.co/NlpHUST/gpt2-vietnamese) | Vietnamese-language GPT-2 comparison and evaluation reference | GPT-2 dimensions/tokenizer differ; the repository metadata inspected did not declare a license, so weights/code are not imported |
+| [roneneldan/TinyStories-1M](https://huggingface.co/roneneldan/TinyStories-1M) | Small-model research reference | GPT-Neo model and English story domain; its license was not verified in the inspected metadata |
+
+References are for architecture review, not a claim that OM-0 is equivalent to these models. All model parameters in an OM-0 checkpoint are trained by OpenMind's own training loop.
+
+## Training data policy
+
+Accepted input:
+- .txt files containing text that the user owns or is licensed to use.
+- .jsonl teacher examples that have passed the existing local-teacher provenance checks and have been manually reviewed and marked approved.
+
+Unreviewed teacher output is not used for training. teacher_prompts.jsonl contains prompts only; it is not a training corpus. Do not copy an entire third-party model repository or its weights into the native runtime directory.
+
+## Train a new OM-0 checkpoint
+
+From the repository root, after installing PyTorch in the Python environment:
+
+~~~bash
+python library/foundation_models/openmind_lm.py train \
+  --data /path/to/owned-or-licensed-corpus \
+  --output artifacts/openmind-om0.pt \
+  --steps 1000 --seq-len 128 \
+  --d-model 128 --layers 4 --heads 4 --kv-heads 2 \
+  --position-embedding rotary --rope-theta 10000 \
+  --device auto
+~~~
+
+Continue from a checkpoint using the configuration stored inside it:
+
+~~~bash
+python library/foundation_models/openmind_lm.py train \
+  --data /path/to/owned-or-licensed-corpus \
+  --resume artifacts/openmind-om0.pt \
+  --output artifacts/openmind-om0.pt \
+  --steps 1000 --device auto
+~~~
+
+The resume command restores the checkpoint's architecture configuration. It intentionally does not silently change tokenizer or architecture parameters mid-run.
+
+## Verified repository training state
+
+The inspected main tree contained the model implementation, teacher prompts and training pipeline, but no tracked OM-0 checkpoint (.pt/.pth) and no approved teacher dataset or standalone training corpus. Therefore this repository snapshot is training-ready code, not evidence of a completed model-training run. A real run requires a local corpus and a machine with PyTorch (and an appropriate compute device).

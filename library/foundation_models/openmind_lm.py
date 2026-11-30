@@ -26,6 +26,9 @@ def build_parser():
     train_parser.add_argument("--d-model", type=int, default=128)
     train_parser.add_argument("--layers", type=int, default=4)
     train_parser.add_argument("--heads", type=int, default=4)
+    train_parser.add_argument("--kv-heads", type=int, default=2, help="Number of key/value heads for grouped-query attention")
+    train_parser.add_argument("--position-embedding", choices=("rotary", "learned"), default="rotary")
+    train_parser.add_argument("--rope-theta", type=float, default=10000.0)
     train_parser.add_argument("--dropout", type=float, default=0.1)
     train_parser.add_argument("--batch-size", type=int, default=16)
     train_parser.add_argument("--learning-rate", type=float, default=3e-4)
@@ -58,6 +61,10 @@ def main(argv: list[str] | None = None):
             raise SystemExit("steps, batch-size and eval-every must be positive")
         if (args.seq_len is not None and args.seq_len < 8) or args.grad_clip <= 0 or args.learning_rate <= 0:
             raise SystemExit("sequence length, grad-clip and learning-rate must be positive")
+        if args.kv_heads < 1 or args.heads % args.kv_heads:
+            raise SystemExit("kv-heads must be positive and divide heads")
+        if args.rope_theta <= 0:
+            raise SystemExit("rope-theta must be positive")
     args.handler(args)
 
 if __name__ == "__main__":

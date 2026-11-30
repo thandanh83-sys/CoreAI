@@ -1,3 +1,13 @@
+## 2026-11-30 — Tách ModelProviderRouter và nâng kiến trúc OM-0
+
+- Tách ModelProviderRouter thành các module riêng: router, OpenAI-compatible provider, GenerativeAI, GenerativeConversation, runtime, CLI và shared utilities. Giữ index.js làm entrypoint tương thích ngược để không đổi import công khai, manifest hoặc lệnh npm.
+- Nâng OM-0 để hỗ trợ RoPE và grouped-query attention (GQA), đồng thời giữ chế độ learned positional embedding và cấu hình MHA cũ nhằm tiếp tục đọc checkpoint v1.
+- CLI huấn luyện mới mặc định dùng RoPE, 4 query heads và 2 key/value heads; checkpoint ghi lại cấu hình kiến trúc để lần resume dùng đúng cấu hình gốc.
+- Đối chiếu GPT-2, SmolLM2-135M, Qwen2.5-0.5B, NlpHUST/gpt2-vietnamese và TinyStories-1M. Chỉ kế thừa ý tưởng RoPE/GQA bằng mã native; không nhập trọng số hoặc tokenizer không tương thích.
+- Không tìm thấy checkpoint OM-0 hoặc corpus huấn luyện đã duyệt trong cây main. Không tuyên bố đã chạy huấn luyện; cần corpus được cấp quyền và máy có PyTorch để thực hiện training thật.
+
+---
+
 ## 2026-11-30 — Tổ chức lại OM-0 và Prompt Linter
 
 - Tách OM-0 thành `om0_model.py` (tokenizer/kiến trúc), `om0_training.py` (corpus/huấn luyện/checkpoint) và `om0_server.py` (API loopback). `openmind_lm.py` tiếp tục là entrypoint CLI và giữ các import công khai cũ.

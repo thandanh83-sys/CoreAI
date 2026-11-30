@@ -55,6 +55,25 @@ class OpenMindModelTests(unittest.TestCase):
         output = self.model.generate(prompt, max_new_tokens=2, temperature=0, eos_token_id=None)
         self.assertEqual(tuple(output.shape), (1, 5))
 
+    def test_rope_grouped_query_attention_forward_and_backward(self):
+        config = ModelConfig(
+            max_seq_len=16, d_model=32, n_layers=2, n_heads=4,
+            n_kv_heads=2, position_embedding_type="rotary", dropout=0.0,
+        )
+        model = OpenMindDecoderLM(config)
+        input_ids = torch.randint(0, ByteTokenizer.VOCAB_SIZE, (2, 8))
+        logits, loss = model(input_ids, input_ids)
+        self.assertEqual(tuple(logits.shape), (2, 8, ByteTokenizer.VOCAB_SIZE))
+        self.assertTrue(torch.isfinite(loss).item())
+        loss.backward()
+
+    def test_rope_and_grouped_query_configuration_is_validated(self):
+        with self.assertRaisesRegex(ValueError, "divide n_heads"):
+            ModelConfig(n_heads=4, n_kv_heads=3).validate()
+        with self.assertRaisesRegex(ValueError, "even attention head dimension"):
+            ModelConfig(d_model=33, n_heads=3, n_kv_heads=1,
+                        position_embedding_type="rotary").validate()
+
 class LocalTeacherPipelineTests(unittest.TestCase):
     def test_teacher_registry_contains_catalogued_local_open_models(self):
         from teacher_data_pipeline import load_teacher_registry

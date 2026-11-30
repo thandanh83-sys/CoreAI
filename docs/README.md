@@ -17,6 +17,7 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 - [Bản đồ kiến trúc toàn bộ file OpenMind](OPENMIND_FILE_ARCHITECTURE.md)
 - [Kiến trúc thư viện](LIBRARY_ARCHITECTURE.md)
 - [Kiến trúc tham chiếu OM1](OM1_ARCHITECTURE_REFERENCE.md)
+- [OM-0 — Foundation model và hướng dẫn huấn luyện](../library/foundation_models/README.md)
 - [Kiến trúc nền tảng AI hợp nhất](UNIFIED_AI_PLATFORM_ARCHITECTURE.md)
 - [Tích hợp tác tử AI](AI_AGENT_INTEGRATION.md)
 - [Hệ thống agent bot](AGENT_BOT_SYSTEM.md)

@@ -6,15 +6,15 @@ This page explains the repository layout. The complete machine-readable path lis
 
 | Metric | Count |
 |---|---:|
-| Existing tracked file blobs before this refactor | 797 |
-| New implementation files and architecture shard | 5 |
-| Tracked file blobs after this refactor | 802 |
+| Existing tracked file blobs before this refactor | 802 |
+| New implementation modules, training guide and architecture shard | 9 |
+| Tracked file blobs after this refactor | 811 |
 | Pinned submodule pointers | 64 |
-| Files plus submodule pointers | 866 |
-| Recursive Git tree entries after this refactor | 1164 |
+| Files plus submodule pointers | 875 |
+| Recursive Git tree entries after this refactor | 1173 |
 | Original tree truncated | No |
 
-**Verified base snapshot:** `a9832a00860c79e9a8edd99e65f24892544cc9d7`. The inventory covers the parent repository only. Each submodule is represented by a pinned Git reference; files inside its upstream repository are not expanded into the parent file list.
+**Verified base snapshot:** `cd4b21528292ce52da95e87b7f613d92c7705975`. The inventory covers the parent repository only. Each submodule is represented by a pinned Git reference; files inside its upstream repository are not expanded into the parent file list.
 
 ## Repository layout
 

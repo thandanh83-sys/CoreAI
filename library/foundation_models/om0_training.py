@@ -174,7 +174,9 @@ def train(args) -> dict:
         sequence_length = args.seq_len or 128
         config = ModelConfig(
             max_seq_len=sequence_length, d_model=args.d_model, n_layers=args.layers,
-            n_heads=args.heads, dropout=args.dropout,
+            n_heads=args.heads, n_kv_heads=args.kv_heads,
+            position_embedding_type=args.position_embedding, rope_theta=args.rope_theta,
+            dropout=args.dropout,
         ).validate()
 
     token_ids = _read_corpus(Path(args.data), ByteTokenizer())
@@ -229,6 +231,9 @@ def train(args) -> dict:
         + "; train=" + format(train_tokens.numel(), ",")
         + "; validation=" + format(validation_tokens.numel(), ",")
         + "; sequence_length=" + str(sequence_length)
+        + "; position_embedding=" + config.position_embedding_type
+        + "; query_heads=" + str(config.n_heads)
+        + "; key_value_heads=" + str(config.effective_kv_heads)
     )
 
     for step in range(start_step + 1, start_step + args.steps + 1):
@@ -264,6 +269,7 @@ def train(args) -> dict:
                         "seed": args.seed,
                         "best_validation_loss": best_validation_loss,
                         "initialization": "random",
+                        "architecture": "om0-rope-gqa" if config.position_embedding_type == "rotary" else "om0-learned-position",
                         "created_by": "OpenMind OM-0",
                         "continued_from": str(args.resume) if args.resume else None,
                     },

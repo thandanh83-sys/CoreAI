@@ -2,14 +2,14 @@
   "schema_version": 1,
   "generated_from": "GitHub recursive Git tree",
   "branch": "main",
-  "snapshot_commit": "a9832a00860c79e9a8edd99e65f24892544cc9d7",
+  "snapshot_commit": "cd4b21528292ce52da95e87b7f613d92c7705975",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1164,
-    "tracked_blobs": 802,
+    "tree_entries": 1173,
+    "tracked_blobs": 811,
     "submodule_gitlinks": 64,
-    "tracked_entries": 866
+    "tracked_entries": 875
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -18,7 +18,7 @@
     ".nojekyll": 1,
     "agents": 2,
     "assets": 32,
-    "CATALOG": 28,
+    "CATALOG": 29,
     "configs": 11,
     "css": 1,
     "docs": 48,
@@ -26,7 +26,7 @@
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 275,
+    "library": 283,
     "pages": 5,
     "playbooks": 2,
     "prompts": 1,
@@ -42,7 +42,7 @@
     "agent_systems": 36,
     "conversation_systems": 8,
     "core_systems": 29,
-    "data_and_model_adapters": 8,
+    "data_and_model_adapters": 15,
     "evolution": 7,
     "experimental": 1,
     "governance": 10,
@@ -60,7 +60,7 @@
     "tools_and_automation": 5,
     "unclassified": 1,
     "validation_and_safety": 16,
-    "foundation_models": 7
+    "foundation_models": 8
   },
   "source_snapshot_file_counts_by_domain": {
     "(root)": 1,
@@ -317,7 +317,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 177299,
+      "size": 177533,
       "mode": "100644"
     },
     {
@@ -348,6 +348,11 @@
     {
       "path": "CATALOG/file-architecture-map/files/part-006.json",
       "size": 4763,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-007.json",
+      "size": 8920,
       "mode": "100644"
     },
     {
@@ -492,7 +497,7 @@
     },
     {
       "path": "docs/AI_DEVELOPMENT_LOG.md",
-      "size": 22532,
+      "size": 24480,
       "mode": "100644"
     },
     {
@@ -632,12 +637,12 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 3642,
+      "size": 3634,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
-      "size": 2831,
+      "size": 2973,
       "mode": "100644"
     },
     {
@@ -657,7 +662,7 @@
     },
     {
       "path": "docs/OPENMIND_REPOSITORY_AUDIT.md",
-      "size": 13192,
+      "size": 7360,
       "mode": "100644"
     },
     {
@@ -692,7 +697,7 @@
     },
     {
       "path": "docs/README.md",
-      "size": 4501,
+      "size": 4605,
       "mode": "100644"
     },
     {
@@ -1166,18 +1171,53 @@
       "mode": "100644"
     },
     {
+      "path": "library/data_and_model_adapters/model_provider_router/cli.js",
+      "size": 3148,
+      "mode": "100644"
+    },
+    {
       "path": "library/data_and_model_adapters/model_provider_router/component.json",
       "size": 1710,
       "mode": "100644"
     },
     {
+      "path": "library/data_and_model_adapters/model_provider_router/generative-ai.js",
+      "size": 3118,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/model_provider_router/generative-conversation.js",
+      "size": 4479,
+      "mode": "100644"
+    },
+    {
       "path": "library/data_and_model_adapters/model_provider_router/index.js",
-      "size": 28309,
+      "size": 1096,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/model_provider_router/openai-compatible-provider.js",
+      "size": 8693,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/model_provider_router/router.js",
+      "size": 5924,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/model_provider_router/runtime.js",
+      "size": 1651,
       "mode": "100644"
     },
     {
       "path": "library/data_and_model_adapters/model_provider_router/tests/ModelProviderRouter.test.js",
       "size": 11618,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/model_provider_router/utils.js",
+      "size": 915,
       "mode": "100644"
     },
     {
@@ -1247,7 +1287,7 @@
     },
     {
       "path": "library/foundation_models/om0_model.py",
-      "size": 9483,
+      "size": 13345,
       "mode": "100644"
     },
     {
@@ -1257,12 +1297,17 @@
     },
     {
       "path": "library/foundation_models/om0_training.py",
-      "size": 14225,
+      "size": 14662,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/openmind_lm.py",
-      "size": 4001,
+      "size": 4534,
+      "mode": "100644"
+    },
+    {
+      "path": "library/foundation_models/README.md",
+      "size": 4349,
       "mode": "100644"
     },
     {
@@ -1277,7 +1322,7 @@
     },
     {
       "path": "library/foundation_models/test_openmind_lm.py",
-      "size": 8364,
+      "size": 9342,
       "mode": "100644"
     },
     {
@@ -4356,5 +4401,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Reconciled against main at a9832a00860c79e9a8edd99e65f24892544cc9d7; four new native implementation modules and one supplemental architecture shard are included. All 64 submodule pins are unchanged."
+  "verification_note": "Reconciled against main at cd4b21528292ce52da95e87b7f613d92c7705975; nine added repository paths (eight native module/documentation files and the seventh architecture shard) are recorded. All 64 submodule pins are unchanged."
 }
