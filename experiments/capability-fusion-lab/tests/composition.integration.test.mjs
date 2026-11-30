@@ -70,6 +70,8 @@ import {ModelProviderRouter} from "../../../library/data_and_model_adapters/mode
 import {DocumentChunker} from "../../../library/input_processing/document_chunker/index.js";
 import {ExtractionPassMerger} from "../../../library/output_processing/extraction_pass_merger/index.js";
 import {EntityExtractor} from "../../../library/input_processing/entity_extractor/index.js";
+import { AgentPipelineOrchestrator } from "../../../library/agent_systems/agent_pipeline_orchestrator/index.js";
+import { PromptLinterAgent } from "../../../library/prompt_engineering/prompt_linter/agent/index.js";
 
 test("platform request, trusted identity, scope policy and safety gate compose",()=>{
   const validator=new PlatformRequestValidator();
@@ -165,4 +167,49 @@ test("entity extraction, local search and graph traversal produce complementary 
   const related=LocalKnowledgeAgent.findRelated({edges:graph.toJSON(),entityId:"nguyen-du",relation:"wrote"});
   assert.equal(search.matches[0].id,"truyen-kieu");
   assert.equal(related.neighbors[0].entityId,"truyen-kieu");
+});
+
+
+test("local knowledge and prompt-linter agents compose through a sequential handoff", async () => {
+  const registry = {
+    detectIntent: () => null,
+    dispatch: async (intent, payload, { agentKey } = {}) => {
+      if (agentKey === "local-knowledge" && intent === "search-local-knowledge") {
+        return LocalKnowledgeAgent.search(payload);
+      }
+      if (agentKey === "prompt-linter" && intent === "classify-prompt") {
+        const sourceIds = (payload.knowledge?.meta || []).map(record => record.id);
+        assert.deepEqual(sourceIds, ["source-1"]);
+        const prompt = "Hãy tạo bảng so sánh hai phương án. Nguồn dữ liệu: " + sourceIds.join(", ");
+        return PromptLinterAgent.classifyPrompt({ prompt });
+      }
+      throw new Error("Unsupported agent handoff: " + agentKey + "/" + intent);
+    }
+  };
+  const pipeline = new AgentPipelineOrchestrator({ registry });
+  const result = await pipeline.runPipeline([
+    {
+      id: "retrieve-evidence",
+      intent: "search-local-knowledge",
+      agentKey: "local-knowledge",
+      outputKey: "knowledge",
+      payload: {
+        records: [{ id: "source-1", title: "OpenMind native architecture", summary: "Component and agent composition." }],
+        query: "OpenMind native architecture"
+      }
+    },
+    {
+      id: "classify-followup",
+      intent: "classify-prompt",
+      agentKey: "prompt-linter",
+      outputKey: "prompt_classification"
+    }
+  ], {}, { mode: "sequential", stopOnError: true });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.results.length, 2);
+  assert.equal(result.results[0].status, "fulfilled");
+  assert.equal(result.results[1].status, "fulfilled");
+  assert.equal(result.context.knowledge.meta[0].id, "source-1");
+  assert.equal(result.context.prompt_classification.main_task, "TABLE");
 });
