@@ -1,11 +1,11 @@
 # OpenMind — Complete File Inventory
 
 - Branch: `main`
-- Snapshot commit: `81fb237e0b279068e776f1dc0410a7704f0e854e`
-- Parent-repository tracked file blobs: **778**
+- Snapshot commit: `16e70905099ae5b1e74d40ad91d95029d46c694a`
+- Parent-repository tracked file blobs: **779**
 - Submodule gitlinks: **64**
-- Combined tracked entries (files + submodule pointers): **842**
-- Recursive Git tree entries: **1135**
+- Combined tracked entries (files + submodule pointers): **843**
+- Recursive Git tree entries: **1136**
 - Git tree truncated: **false**
 
 > Complete path inventory for the parent repository. Submodule pointers refer to separate Git repositories; their internal files are not expanded into this list. The machine-readable equivalent is [`CATALOG/repository-file-inventory.json`](../CATALOG/repository-file-inventory.json).
@@ -23,7 +23,7 @@
 | `CATALOG` | 21 |
 | `configs` | 11 |
 | `css` | 1 |
-| `docs` | 45 |
+| `docs` | 46 |
 | `experiments` | 6 |
 | `index.html` | 1 |
 | `js` | 1 |
@@ -37,7 +37,7 @@
 | `scripts` | 14 |
 | `sources` | 351 |
 | `tools` | 2 |
-| **Total** | **778** |
+| **Total** | **779** |
 
 ## Library domain counts
 
@@ -192,7 +192,7 @@
 
 - `css/openmind.css`
 
-## docs (45)
+## docs (46)
 
 - `docs/ADDING_COMPONENTS.md`
 - `docs/AGENT_BOT_SYSTEM.md`
@@ -229,6 +229,7 @@
 - `docs/OPENMIND_LEARNING_PATH.md`
 - `docs/OPENMIND_OVERVIEW.md`
 - `docs/OPENMIND_REPOSITORY_AUDIT.md`
+- `docs/README.md`
 - `docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md`
 - `docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md`
 - `docs/PLATFORM_AGENT_ROADMAP.md`
