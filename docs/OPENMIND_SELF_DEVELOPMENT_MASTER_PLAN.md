@@ -245,8 +245,15 @@ The nine bot entries in `agents/bots/registry.json` now distinguish **native com
 
 The mapping covers Research Analyst, Study Tutor, Software Engineer, Document Analyst, Content Studio, Voice Assistant, Multimodal Observer, Project Coordinator and Robotics Researcher. It does not claim that each bot can perform its full mission end to end. For example, native ASR/TTS, PDF/DOCX parsing, sandboxed code execution, multimodal inference, distributed queues and robotics adapters remain gaps.
 
-`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates **1,223 unique component pairs at the current 64-component snapshot**:
-- same-type component pairs;
+`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates **2,071 candidate records at the current snapshot**:
+- 1,223 unique component pairs across same-type, same-category and selected cross-category collisions;
+- 36 bot-to-bot pairs;
+- 576 bot-to-component extensions;
+- 45 bot-to-agent pairs;
+- 72 bot-to-platform-group pairs;
+- 63 bot-to-proxy-group pairs;
+- 56 platform-group-to-proxy-group pairs;
+- nine per-bot native-reference audits.
 - same-category component pairs;
 - cross-category pairs selected from an explicit interaction map;
 - every bot-to-bot pair derived from native compositions (9 choose 2 = 36).
