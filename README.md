@@ -37,7 +37,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`library/machine_learning/`](library/machine_learning/README.md) | Các thuật toán Bayesian, KNN, Decision Tree, K-Means, Q-Learning và recommender |
 | [`sources/`](sources/README.md) | Snapshot, submodule và tư liệu upstream để nghiên cứu |
 | [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
-| [`docs/`](docs/OPENMIND_OVERVIEW.md) | Kiến trúc, audit, governance, review nguồn và lộ trình |
+| [`docs/`](docs/README.md) | Mục lục tài liệu: kiến trúc, audit, governance, review nguồn và lộ trình |
 | [`configs/`](configs/README.md) | Profile cấu hình mẫu và ranh giới vận hành |
 | [`schemas/`](schemas/) | Schema và hợp đồng dữ liệu |
 | [`prompts/`](prompts/README.md) | Prompt có phiên bản và hợp đồng đầu vào/đầu ra |
