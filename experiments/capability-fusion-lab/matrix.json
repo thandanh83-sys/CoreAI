@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "openmind-capability-collision-matrix",
-  "status": "EXPERIMENT_PLAN_AND_TESTED_COMPOSITIONS",
+  "status": "EXPERIMENT_PLAN_WITH_SELECTED_TESTS",
   "execution_policy": "The analyzer validates references and readiness; integration tests exercise selected local deterministic compositions with fixtures. No experiment performs live network calls, model inference, proxy traffic, external writes or physical actions.",
   "experiments": [
     {
