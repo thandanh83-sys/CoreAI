@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://coreai.invalid/schemas/platform-request-envelope.schema.json",
   "title": "CoreAI Multi-platform Request Envelope",
-  "description": "Provider-neutral request contract shared by iOS, Android, Web, CLI and automation. Authentication credentials are intentionally excluded.",
+  "description": "Provider-neutral request contract shared by iOS, Android, Web, CLI and automation. Input language hints and requested output language are separate. Authentication credentials are intentionally excluded.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -165,7 +165,9 @@
                   },
                   "language": {
                     "type": "string",
-                    "maxLength": 32
+                    "maxLength": 35,
+                    "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$",
+                    "description": "Optional BCP-47 language tag for this text part."
                   }
                 }
               },
@@ -230,6 +232,12 @@
               }
             ]
           }
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 35,
+          "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$",
+          "description": "Optional BCP-47 hint for the complete input. A part-level language overrides this hint."
         }
       }
     },
@@ -271,10 +279,24 @@
         },
         "locale": {
           "type": "string",
-          "maxLength": 32
+          "maxLength": 32,
+          "description": "Presentation locale for formatting. This is separate from the requested response language."
         },
         "stream": {
           "type": "boolean"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "const": "auto"
+            },
+            {
+              "type": "string",
+              "maxLength": 35,
+              "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+            }
+          ],
+          "description": "Requested response language. 'auto' asks the runtime to follow the latest user message language. This is a preference, not a model-fluency guarantee."
         }
       }
     },
