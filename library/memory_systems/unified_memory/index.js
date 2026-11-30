@@ -30,13 +30,15 @@ function validateEvent(event){
    typeof f.confidence==="number"&&f.confidence>=0&&f.confidence<=1&&typeof f.recordedAt==="string"&&Number.isFinite(Date.parse(f.recordedAt));
  }
  if(event.fact!==undefined)return false;
- if(event.type==="supersede")return validId(event.replacementFactId);
+ if(event.type==="supersede")return validId(event.replacementFactId)&&event.replacementFactId!==event.factId;
  return event.replacementFactId===undefined;
 }
 function project(events){
- const facts=new Map();
+ const facts=new Map(),eventIds=new Set();
  for(const event of events){
   if(!validateEvent(event))throw new Error("invalid memory event");
+  if(eventIds.has(event.eventId))throw new Error("duplicate memory event id");
+  eventIds.add(event.eventId);
   const key=event.scopeId+"\u0000"+event.factId;
   if(event.type==="assert"){
    if(facts.has(key))throw new Error("fact IDs are immutable and cannot be reused");

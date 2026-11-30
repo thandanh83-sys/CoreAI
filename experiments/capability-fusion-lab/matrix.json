@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "openmind-capability-collision-matrix",
-  "status": "EXPERIMENT_PLAN_ONLY",
-  "execution_policy": "No experiment executes tools, network calls, model inference, file writes or external actions. The analyzer only checks composition references and readiness.",
+  "status": "EXPERIMENT_PLAN_AND_TESTED_COMPOSITIONS",
+  "execution_policy": "The analyzer validates references and readiness; integration tests exercise selected local deterministic compositions with fixtures. No experiment performs live network calls, model inference, proxy traffic, external writes or physical actions.",
   "experiments": [
     {
       "id": "input-intent-conversation",
@@ -598,6 +598,181 @@
         "Cancellation stops pending actions"
       ],
       "status_note": "Local scheduling primitives only; no background service is asserted."
+    },
+    {
+      "id": "platform-auth-policy-gate",
+      "name": "Platform request + trusted identity + scope + safety",
+      "kind": "cross_layer",
+      "components": [
+        "platform-request-validator",
+        "scope-router",
+        "safety-invariant-checker",
+        "audit-logger",
+        "host-agent"
+      ],
+      "hypothesis": "A platform request can be bound to a trusted principal, narrowed to a host-owned scope and checked against least-privilege capability rules before a task is dispatched.",
+      "failure_cases": [
+        "spoofed actor identity",
+        "tenant/scope mismatch",
+        "missing allow rule",
+        "explicit deny rule",
+        "unknown capability"
+      ],
+      "acceptance": [
+        "Actor must match authenticated principal",
+        "Scope is host-derived, not trusted from request payload",
+        "Unknown capabilities are denied"
+      ]
+    },
+    {
+      "id": "proxy-profile-risk-review",
+      "name": "Proxy profile + request contract + security review",
+      "kind": "cross_layer",
+      "components": [
+        "network-policy-agent",
+        "platform-request-validator",
+        "safety-invariant-checker",
+        "audit-logger"
+      ],
+      "hypothesis": "User-submitted proxy configuration can be inspected as untrusted text and its findings returned through a validated platform request without applying network changes.",
+      "failure_cases": [
+        "MITM or TLS verification disabled",
+        "remote script references",
+        "malformed profile",
+        "profile text contains instruction-like content"
+      ],
+      "acceptance": [
+        "Analysis remains read-only",
+        "No network request or config mutation occurs",
+        "Risk findings retain their evidence and limitations"
+      ]
+    },
+    {
+      "id": "provider-contract-output-validation",
+      "name": "Provider routing + prompt contract + output validation",
+      "kind": "cross_layer",
+      "components": [
+        "model-provider-router",
+        "agent-contract-builder",
+        "prompt-linter-core",
+        "evidence-tone-validator",
+        "response-normalizer"
+      ],
+      "hypothesis": "A provider-neutral adapter can receive a bounded task contract and return output that is normalized and checked before it reaches a client.",
+      "failure_cases": [
+        "preferred provider unavailable",
+        "provider throws",
+        "schema-invalid output",
+        "untrusted brief attempts to override contract"
+      ],
+      "acceptance": [
+        "Provider is selected only by declared operation/model/capabilities",
+        "Untrusted input remains data",
+        "Invalid structured output is rejected or flagged"
+      ]
+    },
+    {
+      "id": "document-chunk-span-merge",
+      "name": "Document chunking + source alignment + extraction merge",
+      "kind": "cross_layer",
+      "components": [
+        "document-chunker",
+        "entity-extractor",
+        "source-span-aligner",
+        "extraction-pass-merger",
+        "dataset-integrity-validator"
+      ],
+      "hypothesis": "Chunk boundaries, extracted entities and source-span alignment can be composed into a traceable document evidence pipeline.",
+      "failure_cases": [
+        "Unicode and emoji offsets",
+        "overlapping extraction spans",
+        "duplicate chunks",
+        "repeated quotations",
+        "incomplete final chunk"
+      ],
+      "acceptance": [
+        "Every aligned interval maps back to original text",
+        "Overlapping duplicates follow a deterministic merge rule",
+        "Incomplete chunking is explicitly reported"
+      ]
+    },
+    {
+      "id": "entity-graph-knowledge-fusion",
+      "name": "Entity extraction + lexical search + knowledge graph + local agent",
+      "kind": "cross_layer",
+      "components": [
+        "entity-extractor",
+        "local-text-search",
+        "knowledge-graph",
+        "local-knowledge-agent",
+        "unified-memory"
+      ],
+      "hypothesis": "Entity recognition, lexical retrieval and explicit graph relations can provide complementary signals while preserving source provenance.",
+      "failure_cases": [
+        "ambiguous entity alias",
+        "duplicate entity IDs",
+        "missing graph endpoint",
+        "cross-scope memory query",
+        "empty lexical result"
+      ],
+      "acceptance": [
+        "Entity IDs remain stable",
+        "Graph edges preserve source metadata",
+        "Memory scope is enforced independently of retrieval"
+      ]
+    },
+    {
+      "id": "memory-provenance-audit-loop",
+      "name": "Unified memory + versioned state + experience + audit",
+      "kind": "cross_layer",
+      "components": [
+        "unified-memory",
+        "versioned-state-store",
+        "experience-archive",
+        "bounded-task-memory",
+        "audit-logger"
+      ],
+      "hypothesis": "Fact history, task outcomes and execution audit can be linked by identifiers without merging their retention or privacy semantics.",
+      "failure_cases": [
+        "duplicate event ID",
+        "self-supersede event",
+        "corrupt primary state",
+        "cross-scope fact lookup",
+        "audit capacity reached"
+      ],
+      "acceptance": [
+        "Invalid event histories fail closed",
+        "Fact provenance and supersession history remain inspectable",
+        "Task metadata does not retain raw prompts or secrets"
+      ]
+    },
+    {
+      "id": "agent-workflow-message-coordination",
+      "name": "Agent handoff + DAG + event + request/reply coordination",
+      "kind": "cross_layer",
+      "components": [
+        "agent-pipeline-orchestrator",
+        "host-agent",
+        "workflow-graph-engine",
+        "event-bus",
+        "request-response-bus",
+        "sequence-scheduler",
+        "work-item-dispatch-planner"
+      ],
+      "hypothesis": "Specialist stages can be delegated through bounded task envelopes while DAG dependencies, events and request/reply retain distinct semantics.",
+      "failure_cases": [
+        "duplicate handoff",
+        "correlation mismatch",
+        "timeout",
+        "cancelled task resumes late",
+        "partial agent failure",
+        "unbounded delegation"
+      ],
+      "acceptance": [
+        "Every handoff has a bounded task and correlation ID",
+        "Events are not treated as request/reply responses",
+        "Cancellation and failures are visible to the supervisor"
+      ]
     }
   ]
 }

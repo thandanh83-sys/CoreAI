@@ -9,7 +9,7 @@ node experiments/capability-fusion-lab/analyze.mjs
 node --test experiments/capability-fusion-lab/tests/*.test.mjs
 ```
 
-The analyzer reads `CATALOG/discovered-components.json` and `matrix.json`, then checks component references, enabled state, duplicate references and combination status. It is a deterministic planning/audit tool, not an AI model, agent runtime, proxy server or workflow executor.
+The analyzer reads `CATALOG/discovered-components.json` and `matrix.json`, then checks component references, enabled state, duplicate references and combination status. The matrix now contains 31 combinations spanning input, agents, memory, knowledge, reasoning, ML, model providers, documents, platform contracts, proxy-policy review and governance. Selected local compositions are exercised by `tests/composition.integration.test.mjs`; those tests use deterministic fixtures and injected adapters. This is not a live AI model, agent runtime, proxy server or production workflow executor.
 
 ## Status meanings
 

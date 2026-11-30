@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {mkdtemp,rm} from "node:fs/promises";
+import {mkdtemp,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {UnifiedMemory} from "../index.js";
@@ -69,5 +69,28 @@ test("serializes concurrent appends and enforces bounded history",async()=>{
   await Promise.all([1,2,3].map(i=>f.memory.addFact({scopeId:"workspace-a",actorId:"owner-a",fact:fact("fact-"+i)})));
   assert.equal((await f.memory.stats({scopeId:"workspace-a"})).active,3);
   await assert.rejects(f.memory.addFact({scopeId:"workspace-a",actorId:"owner-a",fact:fact("fact-4")}),/capacity reached/);
+ }finally{await f.cleanup();}
+});
+
+
+test("rejects a persisted self-supersede event instead of accepting corrupted history",async()=>{
+ const f=await fixture();try{
+  const recordedAt="2026-11-29T10:00:00.000Z";
+  const original=fact("fact-1");
+  const events=[
+   {eventId:"event-assert",type:"assert",scopeId:"workspace-a",actorId:"owner-a",factId:"fact-1",reasonCode:"fact-recorded",recordedAt,fact:{...original,scopeId:"workspace-a",recordedAt}},
+   {eventId:"event-self-supersede",type:"supersede",scopeId:"workspace-a",actorId:"owner-a",factId:"fact-1",reasonCode:"fact-updated",recordedAt,replacementFactId:"fact-1"}
+  ];
+  await writeFile(join(f.root,"memory.json"),JSON.stringify({schemaVersion:1,data:{events}}),"utf8");
+  await assert.rejects(f.memory.getFact("fact-1",{scopeId:"workspace-a"}),/unreadable/);
+ }finally{await f.cleanup();}
+});
+
+test("rejects duplicate event IDs in persisted memory history",async()=>{
+ const f=await fixture();try{
+  const recordedAt="2026-11-29T10:00:00.000Z";
+  const makeEvent=id=>({eventId:"event-duplicate",type:"assert",scopeId:"workspace-a",actorId:"owner-a",factId:id,reasonCode:"fact-recorded",recordedAt,fact:{...fact(id),scopeId:"workspace-a",recordedAt}});
+  await writeFile(join(f.root,"memory.json"),JSON.stringify({schemaVersion:1,data:{events:[makeEvent("fact-1"),makeEvent("fact-2")]}}),"utf8");
+  await assert.rejects(f.memory.getFact("fact-1",{scopeId:"workspace-a"}),/unreadable/);
  }finally{await f.cleanup();}
 });

@@ -87,7 +87,7 @@ Use three experiment classes:
 2. **Cross-layer fusion:** combine agents, memory, retrieval, reasoning, governance, providers, tools and platform adapters.
 3. **Adversarial collision:** deliberately test conflicts, stale data, missing dependencies, malformed outputs, timeouts, duplicate events, policy denials, cancellation and partial failures.
 
-The first matrix contains 24 proposed experiments. See [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md) and [matrix.json](../experiments/capability-fusion-lab/matrix.json). The analyzer only validates references and readiness. It does not pretend to have executed the experiments.
+The matrix contains 31 proposed experiments. See [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md) and [matrix.json](../experiments/capability-fusion-lab/matrix.json). The analyzer only validates references and readiness. It does not pretend to have executed the experiments.
 
 ### Required experiment record
 
