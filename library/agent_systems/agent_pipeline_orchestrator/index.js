@@ -218,7 +218,7 @@ export class OpenMindMaster {
    capabilityHandlers,
    capabilityPolicies,
    authorizeCapability:this.authorizeCapability,
-   verifyApproval:this.verifyApproval,
+   ...(this.verifyApproval ? {verifyApproval:this.verifyApproval} : {}),
    ...this.hostOptions
   });
   const result=await host.run({intent:draft.intent,requestedCapabilities:capabilities},{
