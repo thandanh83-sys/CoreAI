@@ -153,7 +153,7 @@ test("rejects duplicated IDs inside a bot native composition", () => {
 
 test("agent-to-agent, platform-to-platform and proxy-to-proxy collisions are explicit", async () => {
   const report = await loadCollisionCandidates();
-  assert.equal(report.agent_pair_count, 10);
+  assert.equal(report.agent_pair_count, 15);
   assert.equal(report.platform_group_pair_count, 28);
   assert.equal(report.proxy_group_pair_count, 21);
   assert.equal(report.platform_item_pair_count, 2450);
@@ -179,7 +179,7 @@ test("real OpenMind registry produces 36 bot pairs and reference group combinati
   assert.equal(report.bot_composition_audit_count, 9);
   assert.ok(report.bot_composition_audit.every(item => item.status === "NATIVE_BLUEPRINT_REFERENCES_VALID_NO_RUNTIME"));
   assert.equal(report.bot_pair_count, 36);
-  assert.equal(report.agent_pair_count, 10);
+  assert.equal(report.agent_pair_count, 15);
   assert.equal(report.bot_component_pair_count, report.source_bot_blueprint_count * report.source_component_count);
   assert.equal(report.bot_agent_pair_count, report.source_bot_blueprint_count * report.registered_agent_count);
   assert.equal(report.bot_platform_pair_count, report.source_bot_blueprint_count * report.platform_group_count);
