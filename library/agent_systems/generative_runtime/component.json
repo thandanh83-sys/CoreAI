@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "generative-runtime",
+  "type": "system",
+  "name": "Unified Generative Runtime",
+  "version": "0.1.0",
+  "category": "agent_systems",
+  "description": "Composes provider-backed generation, the Master Council, live agent capabilities, task-bot blueprints and read-only platform/proxy/metadata catalogs into one bounded OpenMind runtime.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "OpenMindGenerativeRuntime",
+  "capabilities": [
+    "generate-catalog-grounded-conversations",
+    "search-integrated-ai-catalogs",
+    "resolve-bot-blueprints-to-live-capabilities",
+    "draft-validated-agent-plans",
+    "delegate-approved-agent-plans",
+    "report-runtime-and-integration-status"
+  ],
+  "keywords": [
+    "generative ai",
+    "meta ai",
+    "unified ai runtime",
+    "multi-agent",
+    "task bots",
+    "platform registry",
+    "proxy capability catalog",
+    "ai metadata",
+    "grounded generation",
+    "master council",
+    "agent orchestration"
+  ],
+  "tags": [
+    "provider-neutral",
+    "catalog-grounded",
+    "read-only-reference-index",
+    "approval-gated-execution",
+    "does-not-execute-upstream-source"
+  ],
+  "dependencies": [
+    "model-provider-router",
+    "agent-pipeline-orchestrator",
+    "task-playbook-planner",
+    "host-agent",
+    "local-knowledge-agent",
+    "scope-router",
+    "safety-invariant-checker"
+  ],
+  "status": "EXPERIMENTAL"
+}

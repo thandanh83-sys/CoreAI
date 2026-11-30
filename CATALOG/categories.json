@@ -2,7 +2,7 @@
   "schema_version": 2,
   "taxonomy_basis": "Technical responsibility and reusable capability; generated from enabled component.json manifests.",
   "source_of_truth": "CATALOG/discovered-components.json",
-  "enabled_component_count": 63,
+  "enabled_component_count": 64,
   "categories": [
     {
       "id": "adapters",
@@ -19,6 +19,7 @@
       "modules": [
         "agent-pipeline-orchestrator",
         "game-content-qa-agent",
+        "generative-runtime",
         "host-agent",
         "local-knowledge-agent",
         "needs-driven-utility-agent",

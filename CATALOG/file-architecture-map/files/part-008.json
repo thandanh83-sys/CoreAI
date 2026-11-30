@@ -9,7 +9,7 @@
     "role": "supplemental-per-file-architecture-map-shard",
     "lifecycle_state": "GENERATED_CATALOG",
     "input_contract": [
-      "Sorted architecture records for candidate-generator decomposition modules."
+      "Sorted architecture records for supplemental runtime, documentation and capability-fusion files."
     ],
     "output_contract": [
       "Supplemental JSON shard referenced by the architecture-map manifest."
@@ -21,6 +21,30 @@
     "evidence_level": "GENERATED_ARTIFACT",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "GENERATED_CATALOG_RECORD",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_GENERATIVE_UNIFICATION.md",
+    "path": "docs/OPENMIND_GENERATIVE_UNIFICATION.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "generative-runtime-architecture",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Verified OpenMind runtime components, agent/bot registry and reference catalog status."
+    ],
+    "output_contract": [
+      "Human-readable unified generation architecture, provider setup and execution boundaries; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Documentation only; implementation contracts remain in manifests, source and tests."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
     "review_required": false
   },
   {
@@ -118,5 +142,185 @@
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
     "review_required": true
+  },
+  {
+    "file_id": "om-file:library/agent_systems/generative_runtime/component.json",
+    "path": "library/agent_systems/generative_runtime/component.json",
+    "entity_class": "SchemaRule",
+    "owner_entity_class": "Module",
+    "component_id": "generative-runtime",
+    "domain": "agent_systems",
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "host-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "scope-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "safety-invariant-checker",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false,
+    "role": "component-manifest",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "component.json fields: id, type, version, category, enabled, entrypoint, export, capabilities, dependencies."
+    ],
+    "output_contract": [
+      "Registry declaration for generative-runtime; the manifest does not prove provider connectivity or external platform activation."
+    ]
+  },
+  {
+    "file_id": "om-file:library/agent_systems/generative_runtime/index.js",
+    "path": "library/agent_systems/generative_runtime/index.js",
+    "entity_class": "Module",
+    "owner_entity_class": "Module",
+    "component_id": "generative-runtime",
+    "domain": "agent_systems",
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "host-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "scope-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "safety-invariant-checker",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "SOURCE_AND_TEST_REVIEW",
+    "review_required": false,
+    "role": "component-entrypoint",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Catalog JSON, live ComponentRegistry and AgentRegistry, optional Master Council, generation conversation or provider configuration."
+    ],
+    "output_contract": [
+      "OpenMindGenerativeRuntime with catalog search, bot composition status, provider-backed reply, validated plan delegation and approval-gated run delegation."
+    ]
+  },
+  {
+    "file_id": "om-file:library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js",
+    "path": "library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "Module",
+    "component_id": "generative-runtime",
+    "domain": "agent_systems",
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "host-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "scope-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "safety-invariant-checker",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "SOURCE_AND_TEST_REVIEW",
+    "review_required": false,
+    "role": "component-test-artifact",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Synthetic catalog fixtures, fake provider conversation, fake component registry and fake Master Council."
+    ],
+    "output_contract": [
+      "Regression assertions for catalog search/status, bot composition, model references, provider-state honesty and plan delegation."
+    ]
   }
 ]

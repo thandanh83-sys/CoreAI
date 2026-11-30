@@ -19,6 +19,7 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 - [Kiến trúc tham chiếu OM1](OM1_ARCHITECTURE_REFERENCE.md)
 - [OM-0 — Foundation model và hướng dẫn huấn luyện](../library/foundation_models/README.md)
 - [Kiến trúc nền tảng AI hợp nhất](UNIFIED_AI_PLATFORM_ARCHITECTURE.md)
+- [Generative Runtime hợp nhất: model, agent, bot, proxy, platform và metadata](OPENMIND_GENERATIVE_UNIFICATION.md)
 - [Tích hợp tác tử AI](AI_AGENT_INTEGRATION.md)
 - [Hệ thống agent bot](AGENT_BOT_SYSTEM.md)
 - [Bộ nhớ hợp nhất](UNIFIED_MEMORY.md)

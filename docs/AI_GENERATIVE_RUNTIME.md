@@ -240,3 +240,8 @@ Lệnh `--steps 500` là **500 bước bổ sung**, không phải tổng số b�
 ### Dữ liệu và checkpoint nằm ngoài Git
 
 Các đường dẫn cục bộ training-data/ và artifacts/, cùng tệp trọng số .pt, .safetensors và .gguf được ignore. Không commit teacher weights, dữ liệu sinh hoặc checkpoint vào repository.
+
+
+## Generative Runtime hợp nhất
+
+Điểm vào thống nhất mới là [OpenMind Generative Unification](OPENMIND_GENERATIVE_UNIFICATION.md), với module library/agent_systems/generative_runtime/. Runtime nối provider, Master Council, AgentRegistry, bot blueprints và metadata catalogs; không thực thi source-only references và không đánh dấu platform/proxy chưa triển khai là tích hợp thật.

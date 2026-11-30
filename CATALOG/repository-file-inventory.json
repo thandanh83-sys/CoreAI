@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive Git tree",
+  "generated_from": "GitHub recursive Git tree at parent commit b15469642734fa4677401e715bd7d5b2362c306b plus four tracked integration files.",
   "branch": "main",
-  "snapshot_commit": "1113d39185fcd4d6553d233ac51e725b93ceb055",
+  "snapshot_commit": "b15469642734fa4677401e715bd7d5b2362c306b",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1178,
-    "tracked_blobs": 816,
+    "tree_entries": 1184,
+    "tracked_blobs": 820,
     "submodule_gitlinks": 64,
-    "tracked_entries": 880
+    "tracked_entries": 884
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -21,12 +21,12 @@
     "CATALOG": 30,
     "configs": 11,
     "css": 1,
-    "docs": 48,
+    "docs": 49,
     "experiments": 13,
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 283,
+    "library": 286,
     "pages": 5,
     "playbooks": 2,
     "prompts": 1,
@@ -39,7 +39,7 @@
   "library_file_counts_by_domain": {
     "(root)": 3,
     "adapters": 4,
-    "agent_systems": 36,
+    "agent_systems": 39,
     "conversation_systems": 8,
     "core_systems": 29,
     "data_and_model_adapters": 15,
@@ -287,7 +287,7 @@
     },
     {
       "path": "CATALOG/categories.json",
-      "size": 6510,
+      "size": 6540,
       "mode": "100644"
     },
     {
@@ -302,7 +302,7 @@
     },
     {
       "path": "CATALOG/discovered-components.json",
-      "size": 97575,
+      "size": 99424,
       "mode": "100644"
     },
     {
@@ -317,7 +317,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 177846,
+      "size": 179849,
       "mode": "100644"
     },
     {
@@ -357,7 +357,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-008.json",
-      "size": 4724,
+      "size": 12119,
       "mode": "100644"
     },
     {
@@ -377,7 +377,7 @@
     },
     {
       "path": "CATALOG/index.json",
-      "size": 153298,
+      "size": 156008,
       "mode": "100644"
     },
     {
@@ -512,7 +512,7 @@
     },
     {
       "path": "docs/AI_GENERATIVE_RUNTIME.md",
-      "size": 15209,
+      "size": 15773,
       "mode": "100644"
     },
     {
@@ -647,7 +647,12 @@
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
-      "size": 2973,
+      "size": 2982,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_GENERATIVE_UNIFICATION.md",
+      "size": 8223,
       "mode": "100644"
     },
     {
@@ -702,7 +707,7 @@
     },
     {
       "path": "docs/README.md",
-      "size": 4605,
+      "size": 4726,
       "mode": "100644"
     },
     {
@@ -861,6 +866,21 @@
       "mode": "100644"
     },
     {
+      "path": "library/agent_systems/generative_runtime/component.json",
+      "size": 1420,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/generative_runtime/index.js",
+      "size": 30623,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js",
+      "size": 9181,
+      "mode": "100644"
+    },
+    {
       "path": "library/agent_systems/host_agent/component.json",
       "size": 1898,
       "mode": "100644"
@@ -947,7 +967,7 @@
     },
     {
       "path": "library/agent_systems/README.md",
-      "size": 1717,
+      "size": 2247,
       "mode": "100644"
     },
     {
@@ -2262,7 +2282,7 @@
     },
     {
       "path": "README.md",
-      "size": 11474,
+      "size": 12274,
       "mode": "100644"
     },
     {
@@ -4426,5 +4446,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Reconciled against main at 1113d39185fcd4d6553d233ac51e725b93ceb055; five additional tracked paths (four candidate-generator modules and the part-008 architecture shard) are included. All 64 submodule pins are unchanged."
+  "verification_note": "Parent snapshot tree was non-truncated. Four new tracked files are included: one architecture guide and three files for the catalog-aware generative runtime. The 64 pinned submodule pointers are unchanged; submodule contents are outside the parent inventory."
 }

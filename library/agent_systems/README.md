@@ -6,6 +6,7 @@
 
 ## Thành phần hiện có
 
+- `generative-runtime` — điểm vào tạo sinh chung; kết nối provider, Master Council, agent registry, bot blueprints và catalog metadata theo chế độ có kiểm soát.
 - `agent-pipeline-orchestrator` — điều phối các stage chuyên biệt do caller định nghĩa.
 - `game-content-qa-agent` — kiểm tra nội dung game theo contract.
 - `host-agent` — kết hợp playbook đã review, handler được cấp quyền và DAG có giới hạn.
@@ -25,3 +26,8 @@ Mỗi agent phải khai báo identity/capability trong manifest, có test cho bo
 ---
 
 <p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+
+
+### Kết nối tạo sinh
+
+Dùng createOpenMindGenerativeRuntime() từ generative_runtime/index.js để gọi reply, search, plan hoặc run. Bot profiles vẫn được kiểm tra theo capability đang nạp; plan và run vẫn chịu governance/approval. Xem [hướng dẫn hợp nhất](../../../docs/OPENMIND_GENERATIVE_UNIFICATION.md).

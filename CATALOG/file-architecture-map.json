@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "1113d39185fcd4d6553d233ac51e725b93ceb055",
-  "generated_from": "Verified main-branch tree at 1113d39185fcd4d6553d233ac51e725b93ceb055; five additional paths (four candidate-generator modules and the part-008 shard) are recorded in part-008.json.",
+  "source_snapshot_commit": "b15469642734fa4677401e715bd7d5b2362c306b",
+  "generated_from": "Parent main snapshot b15469642734fa4677401e715bd7d5b2362c306b plus the unified generative-runtime, test and documentation additions in this integration.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 816,
-    "architecture_records": 816,
+    "tracked_file_paths": 820,
+    "architecture_records": 820,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,9 +18,9 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 816,
+    "file_count": 820,
     "files_by_entity_class": {
-      "TestBenchmark": 71,
+      "TestBenchmark": 72,
       "Configuration": 11,
       "SourceReference": 352,
       "MetadataCatalog": 21,
@@ -28,21 +28,21 @@
       "ArchitectureMetadata": 6,
       "Platform": 1,
       "Proxy": 2,
-      "Documentation": 86,
+      "Documentation": 87,
       "Bot": 1,
       "Asset": 31,
       "UI": 8,
-      "Module": 53,
+      "Module": 54,
       "AI": 15,
       "Unknown": 30,
-      "SchemaRule": 78,
+      "SchemaRule": 79,
       "PlatformAdapter": 3,
       "Core": 14,
       "Tooling": 22,
       "Playbook": 1
     },
-    "components": 65,
-    "enabled_components": 64,
+    "components": 66,
+    "enabled_components": 65,
     "disabled_components": 1,
     "registered_agents": 5,
     "bots": 9,
@@ -51,7 +51,7 @@
     "submodules": 64,
     "files_needing_content_review": 45,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
-    "manifest_dependency_edges": 30,
+    "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1833,
     "reference_only_relation_records": 5465
   },
@@ -1615,6 +1615,30 @@
       "outputs": [
         "Regression assertions for ensemble accuracy against KNN and Decision Tree baselines, probability validity, malformed inputs and fail-closed behavior."
       ]
+    },
+    "component:generative-runtime": {
+      "inputs": [
+        "Catalog JSON, ComponentRegistry/AgentRegistry, optional Master Council and configured provider/conversation."
+      ],
+      "outputs": [
+        "Catalog-grounded reply, capability-scoped plan delegation, bot composition status and catalog search results; run remains approval/policy gated."
+      ]
+    },
+    "manifest:generative-runtime": {
+      "inputs": [
+        "component.json declaration: ID, type, enabled status, entrypoint, export, capabilities and dependencies."
+      ],
+      "outputs": [
+        "Runtime registry declaration; not proof of model server or proxy/platform connectivity."
+      ]
+    },
+    "tests:generative-runtime": {
+      "inputs": [
+        "Synthetic catalogs and injected fake registry/provider/master dependencies."
+      ],
+      "outputs": [
+        "Pass/fail assertions for the unified runtime contract; no external network calls."
+      ]
     }
   },
   "generic_io_profiles": {
@@ -2872,6 +2896,35 @@
           "nodejs-standard-library"
         ],
         "status": "CATALOG_ENABLED"
+      },
+      {
+        "id": "generative-runtime",
+        "name": "Unified Generative Runtime",
+        "entity_class": "Module",
+        "type": "system",
+        "category": "agent_systems",
+        "enabled": true,
+        "manifest": "library/agent_systems/generative_runtime/component.json",
+        "entrypoint": "library/agent_systems/generative_runtime/index.js",
+        "export": "OpenMindGenerativeRuntime",
+        "capabilities": [
+          "generate-catalog-grounded-conversations",
+          "search-integrated-ai-catalogs",
+          "resolve-bot-blueprints-to-live-capabilities",
+          "draft-validated-agent-plans",
+          "delegate-approved-agent-plans",
+          "report-runtime-and-integration-status"
+        ],
+        "dependencies": [
+          "model-provider-router",
+          "agent-pipeline-orchestrator",
+          "task-playbook-planner",
+          "host-agent",
+          "local-knowledge-agent",
+          "scope-router",
+          "safety-invariant-checker"
+        ],
+        "status": "EXPERIMENTAL"
       },
       {
         "id": "grid-memory",
@@ -4609,10 +4662,10 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 816,
+    "count": 820,
     "shard_count": 8,
     "records_per_shard": 160,
-    "strategy": "Preserve the original five sorted shards plus supplemental part-006 and part-007; four candidate-generator helper modules and the part-008 record are stored in the eighth JSON shard.",
+    "strategy": "Preserve the original five sorted shards plus supplemental part-006 and part-007; capability-fusion helpers, the unified generative runtime, its test and architecture documentation are recorded in part-008.",
     "shards": [
       {
         "path": "CATALOG/file-architecture-map/files/part-001.json",
@@ -4658,9 +4711,9 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-008.json",
-        "count": 5,
+        "count": 9,
         "first_path": "CATALOG/file-architecture-map/files/part-008.json",
-        "last_path": "experiments/capability-fusion-lab/platform-proxy-candidate-builder.mjs"
+        "last_path": "library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js"
       }
     ]
   }

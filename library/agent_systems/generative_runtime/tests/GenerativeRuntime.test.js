@@ -1,0 +1,232 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { OpenMindGenerativeRuntime } from "../index.js";
+
+function makeCatalogs() {
+  return {
+    index: {
+      runtime_components: [
+        { id: "local-knowledge-agent", name: "Local Knowledge Agent", type: "agent", category: "agent_systems", enabled: true, capabilities: ["search-local-knowledge"] }
+      ],
+      master_profiles: [{ id: "openmind-primary" }],
+      core_profiles: [{ id: "openmind-core" }]
+    },
+    botRegistry: {
+      bots: [{
+        id: "study-tutor",
+        name: "Study Tutor",
+        domain: "Toán, Lý, Hóa, Văn và Anh",
+        mission: "Giải thích bài học và kiểm tra lời giải.",
+        roles: ["subject_solver", "step_explainer"],
+        workflow: ["classify_subject", "solve_or_explain"],
+        native_composition: {
+          status: "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+          component_ids: ["local-knowledge-agent", "missing-math-solver"],
+          registered_agent_ids: ["local-knowledge-agent"],
+          capability_gaps: ["Không có bộ giải toán chuyên biệt."]
+        }
+      }]
+    },
+    proxyTypes: {
+      modules: [{
+        id: "llm-inference-proxy",
+        category: "AI Model Inference & Routing",
+        purpose: "llm inference gateway",
+        integration_status: "COREAI_SUPPORT_CAPABILITY_ONLY",
+        risk_level: "low",
+        existing_coreai_components: ["model-provider-router"]
+      }]
+    },
+    platforms: {
+      modules: [{
+        id: "ollama",
+        canonical_name: "Ollama",
+        platform_kind: "local inference runtime",
+        lifecycle_review: "NOT_REVIEWED_IN_THIS_PASS",
+        coreai_related_components: ["model-provider-router"]
+      }]
+    },
+    metadataFields: {
+      fields: [{ key: "ai.hub.id", type: "string", classification: "internal", description: "Hub identifier." }]
+    },
+    integratedEcosystem: {
+      catalogs: [{ id: "platforms", title: "AI Platform Ecosystem", activation_state: "REFERENCE_ONLY" }]
+    },
+    expandedCapabilities: {
+      capabilities: [{ id: "vision-perception", name: "Vision perception", status: "NOT_IMPLEMENTED", operations: ["OCR", "image understanding"] }]
+    },
+    futureAgentRoles: {
+      roles: [{ id: "task-decomposer-agent", name: "Task Decomposer Agent", description_vi: "Chia mục tiêu thành tác vụ.", implementation_status: "PROPOSED_ROLE_NOT_IMPLEMENTED" }]
+    },
+    repositories: [{
+      id: "sample-source",
+      repository: "sample/source",
+      function: "Research reference",
+      status: "IMPORTED_PARTIAL",
+      license: "license-review-required",
+      source_path: "sources/sample-source/"
+    }],
+    agentsCatalog: {
+      agents: [{
+        id: "local-knowledge-agent",
+        key: "local-knowledge",
+        name: "Local Knowledge Agent",
+        status: "LOCAL_ONLY_DETERMINISTIC_RETRIEVAL",
+        intents: ["search-local-knowledge"]
+      }]
+    },
+    historicalModules: {
+      modules: [{
+        id: "old-provider-wrapper",
+        name: "Historical Provider Wrapper",
+        primary_category: "data_and_model_adapters",
+        status: "REVIEWED_SOURCE_ONLY",
+        library_path: "library/old-provider/",
+        source_paths: ["sources/old-provider/index.js"]
+      }]
+    },
+    categories: {
+      categories: [{
+        id: "agent_systems",
+        purpose: "Agent registry and orchestration",
+        path: "library/agent_systems/"
+      }]
+    },
+    index: {
+      runtime_components: [
+        { id: "local-knowledge-agent", name: "Local Knowledge Agent", type: "agent", category: "agent_systems", enabled: true, capabilities: ["search-local-knowledge"] }
+      ],
+      master_profiles: [{ id: "openmind-primary" }],
+      core_profiles: [{ id: "openmind-core" }],
+      models: [{ id: "openmind-om0", name: "OpenMind OM-0", status: "TRAINING_SCAFFOLD", capabilities: ["local-text-generation"] }],
+      teacher_models: [{ id: "qwen3-0.6b", name: "Qwen3-0.6B", provider: "ollama-local", model_tag: "qwen3:0.6b", parameters: "0.6B", weight_license: "Apache-2.0" }]
+    }
+  };
+}
+
+function makeRuntime({ conversation = null, masterCouncil = null } = {}) {
+  const component = {
+    id: "local-knowledge-agent",
+    type: "agent",
+    enabled: true,
+    manifest: { agent_key: "local-knowledge" }
+  };
+  const componentRegistry = {
+    get(id) { return id === component.id ? component : null; },
+    list() { return [component]; }
+  };
+  const registry = {
+    getAllAgentKeys() { return ["local-knowledge"]; },
+    listCapabilities() {
+      return [{
+        capability: "search-local-knowledge",
+        agentKey: "local-knowledge",
+        agentName: "Local Knowledge Agent",
+        category: "agent_systems"
+      }];
+    }
+  };
+  return new OpenMindGenerativeRuntime({
+    catalogs: makeCatalogs(),
+    registry,
+    componentRegistry,
+    conversation,
+    masterCouncil
+  });
+}
+
+test("unified search preserves the distinction between support and deployed proxy", () => {
+  const runtime = makeRuntime();
+  const result = runtime.search("llm inference proxy");
+  assert.equal(result[0].id, "llm-inference-proxy");
+  assert.equal(result[0].status, "COREAI_SUPPORT_CAPABILITY_ONLY");
+  assert.equal(result[0].available, false);
+});
+
+test("bot status resolves only declared and actually loaded agent components", () => {
+  const runtime = makeRuntime();
+  const bot = runtime.getBotStatus("study-tutor");
+  assert.equal(bot.status, "PARTIAL_RUNTIME_COMPOSITION");
+  assert.deepEqual(bot.loadedComponents, ["local-knowledge-agent"]);
+  assert.deepEqual(bot.activeCapabilities.map(item => item.capability), ["search-local-knowledge"]);
+  assert.deepEqual(bot.missingComponents, ["missing-math-solver"]);
+  assert.equal(bot.canExecutePlan, false);
+});
+
+test("catalog summary covers bot, platform, proxy and metadata inventories", () => {
+  const runtime = makeRuntime();
+  const summary = runtime.getCatalogSummary();
+  assert.equal(summary.bots.total, 1);
+  assert.equal(summary.proxies.total, 1);
+  assert.equal(summary.platforms.total, 1);
+  assert.equal(summary.metadataFields, 1);
+  assert.equal(summary.expandedCapabilities, 1);
+  assert.equal(summary.futureAgentRoles, 1);
+  assert.equal(summary.sourceRepositories, 1);
+  assert.equal(summary.historicalModules, 1);
+  assert.equal(summary.nativeAgentProfiles, 1);
+  assert.equal(summary.modelProfiles, 2);
+  assert.equal(summary.libraryCategories, 1);
+});
+
+test("reply adds a selected bot and read-only catalog evidence to the generation context", async () => {
+  let received = null;
+  const conversation = {
+    async reply(request) {
+      received = request;
+      return { ok: true, status: "completed", message: "Đây là câu trả lời thử nghiệm." };
+    }
+  };
+  const runtime = makeRuntime({ conversation });
+  const result = await runtime.reply({
+    sessionId: "session-1",
+    message: "Tôi cần học toán với Study Tutor.",
+    botId: "study-tutor"
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.bot.id, "study-tutor");
+  assert.match(received.systemPrompt, /NATIVE_RUNTIME_COMPOSITION|Runtime catalog context/);
+  assert.match(received.systemPrompt, /llm-inference-proxy|Ollama|Study Tutor/);
+});
+
+test("plan delegates only to the Master Council and attaches bot context", async () => {
+  let receivedGoal = null;
+  const masterCouncil = {
+    async plan(goal) {
+      receivedGoal = goal;
+      return { ok: true, status: "planned_not_started", plan: { nodes: [] } };
+    },
+    async run() { return { ok: false, status: "approval_required" }; }
+  };
+  const runtime = makeRuntime({ masterCouncil });
+  const result = await runtime.plan("Hãy giúp tôi học toán.", { botId: "study-tutor" });
+  assert.equal(result.ok, true);
+  assert.equal(result.selectedBot.id, "study-tutor");
+  assert.equal(receivedGoal.openmind_runtime_context.selectedBot.id, "study-tutor");
+  assert.match(receivedGoal.text, /Only capabilities in the live AgentRegistry/);
+});
+
+
+test("runtime status distinguishes configured providers from proven connectivity", () => {
+  const runtime = makeRuntime();
+  const status = runtime.getStatus();
+  assert.equal(status.generationConfigured, false);
+  assert.equal(status.providerConfigured, false);
+  assert.equal(status.providerConnectivity, "NOT_PROBED");
+});
+
+test("model, teacher and historical module references remain non-executable", () => {
+  const runtime = makeRuntime();
+  const teacher = runtime.search("qwen3 0.6b", { kinds: ["teacher_model_reference"] });
+  const historical = runtime.search("old provider wrapper", { kinds: ["historical_module_reference"] });
+  assert.equal(teacher[0].available, false);
+  assert.equal(teacher[0].status, "LOCAL_TEACHER_REFERENCE_NOT_INSTALLED");
+  assert.equal(historical[0].available, false);
+  assert.equal(historical[0].status, "REVIEWED_SOURCE_ONLY");
+});
+
+test("reply and plan fail truthfully when generation services are absent", async () => {
+  const runtime = makeRuntime();
+  assert.equal((await runtime.reply({ sessionId: "s", message: "Xin chào" })).code, "GENERATIVE_CONVERSATION_UNAVAILABLE");
+  assert.equal((await runtime.plan("Lập kế hoạch")).code, "MASTER_COUNCIL_UNAVAILABLE");
+});
