@@ -1,16 +1,16 @@
 # OpenMind — Repository Audit
 
-> Verified snapshot: 2026-11-30 · Branch: `main` · Commit: `235ad953db9d7e213581bea95e6cbfdaa459c25d`
+> Verified snapshot: 2026-11-30 · Branch: `main` · Commit: `1113d39185fcd4d6553d233ac51e725b93ceb055`
 > This document replaces the historical 2026-11-29 audit baseline. Counts below refer to the parent repository tree, not the contents of submodules.
 
 ## 1. Verified repository state
 
 | Area | Verified state |
 |---|---:|
-| Recursive Git tree entries | 1,173 |
-| Tracked file blobs | 811 |
+| Recursive Git tree entries | 1,178 |
+| Tracked file blobs | 816 |
 | Pinned submodule gitlinks | 64 |
-| Files plus submodule pointers | 875 |
+| Files plus submodule pointers | 880 |
 | Tree response truncated | No |
 | Component manifests | 65 |
 | Enabled / disabled components | 64 / 1 |
@@ -19,7 +19,7 @@
 | Platform / proxy reference entries | 200 / 200 |
 | Duplicate audit | `AUDITED_NO_EXACT_DUPLICATES` |
 
-The latest workflow run for this exact commit is [OpenMind checks #179](https://github.com/thandanh83-sys/OpenMind/actions/runs/46398949628), completed successfully. This validates the repository's configured checks; it does not establish that every declared component is deployed or production-ready.
+The immediately preceding native-module refactor passed the configured checks in [OpenMind checks #179](https://github.com/thandanh83-sys/OpenMind/actions/runs/46398949628). This validates the repository's configured checks; it does not establish that every declared component is deployed or production-ready.
 
 ## 2. Repository boundaries
 
@@ -45,7 +45,7 @@ The largest files outside `sources/` and generated `CATALOG/` data were reviewed
 | `experiments/capability-fusion-lab/matrix.json` | 56 KB | Structured experiment data; keep machine-readable |
 | `schemas/ai-metadata.schema.json` | 37 KB | One schema contract; split only if schema composition is introduced |
 | model_provider_router directory | Split into focused modules | Router, OpenAI-compatible transport, generation facade, conversation state, runtime factory and CLI have separate files. index.js remains the compatibility entrypoint. |
-| experiments/capability-fusion-lab/candidate-generator.mjs | 26 KB / 554 lines | Experiment-only candidate-generation pipeline; keep isolated from runtime. Further decomposition should follow output-section boundaries and existing tests. |
+| experiments/capability-fusion-lab/ | Split into focused generator modules | Candidate generation is divided into shared taxonomy/helpers, component pairs, bot/agent relations and platform/proxy relations. The public candidate-generator.mjs keeps its API and output schema. |
 | `agents/bots/registry.json` | 25 KB | Declarative registry; do not split without changing its loader contract |
 | `docs/AI_DEVELOPMENT_LOG.md` | 23 KB | Chronological log; keep as one timeline |
 | `docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md` | 21 KB | Planning document; split by lifecycle only if navigation becomes difficult |

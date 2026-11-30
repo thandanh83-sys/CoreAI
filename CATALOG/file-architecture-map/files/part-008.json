@@ -1,0 +1,122 @@
+[
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-008.json",
+    "path": "CATALOG/file-architecture-map/files/part-008.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture-metadata",
+    "role": "supplemental-per-file-architecture-map-shard",
+    "lifecycle_state": "GENERATED_CATALOG",
+    "input_contract": [
+      "Sorted architecture records for candidate-generator decomposition modules."
+    ],
+    "output_contract": [
+      "Supplemental JSON shard referenced by the architecture-map manifest."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Catalog metadata only; not executable."
+    },
+    "evidence_level": "GENERATED_ARTIFACT",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "GENERATED_CATALOG_RECORD",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/bot-candidate-builder.mjs",
+    "path": "experiments/capability-fusion-lab/bot-candidate-builder.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-fusion-lab",
+    "role": "bot-agent-relation-builder",
+    "lifecycle_state": "EXPERIMENTAL_OR_NATIVE_MODULE",
+    "input_contract": [
+      "Validated component, bot, platform and proxy catalog records."
+    ],
+    "output_contract": [
+      "bot-agent-relation-builder"
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Internal experiment builder; compose only through candidate-generator.mjs and preserve the existing report schema."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/candidate-generator-shared.mjs",
+    "path": "experiments/capability-fusion-lab/candidate-generator-shared.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-fusion-lab",
+    "role": "candidate-generator-shared-taxonomy-and-helpers",
+    "lifecycle_state": "EXPERIMENTAL_OR_NATIVE_MODULE",
+    "input_contract": [
+      "Validated component, bot, platform and proxy catalog records."
+    ],
+    "output_contract": [
+      "candidate-generator-shared-taxonomy-and-helpers"
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Internal experiment builder; compose only through candidate-generator.mjs and preserve the existing report schema."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/component-candidate-builder.mjs",
+    "path": "experiments/capability-fusion-lab/component-candidate-builder.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-fusion-lab",
+    "role": "component-pair-candidate-builder",
+    "lifecycle_state": "EXPERIMENTAL_OR_NATIVE_MODULE",
+    "input_contract": [
+      "Validated component, bot, platform and proxy catalog records."
+    ],
+    "output_contract": [
+      "component-pair-candidate-builder"
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Internal experiment builder; compose only through candidate-generator.mjs and preserve the existing report schema."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/platform-proxy-candidate-builder.mjs",
+    "path": "experiments/capability-fusion-lab/platform-proxy-candidate-builder.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-fusion-lab",
+    "role": "platform-proxy-relation-builder",
+    "lifecycle_state": "EXPERIMENTAL_OR_NATIVE_MODULE",
+    "input_contract": [
+      "Validated component, bot, platform and proxy catalog records."
+    ],
+    "output_contract": [
+      "platform-proxy-relation-builder"
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Internal experiment builder; compose only through candidate-generator.mjs and preserve the existing report schema."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
+    "review_required": true
+  }
+]

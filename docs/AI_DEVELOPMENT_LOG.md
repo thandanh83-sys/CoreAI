@@ -1,3 +1,11 @@
+## 2026-11-30 — Tách Candidate Generator theo nhóm quan hệ
+
+- Tách candidate generator thành shared taxonomy/helpers, component-pair builder, bot/agent relation builder và platform/proxy relation builder.
+- Giữ nguyên API `generateCollisionCandidates()`, `loadCollisionCandidates()`, CLI JSON và schema đầu ra; file facade chỉ còn nhiệm vụ kiểm tra đầu vào, kết hợp kết quả và tổng hợp số liệu.
+- Không thay đổi quy tắc phân loại candidate, trạng thái blocked, evidence class hoặc trạng thái reference-only.
+
+---
+
 ## 2026-11-30 — Tách ModelProviderRouter và nâng kiến trúc OM-0
 
 - Tách ModelProviderRouter thành các module riêng: router, OpenAI-compatible provider, GenerativeAI, GenerativeConversation, runtime, CLI và shared utilities. Giữ index.js làm entrypoint tương thích ngược để không đổi import công khai, manifest hoặc lệnh npm.
