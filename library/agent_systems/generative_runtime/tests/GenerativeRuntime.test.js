@@ -146,17 +146,20 @@ test("unified search preserves the distinction between support and deployed prox
 test("bot status resolves only declared and actually loaded agent components", () => {
   const runtime = makeRuntime();
   const bot = runtime.getBotStatus("study-tutor");
-  assert.equal(bot.status, "PARTIAL_RUNTIME_COMPOSITION");
+  assert.equal(bot.status, "READY");
+  assert.equal(bot.compositionStatus, "PARTIAL_RUNTIME_COMPOSITION");
   assert.deepEqual(bot.loadedComponents, ["local-knowledge-agent"]);
   assert.deepEqual(bot.activeCapabilities.map(item => item.capability), ["search-local-knowledge"]);
   assert.deepEqual(bot.missingComponents, ["missing-math-solver"]);
   assert.equal(bot.canExecutePlan, false);
+  assert.equal(bot.canExecuteTask, true);
 });
 
 test("catalog summary covers bot, platform, proxy and metadata inventories", () => {
   const runtime = makeRuntime();
   const summary = runtime.getCatalogSummary();
   assert.equal(summary.bots.total, 1);
+  assert.equal(summary.bots.ready, 1);
   assert.equal(summary.proxies.total, 1);
   assert.equal(summary.platforms.total, 1);
   assert.equal(summary.metadataFields, 1);
@@ -266,4 +269,22 @@ test("automatic output language follows the detected input language", async()=>{
  assert.equal(result.output.answer,"Xin chào.");
  assert.equal(result.output.inputLanguage,"vi");
  assert.equal(result.output.outputLanguage,"vi");
+});
+
+
+test("explicit bot replies execute through the unified bot runtime without a model", async () => {
+  const runtime = makeRuntime();
+  const result = await runtime.reply({ sessionId: "bot-session", message: "Giải thích định luật Newton", botId: "study-tutor" });
+  assert.equal(result.ok, true);
+  assert.equal(result.bot.id, "study-tutor");
+  assert.equal(result.mode, "local-tutor-intake");
+});
+
+test("runtime exposes independent bot dispatch and collaboration APIs", async () => {
+  const runtime = makeRuntime();
+  const status = runtime.getStatus();
+  assert.equal(status.botRuntime.total, 1);
+  assert.equal(status.botRuntime.ready, 1);
+  const result = await runtime.runBot({ text: "Tạo dàn ý" }, { botId: "study-tutor" });
+  assert.equal(result.ok, true);
 });

@@ -1,10 +1,13 @@
 # OpenMind Task Bots
 
-This directory contains declarative task-bot profiles. Start with:
+Nine first-party task bots are registered in bots/registry.json and executed by library/agent_systems/unified_bot_runtime/index.js.
 
-- [Bot registry](bots/registry.json) — nine proposed bot compositions, workflows, contracts and permissions.
-- [System architecture](../docs/AGENT_BOT_SYSTEM.md) — shared orchestration, safety boundaries and staged implementation plan.
+- Each bot has an independent identity, handler, bounded lifecycle, task history and status.
+- Bots can exchange task messages and collaborate through the shared dispatcher.
+- Project Coordinator can delegate bounded work to Research Analyst, Document Analyst and Software Engineer.
+- Model generation uses the configured GenerativeConversation/ModelProviderRouter.
+- Local fallbacks support intake, retrieval and bounded text workflows when no provider is available.
 
-**Important:** these are blueprints, not running agents. The 48 AI ecosystem repositories remain research-only pinned sources. No upstream runtime is imported or activated here.
+READY means the handler is registered and can accept a task. It does not mean all external tools, audio/video/image adapters, or model endpoints are deployed. Voice and multimodal processing require explicit modality adapters; repository writes and shell execution require sandbox tools and approval; robotics remains simulation/research-only.
 
-The registry is designed to be consumed later by OpenMind's HostAgent, AgentRegistry, WorkflowGraphEngine and Governance after those contracts and validators are implemented.
+See ../docs/UNIFIED_INTELLIGENCE_RUNTIME.md for the current architecture and execution contracts.

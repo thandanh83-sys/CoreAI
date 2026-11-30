@@ -3,6 +3,9 @@ import { resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TextPreprocessor } from "../../input_processing/text_preprocessor/index.js";
 import { normalizeResponse } from "../../output_processing/response_normalizer/index.js";
+import { UnifiedBotRuntime } from "../unified_bot_runtime/index.js";
+import { VietnameseLiteratureKnowledge } from "../../knowledge_systems/vietnamese_literature/index.js";
+import { VietnameseLiteratureSpecialistNetwork } from "../../knowledge_systems/vietnamese_literature/specialists.js";
 
 const INPUT_PREPROCESSOR = new TextPreprocessor();
 
@@ -429,6 +432,8 @@ export class OpenMindGenerativeRuntime {
     core = null,
     masterCouncil = null,
     conversation = null,
+    botRuntime = null,
+    knowledge = null,
     systemPrompt = DEFAULT_SYSTEM_PROMPT
   } = {}) {
     if (!isRecord(catalogs)) throw new TypeError("catalogs must be an object");
@@ -447,6 +452,9 @@ export class OpenMindGenerativeRuntime {
     if (conversation !== null && typeof conversation.reply !== "function") {
       throw new TypeError("conversation must implement reply()");
     }
+    if (botRuntime !== null && typeof botRuntime.run !== "function") {
+      throw new TypeError("botRuntime must implement run()");
+    }
     if (typeof systemPrompt !== "string" || !systemPrompt.trim()) {
       throw new TypeError("systemPrompt must be a non-empty string");
     }
@@ -457,6 +465,16 @@ export class OpenMindGenerativeRuntime {
     this.masterCouncil = masterCouncil;
     this.conversation = conversation;
     this.systemPrompt = systemPrompt.trim();
+    this.knowledge = knowledge;
+    this.literarySpecialists = knowledge ? new VietnameseLiteratureSpecialistNetwork({
+      knowledge,
+      conversation: this._conversation()
+    }) : null;
+    this.botRuntime = botRuntime || new UnifiedBotRuntime({
+      bots: asArray(catalogs.botRegistry?.bots),
+      conversation: this._conversation(),
+      knowledge
+    });
     this.records = buildCatalogRecords(catalogs, componentRegistry, registry);
   }
 
@@ -515,11 +533,23 @@ export class OpenMindGenerativeRuntime {
     const bot = bots.find(item => item.id === botId.trim());
     if (!bot) return null;
     const conversationConfigured = Boolean(this._conversation());
-    return summarizeBot(bot, {
+    const composition = summarizeBot(bot, {
       registry: this.registry,
       componentRegistry: this.componentRegistry,
       conversationConfigured
     });
+    const executable = this.botRuntime?.getBotStatus?.(bot.id);
+    return executable ? {
+      ...composition,
+      ...executable,
+      compositionStatus: composition.status,
+      status: executable.status,
+      canExecutePlan: Boolean(this.masterCouncil) && executable.canExecuteTask,
+      capabilityGaps: [
+        ...composition.capabilityGaps,
+        ...(executable.limitation ? [executable.limitation] : [])
+      ]
+    } : composition;
   }
 
   listBots() {
@@ -555,7 +585,8 @@ export class OpenMindGenerativeRuntime {
       coreProfiles: asArray(this.catalogs.index?.core_profiles).length,
       bots: {
         total: bots.length,
-        partiallyComposed: bots.filter(bot => bot.status === "PARTIAL_RUNTIME_COMPOSITION").length,
+        ready: bots.filter(bot => bot.status === "READY").length,
+        partiallyComposed: bots.filter(bot => bot.compositionStatus === "PARTIAL_RUNTIME_COMPOSITION").length,
         blueprintOnly: bots.filter(bot => bot.status === "BLUEPRINT_ONLY_NOT_RUNTIME").length
       },
       proxies: {
@@ -592,6 +623,9 @@ export class OpenMindGenerativeRuntime {
       providers,
       masterCouncilAvailable: Boolean(masterCouncil),
       masters: masterCouncil?.listMasters?.() || [],
+      botRuntime: this.botRuntime?.getStatus?.() || { ready: false, total: 0 },
+      knowledge: this.knowledge?.getStatus?.() || { ready: false },
+      literarySpecialists: this.literarySpecialists?.list?.() || [],
       catalog: this.getCatalogSummary()
     };
   }
@@ -660,7 +694,7 @@ export class OpenMindGenerativeRuntime {
     inputLanguage = null
   } = {}) {
     const conversation = this._conversation();
-    if (!conversation) {
+    if (!conversation && !botId) {
       return { ok: false, status: "unavailable", code: "GENERATIVE_CONVERSATION_UNAVAILABLE" };
     }
     if (typeof message !== "string" || !message.trim()) throw new TypeError("message must be a non-empty string");
@@ -701,6 +735,31 @@ export class OpenMindGenerativeRuntime {
       "A blueprint-only bot is not an active autonomous agent. A missing or proposed adapter must not be described as integrated.",
       "Do not infer that a capability is usable just because it appears in a catalog."
     ].join("\n\n");
+    if (botId) {
+      const botResult = await this.botRuntime.run({
+        botId,
+        input: { text: message.trim(), inputLanguage: input.language, outputLanguage },
+        sessionId,
+        signal
+      });
+      const answer = botResult.answer || botResult.message || "";
+      const output = answer ? normalizeResponse({ ok: botResult.ok, message: answer }, {
+        inputLanguage: input.language,
+        outputLanguage: outputLanguage === "auto" ? null : outputLanguage
+      }) : null;
+      return {
+        ...botResult,
+        message: answer,
+        output,
+        language: {
+          input: { language: input.language, script: input.languageScript, confidence: input.languageConfidence, source: input.languageSource },
+          requestedOutput: outputLanguage === "auto" ? "match-input" : outputLanguage,
+          detectedOutput: output?.outputLanguage || null
+        },
+        bot: bot ? { id: bot.id, name: bot.name, status: this.getBotStatus(bot.id)?.status || bot.status } : null,
+        catalogReferences: references.map(item => ({ id: item.id, kind: item.kind, status: item.status, sourcePath: item.sourcePath }))
+      };
+    }
     const result = await conversation.reply({
       sessionId,
       message: message.trim(),
@@ -734,6 +793,26 @@ export class OpenMindGenerativeRuntime {
         id: item.id, kind: item.kind, status: item.status, sourcePath: item.sourcePath
       }))
     };
+  }
+
+  async runLiterarySpecialist(options = {}) {
+    if (!this.literarySpecialists) return { ok: false, status: "unavailable", code: "LITERARY_KNOWLEDGE_UNAVAILABLE" };
+    return this.literarySpecialists.run(options);
+  }
+
+  async runBot(input, options = {}) {
+    if (!this.botRuntime) return { ok: false, status: "unavailable", code: "BOT_RUNTIME_UNAVAILABLE" };
+    return this.botRuntime.run({ input, ...options });
+  }
+
+  async collaborateBots(options = {}) {
+    if (!this.botRuntime) return { ok: false, status: "unavailable", code: "BOT_RUNTIME_UNAVAILABLE" };
+    return this.botRuntime.collaborate(options);
+  }
+
+  async runProject(options = {}) {
+    if (!this.botRuntime) return { ok: false, status: "unavailable", code: "BOT_RUNTIME_UNAVAILABLE" };
+    return this.botRuntime.runProject(options);
   }
 
   async plan(goal, { botId = null, retrievalLimit = 8, ...options } = {}) {
@@ -773,6 +852,9 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
   const catalogs = options.catalogs || await loadOpenMindCatalogs({
     repositoryRoot,
     paths: options.catalogPaths || {}
+  });
+  const knowledge = options.knowledge || await VietnameseLiteratureKnowledge.load({
+    dataDirectory: resolve(repositoryRoot, "library/knowledge_systems/vietnamese_literature/data")
   });
 
   const [
@@ -822,6 +904,8 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     core,
     masterCouncil,
     conversation: options.conversation || core.getService("generativeConversation"),
+    botRuntime: options.botRuntime || null,
+    knowledge,
     systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT
   });
 }

@@ -5,8 +5,8 @@
   "generated_from": "Verified parent main snapshot e3d04efda2734c707b18f4e9f70fecc31a820341; reconciled the nine already-tracked OM-0 subject corpus files into part-008.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 829,
-    "architecture_records": 829,
+    "tracked_file_paths": 846,
+    "architecture_records": 846,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,9 +18,9 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 829,
+    "file_count": 846,
     "files_by_entity_class": {
-      "TestBenchmark": 72,
+      "TestBenchmark": 74,
       "Configuration": 11,
       "SourceReference": 352,
       "MetadataCatalog": 21,
@@ -28,11 +28,11 @@
       "ArchitectureMetadata": 6,
       "Platform": 1,
       "Proxy": 2,
-      "Documentation": 87,
+      "Documentation": 89,
       "Bot": 1,
       "Asset": 31,
       "UI": 8,
-      "Module": 54,
+      "Module": 57,
       "AI": 15,
       "Unknown": 30,
       "SchemaRule": 79,
@@ -40,7 +40,7 @@
       "Core": 14,
       "Tooling": 22,
       "Playbook": 1,
-      "KnowledgeData": 9
+      "KnowledgeData": 19
     },
     "components": 66,
     "enabled_components": 65,
@@ -50,7 +50,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 54,
+    "files_needing_content_review": 64,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
@@ -4664,7 +4664,7 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 829,
+    "count": 846,
     "shard_count": 8,
     "records_per_shard": 160,
     "strategy": "Preserve the original five sorted shards plus supplemental part-006 and part-007; capability-fusion helpers, unified generative runtime/docs and nine subject-separated OM-0 starter corpora are recorded in part-008.",
@@ -4713,9 +4713,9 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-008.json",
-        "count": 18,
+        "count": 35,
         "first_path": "CATALOG/file-architecture-map/files/part-008.json",
-        "last_path": "training-data/om0/reasoning.txt"
+        "last_path": "library/knowledge_systems/vietnamese_literature/data/han-viet.json"
       }
     ]
   }

@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {UnifiedBotRuntime} from "../index.js";
+const bots=["research-analyst","study-tutor","software-engineer","document-analyst","content-studio","voice-assistant","multimodal-observer","project-coordinator","robotics-researcher"].map(id=>({id,name:id,mission:"test",roles:["specialist"],workflow:["receive","execute","report"]}));
+test("all nine bots register as runnable",()=>{const r=new UnifiedBotRuntime({bots});assert.equal(r.getStatus().total,9);assert.equal(r.getStatus().ready,9);for(const b of bots)assert.equal(r.getBotStatus(b.id).canExecuteTask,true);});
+test("local content and document handlers execute without a model",async()=>{const r=new UnifiedBotRuntime({bots});assert.equal((await r.run({botId:"content-studio",input:{brief:"Bài viết"}})).mode,"local-outline");const d=await r.run({botId:"document-analyst",input:{text:"A\n\nB"}});assert.equal(d.document.wordCount,2);assert.equal(d.document.paragraphs,2);assert.equal(d.ok,true);});
+test("coordinator delegates to other bots and records messages",async()=>{const r=new UnifiedBotRuntime({bots});const x=await r.runProject({goal:"Nghiên cứu dự án"});assert.equal(x.ok,true);assert.equal(x.collaboration.results.length,3);assert.equal(r.getMessages().length,3);});
+test("policy denies execution",async()=>{const r=new UnifiedBotRuntime({bots,policy:()=>false});const x=await r.run({botId:"content-studio",input:{brief:"draft"}});assert.equal(x.code,"BOT_EXECUTION_DENIED");});
+test("unknown bot and empty input are handled",async()=>{const r=new UnifiedBotRuntime({bots});assert.equal((await r.run({botId:"unknown",input:{text:"x"}})).code,"BOT_NOT_FOUND");await assert.rejects(()=>r.run({botId:"content-studio",input:{}}),/non-empty text/);});
+test("configured generative conversation powers specialist bots",async()=>{const conversation={async reply(){return{ok:true,message:"Generated answer",providerId:"test"};}};const r=new UnifiedBotRuntime({bots,conversation});const x=await r.run({botId:"study-tutor",input:{question:"Explain Newton"}});assert.equal(x.mode,"generative");assert.equal(x.answer,"Generated answer");});
+test("voice and multimodal bots do not claim missing adapters",async()=>{const r=new UnifiedBotRuntime({bots});assert.equal((await r.run({botId:"voice-assistant",input:{audio:"bytes"}})).ok,false);assert.equal((await r.run({botId:"multimodal-observer",input:{image:"bytes"}})).ok,false);});
+
+test("every registered bot accepts a text task in local mode",async()=>{const r=new UnifiedBotRuntime({bots});for(const bot of bots){const result=await r.run({botId:bot.id,input:{text:"Kiểm tra tác vụ mẫu"}});assert.equal(result.ok,true,bot.id+" should accept text tasks");}});

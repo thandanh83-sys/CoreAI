@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {VietnameseLiteratureKnowledge} from "../index.js";
+import {VietnameseLiteratureSpecialistNetwork} from "../specialists.js";
+const knowledge=new VietnameseLiteratureKnowledge({authors:[{id:"a1",title:"Chân Dung Tác Giả: Nguyễn Du",nationality:"Việt Nam"}],works:[{id:"w1",title:"Truyện Kiều",author:"Nguyễn Du",the_loai:["Truyện thơ"],tags:["trung đại"]}],contemplativePrompts:{hinh_tuong:{name:"Hình tượng",questions:["Câu hỏi?"]}}});
+const network=new VietnameseLiteratureSpecialistNetwork({knowledge});
+test("registers eleven literary specialists",()=>assert.equal(network.list().length,11));
+test("literature, graph and history specialists use local knowledge",async()=>{assert.equal((await network.run({specialistId:"literature",input:"Truyện Kiều"})).results[0].id,"w1");assert.equal((await network.run({specialistId:"knowledge",input:"Truyện Kiều"})).graph.relations[0].relation,"written_by");assert.equal((await network.run({specialistId:"history",input:"Nguyễn Du"})).authors[0].id,"a1");});
+test("reflective specialist never grades literary work",async()=>{const result=await network.run({specialistId:"khuc-tan-thuong",input:"Trăng lên đầu núi"});assert.match(result.approach,/Không chấm điểm/);});
+test("translation reports missing provider rather than fabricating",async()=>{const result=await network.run({specialistId:"translation",input:"Hello"});assert.equal(result.code,"TRANSLATION_PROVIDER_REQUIRED");});

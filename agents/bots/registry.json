@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "registry_id": "openmind-task-bots",
-  "status": "BLUEPRINT_ONLY_NOT_RUNTIME",
+  "status": "RUNTIME_ENABLED_WITH_CAPABILITY_GATES",
   "created_at": "2026-11-30",
   "compatibility": {
     "source_manifest": "sources/ai-ecosystem/SOURCE_IMPORT.json",
@@ -15,9 +15,22 @@
       "Governance"
     ],
     "execution_modes": [
+      "local",
+      "generative",
+      "collaborative",
       "read_only",
       "plan_only",
       "supervised"
+    ],
+    "runtime": "library/agent_systems/unified_bot_runtime/index.js",
+    "runtime_contracts": [
+      "independent bot identity",
+      "task input/output envelope",
+      "bounded execution lifecycle",
+      "shared event and message bus",
+      "isolated per-bot history",
+      "policy-gated model/tool access",
+      "bounded bot-to-bot delegation"
     ]
   },
   "shared_policy": {
@@ -129,7 +142,7 @@
       ],
       "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
       "native_composition": {
-        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "status": "RUNTIME_ENABLED",
         "component_ids": [
           "agent-pipeline-orchestrator",
           "agent-contract-builder",
@@ -152,7 +165,23 @@
           "No general-purpose model inference provider is guaranteed.",
           "Retrieval is limited to records supplied through approved local inputs."
         ],
-        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "runtime_id": "openmind-unified-bot-runtime",
+        "handler_id": "research-analyst",
+        "execution_modes": [
+          "local",
+          "generative",
+          "collaborative"
+        ],
+        "runtime_capabilities": [
+          "independent_execution",
+          "task_lifecycle",
+          "shared_context_contract",
+          "bot_to_bot_messaging",
+          "bounded_collaboration",
+          "event_reporting",
+          "policy_gates"
+        ]
       }
     },
     {
@@ -205,7 +234,7 @@
       ],
       "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
       "native_composition": {
-        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "status": "RUNTIME_ENABLED",
         "component_ids": [
           "text-preprocessor",
           "intent-classifier",
@@ -228,7 +257,23 @@
           "The poetry analyzer is narrow and does not establish broad literature understanding.",
           "Model-based tutoring requires a separately configured provider adapter."
         ],
-        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "runtime_id": "openmind-unified-bot-runtime",
+        "handler_id": "study-tutor",
+        "execution_modes": [
+          "local",
+          "generative",
+          "collaborative"
+        ],
+        "runtime_capabilities": [
+          "independent_execution",
+          "task_lifecycle",
+          "shared_context_contract",
+          "bot_to_bot_messaging",
+          "bounded_collaboration",
+          "event_reporting",
+          "policy_gates"
+        ]
       }
     },
     {
@@ -289,7 +334,7 @@
       ],
       "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
       "native_composition": {
-        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "status": "RUNTIME_ENABLED",
         "component_ids": [
           "agent-pipeline-orchestrator",
           "agent-contract-builder",
@@ -306,11 +351,25 @@
         ],
         "registered_agent_ids": [],
         "capability_gaps": [
-          "No sandboxed code execution or test runner is registered as a native capability.",
-          "No AST-aware code indexer or patch generator is established.",
-          "HostAgent requires trusted host-injected handlers, identity and authorization."
+          "Repository writes, shell execution and test execution require separately registered sandbox tools and explicit approval."
         ],
-        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "runtime_id": "openmind-unified-bot-runtime",
+        "handler_id": "software-engineer",
+        "execution_modes": [
+          "local",
+          "generative",
+          "collaborative"
+        ],
+        "runtime_capabilities": [
+          "independent_execution",
+          "task_lifecycle",
+          "shared_context_contract",
+          "bot_to_bot_messaging",
+          "bounded_collaboration",
+          "event_reporting",
+          "policy_gates"
+        ]
       }
     },
     {
@@ -367,7 +426,7 @@
       ],
       "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
       "native_composition": {
-        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "status": "RUNTIME_ENABLED",
         "component_ids": [
           "document-chunker",
           "entity-extractor",
@@ -387,7 +446,23 @@
           "OCR, image-table extraction and vision inference are not established.",
           "Page-level citations require format-specific source-location adapters."
         ],
-        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "runtime_id": "openmind-unified-bot-runtime",
+        "handler_id": "document-analyst",
+        "execution_modes": [
+          "local",
+          "generative",
+          "collaborative"
+        ],
+        "runtime_capabilities": [
+          "independent_execution",
+          "task_lifecycle",
+          "shared_context_contract",
+          "bot_to_bot_messaging",
+          "bounded_collaboration",
+          "event_reporting",
+          "policy_gates"
+        ]
       }
     },
     {
@@ -441,7 +516,7 @@
       ],
       "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
       "native_composition": {
-        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "status": "RUNTIME_ENABLED",
         "component_ids": [
           "agent-contract-builder",
           "prompt-linter-core",
@@ -462,7 +537,23 @@
           "No native publishing or outbound posting adapter is included.",
           "Evidence validators check declared rules and spans; they are not universal fact detectors."
         ],
-        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "runtime_id": "openmind-unified-bot-runtime",
+        "handler_id": "content-studio",
+        "execution_modes": [
+          "local",
+          "generative",
+          "collaborative"
+        ],
+        "runtime_capabilities": [
+          "independent_execution",
+          "task_lifecycle",
+          "shared_context_contract",
+          "bot_to_bot_messaging",
+          "bounded_collaboration",
+          "event_reporting",
+          "policy_gates"
+        ]
       }
     },
     {
@@ -519,7 +610,7 @@
       ],
       "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
       "native_composition": {
-        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "status": "RUNTIME_ENABLED",
         "component_ids": [
           "text-preprocessor",
           "intent-classifier",
@@ -531,11 +622,25 @@
         ],
         "registered_agent_ids": [],
         "capability_gaps": [
-          "Native ASR inference is not configured.",
-          "Native text-to-speech inference is not configured.",
-          "Audio capture, streaming and device-permission adapters are not established."
+          "Audio capture, speech recognition and speech synthesis require configured audio adapters; text/transcript workflows are available."
         ],
-        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "runtime_id": "openmind-unified-bot-runtime",
+        "handler_id": "voice-assistant",
+        "execution_modes": [
+          "local",
+          "generative",
+          "collaborative"
+        ],
+        "runtime_capabilities": [
+          "independent_execution",
+          "task_lifecycle",
+          "shared_context_contract",
+          "bot_to_bot_messaging",
+          "bounded_collaboration",
+          "event_reporting",
+          "policy_gates"
+        ]
       }
     },
     {
@@ -590,7 +695,7 @@
       ],
       "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
       "native_composition": {
-        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "status": "RUNTIME_ENABLED",
         "component_ids": [
           "document-chunker",
           "entity-extractor",
@@ -603,11 +708,25 @@
         ],
         "registered_agent_ids": [],
         "capability_gaps": [
-          "Image and video perception models are not configured.",
-          "Audio perception and multimodal alignment are not established.",
-          "No native multimodal provider adapter or media ingestion runtime is registered."
+          "Image, video and audio perception require configured modality adapters; text-only observation is available."
         ],
-        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "runtime_id": "openmind-unified-bot-runtime",
+        "handler_id": "multimodal-observer",
+        "execution_modes": [
+          "local",
+          "generative",
+          "collaborative"
+        ],
+        "runtime_capabilities": [
+          "independent_execution",
+          "task_lifecycle",
+          "shared_context_contract",
+          "bot_to_bot_messaging",
+          "bounded_collaboration",
+          "event_reporting",
+          "policy_gates"
+        ]
       }
     },
     {
@@ -666,7 +785,7 @@
       ],
       "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
       "native_composition": {
-        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "status": "RUNTIME_ENABLED",
         "component_ids": [
           "work-item-dispatch-planner",
           "task-playbook-planner",
@@ -687,7 +806,23 @@
           "HostAgent execution requires trusted host-injected handlers and policy callbacks.",
           "Distributed queues, multi-process coordination and persistent run storage are not established."
         ],
-        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "runtime_id": "openmind-unified-bot-runtime",
+        "handler_id": "project-coordinator",
+        "execution_modes": [
+          "local",
+          "generative",
+          "collaborative"
+        ],
+        "runtime_capabilities": [
+          "independent_execution",
+          "task_lifecycle",
+          "shared_context_contract",
+          "bot_to_bot_messaging",
+          "bounded_collaboration",
+          "event_reporting",
+          "policy_gates"
+        ]
       }
     },
     {
@@ -738,7 +873,7 @@
       ],
       "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
       "native_composition": {
-        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "status": "RUNTIME_ENABLED",
         "component_ids": [
           "utility-engine",
           "state-assessment-engine",
@@ -753,11 +888,25 @@
           "needs-driven-utility-agent"
         ],
         "capability_gaps": [
-          "No native robot simulator adapter is registered.",
-          "No sensor, perception or hardware-driver adapters are established.",
-          "This composition is research/simulation planning only; physical device control is excluded."
+          "Runtime is research/simulation-only; no physical device control is exposed."
         ],
-        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+        "execution_boundary": "A first-party handler is registered in UnifiedBotRuntime. Advanced model, modality and external-tool operations remain conditional on configured providers/adapters and explicit policy approval.",
+        "runtime_id": "openmind-unified-bot-runtime",
+        "handler_id": "robotics-researcher",
+        "execution_modes": [
+          "local",
+          "generative",
+          "collaborative"
+        ],
+        "runtime_capabilities": [
+          "independent_execution",
+          "task_lifecycle",
+          "shared_context_contract",
+          "bot_to_bot_messaging",
+          "bounded_collaboration",
+          "event_reporting",
+          "policy_gates"
+        ]
       }
     }
   ],

@@ -1,6 +1,0 @@
-export default {
-  id: "example-module",
-  async initialize(context = {}) {
-    return { status: "initialized", context };
-  }
-};

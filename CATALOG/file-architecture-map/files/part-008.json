@@ -538,5 +538,413 @@
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
     "review_required": true
+  },
+  {
+    "file_id": "om-file:docs/UNIFIED_INTELLIGENCE_RUNTIME.md",
+    "path": "docs/UNIFIED_INTELLIGENCE_RUNTIME.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "unified-intelligence-runtime-architecture",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Declared runtime dependencies, task envelopes and configured knowledge/provider services."
+    ],
+    "output_contract": [
+      "Runtime service, specialist result or human-readable architecture guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/unified_bot_runtime/index.js",
+    "path": "library/agent_systems/unified_bot_runtime/index.js",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "agent_systems",
+    "role": "unified-nine-bot-runtime",
+    "lifecycle_state": "RUNTIME_ENABLED",
+    "input_contract": [
+      "Declared runtime dependencies, task envelopes and configured knowledge/provider services."
+    ],
+    "output_contract": [
+      "Runtime service, specialist result or human-readable architecture guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/unified_bot_runtime/tests/UnifiedBotRuntime.test.js",
+    "path": "library/agent_systems/unified_bot_runtime/tests/UnifiedBotRuntime.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "agent_systems",
+    "role": "unified-bot-runtime-regression-tests",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Fixtures, bot task envelopes and assertions."
+    ],
+    "output_contract": [
+      "Pass/fail regression evidence."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/README.md",
+    "path": "library/knowledge_systems/vietnamese_literature/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-knowledge-docs",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Declared runtime dependencies, task envelopes and configured knowledge/provider services."
+    ],
+    "output_contract": [
+      "Runtime service, specialist result or human-readable architecture guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/index.js",
+    "path": "library/knowledge_systems/vietnamese_literature/index.js",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-data-hub",
+    "lifecycle_state": "RUNTIME_ENABLED",
+    "input_contract": [
+      "Declared runtime dependencies, task envelopes and configured knowledge/provider services."
+    ],
+    "output_contract": [
+      "Runtime service, specialist result or human-readable architecture guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/specialists.js",
+    "path": "library/knowledge_systems/vietnamese_literature/specialists.js",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-specialist-network",
+    "lifecycle_state": "RUNTIME_ENABLED",
+    "input_contract": [
+      "Declared runtime dependencies, task envelopes and configured knowledge/provider services."
+    ],
+    "output_contract": [
+      "Runtime service, specialist result or human-readable architecture guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/tests/Specialists.test.js",
+    "path": "library/knowledge_systems/vietnamese_literature/tests/Specialists.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-specialist-tests",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Fixtures, bot task envelopes and assertions."
+    ],
+    "output_contract": [
+      "Pass/fail regression evidence."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/authors.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/authors.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-authors",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/works.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/works.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-works",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/genres.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/genres.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-genres",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/genre-dictionary.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/genre-dictionary.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-genre-dictionary",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/quotes.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/quotes.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-quotes",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/theory.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/theory.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-theory",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/contemplative-prompts.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/contemplative-prompts.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-contemplative-prompts",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/symbols.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/symbols.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-symbols",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/allusions.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/allusions.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-allusions",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/han-viet.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/han-viet.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-han-viet",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true
   }
 ]

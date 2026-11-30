@@ -6,10 +6,10 @@
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1195,
-    "tracked_blobs": 829,
+    "tree_entries": 1217,
+    "tracked_blobs": 846,
     "submodule_gitlinks": 64,
-    "tracked_entries": 893
+    "tracked_entries": 910
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -21,12 +21,12 @@
     "CATALOG": 30,
     "configs": 11,
     "css": 1,
-    "docs": 49,
+    "docs": 50,
     "experiments": 13,
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 286,
+    "library": 302,
     "pages": 5,
     "playbooks": 2,
     "prompts": 1,
@@ -40,7 +40,7 @@
   "library_file_counts_by_domain": {
     "(root)": 3,
     "adapters": 4,
-    "agent_systems": 39,
+    "agent_systems": 41,
     "conversation_systems": 8,
     "core_systems": 29,
     "data_and_model_adapters": 15,
@@ -48,7 +48,7 @@
     "experimental": 1,
     "governance": 10,
     "input_processing": 13,
-    "knowledge_systems": 19,
+    "knowledge_systems": 33,
     "machine_learning": 24,
     "memory_systems": 22,
     "output_processing": 7,
@@ -4230,6 +4230,91 @@
       "path": "training-data/om0/reasoning.txt",
       "size": 3191,
       "mode": "100644"
+    },
+    {
+      "path": "docs/UNIFIED_INTELLIGENCE_RUNTIME.md",
+      "size": 4120,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_bot_runtime/index.js",
+      "size": 14324,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_bot_runtime/tests/UnifiedBotRuntime.test.js",
+      "size": 2421,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/README.md",
+      "size": 429,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/index.js",
+      "size": 6324,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/specialists.js",
+      "size": 6100,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/tests/Specialists.test.js",
+      "size": 1412,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/authors.json",
+      "size": 36796,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/works.json",
+      "size": 52413,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/genres.json",
+      "size": 672,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/genre-dictionary.json",
+      "size": 8620,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/quotes.json",
+      "size": 13536,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/theory.json",
+      "size": 27240,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/contemplative-prompts.json",
+      "size": 5533,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/symbols.json",
+      "size": 14898,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/allusions.json",
+      "size": 8270,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vietnamese_literature/data/han-viet.json",
+      "size": 22921,
+      "mode": "100644"
     }
   ],
   "submodules": [
@@ -4492,5 +4577,6 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "The current parent tree is non-truncated. The nine tracked files under training-data/om0 are included as KnowledgeData records. Four new generative-runtime/documentation paths were added in the parent commit. The 64 pinned submodule pointers are unchanged; submodule contents are outside the parent inventory."
+  "verification_note": "The current parent tree is non-truncated. The nine tracked files under training-data/om0 are included as KnowledgeData records. Four new generative-runtime/documentation paths were added in the parent commit. The 64 pinned submodule pointers are unchanged; submodule contents are outside the parent inventory.",
+  "count": 846
 }
