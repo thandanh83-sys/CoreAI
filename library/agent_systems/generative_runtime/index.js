@@ -1,7 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { detectLanguage } from "../../input_processing/text_preprocessor/index.js";
+import { TextPreprocessor } from "../../input_processing/text_preprocessor/index.js";
+import { normalizeResponse } from "../../output_processing/response_normalizer/index.js";
+
+const INPUT_PREPROCESSOR = new TextPreprocessor();
 
 const REPOSITORY_ROOT = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const DEFAULT_CATALOG_PATHS = Object.freeze({
@@ -665,7 +668,7 @@ export class OpenMindGenerativeRuntime {
     if (typeof outputLanguage !== "string" || !(outputLanguage === "auto" || /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/u.test(outputLanguage)) || outputLanguage.length > 35) {
       throw new TypeError("outputLanguage must be 'auto' or a BCP-47 language tag");
     }
-    const input = detectLanguage(message, { languageHint: inputLanguage });
+    const input = INPUT_PREPROCESSOR.preprocess(message, { languageHint: inputLanguage });
     const bot = botId ? this.getBotStatus(botId) : this.resolveBot(message);
     if (botId && !bot) return { ok: false, status: "not_found", code: "BOT_PROFILE_NOT_FOUND" };
     const references = includeCatalogContext ? this.search(message, { limit: retrievalLimit }) : [];
@@ -706,11 +709,22 @@ export class OpenMindGenerativeRuntime {
       inputLanguage: input,
       outputLanguage
     });
+    const output = normalizeResponse(result, {
+      inputLanguage: input.language,
+      outputLanguage: outputLanguage === "auto" ? null : outputLanguage
+    });
     return {
       ...result,
+      output,
       language: {
-        input,
-        requestedOutput: outputLanguage === "auto" ? "match-input" : outputLanguage
+        input: {
+          language: input.language,
+          script: input.languageScript,
+          confidence: input.languageConfidence,
+          source: input.languageSource
+        },
+        requestedOutput: outputLanguage === "auto" ? "match-input" : outputLanguage,
+        detectedOutput: output.outputLanguage
       },
       bot: bot ? {
         id: bot.id, name: bot.name, status: bot.status,

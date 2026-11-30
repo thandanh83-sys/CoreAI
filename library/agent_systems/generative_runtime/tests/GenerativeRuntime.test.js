@@ -250,6 +250,9 @@ test("reply detects input language and carries an explicit output-language contr
  assert.match(received.systemPrompt,/Respond using the language identified by BCP-47 tag fr/);
  assert.equal(result.language.input.language,"en");
  assert.equal(result.language.requestedOutput,"fr");
+ assert.equal(result.output.answer,"Bonjour.");
+ assert.equal(result.output.inputLanguage,"en");
+ assert.equal(result.output.outputLanguage,"fr");
 });
 test("automatic output language follows the detected input language", async()=>{
  let received=null;
@@ -260,4 +263,7 @@ test("automatic output language follows the detected input language", async()=>{
  assert.match(received.systemPrompt,/mirror the user's latest message/);
  assert.equal(result.language.input.language,"vi");
  assert.equal(result.language.requestedOutput,"match-input");
+ assert.equal(result.output.answer,"Xin chào.");
+ assert.equal(result.output.inputLanguage,"vi");
+ assert.equal(result.output.outputLanguage,"vi");
 });
