@@ -1,7 +1,7 @@
 # OpenMind — File Architecture Map
 
-**Source snapshot:** `929f98bae166cb27c70a92080830b2bab49902a5`  
-**Coverage:** 797 tracked file records and 64 separately pinned submodule references. The source Git tree was complete and not truncated.
+**Source snapshot:** `a9832a00860c79e9a8edd99e65f24892544cc9d7`  
+**Coverage:** 802 tracked file records and 64 separately pinned submodule references. The source Git tree was complete and not truncated.
 
 ## Purpose
 
@@ -14,9 +14,9 @@ This catalog assigns each tracked file a stable ID, entity class, architectural 
 
 ## Storage layout
 
-The manifest keeps global policy, summaries, entity registries, I/O profiles, composability profiles and an ordered shard index. The 792 existing records are retained and stored in five JSON arrays, each containing at most 160 records. The five shard files are also represented in the map, bringing the coverage total to 797 files.
+The manifest keeps global policy, summaries, entity registries, I/O profiles, composability profiles and an ordered shard index. The five original sorted shards are preserved. Four new implementation files and one supplemental shard record bring coverage to 802 files; the new records are isolated in a sixth JSON array.
 
-The validator loads all five shards, verifies their record counts and path ranges, then checks every record contract and compares the combined path list with the repository inventory.
+The validator loads all six shards, verifies their record counts and path ranges, then checks every record contract and compares the combined path list with the repository inventory.
 
 ## File classification
 
@@ -26,13 +26,13 @@ The validator loads all five shards, verifies their record counts and path range
 | `Documentation` | 85 |
 | `SchemaRule` | 78 |
 | `TestBenchmark` | 71 |
-| `Module` | 45 |
+| `Module` | 46 |
 | `Asset` | 31 |
 | `Unknown` | 30 |
-| `MetadataCatalog` | 18 |
-| `Tooling` | 18 |
+| `MetadataCatalog` | 19 |
+| `Tooling` | 20 |
 | `Core` | 14 |
-| `AI` | 12 |
+| `AI` | 13 |
 | `Configuration` | 11 |
 | `Agent` | 10 |
 | `UI` | 8 |
@@ -42,7 +42,7 @@ The validator loads all five shards, verifies their record counts and path range
 | `Platform` | 1 |
 | `Bot` | 1 |
 | `Playbook` | 1 |
-| **Total** | **797** |
+| **Total** | **802** |
 
 ## Registry and review counts
 
@@ -55,7 +55,7 @@ The validator loads all five shards, verifies their record counts and path range
 | Proxy entries | 200 | Capability/review taxonomy, not live gateways |
 | Submodule pointers | 64 | Pinned repositories; their internal trees are separate |
 
-The library has 30 file records explicitly flagged for content review. Responsibilities must be verified from source code, tests and consumers rather than inferred from filenames.
+The library has 34 file records explicitly flagged for content review. Responsibilities must be verified from source code, tests and consumers rather than inferred from filenames.
 
 ## Per-file contract
 

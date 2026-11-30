@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "929f98bae166cb27c70a92080830b2bab49902a5",
-  "generated_from": "Verified main-branch Git tree at 929f98bae166cb27c70a92080830b2bab49902a5; all per-file records retained and partitioned by sorted path into five JSON shards.",
+  "source_snapshot_commit": "a9832a00860c79e9a8edd99e65f24892544cc9d7",
+  "generated_from": "Verified main-branch tree at a9832a00860c79e9a8edd99e65f24892544cc9d7; original five architecture shards preserved and four new implementation files recorded in a supplemental sixth shard.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 797,
-    "architecture_records": 797,
+    "tracked_file_paths": 802,
+    "architecture_records": 802,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,12 +18,12 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 797,
+    "file_count": 802,
     "files_by_entity_class": {
       "TestBenchmark": 71,
       "Configuration": 11,
       "SourceReference": 352,
-      "MetadataCatalog": 18,
+      "MetadataCatalog": 19,
       "Agent": 10,
       "ArchitectureMetadata": 6,
       "Platform": 1,
@@ -32,13 +32,13 @@
       "Bot": 1,
       "Asset": 31,
       "UI": 8,
-      "Module": 45,
-      "AI": 12,
+      "Module": 46,
+      "AI": 13,
       "Unknown": 30,
       "SchemaRule": 78,
       "PlatformAdapter": 3,
       "Core": 14,
-      "Tooling": 18,
+      "Tooling": 20,
       "Playbook": 1
     },
     "components": 65,
@@ -49,7 +49,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 30,
+    "files_needing_content_review": 34,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 30,
     "generated_candidate_hypotheses": 1833,
@@ -4609,10 +4609,10 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 797,
-    "shard_count": 5,
+    "count": 802,
+    "shard_count": 6,
     "records_per_shard": 160,
-    "strategy": "Sort records by path and store sequential batches of at most 160 records.",
+    "strategy": "Preserve the five original sorted shards unchanged; store newly added native module records and the supplemental shard record in part-006.json.",
     "shards": [
       {
         "path": "CATALOG/file-architecture-map/files/part-001.json",
@@ -4643,6 +4643,12 @@
         "count": 157,
         "first_path": "sources/document-extraction-grounding/tests/openai_batch_test.py",
         "last_path": "tools/benchmarks/README.md"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-006.json",
+        "count": 5,
+        "first_path": "CATALOG/file-architecture-map/files/part-006.json",
+        "last_path": "library/prompt_engineering/prompt_linter/criteria_catalog.py"
       }
     ]
   }

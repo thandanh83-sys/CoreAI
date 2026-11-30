@@ -2,14 +2,14 @@
   "schema_version": 1,
   "generated_from": "GitHub recursive Git tree",
   "branch": "main",
-  "snapshot_commit": "929f98bae166cb27c70a92080830b2bab49902a5",
+  "snapshot_commit": "a9832a00860c79e9a8edd99e65f24892544cc9d7",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1159,
-    "tracked_blobs": 797,
+    "tree_entries": 1164,
+    "tracked_blobs": 802,
     "submodule_gitlinks": 64,
-    "tracked_entries": 861
+    "tracked_entries": 866
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -18,7 +18,7 @@
     ".nojekyll": 1,
     "agents": 2,
     "assets": 32,
-    "CATALOG": 27,
+    "CATALOG": 28,
     "configs": 11,
     "css": 1,
     "docs": 48,
@@ -26,7 +26,7 @@
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 271,
+    "library": 275,
     "pages": 5,
     "playbooks": 2,
     "prompts": 1,
@@ -51,7 +51,7 @@
     "machine_learning": 24,
     "memory_systems": 22,
     "output_processing": 7,
-    "prompt_engineering": 20,
+    "prompt_engineering": 21,
     "reasoning_and_decision": 14,
     "scripts": 1,
     "shared": 2,
@@ -60,7 +60,7 @@
     "tools_and_automation": 5,
     "unclassified": 1,
     "validation_and_safety": 16,
-    "foundation_models": 4
+    "foundation_models": 7
   },
   "source_snapshot_file_counts_by_domain": {
     "(root)": 1,
@@ -317,7 +317,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 176934,
+      "size": 177299,
       "mode": "100644"
     },
     {
@@ -343,6 +343,11 @@
     {
       "path": "CATALOG/file-architecture-map/files/part-005.json",
       "size": 143532,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-006.json",
+      "size": 4763,
       "mode": "100644"
     },
     {
@@ -1241,8 +1246,23 @@
       "mode": "100644"
     },
     {
+      "path": "library/foundation_models/om0_model.py",
+      "size": 9483,
+      "mode": "100644"
+    },
+    {
+      "path": "library/foundation_models/om0_server.py",
+      "size": 5144,
+      "mode": "100644"
+    },
+    {
+      "path": "library/foundation_models/om0_training.py",
+      "size": 14225,
+      "mode": "100644"
+    },
+    {
       "path": "library/foundation_models/openmind_lm.py",
-      "size": 31096,
+      "size": 4001,
       "mode": "100644"
     },
     {
@@ -1791,6 +1811,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/prompt_engineering/prompt_linter/criteria_catalog.py",
+      "size": 19503,
+      "mode": "100644"
+    },
+    {
       "path": "library/prompt_engineering/prompt_linter/engine.py",
       "size": 1150,
       "mode": "100644"
@@ -1822,7 +1847,7 @@
     },
     {
       "path": "library/prompt_engineering/prompt_linter/rules_v38.py",
-      "size": 29512,
+      "size": 9864,
       "mode": "100644"
     },
     {
@@ -4331,5 +4356,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Reconciled against the complete main-branch Git tree at 929f98bae166cb27c70a92080830b2bab49902a5; five architecture shards are added in the same refactor commit."
+  "verification_note": "Reconciled against main at a9832a00860c79e9a8edd99e65f24892544cc9d7; four new native implementation modules and one supplemental architecture shard are included. All 64 submodule pins are unchanged."
 }
