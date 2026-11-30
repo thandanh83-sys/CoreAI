@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-11-30  
 **Branch:** `main`  
-**Audited HEAD before the OM-0 CI improvement:** `b6a7b0cb413d13a4aedf953c5c8e7b94661b4e05`  
+**Verified HEAD:** `adb6959d04e22fad93c991b9fbf13c1cb80f0cad`  
 **Scope:** parent repository Git tree. The contents of pinned submodules and the user's local machine are separate scopes.
 
 ## 1. Repository inventory
@@ -130,11 +130,11 @@ A credible broad-coverage design needs a pluggable language-identification adapt
 
 ## 7. CI and verification
 
-The last verified pre-change run, [OpenMind checks #46450183711](https://github.com/thandanh83-sys/OpenMind/actions/runs/46450183711), completed successfully on commit `b6a7b0cb413d13a4aedf953c5c8e7b94661b4e05`.
+The initial run, [OpenMind checks #46450183711](https://github.com/thandanh83-sys/OpenMind/actions/runs/46450183711), passed the pre-PyTorch configuration but did not execute PyTorch-backed model tests.
 
-That run validated configured repository checks, catalog consistency, architecture-map consistency, proxy/platform catalogs, agent subsystem tests and Python tests as configured at that commit. It did not prove a deployed provider, active proxy server, trained OM-0 checkpoint or user's local virtual environment.
+A dedicated CPU PyTorch job was added. The subsequent [OpenMind checks #46452868038](https://github.com/thandanh83-sys/OpenMind/actions/runs/46452868038) completed successfully on `adb6959d04e22fad93c991b9fbf13c1cb80f0cad`. Its OM-0 job installed PyTorch and ran all 21 tests, including model forward/backward, generation UTF-8 constraints, RoPE/GQA, teacher-data provenance and starter-corpus checks. The UTF-8 test now correctly permits the model's trailing PAD boundary marker when an incomplete final character is trimmed.
 
-A dedicated PyTorch-backed OM-0 CI job has since been added. The current workflow run must finish successfully before the model-test improvement is considered verified.
+This verifies the repository's CPU test path. It does not prove a deployed provider, active proxy server, trained OM-0 checkpoint or the user's local virtual environment.
 
 ## 8. Next implementation sequence
 
