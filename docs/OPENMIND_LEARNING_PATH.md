@@ -170,3 +170,8 @@ Trước khi thêm component, adapter hoặc catalog entry, cần có:
 ## 200 vai trò agent tương lai
 
 Xem [Future Agent Role Expansion](FUTURE_AGENT_ROLE_EXPANSION.md) và [catalog JSON](../CATALOG/future-agent-roles.json). Đây là 200 đề xuất được liên kết với 21 vai trò nền, không phải agent runtime. Học nhóm nền trước, sau đó chọn một domain; không triển khai hoặc học tuần tự toàn bộ danh sách.
+
+
+## Bản đồ tổng thể và định hướng
+
+Đọc [Master Architecture Map & Development Direction](OPENMIND_RUNTIME_ARCHITECTURE.md) để nắm toàn bộ miền năng lực, quan hệ cộng tác và thứ tự phát triển khuyến nghị.
