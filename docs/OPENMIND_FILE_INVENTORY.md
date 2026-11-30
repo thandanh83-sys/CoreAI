@@ -1,11 +1,11 @@
 # OpenMind — Complete File Inventory
 
 - Branch: `main`
-- Snapshot commit: `260d2458f8fd83e8627a1ae0c2153763fcb11b94`
-- Parent-repository tracked file blobs: **785**
+- Snapshot commit: `8c4c380db0de270c5abf8c2bcf6c9d99a3823f30`
+- Parent-repository tracked file blobs: **787**
 - Submodule gitlinks: **64**
-- Combined tracked entries (files + submodule pointers): **849**
-- Recursive Git tree entries: **1142**
+- Combined tracked entries (files + submodule pointers): **851**
+- Recursive Git tree entries: **1146**
 - Git tree truncated: **false**
 
 > This is the complete path inventory for the parent repository. Submodule pointers refer to separate Git repositories; their internal files are not expanded into this list. The machine-readable equivalent is [`CATALOG/repository-file-inventory.json`](../CATALOG/repository-file-inventory.json). The per-file entity/I/O map is [`CATALOG/file-architecture-map.json`](../CATALOG/file-architecture-map.json).
@@ -24,11 +24,11 @@
 | `configs` | 11 |
 | `css` | 1 |
 | `docs` | 47 |
-| `experiments` | 10 |
+| `experiments` | 9 |
 | `index.html` | 1 |
 | `js` | 1 |
 | `knowledge` | 1 |
-| `library` | 264 |
+| `library` | 267 |
 | `pages` | 5 |
 | `playbooks` | 2 |
 | `prompts` | 1 |
@@ -37,7 +37,7 @@
 | `scripts` | 15 |
 | `sources` | 351 |
 | `tools` | 2 |
-| **Total** | **785** |
+| **Total** | **787** |
 
 ## Library domain counts
 
@@ -52,7 +52,7 @@
 - `library/governance/`: 10
 - `library/input_processing/`: 13
 - `library/knowledge_systems/`: 19
-- `library/machine_learning/`: 21
+- `library/machine_learning/`: 24
 - `library/memory_systems/`: 22
 - `library/output_processing/`: 7
 - `library/prompt_engineering/`: 20
@@ -238,7 +238,7 @@
 - `docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md`
 - `docs/UNIFIED_MEMORY.md`
 
-## experiments (10)
+## experiments (9)
 
 - `experiments/capability-fusion-lab/analyze.mjs`
 - `experiments/capability-fusion-lab/candidate-generator.mjs`
@@ -248,7 +248,6 @@
 - `experiments/capability-fusion-lab/tests/analyze.test.mjs`
 - `experiments/capability-fusion-lab/tests/candidate-generator.test.mjs`
 - `experiments/capability-fusion-lab/tests/composition.integration.test.mjs`
-- `experiments/capability-fusion-lab/tests/native-ensemble.test.mjs`
 - `experiments/README.md`
 
 ## index.html (1)
@@ -263,7 +262,7 @@
 
 - `knowledge/README.md`
 
-## library (264)
+## library (267)
 
 - `library/adapters/external_agent_adapter/component.json`
 - `library/adapters/external_agent_adapter/index.js`
@@ -416,6 +415,9 @@
 - `library/machine_learning/naive_bayes_text_classifier/component.json`
 - `library/machine_learning/naive_bayes_text_classifier/index.js`
 - `library/machine_learning/naive_bayes_text_classifier/tests/NaiveBayesTextClassifier.test.js`
+- `library/machine_learning/probability_averaging_ensemble/component.json`
+- `library/machine_learning/probability_averaging_ensemble/index.js`
+- `library/machine_learning/probability_averaging_ensemble/tests/ProbabilityAveragingEnsemble.test.js`
 - `library/machine_learning/q_learning_agent/component.json`
 - `library/machine_learning/q_learning_agent/index.js`
 - `library/machine_learning/q_learning_agent/tests/QLearningAgent.test.js`
@@ -1015,7 +1017,7 @@
 - `library/` contains OpenMind-owned implementations, manifests and tests.
 - `sources/` contains archived source snapshots and references; presence does not mean runtime activation.
 - `CATALOG/file-architecture-map.json` assigns every tracked file a stable ID, entity class, role, input/output profile and composability boundaries.
-- `agents/bots/registry.json` contains nine task-bot blueprints; these are not running bots.
+- `agents/bots/registry.json` contains nine bot blueprints; these are not running bots.
 - Platform and proxy catalogs are reference maps, not installed integrations or live proxy services.
 - Files inside the 64 submodules are outside the parent-repository file count.
-- The 785 tracked file paths are exact at the snapshot commit shown above. The JSON file and this Markdown file have null byte sizes to avoid self-referential size churn.
+- The 787 tracked file paths are exact at the snapshot commit shown above. The JSON file and this Markdown file have null byte sizes to avoid self-referential size churn.
