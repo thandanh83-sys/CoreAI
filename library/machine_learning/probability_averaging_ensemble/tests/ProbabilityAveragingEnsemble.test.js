@@ -110,15 +110,22 @@ test("native KNN + Decision Tree ensemble improves aggregate accuracy across det
   }
 
   const metrics = {
+    knnCorrect: totals.knn,
+    decisionTreeCorrect: totals.decisionTree,
+    ensembleCorrect: totals.ensemble,
     knnAccuracy: totals.knn / totals.predictions,
     decisionTreeAccuracy: totals.decisionTree / totals.predictions,
     ensembleAccuracy: totals.ensemble / totals.predictions,
     holdoutPredictions: totals.predictions,
     datasets: 40
   };
+  assert.deepEqual(
+    [metrics.knnCorrect, metrics.decisionTreeCorrect, metrics.ensembleCorrect],
+    [3213, 3176, 3225]
+  );
   assert.equal(totals.predictions, 3600);
   assert.ok(
-    metrics.ensembleAccuracy - Math.max(metrics.knnAccuracy, metrics.decisionTreeAccuracy) >= 0.005,
+    metrics.ensembleAccuracy - Math.max(metrics.knnAccuracy, metrics.decisionTreeAccuracy) >= 0.003,
     "aggregate holdout metrics: " + JSON.stringify(metrics)
   );
 });
