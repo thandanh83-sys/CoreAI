@@ -64,7 +64,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 - **Thư viện thành phần:** các component được phân loại theo trách nhiệm và trạng thái manifest.
 - **Kiểm định và an toàn:** schema, validator, policy và audit hỗ trợ kiểm tra trước khi tích hợp.
 
-Catalog hiện có **65 runtime descriptor (64 enabled)** trong CATALOG/index.json, **05 agent** được registry discovery và **09 bot blueprint**. Các component.json cũ chỉ còn vai trò metadata tương thích, không phải nguồn runtime. Các bot đã được ánh xạ sang component nội bộ nhưng chưa được kích hoạt thành runtime. Đây là chỉ số catalog/manifest, không phải số dịch vụ production đang chạy.
+Catalog hiện có **66 runtime descriptor (65 enabled)** trong CATALOG/index.json, **05 agent** được registry discovery và **09 bot blueprint**. Các component.json cũ chỉ còn vai trò metadata tương thích, không phải nguồn runtime. Các bot đã được ánh xạ sang component nội bộ nhưng chưa được kích hoạt thành runtime. Đây là chỉ số catalog/manifest, không phải số dịch vụ production đang chạy.
 
 OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn bên ngoài theo mặc định; giữ `sources/` làm kho tham khảo; ưu tiên kết hợp component hiện có, kiểm thử va chạm, đo bằng baseline và chỉ giữ tổ hợp có bằng chứng. Bộ sinh tạo 7.402 bản ghi quan hệ, tách thành 1.833 giả thuyết cần đánh giá, 5.465 quan hệ tham chiếu platform/proxy, 95 quan hệ đã nằm trong blueprint và 9 quan hệ bị chặn do component tắt. Tổ hợp AI×AI KNN + Decision Tree đã thành component chính thức `probability-averaging-ensemble`; benchmark 40 holdout synthetic đạt 3.225/3.600 so với 3.213/3.600 của KNN và 3.176/3.600 của Decision Tree.
 
