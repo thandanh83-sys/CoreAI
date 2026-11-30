@@ -54,9 +54,12 @@ test("modality envelope validation does not claim to perceive media",()=>{
 });
 test("project task graph is topologically ordered and detects cycles",()=>{
   const result=agent.validateProjectTaskGraph({tasks:[
-    {id:"deploy",dependsOn:["test"]},{id:"test",dependsOn:["build"]},{id:"build",dependsOn:[]}
+    {id:"deploy",botId:"software-engineer",input:{capability:"review-code-snippet",code:"const x=1;"},dependsOn:["test"]},
+    {id:"test",botId:"study-tutor",dependsOn:["build"]},{id:"build",botId:"research-analyst",dependsOn:[]}
   ]});
   assert.deepEqual(result.executionOrder,["build","test","deploy"]);
+  assert.equal(result.tasks[2].botId,"software-engineer");
+  assert.equal(result.tasks[2].input.capability,"review-code-snippet");
   assert.throws(()=>agent.validateProjectTaskGraph({tasks:[]}),/at least one/);
   assert.throws(()=>agent.validateProjectTaskGraph({tasks:[
     {id:"a",dependsOn:["b"]},{id:"b",dependsOn:["a"]}

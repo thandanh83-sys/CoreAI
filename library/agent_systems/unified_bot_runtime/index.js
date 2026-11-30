@@ -490,21 +490,75 @@ export class UnifiedBotRuntime {
     return {ok:results.length>0&&results.every(item=>item?.ok),results};
   }
 
-  async runProject({goal,botIds=null,sessionId=null,signal=null}={}) {
+  async runProject({goal,tasks=null,botIds=null,sessionId=null,signal=null}={}) {
     if (typeof goal!=="string"||!goal.trim()) throw new TypeError("goal must be a non-empty string");
-    if (!Array.isArray(botIds)||!botIds.length) {
-      return {ok:false,status:"needs_input",code:"PROJECT_BOT_LIST_REQUIRED",message:"Cần danh sách bot đích rõ ràng; runtime không tự tạo task graph giả."};
+    if (!Array.isArray(tasks)||!tasks.length) {
+      return {
+        ok:false,status:"needs_input",
+        code:!Array.isArray(botIds)||!botIds.length?"PROJECT_BOT_LIST_REQUIRED":"PROJECT_TASK_GRAPH_REQUIRED",
+        message:"Cần danh sách bot đích và đồ thị công việc rõ ràng; runtime không tự tạo task graph giả."
+      };
     }
-    const coordinator=await this.run({botId:"project-coordinator",input:{goal},sessionId,signal});
-    if (!coordinator.ok) return {...coordinator,stage:"coordinator"};
-    const collaboration=await this.collaborate({
-      from:"project-coordinator",botIds,input:{goal,projectContext:coordinator.answer||""},
-      parentTaskId:coordinator.taskId,delegationDepth:1,signal
-    });
+    if (tasks.length>this.maxDelegations) {
+      return {ok:false,status:"blocked",code:"PROJECT_TASK_LIMIT_EXCEEDED",limit:this.maxDelegations};
+    }
+    const coordinator=this.profiles.get("project-coordinator");
+    if (!coordinator||!this.registry) return unavailable("PROJECT_GRAPH_VALIDATOR_UNAVAILABLE","project-coordinator");
+    const graphCapability=this._localCapabilities(coordinator).find(item=>item.capability==="validate-project-task-graph");
+    if (!graphCapability) return unavailable("PROJECT_GRAPH_VALIDATOR_UNAVAILABLE","project-coordinator");
+    if (await this.policy({action:"local_read",botId:"project-coordinator",capability:graphCapability.capability})!==true) {
+      return {ok:false,status:"blocked",code:"PROJECT_GRAPH_POLICY_DENIED"};
+    }
+    let graph;
+    try {
+      graph=await this.registry.dispatch(graphCapability.capability,{tasks},{agentKey:graphCapability.agentKey,core:this.core||undefined});
+    } catch (error) {
+      return {ok:false,status:"invalid",code:"PROJECT_GRAPH_VALIDATION_FAILED",error:error?.message||String(error)};
+    }
+    if (!isRecord(graph)||graph.ok!==true||!Array.isArray(graph.tasks)) {
+      return {ok:false,status:graph?.status||"failed",code:graph?.code||"PROJECT_GRAPH_VALIDATION_FAILED",validation:graph||null};
+    }
+    const allowedTargets=Array.isArray(botIds)&&botIds.length?new Set(botIds):null;
+    const plannedTasks=graph.tasks;
+    for (const task of plannedTasks) {
+      if (typeof task.botId!=="string"||!task.botId.trim()) {
+        return {ok:false,status:"needs_input",code:"PROJECT_TASK_BOT_REQUIRED",taskId:task.id};
+      }
+      if (!this.profiles.has(task.botId)||task.botId==="project-coordinator") {
+        return {ok:false,status:"not_found",code:"PROJECT_TASK_BOT_NOT_FOUND",taskId:task.id,botId:task.botId};
+      }
+      if (allowedTargets&&!allowedTargets.has(task.botId)) {
+        return {ok:false,status:"blocked",code:"PROJECT_TASK_BOT_NOT_ALLOWED",taskId:task.id,botId:task.botId};
+      }
+    }
+    const targets=[...new Set(plannedTasks.map(task=>task.botId))];
+    if (await this.policy({action:"delegate",botId:"project-coordinator",targets,input:{goal,tasks:plannedTasks}})!==true) {
+      return {ok:false,status:"blocked",code:"DELEGATION_DENIED",results:[]};
+    }
+    const projectId=makeId();
+    const outcomes=new Map();
+    for (const task of plannedTasks) {
+      const failedDependencies=task.dependsOn.filter(id=>outcomes.get(id)?.ok!==true);
+      if (failedDependencies.length) {
+        outcomes.set(task.id,{ok:false,status:"skipped",code:"PROJECT_DEPENDENCY_NOT_COMPLETED",failedDependencies});
+        continue;
+      }
+      const taskInput=task.input??{text:task.title,goal};
+      const result=await this.run({
+        botId:task.botId,input:taskInput,sessionId,signal,
+        parentTaskId:projectId,delegationDepth:1
+      });
+      outcomes.set(task.id,result);
+    }
+    const results=plannedTasks.map(task=>({
+      taskId:task.id,botId:task.botId,title:task.title,
+      dependsOn:task.dependsOn,result:outcomes.get(task.id)
+    }));
+    const ok=results.length>0&&results.every(item=>item.result?.ok===true);
     return {
-      ok:collaboration.ok,status:collaboration.ok?"completed":"partial_or_unavailable",
-      coordinator,collaboration,
-      summary:collaboration.ok?"Các bot đích đã thực thi và trả kết quả.":"Một hoặc nhiều bot đích chưa thực thi được; xem từng kết quả."
+      ok,status:ok?"completed":"partial_or_unavailable",
+      projectId,goal,executionOrder:plannedTasks.map(task=>task.id),results,
+      summary:ok?"All explicitly assigned project tasks completed.":"One or more project tasks failed or were skipped; inspect each task result."
     };
   }
 }

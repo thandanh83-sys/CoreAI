@@ -224,3 +224,59 @@ test("catalog-backed AgentRegistry loads native capabilities and all nine bots e
     assert.equal(result.result.ok,true);
   }
 });
+
+
+test("project coordinator validates an explicit task DAG and executes assigned bots in dependency order",async()=>{
+  const nativeBots=botIds.map(id=>({
+    id,name:id,mission:"project integration test",
+    native_composition:{registered_agent_ids:["native-bot-capability-agent"]}
+  }));
+  const runtime=new UnifiedBotRuntime({
+    bots:nativeBots,registry:AgentRegistry,componentRegistry:ComponentRegistry
+  });
+  const result=await runtime.runProject({
+    goal:"Run a small verified project",
+    tasks:[
+      {
+        id:"sources",title:"Structure supplied research sources",botId:"research-analyst",
+        dependsOn:[],input:{capability:"structure-research-sources",sources:[{title:"Example",url:"https://example.test"}]}
+      },
+      {
+        id:"calculation",title:"Check a numeric expression",botId:"study-tutor",
+        dependsOn:["sources"],input:{capability:"solve-arithmetic-expression",expression:"5 * (2 + 1)"}
+      }
+    ]
+  });
+  assert.equal(result.ok,true);
+  assert.deepEqual(result.executionOrder,["sources","calculation"]);
+  assert.equal(result.results[0].result.ok,true);
+  assert.equal(result.results[1].result.result.result,15);
+});
+
+test("project coordinator rejects cycles, missing bot assignments and unapproved targets before execution",async()=>{
+  const nativeBots=botIds.map(id=>({
+    id,name:id,mission:"project validation test",
+    native_composition:{registered_agent_ids:["native-bot-capability-agent"]}
+  }));
+  const runtime=new UnifiedBotRuntime({
+    bots:nativeBots,registry:AgentRegistry,componentRegistry:ComponentRegistry
+  });
+  const cycle=await runtime.runProject({
+    goal:"Cycle test",
+    tasks:[
+      {id:"a",botId:"research-analyst",dependsOn:["b"]},
+      {id:"b",botId:"study-tutor",dependsOn:["a"]}
+    ]
+  });
+  assert.equal(cycle.code,"PROJECT_GRAPH_VALIDATION_FAILED");
+  const missing=await runtime.runProject({
+    goal:"Missing assignment",
+    tasks:[{id:"a",dependsOn:[]}]
+  });
+  assert.equal(missing.code,"PROJECT_TASK_BOT_REQUIRED");
+  const denied=await runtime.runProject({
+    goal:"Allowlist test",botIds:["research-analyst"],
+    tasks:[{id:"a",botId:"study-tutor",dependsOn:[],input:{capability:"solve-arithmetic-expression",expression:"1+1"}}]
+  });
+  assert.equal(denied.code,"PROJECT_TASK_BOT_NOT_ALLOWED");
+});

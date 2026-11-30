@@ -76,7 +76,16 @@ function normalizeTasks(tasks) {
     if (!isRecord(item)) throw new TypeError("tasks[" + index + "] must be an object");
     const id = asText(item.id, "tasks[" + index + "].id", 100);
     if (byId.has(id)) throw new TypeError("Duplicate task id: " + id);
-    byId.set(id, { id, title: asText(item.title || id, "tasks[" + index + "].title", 300), dependsOn: boundedArray(item.dependsOn || [], "tasks[" + index + "].dependsOn", 100) });
+    const botId = item.botId === undefined || item.botId === null ? null : asText(item.botId, "tasks[" + index + "].botId", 100);
+    const input = item.input === undefined ? null : item.input;
+    if (input !== null && !(typeof input === "string" && input.trim()) && !isRecord(input)) {
+      throw new TypeError("tasks[" + index + "].input must be a non-empty string or object");
+    }
+    byId.set(id, {
+      id, title: asText(item.title || id, "tasks[" + index + "].title", 300),
+      dependsOn: boundedArray(item.dependsOn || [], "tasks[" + index + "].dependsOn", 100),
+      botId, input
+    });
   }
   for (const task of byId.values()) {
     for (const dependency of task.dependsOn) {

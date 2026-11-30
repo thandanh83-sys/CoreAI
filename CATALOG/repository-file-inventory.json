@@ -928,12 +928,12 @@
     },
     {
       "path": "library/agent_systems/native_bot_capability_agent/index.js",
-      "size": 15403,
+      "size": 15827,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/native_bot_capability_agent/tests/NativeBotCapabilityAgent.test.js",
-      "size": 4715,
+      "size": 4981,
       "mode": "100644"
     },
     {
@@ -1018,12 +1018,12 @@
     },
     {
       "path": "library/agent_systems/unified_bot_runtime/index.js",
-      "size": 14324,
+      "size": 31849,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/unified_bot_runtime/tests/UnifiedBotRuntime.test.js",
-      "size": 10893,
+      "size": 13196,
       "mode": "100644"
     },
     {
