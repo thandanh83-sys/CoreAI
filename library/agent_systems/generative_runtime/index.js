@@ -922,7 +922,7 @@ export class OpenMindGenerativeRuntime {
             task: { description: envelope.task.description, intent: taskIntent },
             text: message
           },
-          context: envelope.context?.hints || {}
+          context: { requestId, source: envelope.source }
         });
       } else {
         result = { ok: false, status: "unsupported", code: "UNSUPPORTED_PLATFORM_TASK_INTENT" };
