@@ -848,6 +848,12 @@ export class OpenMindGenerativeRuntime {
       };
     }
 
+    const trustedPrincipal = {
+      ...principal,
+      type: authenticated.type,
+      id: authenticated.id,
+      tenantId: authenticated.tenantId
+    };
     const requestId = envelope.requestId;
     const taskIntent = envelope.task.intent;
     const parts = envelope.input.parts;
@@ -878,11 +884,11 @@ export class OpenMindGenerativeRuntime {
           outputLanguage: envelope.output?.locale || "auto"
         });
       } else if (taskIntent === "generative.plan") {
-        result = await this.plan(message, { signal, principal: authenticated, requestId });
+        result = await this.plan(message, { signal, principal: trustedPrincipal, requestId });
       } else if (taskIntent === "generative.execute") {
         result = await this.run(message, {
           signal,
-          principal: authenticated,
+          principal: trustedPrincipal,
           planApproval,
           requestId,
           input: {
