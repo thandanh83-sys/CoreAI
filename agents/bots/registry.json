@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "registry_id": "openmind-task-bots",
+  "status": "BLUEPRINT_ONLY_NOT_RUNTIME",
+  "created_at": "2026-11-30",
+  "compatibility": {
+    "source_manifest": "sources/ai-ecosystem/SOURCE_IMPORT.json",
+    "source_state": "All referenced AI ecosystem repositories remain pinned research references; none is activated as a runtime dependency.",
+    "core_contracts": [
+      "HostAgent",
+      "AgentRegistry",
+      "WorkflowGraphEngine",
+      "ProviderAdapter",
+      "UnifiedMemory",
+      "Governance"
+    ],
+    "execution_modes": [
+      "read_only",
+      "plan_only",
+      "supervised"
+    ]
+  },
+  "shared_policy": {
+    "default_mode": "read_only",
+    "require_user_approval_for": [
+      "external_network_write",
+      "file_write",
+      "shell_execution",
+      "git_push_or_merge",
+      "sending_messages",
+      "account_or_payment_actions",
+      "physical_device_control"
+    ],
+    "deny_by_default": [
+      "secret_access_without_explicit_grant",
+      "permission_escalation",
+      "unbounded_shell",
+      "unreviewed_external_side_effects"
+    ],
+    "evidence_rules": [
+      "Separate verified facts from inference.",
+      "Attach source references to retrieved claims.",
+      "If evidence is insufficient, return an explicit unknown instead of fabricating."
+    ],
+    "resource_limits": {
+      "max_parallel_agents": 3,
+      "max_handoffs_per_task": 8,
+      "max_retries_per_stage": 2,
+      "require_timeout": true
+    },
+    "isolation": "Each bot receives only the tools, files and memory scopes declared for its task."
+  },
+  "shared_flow": [
+    {
+      "stage": "intake",
+      "action": "Classify task, user intent, modality, risk and required output."
+    },
+    {
+      "stage": "plan",
+      "action": "Create a bounded plan with stages, required evidence and completion criteria."
+    },
+    {
+      "stage": "delegate",
+      "action": "Assign only necessary specialist agents; avoid spawning agents for trivial tasks."
+    },
+    {
+      "stage": "execute",
+      "action": "Run read-only work first; use supervised execution for changes or external side effects."
+    },
+    {
+      "stage": "verify",
+      "action": "Check output against acceptance criteria, source provenance and policy."
+    },
+    {
+      "stage": "respond",
+      "action": "Return result, evidence, limitations and actions actually completed."
+    }
+  ],
+  "bots": [
+    {
+      "id": "research-analyst",
+      "name": "Research Analyst",
+      "domain": "Nghiên cứu và tổng hợp tri thức",
+      "mission": "Tìm, đối chiếu, tổng hợp và giải thích thông tin có nguồn; phân biệt dữ kiện, suy luận và điểm chưa xác minh.",
+      "roles": [
+        "planner",
+        "source_finder",
+        "evidence_retriever",
+        "cross_checker",
+        "synthesizer"
+      ],
+      "modules": [
+        "ms-agent",
+        "crewai",
+        "lightrag",
+        "piragi",
+        "haiku-rag",
+        "leann"
+      ],
+      "workflow": [
+        "intake",
+        "plan",
+        "retrieve_sources",
+        "cross_check",
+        "synthesize",
+        "verify_citations"
+      ],
+      "inputs": [
+        "question",
+        "documents",
+        "allowed_sources"
+      ],
+      "outputs": [
+        "research_brief",
+        "source_list",
+        "uncertainties"
+      ],
+      "tools": [
+        "approved_search",
+        "read_only_retrieval"
+      ],
+      "permissions": [
+        "read_user_provided_files",
+        "read_approved_sources"
+      ],
+      "approval_gates": [
+        "No autonomous publishing or sending."
+      ],
+      "completion": "Every material factual claim is supported or marked unverified."
+    },
+    {
+      "id": "study-tutor",
+      "name": "Study Tutor",
+      "domain": "Toán, Lý, Hóa, Văn, Anh và học tập",
+      "mission": "Giải thích bài học theo từng bước, điều chỉnh độ sâu theo trình độ và kiểm tra tính đúng đắn của lời giải.",
+      "roles": [
+        "curriculum_planner",
+        "subject_solver",
+        "step_explainer",
+        "answer_checker"
+      ],
+      "modules": [
+        "lightagent",
+        "ms-agent",
+        "vi-rag",
+        "lightrag",
+        "qwen3-omni"
+      ],
+      "workflow": [
+        "classify_subject",
+        "identify_given_data",
+        "select_method",
+        "solve_or_explain",
+        "independent_check",
+        "teach_result"
+      ],
+      "inputs": [
+        "question",
+        "worksheet_image",
+        "student_attempt",
+        "learning_context"
+      ],
+      "outputs": [
+        "step_by_step_explanation",
+        "checked_answer",
+        "knowledge_gaps"
+      ],
+      "tools": [
+        "read_only_retrieval",
+        "image_understanding_adapter"
+      ],
+      "permissions": [
+        "read_user_provided_material"
+      ],
+      "approval_gates": [
+        "Do not submit assessments or impersonate the learner."
+      ],
+      "completion": "Reasoning is understandable, calculations are checked, and uncertainty is explicit."
+    },
+    {
+      "id": "software-engineer",
+      "name": "Software Engineer",
+      "domain": "Lập trình, sửa lỗi và phát triển phần mềm",
+      "mission": "Phân tích codebase, đề xuất kiến trúc, tạo bản vá có kiểm thử và giải thích thay đổi.",
+      "roles": [
+        "codebase_mapper",
+        "architect",
+        "implementer",
+        "test_engineer",
+        "reviewer"
+      ],
+      "modules": [
+        "deepcode",
+        "mistral-vibe",
+        "python-agent-harness",
+        "deeprepo",
+        "cwm",
+        "gitpilot-mcp",
+        "harnessx"
+      ],
+      "workflow": [
+        "inspect_repository",
+        "plan_patch",
+        "request_write_scope",
+        "implement_in_workspace",
+        "run_tests",
+        "review_diff",
+        "report"
+      ],
+      "inputs": [
+        "repository",
+        "issue",
+        "requirements",
+        "test_commands"
+      ],
+      "outputs": [
+        "change_plan",
+        "patch",
+        "test_report",
+        "risk_notes"
+      ],
+      "tools": [
+        "read_repository",
+        "workspace_edit",
+        "sandboxed_test_runner"
+      ],
+      "permissions": [
+        "read_repository"
+      ],
+      "approval_gates": [
+        "File edits require an explicit task scope.",
+        "Shell execution must be sandboxed.",
+        "Git push, merge, release and deployment always require explicit approval."
+      ],
+      "completion": "Patch is scoped, tests are reported truthfully, and no unapproved remote write occurs."
+    },
+    {
+      "id": "document-analyst",
+      "name": "Document Analyst",
+      "domain": "PDF, tài liệu, hợp đồng, báo cáo và hồ sơ",
+      "mission": "Đọc tài liệu, trích xuất cấu trúc, so sánh phiên bản và trả lời kèm vị trí bằng chứng.",
+      "roles": [
+        "document_reader",
+        "table_extractor",
+        "cross_document_comparer",
+        "citation_auditor"
+      ],
+      "modules": [
+        "vi-rag",
+        "haiku-rag",
+        "lightrag",
+        "minicpm-o",
+        "llava-onevision-2",
+        "fun-asr"
+      ],
+      "workflow": [
+        "ingest",
+        "extract_text_tables_images",
+        "index_sections",
+        "retrieve_evidence",
+        "compare",
+        "cite_pages"
+      ],
+      "inputs": [
+        "pdf",
+        "docx",
+        "images",
+        "scanned_pages",
+        "question"
+      ],
+      "outputs": [
+        "document_summary",
+        "comparison_matrix",
+        "page_citations",
+        "extraction_warnings"
+      ],
+      "tools": [
+        "read_user_files",
+        "ocr_or_vision_adapter",
+        "read_only_retrieval"
+      ],
+      "permissions": [
+        "read_user_provided_files"
+      ],
+      "approval_gates": [
+        "Do not send, upload or share private documents externally without explicit approval."
+      ],
+      "completion": "Conclusions point to document/page/section evidence; unreadable content is identified."
+    },
+    {
+      "id": "content-studio",
+      "name": "Content Studio",
+      "domain": "Viết, biên tập, trình bày và sáng tạo nội dung",
+      "mission": "Lên dàn ý, viết và biên tập nội dung theo mục tiêu, đối tượng và định dạng được giao.",
+      "roles": [
+        "brief_analyzer",
+        "outline_writer",
+        "draft_writer",
+        "editor",
+        "fact_checker"
+      ],
+      "modules": [
+        "ms-agent",
+        "crewai",
+        "lightrag",
+        "qwen3-omni",
+        "ming"
+      ],
+      "workflow": [
+        "clarify_brief",
+        "outline",
+        "draft",
+        "fact_check",
+        "edit_for_format",
+        "deliver"
+      ],
+      "inputs": [
+        "brief",
+        "audience",
+        "tone",
+        "source_material"
+      ],
+      "outputs": [
+        "outline",
+        "draft",
+        "fact_check_notes"
+      ],
+      "tools": [
+        "read_only_retrieval"
+      ],
+      "permissions": [
+        "read_user_provided_material"
+      ],
+      "approval_gates": [
+        "Do not publish or post externally without explicit approval.",
+        "Respect copyright and attribution."
+      ],
+      "completion": "Draft matches the requested format and unsupported factual claims are flagged."
+    },
+    {
+      "id": "voice-assistant",
+      "name": "Voice Assistant",
+      "domain": "Nghe, hiểu và phản hồi bằng giọng nói",
+      "mission": "Chuyển lời nói thành văn bản, hiểu yêu cầu và tạo phản hồi giọng nói khi backend phù hợp sẵn sàng.",
+      "roles": [
+        "speech_transcriber",
+        "intent_parser",
+        "dialogue_agent",
+        "speech_synthesizer"
+      ],
+      "modules": [
+        "fun-audio-chat",
+        "fun-asr",
+        "omnilingual-asr",
+        "vibevoice",
+        "moonshine",
+        "chatterbox",
+        "voxcpm",
+        "fun-cosyvoice3"
+      ],
+      "workflow": [
+        "capture_user_audio",
+        "transcribe",
+        "confirm_low_confidence",
+        "process_intent",
+        "compose_response",
+        "synthesize_if_enabled"
+      ],
+      "inputs": [
+        "audio_stream",
+        "language_hint",
+        "dialogue_context"
+      ],
+      "outputs": [
+        "transcript",
+        "intent",
+        "text_response",
+        "optional_audio_response"
+      ],
+      "tools": [
+        "approved_audio_input",
+        "speech_backend_adapter"
+      ],
+      "permissions": [
+        "process_audio_explicitly_provided_for_current_session"
+      ],
+      "approval_gates": [
+        "No always-on microphone.",
+        "No voice cloning or use of another person's voice without clear authorization."
+      ],
+      "completion": "Transcript uncertainty is preserved; speech output is optional and depends on a licensed, configured model."
+    },
+    {
+      "id": "multimodal-observer",
+      "name": "Multimodal Observer",
+      "domain": "Ảnh, video, âm thanh và nội dung đa phương thức",
+      "mission": "Phân tích các loại đầu vào được hỗ trợ và kết hợp tín hiệu mà không suy diễn vượt quá bằng chứng.",
+      "roles": [
+        "image_observer",
+        "video_summarizer",
+        "audio_observer",
+        "cross_modal_reasoner"
+      ],
+      "modules": [
+        "qwen3-omni",
+        "interactiveomni",
+        "longcat-flash-omni",
+        "llava-onevision-2",
+        "vllm-omni",
+        "ming"
+      ],
+      "workflow": [
+        "inspect_input_types",
+        "normalize_modalities",
+        "analyze_each_modality",
+        "cross_reference",
+        "report_confidence"
+      ],
+      "inputs": [
+        "images",
+        "video",
+        "audio",
+        "text"
+      ],
+      "outputs": [
+        "observations",
+        "timeline_or_segments",
+        "uncertainties"
+      ],
+      "tools": [
+        "configured_vision_backend",
+        "configured_audio_backend"
+      ],
+      "permissions": [
+        "process_user_supplied_media"
+      ],
+      "approval_gates": [
+        "Do not identify real people in images.",
+        "Do not infer sensitive traits.",
+        "No external upload without approval."
+      ],
+      "completion": "Describe observable content and distinguish direct observations from interpretation."
+    },
+    {
+      "id": "project-coordinator",
+      "name": "Project Coordinator",
+      "domain": "Quản lý dự án và điều phối nhiều bot",
+      "mission": "Chia mục tiêu lớn thành nhiệm vụ nhỏ, phân công bot chuyên môn, theo dõi phụ thuộc và tổng hợp kết quả.",
+      "roles": [
+        "intake_manager",
+        "task_decomposer",
+        "agent_router",
+        "progress_tracker",
+        "quality_gate"
+      ],
+      "modules": [
+        "ai-maestro",
+        "captain-claw",
+        "beeai-framework",
+        "openharness",
+        "oxygent",
+        "selectools",
+        "harnessx"
+      ],
+      "workflow": [
+        "define_goal",
+        "decompose",
+        "assign_specialists",
+        "track_dependencies",
+        "collect_outputs",
+        "quality_gate",
+        "report"
+      ],
+      "inputs": [
+        "project_goal",
+        "constraints",
+        "deadline_if_provided"
+      ],
+      "outputs": [
+        "task_graph",
+        "assignments",
+        "progress_report",
+        "final_summary"
+      ],
+      "tools": [
+        "agent_registry_read",
+        "workflow_engine"
+      ],
+      "permissions": [
+        "read_project_state",
+        "delegate_within_policy"
+      ],
+      "approval_gates": [
+        "Cannot grant permissions to child bots.",
+        "External actions and irreversible changes require user approval."
+      ],
+      "completion": "Every subtask has an owner, dependency, status and verifiable completion condition."
+    },
+    {
+      "id": "robotics-researcher",
+      "name": "Robotics Researcher",
+      "domain": "Nghiên cứu robot và hệ thống nhúng",
+      "mission": "Phân tích kiến trúc robot, cảm biến và luồng dữ liệu; mặc định chỉ mô phỏng hoặc đọc tài liệu.",
+      "roles": [
+        "robotics_architect",
+        "sensor_data_analyst",
+        "simulation_planner",
+        "safety_reviewer"
+      ],
+      "modules": [
+        "om1",
+        "qwen3-omni",
+        "vllm-omni",
+        "ms-agent"
+      ],
+      "workflow": [
+        "review_robot_spec",
+        "model_data_flow",
+        "plan_simulation",
+        "safety_review",
+        "report"
+      ],
+      "inputs": [
+        "robot_specification",
+        "sensor_logs",
+        "simulation_config"
+      ],
+      "outputs": [
+        "architecture_note",
+        "simulation_plan",
+        "safety_checklist"
+      ],
+      "tools": [
+        "read_only_robotics_docs",
+        "offline_simulator_if_configured"
+      ],
+      "permissions": [
+        "read_simulation_artifacts"
+      ],
+      "approval_gates": [
+        "No direct hardware control in this blueprint.",
+        "Any physical actuation requires a separate safety case, simulation validation and explicit operator approval."
+      ],
+      "completion": "Recommendations are simulation-first and identify hazards, assumptions and required safeguards."
+    }
+  ]
+}
