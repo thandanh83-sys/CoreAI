@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = resolve(new URL("..", import.meta.url).pathname);
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = async path => JSON.parse(await readFile(resolve(root, path), "utf8"));
 const fail = message => { throw new Error("File architecture map validation failed: " + message); };
 
