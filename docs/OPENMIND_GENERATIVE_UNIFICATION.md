@@ -154,4 +154,22 @@ Input processing hiện cung cấp chuẩn hóa Unicode NFC, giữ nguyên dấu
 - Output contract: `answer`, `detail`, `source`, `meta`, `inputLanguage`, `outputLanguage` và thông tin nhận biết ngôn ngữ đầu ra.
 - Runtime và OM-0 local server: mặc định yêu cầu trả lời theo ngôn ngữ của tin nhắn mới nhất; có thể truyền `outputLanguage` ở runtime hoặc `output_language` qua API server bằng BCP-47 như `en`, `vi`, `fr`, `ja`. Có thể truyền `input_language` làm gợi ý rõ ràng. Đây là yêu cầu cho provider, không phải cam kết model đã thành thạo ngôn ngữ đó.
 
+Ví dụ chọn ngôn ngữ đầu vào và đầu ra độc lập trong Generative Runtime:
+
+~~~js
+const result = await openmind.reply({
+  sessionId: "multilingual-session",
+  message: "Bonjour, explique-moi la gravité.",
+  inputLanguage: "fr",
+  outputLanguage: "vi"
+});
+
+console.log(result.language.input);       // detected/declared input metadata
+console.log(result.language.requestedOutput); // vi
+console.log(result.output.answer);        // normalized response
+console.log(result.output.outputLanguage); // detected/declared output tag
+~~~
+
+Trong `schemas/platform-request-envelope.schema.json`, `input.language` là gợi ý cho đầu vào, `input.parts[].language` có thể ghi đè theo từng phần, `output.language` là ngôn ngữ trả lời (BCP-47 hoặc `auto`), còn `output.locale` chỉ phục vụ định dạng hiển thị. Không đồng nhất locale giao diện với ngôn ngữ nội dung.
+
 Khoảng 7.000 ngôn ngữ sống là quy mô tham khảo thường gặp, không phải số lượng ngôn ngữ OM-0 đã học. Muốn tuyên bố hỗ trợ một ngôn ngữ cần corpus hợp pháp, tokenizer/encoding phù hợp, dữ liệu huấn luyện đủ đại diện và benchmark riêng cho ngôn ngữ đó.
