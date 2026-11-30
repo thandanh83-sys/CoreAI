@@ -89,14 +89,6 @@
         "cross_checker",
         "synthesizer"
       ],
-      "modules": [
-        "ms-agent",
-        "crewai",
-        "lightrag",
-        "piragi",
-        "haiku-rag",
-        "leann"
-      ],
       "workflow": [
         "intake",
         "plan",
@@ -126,7 +118,42 @@
       "approval_gates": [
         "No autonomous publishing or sending."
       ],
-      "completion": "Every material factual claim is supported or marked unverified."
+      "completion": "Every material factual claim is supported or marked unverified.",
+      "research_reference_modules": [
+        "ms-agent",
+        "crewai",
+        "lightrag",
+        "piragi",
+        "haiku-rag",
+        "leann"
+      ],
+      "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
+      "native_composition": {
+        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "component_ids": [
+          "agent-pipeline-orchestrator",
+          "agent-contract-builder",
+          "local-knowledge-agent",
+          "local-text-search",
+          "knowledge-graph",
+          "entity-extractor",
+          "source-span-aligner",
+          "evidence-tone-validator",
+          "unified-memory",
+          "response-normalizer",
+          "diagnostic-runner"
+        ],
+        "registered_agent_ids": [
+          "local-knowledge-agent",
+          "prompt-linter-agent"
+        ],
+        "capability_gaps": [
+          "No live search connector is configured by this blueprint.",
+          "No general-purpose model inference provider is guaranteed.",
+          "Retrieval is limited to records supplied through approved local inputs."
+        ],
+        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+      }
     },
     {
       "id": "study-tutor",
@@ -138,13 +165,6 @@
         "subject_solver",
         "step_explainer",
         "answer_checker"
-      ],
-      "modules": [
-        "lightagent",
-        "ms-agent",
-        "vi-rag",
-        "lightrag",
-        "qwen3-omni"
       ],
       "workflow": [
         "classify_subject",
@@ -175,7 +195,41 @@
       "approval_gates": [
         "Do not submit assessments or impersonate the learner."
       ],
-      "completion": "Reasoning is understandable, calculations are checked, and uncertainty is explicit."
+      "completion": "Reasoning is understandable, calculations are checked, and uncertainty is explicit.",
+      "research_reference_modules": [
+        "lightagent",
+        "ms-agent",
+        "vi-rag",
+        "lightrag",
+        "qwen3-omni"
+      ],
+      "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
+      "native_composition": {
+        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "component_ids": [
+          "text-preprocessor",
+          "intent-classifier",
+          "local-knowledge-agent",
+          "local-text-search",
+          "knowledge-graph",
+          "vietnamese-poetry-surface-analyzer",
+          "agent-contract-builder",
+          "source-span-aligner",
+          "evidence-tone-validator",
+          "prompt-linter-core",
+          "response-normalizer"
+        ],
+        "registered_agent_ids": [
+          "local-knowledge-agent",
+          "prompt-linter-agent"
+        ],
+        "capability_gaps": [
+          "No complete set of mathematics, physics and chemistry solvers is registered.",
+          "The poetry analyzer is narrow and does not establish broad literature understanding.",
+          "Model-based tutoring requires a separately configured provider adapter."
+        ],
+        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+      }
     },
     {
       "id": "software-engineer",
@@ -188,15 +242,6 @@
         "implementer",
         "test_engineer",
         "reviewer"
-      ],
-      "modules": [
-        "deepcode",
-        "mistral-vibe",
-        "python-agent-harness",
-        "deeprepo",
-        "cwm",
-        "gitpilot-mcp",
-        "harnessx"
       ],
       "workflow": [
         "inspect_repository",
@@ -232,7 +277,41 @@
         "Shell execution must be sandboxed.",
         "Git push, merge, release and deployment always require explicit approval."
       ],
-      "completion": "Patch is scoped, tests are reported truthfully, and no unapproved remote write occurs."
+      "completion": "Patch is scoped, tests are reported truthfully, and no unapproved remote write occurs.",
+      "research_reference_modules": [
+        "deepcode",
+        "mistral-vibe",
+        "python-agent-harness",
+        "deeprepo",
+        "cwm",
+        "gitpilot-mcp",
+        "harnessx"
+      ],
+      "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
+      "native_composition": {
+        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "component_ids": [
+          "agent-pipeline-orchestrator",
+          "agent-contract-builder",
+          "local-text-search",
+          "document-chunker",
+          "dataset-integrity-validator",
+          "diagnostic-runner",
+          "workflow-graph-engine",
+          "host-agent",
+          "scope-router",
+          "safety-invariant-checker",
+          "audit-logger",
+          "response-normalizer"
+        ],
+        "registered_agent_ids": [],
+        "capability_gaps": [
+          "No sandboxed code execution or test runner is registered as a native capability.",
+          "No AST-aware code indexer or patch generator is established.",
+          "HostAgent requires trusted host-injected handlers, identity and authorization."
+        ],
+        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+      }
     },
     {
       "id": "document-analyst",
@@ -244,14 +323,6 @@
         "table_extractor",
         "cross_document_comparer",
         "citation_auditor"
-      ],
-      "modules": [
-        "vi-rag",
-        "haiku-rag",
-        "lightrag",
-        "minicpm-o",
-        "llava-onevision-2",
-        "fun-asr"
       ],
       "workflow": [
         "ingest",
@@ -285,7 +356,39 @@
       "approval_gates": [
         "Do not send, upload or share private documents externally without explicit approval."
       ],
-      "completion": "Conclusions point to document/page/section evidence; unreadable content is identified."
+      "completion": "Conclusions point to document/page/section evidence; unreadable content is identified.",
+      "research_reference_modules": [
+        "vi-rag",
+        "haiku-rag",
+        "lightrag",
+        "minicpm-o",
+        "llava-onevision-2",
+        "fun-asr"
+      ],
+      "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
+      "native_composition": {
+        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "component_ids": [
+          "document-chunker",
+          "entity-extractor",
+          "source-span-aligner",
+          "extraction-pass-merger",
+          "dataset-integrity-validator",
+          "local-text-search",
+          "knowledge-graph",
+          "unified-memory",
+          "response-normalizer"
+        ],
+        "registered_agent_ids": [
+          "local-knowledge-agent"
+        ],
+        "capability_gaps": [
+          "Native PDF and DOCX parsing adapters are not established.",
+          "OCR, image-table extraction and vision inference are not established.",
+          "Page-level citations require format-specific source-location adapters."
+        ],
+        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+      }
     },
     {
       "id": "content-studio",
@@ -298,13 +401,6 @@
         "draft_writer",
         "editor",
         "fact_checker"
-      ],
-      "modules": [
-        "ms-agent",
-        "crewai",
-        "lightrag",
-        "qwen3-omni",
-        "ming"
       ],
       "workflow": [
         "clarify_brief",
@@ -335,7 +431,39 @@
         "Do not publish or post externally without explicit approval.",
         "Respect copyright and attribution."
       ],
-      "completion": "Draft matches the requested format and unsupported factual claims are flagged."
+      "completion": "Draft matches the requested format and unsupported factual claims are flagged.",
+      "research_reference_modules": [
+        "ms-agent",
+        "crewai",
+        "lightrag",
+        "qwen3-omni",
+        "ming"
+      ],
+      "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
+      "native_composition": {
+        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "component_ids": [
+          "agent-contract-builder",
+          "prompt-linter-core",
+          "prompt-linter-agent",
+          "dialogue-rule-engine",
+          "contemplative-question-engine",
+          "local-knowledge-agent",
+          "evidence-tone-validator",
+          "source-span-aligner",
+          "response-normalizer"
+        ],
+        "registered_agent_ids": [
+          "prompt-linter-agent",
+          "local-knowledge-agent"
+        ],
+        "capability_gaps": [
+          "No text-generation model is configured by this blueprint.",
+          "No native publishing or outbound posting adapter is included.",
+          "Evidence validators check declared rules and spans; they are not universal fact detectors."
+        ],
+        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+      }
     },
     {
       "id": "voice-assistant",
@@ -347,16 +475,6 @@
         "intent_parser",
         "dialogue_agent",
         "speech_synthesizer"
-      ],
-      "modules": [
-        "fun-audio-chat",
-        "fun-asr",
-        "omnilingual-asr",
-        "vibevoice",
-        "moonshine",
-        "chatterbox",
-        "voxcpm",
-        "fun-cosyvoice3"
       ],
       "workflow": [
         "capture_user_audio",
@@ -388,7 +506,37 @@
         "No always-on microphone.",
         "No voice cloning or use of another person's voice without clear authorization."
       ],
-      "completion": "Transcript uncertainty is preserved; speech output is optional and depends on a licensed, configured model."
+      "completion": "Transcript uncertainty is preserved; speech output is optional and depends on a licensed, configured model.",
+      "research_reference_modules": [
+        "fun-audio-chat",
+        "fun-asr",
+        "omnilingual-asr",
+        "vibevoice",
+        "moonshine",
+        "chatterbox",
+        "voxcpm",
+        "fun-cosyvoice3"
+      ],
+      "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
+      "native_composition": {
+        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "component_ids": [
+          "text-preprocessor",
+          "intent-classifier",
+          "conversation-context-memory",
+          "agent-pipeline-orchestrator",
+          "agent-contract-builder",
+          "contemplative-question-engine",
+          "response-normalizer"
+        ],
+        "registered_agent_ids": [],
+        "capability_gaps": [
+          "Native ASR inference is not configured.",
+          "Native text-to-speech inference is not configured.",
+          "Audio capture, streaming and device-permission adapters are not established."
+        ],
+        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+      }
     },
     {
       "id": "multimodal-observer",
@@ -400,14 +548,6 @@
         "video_summarizer",
         "audio_observer",
         "cross_modal_reasoner"
-      ],
-      "modules": [
-        "qwen3-omni",
-        "interactiveomni",
-        "longcat-flash-omni",
-        "llava-onevision-2",
-        "vllm-omni",
-        "ming"
       ],
       "workflow": [
         "inspect_input_types",
@@ -439,7 +579,36 @@
         "Do not infer sensitive traits.",
         "No external upload without approval."
       ],
-      "completion": "Describe observable content and distinguish direct observations from interpretation."
+      "completion": "Describe observable content and distinguish direct observations from interpretation.",
+      "research_reference_modules": [
+        "qwen3-omni",
+        "interactiveomni",
+        "longcat-flash-omni",
+        "llava-onevision-2",
+        "vllm-omni",
+        "ming"
+      ],
+      "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
+      "native_composition": {
+        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "component_ids": [
+          "document-chunker",
+          "entity-extractor",
+          "source-span-aligner",
+          "extraction-pass-merger",
+          "dataset-integrity-validator",
+          "local-text-search",
+          "knowledge-graph",
+          "response-normalizer"
+        ],
+        "registered_agent_ids": [],
+        "capability_gaps": [
+          "Image and video perception models are not configured.",
+          "Audio perception and multimodal alignment are not established.",
+          "No native multimodal provider adapter or media ingestion runtime is registered."
+        ],
+        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+      }
     },
     {
       "id": "project-coordinator",
@@ -452,15 +621,6 @@
         "agent_router",
         "progress_tracker",
         "quality_gate"
-      ],
-      "modules": [
-        "ai-maestro",
-        "captain-claw",
-        "beeai-framework",
-        "openharness",
-        "oxygent",
-        "selectools",
-        "harnessx"
       ],
       "workflow": [
         "define_goal",
@@ -494,7 +654,41 @@
         "Cannot grant permissions to child bots.",
         "External actions and irreversible changes require user approval."
       ],
-      "completion": "Every subtask has an owner, dependency, status and verifiable completion condition."
+      "completion": "Every subtask has an owner, dependency, status and verifiable completion condition.",
+      "research_reference_modules": [
+        "ai-maestro",
+        "captain-claw",
+        "beeai-framework",
+        "openharness",
+        "oxygent",
+        "selectools",
+        "harnessx"
+      ],
+      "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
+      "native_composition": {
+        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "component_ids": [
+          "work-item-dispatch-planner",
+          "task-playbook-planner",
+          "workflow-graph-engine",
+          "agent-pipeline-orchestrator",
+          "host-agent",
+          "bounded-task-memory",
+          "sequence-scheduler",
+          "event-bus",
+          "request-response-bus",
+          "versioned-state-store",
+          "diagnostic-runner",
+          "audit-logger"
+        ],
+        "registered_agent_ids": [],
+        "capability_gaps": [
+          "Bot blueprints are not yet wired to a shared runtime dispatcher.",
+          "HostAgent execution requires trusted host-injected handlers and policy callbacks.",
+          "Distributed queues, multi-process coordination and persistent run storage are not established."
+        ],
+        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+      }
     },
     {
       "id": "robotics-researcher",
@@ -506,12 +700,6 @@
         "sensor_data_analyst",
         "simulation_planner",
         "safety_reviewer"
-      ],
-      "modules": [
-        "om1",
-        "qwen3-omni",
-        "vllm-omni",
-        "ms-agent"
       ],
       "workflow": [
         "review_robot_spec",
@@ -541,7 +729,42 @@
         "No direct hardware control in this blueprint.",
         "Any physical actuation requires a separate safety case, simulation validation and explicit operator approval."
       ],
-      "completion": "Recommendations are simulation-first and identify hazards, assumptions and required safeguards."
+      "completion": "Recommendations are simulation-first and identify hazards, assumptions and required safeguards.",
+      "research_reference_modules": [
+        "om1",
+        "qwen3-omni",
+        "vllm-omni",
+        "ms-agent"
+      ],
+      "research_reference_status": "ARCHIVE_ONLY_NOT_RUNTIME",
+      "native_composition": {
+        "status": "NATIVE_BLUEPRINT_ONLY_NOT_RUNTIME",
+        "component_ids": [
+          "utility-engine",
+          "state-assessment-engine",
+          "objective-evaluator",
+          "q-learning-agent",
+          "workflow-graph-engine",
+          "safety-invariant-checker",
+          "dataset-integrity-validator",
+          "diagnostic-runner"
+        ],
+        "registered_agent_ids": [
+          "needs-driven-utility-agent"
+        ],
+        "capability_gaps": [
+          "No native robot simulator adapter is registered.",
+          "No sensor, perception or hardware-driver adapters are established.",
+          "This composition is research/simulation planning only; physical device control is excluded."
+        ],
+        "execution_boundary": "No bot runtime is activated by this mapping. Components remain subject to contracts, authorization, tests and human review."
+      }
     }
-  ]
+  ],
+  "source_policy": {
+    "default": "FROZEN_REFERENCE_ONLY",
+    "new_upstream_imports": "PROHIBITED_BY_DEFAULT",
+    "source_execution": "NOT_ALLOWED_BY_BOT_BLUEPRINTS",
+    "conversion_rule": "Build or adapt OpenMind-owned components first; document an exceptional capability gap before any future source exception."
+  }
 }
