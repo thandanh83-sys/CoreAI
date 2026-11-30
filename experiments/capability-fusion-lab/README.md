@@ -21,8 +21,8 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 - **9 bot blueprint** đã được ánh xạ sang component nội bộ trong `agents/bots/registry.json`.
 - Các tên repository ngoài chỉ còn ở trường `research_reference_modules`, có trạng thái `ARCHIVE_ONLY_NOT_RUNTIME`.
 - Mỗi bot ghi rõ component nội bộ, agent manifest đã đăng ký (nếu có), khoảng trống năng lực và ranh giới thực thi.
-- Với snapshot hiện tại, bộ sinh tạo **2.071 bản ghi ứng viên**: 1.223 cặp component; 36 cặp bot–bot; 576 cặp bot–component; 45 cặp bot–agent; 72 cặp bot–nhóm platform; 63 cặp bot–nhóm proxy; 56 cặp nhóm platform–proxy.
-- Mỗi bot có một báo cáo kiểm tra component ID, agent ID và trạng thái bật/tắt.
+- Với snapshot hiện tại, bộ sinh tạo **7.355 bản ghi ứng viên**: 1.223 cặp component; 10 cặp agent–agent; 36 cặp bot–bot; 576 cặp bot–component; 45 cặp bot–agent; 72 cặp bot–nhóm platform; 63 cặp bot–nhóm proxy; 2.450 cặp platform–platform trong cùng nhóm; 2.775 cặp proxy–proxy trong cùng nhóm; 28 cặp nhóm platform–platform; 21 cặp nhóm proxy–proxy; 56 cặp nhóm platform–proxy.
+- Mỗi bot có một báo cáo kiểm tra component ID, agent ID, ID trùng lặp và trạng thái bật/tắt. Các tham chiếu component trong platform/proxy catalog cũng được đối chiếu lại với component catalog.
 - Platform/proxy được kết hợp ở cấp nhóm phân loại (8 nhóm platform × 7 nhóm proxy), không tạo tích Descartes 200 × 200 mục gây nhiễu và không coi catalog là adapter hoạt động.
 - Đây là ứng viên phân tích, không phải các bot, platform adapter hoặc proxy đang chạy.
 
@@ -35,6 +35,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 5. Bot + component/agent: phát hiện component bổ sung, agent có thể phối hợp và phần đã nằm trong blueprint.
 6. Bot + platform/proxy group: xác định adapter còn thiếu mà không kích hoạt mạng hoặc dịch vụ.
 7. Platform group + proxy group: phân tích nhu cầu hạ tầng và điểm kiểm soát cần thiết trước khi viết adapter.
+8. Platform + platform và proxy + proxy: so sánh những mục cùng nhóm trước khi xem xét khả năng liên thông khác nhóm.
 
 ## Ý nghĩa trạng thái
 
