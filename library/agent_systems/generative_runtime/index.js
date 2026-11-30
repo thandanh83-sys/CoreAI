@@ -657,6 +657,19 @@ export class OpenMindGenerativeRuntime {
       providers,
       masterCouncilAvailable: Boolean(masterCouncil),
       masters: masterCouncil?.listMasters?.() || [],
+      platformIngress: {
+        available: Boolean(this.requestValidator),
+        adapter: this.requestValidator ? "PlatformRequestValidator" : null,
+        supportedTaskIntents: ["generative.reply", "generative.plan", "generative.execute"],
+        executionMode: "synchronous-text-only",
+        asyncDispatch: false,
+        mediaAdapters: false
+      },
+      networkProxy: {
+        available: false,
+        status: "CATALOG_ONLY_NOT_DEPLOYED",
+        catalog: "CATALOG/proxy-types.json"
+      },
       botRuntime: this.botRuntime?.getStatus?.() || { ready: false, total: 0 },
       knowledge: this.knowledge?.getStatus?.() || { ready: false },
       literarySpecialists: this.literarySpecialists?.list?.() || [],
