@@ -1,3 +1,68 @@
+## 2026-11-30 — Tổng hợp trao đổi, rà soát repository và cập nhật trạng thái
+
+### I. Quyết định và nguyên tắc đã thống nhất trong trao đổi
+
+- OpenMind tiếp tục được phát triển theo hướng repository nghiên cứu + thư viện component nội bộ; phải phân biệt rõ mã đã triển khai, nền tảng thử nghiệm, blueprint, đề xuất và nguồn tham khảo.
+- Trước mỗi đợt chỉnh sửa phải kiểm tra trạng thái repository hiện tại, file hiện có và quan hệ phụ thuộc; ưu tiên phát triển trong component, manifest, test và tài liệu hiện hữu thay vì tạo thêm bản sao.
+- Mặc định chỉ sửa phần bên trong đã được yêu cầu phát triển. Không tự ý chỉnh `index.html`, `css/openmind.css`, `js/main.js` hoặc các file trình bày/điều hướng bên ngoài khi người dùng chưa yêu cầu rõ ràng. Không tạo vòng sửa giao diện sau mỗi lần cập nhật component.
+- Website vẫn là lớp giới thiệu tĩnh với hai không gian Trang chủ và Chức năng theo tài liệu README; nhật ký lần này chỉ cập nhật tài liệu, không chỉnh HTML/CSS/JavaScript giao diện.
+- Giữ nguyên ranh giới an toàn: nguồn trong `sources/` là tài liệu tham khảo; catalog, blueprint và giả thuyết không tự động trở thành runtime; không tự chạy upstream, gọi model/provider thật, bật proxy hay thực hiện external write.
+
+### II. Kết quả kiểm tra trạng thái repository tại HEAD
+
+- Repository: `thandanh83-sys/OpenMind`; nhánh mặc định: `main`; trạng thái: public, không archived; tài khoản kết nối có quyền push.
+- HEAD được kiểm tra: `cc534ac1a1f3c4db9af1405becec89ecf220a580` — `Align collision test with declared dependencies`.
+- Git tree trả về đầy đủ, `truncated = false`: **1.146 mục**, gồm **787 file blob** và **64 submodule gitlink**. Danh mục file trong `docs/OPENMIND_FILE_INVENTORY.md` có cùng số lượng file ở lần đối chiếu này.
+- Phân bố file theo inventory: `library/` 267; `sources/` 351; `docs/` 47; `CATALOG/` 22; `assets/` 32; `configs/` 11; phần còn lại thuộc scripts, schemas, experiments, pages, tools và cấu hình gốc.
+- Các tài liệu tổng hợp đã được đối chiếu gồm README, mục lục docs, AI Development Log, OpenMind Overview, Repository Audit, File Architecture, File Inventory, Implementation Roadmap, Self-Development Master Plan, MVP Baseline, Import Status và Capability Fusion Lab.
+- Inventory kiến trúc mô tả 787 đường dẫn file của repository cha; các file bên trong 64 submodule thuộc repository riêng, không nằm trong danh sách file blob của repository cha.
+
+### III. Trạng thái năng lực đã đối chiếu
+
+- Catalog hiện ghi **65 component manifests, 64 enabled**, **5 agent manifests** và **9 bot blueprint**. Blueprint chưa đồng nghĩa bot runtime đang hoạt động.
+- Nhóm machine learning có **7 module**, trong đó có component chính thức `probability-averaging-ensemble`.
+- Hệ sinh thái nguồn AI được tài liệu hóa là **48 pinned submodules + 17 metadata-only references**; các nguồn này vẫn là reference, không tự động được cài dependency hay thực thi. Tổng số submodule gitlink của repository còn bao gồm 16 nguồn/nền tảng ngoài nhóm AI.
+- Capability Fusion Lab hiện có **54 giả thuyết**. Bộ sinh phân loại riêng 1.833 giả thuyết cần đánh giá, 5.465 quan hệ tham chiếu platform/proxy, 95 quan hệ đã nằm trong blueprint và 9 quan hệ bị chặn do component tắt; tổng 7.402 bản ghi không phải 7.402 tổ hợp có thể chạy.
+- Trạng thái matrix được tài liệu hóa: 38 giả thuyết đủ điều kiện review, 15 còn bị giới hạn bởi adapter/source và 1 bị chặn bởi component disabled. `READY_FOR_REVIEW` chỉ là đủ điều kiện xem xét tĩnh, không phải xác nhận vận hành.
+
+### IV. Hai cập nhật kỹ thuật cần ghi vào lịch sử
+
+**1. Probability Averaging Ensemble**
+
+- Đã được chuyển từ thử nghiệm trong Capability Fusion Lab thành component chính thức tại `library/machine_learning/probability_averaging_ensemble/`; đường dẫn `experiments/capability-fusion-lab/native-ensemble.mjs` chỉ còn là compatibility entrypoint.
+- Cấu hình được benchmark trên 40 bộ holdout synthetic xác định, tổng cộng 3.600 dự đoán: ensemble đúng 3.225; KNN đúng 3.213; Decision Tree đúng 3.176.
+- Chênh lệch so với baseline tốt nhất là 12/3.600, tương đương khoảng **0,33 điểm phần trăm**. Kết quả chỉ phản ánh bộ synthetic và cấu hình thử nghiệm; chưa chứng minh ưu thế trên dữ liệu production hoặc domain khác, cũng không phải bằng chứng calibration xác suất.
+
+**2. Extractive Grounded QA cục bộ**
+
+- `LocalKnowledgeAgent` được mở rộng lên phiên bản manifest 1.1.0 với capability `answer-extractive-grounded-qa`, triển khai qua `answerExtractive()`.
+- Primitive kết hợp lexical retrieval trên tài liệu do caller cung cấp, document chunking, kiểm SHA-256 nội dung, căn chỉnh source span chính xác, kiểm tra trích dẫn nguyên văn và chuẩn hóa response; truy vấn có độ phủ từ khóa thấp sẽ bị từ chối/abstain.
+- Đây là đường trích xuất xác định, không gọi LLM. SHA-256 chỉ kiểm tra nội dung đầu vào có khớp hash được caller cung cấp; source span chứng minh vị trí văn bản, không chứng minh ngữ nghĩa hay entailment.
+- Chưa có CLI end-to-end, corpus snapshot có phiên bản và nguồn được pin/xác minh, `grounded-qa.v1` playbook, HostAgent capability binding hay semantic fact-checker. Không mô tả chức năng này như một hệ thống RAG/QA production hoàn chỉnh.
+
+### V. Kiểm tra CI tại HEAD
+
+- Workflow mới nhất cho HEAD `cc534ac1a1f3c4db9af1405becec89ecf220a580`: run **46360940414**, kết thúc `success`, **7/7 jobs thành công**.
+- Các job đã qua: `javascript`, `python`, `proxy-catalog`, `gdscript-catalog`, `integrated-ecosystem`, `platform-registry`, `expanded-capabilities`.
+- Trong job JavaScript, các bước kiểm tra HTML/CSS GitHub Pages, JavaScript và Python bridge, agent subsystem, Capability Fusion Lab, catalog sinh tự động, file architecture map và cấu hình đều thành công.
+- Chuỗi commit gần nhất đã thêm nền tảng extractive QA, sửa cú pháp object của phần QA và điều chỉnh kỳ vọng test collision theo dependency khai báo thực tế (từ 23 lên 25 dependency trực tiếp). CI tại HEAD đã xác nhận trạng thái cuối cùng sau các sửa đổi này.
+
+### VI. Các điểm cần đồng bộ hoặc tiếp tục rà soát
+
+- `docs/OPENMIND_OVERVIEW.md`: bảng thống kê ghi 7 machine-learning modules và có Probability Averaging Ensemble, nhưng danh sách module ở phần phân lớp `machine_learning` vẫn liệt kê 6 tên và bỏ sót ensemble. Đã ghi nhận; chưa sửa file này trong đợt cập nhật nhật ký.
+- `docs/OPENMIND_FILE_INVENTORY.md` đang ghi snapshot commit `8c4c380db0de270c5abf8c2bcf6c9d99a3823f30`; số lượng đường dẫn được đối chiếu vẫn khớp HEAD hiện tại, nhưng mốc snapshot không phải HEAD mới nhất.
+- Self-Development Master Plan đánh dấu 30 đường dẫn `library/` chưa ghép được vai trò trong file-level architecture map và yêu cầu đọc nội dung trước khi gán trách nhiệm. Không tự suy ra vai trò từ tên file.
+- Grounded QA cần được phát triển theo thứ tự: corpus snapshot/version + provenance; contract response/error; facade/CLI cục bộ; playbook và host-owned policy binding; bộ test chất lượng truy xuất/abstention. Chỉ nâng trạng thái khi có implementation và test tương ứng.
+- Tiếp tục dùng CI và baseline định lượng làm cổng kiểm chứng; không nâng component/agent/source lên trạng thái production chỉ vì đã có manifest hoặc xuất hiện trong catalog.
+
+### VII. Phạm vi và giới hạn của lần rà soát này
+
+- Đã đọc toàn bộ cây Git không bị truncate, rà soát các tài liệu tổng hợp chủ chốt, đối chiếu kết quả tìm kiếm code liên quan đến ensemble/grounded QA, kiểm tra chuỗi commit gần nhất và kết quả workflow CI trên HEAD.
+- Đây là rà soát cấu trúc + tài liệu + các thay đổi gần nhất, **không phải audit line-by-line toàn bộ 787 file blob**, cũng không phải audit nội dung bên trong 64 submodule. Những phần chưa đọc trực tiếp không được xem là đã xác minh.
+- Lần cập nhật này chỉ thay đổi `docs/AI_DEVELOPMENT_LOG.md`; không sửa HTML, CSS, JavaScript giao diện, component runtime, catalog, source submodule, cấu hình hay workflow.
+
+---
+
 ## 2026-11-30 — Mở rộng nguồn OM1, RAG, coding và speech
 
 ### I. Nguồn được ghim
