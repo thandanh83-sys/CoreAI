@@ -38,7 +38,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`experiments/capability-fusion-lab/`](experiments/capability-fusion-lab/README.md) | Ma trận giả thuyết và phòng thí nghiệm va chạm |
 | [`docs/OPENMIND_FILE_ARCHITECTURE.md`](docs/OPENMIND_FILE_ARCHITECTURE.md) | Bản đồ thực thể và vai trò của từng file |
 
-| [`library/machine_learning/`](library/machine_learning/README.md) | Các thuật toán Bayesian, KNN, Decision Tree, K-Means, Q-Learning và recommender |
+| [`library/machine_learning/`](library/machine_learning/README.md) | Bayesian, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Q-Learning và recommender |
 | [`sources/`](sources/README.md) | Snapshot, submodule và tư liệu upstream để nghiên cứu |
 | [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
 | [`docs/`](docs/README.md) | Mục lục tài liệu: kiến trúc, audit, governance, review nguồn và lộ trình |
@@ -60,9 +60,9 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 - **Thư viện thành phần:** các component được phân loại theo trách nhiệm và trạng thái manifest.
 - **Kiểm định và an toàn:** schema, validator, policy và audit hỗ trợ kiểm tra trước khi tích hợp.
 
-Catalog hiện có **64 component manifest (63 enabled)**, **05 agent manifest** và **09 bot blueprint**. Các bot đã được ánh xạ sang component nội bộ nhưng chưa được kích hoạt thành runtime. Đây là chỉ số catalog/manifest, không phải số dịch vụ production đang chạy.
+Catalog hiện có **65 component manifest (64 enabled)**, **05 agent manifest** và **09 bot blueprint**. Các bot đã được ánh xạ sang component nội bộ nhưng chưa được kích hoạt thành runtime. Đây là chỉ số catalog/manifest, không phải số dịch vụ production đang chạy.
 
-OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn bên ngoài theo mặc định; giữ `sources/` làm kho tham khảo; ưu tiên kết hợp component hiện có, kiểm thử va chạm, đo bằng baseline và chỉ giữ tổ hợp có bằng chứng. Bộ sinh tạo 7.355 bản ghi quan hệ, tách thành 1.786 giả thuyết cần đánh giá và 5.465 quan hệ platform/proxy chỉ để rà soát. Ngoài ra đã có thử nghiệm AI×AI KNN + Decision Tree trong phòng lab; chưa được promotion vào thư viện chính thức.
+OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn bên ngoài theo mặc định; giữ `sources/` làm kho tham khảo; ưu tiên kết hợp component hiện có, kiểm thử va chạm, đo bằng baseline và chỉ giữ tổ hợp có bằng chứng. Bộ sinh tạo 7.402 bản ghi quan hệ, tách thành 1.833 giả thuyết cần đánh giá, 5.465 quan hệ tham chiếu platform/proxy, 95 quan hệ đã nằm trong blueprint và 9 quan hệ bị chặn do component tắt. Tổ hợp AI×AI KNN + Decision Tree đã thành component chính thức `probability-averaging-ensemble`; benchmark 40 holdout synthetic đạt 3.225/3.600 so với 3.213/3.600 của KNN và 3.176/3.600 của Decision Tree.
 
 ## Ranh giới cần đọc trước
 
