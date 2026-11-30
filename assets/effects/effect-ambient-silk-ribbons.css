@@ -1,0 +1,57 @@
+/* Adapted from the slow silk-ribbon background study in van_hien.
+   Source: css/layouts.css (silkLayer/ribbon animation), commit 20773fd140206d99466d43082165cb46a99cd0f6.
+   Re-tuned to OpenMind's blue palette and kept behind page content. */
+.ambient-ribbons {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  contain: paint;
+  pointer-events: none;
+}
+.ambient-ribbon {
+  position: absolute;
+  top: -30%;
+  display: block;
+  width: clamp(220px, 35vw, 560px);
+  height: 160%;
+  border-radius: 50%;
+  filter: blur(46px);
+  opacity: .105;
+  will-change: transform;
+}
+.ambient-ribbon--one {
+  left: -14%;
+  background: linear-gradient(180deg, transparent 4%, rgba(115, 177, 238, .75) 48%, rgba(220, 239, 255, .5) 63%, transparent 96%);
+  animation: openmind-ribbon-one 38s ease-in-out infinite alternate;
+}
+.ambient-ribbon--two {
+  right: -15%;
+  background: linear-gradient(180deg, transparent 4%, rgba(61, 139, 219, .64) 44%, rgba(169, 211, 250, .52) 61%, transparent 96%);
+  animation: openmind-ribbon-two 46s ease-in-out infinite alternate-reverse;
+}
+.ambient-ribbon--three {
+  left: 38%;
+  top: -42%;
+  width: clamp(130px, 20vw, 310px);
+  opacity: .065;
+  background: linear-gradient(180deg, transparent 8%, rgba(184, 218, 248, .9) 50%, transparent 94%);
+  animation: openmind-ribbon-three 52s ease-in-out infinite alternate;
+}
+@keyframes openmind-ribbon-one {
+  from { transform: translate3d(-2vw, -2vh, 0) rotate(-24deg) scaleY(.98); }
+  to   { transform: translate3d(5vw, 4vh, 0) rotate(-17deg) scaleY(1.06); }
+}
+@keyframes openmind-ribbon-two {
+  from { transform: translate3d(2vw, 3vh, 0) rotate(22deg) scaleY(1.04); }
+  to   { transform: translate3d(-5vw, -4vh, 0) rotate(29deg) scaleY(.98); }
+}
+@keyframes openmind-ribbon-three {
+  from { transform: translate3d(-3vw, -3vh, 0) rotate(8deg) scaleY(1); }
+  to   { transform: translate3d(4vw, 5vh, 0) rotate(15deg) scaleY(1.1); }
+}
+:root[data-theme="dark"] .ambient-ribbon { opacity: .075; }
+@media (max-width: 640px) {
+  .ambient-ribbon { filter: blur(54px); opacity: .055; }
+  .ambient-ribbon--three { display: none; }
+}

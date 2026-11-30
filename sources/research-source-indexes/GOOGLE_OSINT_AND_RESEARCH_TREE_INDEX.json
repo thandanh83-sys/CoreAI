@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-29",
+  "purpose": "Manifest for complete recursive Git tree metadata. Inventories contain paths and Git object metadata only; no upstream file payloads are mirrored.",
+  "summary": {
+    "repository_count": 5,
+    "full_recursive_tree_indexes_created": 5,
+    "tree_entries": 27074,
+    "blob_count": 23635,
+    "tree_count": 3439,
+    "blob_bytes": 1343742606,
+    "source_payloads_copied": 0,
+    "active_runtime_imports": 0,
+    "truncated_trees": 0
+  },
+  "indexes": {
+    "small_repositories": "GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json",
+    "google_research_parts": [
+      "GOOGLE_RESEARCH_TREE_INDEX_PART_01.json",
+      "GOOGLE_RESEARCH_TREE_INDEX_PART_02.json",
+      "GOOGLE_RESEARCH_TREE_INDEX_PART_03.json",
+      "GOOGLE_RESEARCH_TREE_INDEX_PART_04.json",
+      "GOOGLE_RESEARCH_TREE_INDEX_PART_05.json",
+      "GOOGLE_RESEARCH_TREE_INDEX_PART_06.json",
+      "GOOGLE_RESEARCH_TREE_INDEX_PART_07.json",
+      "GOOGLE_RESEARCH_TREE_INDEX_PART_08.json"
+    ]
+  },
+  "sources": [
+    {
+      "id": "awesome-google-dorks",
+      "tree_sha": "cbbf3440acc0cb709116b2205f32654cc2f115df",
+      "tree_entries": 2,
+      "blob_count": 2,
+      "tree_count": 0,
+      "blob_bytes": 52499,
+      "inventory_files": [
+        "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json"
+      ]
+    },
+    {
+      "id": "secops-google-dork-collection",
+      "tree_sha": "382a549b009545dda0495850a8ad0be93908e2c9",
+      "tree_entries": 67,
+      "blob_count": 45,
+      "tree_count": 22,
+      "blob_bytes": 3827827,
+      "inventory_files": [
+        "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json"
+      ]
+    },
+    {
+      "id": "google-osint-guide",
+      "tree_sha": "e898f854777d9cfa961eb0a6d7434a38188d5e11",
+      "tree_entries": 16,
+      "blob_count": 11,
+      "tree_count": 5,
+      "blob_bytes": 77723,
+      "inventory_files": [
+        "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json"
+      ]
+    },
+    {
+      "id": "google-research",
+      "tree_sha": "8b04f8c4e87b4a0fe7f9cf2a2d9391bc5f128f3f",
+      "tree_entries": 26982,
+      "blob_count": 23570,
+      "tree_count": 3412,
+      "blob_bytes": 1339725608,
+      "inventory_files": [
+        "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_01.json",
+        "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_02.json",
+        "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_03.json",
+        "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_04.json",
+        "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_05.json",
+        "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_06.json",
+        "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_07.json",
+        "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_08.json"
+      ]
+    },
+    {
+      "id": "safaribooks-downloader",
+      "tree_sha": "6e99f8113f0e61dde61b915542cf897f7429f16d",
+      "tree_entries": 7,
+      "blob_count": 7,
+      "tree_count": 0,
+      "blob_bytes": 58949,
+      "inventory_files": [
+        "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json"
+      ]
+    }
+  ]
+}

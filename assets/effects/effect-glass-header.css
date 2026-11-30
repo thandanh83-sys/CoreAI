@@ -1,0 +1,16 @@
+/* Frosted-glass header adapted from Prompt/index.html and van_hien/css/layouts.css.
+   OpenMind theme variables replace the source projects' pink/green palettes. */
+.app-header {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: 0 5px 24px rgba(42, 91, 145, .045);
+  transition: background .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+:root[data-theme="dark"] .app-header {
+  background: rgba(9, 27, 49, .82);
+  box-shadow: 0 7px 28px rgba(0, 0, 0, .14);
+}
+@supports not ((backdrop-filter: blur(1px))) {
+  .app-header { background: var(--surface-solid); }
+}

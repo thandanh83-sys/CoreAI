@@ -1,0 +1,12 @@
+/* Loading spinner adapted from van_hien/css/reader.css .spinner and Prompt/landing.html.
+   Not used on the static OpenMind landing view. */
+.effect-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(67, 143, 225, .17);
+  border-top-color: var(--blue-deep, #2367b2);
+  border-radius: 50%;
+  animation: effect-spinner-rotate .8s linear infinite;
+}
+@keyframes effect-spinner-rotate { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .effect-spinner { animation: none; } }

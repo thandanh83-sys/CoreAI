@@ -1,0 +1,16 @@
+{
+  "name": "coreai-library",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "catalog:build": "node scripts/build-catalog.js",
+    "ai:status": "node data_and_model_adapters/model_provider_router/index.js status",
+    "ai:chat": "node data_and_model_adapters/model_provider_router/index.js chat",
+    "ai:ask": "node data_and_model_adapters/model_provider_router/index.js ask",
+    "ai:plan": "node data_and_model_adapters/model_provider_router/index.js plan"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version":1,"id":"intent-classifier","type":"module","name":"Rule-Based Intent Classifier","version":"1.0.0","category":"input_processing",
+  "description":"Configurable action, relation and question-pattern matching with caller-supplied special detectors.",
+  "enabled":true,"entrypoint":"index.js","export":"IntentClassifier",
+  "capabilities":["classify-intents","detect-language-signals","match-special-intents"],
+  "keywords":["intent recognition","rule-based NLP","language signals","intent routing"],
+  "tags":["deterministic","local-only","heuristic","no-model-inference"],"dependencies":["nodejs-standard-library"],
+  "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
+  "source_paths":["sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js","sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/intent-definitions.js","sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/language-signals.js","sources/vietnamese-knowledge-and-retrieval/js/ai/smart-input-parser.js"]
+}

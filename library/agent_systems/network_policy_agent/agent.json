@@ -1,0 +1,41 @@
+{
+  "id": "network-policy-agent",
+  "key": "network-policy",
+  "name": "Network Policy Agent",
+  "version": "0.1.0",
+  "entrypoint": "library/agent_systems/network_policy_agent/index.js",
+  "registry": "library/agent_systems/registry.js",
+  "runtime": "JavaScript ES modules",
+  "agent_info_contract": "AgentMap/AgentRegistry-compatible metadata shape: agentInfo.key, capabilities, canRead, canDelegate, intentPatterns",
+  "capabilities": [
+    "inspect-network-profile",
+    "explain-network-rule"
+  ],
+  "inputs": [
+    "network_profile_text",
+    "individual_rule_text"
+  ],
+  "outputs": [
+    "static_analysis_report",
+    "rule_explanation"
+  ],
+  "related_profiles": [
+    "vietnam-protection-suite"
+  ],
+  "safety": {
+    "read_only": true,
+    "executes_scripts": false,
+    "makes_network_requests": false,
+    "modifies_device_configuration": false,
+    "subscription_endpoint_manipulation": false,
+    "tls_verification_changes": false,
+    "requires_human_review_for_changes": true
+  },
+  "status": "NEEDS_ADAPTATION",
+  "limitations": [
+    "No LLM provider is embedded in this deterministic agent.",
+    "Automatically registered by the CoreAI manifest-based registry; not wired directly into the source application's static AGENT_CLASSES array.",
+    "Static syntax review only; not a substitute for target-client parser/runtime tests."
+  ],
+  "component_manifest": "component.json"
+}

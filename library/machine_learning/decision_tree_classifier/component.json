@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "decision-tree-classifier",
+  "type": "module",
+  "name": "CART Decision Tree Classifier",
+  "version": "1.0.0",
+  "category": "machine_learning",
+  "description": "A compact numeric CART classifier using Gini impurity, exhaustive threshold candidates, deterministic tie-breaking and bounded tree depth.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "DecisionTreeClassifier",
+  "capabilities": [
+    "fit-cart-classifier",
+    "split-numeric-features-by-gini",
+    "predict-class-from-tree",
+    "estimate-leaf-class-probabilities",
+    "export-decision-tree"
+  ],
+  "keywords": [
+    "decision tree",
+    "CART",
+    "Gini impurity",
+    "supervised learning",
+    "interpretable classifier",
+    "tree model"
+  ],
+  "tags": [
+    "supervised-learning",
+    "tree-based-model",
+    "interpretable",
+    "local-only"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "source_repository": "https://github.com/scikit-learn/scikit-learn",
+  "source_commit": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+  "source_paths": [
+    "sklearn/tree/_classes.py"
+  ]
+}

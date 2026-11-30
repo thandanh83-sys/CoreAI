@@ -1,0 +1,1920 @@
+{
+  "schema_version": 2,
+  "purpose": "Module registry for the CoreAI functional library. Source paths remain immutable snapshots under sources/.",
+  "status_legend": {
+    "NEEDS_ADAPTATION": "Có chức năng nhận diện được nhưng cần tách phụ thuộc hoặc chuẩn hóa API trước khi tái sử dụng.",
+    "DEPENDENCY_REQUIRED": "Cần runtime, dữ liệu hoặc thành phần ứng dụng gốc.",
+    "EXPERIMENTAL": "Công cụ chuyên biệt/thử nghiệm; chưa được xem là module AI tổng quát.",
+    "UNCLASSIFIED": "Chưa đủ bằng chứng để gán loại AI hoặc hành vi tổng quát.",
+    "READY": "Chỉ dùng sau khi test độc lập và audit hoàn tất.",
+    "INTEGRATED_PROVIDER_INDEPENDENT": "Đã chuyển thành component độc lập, có manifest và bộ kiểm thử; CI là bước xác nhận cuối.",
+    "REVIEWED_SOURCE_ONLY": "Đã đọc và phân loại; giữ source-only vì phụ thuộc runtime, tác dụng phụ hoặc chưa có hợp đồng tái sử dụng an toàn."
+  },
+  "modules": [
+    {
+      "id": "agent-contract-builder",
+      "name": "Agent Contract Builder",
+      "primary_category": "prompt_engineering",
+      "library_path": "library/prompt_engineering/agent_contract_builder/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/tools/dungeon_content_contract.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Untrusted brief/context packaging",
+        "Explicit JSON output contract",
+        "Structured-output validation"
+      ],
+      "keywords": [
+        "agent prompt contract",
+        "untrusted context",
+        "prompt injection boundary",
+        "JSON output schema"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Adapts provider-neutral prompt/context packaging and draft validation. Does not call a model or execute proposed changes."
+    },
+    {
+      "id": "agent-pipeline-orchestrator",
+      "name": "Manifest-Driven Agent Pipeline Orchestrator",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/agent_pipeline_orchestrator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/master.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/index.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "dispatch-detected-agent-intent",
+        "run-sequential-agent-pipelines",
+        "run-independent-agent-stages",
+        "normalize-agent-stage-results"
+      ],
+      "keywords": [
+        "multi-agent pipeline",
+        "intent dispatch",
+        "specialist delegation"
+      ],
+      "dependencies": [
+        "response-normalizer",
+        "text-preprocessor",
+        "agent-registry"
+      ],
+      "reuse_notes": "Registry-injected pipeline, no hardcoded agent list; sequential/parallel stages with isolated errors."
+    },
+    {
+      "id": "agent-registry",
+      "name": "Agent Registry",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/index.js",
+        "sources/vietnamese-knowledge-and-retrieval/data/manifests/agents-manifest.json"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "SUPERSEDED_BY_MANIFEST_DISCOVERY",
+      "keywords": [
+        "agent registry",
+        "agent map",
+        "registration",
+        "manifest",
+        "specialist lookup"
+      ],
+      "capabilities": [
+        "Registry and mapping for specialized agents"
+      ],
+      "dependencies": [
+        "Specialized agent implementations and source manifest"
+      ],
+      "reuse_notes": "CoreAI đã có ComponentRegistry/AgentRegistry manifest-driven. Không sao chép registry thủ công hoặc agents-manifest của ứng dụng nguồn."
+    },
+    {
+      "id": "ai-content-studio",
+      "name": "AI Content Studio",
+      "primary_category": "tools_and_automation",
+      "library_path": "library/tools_and_automation/",
+      "language": [
+        "Python"
+      ],
+      "source_paths": [
+        "sources/game-content-validation/tools/game_ai_studio.py",
+        "sources/game-content-validation/tools/tests/test_game_ai_studio.py",
+        "sources/game-content-validation/docs/AI_CONTENT_STUDIO.md"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "PARTIALLY_EXTRACTED_PROVIDER_ADAPTER_EXCLUDED",
+      "keywords": [
+        "AI content studio",
+        "content generation",
+        "prompt builder",
+        "schema validation",
+        "draft workflow"
+      ],
+      "capabilities": [
+        "Specialist role metadata",
+        "Local JSON data hub",
+        "Deterministic game-content validation",
+        "Bounded task outcome memory",
+        "Event publication",
+        "Cancellable sequence scheduling"
+      ],
+      "dependencies": [
+        "Python standard library; original optional provider adapter is excluded from active CoreAI."
+      ],
+      "reuse_notes": "Provider-free parts adapted into cached-json-data-hub, game-content-validator, game-content-qa-agent, game-content-role-catalog, bounded-task-memory, event-bus and sequence-scheduler. The original OpenAI-compatible provider adapter and model-based generation/review are excluded. Source role entries are metadata, not 12 autonomous agents."
+    },
+    {
+      "id": "ai-entry-facade",
+      "name": "AI Entry Facade",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "SOURCE_ONLY_APPLICATION_FACADE",
+      "keywords": [
+        "AI facade",
+        "entry point",
+        "public API",
+        "dispatcher"
+      ],
+      "capabilities": [
+        "Application-facing AI entry point"
+      ],
+      "dependencies": [
+        "Master and core modules"
+      ],
+      "reuse_notes": "Facade phụ thuộc cấu trúc ứng dụng Văn Đạo; không cần thêm facade riêng vào CoreAI."
+    },
+    {
+      "id": "bounded-task-memory",
+      "name": "Bounded Task Memory",
+      "primary_category": "memory_systems",
+      "library_path": "library/memory_systems/bounded_task_memory/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/game-content-validation/tools/game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "task memory",
+        "agent history",
+        "bounded memory",
+        "outcome log",
+        "local metadata"
+      ],
+      "capabilities": [
+        "Store opaque task IDs and outcome metadata",
+        "Bound retention",
+        "Reuse VersionedStateStore for recovery"
+      ],
+      "dependencies": [
+        "versioned-state-store",
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Safer adaptation of source MemoryEngine. Does not persist task text, prompts, model outputs or credentials."
+    },
+    {
+      "id": "cached-json-data-hub",
+      "name": "Cached JSON Data Hub",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/cached_json_data_hub/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/game-content-validation/tools/game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "data hub",
+        "JSON cache",
+        "local data gateway",
+        "collection context",
+        "mtime cache"
+      ],
+      "capabilities": [
+        "Read filename-keyed JSON collections",
+        "Detect per-file changes",
+        "Return defensive copies",
+        "Build local data context"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Complements JsonContentRegistry: this hub uses filename stems as IDs, while JsonContentRegistry indexes records with embedded IDs."
+    },
+    {
+      "id": "condition-engine",
+      "name": "Condition Evaluation Engine",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/condition_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/behaviors/portal_behavior.gd",
+        "sources/simulation-agent-behavior/behaviors/village_npc.gd",
+        "sources/simulation-agent-behavior/scripts/main.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Evaluate declarative condition groups",
+        "Check state flags and knowledge prerequisites",
+        "Compare typed context values",
+        "Explain unsatisfied conditions"
+      ],
+      "keywords": [
+        "condition engine",
+        "rule evaluation",
+        "prerequisite checks",
+        "context predicates",
+        "state flags",
+        "knowledge gates"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Extracts the shared condition checks used by portals, NPC interactions and campaign objectives. Dialogue Rule Engine and Objective Evaluator both reuse this component."
+    },
+    {
+      "id": "contemplative-question-engine",
+      "name": "Contemplative Question Engine",
+      "primary_category": "conversation_systems",
+      "library_path": "library/conversation_systems/contemplative_question_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/contemplative-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/identity.js",
+        "sources/vietnamese-knowledge-and-retrieval/data/manifests/index.json"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "generate-grounded-follow-up-questions",
+        "select-prompt-dimensions",
+        "limit-question-count"
+      ],
+      "keywords": [
+        "Socratic questions",
+        "contemplative prompts",
+        "follow-up questions"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Template/corpus question selection from caller-supplied signals; not model-generated reasoning."
+    },
+    {
+      "id": "conversation-context-memory",
+      "name": "Conversation Context Memory",
+      "primary_category": "memory_systems",
+      "library_path": "library/memory_systems/conversation_context_memory/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/memory-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "remember-conversation-entities",
+        "resolve-pronoun-context",
+        "expire-old-context"
+      ],
+      "keywords": [
+        "conversation memory",
+        "context resolution",
+        "bounded memory"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Stores entity IDs, intent and timestamp only; ephemeral and bounded, with no raw query/answer persistence."
+    },
+    {
+      "id": "core-cache-text-utils",
+      "name": "Core Cache and Text Utilities",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/core.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "PARTIALLY_REUSED",
+      "keywords": [
+        "core",
+        "cache",
+        "dictionary index",
+        "weighted matching",
+        "text normalization",
+        "entity resolution",
+        "data lookup"
+      ],
+      "capabilities": [
+        "Bounded result cache",
+        "Dictionary indexing",
+        "Weighted text matching",
+        "ID/title resolution through DataHub"
+      ],
+      "dependencies": [
+        "sources/vietnamese-knowledge-and-retrieval/js/config.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/utils.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
+      ],
+      "reuse_notes": "Text normalization, dictionary lookup và cache trùng/được tách sang TextPreprocessor, LocalTextSearch, CachedJsonDataHub và JsonContentRegistry; phần phụ thuộc APP_DATA/STATE bị loại."
+    },
+    {
+      "id": "dataset-integrity-validator",
+      "name": "Local Dataset Integrity Validator",
+      "primary_category": "validation_and_safety",
+      "library_path": "library/validation_and_safety/dataset_integrity_validator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/tools/validate_data.py",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "validate-local-index-records",
+        "validate-detail-record-consistency",
+        "detect-duplicate-identifiers",
+        "report-orphan-data"
+      ],
+      "keywords": [
+        "JSON integrity",
+        "index/detail consistency",
+        "duplicate ID audit"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Read-only checks for index/detail linkage; repair plan does not write files."
+    },
+    {
+      "id": "dialogue-management",
+      "name": "Dialogue Engine",
+      "primary_category": "conversation_systems",
+      "library_path": "library/conversation_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/dialogue-engine.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "PARTIALLY_ADAPTED",
+      "keywords": [
+        "dialogue",
+        "conversation",
+        "turn management",
+        "contextual response"
+      ],
+      "capabilities": [
+        "Dialogue and conversation flow support"
+      ],
+      "dependencies": [
+        "Source AI orchestration and context objects; imports require audit"
+      ],
+      "reuse_notes": "DialogueEngine gắn với master/context ứng dụng nguồn. Chỉ tách ContemplativeQuestionEngine thành bộ tạo câu hỏi theo template; chưa port toàn bộ turn manager."
+    },
+    {
+      "id": "dialogue-rule-engine",
+      "name": "Dialogue Rule Engine",
+      "primary_category": "conversation_systems",
+      "library_path": "library/conversation_systems/dialogue_rule_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/behaviors/village_npc.gd",
+        "sources/simulation-agent-behavior/behaviors/portal_behavior.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Contextual dialogue selection",
+        "First/repeat dialogue rules",
+        "Flag and knowledge gates"
+      ],
+      "keywords": [
+        "dialogue rules",
+        "conversation state",
+        "NPC dialogue",
+        "interaction gates",
+        "knowledge conditions"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Generalizes first-meeting/repeat dialogue and portal access conditions. It chooses pre-authored lines; it does not generate dialogue."
+    },
+    {
+      "id": "entity-extractor",
+      "name": "Local Alias Entity Extractor",
+      "primary_category": "input_processing",
+      "library_path": "library/input_processing/entity_extractor/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/entity-extractor.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "extract-local-entities",
+        "resolve-longest-name-spans",
+        "deduplicate-entity-references"
+      ],
+      "keywords": [
+        "entity extraction",
+        "alias resolver",
+        "entity linking"
+      ],
+      "dependencies": [
+        "local-text-search",
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Longest phrase/alias matching over caller-supplied records; no global DataHub."
+    },
+    {
+      "id": "event-bus",
+      "name": "Event Bus",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/event_bus/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/game-content-validation/core/GameEvents.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "event bus",
+        "pub sub",
+        "event hub",
+        "signals",
+        "decoupled components"
+      ],
+      "capabilities": [
+        "Publish/subscribe events",
+        "One-shot listeners",
+        "Unsubscribe handles",
+        "Isolated listener errors"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Generalizes the source's Godot signal hub into a host-neutral event bus."
+    },
+    {
+      "id": "evidence-tone-validator",
+      "name": "Evidence and Tone Validator",
+      "primary_category": "validation_and_safety",
+      "library_path": "library/validation_and_safety/evidence_tone_validator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/validators/insight-validator.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/goi-mo.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "validate-literal-evidence",
+        "validate-configured-tone",
+        "validate-specificity",
+        "validate-insight-batches"
+      ],
+      "keywords": [
+        "evidence validation",
+        "quote checking",
+        "tone validation"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Limited deterministic checks; cannot prove factual truth or detect every hallucination."
+    },
+    {
+      "id": "game-content-qa-agent",
+      "name": "Game Content QA Agent",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/game_content_qa_agent/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/game-content-validation/tools/game_ai_studio.py",
+        "sources/game-content-validation/tools/tests/test_game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "game content QA",
+        "structured validation",
+        "content reviewer",
+        "cross-reference checks"
+      ],
+      "capabilities": [
+        "Validate Plant content",
+        "Validate Zombie content",
+        "Validate Level content",
+        "List supported game data contracts"
+      ],
+      "dependencies": [
+        "game-content-validator"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Deterministic QA agent. It validates caller-supplied JSON and references; it does not generate content or invoke a model."
+    },
+    {
+      "id": "game-content-role-catalog",
+      "name": "Game Content Role Catalog",
+      "primary_category": "specialized_ai",
+      "library_path": "library/specialized_ai/game_content_role_catalog/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/game-content-validation/tools/game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_METADATA_ONLY",
+      "keywords": [
+        "specialist roles",
+        "agent blueprints",
+        "game design roles",
+        "role catalog"
+      ],
+      "capabilities": [
+        "List 12 specialist role descriptors",
+        "Look up role metadata"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Metadata-only role blueprints. Not 12 implemented agents and contains no model inference."
+    },
+    {
+      "id": "game-content-validator",
+      "name": "Game Content Validator",
+      "primary_category": "specialized_ai",
+      "library_path": "library/specialized_ai/game_content_validator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/game-content-validation/tools/game_ai_studio.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "game content",
+        "schema validation",
+        "plant data",
+        "zombie data",
+        "level data",
+        "cross reference QA"
+      ],
+      "capabilities": [
+        "Validate Plant schema and ability keys",
+        "Validate Zombie schema and summon references",
+        "Validate Level waves and content references"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Deterministic domain validator; intentionally not a general-purpose reasoning engine."
+    },
+    {
+      "id": "grid-memory",
+      "name": "Spatial Grid Memory",
+      "primary_category": "memory_systems",
+      "library_path": "library/memory_systems/grid_memory/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/core/save_system.gd",
+        "sources/simulation-agent-behavior/data/world/minimap_config.json",
+        "sources/simulation-agent-behavior/data/world/local_area_catalog.json"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Track discovered cells per map",
+        "Validate restored cell indices",
+        "Reveal bounded grid neighborhoods",
+        "Export spatial memory snapshots"
+      ],
+      "keywords": [
+        "spatial memory",
+        "grid memory",
+        "exploration memory",
+        "local map knowledge",
+        "fog of war",
+        "agent perception"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Separates per-map explored-cell tracking from the original save/UI/map systems. Pair with Versioned State Store for persistence; map geometry is supplied by the caller."
+    },
+    {
+      "id": "identity-profile",
+      "name": "AI Identity and Persona Profile",
+      "primary_category": "conversation_systems",
+      "library_path": "library/conversation_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/identity.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "REVIEWED_SOURCE_ONLY",
+      "keywords": [
+        "identity",
+        "persona",
+        "assistant profile",
+        "tone"
+      ],
+      "capabilities": [
+        "AI identity and profile configuration"
+      ],
+      "dependencies": [
+        "Source application configuration and consumers"
+      ],
+      "reuse_notes": "Identity.js là cấu hình persona/tone tĩnh và phụ thuộc consumers của app; chưa phải reasoning agent và chưa cần nhân bản vào CoreAI."
+    },
+    {
+      "id": "input-understanding",
+      "name": "Input Understanding Pipeline",
+      "primary_category": "input_processing",
+      "library_path": "library/input_processing/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/smart-input-parser.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp-tools.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/entity-extractor.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/intent-definitions.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/language-signals.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "input",
+        "parser",
+        "NLP",
+        "intent recognition",
+        "entity extraction",
+        "language signals",
+        "text understanding"
+      ],
+      "capabilities": [
+        "Input parsing",
+        "Intent definitions",
+        "Entity extraction",
+        "Language signal analysis"
+      ],
+      "dependencies": [
+        "Source application utilities and data contracts; inspect imports per file"
+      ],
+      "reuse_notes": "Đã tách thành TextPreprocessor, IntentClassifier và EntityExtractor; tất cả nhận cấu hình/data từ caller, không import globals nguồn."
+    },
+    {
+      "id": "insight-validator",
+      "name": "Insight Validator",
+      "primary_category": "validation_and_safety",
+      "library_path": "library/validation_and_safety/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/validators/insight-validator.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "validator",
+        "insight validation",
+        "quality checks",
+        "rules"
+      ],
+      "capabilities": [
+        "Validation of generated insights"
+      ],
+      "dependencies": [
+        "Source result schema and domain rules"
+      ],
+      "reuse_notes": "Đã chuyển thành EvidenceToneValidator; kiểm tra literal quote/tone phrase/generic praise theo rule, không phải general hallucination detector."
+    },
+    {
+      "id": "intent-classifier",
+      "name": "Rule-Based Intent Classifier",
+      "primary_category": "input_processing",
+      "library_path": "library/input_processing/intent_classifier/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/intent-definitions.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/language-signals.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/smart-input-parser.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "classify-intents",
+        "detect-language-signals",
+        "match-special-intents"
+      ],
+      "keywords": [
+        "rule-based NLP",
+        "intent routing",
+        "language signals"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Rule matching only; scores are not probabilities and this is not ML."
+    },
+    {
+      "id": "json-content-registry",
+      "name": "JSON Content Registry",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/json_content_registry/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/core/content_registry.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Recursive local JSON loading",
+        "Stable ID indexing",
+        "Duplicate ID policy",
+        "Defensive-copy lookup",
+        "Text/tag search"
+      ],
+      "keywords": [
+        "content registry",
+        "knowledge registry",
+        "JSON index",
+        "local knowledge base",
+        "stable IDs"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Adapts the sorted recursive content loader and first-definition duplicate policy into a generic, bucketed JSON registry."
+    },
+    {
+      "id": "knowledge-agent-and-data-hub",
+      "name": "Knowledge Agent and Data Hub",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js",
+        "sources/vietnamese-knowledge-and-retrieval/data/manifests/agents-manifest.json"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "PARTIALLY_ADAPTED",
+      "keywords": [
+        "knowledge",
+        "data hub",
+        "retrieval",
+        "metadata",
+        "domain data"
+      ],
+      "capabilities": [
+        "Domain knowledge agent",
+        "Metadata and detail retrieval"
+      ],
+      "dependencies": [
+        "Source data assets, config and application-level data hub integration"
+      ],
+      "reuse_notes": "Đã tách KnowledgeGraph, LocalTextSearch và LocalKnowledgeAgent; tái sử dụng CachedJsonDataHub/JsonContentRegistry thay cho source DataHub/cache."
+    },
+    {
+      "id": "knowledge-graph",
+      "name": "Local Knowledge Graph",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/knowledge_graph/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "add-knowledge-edges",
+        "query-entity-neighbors",
+        "find-entity-paths",
+        "export-knowledge-graph"
+      ],
+      "keywords": [
+        "knowledge graph",
+        "entity relations",
+        "graph traversal"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Provider-free graph representation and bounded traversal; confidence metadata is not inferred."
+    },
+    {
+      "id": "lifecycle-state-machine",
+      "name": "Lifecycle State Machine",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/lifecycle_state_machine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/core/game_manager.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Explicit lifecycle states",
+        "Allowed-transition validation",
+        "Transition notifications"
+      ],
+      "keywords": [
+        "state machine",
+        "agent lifecycle",
+        "task lifecycle",
+        "transition graph"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Extracts the explicit state/transition signaling pattern from GameManager; game-specific health, combat and level logic are not included."
+    },
+    {
+      "id": "local-agent-runtime",
+      "name": "Local Agent Runtime Coordinator",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/local_agent_runtime/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/pet/pet_agent_coordinator.gd",
+        "sources/simulation-agent-behavior/pet/pet_state.gd",
+        "sources/simulation-agent-behavior/pet/pet_time_system.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Coordinate a local agent lifecycle",
+        "Restore and persist validated agent state",
+        "Apply capped offline progression",
+        "Run explicit caller-driven ticks and interactions"
+      ],
+      "keywords": [
+        "agent runtime",
+        "agent coordinator",
+        "local runtime",
+        "agent persistence",
+        "offline recovery",
+        "lifecycle"
+      ],
+      "dependencies": [
+        "needs-driven-utility-agent",
+        "versioned-state-store",
+        "lifecycle-state-machine"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Separates the coordinator, scheduler and save responsibilities from the original Godot Node. The host calls tick() explicitly; no hidden timer, cloud model or provider dependency."
+    },
+    {
+      "id": "local-knowledge-agent",
+      "name": "Local Knowledge Retrieval Agent",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/local_knowledge_agent/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/literature.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/search.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "search-local-knowledge",
+        "find-related-entities",
+        "compare-record-metadata"
+      ],
+      "keywords": [
+        "local knowledge agent",
+        "entity retrieval",
+        "knowledge relations"
+      ],
+      "dependencies": [
+        "local-text-search",
+        "knowledge-graph"
+      ],
+      "reuse_notes": "CoreAI registry agent for deterministic read-only retrieval and metadata comparison, not model inference."
+    },
+    {
+      "id": "local-text-search",
+      "name": "Local Text Search Engine",
+      "primary_category": "knowledge_systems",
+      "library_path": "library/knowledge_systems/local_text_search/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/search.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "index-local-records",
+        "search-exact-fields",
+        "search-inverted-index",
+        "rank-tfidf"
+      ],
+      "keywords": [
+        "inverted index",
+        "TF-IDF",
+        "local search",
+        "offline retrieval"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Exact field ranking, inverted index and TF-IDF with token-overlap fallback; not embeddings/vector search."
+    },
+    {
+      "id": "master-orchestrator",
+      "name": "Master AI Orchestrator",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/master.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "orchestrator",
+        "master agent",
+        "routing",
+        "dispatch",
+        "pipeline",
+        "fallback"
+      ],
+      "capabilities": [
+        "Intent-based routing",
+        "Agent dispatch",
+        "Result normalization",
+        "Fallback handling"
+      ],
+      "dependencies": [
+        "SmartInputParser",
+        "AgentMap",
+        "AgentRegistry",
+        "MemoryEngine",
+        "Identity",
+        "OutputAI",
+        "DataHub",
+        "VDSearchEngine",
+        "source config and utilities"
+      ],
+      "reuse_notes": "Đã chuyển pattern điều phối vào AgentPipelineOrchestrator dùng registry injection, tuần tự/song song, output normalization và cô lập lỗi; không hardcode danh sách agent."
+    },
+    {
+      "id": "memory-engine",
+      "name": "Conversation Memory Engine",
+      "primary_category": "memory_systems",
+      "library_path": "library/memory_systems/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/memory-engine.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "INTEGRATED_BOUNDED_EPHEMERAL",
+      "keywords": [
+        "memory",
+        "conversation history",
+        "reference resolution",
+        "context"
+      ],
+      "capabilities": [
+        "Conversation memory support"
+      ],
+      "dependencies": [
+        "Master orchestrator and source application state"
+      ],
+      "reuse_notes": "Đã chuyển entity-reference memory thành ConversationContextMemory chỉ lưu entity IDs/intent/timestamp trong RAM có giới hạn; bỏ lưu raw query/answer vào localStorage."
+    },
+    {
+      "id": "needs-driven-utility-agent",
+      "name": "Needs-Driven Utility Agent",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/needs_driven_utility_agent/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/pet/pet_agent_coordinator.gd",
+        "sources/simulation-agent-behavior/pet/pet_interaction_agent.gd",
+        "sources/simulation-agent-behavior/pet/pet_behavior_agent.gd",
+        "sources/simulation-agent-behavior/pet/pet_state.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Rank configured needs/goals",
+        "Select the next action",
+        "Advance state from elapsed time",
+        "Apply explicit interaction effects"
+      ],
+      "keywords": [
+        "utility agent",
+        "needs agent",
+        "local decision agent",
+        "goal prioritization",
+        "state-based agent"
+      ],
+      "dependencies": [
+        "utility-engine",
+        "CoreAI AgentRegistry"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "A stateless local agent adapted from the pet coordinator/behavior/interaction split. It does not embed pet-specific defaults or own persistence/background loops."
+    },
+    {
+      "id": "network-policy-agent",
+      "name": "Network Policy Agent",
+      "primary_category": "agent_systems",
+      "library_path": "library/agent_systems/network_policy_agent/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "library/agent_systems/network_policy_agent/index.js",
+        "library/agent_systems/network_policy_agent/agent.json",
+        "library/agent_systems/network_policy_agent/README.md",
+        "library/agent_systems/network_policy_agent/tests/NetworkPolicyAgent.test.js",
+        "library/agent_systems/registry.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/CoreAI"
+      ],
+      "status": "NEEDS_ADAPTATION",
+      "keywords": [
+        "network policy agent",
+        "proxy",
+        "DNS",
+        "AdBlock",
+        "privacy",
+        "tracker blocking",
+        "MITM review",
+        "TLS verification",
+        "network configuration",
+        "security analysis"
+      ],
+      "capabilities": [
+        "Static proxy/DNS profile inspection",
+        "Explain domain and final routing rules",
+        "Detect risky settings and unresolved script references",
+        "Produce structured findings for AI explanation"
+      ],
+      "dependencies": [
+        "Node.js >=18",
+        "CoreAI AgentRegistry",
+        "Profile text supplied by caller"
+      ],
+      "related_profiles": [
+        "vietnam-protection-suite"
+      ],
+      "reuse_notes": "Automatically discovered from component.json and registered by the CoreAI AgentRegistry. For other application runtimes, add a thin adapter; do not modify the CoreAI registry or source snapshot.",
+      "component_manifest": "library/agent_systems/network_policy_agent/component.json"
+    },
+    {
+      "id": "objective-evaluator",
+      "name": "Objective Evaluation Engine",
+      "primary_category": "reasoning_and_decision",
+      "library_path": "library/reasoning_and_decision/objective_evaluator/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/scripts/main.gd",
+        "sources/simulation-agent-behavior/data/campaign.json",
+        "sources/simulation-agent-behavior/core/campaign_manager.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Evaluate required and optional objectives",
+        "Summarize objective progress",
+        "Use explicit resolvers for domain-specific objective types"
+      ],
+      "keywords": [
+        "objective evaluator",
+        "goal completion",
+        "task progress",
+        "quest conditions",
+        "mission tracking",
+        "goal state"
+      ],
+      "dependencies": [
+        "condition-engine",
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Generalizes the campaign objective tracker. The Dungeon-specific resolver adapter preserves talk/lore/defeat_all/defeat/story semantics without coupling the evaluator core to Godot."
+    },
+    {
+      "id": "prompt-evaluation-service",
+      "name": "Prompt Evaluation Service",
+      "primary_category": "prompt_engineering",
+      "library_path": "library/prompt_engineering/",
+      "language": [
+        "Python"
+      ],
+      "source_paths": [
+        "sources/prompt-quality-evaluation/main.py",
+        "sources/prompt-quality-evaluation/requirements.txt"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Prompt"
+      ],
+      "status": "REFERENCE_ONLY_PROVIDER_DEPENDENT",
+      "keywords": [
+        "prompt",
+        "evaluation",
+        "scoring",
+        "rubric",
+        "LLM service",
+        "assessment"
+      ],
+      "capabilities": [
+        "Prompt evaluation workflow and service entry point"
+      ],
+      "dependencies": [
+        "Original source uses Groq SDK and optional Supabase SDK; excluded from CoreAI runtime."
+      ],
+      "reuse_notes": "Original main.py calls Groq for model inference and optionally uses Supabase for persistence. It remains a source snapshot only; neither integration is activated. Deterministic logic is separated into prompt-linter-core and exposed through prompt-linter-agent."
+    },
+    {
+      "id": "prompt-linter-core",
+      "name": "Prompt Linter Core",
+      "primary_category": "prompt_engineering",
+      "library_path": "library/prompt_engineering/prompt_linter/",
+      "language": [
+        "Python"
+      ],
+      "source_paths": [
+        "library/prompt_engineering/prompt_linter/rules_v38.py",
+        "library/prompt_engineering/prompt_linter/error_rules.py",
+        "library/prompt_engineering/prompt_linter/validator.py",
+        "library/prompt_engineering/prompt_linter/input_validation.py",
+        "library/prompt_engineering/prompt_linter/json_utils.py",
+        "library/prompt_engineering/prompt_linter/evaluation_contract.py",
+        "library/prompt_engineering/prompt_linter/engine.py",
+        "library/prompt_engineering/prompt_linter/tests/test_prompt_linter.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Prompt"
+      ],
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT_AGENT_AVAILABLE",
+      "keywords": [
+        "prompt linter",
+        "prompt classification",
+        "rubric",
+        "error taxonomy",
+        "report validation",
+        "weighted scoring",
+        "prompt injection boundary"
+      ],
+      "capabilities": [
+        "Deterministic prompt task and technique classification",
+        "Select core and technique-specific scoring rubrics",
+        "Maintain a structured prompt error taxonomy",
+        "Validate evaluation reports and rewrite structure",
+        "Calculate global weighted scores",
+        "Prepare provider-neutral evaluation instructions and local JSON extraction",
+        "Expose local operations through the CoreAI Prompt Linter Agent"
+      ],
+      "dependencies": [
+        "Python standard library",
+        "CoreAI Local Python Runtime Adapter"
+      ],
+      "reuse_notes": "Provider-independent logic adapted from Prompt and exposed through prompt-linter-agent. The bridge is local-only; model-based report generation remains unimplemented."
+    },
+    {
+      "id": "prompt-rules-and-validation",
+      "name": "Prompt Rules and Validator",
+      "primary_category": "validation_and_safety",
+      "library_path": "library/prompt_engineering/prompt_linter/",
+      "language": [
+        "Python"
+      ],
+      "source_paths": [
+        "sources/prompt-quality-evaluation/validator.py",
+        "sources/prompt-quality-evaluation/error_rules.py",
+        "sources/prompt-quality-evaluation/rules_v38.py",
+        "sources/prompt-quality-evaluation/tests/test_validator.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Prompt"
+      ],
+      "status": "INTEGRATED_IN_prompt-linter-core_AND_AGENT",
+      "keywords": [
+        "prompt validation",
+        "rules",
+        "error handling",
+        "rubric",
+        "tests"
+      ],
+      "capabilities": [
+        "Prompt/result validation and rule-based checks"
+      ],
+      "dependencies": [
+        "Python standard library only."
+      ],
+      "reuse_notes": "Deterministic classifier, rubric, error catalog, validator and weighted scoring are adapted in prompt-linter-core and callable through prompt-linter-agent. No external model or database API is used."
+    },
+    {
+      "id": "python-runtime-adapter",
+      "name": "Local Python Runtime Adapter",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/python_runtime_adapter/",
+      "language": [
+        "JavaScript",
+        "Python"
+      ],
+      "source_paths": [
+        "library/core_systems/python_runtime_adapter/index.js",
+        "library/prompt_engineering/prompt_linter/bridge.py"
+      ],
+      "source_repository": [
+        "thandanh83-sys/CoreAI"
+      ],
+      "status": "LOCAL_ONLY_REVIEWED_BRIDGE",
+      "capabilities": [
+        "Run local Python component bridges",
+        "JSON stdin/stdout transport",
+        "Bounded execution time and payload/output",
+        "No shell invocation"
+      ],
+      "keywords": [
+        "python runtime",
+        "local python bridge",
+        "runtime adapter",
+        "cross-language component"
+      ],
+      "dependencies": [
+        "Node.js standard library",
+        "Python 3.10+"
+      ],
+      "reuse_notes": "Generic adapter for reviewed Python components. It never downloads code, installs packages or invokes model providers; each bridge must expose a narrow allowlist."
+    },
+    {
+      "id": "reasoning-and-domain-engines",
+      "name": "Reasoning and Domain Engines",
+      "primary_category": "reasoning_and_decision",
+      "library_path": "library/reasoning_and_decision/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/contemplative-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/literary-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "PARTIALLY_ADAPTED_HEURISTIC",
+      "keywords": [
+        "reasoning",
+        "analysis pipeline",
+        "literary analysis",
+        "domain engine",
+        "math utilities"
+      ],
+      "capabilities": [
+        "Domain-specific analysis and computational utilities"
+      ],
+      "dependencies": [
+        "Source domain data and application-specific contracts"
+      ],
+      "reuse_notes": "Đã tách VietnamesePoetrySurfaceAnalyzer và ContemplativeQuestionEngine. Đây là heuristic/template, không phải reasoning model, không phân tích ngữ nghĩa tổng quát."
+    },
+    {
+      "id": "request-response-bus",
+      "name": "Transport-Injected Request Response Bus",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/request_response_bus/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/network/bus.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "publish-runtime-messages",
+        "subscribe-runtime-messages",
+        "send-request-response",
+        "broadcast-channel-transport"
+      ],
+      "keywords": [
+        "request response",
+        "message bus",
+        "BroadcastChannel",
+        "correlation ID"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Complements in-process EventBus with injected transport and correlation-based request/response."
+    },
+    {
+      "id": "response-generation",
+      "name": "Output and Response Generator",
+      "primary_category": "output_processing",
+      "library_path": "library/output_processing/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/output-ai.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "INTEGRATED_OUTPUT_NORMALIZATION",
+      "keywords": [
+        "output",
+        "response generation",
+        "formatting",
+        "answer",
+        "rendering"
+      ],
+      "capabilities": [
+        "Application response generation and formatting"
+      ],
+      "dependencies": [
+        "Source application data and rendering contracts; imports require audit"
+      ],
+      "reuse_notes": "Đã tách ResponseNormalizer cho answer/detail/source/meta. UI renderer/DOM và innerHTML behavior được giữ source-only."
+    },
+    {
+      "id": "response-normalizer",
+      "name": "Provider-Neutral Response Normalizer",
+      "primary_category": "output_processing",
+      "library_path": "library/output_processing/response_normalizer/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/master.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/output-ai.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "normalize-agent-response",
+        "normalize-legacy-commentary",
+        "validate-response-envelope"
+      ],
+      "keywords": [
+        "response normalization",
+        "agent output",
+        "result contract"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Normalizes result envelope only; DOM renderer deliberately excluded."
+    },
+    {
+      "id": "runtime-data-support",
+      "name": "Runtime and Data Support",
+      "primary_category": "data_and_model_adapters",
+      "library_path": "library/data_and_model_adapters/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/config.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/utils.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "OVERLAP_REVIEWED",
+      "keywords": [
+        "runtime",
+        "configuration",
+        "utilities",
+        "data access",
+        "adapter"
+      ],
+      "capabilities": [
+        "Application configuration",
+        "Shared utilities",
+        "Data retrieval support"
+      ],
+      "dependencies": [
+        "Application data assets and globals"
+      ],
+      "reuse_notes": "DataHub/config/utils phụ thuộc APP_DATA/STATE; phần JSON store/cache đã có CachedJsonDataHub và JsonContentRegistry. Chỉ các chức năng NLP/retrieval độc lập được tách."
+    },
+    {
+      "id": "sequence-scheduler",
+      "name": "Sequence Scheduler",
+      "primary_category": "tools_and_automation",
+      "library_path": "library/tools_and_automation/sequence_scheduler/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/game-content-validation/core/WaveManager.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "keywords": [
+        "sequence scheduler",
+        "wave manager",
+        "async workflow",
+        "cancellation token",
+        "run token"
+      ],
+      "capabilities": [
+        "Run ordered asynchronous steps",
+        "Delay between steps",
+        "Cancel active sequence",
+        "Guard stale runs"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+      "reuse_notes": "Generalizes WaveManager's run-token and cancellation checks. It does not know about waves, lanes or game entities."
+    },
+    {
+      "id": "specialized-agents",
+      "name": "Specialized Agent Set",
+      "primary_category": "specialized_ai",
+      "library_path": "library/specialized_ai/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/analysis.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/character.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/comparison.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/fortune.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/goi-mo.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/history.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/khuc-tan-thuong.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/literature.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/poetics.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/translation.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "REVIEWED_NOT_IMPORTED_AS_AUTONOMOUS_SET",
+      "keywords": [
+        "specialist agent",
+        "analysis",
+        "character",
+        "comparison",
+        "history",
+        "knowledge",
+        "literature",
+        "poetics",
+        "translation",
+        "domain agent"
+      ],
+      "capabilities": [
+        "Domain-specific task handling across specialist roles"
+      ],
+      "dependencies": [
+        "Agent registry and shared application context"
+      ],
+      "reuse_notes": "Đã đọc 11 agent nguồn. Chỉ tạo LocalKnowledgeAgent dạng deterministic retrieval; các agent template, random hoặc mock không được quảng bá thành AI suy luận."
+    },
+    {
+      "id": "state-assessment-engine",
+      "name": "Metric State Assessment Engine",
+      "primary_category": "reasoning_and_decision",
+      "library_path": "library/reasoning_and_decision/state_assessment_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/pet/pet_state.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Weighted metric aggregation",
+        "Normalize bounded metric ranges",
+        "Classify state using configurable threshold bands"
+      ],
+      "keywords": [
+        "state assessment",
+        "mood assessment",
+        "metric classification",
+        "weighted state score",
+        "affective state",
+        "threshold bands"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Generalizes the deterministic mood calculation in PetState.get_mood(). It is exposed by NeedsDrivenUtilityAgent and optionally included in LocalAgentRuntime snapshots when stateAssessment config is supplied; no model/provider is used."
+    },
+    {
+      "id": "text-preprocessor",
+      "name": "Configurable Text Preprocessor",
+      "primary_category": "input_processing",
+      "library_path": "library/input_processing/text_preprocessor/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp-tools.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "normalize-text",
+        "expand-abbreviations",
+        "filter-stopwords",
+        "correct-known-vocabulary"
+      ],
+      "keywords": [
+        "Vietnamese NLP",
+        "normalization",
+        "abbreviations",
+        "stopwords"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Vietnamese-aware preprocessing, configurable abbreviations/stopwords and optional vocabulary correction; deterministic."
+    },
+    {
+      "id": "unclassified-game-behaviors",
+      "name": "Unclassified Gameplay Behaviors",
+      "primary_category": "unclassified",
+      "library_path": "library/unclassified/",
+      "language": [
+        "GDScript"
+      ],
+      "source_paths": [
+        "sources/game-content-validation/behaviors/PlantBehavior.gd",
+        "sources/game-content-validation/behaviors/ZombieBehavior.gd",
+        "sources/simulation-agent-behavior/behaviors/enemy_behavior.gd",
+        "sources/simulation-agent-behavior/behaviors/village_npc.gd",
+        "sources/simulation-agent-behavior/behaviors/portal_behavior.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Plants-vs.-Zombies",
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "UNCLASSIFIED",
+      "keywords": [
+        "game behavior",
+        "NPC",
+        "enemy",
+        "plant behavior",
+        "zombie behavior",
+        "state machine"
+      ],
+      "capabilities": [
+        "Gameplay behavior scripts; general AI capability not yet established"
+      ],
+      "dependencies": [
+        "Godot project nodes, signals, resources and game-specific state"
+      ],
+      "reuse_notes": "Enemy/player combat and other Godot gameplay scripts remain source-only and are not treated as general AI. NPC first/repeat dialogue and portal flag/knowledge gating patterns were separately adapted into dialogue-rule-engine.",
+      "related_modules": [
+        "dialogue-rule-engine"
+      ]
+    },
+    {
+      "id": "utility-engine",
+      "name": "Utility Decision Engine",
+      "primary_category": "reasoning_and_decision",
+      "library_path": "library/reasoning_and_decision/utility_engine/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/pet/pet_behavior_agent.gd",
+        "sources/simulation-agent-behavior/pet/pet_needs_system.gd",
+        "sources/simulation-agent-behavior/pet/pet_time_system.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Weighted utility scoring",
+        "Stable goal/action ranking",
+        "Bounded metric decay and action effects",
+        "Capped offline elapsed time"
+      ],
+      "keywords": [
+        "utility AI",
+        "goal scoring",
+        "utility ranking",
+        "needs prioritization",
+        "offline progression"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Extracted from the local pet Utility AI. Provides deterministic primitives only; callers supply state, goals, weights and time."
+    },
+    {
+      "id": "versioned-state-store",
+      "name": "Versioned State Store",
+      "primary_category": "memory_systems",
+      "library_path": "library/memory_systems/versioned_state_store/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/simulation-agent-behavior/core/save_system.gd",
+        "sources/simulation-agent-behavior/pet/pet_agent_coordinator.gd"
+      ],
+      "source_repository": [
+        "thandanh83-sys/Dungeon"
+      ],
+      "status": "ADAPTED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Versioned JSON persistence",
+        "Schema validation and migration",
+        "Temporary-file writes",
+        "Backup recovery"
+      ],
+      "keywords": [
+        "state persistence",
+        "save system",
+        "backup recovery",
+        "schema migration",
+        "local memory"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+      "reuse_notes": "Reworks the source save/recovery strategy as an explicit local store. It is not encrypted and should not store credentials."
+    },
+    {
+      "id": "vietnamese-poetry-surface-analyzer",
+      "name": "Vietnamese Poetry Surface Analyzer",
+      "primary_category": "specialized_ai",
+      "library_path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/literary-engine.js",
+        "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/analysis.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "select-central-line",
+        "count-orthographic-tone-marks",
+        "extract-line-context",
+        "compare-written-line-endings"
+      ],
+      "keywords": [
+        "Vietnamese poetry",
+        "Bằng Trắc",
+        "prosody heuristic"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "reuse_notes": "Surface heuristics only; no semantic analysis, true rhyme or general literary reasoning."
+    },
+    {
+      "id": "diagnostic-runner",
+      "name": "Composable Diagnostic Runner",
+      "primary_category": "core_systems",
+      "library_path": "library/core_systems/diagnostic_runner/",
+      "language": [
+        "JavaScript"
+      ],
+      "source_paths": [
+        "sources/vietnamese-knowledge-and-retrieval/js/audit.js"
+      ],
+      "source_repository": [
+        "thandanh83-sys/van_hien"
+      ],
+      "status": "INTEGRATED_PROVIDER_INDEPENDENT",
+      "capabilities": [
+        "Register caller-injected health checks",
+        "Run sequential diagnostic suites",
+        "Return structured pass/fail/skip reports",
+        "Support cancellation and critical-check short-circuiting"
+      ],
+      "keywords": [
+        "diagnostic runner",
+        "health checks",
+        "system audit",
+        "structured diagnostics",
+        "runtime health"
+      ],
+      "dependencies": [
+        "Node.js standard library"
+      ],
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "reuse_notes": "Adapts independent-check and failure-isolation patterns from source audit.js. Runs caller-injected checks sequentially; cancellation skips not-yet-started checks, while active checks must observe the passed signal. No app globals, network, filesystem, DOM, or autonomous behavior."
+    }
+  ],
+  "global_notes": [
+    "Paths are source-preserving references, not copied or adapted package implementations.",
+    "Source repository names are provenance metadata only; they do not determine library taxonomy.",
+    "state-assessment-engine is a deterministic derived-state classifier; it does not perform model inference."
+  ]
+}

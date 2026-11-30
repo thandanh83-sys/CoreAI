@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "agent-contract-builder",
+  "type": "module",
+  "name": "Agent Contract Builder",
+  "version": "1.0.0",
+  "category": "prompt_engineering",
+  "description": "Builds provider-neutral agent message contracts that isolate untrusted input and validates structured JSON outputs against a declared schema.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "AgentContractBuilder",
+  "capabilities": [
+    "untrusted-input-wrapping",
+    "agent-task-contracts",
+    "structured-output-validation"
+  ],
+  "keywords": [
+    "agent prompt",
+    "prompt injection boundary",
+    "output schema",
+    "JSON contract",
+    "untrusted context"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "source_repository": "https://github.com/thandanh83-sys/Dungeon",
+  "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729"
+}

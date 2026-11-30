@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "title": "HTML Metadata Reference and Adoption Policy",
+  "submitted_example_count": 210,
+  "purpose": "Review of the 210 proposed meta examples. This is a curated adoption registry, not a recommendation to paste all submitted tags into every page.",
+  "rules": [
+    {
+      "id": "document-basics",
+      "status": "recommended",
+      "items": [
+        "charset",
+        "viewport",
+        "description",
+        "author",
+        "robots",
+        "theme-color",
+        "color-scheme",
+        "referrer"
+      ],
+      "note": "Use only when applicable; charset and viewport belong near the start of head."
+    },
+    {
+      "id": "social-preview",
+      "status": "conditional",
+      "items": [
+        "og:title",
+        "og:type",
+        "og:url",
+        "og:image",
+        "og:description",
+        "og:site_name",
+        "og:locale",
+        "twitter:card",
+        "twitter:title",
+        "twitter:description",
+        "twitter:image"
+      ],
+      "note": "Use real canonical URLs and actual image assets; do not retain example.com placeholders."
+    },
+    {
+      "id": "mobile-app-links",
+      "status": "conditional",
+      "items": [
+        "apple-itunes-app",
+        "al:ios:*",
+        "al:android:*",
+        "al:web:*",
+        "twitter:app:*"
+      ],
+      "note": "Only publish verified app identifiers, deep links and store URLs."
+    },
+    {
+      "id": "publication-metadata",
+      "status": "conditional",
+      "items": [
+        "citation_*",
+        "DC.*",
+        "article:*",
+        "book:*",
+        "profile:*"
+      ],
+      "note": "Use for scholarly or editorial content only when values are real and supported."
+    },
+    {
+      "id": "legacy-or-low-value",
+      "status": "avoid",
+      "items": [
+        "keywords",
+        "revisit-after",
+        "coverage",
+        "target",
+        "audience",
+        "directory",
+        "resource-type",
+        "doc-type",
+        "doc-class",
+        "doc-rights",
+        "HandheldFriendly",
+        "MobileOptimized",
+        "apple-touch-fullscreen",
+        "imagetoolbar",
+        "slurp",
+        "duckduckbot",
+        "baiduspider",
+        "yandex"
+      ],
+      "note": "Non-standard, obsolete, crawler-specific or low-value hints; do not treat as a reliable SEO or browser control."
+    },
+    {
+      "id": "must-be-http-headers",
+      "status": "invalid-as-meta-http-equiv",
+      "items": [
+        "X-Content-Type-Options",
+        "X-Frame-Options",
+        "X-XSS-Protection",
+        "Referrer-Policy",
+        "Permissions-Policy",
+        "Content-Security-Policy",
+        "Cache-Control",
+        "Pragma",
+        "Expires",
+        "Set-Cookie",
+        "Origin-Trial"
+      ],
+      "note": "Configure supported policies through HTTP response headers or the relevant server/browser mechanism, not arbitrary meta http-equiv values. X-XSS-Protection is obsolete and should not be enabled as a security control."
+    },
+    {
+      "id": "placeholders-and-fabricated-identifiers",
+      "status": "reject-until-verified",
+      "items": [
+        "verify-code-here",
+        "bing-verify-code",
+        "yandex-verify-code",
+        "baidu-verify-code",
+        "pinterest-verify-code",
+        "fb-verify-code",
+        "norton-code",
+        "token-placeholder",
+        "example.com",
+        "123456789",
+        "com.example.aihub",
+        "10.0000/aihub.2026.01",
+        "978-3-16-148410-0"
+      ],
+      "note": "Examples are placeholders or illustrative values; never ship as real ownership, app, DOI, ISBN or URL data."
+    },
+    {
+      "id": "duplicate-or-conflicting",
+      "status": "deduplicate",
+      "items": [
+        "multiple theme-color values without media conditions",
+        "multiple coverage/audience declarations",
+        "duplicate viewport/content-type declarations",
+        "conflicting cache directives"
+      ],
+      "note": "Merge only when semantics are compatible; keep media-specific theme-color variants distinct."
+    }
+  ],
+  "implementation": {
+    "location": "HTML document head template owned by the web client, not the provider-neutral CoreAI runtime",
+    "securityHeaders": "Server or edge configuration",
+    "canonicalUrl": "Link rel=canonical, not a generic meta name=url substitute",
+    "structuredData": "JSON-LD where schema.org structured data is required",
+    "verification": "Only real tokens issued by the corresponding platform",
+    "privacy": "Do not place personal data, push tokens, session IDs or secrets in page metadata"
+  }
+}

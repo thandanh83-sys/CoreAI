@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thandanh83-sys.github.io/CoreAI/schemas/future-agent-roles.schema.json",
+  "title": "CoreAI Future Agent Role Proposal Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "title",
+    "status",
+    "source",
+    "purpose",
+    "parent_catalog",
+    "parent_role_count",
+    "role_count",
+    "group_count",
+    "status_semantics",
+    "groups",
+    "roles"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "catalog_id": {
+      "const": "coreai-future-agent-roles-200"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "const": "ROADMAP_ONLY_NOT_RUNTIME_REGISTRY"
+    },
+    "source": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "parent_catalog": {
+      "const": "CATALOG/platform-agent-groups.json"
+    },
+    "parent_role_count": {
+      "const": 21
+    },
+    "role_count": {
+      "const": 200
+    },
+    "group_count": {
+      "const": 5
+    },
+    "status_semantics": {
+      "type": "object",
+      "required": [
+        "PROPOSED_ROLE_NOT_IMPLEMENTED"
+      ],
+      "properties": {
+        "PROPOSED_ROLE_NOT_IMPLEMENTED": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "range",
+          "count",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "range": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "count": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 200,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "id",
+          "name",
+          "description_vi",
+          "domain",
+          "parent_group_ids",
+          "parent_role_ids",
+          "implementation_status"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description_vi": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "parent_group_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "parent_role_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "implementation_status": {
+            "const": "PROPOSED_ROLE_NOT_IMPLEMENTED"
+          }
+        }
+      }
+    }
+  }
+}

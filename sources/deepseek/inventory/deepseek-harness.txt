@@ -1,0 +1,8 @@
+# deepseek-ai/deepseek-harness — inventory index
+# The complete 24,539-file path list is split into five readable parts:
+deepseek-harness-001.txt
+deepseek-harness-002.txt
+deepseek-harness-003.txt
+deepseek-harness-004.txt
+deepseek-harness-005.txt
+# Pinned commit: 841f76d3c51966375ebed9b25512ebce4ac02079

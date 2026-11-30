@@ -1,0 +1,28 @@
+/* Tooltip reveal adapted from van_hien/css/components.css .symbol-mark::after.
+   Usage: <span data-effect-tooltip="Meaning">...</span> */
+[data-effect-tooltip] { position: relative; }
+[data-effect-tooltip]::after {
+  content: attr(data-effect-tooltip);
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  max-width: min(260px, 80vw);
+  padding: 6px 10px;
+  border: 1px solid var(--blue-line, rgba(63,139,219,.22));
+  border-radius: 8px;
+  color: var(--text, #183250);
+  background: var(--surface-solid, #fbfdff);
+  box-shadow: var(--shadow, 0 8px 24px rgba(0,0,0,.1));
+  font: 14px/1.4 "Times New Roman", Times, serif;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+[data-effect-tooltip]:hover::after,
+[data-effect-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

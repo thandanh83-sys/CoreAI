@@ -1,0 +1,66 @@
+{
+  "name": "OpenMind Shared SVG Library",
+  "version": 2,
+  "root": "assets/svg-library/",
+  "organization": "flat",
+  "sources": [
+    {
+      "repository": "https://github.com/thandanh83-sys/van_hien",
+      "commit": "20773fd140206d99466d43082165cb46a99cd0f6"
+    },
+    {
+      "repository": "https://github.com/thandanh83-sys/Prompt",
+      "commit": "b7d73c10b95bd5359ace43fb0f4505da8e114cc5"
+    },
+    {
+      "repository": "https://github.com/thandanh83-sys/OpenMind",
+      "commit": "0199988e6520b4371836c6b43f9dff3d4c3f5c0c"
+    }
+  ],
+  "shared_sprite": "ai-interface-network-symbols.svg",
+  "assets": [
+    {
+      "path": "ai-interface-network-symbols.svg",
+      "kind": "reusable-symbols-and-ai-network-illustration",
+      "origin": "Original OpenMind reusable SVG symbols."
+    },
+    {
+      "path": "brand-mark-light.svg",
+      "kind": "brand-mark-light",
+      "origin": "assets/illustrations/openmind-logo-light.svg",
+      "source_repository": "https://github.com/thandanh83-sys/OpenMind",
+      "source_commit": "0199988e6520b4371836c6b43f9dff3d4c3f5c0c"
+    },
+    {
+      "path": "brand-mark-dark.svg",
+      "kind": "brand-mark-dark",
+      "origin": "assets/illustrations/openmind-logo-dark.svg",
+      "source_repository": "https://github.com/thandanh83-sys/OpenMind",
+      "source_commit": "0199988e6520b4371836c6b43f9dff3d4c3f5c0c"
+    },
+    {
+      "path": "navigation-rating-library-profile-theme-icons.svg",
+      "kind": "navigation-and-interface-icons",
+      "origin": "Prompt index.html menu, home, rating, library, profile and theme symbols",
+      "source_repository": "https://github.com/thandanh83-sys/Prompt",
+      "source_commit": "b7d73c10b95bd5359ace43fb0f4505da8e114cc5",
+      "license_status": "Retain provenance; verify upstream license before redistribution."
+    },
+    {
+      "path": "heritage-home-book-analysis-settings-icons.svg",
+      "kind": "heritage-and-navigation-icons",
+      "origin": "Văn Hiến index.html navigation symbols",
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "license_status": "Retain provenance; verify upstream license before redistribution."
+    },
+    {
+      "path": "jade-leaf-emblem.svg",
+      "kind": "jade-leaf-emblem",
+      "origin": "assets/favicon.svg",
+      "source_repository": "https://github.com/thandanh83-sys/van_hien",
+      "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+      "license_status": "Retain provenance; verify upstream license before redistribution."
+    }
+  ]
+}

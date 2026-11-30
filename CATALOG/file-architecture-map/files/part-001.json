@@ -1,0 +1,4734 @@
+[
+  {
+    "file_id": "om-file:.github/workflows/openmind-checks.yml",
+    "path": ".github/workflows/openmind-checks.yml",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "quality-and-governance",
+    "role": "continuous-integration-workflow",
+    "lifecycle_state": "CI_VALIDATION",
+    "input_contract": [
+      "Fixtures, expected assertions and controlled failure cases."
+    ],
+    "output_contract": [
+      "Pass/fail observations and regression evidence."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:.gitignore",
+    "path": ".gitignore",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "repository",
+    "role": "repository-root-metadata",
+    "lifecycle_state": "REPOSITORY_METADATA",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:.gitmodules",
+    "path": ".gitmodules",
+    "entity_class": "SourceReference",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "research-and-provenance",
+    "role": "archived-source-or-submodule-reference",
+    "lifecycle_state": "REFERENCE_ONLY",
+    "input_contract": [
+      "Archived source bytes, Git submodule pointer or provenance metadata."
+    ],
+    "output_contract": [
+      "Research/provenance reference only; no runtime import."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:.nojekyll",
+    "path": ".nojekyll",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "repository",
+    "role": "repository-root-metadata",
+    "lifecycle_state": "REPOSITORY_METADATA",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:agents/bots/registry.json",
+    "path": "agents/bots/registry.json",
+    "entity_class": "Bot",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "bot-orchestration",
+    "role": "task-bot-blueprint-registry",
+    "lifecycle_state": "BLUEPRINT_ONLY",
+    "input_contract": [
+      "Bot task brief and native blueprint IDs."
+    ],
+    "output_contract": [
+      "Declarative role/component composition; not a running bot."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-contract-builder",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "knowledge-graph",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "entity-extractor",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "source-span-aligner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "evidence-tone-validator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "unified-memory",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "diagnostic-runner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "agent",
+          "target_id": "local-knowledge-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "agent",
+          "target_id": "prompt-linter-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "text-preprocessor",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "intent-classifier",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "knowledge-graph",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "vietnamese-poetry-surface-analyzer",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-contract-builder",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "source-span-aligner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "evidence-tone-validator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "prompt-linter-core",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "agent",
+          "target_id": "local-knowledge-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "agent",
+          "target_id": "prompt-linter-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-contract-builder",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "document-chunker",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "dataset-integrity-validator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "diagnostic-runner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "workflow-graph-engine",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "host-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "scope-router",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "safety-invariant-checker",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "audit-logger",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "document-chunker",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "entity-extractor",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "source-span-aligner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "extraction-pass-merger",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "dataset-integrity-validator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "knowledge-graph",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "unified-memory",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "agent",
+          "target_id": "local-knowledge-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-contract-builder",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "prompt-linter-core",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "prompt-linter-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "dialogue-rule-engine",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "contemplative-question-engine",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "evidence-tone-validator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "source-span-aligner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "agent",
+          "target_id": "prompt-linter-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "agent",
+          "target_id": "local-knowledge-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "text-preprocessor",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "intent-classifier",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "conversation-context-memory",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-contract-builder",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "contemplative-question-engine",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "document-chunker",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "entity-extractor",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "source-span-aligner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "extraction-pass-merger",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "dataset-integrity-validator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "knowledge-graph",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "work-item-dispatch-planner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "workflow-graph-engine",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "host-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "bounded-task-memory",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "sequence-scheduler",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "event-bus",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "request-response-bus",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "versioned-state-store",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "diagnostic-runner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "audit-logger",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "utility-engine",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "state-assessment-engine",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "objective-evaluator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "q-learning-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "workflow-graph-engine",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "safety-invariant-checker",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "dataset-integrity-validator",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "component",
+          "target_id": "diagnostic-runner",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        },
+        {
+          "target_type": "agent",
+          "target_id": "needs-driven-utility-agent",
+          "relation": "BOT_NATIVE_BLUEPRINT"
+        }
+      ],
+      "rule": "Blueprint only; runtime handlers, scopes, budgets and cancellation contracts are required."
+    },
+    "evidence_level": "REGISTRY_CONTENT",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:agents/README.md",
+    "path": "agents/README.md",
+    "entity_class": "Agent",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "agent-systems",
+    "role": "agent-artifact",
+    "lifecycle_state": "REGISTRY_OR_DOCUMENTATION",
+    "input_contract": [
+      "Agent manifest and bounded task envelope."
+    ],
+    "output_contract": [
+      "Registered agent definition or artifact; not proof of autonomous deployment."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-accordion-expand.css",
+    "path": "assets/effects/effect-accordion-expand.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-ambient-gradient-backdrop.css",
+    "path": "assets/effects/effect-ambient-gradient-backdrop.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-ambient-silk-ribbons.css",
+    "path": "assets/effects/effect-ambient-silk-ribbons.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-chevron-rotate.css",
+    "path": "assets/effects/effect-chevron-rotate.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-floating-dewdrops.css",
+    "path": "assets/effects/effect-floating-dewdrops.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-floating-dewdrops.js",
+    "path": "assets/effects/effect-floating-dewdrops.js",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-function-card-lift.css",
+    "path": "assets/effects/effect-function-card-lift.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-glass-header.css",
+    "path": "assets/effects/effect-glass-header.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-highlight-pulse.css",
+    "path": "assets/effects/effect-highlight-pulse.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-menu-fade-scale.css",
+    "path": "assets/effects/effect-menu-fade-scale.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-modal-fade-blur.css",
+    "path": "assets/effects/effect-modal-fade-blur.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-primary-button-glow.css",
+    "path": "assets/effects/effect-primary-button-glow.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-reduced-motion.css",
+    "path": "assets/effects/effect-reduced-motion.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-scroll-reveal.css",
+    "path": "assets/effects/effect-scroll-reveal.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-scroll-reveal.js",
+    "path": "assets/effects/effect-scroll-reveal.js",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-silk-view-transition.css",
+    "path": "assets/effects/effect-silk-view-transition.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-skeleton-shimmer.css",
+    "path": "assets/effects/effect-skeleton-shimmer.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-spinner-rotate.css",
+    "path": "assets/effects/effect-spinner-rotate.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-toast-slide.css",
+    "path": "assets/effects/effect-toast-slide.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-tooltip-reveal.css",
+    "path": "assets/effects/effect-tooltip-reveal.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-view-transition.js",
+    "path": "assets/effects/effect-view-transition.js",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-water-ripple.css",
+    "path": "assets/effects/effect-water-ripple.css",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/effect-water-ripple.js",
+    "path": "assets/effects/effect-water-ripple.js",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/README.md",
+    "path": "assets/effects/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/effects/registry.json",
+    "path": "assets/effects/registry.json",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/svg-library/ai-interface-network-symbols.svg",
+    "path": "assets/svg-library/ai-interface-network-symbols.svg",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/svg-library/brand-mark-dark.svg",
+    "path": "assets/svg-library/brand-mark-dark.svg",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/svg-library/brand-mark-light.svg",
+    "path": "assets/svg-library/brand-mark-light.svg",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/svg-library/heritage-home-book-analysis-settings-icons.svg",
+    "path": "assets/svg-library/heritage-home-book-analysis-settings-icons.svg",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/svg-library/navigation-rating-library-profile-theme-icons.svg",
+    "path": "assets/svg-library/navigation-rating-library-profile-theme-icons.svg",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/svg-library/README.md",
+    "path": "assets/svg-library/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:assets/svg-library/registry.json",
+    "path": "assets/svg-library/registry.json",
+    "entity_class": "Asset",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "assets",
+    "role": "static-visual-or-media-asset",
+    "lifecycle_state": "RESOURCE_ONLY",
+    "input_contract": [
+      "Asset path and rendering/processing request."
+    ],
+    "output_contract": [
+      "Static visual/media resource."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/agents.json",
+    "path": "CATALOG/agents.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/ai-metadata-fields.json",
+    "path": "CATALOG/ai-metadata-fields.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/categories.json",
+    "path": "CATALOG/categories.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/dependencies.json",
+    "path": "CATALOG/dependencies.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/discovered-agents.json",
+    "path": "CATALOG/discovered-agents.json",
+    "entity_class": "Agent",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "agent-systems",
+    "role": "registered-agent-manifest-index",
+    "lifecycle_state": "REGISTRY",
+    "input_contract": [
+      "Agent manifest and bounded task envelope."
+    ],
+    "output_contract": [
+      "Registered agent definition or artifact; not proof of autonomous deployment."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "REGISTRY_CONTENT",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/discovered-components.json",
+    "path": "CATALOG/discovered-components.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-registry",
+    "role": "component-manifest-index",
+    "lifecycle_state": "GENERATED_REGISTRY",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "REGISTRY_CONTENT",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/duplicates.json",
+    "path": "CATALOG/duplicates.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/expanded-capabilities.json",
+    "path": "CATALOG/expanded-capabilities.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map.json",
+    "path": "CATALOG/file-architecture-map.json",
+    "entity_class": "ArchitectureMetadata",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture",
+    "role": "per-file-architecture-map",
+    "lifecycle_state": "GENERATED_METADATA",
+    "input_contract": [
+      "Git tree and OpenMind registries."
+    ],
+    "output_contract": [
+      "Per-file architecture metadata."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "GIT_TREE_AND_REGISTRIES",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-001.json",
+    "path": "CATALOG/file-architecture-map/files/part-001.json",
+    "entity_class": "ArchitectureMetadata",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture",
+    "role": "per-file-architecture-map-shard",
+    "lifecycle_state": "GENERATED_METADATA",
+    "input_contract": [
+      "Git tree and OpenMind registries."
+    ],
+    "output_contract": [
+      "Per-file architecture metadata."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "GIT_TREE_AND_REGISTRIES",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-002.json",
+    "path": "CATALOG/file-architecture-map/files/part-002.json",
+    "entity_class": "ArchitectureMetadata",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture",
+    "role": "per-file-architecture-map-shard",
+    "lifecycle_state": "GENERATED_METADATA",
+    "input_contract": [
+      "Git tree and OpenMind registries."
+    ],
+    "output_contract": [
+      "Per-file architecture metadata."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "GIT_TREE_AND_REGISTRIES",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-003.json",
+    "path": "CATALOG/file-architecture-map/files/part-003.json",
+    "entity_class": "ArchitectureMetadata",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture",
+    "role": "per-file-architecture-map-shard",
+    "lifecycle_state": "GENERATED_METADATA",
+    "input_contract": [
+      "Git tree and OpenMind registries."
+    ],
+    "output_contract": [
+      "Per-file architecture metadata."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "GIT_TREE_AND_REGISTRIES",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-004.json",
+    "path": "CATALOG/file-architecture-map/files/part-004.json",
+    "entity_class": "ArchitectureMetadata",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture",
+    "role": "per-file-architecture-map-shard",
+    "lifecycle_state": "GENERATED_METADATA",
+    "input_contract": [
+      "Git tree and OpenMind registries."
+    ],
+    "output_contract": [
+      "Per-file architecture metadata."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "GIT_TREE_AND_REGISTRIES",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-005.json",
+    "path": "CATALOG/file-architecture-map/files/part-005.json",
+    "entity_class": "ArchitectureMetadata",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture",
+    "role": "per-file-architecture-map-shard",
+    "lifecycle_state": "GENERATED_METADATA",
+    "input_contract": [
+      "Git tree and OpenMind registries."
+    ],
+    "output_contract": [
+      "Per-file architecture metadata."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "GIT_TREE_AND_REGISTRIES",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/future-agent-roles.json",
+    "path": "CATALOG/future-agent-roles.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/gdscript-support-modules.json",
+    "path": "CATALOG/gdscript-support-modules.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/html-meta-reference.json",
+    "path": "CATALOG/html-meta-reference.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/index.json",
+    "path": "CATALOG/index.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/integrated-ecosystem-registry.json",
+    "path": "CATALOG/integrated-ecosystem-registry.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/modules.json",
+    "path": "CATALOG/modules.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/network-profiles.json",
+    "path": "CATALOG/network-profiles.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/platform-agent-groups.json",
+    "path": "CATALOG/platform-agent-groups.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/platform-registry.json",
+    "path": "CATALOG/platform-registry.json",
+    "entity_class": "Platform",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "platforms",
+    "role": "platform-reference-taxonomy",
+    "lifecycle_state": "REFERENCE_ONLY_NOT_INTEGRATED",
+    "input_contract": [
+      "Platform registry metadata and capability-overlap references."
+    ],
+    "output_contract": [
+      "Reference taxonomy; no platform adapter or live integration."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "workflow-graph-engine",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-agent-runtime",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-contract-builder",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "sequence-scheduler",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "work-item-dispatch-planner",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "diagnostic-runner",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "platform-request-validator",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "python-runtime-adapter",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "knowledge-graph",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "document-chunker",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "cached-json-data-hub",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "source-span-aligner",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "prompt-linter-core",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "evidence-tone-validator",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "request-response-bus",
+          "relation": "CAPABILITY_OVERLAP_ONLY"
+        }
+      ],
+      "rule": "Reference-only; a native platform adapter and authenticated host boundary are required."
+    },
+    "evidence_level": "REGISTRY_CONTENT",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/proxy-types.json",
+    "path": "CATALOG/proxy-types.json",
+    "entity_class": "Proxy",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "proxy-and-network",
+    "role": "proxy-reference-taxonomy",
+    "lifecycle_state": "REFERENCE_ONLY_NOT_RUNTIME",
+    "input_contract": [
+      "Proxy metadata, risk, integration state and component references."
+    ],
+    "output_contract": [
+      "Reference/policy classification; no live gateway or network transport."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-agent-runtime",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "work-item-dispatch-planner",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "workflow-graph-engine",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "versioned-state-store",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "python-runtime-adapter",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "platform-request-validator",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "event-bus",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "request-response-bus",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "conversation-context-memory",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "bounded-task-memory",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "document-chunker",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "source-span-aligner",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "knowledge-graph",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "network-policy-agent",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-contract-builder",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "few-shot-alignment-validator",
+          "relation": "SUPPORT_CAPABILITY_ONLY"
+        }
+      ],
+      "rule": "Reference-only; authorized gateway, default-deny, TLS, scope, quota and circuit breaker are required."
+    },
+    "evidence_level": "REGISTRY_CONTENT",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/repositories.json",
+    "path": "CATALOG/repositories.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/repository-file-inventory.json",
+    "path": "CATALOG/repository-file-inventory.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:CATALOG/resource-taxonomy.json",
+    "path": "CATALOG/resource-taxonomy.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "catalog-or-registry",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Manifests and other registry declarations."
+    ],
+    "output_contract": [
+      "Generated/reference metadata catalog."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/platform/agent-runtime.example.ini",
+    "path": "configs/platform/agent-runtime.example.ini",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "configuration",
+    "role": "application-or-platform-config",
+    "lifecycle_state": "CONFIG_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/platform/ai-platform.example.ini",
+    "path": "configs/platform/ai-platform.example.ini",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "configuration",
+    "role": "application-or-platform-config",
+    "lifecycle_state": "CONFIG_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/platform/observability.example.ini",
+    "path": "configs/platform/observability.example.ini",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "configuration",
+    "role": "application-or-platform-config",
+    "lifecycle_state": "CONFIG_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/platform/providers.example.ini",
+    "path": "configs/platform/providers.example.ini",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "configuration",
+    "role": "application-or-platform-config",
+    "lifecycle_state": "CONFIG_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/platform/README.md",
+    "path": "configs/platform/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/platform/retrieval.example.ini",
+    "path": "configs/platform/retrieval.example.ini",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "configuration",
+    "role": "application-or-platform-config",
+    "lifecycle_state": "CONFIG_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/platform/security.example.ini",
+    "path": "configs/platform/security.example.ini",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "configuration",
+    "role": "application-or-platform-config",
+    "lifecycle_state": "CONFIG_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/platform/storage.example.ini",
+    "path": "configs/platform/storage.example.ini",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "configuration",
+    "role": "application-or-platform-config",
+    "lifecycle_state": "CONFIG_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/platform/tool-policy.example.ini",
+    "path": "configs/platform/tool-policy.example.ini",
+    "entity_class": "Configuration",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "configuration",
+    "role": "application-or-platform-config",
+    "lifecycle_state": "CONFIG_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Host/environment configuration values."
+    ],
+    "output_contract": [
+      "Settings only when explicitly loaded by a runtime."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/proxy/vietnam-protection-suite.conf",
+    "path": "configs/proxy/vietnam-protection-suite.conf",
+    "entity_class": "Proxy",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "proxy-and-network",
+    "role": "proxy-policy-or-profile-config",
+    "lifecycle_state": "CONFIG_NOT_LIVE_PROXY",
+    "input_contract": [
+      "Proxy metadata, risk, integration state and component references."
+    ],
+    "output_contract": [
+      "Reference/policy classification; no live gateway or network transport."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:configs/README.md",
+    "path": "configs/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:css/openmind.css",
+    "path": "css/openmind.css",
+    "entity_class": "UI",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "user-interface",
+    "role": "web-presentation-or-client-script",
+    "lifecycle_state": "PRESENTATION_LAYER",
+    "input_contract": [
+      "UI state and user actions."
+    ],
+    "output_contract": [
+      "Rendered user interface/client behavior; not backend AI."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/ADDING_COMPONENTS.md",
+    "path": "docs/ADDING_COMPONENTS.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/AGENT_BOT_SYSTEM.md",
+    "path": "docs/AGENT_BOT_SYSTEM.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/AI_AGENT_INTEGRATION.md",
+    "path": "docs/AI_AGENT_INTEGRATION.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/AI_DEVELOPMENT_LOG.md",
+    "path": "docs/AI_DEVELOPMENT_LOG.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "path": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/AI_GENERATIVE_RUNTIME.md",
+    "path": "docs/AI_GENERATIVE_RUNTIME.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "ai-runtime",
+    "role": "generative-runtime-and-model-training-guide",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "OpenMind runtime contracts, model architecture and operator configuration."
+    ],
+    "output_contract": [
+      "Technical guidance for index-driven Master/Core composition and OM-0 usage."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "CODE_AND_DOCUMENTATION",
+    "io_evidence": "CODE_AND_TEST",
+    "content_review": "CONTENT_REVIEWED_FOR_THIS_CHANGE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/AI_PARADIGMS_AND_RESEARCH.md",
+    "path": "docs/AI_PARADIGMS_AND_RESEARCH.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/ANDROID_PLATFORM_SOURCE_REVIEW.md",
+    "path": "docs/ANDROID_PLATFORM_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/APPLE_PLATFORM_SOURCE_REVIEW.md",
+    "path": "docs/APPLE_PLATFORM_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/CLASSIFICATION_RULES.md",
+    "path": "docs/CLASSIFICATION_RULES.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/CLAUDE_CODE_SOURCE_REVIEW.md",
+    "path": "docs/CLAUDE_CODE_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/DEEPSEEK_SOURCE_REVIEW.md",
+    "path": "docs/DEEPSEEK_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/DUNGEON_SOURCE_REVIEW.md",
+    "path": "docs/DUNGEON_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/ECOSYSTEM_REGISTRY.md",
+    "path": "docs/ECOSYSTEM_REGISTRY.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/EXPANDED_CAPABILITY_CATALOG.md",
+    "path": "docs/EXPANDED_CAPABILITY_CATALOG.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/EXPERIENCE_ARCHIVE.md",
+    "path": "docs/EXPERIENCE_ARCHIVE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/FUTURE_AGENT_ROLE_EXPANSION.md",
+    "path": "docs/FUTURE_AGENT_ROLE_EXPANSION.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/GDSCRIPT_MODULE_ARCHITECTURE.md",
+    "path": "docs/GDSCRIPT_MODULE_ARCHITECTURE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/GOOGLE_ADK_JS_SOURCE_REVIEW.md",
+    "path": "docs/GOOGLE_ADK_JS_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
+    "path": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/GOVERNANCE.md",
+    "path": "docs/GOVERNANCE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/HTML_METADATA_POLICY.md",
+    "path": "docs/HTML_METADATA_POLICY.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/IMPORT_STATUS.md",
+    "path": "docs/IMPORT_STATUS.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/KNOWLEDGE_RETRIEVAL_SOURCE_REVIEW.md",
+    "path": "docs/KNOWLEDGE_RETRIEVAL_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/LANGEXTRACT_SOURCE_REVIEW.md",
+    "path": "docs/LANGEXTRACT_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/LIBRARY_ARCHITECTURE.md",
+    "path": "docs/LIBRARY_ARCHITECTURE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/MVP_BASELINE.md",
+    "path": "docs/MVP_BASELINE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/NETWORK_PROFILE_AUDIT.md",
+    "path": "docs/NETWORK_PROFILE_AUDIT.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OM1_ARCHITECTURE_REFERENCE.md",
+    "path": "docs/OM1_ARCHITECTURE_REFERENCE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENAI_SOURCE_REVIEW.md",
+    "path": "docs/OPENAI_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_AI_BREADTH_MAP.md",
+    "path": "docs/OPENMIND_AI_BREADTH_MAP.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_FILE_ARCHITECTURE.md",
+    "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_FILE_INVENTORY.md",
+    "path": "docs/OPENMIND_FILE_INVENTORY.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_IMPLEMENTATION_ROADMAP.md",
+    "path": "docs/OPENMIND_IMPLEMENTATION_ROADMAP.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_LEARNING_PATH.md",
+    "path": "docs/OPENMIND_LEARNING_PATH.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_OVERVIEW.md",
+    "path": "docs/OPENMIND_OVERVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_REPOSITORY_AUDIT.md",
+    "path": "docs/OPENMIND_REPOSITORY_AUDIT.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md",
+    "path": "docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md",
+    "path": "docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/PLATFORM_AGENT_ROADMAP.md",
+    "path": "docs/PLATFORM_AGENT_ROADMAP.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/PLATFORM_ECOSYSTEM_MAP.md",
+    "path": "docs/PLATFORM_ECOSYSTEM_MAP.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/PROMPT_QUALITY_SOURCE_REVIEW.md",
+    "path": "docs/PROMPT_QUALITY_SOURCE_REVIEW.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/PROXY_ARCHITECTURE.md",
+    "path": "docs/PROXY_ARCHITECTURE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/README.md",
+    "path": "docs/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/SKILL_FORGE.md",
+    "path": "docs/SKILL_FORGE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/THIRD_PARTY_NOTICES.md",
+    "path": "docs/THIRD_PARTY_NOTICES.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md",
+    "path": "docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:docs/UNIFIED_MEMORY.md",
+    "path": "docs/UNIFIED_MEMORY.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/analyze.mjs",
+    "path": "experiments/capability-fusion-lab/analyze.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-evolution",
+    "role": "experimental-composition-or-hypothesis",
+    "lifecycle_state": "EXPERIMENT_NOT_RUNTIME",
+    "input_contract": [
+      "UNVERIFIED: inspect file content before asserting inputs."
+    ],
+    "output_contract": [
+      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/candidate-generator.mjs",
+    "path": "experiments/capability-fusion-lab/candidate-generator.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-evolution",
+    "role": "experimental-composition-or-hypothesis",
+    "lifecycle_state": "EXPERIMENT_NOT_RUNTIME",
+    "input_contract": [
+      "UNVERIFIED: inspect file content before asserting inputs."
+    ],
+    "output_contract": [
+      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/matrix.json",
+    "path": "experiments/capability-fusion-lab/matrix.json",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-evolution",
+    "role": "experimental-composition-or-hypothesis",
+    "lifecycle_state": "EXPERIMENT_NOT_RUNTIME",
+    "input_contract": [
+      "UNVERIFIED: inspect file content before asserting inputs."
+    ],
+    "output_contract": [
+      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/native-ensemble.mjs",
+    "path": "experiments/capability-fusion-lab/native-ensemble.mjs",
+    "entity_class": "AI",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "machine-learning",
+    "role": "experimental-cross-model-ensemble",
+    "lifecycle_state": "EXPERIMENT_TESTED_NOT_PROMOTED",
+    "input_contract": [
+      "UNVERIFIED: inspect file content before asserting inputs."
+    ],
+    "output_contract": [
+      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/README.md",
+    "path": "experiments/capability-fusion-lab/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/tests/analyze.test.mjs",
+    "path": "experiments/capability-fusion-lab/tests/analyze.test.mjs",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-evolution",
+    "role": "fusion-experiment-test",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Fixtures, expected assertions and controlled failure cases."
+    ],
+    "output_contract": [
+      "Pass/fail observations and regression evidence."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/tests/candidate-generator.test.mjs",
+    "path": "experiments/capability-fusion-lab/tests/candidate-generator.test.mjs",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-evolution",
+    "role": "fusion-experiment-test",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Fixtures, expected assertions and controlled failure cases."
+    ],
+    "output_contract": [
+      "Pass/fail observations and regression evidence."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/tests/composition.integration.test.mjs",
+    "path": "experiments/capability-fusion-lab/tests/composition.integration.test.mjs",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-evolution",
+    "role": "fusion-experiment-test",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Fixtures, expected assertions and controlled failure cases."
+    ],
+    "output_contract": [
+      "Pass/fail observations and regression evidence."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:experiments/README.md",
+    "path": "experiments/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:index.html",
+    "path": "index.html",
+    "entity_class": "UI",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "user-interface",
+    "role": "web-presentation-or-client-script",
+    "lifecycle_state": "PRESENTATION_LAYER",
+    "input_contract": [
+      "UI state and user actions."
+    ],
+    "output_contract": [
+      "Rendered user interface/client behavior; not backend AI."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:js/main.js",
+    "path": "js/main.js",
+    "entity_class": "UI",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "user-interface",
+    "role": "web-presentation-or-client-script",
+    "lifecycle_state": "PRESENTATION_LAYER",
+    "input_contract": [
+      "UI state and user actions."
+    ],
+    "output_contract": [
+      "Rendered user interface/client behavior; not backend AI."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:knowledge/README.md",
+    "path": "knowledge/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "technical-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/adapters/external_agent_adapter/component.json",
+    "path": "library/adapters/external_agent_adapter/component.json",
+    "entity_class": "SchemaRule",
+    "owner_entity_class": "PlatformAdapter",
+    "component_id": "external-agent-adapter",
+    "domain": "adapters",
+    "role": "component-manifest",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "component.json fields: id, type, version, category, enabled, entrypoint, export, capabilities, dependencies."
+    ],
+    "output_contract": [
+      "Registry declaration for external-agent-adapter; no runtime instance is created."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/adapters/external_agent_adapter/index.js",
+    "path": "library/adapters/external_agent_adapter/index.js",
+    "entity_class": "PlatformAdapter",
+    "owner_entity_class": "PlatformAdapter",
+    "component_id": "external-agent-adapter",
+    "domain": "adapters",
+    "role": "component-entrypoint",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Caller arguments to ExternalAgentAdapter; exact parameter schema requires entrypoint/test review."
+    ],
+    "output_contract": [
+      "Declared export ExternalAgentAdapter; capabilities: validate-external-agent-request-envelope, route-allowlisted-read-only-agent-calls, bind-external-calls-to-trusted-scope, validate-external-agent-responses, bound-external-agent-payload-size; exact return schema is not inferred from manifest."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/adapters/external_agent_adapter/tests/ExternalAgentAdapter.test.js",
+    "path": "library/adapters/external_agent_adapter/tests/ExternalAgentAdapter.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "PlatformAdapter",
+    "component_id": "external-agent-adapter",
+    "domain": "adapters",
+    "role": "component-test-artifact",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Test fixtures and assertions associated with external-agent-adapter."
+    ],
+    "output_contract": [
+      "Pass/fail regression observations; not a runtime capability."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/adapters/README.md",
+    "path": "library/adapters/README.md",
+    "entity_class": "Unknown",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "library",
+    "role": "unmatched-library-file",
+    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "input_contract": [
+      "UNVERIFIED: inspect file content before asserting inputs."
+    ],
+    "output_contract": [
+      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+    },
+    "evidence_level": "PATH_ONLY",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/component.json",
+    "path": "library/agent_systems/agent_pipeline_orchestrator/component.json",
+    "entity_class": "SchemaRule",
+    "owner_entity_class": "Module",
+    "component_id": "agent-pipeline-orchestrator",
+    "domain": "agent_systems",
+    "role": "component-manifest",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "component.json fields: id, type, version, category, enabled, entrypoint, export, capabilities, dependencies."
+    ],
+    "output_contract": [
+      "Registry declaration for agent-pipeline-orchestrator; no runtime instance is created."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "text-preprocessor",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+    "path": "library/agent_systems/agent_pipeline_orchestrator/index.js",
+    "entity_class": "Module",
+    "owner_entity_class": "Module",
+    "component_id": "agent-pipeline-orchestrator",
+    "domain": "agent_systems",
+    "role": "component-entrypoint",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Caller arguments to AgentPipelineOrchestrator; exact parameter schema requires entrypoint/test review."
+    ],
+    "output_contract": [
+      "Declared export AgentPipelineOrchestrator; capabilities: dispatch-detected-agent-intent, run-sequential-agent-pipelines, run-independent-agent-stages, normalize-agent-stage-results; exact return schema is not inferred from manifest."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "text-preprocessor",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js",
+    "path": "library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "Module",
+    "component_id": "agent-pipeline-orchestrator",
+    "domain": "agent_systems",
+    "role": "component-test-artifact",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Test fixtures and assertions associated with agent-pipeline-orchestrator."
+    ],
+    "output_contract": [
+      "Pass/fail regression observations; not a runtime capability."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "text-preprocessor",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/game_content_qa_agent/component.json",
+    "path": "library/agent_systems/game_content_qa_agent/component.json",
+    "entity_class": "SchemaRule",
+    "owner_entity_class": "Agent",
+    "component_id": "game-content-qa-agent",
+    "domain": "agent_systems",
+    "role": "component-manifest",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "component.json fields: id, type, version, category, enabled, entrypoint, export, capabilities, dependencies."
+    ],
+    "output_contract": [
+      "Registry declaration for game-content-qa-agent; no runtime instance is created."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "game-content-validator",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/game_content_qa_agent/index.js",
+    "path": "library/agent_systems/game_content_qa_agent/index.js",
+    "entity_class": "Agent",
+    "owner_entity_class": "Agent",
+    "component_id": "game-content-qa-agent",
+    "domain": "agent_systems",
+    "role": "component-entrypoint",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Caller arguments to GameContentQAAgent; exact parameter schema requires entrypoint/test review."
+    ],
+    "output_contract": [
+      "Declared export GameContentQAAgent; capabilities: validate-game-content, validate-plant-content, validate-zombie-content, validate-level-content, list-game-content-contracts; exact return schema is not inferred from manifest."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "game-content-validator",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/game_content_qa_agent/README.md",
+    "path": "library/agent_systems/game_content_qa_agent/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": "Agent",
+    "component_id": "game-content-qa-agent",
+    "domain": "agent_systems",
+    "role": "component-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "game-content-validator",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/game_content_qa_agent/tests/GameContentQAAgent.test.js",
+    "path": "library/agent_systems/game_content_qa_agent/tests/GameContentQAAgent.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "Agent",
+    "component_id": "game-content-qa-agent",
+    "domain": "agent_systems",
+    "role": "component-test-artifact",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Test fixtures and assertions associated with game-content-qa-agent."
+    ],
+    "output_contract": [
+      "Pass/fail regression observations; not a runtime capability."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "game-content-validator",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/host_agent/component.json",
+    "path": "library/agent_systems/host_agent/component.json",
+    "entity_class": "SchemaRule",
+    "owner_entity_class": "Module",
+    "component_id": "host-agent",
+    "domain": "agent_systems",
+    "role": "component-manifest",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "component.json fields: id, type, version, category, enabled, entrypoint, export, capabilities, dependencies."
+    ],
+    "output_contract": [
+      "Registry declaration for host-agent; no runtime instance is created."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "workflow-graph-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/host_agent/index.js",
+    "path": "library/agent_systems/host_agent/index.js",
+    "entity_class": "Module",
+    "owner_entity_class": "Module",
+    "component_id": "host-agent",
+    "domain": "agent_systems",
+    "role": "component-entrypoint",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Caller arguments to HostAgent; exact parameter schema requires entrypoint/test review."
+    ],
+    "output_contract": [
+      "Declared export HostAgent; capabilities: archive-execution-metadata-with-injected-store, audit-capability-decisions-before-execution, authorize-task-capabilities-before-execution, coordinate-reviewed-task-playbooks, execute-bounded-local-task-dags, gate-approval-required-workflow-steps, match-approved-capability-handlers, require-approval-for-write-capabilities, require-explicit-read-write-capability-policies, route-capabilities-through-scope-policy, run-safety-invariant-preflight; exact return schema is not inferred from manifest."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "workflow-graph-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/host_agent/tests/HostAgent.test.js",
+    "path": "library/agent_systems/host_agent/tests/HostAgent.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "Module",
+    "component_id": "host-agent",
+    "domain": "agent_systems",
+    "role": "component-test-artifact",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Test fixtures and assertions associated with host-agent."
+    ],
+    "output_contract": [
+      "Pass/fail regression observations; not a runtime capability."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "workflow-graph-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/local_knowledge_agent/component.json",
+    "path": "library/agent_systems/local_knowledge_agent/component.json",
+    "entity_class": "SchemaRule",
+    "owner_entity_class": "Agent",
+    "component_id": "local-knowledge-agent",
+    "domain": "agent_systems",
+    "role": "component-manifest",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "component.json fields: id, type, version, category, enabled, entrypoint, export, capabilities, dependencies."
+    ],
+    "output_contract": [
+      "Registry declaration for local-knowledge-agent, including deterministic extractive grounded-QA capability; runtime behavior is covered by entrypoint and component tests."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "knowledge-graph",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "document-chunker",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "source-span-aligner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "evidence-tone-validator",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/local_knowledge_agent/index.js",
+    "path": "library/agent_systems/local_knowledge_agent/index.js",
+    "entity_class": "Agent",
+    "owner_entity_class": "Agent",
+    "component_id": "local-knowledge-agent",
+    "domain": "agent_systems",
+    "role": "component-entrypoint",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Caller arguments to LocalKnowledgeAgent; exact parameter schema requires entrypoint/test review."
+    ],
+    "output_contract": [
+      "LocalKnowledgeAgent.search returns deterministic lexical retrieval records and match metadata.",
+      "LocalKnowledgeAgent.findRelated follows caller-supplied graph edges; compareMetadata compares explicit fields.",
+      "LocalKnowledgeAgent.answerExtractive returns only exact source sentences with SHA-256-checked supplied content and source character spans; abstains on insufficient lexical query-term coverage; does not verify semantic entailment or resolve caller-declared Git snapshot paths."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "knowledge-graph",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "document-chunker",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "source-span-aligner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "evidence-tone-validator",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "response-normalizer",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "SOURCE_AND_TEST",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/local_knowledge_agent/tests/LocalKnowledgeAgent.test.js",
+    "path": "library/agent_systems/local_knowledge_agent/tests/LocalKnowledgeAgent.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "Agent",
+    "component_id": "local-knowledge-agent",
+    "domain": "agent_systems",
+    "role": "component-test-artifact",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Test fixtures and assertions associated with local-knowledge-agent."
+    ],
+    "output_contract": [
+      "Pass/fail regression observations; not a runtime capability."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "local-text-search",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "knowledge-graph",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/needs_driven_utility_agent/component.json",
+    "path": "library/agent_systems/needs_driven_utility_agent/component.json",
+    "entity_class": "SchemaRule",
+    "owner_entity_class": "Agent",
+    "component_id": "needs-driven-utility-agent",
+    "domain": "agent_systems",
+    "role": "component-manifest",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "component.json fields: id, type, version, category, enabled, entrypoint, export, capabilities, dependencies."
+    ],
+    "output_contract": [
+      "Registry declaration for needs-driven-utility-agent; no runtime instance is created."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "utility-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "state-assessment-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/needs_driven_utility_agent/index.js",
+    "path": "library/agent_systems/needs_driven_utility_agent/index.js",
+    "entity_class": "Agent",
+    "owner_entity_class": "Agent",
+    "component_id": "needs-driven-utility-agent",
+    "domain": "agent_systems",
+    "role": "component-entrypoint",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Caller arguments to NeedsDrivenUtilityAgent; exact parameter schema requires entrypoint/test review."
+    ],
+    "output_contract": [
+      "Declared export NeedsDrivenUtilityAgent; capabilities: rank-needs, decide-next-action, advance-agent-state, apply-interaction, cap-offline-time, assess-state; exact return schema is not inferred from manifest."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "utility-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "state-assessment-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/needs_driven_utility_agent/README.md",
+    "path": "library/agent_systems/needs_driven_utility_agent/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": "Agent",
+    "component_id": "needs-driven-utility-agent",
+    "domain": "agent_systems",
+    "role": "component-documentation",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Architecture decisions, implementation references and provenance."
+    ],
+    "output_contract": [
+      "Human-readable guidance; not executable."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "utility-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "state-assessment-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/needs_driven_utility_agent/tests/NeedsDrivenUtilityAgent.test.js",
+    "path": "library/agent_systems/needs_driven_utility_agent/tests/NeedsDrivenUtilityAgent.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "Agent",
+    "component_id": "needs-driven-utility-agent",
+    "domain": "agent_systems",
+    "role": "component-test-artifact",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Test fixtures and assertions associated with needs-driven-utility-agent."
+    ],
+    "output_contract": [
+      "Pass/fail regression observations; not a runtime capability."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "utility-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "state-assessment-engine",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/network_policy_agent/agent.json",
+    "path": "library/agent_systems/network_policy_agent/agent.json",
+    "entity_class": "Agent",
+    "owner_entity_class": "Agent",
+    "component_id": "network-policy-agent",
+    "domain": "agent_systems",
+    "role": "component-implementation-or-support",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Caller arguments to NetworkPolicyAgent; exact parameter schema requires entrypoint/test review."
+    ],
+    "output_contract": [
+      "Declared export NetworkPolicyAgent; capabilities: inspect-network-profile, explain-network-rule; exact return schema is not inferred from manifest."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/agent_systems/network_policy_agent/ai-explanation-prompt.md",
+    "path": "library/agent_systems/network_policy_agent/ai-explanation-prompt.md",
+    "entity_class": "Agent",
+    "owner_entity_class": "Agent",
+    "component_id": "network-policy-agent",
+    "domain": "agent_systems",
+    "role": "component-implementation-or-support",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Caller arguments to NetworkPolicyAgent; exact parameter schema requires entrypoint/test review."
+    ],
+    "output_contract": [
+      "Declared export NetworkPolicyAgent; capabilities: inspect-network-profile, explain-network-rule; exact return schema is not inferred from manifest."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST_PATH",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false
+  }
+]

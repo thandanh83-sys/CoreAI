@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "evolution-engine",
+  "type": "system",
+  "name": "Evidence-Gated Evolution Evaluator",
+  "version": "0.1.0",
+  "category": "evolution",
+  "description": "Compares host-executed baseline and candidate benchmark reports and returns regression evidence for human review; does not generate code, create commits, modify files or merge changes.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "EvolutionEngine",
+  "capabilities": [
+    "compare-baseline-and-candidate-benchmarks",
+    "detect-evaluation-regressions",
+    "gate-improvement-proposals-on-evidence",
+    "require-human-review-before-promotion"
+  ],
+  "keywords": [
+    "evolution engine",
+    "benchmark evaluation",
+    "regression gate",
+    "self improvement",
+    "human review"
+  ],
+  "tags": [
+    "experimental",
+    "evaluation-only",
+    "host-benchmark-runner-required",
+    "no-code-generation",
+    "no-repository-write",
+    "no-auto-merge"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "status": "EXPERIMENTAL"
+}

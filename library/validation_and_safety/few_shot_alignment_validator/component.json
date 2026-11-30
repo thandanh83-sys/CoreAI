@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "few-shot-alignment-validator",
+  "type": "module",
+  "name": "Few-Shot Evidence Alignment Validator",
+  "version": "1.0.0",
+  "category": "validation_and_safety",
+  "description": "Preflights few-shot extraction examples by checking that each labeled extraction can be grounded to its own source text.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "FewShotAlignmentValidator",
+  "capabilities": [
+    "validate-few-shot-examples",
+    "detect-ungrounded-example-labels",
+    "report-non-exact-alignment",
+    "preserve-input-examples"
+  ],
+  "keywords": [
+    "few-shot validation",
+    "prompt example validation",
+    "source grounding",
+    "example alignment"
+  ],
+  "tags": [
+    "deterministic",
+    "local-only",
+    "provider-independent"
+  ],
+  "dependencies": [
+    "source-span-aligner"
+  ],
+  "source_repository": "https://github.com/google/langextract",
+  "source_commit": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+  "source_paths": [
+    "langextract/prompt_validation.py",
+    "tests/prompt_validation_test.py"
+  ]
+}

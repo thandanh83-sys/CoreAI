@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thandanh83-sys.github.io/CoreAI/memory-fact.schema.json",
+  "title": "CoreAI Provenance Memory Fact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "scopeId", "subject", "predicate", "value", "sourceId", "confidence", "recordedAt"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"},
+    "scopeId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"},
+    "subject": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"},
+    "predicate": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"},
+    "value": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 2000}, {"type": "number"}, {"type": "boolean"}]},
+    "sourceId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "recordedAt": {"type": "string", "format": "date-time"}
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "cached-json-data-hub",
+  "type": "system",
+  "name": "Cached JSON Data Hub",
+  "version": "1.0.0",
+  "category": "knowledge_systems",
+  "description": "A read-only local JSON collection gateway with filename IDs, per-file change detection, cache invalidation and defensive copies.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "CachedJsonDataHub",
+  "capabilities": [
+    "read-json-collections",
+    "cache-local-json",
+    "invalidate-collection-cache",
+    "build-data-context"
+  ],
+  "keywords": [
+    "data hub",
+    "JSON cache",
+    "local data gateway",
+    "collection context",
+    "mtime cache"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+  "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+  "source_paths": [
+    "sources/game-content-validation/tools/game_ai_studio.py"
+  ]
+}

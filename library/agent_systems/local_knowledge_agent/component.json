@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "local-knowledge-agent",
+  "type": "agent",
+  "name": "Local Knowledge Retrieval Agent",
+  "version": "1.1.0",
+  "category": "agent_systems",
+  "description": "Read-only local retrieval, graph lookup, metadata comparison and deterministic extractive QA with content-hash and exact-span evidence checks; no model inference.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "LocalKnowledgeAgent",
+  "agent_key": "local-knowledge",
+  "capabilities": [
+    "search-local-knowledge",
+    "find-related-entities",
+    "compare-record-metadata",
+    "answer-extractive-grounded-qa"
+  ],
+  "keywords": [
+    "local knowledge agent",
+    "entity retrieval",
+    "local data search",
+    "knowledge relations",
+    "extractive grounded question answering",
+    "source citations",
+    "content hash validation",
+    "abstention"
+  ],
+  "tags": [
+    "deterministic-agent",
+    "retrieval-only",
+    "no-model-inference",
+    "read-only",
+    "extractive-qa",
+    "exact-span-evidence",
+    "heuristic-abstention"
+  ],
+  "dependencies": [
+    "local-text-search",
+    "knowledge-graph",
+    "document-chunker",
+    "source-span-aligner",
+    "evidence-tone-validator",
+    "response-normalizer"
+  ],
+  "source_repository": "https://github.com/thandanh83-sys/van_hien",
+  "source_commit": "20773fd140206d99466d43082165cb46a99cd0f6",
+  "source_paths": [
+    "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+    "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/literature.js",
+    "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js",
+    "sources/vietnamese-knowledge-and-retrieval/js/search.js"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "work-item-dispatch-planner",
+  "type": "system",
+  "name": "Work Item Dispatch Planner",
+  "version": "1.0.0",
+  "category": "agent_systems",
+  "description": "Plans eligible issue or work-item dispatch with tracker eligibility, blockers, labels, claims, retry timing and bounded global/per-state concurrency.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "WorkItemDispatchPlanner",
+  "capabilities": ["filter-dispatchable-work-items", "respect-blockers-and-required-labels", "prevent-duplicate-work-claims", "enforce-bounded-agent-concurrency", "order-work-by-priority"],
+  "keywords": ["work item scheduler", "issue tracker orchestration", "coding agent supervisor", "dispatch planning", "bounded concurrency", "retry queue", "Symphony orchestration"],
+  "tags": ["provider-independent", "deterministic", "pure-planning", "no-network", "no-process-spawn", "no-filesystem"],
+  "dependencies": ["nodejs-standard-library"],
+  "source_repositories": ["https://github.com/openai/symphony"],
+  "source_commit": "be10a1b79df723d6d7612b5651c8522704dafb2e",
+  "source_paths": ["SPEC.md", "elixir/lib/symphony_elixir/orchestrator.ex"],
+  "notes": "New provider-independent dispatch policy informed by Symphony. Does not poll trackers, create workspaces, spawn agents or persist scheduler state."
+}

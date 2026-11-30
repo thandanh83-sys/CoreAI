@@ -1,0 +1,11 @@
+{
+ "schema_version":1,"id":"conversation-context-memory","type":"module","name":"Conversation Context Memory","version":"1.0.0","category":"memory_systems",
+ "description":"Bounded in-memory conversational reference tracking that stores entity IDs and intent metadata, not raw user messages or generated answers.",
+ "enabled":true,"entrypoint":"index.js","export":"ConversationContextMemory",
+ "capabilities":["remember-conversation-entities","resolve-pronoun-context","expire-old-context"],
+ "keywords":["conversation memory","context resolution","pronoun resolution","entity reference memory","bounded memory"],
+ "tags":["ephemeral","privacy-conscious","bounded","no-automatic-persistence"],
+ "dependencies":["nodejs-standard-library"],
+ "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
+ "source_paths":["sources/vietnamese-knowledge-and-retrieval/js/ai/memory-engine.js","sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js"]
+}

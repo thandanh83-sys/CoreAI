@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thandanh83-sys.github.io/CoreAI/proxy-types.schema.json",
+  "title": "CoreAI Proxy Capability Catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "inventory_count",
+    "group_count",
+    "integration_status_counts",
+    "risk_level_counts",
+    "groups",
+    "policy_baseline",
+    "modules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "catalog_id": {
+      "const": "coreai-proxy-types"
+    },
+    "inventory_count": {
+      "const": 200
+    },
+    "group_count": {
+      "const": 7
+    },
+    "integration_status_counts": {
+      "type": "object"
+    },
+    "risk_level_counts": {
+      "type": "object"
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "policy_baseline": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 200,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [
+          "ordinal",
+          "group",
+          "id",
+          "integration_status",
+          "risk_level",
+          "existing_coreai_components",
+          "existing_source_or_config_paths",
+          "safety_constraints"
+        ],
+        "properties": {
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "group": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "integration_status": {
+            "enum": [
+              "COREAI_SUPPORT_CAPABILITY_ONLY",
+              "PROPOSED_ADAPTER_NOT_IMPLEMENTED",
+              "RESTRICTED_REVIEW_REQUIRED",
+              "PRIVILEGED_INFRASTRUCTURE_REVIEW"
+            ]
+          },
+          "risk_level": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "existing_coreai_components": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "existing_source_or_config_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "safety_constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

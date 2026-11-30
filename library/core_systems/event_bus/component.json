@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "event-bus",
+  "type": "system",
+  "name": "Event Bus",
+  "version": "1.0.0",
+  "category": "core_systems",
+  "description": "A small provider-independent publish/subscribe event hub with once listeners, unsubscribe handles and isolated listener errors.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "EventBus",
+  "capabilities": ["subscribe-to-events", "publish-events", "once-listeners", "unsubscribe-listeners"],
+  "keywords": ["event bus", "pub sub", "event hub", "signals", "decoupled components"],
+  "dependencies": ["nodejs-standard-library"],
+  "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+  "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+  "source_paths": ["sources/game-content-validation/core/GameEvents.gd"]
+}

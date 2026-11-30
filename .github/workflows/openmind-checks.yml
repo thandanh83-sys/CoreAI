@@ -1,0 +1,123 @@
+name: OpenMind checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate GitHub Pages HTML and CSS
+        run: python scripts/validate-presentation.py
+      - name: Run JavaScript and local Python bridge tests
+        run: npm --prefix library test
+      - name: Run agent subsystem package tests
+        run: npm --prefix library/agent_systems test
+      - name: Run capability fusion lab tests
+        run: node --test experiments/capability-fusion-lab/tests/*.test.mjs
+      - name: Verify generated component catalogs
+        run: |
+          npm --prefix library run catalog:build
+          git diff --exit-code -- CATALOG/discovered-components.json CATALOG/discovered-agents.json CATALOG/index.json
+      - name: Validate complete per-file architecture map
+        run: node scripts/validate-file-architecture-map.mjs
+      - name: Validate platform example config and contracts
+        run: python scripts/validate-platform-config.py configs/platform/ai-platform.example.ini
+      - name: Validate complete configuration profile bundle
+        run: python scripts/validate-config-bundle.py
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run provider-independent Prompt Linter tests
+        run: python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
+      - name: Validate benchmark registry and safe evolution defaults
+        run: python scripts/validate-benchmarks.py
+      - name: Validate governance and adapter contract schemas
+        run: python scripts/validate-contract-schemas.py
+      - name: Validate pinned DeepSeek source submodules
+        run: python scripts/validate-deepseek-submodules.py
+      - name: Validate Android source indexes and pinned submodules
+        run: python scripts/validate-android-source-import.py
+      - name: Validate Claude Code source indexes and pinned submodules
+        run: python scripts/validate-claude-code-source-import.py
+      - name: Validate 200 future agent-role proposals
+        run: python scripts/validate-future-agent-roles.py
+
+  om0-model-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OM-0 CPU PyTorch wheel
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Run OM-0 tokenizer, model, training and data-pipeline tests
+        run: python -m unittest discover -s library/foundation_models -p 'test_*.py' -v
+
+  gdscript-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Godot-native helper catalog
+        run: python scripts/validate-gdscript-module-catalog.py
+
+  proxy-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate proxy capability catalog
+        run: python scripts/validate-proxy-catalog.py
+
+  platform-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate platform ecosystem registry
+        run: python scripts/validate-platform-registry.py
+
+  expanded-capabilities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate 200-entry expanded capability catalog
+        run: python scripts/validate-expanded-capabilities.py
+
+  integrated-ecosystem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate integrated ecosystem registry
+        run: python scripts/validate-ecosystem-registry.py

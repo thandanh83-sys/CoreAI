@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "platform-request-validator",
+  "type": "module",
+  "name": "Multi-platform Request Contract Validator",
+  "version": "1.0.0",
+  "category": "validation_and_safety",
+  "description": "Validates the shared CoreAI request envelope, bounded input payloads and authenticated actor binding before routing.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "PlatformRequestValidator",
+  "capabilities": [
+    "validate-platform-request-envelope",
+    "enforce-platform-request-size-limits",
+    "bind-request-to-authenticated-principal"
+  ],
+  "keywords": [
+    "platform gateway",
+    "request envelope",
+    "contract validation",
+    "ios",
+    "android",
+    "web",
+    "cli",
+    "automation",
+    "identity binding"
+  ],
+  "tags": [
+    "provider-independent",
+    "deterministic",
+    "no-network",
+    "no-side-effects"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ]
+}
