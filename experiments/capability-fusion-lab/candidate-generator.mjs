@@ -138,6 +138,21 @@ export function generateCollisionCandidates({
     }
     const selected = ids.map(id => componentById.get(id));
     const disabled = selected.filter(item => item.enabled !== true).map(item => item.id);
+    const directDependencyEdges = [];
+    for (const item of selected) {
+      const other = selected.find(candidate => candidate.id !== item.id);
+      if ((item.dependencies || []).includes(other.id)) {
+        directDependencyEdges.push({from: item.id, to: other.id});
+      }
+    }
+    const leftCapabilities = new Set(selected[0].capabilities || []);
+    const sharedCapabilities = [...new Set(selected[1].capabilities || [])]
+      .filter(capability => leftCapabilities.has(capability)).sort();
+    const evidenceClass = directDependencyEdges.length
+      ? "DIRECT_DECLARED_DEPENDENCY"
+      : sharedCapabilities.length
+        ? "SHARED_DECLARED_CAPABILITY"
+        : "CATEGORY_OR_TYPE_HEURISTIC_ONLY";
     componentPairs.set(key, {
       id: "component-pair:" + ids.join("+"),
       component_ids: ids,
@@ -145,6 +160,14 @@ export function generateCollisionCandidates({
       types: [...new Set(selected.map(item => item.type).filter(Boolean))].sort(),
       component_statuses: selected.map(item => ({ id: item.id, status: item.status || "UNSPECIFIED", enabled: item.enabled === true })),
       families: [family],
+      evidence_class: evidenceClass,
+      direct_dependency_edges: directDependencyEdges,
+      shared_capabilities: sharedCapabilities,
+      triage: directDependencyEdges.length
+        ? "PRIORITIZE_CONTRACT_REVIEW"
+        : sharedCapabilities.length
+          ? "REVIEW_OVERLAP_AND_COMPLEMENT"
+          : "WEAK_HEURISTIC_REQUIRES_EXPLICIT_HYPOTHESIS",
       status: disabled.length ? "BLOCKED_DISABLED_COMPONENT" : "REQUIRES_CONTRACT_AND_INTEGRATION_TEST",
       disabled_component_ids: disabled,
       executed: false,
@@ -440,11 +463,20 @@ export function generateCollisionCandidates({
     proxy_group_pairs: proxyGroupPairs,
     platform_proxy_pairs: platformProxyPairs
   };
+  const candidateHypotheses = sortedPairs.length + agentPairs.length + botPairs.length +
+    botComponentPairs.filter(item => item.status === "BOT_COMPONENT_EXTENSION_REQUIRES_CONTRACT_AND_INTEGRATION_TEST").length +
+    botAgentPairs.filter(item => item.status === "BOT_AGENT_EXTENSION_REQUIRES_ROLE_CONTRACT_AND_TEST").length;
+  const referenceOnlyRelations = botPlatformPairs.length + botProxyPairs.length + platformItemPairs.length +
+    proxyItemPairs.length + platformGroupPairs.length + proxyGroupPairs.length + platformProxyPairs.length;
+  const alreadyDeclaredRelations = botComponentPairs.filter(item => item.status === "ALREADY_IN_NATIVE_BLUEPRINT").length +
+    botAgentPairs.filter(item => item.status === "ALREADY_IN_NATIVE_BLUEPRINT").length;
+  const evidenceCounts = {};
+  for (const pair of sortedPairs) evidenceCounts[pair.evidence_class] = (evidenceCounts[pair.evidence_class] || 0) + 1;
 
   return {
     schema_version: 1,
     mode: "CANDIDATE_GENERATION_ONLY_NOT_EXECUTED",
-    policy: "Candidates are hypotheses, not runnable integrations. Platform/proxy group entries are reference taxonomies, never active adapter declarations.",
+    policy: "Candidate hypotheses are distinct from reference cross-products. Platform/proxy relationships are never counted as executable combinations. All candidates require explicit contracts, tests and human review.",
     source_component_count: components.length,
     source_bot_blueprint_count: normalizedBots.length,
     registered_agent_count: knownAgents.size,
@@ -466,7 +498,18 @@ export function generateCollisionCandidates({
     proxy_group_audit: proxyGroupAudit,
     blocked_platform_group_count: platformGroupAudit.filter(item => item.status.startsWith("BLOCKED_")).length,
     blocked_proxy_group_count: proxyGroupAudit.filter(item => item.status.startsWith("BLOCKED_")).length,
-    total_candidate_records: Object.values(sections).reduce((sum, value) => sum + value.length, 0),
+    total_relation_records: Object.values(sections).reduce((sum, value) => sum + value.length, 0),
+    candidate_hypotheses_count: candidateHypotheses,
+    reference_only_relation_count: referenceOnlyRelations,
+    already_declared_relation_count: alreadyDeclaredRelations,
+    component_pair_evidence_counts: Object.fromEntries(Object.entries(evidenceCounts).sort(([a],[b]) => a.localeCompare(b))),
+    candidate_breakdown: {
+      component_pair_hypotheses: sortedPairs.length,
+      registered_agent_pair_hypotheses: agentPairs.length,
+      bot_pair_hypotheses: botPairs.length,
+      bot_component_extension_hypotheses: botComponentPairs.filter(item => item.status === "BOT_COMPONENT_EXTENSION_REQUIRES_CONTRACT_AND_INTEGRATION_TEST").length,
+      bot_agent_extension_hypotheses: botAgentPairs.filter(item => item.status === "BOT_AGENT_EXTENSION_REQUIRES_ROLE_CONTRACT_AND_TEST").length
+    },
     bot_composition_audit_count: botCompositionAudit.length,
     bot_composition_audit: botCompositionAudit,
     bot_pair_formula: normalizedBots.length + " choose 2",
