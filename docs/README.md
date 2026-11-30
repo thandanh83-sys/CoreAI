@@ -29,6 +29,7 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 - [Bản đồ chiều rộng AI của OpenMind](OPENMIND_AI_BREADTH_MAP.md)
 - [Lộ trình triển khai OpenMind](OPENMIND_IMPLEMENTATION_ROADMAP.md)
 - [Kế hoạch tự phát triển OpenMind](OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md)
+- [Phòng thí nghiệm kết hợp và va chạm năng lực](../experiments/capability-fusion-lab/README.md)
 - [Bản đồ hệ sinh thái nền tảng](PLATFORM_ECOSYSTEM_MAP.md)
 - [Lộ trình agent nền tảng](PLATFORM_AGENT_ROADMAP.md)
 - [Catalog năng lực mở rộng](EXPANDED_CAPABILITY_CATALOG.md)
