@@ -2,27 +2,28 @@
   "schema_version": 1,
   "generated_from": "GitHub recursive Git tree",
   "branch": "main",
-  "commit": "c680f777a405d4a59c4a50677350542a70aab0f9",
+  "snapshot_commit": "b587fce55b7d605250845ba47f37bfc85212072b",
   "counted_parent_repository_only": true,
+  "tree_truncated": false,
   "counts": {
-    "tree_entries": 1124,
-    "tracked_blobs": 769,
+    "tree_entries": 1133,
+    "tracked_blobs": 776,
     "submodule_gitlinks": 64,
-    "files_and_submodules": 833
+    "tracked_entries": 840
   },
   "top_level_file_counts": {
     ".github": 1,
     ".gitignore": 1,
     ".gitmodules": 1,
     ".nojekyll": 1,
-    "CATALOG": 20,
+    "CATALOG": 21,
     "README.md": 1,
     "agents": 2,
     "assets": 33,
     "configs": 11,
     "css": 1,
-    "docs": 42,
-    "experiments": 1,
+    "docs": 44,
+    "experiments": 5,
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
@@ -81,10 +82,11 @@
     "speech-generation-interface": 5,
     "vietnamese-knowledge-and-retrieval": 44
   },
+  "size_note": "size is null for this inventory JSON and its companion Markdown because updating the inventory changes their own blob sizes.",
   "tracked_files": [
     {
       "path": ".github/workflows/openmind-checks.yml",
-      "size": 3691,
+      "size": 3813,
       "mode": "100644"
     },
     {
@@ -195,6 +197,11 @@
     {
       "path": "CATALOG/repositories.json",
       "size": 80239,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/repository-file-inventory.json",
+      "size": null,
       "mode": "100644"
     },
     {
@@ -588,6 +595,11 @@
       "mode": "100644"
     },
     {
+      "path": "docs/OPENMIND_FILE_INVENTORY.md",
+      "size": null,
+      "mode": "100644"
+    },
+    {
       "path": "docs/OPENMIND_IMPLEMENTATION_ROADMAP.md",
       "size": 18447,
       "mode": "100644"
@@ -599,12 +611,17 @@
     },
     {
       "path": "docs/OPENMIND_OVERVIEW.md",
-      "size": 13337,
+      "size": 13948,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_REPOSITORY_AUDIT.md",
       "size": 13192,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md",
+      "size": 11215,
       "mode": "100644"
     },
     {
@@ -655,6 +672,26 @@
     {
       "path": "experiments/README.md",
       "size": 1580,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/capability-fusion-lab/README.md",
+      "size": 1040,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/capability-fusion-lab/analyze.mjs",
+      "size": 3856,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/capability-fusion-lab/matrix.json",
+      "size": 19926,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/capability-fusion-lab/tests/analyze.test.mjs",
+      "size": 3201,
       "mode": "100644"
     },
     {
@@ -4186,5 +4223,5 @@
       "sha": "841f76d3c51966375ebed9b25512ebce4ac02079"
     }
   ],
-  "limitation": "Submodule contents are represented by one gitlink each and are not expanded into this parent-repository file list. GitHub tree may be truncated if truncated=true."
+  "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories."
 }

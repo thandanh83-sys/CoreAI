@@ -1,14 +1,14 @@
-# OpenMind — File Inventory
+# OpenMind — Complete File Inventory
 
 - Branch: `main`
-- Commit: `c680f777a405d4a59c4a50677350542a70aab0f9`
-- Parent-repository tracked file blobs: **769**
+- Snapshot commit: `b587fce55b7d605250845ba47f37bfc85212072b`
+- Parent-repository tracked file blobs: **776**
 - Submodule gitlinks: **64**
-- Combined tracked entries (blobs + gitlinks): **833**
-- Recursive tree entries, including directories: **1124**
+- Combined tracked entries (files + submodule pointers): **840**
+- Recursive tree entries including directories: **1133**
 - Git tree truncated: **false**
 
-> Scope: this inventory lists every tracked file in the parent repository and every submodule pointer. It does not enumerate files inside the 64 submodule repositories. Those are separate Git repositories and require separate recursive inventories. Generated inventory: [`CATALOG/repository-file-inventory.json`](../CATALOG/repository-file-inventory.json).
+> This is the complete tracked-file list for the parent repository. The 64 submodule pointers refer to separate Git repositories; their internal files are not expanded here. See the machine-readable [inventory JSON](../CATALOG/repository-file-inventory.json).
 
 ## Top-level file counts
 
@@ -20,11 +20,11 @@
 | `.nojekyll` | 1 |
 | `agents` | 2 |
 | `assets` | 33 |
-| `CATALOG` | 20 |
+| `CATALOG` | 21 |
 | `configs` | 11 |
 | `css` | 1 |
-| `docs` | 42 |
-| `experiments` | 1 |
+| `docs` | 44 |
+| `experiments` | 5 |
 | `index.html` | 1 |
 | `js` | 1 |
 | `knowledge` | 1 |
@@ -37,40 +37,80 @@
 | `scripts` | 14 |
 | `sources` | 351 |
 | `tools` | 2 |
-| **Total** | **769** |
+| **Total** | **776** |
 
-## Submodule groups
+## Library domain counts
 
-- `sources/ai-ecosystem/`: 48
-- `sources/android-platforms/`: 2
-- `sources/apple-platforms/`: 3
-- `sources/claude-code/`: 3
-- `sources/deepseek/`: 8
+- `library/(root)/`: 3
+- `library/adapters/`: 4
+- `library/agent_systems/`: 36
+- `library/conversation_systems/`: 8
+- `library/core_systems/`: 29
+- `library/data_and_model_adapters/`: 8
+- `library/evolution/`: 7
+- `library/experimental/`: 1
+- `library/governance/`: 10
+- `library/input_processing/`: 13
+- `library/knowledge_systems/`: 19
+- `library/machine_learning/`: 21
+- `library/memory_systems/`: 22
+- `library/output_processing/`: 7
+- `library/prompt_engineering/`: 20
+- `library/reasoning_and_decision/`: 14
+- `library/scripts/`: 1
+- `library/shared/`: 2
+- `library/specialized_ai/`: 12
+- `library/templates/`: 5
+- `library/tools_and_automation/`: 5
+- `library/unclassified/`: 1
+- `library/validation_and_safety/`: 16
 
-## Complete tracked-file list
+## Source snapshot counts by domain
 
-### `.github/` (1)
+- `sources/(root)/`: 1
+- `sources/agent-runtime-framework/`: 7
+- `sources/ai-ecosystem/`: 2
+- `sources/ai-methods-research/`: 2
+- `sources/ai-workflow-reference-library/`: 5
+- `sources/android-platforms/`: 5
+- `sources/apple-platforms/`: 10
+- `sources/claude-code/`: 5
+- `sources/continuous-work-orchestration/`: 8
+- `sources/deepseek/`: 16
+- `sources/document-extraction-grounding/`: 154
+- `sources/game-content-validation/`: 34
+- `sources/model-api-client-contracts/`: 5
+- `sources/open-weight-model-runtime/`: 6
+- `sources/prompt-quality-evaluation/`: 7
+- `sources/research-source-indexes/`: 13
+- `sources/simulation-agent-behavior/`: 22
+- `sources/speech-generation-interface/`: 5
+- `sources/vietnamese-knowledge-and-retrieval/`: 44
+
+## Complete tracked-file paths
+
+### `.github` (1)
 
 - `.github/workflows/openmind-checks.yml`
 
-### `.gitignore/` (1)
+### `.gitignore` (1)
 
 - `.gitignore`
 
-### `.gitmodules/` (1)
+### `.gitmodules` (1)
 
 - `.gitmodules`
 
-### `.nojekyll/` (1)
+### `.nojekyll` (1)
 
 - `.nojekyll`
 
-### `agents/` (2)
+### `agents` (2)
 
 - `agents/README.md`
 - `agents/bots/registry.json`
 
-### `assets/` (33)
+### `assets` (33)
 
 - `assets/effects/README.md`
 - `assets/effects/effect-accordion-expand.css`
@@ -106,7 +146,7 @@
 - `assets/svg-library/navigation-rating-library-profile-theme-icons.svg`
 - `assets/svg-library/registry.json`
 
-### `CATALOG/` (20)
+### `CATALOG` (21)
 
 - `CATALOG/agents.json`
 - `CATALOG/ai-metadata-fields.json`
@@ -127,9 +167,10 @@
 - `CATALOG/platform-registry.json`
 - `CATALOG/proxy-types.json`
 - `CATALOG/repositories.json`
+- `CATALOG/repository-file-inventory.json`
 - `CATALOG/resource-taxonomy.json`
 
-### `configs/` (11)
+### `configs` (11)
 
 - `configs/README.md`
 - `configs/platform/README.md`
@@ -143,11 +184,11 @@
 - `configs/platform/tool-policy.example.ini`
 - `configs/proxy/vietnam-protection-suite.conf`
 
-### `css/` (1)
+### `css` (1)
 
 - `css/openmind.css`
 
-### `docs/` (42)
+### `docs` (44)
 
 - `docs/ADDING_COMPONENTS.md`
 - `docs/AGENT_BOT_SYSTEM.md`
@@ -178,10 +219,12 @@
 - `docs/NETWORK_PROFILE_AUDIT.md`
 - `docs/OM1_ARCHITECTURE_REFERENCE.md`
 - `docs/OPENAI_SOURCE_REVIEW.md`
+- `docs/OPENMIND_FILE_INVENTORY.md`
 - `docs/OPENMIND_IMPLEMENTATION_ROADMAP.md`
 - `docs/OPENMIND_LEARNING_PATH.md`
 - `docs/OPENMIND_OVERVIEW.md`
 - `docs/OPENMIND_REPOSITORY_AUDIT.md`
+- `docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md`
 - `docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md`
 - `docs/PLATFORM_AGENT_ROADMAP.md`
 - `docs/PLATFORM_ECOSYSTEM_MAP.md`
@@ -192,23 +235,27 @@
 - `docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md`
 - `docs/UNIFIED_MEMORY.md`
 
-### `experiments/` (1)
+### `experiments` (5)
 
 - `experiments/README.md`
+- `experiments/capability-fusion-lab/README.md`
+- `experiments/capability-fusion-lab/analyze.mjs`
+- `experiments/capability-fusion-lab/matrix.json`
+- `experiments/capability-fusion-lab/tests/analyze.test.mjs`
 
-### `index.html/` (1)
+### `index.html` (1)
 
 - `index.html`
 
-### `js/` (1)
+### `js` (1)
 
 - `js/main.js`
 
-### `knowledge/` (1)
+### `knowledge` (1)
 
 - `knowledge/README.md`
 
-### `library/` (264)
+### `library` (264)
 
 - `library/README.md`
 - `library/adapters/README.md`
@@ -475,7 +522,7 @@
 - `library/validation_and_safety/source_span_aligner/index.js`
 - `library/validation_and_safety/source_span_aligner/tests/SourceSpanAligner.test.js`
 
-### `pages/` (5)
+### `pages` (5)
 
 - `pages/architecture.html`
 - `pages/library.html`
@@ -483,20 +530,20 @@
 - `pages/repository.html`
 - `pages/status.html`
 
-### `playbooks/` (2)
+### `playbooks` (2)
 
 - `playbooks/README.md`
 - `playbooks/grounded-document-review.json`
 
-### `prompts/` (1)
+### `prompts` (1)
 
 - `prompts/README.md`
 
-### `README.md/` (1)
+### `README.md` (1)
 
 - `README.md`
 
-### `schemas/` (12)
+### `schemas` (12)
 
 - `schemas/ai-metadata.schema.json`
 - `schemas/expanded-capabilities.schema.json`
@@ -511,7 +558,7 @@
 - `schemas/proxy-types.schema.json`
 - `schemas/skill-manifest.schema.json`
 
-### `scripts/` (14)
+### `scripts` (14)
 
 - `scripts/validate-android-source-import.py`
 - `scripts/validate-benchmarks.py`
@@ -528,7 +575,7 @@
 - `scripts/validate-presentation.py`
 - `scripts/validate-proxy-catalog.py`
 
-### `sources/` (351)
+### `sources` (351)
 
 - `sources/README.md`
 - `sources/agent-runtime-framework/LICENSE`
@@ -882,81 +929,83 @@
 - `sources/vietnamese-knowledge-and-retrieval/tools/normalize_all.py`
 - `sources/vietnamese-knowledge-and-retrieval/tools/validate_data.py`
 
-### `tools/` (2)
+### `tools` (2)
 
 - `tools/benchmarks/README.md`
 - `tools/benchmarks/foundation-regression-suite.json`
 
-## Submodule pointers
+## All submodule pointers
 
-- `sources/ai-ecosystem/agent-harness/akincenk-agent-harness` — `bfdb35622a7c4ef473698c8087b671ac287628fd`
-- `sources/ai-ecosystem/agent-harness/deepagents` — `2ae8232767aac617af3742111fedf45736617473`
-- `sources/ai-ecosystem/agent-harness/gitpilot-mcp` — `9ed9f153ba4158a2ad230ee4871b25130da29ffd`
-- `sources/ai-ecosystem/agent-harness/harnessx` — `bd93d209ad2bd17150291ad02723159b8d976669`
-- `sources/ai-ecosystem/agent-harness/openharness` — `6007fcc371541e3d37fc617965378b532e194698`
-- `sources/ai-ecosystem/agent-harness/oxygent` — `546333fdadd6ede4e91e82ee6aa968f236c5174f`
-- `sources/ai-ecosystem/agent-harness/python-agent-harness` — `eadd19db3bf4a5f923f58ffa5d7186d59e837658`
-- `sources/ai-ecosystem/agent-harness/selectools` — `a0a40224635695476b29ba5383d567f7afc1f1b6`
-- `sources/ai-ecosystem/coding/cwm` — `7930e0298bf32aae28cc0e35e18a54c772603364`
-- `sources/ai-ecosystem/coding/deepcode` — `c0395516e3bce04890ccbd86d8d0d40a03057796`
-- `sources/ai-ecosystem/coding/mistral-vibe` — `fb7511a791f80516a57b06525707215b6a00ebd1`
-- `sources/ai-ecosystem/coding/stable-diffcoder` — `ece1ffb526ee44fb6c9f212a8ef118d204cb9145`
-- `sources/ai-ecosystem/coding/starcoder2` — `ce2ddd0867d6390f8e1eea7d045b8abf361def4b`
-- `sources/ai-ecosystem/multimodal/interactiveomni` — `b64f49fb21af5aeb818ba03211943ae5c0f78ae3`
-- `sources/ai-ecosystem/multimodal/llava-onevision-2` — `8fcc665d3ef113eff21df6572f6a2536f98ecd2d`
-- `sources/ai-ecosystem/multimodal/longcat-flash-omni` — `f6f1f0fbe40da06b25d08033bd8c6d27f352dff0`
-- `sources/ai-ecosystem/multimodal/ming` — `2a0c02ae3130190160c215f89fce7de3005db483`
-- `sources/ai-ecosystem/multimodal/minicpm-o` — `c338612890a93889f08be0155c62706c6e4d00ef`
-- `sources/ai-ecosystem/multimodal/qwen2.5-omni` — `d8a31ca56c0456b6edfcbcbf4bdbb6ae2200ef42`
-- `sources/ai-ecosystem/multimodal/qwen3-omni` — `e4235853125589c789f06a2dd83e9f4126df5e9d`
-- `sources/ai-ecosystem/multimodal/vllm-omni` — `3edf4f64367e0729443b7a1e3d9537e2877da013`
-- `sources/ai-ecosystem/orchestration/ai-maestro` — `ae38e1a3a99ea9f880ee2594cf37599236f73982`
-- `sources/ai-ecosystem/orchestration/beeai-framework` — `04f69e8c00770279e86d20d4ae0cf2b43d2bc4aa`
-- `sources/ai-ecosystem/orchestration/captain-claw` — `f474ef64cb8e4f6a1f133c4b0fb6cd1b72245c03`
-- `sources/ai-ecosystem/orchestration/coagent` — `a078d1447c4af432c843ce9df6c4e48e070686f4`
-- `sources/ai-ecosystem/orchestration/crewai` — `a66cefdb004dac2fa8443ab78ff2aaad7efb1f3f`
-- `sources/ai-ecosystem/orchestration/lightagent` — `f8083ab03badffe3331bfc0d35e3ac6dab6812c8`
-- `sources/ai-ecosystem/orchestration/ms-agent` — `d23a926182ff3550309d87f1bdf16f1c51e1006c`
-- `sources/ai-ecosystem/orchestration/stirrup` — `1a5d5e282a5a7e993f53382bb27da283ab39d6cf`
-- `sources/ai-ecosystem/orchestration/vibex` — `1bea7b515424b92c49101c98a368d45da39e898b`
-- `sources/ai-ecosystem/retrieval/deeprepo` — `1dcac5dee16b3e7ed26c12721df9ba216883b188`
-- `sources/ai-ecosystem/retrieval/haiku-rag` — `43b510c8d201c8fbd522dd869be9a369e158b7f4`
-- `sources/ai-ecosystem/retrieval/leann` — `494ef3c473922b4de9d578db26c08c40a7e7d796`
-- `sources/ai-ecosystem/retrieval/lightrag` — `9e610ee5809b9d7c7e12641ac597d38e6718cf5a`
-- `sources/ai-ecosystem/retrieval/piragi` — `ded1d083c0471b91f44c30cc5a9f7bfb79a4f397`
-- `sources/ai-ecosystem/retrieval/semantixrag` — `d289acd58a63178e17faa3a0663a111f35fb7188`
-- `sources/ai-ecosystem/retrieval/vi-rag` — `fe75feb1b4b2c0da7af49ee12ad09cb8e5b3b1e4`
-- `sources/ai-ecosystem/robotics/om1` — `9262ccbb84ace889184d84a60e80ecec02550ba7`
-- `sources/ai-ecosystem/speech/chatterbox` — `ab55923c27757c90cfcc407baa57dc25a7d25217`
-- `sources/ai-ecosystem/speech/fun-asr` — `5df2b86c73d19fb9afca24411e4a052d9113e619`
-- `sources/ai-ecosystem/speech/fun-audio-chat` — `7000b00511479e6131f43cf724e85b97cb138ee2`
-- `sources/ai-ecosystem/speech/fun-cosyvoice3` — `074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc`
-- `sources/ai-ecosystem/speech/moonshine` — `d8d8fa29d05ca67441a7719e70099f9f48917a93`
-- `sources/ai-ecosystem/speech/omnilingual-asr` — `81f51e224ce9e74b02cc2a3eaf21b2d91d743455`
-- `sources/ai-ecosystem/speech/vibevoice` — `16fb2cb1217c9934a886e1948ffb06120caa2df5`
-- `sources/ai-ecosystem/speech/vocal` — `c312704d91c38aa884d127afd5ac7f31e18b8177`
-- `sources/ai-ecosystem/speech/voxcpm` — `300e4260b509066151d623dc9c0aa922cf82232b`
-- `sources/ai-ecosystem/speech/whisperspeech` — `a45964589f0a5c7b8518b2fda1b60e334872c4bd`
-- `sources/android-platforms/bitwarden-android` — `2461e3bc9b0f77778ff963bb011d83e59aff8f31`
-- `sources/android-platforms/owncloud-android` — `268c1284e0be4417a4adf01ca4a7785df7e75287`
-- `sources/apple-platforms/duckduckgo-ios` — `7b3f6010d27a3a69fe92a2ad698543f2e67c8900`
-- `sources/apple-platforms/home-assistant-ios` — `097ab3533c2717004769ec263cb528590a443d8a`
-- `sources/apple-platforms/nextcloud-ios` — `aa4acf95d2d15acfc386423ff058e2cc10a3ed58`
-- `sources/claude-code/claude-mem` — `ad682a38da4cdbd2076451f595adc7db512a626c`
-- `sources/claude-code/free-claude-code` — `e0fdc169e6d07c2e9830572fe2b52950e4ad211e`
-- `sources/claude-code/learn-claude-code` — `448c75bb596917ad196cc1fb7558f459c5c50fdd`
-- `sources/deepseek/DeepSeek-Coder` — `2f9fd85927c669dae3c0fbb2d607274023af243e`
-- `sources/deepseek/DeepSeek-LLM` — `6712a86bfb7dd25c73383c5ad2eb7a8db540258b`
-- `sources/deepseek/DeepSeek-OCR` — `09eaf526153e7a01ed16c9dea8c96282aaea29c0`
-- `sources/deepseek/DeepSeek-R1` — `0cf78561f1d51c84a21b2190626b21116d5c68bb`
-- `sources/deepseek/DeepSeek-V3` — `9b4e9788e4a3a731f7567338ed15d3ec549ce03b`
-- `sources/deepseek/DeepSeek-VL2` — `ef9f91e2b6426536b83294c11742c27be66361b1`
-- `sources/deepseek/awesome-deepseek-integration` — `172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7`
-- `sources/deepseek/deepseek-harness` — `841f76d3c51966375ebed9b25512ebce4ac02079`
+- `sources/ai-ecosystem/agent-harness/akincenk-agent-harness` — commit `bfdb35622a7c4ef473698c8087b671ac287628fd`
+- `sources/ai-ecosystem/agent-harness/deepagents` — commit `2ae8232767aac617af3742111fedf45736617473`
+- `sources/ai-ecosystem/agent-harness/gitpilot-mcp` — commit `9ed9f153ba4158a2ad230ee4871b25130da29ffd`
+- `sources/ai-ecosystem/agent-harness/harnessx` — commit `bd93d209ad2bd17150291ad02723159b8d976669`
+- `sources/ai-ecosystem/agent-harness/openharness` — commit `6007fcc371541e3d37fc617965378b532e194698`
+- `sources/ai-ecosystem/agent-harness/oxygent` — commit `546333fdadd6ede4e91e82ee6aa968f236c5174f`
+- `sources/ai-ecosystem/agent-harness/python-agent-harness` — commit `eadd19db3bf4a5f923f58ffa5d7186d59e837658`
+- `sources/ai-ecosystem/agent-harness/selectools` — commit `a0a40224635695476b29ba5383d567f7afc1f1b6`
+- `sources/ai-ecosystem/coding/cwm` — commit `7930e0298bf32aae28cc0e35e18a54c772603364`
+- `sources/ai-ecosystem/coding/deepcode` — commit `c0395516e3bce04890ccbd86d8d0d40a03057796`
+- `sources/ai-ecosystem/coding/mistral-vibe` — commit `fb7511a791f80516a57b06525707215b6a00ebd1`
+- `sources/ai-ecosystem/coding/stable-diffcoder` — commit `ece1ffb526ee44fb6c9f212a8ef118d204cb9145`
+- `sources/ai-ecosystem/coding/starcoder2` — commit `ce2ddd0867d6390f8e1eea7d045b8abf361def4b`
+- `sources/ai-ecosystem/multimodal/interactiveomni` — commit `b64f49fb21af5aeb818ba03211943ae5c0f78ae3`
+- `sources/ai-ecosystem/multimodal/llava-onevision-2` — commit `8fcc665d3ef113eff21df6572f6a2536f98ecd2d`
+- `sources/ai-ecosystem/multimodal/longcat-flash-omni` — commit `f6f1f0fbe40da06b25d08033bd8c6d27f352dff0`
+- `sources/ai-ecosystem/multimodal/ming` — commit `2a0c02ae3130190160c215f89fce7de3005db483`
+- `sources/ai-ecosystem/multimodal/minicpm-o` — commit `c338612890a93889f08be0155c62706c6e4d00ef`
+- `sources/ai-ecosystem/multimodal/qwen2.5-omni` — commit `d8a31ca56c0456b6edfcbcbf4bdbb6ae2200ef42`
+- `sources/ai-ecosystem/multimodal/qwen3-omni` — commit `e4235853125589c789f06a2dd83e9f4126df5e9d`
+- `sources/ai-ecosystem/multimodal/vllm-omni` — commit `3edf4f64367e0729443b7a1e3d9537e2877da013`
+- `sources/ai-ecosystem/orchestration/ai-maestro` — commit `ae38e1a3a99ea9f880ee2594cf37599236f73982`
+- `sources/ai-ecosystem/orchestration/beeai-framework` — commit `04f69e8c00770279e86d20d4ae0cf2b43d2bc4aa`
+- `sources/ai-ecosystem/orchestration/captain-claw` — commit `f474ef64cb8e4f6a1f133c4b0fb6cd1b72245c03`
+- `sources/ai-ecosystem/orchestration/coagent` — commit `a078d1447c4af432c843ce9df6c4e48e070686f4`
+- `sources/ai-ecosystem/orchestration/crewai` — commit `a66cefdb004dac2fa8443ab78ff2aaad7efb1f3f`
+- `sources/ai-ecosystem/orchestration/lightagent` — commit `f8083ab03badffe3331bfc0d35e3ac6dab6812c8`
+- `sources/ai-ecosystem/orchestration/ms-agent` — commit `d23a926182ff3550309d87f1bdf16f1c51e1006c`
+- `sources/ai-ecosystem/orchestration/stirrup` — commit `1a5d5e282a5a7e993f53382bb27da283ab39d6cf`
+- `sources/ai-ecosystem/orchestration/vibex` — commit `1bea7b515424b92c49101c98a368d45da39e898b`
+- `sources/ai-ecosystem/retrieval/deeprepo` — commit `1dcac5dee16b3e7ed26c12721df9ba216883b188`
+- `sources/ai-ecosystem/retrieval/haiku-rag` — commit `43b510c8d201c8fbd522dd869be9a369e158b7f4`
+- `sources/ai-ecosystem/retrieval/leann` — commit `494ef3c473922b4de9d578db26c08c40a7e7d796`
+- `sources/ai-ecosystem/retrieval/lightrag` — commit `9e610ee5809b9d7c7e12641ac597d38e6718cf5a`
+- `sources/ai-ecosystem/retrieval/piragi` — commit `ded1d083c0471b91f44c30cc5a9f7bfb79a4f397`
+- `sources/ai-ecosystem/retrieval/semantixrag` — commit `d289acd58a63178e17faa3a0663a111f35fb7188`
+- `sources/ai-ecosystem/retrieval/vi-rag` — commit `fe75feb1b4b2c0da7af49ee12ad09cb8e5b3b1e4`
+- `sources/ai-ecosystem/robotics/om1` — commit `9262ccbb84ace889184d84a60e80ecec02550ba7`
+- `sources/ai-ecosystem/speech/chatterbox` — commit `ab55923c27757c90cfcc407baa57dc25a7d25217`
+- `sources/ai-ecosystem/speech/fun-asr` — commit `5df2b86c73d19fb9afca24411e4a052d9113e619`
+- `sources/ai-ecosystem/speech/fun-audio-chat` — commit `7000b00511479e6131f43cf724e85b97cb138ee2`
+- `sources/ai-ecosystem/speech/fun-cosyvoice3` — commit `074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc`
+- `sources/ai-ecosystem/speech/moonshine` — commit `d8d8fa29d05ca67441a7719e70099f9f48917a93`
+- `sources/ai-ecosystem/speech/omnilingual-asr` — commit `81f51e224ce9e74b02cc2a3eaf21b2d91d743455`
+- `sources/ai-ecosystem/speech/vibevoice` — commit `16fb2cb1217c9934a886e1948ffb06120caa2df5`
+- `sources/ai-ecosystem/speech/vocal` — commit `c312704d91c38aa884d127afd5ac7f31e18b8177`
+- `sources/ai-ecosystem/speech/voxcpm` — commit `300e4260b509066151d623dc9c0aa922cf82232b`
+- `sources/ai-ecosystem/speech/whisperspeech` — commit `a45964589f0a5c7b8518b2fda1b60e334872c4bd`
+- `sources/android-platforms/bitwarden-android` — commit `2461e3bc9b0f77778ff963bb011d83e59aff8f31`
+- `sources/android-platforms/owncloud-android` — commit `268c1284e0be4417a4adf01ca4a7785df7e75287`
+- `sources/apple-platforms/duckduckgo-ios` — commit `7b3f6010d27a3a69fe92a2ad698543f2e67c8900`
+- `sources/apple-platforms/home-assistant-ios` — commit `097ab3533c2717004769ec263cb528590a443d8a`
+- `sources/apple-platforms/nextcloud-ios` — commit `aa4acf95d2d15acfc386423ff058e2cc10a3ed58`
+- `sources/claude-code/claude-mem` — commit `ad682a38da4cdbd2076451f595adc7db512a626c`
+- `sources/claude-code/free-claude-code` — commit `e0fdc169e6d07c2e9830572fe2b52950e4ad211e`
+- `sources/claude-code/learn-claude-code` — commit `448c75bb596917ad196cc1fb7558f459c5c50fdd`
+- `sources/deepseek/DeepSeek-Coder` — commit `2f9fd85927c669dae3c0fbb2d607274023af243e`
+- `sources/deepseek/DeepSeek-LLM` — commit `6712a86bfb7dd25c73383c5ad2eb7a8db540258b`
+- `sources/deepseek/DeepSeek-OCR` — commit `09eaf526153e7a01ed16c9dea8c96282aaea29c0`
+- `sources/deepseek/DeepSeek-R1` — commit `0cf78561f1d51c84a21b2190626b21116d5c68bb`
+- `sources/deepseek/DeepSeek-V3` — commit `9b4e9788e4a3a731f7567338ed15d3ec549ce03b`
+- `sources/deepseek/DeepSeek-VL2` — commit `ef9f91e2b6426536b83294c11742c27be66361b1`
+- `sources/deepseek/awesome-deepseek-integration` — commit `172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7`
+- `sources/deepseek/deepseek-harness` — commit `841f76d3c51966375ebed9b25512ebce4ac02079`
 
-## Important interpretation
+## Reading the inventory correctly
 
-- A tracked source file is not automatically an active OpenMind component.
-- A submodule pointer does not mean its code has been loaded, installed, or executed.
-- `library/` is the OpenMind-owned component layer; `sources/` is the research/archive layer.
-- Platform and proxy catalogs describe candidate ecosystems and capability taxonomies, not 200 live integrations or proxy services.
+- `library/` contains OpenMind-owned component implementations and tests.
+- `sources/` contains research snapshots and submodule references; source presence does not mean runtime activation.
+- `CATALOG/` contains generated inventories, taxonomies, dependency notes and research mappings.
+- `agents/bots/registry.json` contains task-bot blueprints, not running agents.
+- Platform and proxy catalogs are capability maps, not installed platforms or live proxy services.
+- Files inside the 64 submodules are outside this parent-repository inventory.
