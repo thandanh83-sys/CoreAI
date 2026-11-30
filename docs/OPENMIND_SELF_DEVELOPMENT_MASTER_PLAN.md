@@ -1,7 +1,7 @@
 # OpenMind — Self-Development and Capability Fusion Master Plan
 
 **Status:** active development direction; architecture and experiment plans are not production deployment claims.  
-**Repository baseline:** 6f1b38201bda26a4af2a4ed843fe56a3f15d98ad before this plan commit.
+**Repository baseline:** updated during the 2026-11-30 native-first consolidation; see the current file inventory for the exact snapshot SHA.
 
 ## 1. Strategic decision: stop collecting, start synthesizing
 
@@ -34,7 +34,7 @@ A capability can exist at one layer without the entire end-to-end product capabi
 
 ## 3. Repository truth at the starting snapshot
 
-The first audited tree contained 769 tracked parent-repository file blobs and 64 submodule gitlinks. After adding the inventory, fusion lab, development plan and cross-layer integration tests, the current tree contains **777 tracked file blobs and 64 submodule gitlinks**. Submodule internals are separate repositories and are not expanded into the parent tree inventory.
+The current verified parent tree contains **781 tracked file blobs, 64 submodule gitlinks, 845 tracked entries and 1,138 recursive tree entries**. The complete Git tree is not truncated. Submodule internals are separate repositories and are not expanded into the parent tree inventory.
 
 Current verified repository foundations include:
 - 64 component manifests, 63 enabled components;
@@ -87,7 +87,7 @@ Use three experiment classes:
 2. **Cross-layer fusion:** combine agents, memory, retrieval, reasoning, governance, providers, tools and platform adapters.
 3. **Adversarial collision:** deliberately test conflicts, stale data, missing dependencies, malformed outputs, timeouts, duplicate events, policy denials, cancellation and partial failures.
 
-The matrix contains 31 proposed experiments. See [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md), [matrix.json](../experiments/capability-fusion-lab/matrix.json), and the [AI breadth map](OPENMIND_AI_BREADTH_MAP.md). The analyzer only validates references and readiness. It does not pretend to have executed the experiments.
+The matrix contains **53 proposed experiments**. The analyzer validates references and readiness but does not execute experiments. The collision candidate generator separately enumerates component pairs and bot-to-bot pairs; generated candidates are not runtime integrations. See [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md), [matrix.json](../experiments/capability-fusion-lab/matrix.json), and the [AI breadth map](OPENMIND_AI_BREADTH_MAP.md).
 
 ### Required experiment record
 
@@ -216,8 +216,11 @@ More files, more agents, more source repositories or more model names do not by 
 
 - File inventory: generated.
 - Native component baseline: cataloged.
-- Task bot role registry: declarative only.
-- Fusion experiment matrix: proposed and machine-checked for reference readiness.
+- Nine task bot blueprints: mapped to OpenMind-native component compositions; still blueprint-only, not executable bot instances.
+- Bot blueprint mapping: 38 distinct native component IDs referenced; all IDs checked against the current component catalog.
+- Collision candidate generation: added for same-type, same-category, cross-category components and all 36 bot-to-bot pairs; candidates remain unexecuted.
+- Fusion experiment matrix: 53 hypotheses, machine-checked for reference readiness; 37 are eligible for review, 15 are adapter/source-gated and 1 is blocked by a disabled component at the current snapshot.
+- Candidate generator: creates systematic pairwise collision candidates and reports blocked/missing references without executing them.
 - End-to-end multi-bot runtime: not yet established.
 - Live provider adapters, shared gateway, distributed memory and proxy runtime: not established.
 - External source collection: frozen by project policy; future work prioritizes native adaptation and original implementation.
@@ -230,3 +233,38 @@ The [OpenMind AI Breadth Map](OPENMIND_AI_BREADTH_MAP.md) defines AI as a system
 The second fusion wave adds 22 hypotheses. The analyzer treats **any declared future adapter or source-only module as gated**, even if every native component exists. This prevents future integrations from being mislabeled as ready.
 
 A combination survives only when it beats a baseline on declared metrics, passes failure-injection and security tests, preserves provenance and can be rolled back. No agent may approve its own policy or silently modify its own governing code.
+
+
+## 12. Native bot compositions and collision generation
+
+The nine bot entries in `agents/bots/registry.json` now distinguish **native composition** from **research references**:
+- `native_composition.component_ids` is the set of OpenMind-owned components proposed for that bot.
+- `native_composition.registered_agent_ids` lists only agent manifests that actually exist in `CATALOG/discovered-agents.json`.
+- `native_composition.capability_gaps` records missing abilities rather than hiding them.
+- `research_reference_modules` preserves historical upstream names as archive references only; these are not runtime dependencies.
+
+The mapping covers Research Analyst, Study Tutor, Software Engineer, Document Analyst, Content Studio, Voice Assistant, Multimodal Observer, Project Coordinator and Robotics Researcher. It does not claim that each bot can perform its full mission end to end. For example, native ASR/TTS, PDF/DOCX parsing, sandboxed code execution, multimodal inference, distributed queues and robotics adapters remain gaps.
+
+`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates:
+- same-type component pairs;
+- same-category component pairs;
+- cross-category pairs selected from an explicit interaction map;
+- every bot-to-bot pair derived from native compositions (9 choose 2 = 36).
+
+The generator records missing/disabled references, participating categories, component status, and capability gaps. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
+
+## 13. Inventory and development discipline
+
+At the current snapshot the parent repository has 781 tracked blobs and 64 submodule pointers. The submodule internals are not part of the parent tree file count. The complete parent file path list and pin hashes are in [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [repository-file-inventory.json](../CATALOG/repository-file-inventory.json).
+
+No new upstream repository is added by default. New development should:
+1. Start from a specific capability gap in the native catalog.
+2. Inspect the relevant existing component contracts, tests and dependencies.
+3. Prefer composing existing components before creating a new one.
+4. Build new native components only when responsibilities are genuinely missing.
+5. Generate candidate collisions and prioritize those with clear, testable hypotheses.
+6. Inject failures and compare candidate behavior to a simple baseline.
+7. Keep only improvements supported by reproducible tests and metrics.
+8. Record rejected combinations and the reason, so the same dead end is not repeatedly explored.
+
+The strongest final system is not the largest combination. It is the smallest coherent composition that reliably covers the task, exposes its limits, handles failure and remains governable.
