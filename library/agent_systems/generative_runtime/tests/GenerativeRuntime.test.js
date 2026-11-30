@@ -376,3 +376,51 @@ test("platform ingress refuses media until a modality adapter is explicitly conn
   assert.equal(result.ok, false);
   assert.equal(result.code, "PLATFORM_MODALITY_ADAPTER_REQUIRED");
 });
+
+test("platform conversation sessions are isolated by authenticated principal", async () => {
+  const sessionIds = [];
+  const runtime = makeRuntime({
+    conversation: {
+      async reply(request) {
+        sessionIds.push(request.sessionId);
+        return { ok: true, status: "completed", message: "Đã trả lời." };
+      }
+    }
+  });
+  const makeEnvelope = (id) => ({
+    schemaVersion: "1.0",
+    requestId: "request-" + id + "-0001",
+    source: "cli",
+    createdAt: new Date().toISOString(),
+    actor: { type: "user", id },
+    session: { sessionId: "shared-session" },
+    task: { mode: "sync", description: "Trả lời", intent: "generative.reply" },
+    input: { parts: [{ type: "text", text: "Xin chào" }] }
+  });
+  for (const id of ["user-a", "user-b"]) {
+    const result = await runtime.handlePlatformRequest(makeEnvelope(id), {
+      principal: { type: "user", id, scopeId: id }
+    });
+    assert.equal(result.ok, true);
+  }
+  assert.equal(sessionIds.length, 2);
+  assert.notEqual(sessionIds[0], sessionIds[1]);
+});
+
+test("platform ingress rejects asynchronous dispatch until a queue adapter exists", async () => {
+  const runtime = makeRuntime();
+  const envelope = {
+    schemaVersion: "1.0",
+    requestId: "request-async-0001",
+    source: "cli",
+    createdAt: new Date().toISOString(),
+    actor: { type: "user", id: "user-1" },
+    task: { mode: "async", description: "Tác vụ nền", intent: "generative.reply" },
+    input: { parts: [{ type: "text", text: "Xin chào" }] }
+  };
+  const result = await runtime.handlePlatformRequest(envelope, {
+    principal: { type: "user", id: "user-1", scopeId: "user-1" }
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "ASYNC_DISPATCH_ADAPTER_REQUIRED");
+});
