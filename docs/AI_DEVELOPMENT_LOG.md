@@ -1,3 +1,14 @@
+## 2026-11-30 — CLI vận hành AI tạo sinh OpenMind
+
+- Bổ sung lệnh Node.js `ai:status`, `ai:chat`, `ai:ask`, `ai:plan` trong module ModelProviderRouter hiện có.
+- CLI mặc định kết nối Ollama tại `http://127.0.0.1:11434/v1`, model `qwen2.5:3b`; host thay đổi qua biến môi trường.
+- `createOpenMindRuntime()` khởi tạo Master, Core, GenerativeAI và GenerativeConversation dùng chung provider. Lệnh plan chỉ tạo DAG nháp đã kiểm tra theo capability index.
+- Sửa phân loại response không có text thành `MODEL_PROVIDER_INVALID_RESPONSE`; thêm test CLI, hội thoại và model-generated plan.
+- Model weights phải tải bằng Ollama trên máy host; không commit weights/credential. CI giả lập không chứng minh inference thật.
+- Không sửa giao diện website.
+
+---
+
 ## 2026-11-30 — Hoàn thiện runtime tạo sinh cục bộ và hội thoại nhiều lượt
 
 ### I. Provider inference thực tế

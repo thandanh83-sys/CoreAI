@@ -1,3 +1,7 @@
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { createInterface } from "node:readline/promises";
+
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function isRecord(value) {
@@ -302,8 +306,11 @@ export function createOpenAICompatibleProvider({
         catch { throw codedError("MODEL_PROVIDER_INVALID_RESPONSE","The model server returned invalid JSON."); }
         if (!response.ok) throw codedError("MODEL_PROVIDER_HTTP_ERROR","The model server returned HTTP " + response.status + ".",{status:response.status});
         const content = payload?.choices?.[0]?.message?.content;
+        let generatedText;
+        try { generatedText=normalizeChatContent(content,"model response"); }
+        catch { throw codedError("MODEL_PROVIDER_INVALID_RESPONSE","The model server returned no usable text content."); }
         return {
-          text:normalizeChatContent(content,"model response"),
+          text:generatedText,
           model:typeof payload.model === "string" ? payload.model : modelId,
           finishReason:payload.choices?.[0]?.finish_reason ?? null,
           usage:isRecord(payload.usage) ? payload.usage : null
@@ -495,3 +502,106 @@ export class GenerativeConversation {
 }
 
 export default ModelProviderRouter;
+
+
+const DEFAULT_LOCAL_MODEL="qwen2.5:3b";
+const DEFAULT_LOCAL_BASE_URL="http://127.0.0.1:11434/v1";
+export function resolveOpenMindRuntimeConfig(env=process.env){
+ return {
+  model:env.OPENMIND_MODEL?.trim()||DEFAULT_LOCAL_MODEL,
+  baseURL:env.OPENMIND_BASE_URL?.trim()||DEFAULT_LOCAL_BASE_URL,
+  apiKey:env.OPENMIND_API_KEY?.trim()||null,
+  timeoutMs:Number(env.OPENMIND_TIMEOUT_MS||120000),
+  maxTokens:Number(env.OPENMIND_MAX_TOKENS||2048)
+ };
+}
+export async function createOpenMindRuntime({
+ model,baseURL,apiKey=null,timeoutMs=120000,maxTokens=2048,
+ fetchImpl=globalThis.fetch,registry=null,core=null
+}={}){
+ const [{createOpenMindMaster,AgentRegistry},{openMindCore}]=await Promise.all([
+  import("../../agent_systems/registry.js"),
+  import("../../core_systems/component_registry.js")
+ ]);
+ const selectedCore=core||openMindCore;
+ const selectedRegistry=registry||AgentRegistry;
+ const defaults=resolveOpenMindRuntimeConfig();
+ const config={model:model||defaults.model,baseURL:baseURL||defaults.baseURL,apiKey,timeoutMs,maxTokens};
+ const master=await createOpenMindMaster({
+  registry:selectedRegistry,core:selectedCore,model:config.model,
+  openAICompatible:{
+   id:"openmind-local-model",baseURL:config.baseURL,model:config.model,
+   apiKey:config.apiKey,timeoutMs:config.timeoutMs,maxTokens:config.maxTokens,fetchImpl
+  }
+ });
+ return {
+  master,core:selectedCore,registry:selectedRegistry,
+  conversation:selectedCore.getService("generativeConversation"),
+  generativeAI:selectedCore.getService("generativeAI"),
+  config:{model:config.model,baseURL:config.baseURL,timeoutMs:config.timeoutMs,maxTokens:config.maxTokens}
+ };
+}
+function printOpenMindCLIHelp(output=process.stdout){
+ output.write([
+  "OpenMind — local generative AI","",
+  "Commands:",
+  "  npm --prefix library run ai:status",
+  "  npm --prefix library run ai:chat",
+  "  npm --prefix library run ai:ask -- \"Câu hỏi của bạn\"",
+  "  npm --prefix library run ai:plan -- \"Mục tiêu cần lập kế hoạch\"","",
+  "Environment: OPENMIND_MODEL, OPENMIND_BASE_URL, OPENMIND_API_KEY, OPENMIND_TIMEOUT_MS, OPENMIND_MAX_TOKENS",
+  "Default model: qwen2.5:3b at http://127.0.0.1:11434/v1",
+  "Plans are validated drafts only; they do not execute agents."
+ ].join("\n")+"\n");
+}
+export async function runOpenMindCLI(argv=process.argv.slice(2),{
+ env=process.env,input=process.stdin,output=process.stdout,fetchImpl=globalThis.fetch,registry=null,core=null
+}={}){
+ const [command="help",...args]=argv;
+ if(["help","--help","-h"].includes(command)){printOpenMindCLIHelp(output);return {ok:true,command:"help"};}
+ const config=resolveOpenMindRuntimeConfig(env);
+ if(command==="status"){
+  const [{AgentRegistry,componentLoadReport},{openMindCore}]=await Promise.all([
+   import("../../agent_systems/registry.js"),import("../../core_systems/component_registry.js")
+  ]);
+  const r=registry||AgentRegistry,c=core||openMindCore;
+  output.write(JSON.stringify({
+   model:config.model,endpoint:config.baseURL,agentCount:r.getAllAgentKeys().length,
+   capabilityCount:r.listCapabilities().length,
+   componentLoad:{loaded:componentLoadReport.loaded?.length??null,errors:componentLoadReport.errors?.length??null}
+  },null,2)+"\n");
+  return {ok:true,command:"status"};
+ }
+ if(!["chat","ask","plan"].includes(command)){
+  output.write("Unknown command: "+command+"\n");printOpenMindCLIHelp(output);return {ok:false,code:"UNKNOWN_COMMAND"};
+ }
+ const runtime=await createOpenMindRuntime({...config,fetchImpl,registry,core});
+ if(command==="plan"){
+  const goalText=args.join(" ").trim();if(!goalText)throw Error("Provide a goal after --.");
+  const plan=await runtime.master.plan({text:goalText});output.write(JSON.stringify(plan,null,2)+"\n");return plan;
+ }
+ if(command==="ask"){
+  const message=args.join(" ").trim();if(!message)throw Error("Provide a question after --.");
+  const result=await runtime.conversation.reply({sessionId:"openmind-cli-"+process.pid,message});
+  output.write((result.ok?result.message:"OpenMind error: "+result.code)+"\n");return result;
+ }
+ output.write("OpenMind · "+runtime.config.model+"\nNhập /exit để kết thúc.\n");
+ const terminal=createInterface({input,output}),sessionId="openmind-cli-"+process.pid;
+ try{
+  while(true){
+   const line=await terminal.question("Bạn: "),message=line.trim();
+   if(!message)continue;if(["/exit","/quit","exit"].includes(message.toLocaleLowerCase()))break;
+   const result=await runtime.conversation.reply({sessionId,message});
+   output.write((result.ok?"OpenMind: "+result.message:"OpenMind error: "+result.code)+"\n\n");
+  }
+ }finally{terminal.close();}
+ return {ok:true,command:"chat"};
+}
+const directExecution=process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href;
+if(directExecution){
+ runOpenMindCLI().then(result=>{if(result?.ok===false)process.exitCode=1;}).catch(error=>{
+  process.stderr.write("OpenMind CLI failed: "+(error?.message||String(error))+"\n");
+  process.stderr.write("Check that the model server is running and the selected model is installed.\n");
+  process.exitCode=1;
+ });
+}

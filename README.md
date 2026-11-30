@@ -55,7 +55,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 - **Tác tử và điều phối:** AgentRegistry, HostAgent và WorkflowGraphEngine tổ chức manifest, handler và các bước tác vụ theo hợp đồng.
 - **Prompt và hợp đồng:** Prompt Linter và Agent Contract Builder chuẩn hóa yêu cầu, cấu trúc thông điệp và kiểm tra output.
 - **Tri thức và bộ nhớ:** LocalTextSearch, KnowledgeGraph và UnifiedMemory hỗ trợ tra cứu cục bộ, quan hệ tường minh và dữ liệu có nguồn.
-- **Kết nối mô hình:** ModelProviderRouter chọn adapter do bên gọi cung cấp; *không tự tạo API client hay tự quản lý credential*.
+- **Kết nối mô hình:** ModelProviderRouter có HTTP adapter tương thích OpenAI Chat Completions, hỗ trợ Ollama cục bộ và endpoint HTTPS do host cấu hình; credential chỉ được truyền từ môi trường host.
 - **Học máy:** các thuật toán phân loại, clustering, reinforcement learning và recommendation chạy cục bộ; không phải LLM.
 - **Thư viện thành phần:** các component được phân loại theo trách nhiệm và trạng thái manifest.
 - **Kiểm định và an toàn:** schema, validator, policy và audit hỗ trợ kiểm tra trước khi tích hợp.
@@ -71,7 +71,7 @@ OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn b�
 - Provider, credential, network, shell và external write cần adapter, policy và quyền do host tin cậy kiểm soát.
 - Catalog tương lai là bản đồ nghiên cứu, **không phải danh sách tính năng đã hoàn thành**. ~~Được liệt kê không có nghĩa là đã được triển khai.~~
 
-## Chạy website cục bộ
+## Chạy AI tạo sinh cục bộ\n\nCài Ollama, tải model và chạy CLI theo [hướng dẫn runtime](docs/OPENMIND_GENERATIVE_AI_RUNTIME.md). Các lệnh gồm `ai:status`, `ai:chat`, `ai:ask`, `ai:plan`. Website GitHub Pages vẫn là trang tĩnh và không tự chạy model.\n\n## Chạy website cục bộ
 
 Repository là website tĩnh, không cần cài framework để xem giao diện:
 

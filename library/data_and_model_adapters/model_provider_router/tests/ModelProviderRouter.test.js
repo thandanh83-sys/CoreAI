@@ -158,7 +158,7 @@ test("OpenAI-compatible provider rejects insecure remote HTTP and malformed mode
     id:"bad-response",model:"local",
     fetchImpl:async()=>({ok:true,status:200,json:async()=>({choices:[]})})
   });
-  await assert.rejects(provider.invoke({request:{prompt:"hello"}}),/text/);
+  await assert.rejects(provider.invoke({request:{prompt:"hello"}}),error=>error.code==="MODEL_PROVIDER_INVALID_RESPONSE");
 });
 
 test("GenerativeConversation bounds history and isolates sessions", async () => {
@@ -210,4 +210,32 @@ test("conversation serializes turns per session and stores only successful model
   assert.equal(success.ok,true);
   assert.equal(maxActive,1);
   assert.equal(conversation.getHistory("queue").length,2);
+});
+
+
+test("OpenMind CLI wires a local provider to conversation and model-generated plans",async()=>{
+ const {createOpenMindRuntime,resolveOpenMindRuntimeConfig,runOpenMindCLI}=await import("../index.js");
+ const {OpenMindCore}=await import("../../../core_systems/component_registry.js");
+ const core=new OpenMindCore(),seen=[];
+ const registry={
+  getAllAgentKeys:()=>["knowledge-agent"],
+  listCapabilities:()=>[{capability:"search-local-notes",agentKey:"knowledge-agent",agentName:"Knowledge Agent"}],
+  dispatch:async()=>({ok:true})
+ };
+ const fetchImpl=async(_url,options)=>{
+  const body=JSON.parse(options.body);seen.push(body);
+  const plan=body.messages.some(m=>m.content.includes("OUTPUT_SCHEMA_JSON"));
+  return {ok:true,status:200,json:async()=>({model:"qwen2.5:3b",choices:[{message:{content:plan
+   ?JSON.stringify({intent:"research-topic",nodes:[{id:"search-notes",capability:"search-local-notes",agentKey:"knowledge-agent",dependsOn:[],requiresApproval:false}]})
+   :"Xin chào, tôi là OpenMind."},finish_reason:"stop"}]})};
+ };
+ assert.equal(resolveOpenMindRuntimeConfig({}).model,"qwen2.5:3b");
+ const runtime=await createOpenMindRuntime({model:"qwen2.5:3b",fetchImpl,registry,core});
+ const chat=await runtime.conversation.reply({sessionId:"test",message:"Xin chào"});
+ assert.equal(chat.ok,true);assert.equal(chat.message,"Xin chào, tôi là OpenMind.");
+ const draft=await runtime.master.plan({intent:"research-topic",text:"Tìm ghi chú"});
+ assert.equal(draft.ok,true);assert.equal(draft.plan.nodes[0].agentKey,"knowledge-agent");
+ assert.equal(seen.length,2);assert.equal(seen[1].response_format.type,"json_object");
+ let help="";const result=await runOpenMindCLI(["help"],{output:{write:s=>{help+=s;}}});
+ assert.equal(result.ok,true);assert.match(help,/ai:chat/);
 });
