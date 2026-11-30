@@ -6,10 +6,10 @@
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1149,
-    "tracked_blobs": 790,
+    "tree_entries": 1151,
+    "tracked_blobs": 792,
     "submodule_gitlinks": 64,
-    "tracked_entries": 854
+    "tracked_entries": 856
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -26,7 +26,7 @@
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 269,
+    "library": 271,
     "pages": 5,
     "playbooks": 2,
     "prompts": 1,
@@ -60,7 +60,7 @@
     "tools_and_automation": 5,
     "unclassified": 1,
     "validation_and_safety": 16,
-    "foundation_models": 2
+    "foundation_models": 4
   },
   "source_snapshot_file_counts_by_domain": {
     "(root)": 1,
@@ -83,7 +83,7 @@
     "speech-generation-interface": 5,
     "vietnamese-knowledge-and-retrieval": 44
   },
-  "size_note": "size is null for the inventory itself, docs/OPENMIND_FILE_INVENTORY.md and files edited in the current architectural update; regenerate from Git tree before relying on sizes.",
+  "size_note": "Sizes are null for files edited in the teacher-data update and for catalog inventory/map snapshots. Regenerate exact sizes from a full Git tree before relying on file-size statistics.",
   "tracked_files": [
     {
       "path": ".github/workflows/openmind-checks.yml",
@@ -92,7 +92,7 @@
     },
     {
       "path": ".gitignore",
-      "size": 399,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -472,7 +472,7 @@
     },
     {
       "path": "docs/AI_GENERATIVE_RUNTIME.md",
-      "size": 8770,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -1217,12 +1217,22 @@
     },
     {
       "path": "library/foundation_models/openmind_lm.py",
-      "size": 24124,
+      "size": null,
+      "mode": "100644"
+    },
+    {
+      "path": "library/foundation_models/teacher_data_pipeline.py",
+      "size": null,
+      "mode": "100644"
+    },
+    {
+      "path": "library/foundation_models/teacher_prompts.jsonl",
+      "size": null,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/test_openmind_lm.py",
-      "size": 2414,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -4296,5 +4306,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Path inventory extended for OM-0 and Master/Core runtime changes; source repositories remain separate gitlinks or research references."
+  "verification_note": "Extended inventory for the local open-weight teacher data pipeline and original seed prompts. Teacher weights, generated corpora and checkpoints remain local and ignored by Git."
 }

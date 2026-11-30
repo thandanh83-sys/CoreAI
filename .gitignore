@@ -38,3 +38,10 @@ build/
 Thumbs.db
 .idea/
 .vscode/
+
+# Local OM-0 training data and model weights (never commit)
+/training-data/
+/artifacts/
+*.pt
+*.safetensors
+*.gguf

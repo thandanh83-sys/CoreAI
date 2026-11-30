@@ -229,21 +229,87 @@ def _require_torch():
         raise RuntimeError("PyTorch is required. Install it in the local Python environment first.")
 
 
+def _read_teacher_jsonl(file_path: Path, tokenizer: ByteTokenizer) -> list[int]:
+    """Load only human-approved, provenance-checked local teacher samples."""
+    from teacher_data_pipeline import load_teacher_registry
+
+    teachers = load_teacher_registry()
+    token_ids: list[int] = []
+    approved_count = 0
+    with file_path.open("r", encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as error:
+                raise ValueError(f"{file_path}:{line_number}: invalid JSON: {error}") from error
+            if not isinstance(record, dict):
+                raise ValueError(f"{file_path}:{line_number}: each JSONL row must be an object")
+
+            review_status = record.get("review_status")
+            if review_status in ("pending", "rejected"):
+                continue
+            if review_status != "approved":
+                raise ValueError(f"{file_path}:{line_number}: review_status must be pending, approved or rejected")
+
+            reviewer = record.get("reviewed_by")
+            if not isinstance(reviewer, str) or not reviewer.strip():
+                raise ValueError(f"{file_path}:{line_number}: approved rows require reviewed_by")
+
+            prompt = record.get("prompt")
+            response = record.get("response")
+            if not isinstance(prompt, str) or not prompt.strip():
+                raise ValueError(f"{file_path}:{line_number}: approved rows require a non-empty prompt")
+            if not isinstance(response, str) or not response.strip():
+                raise ValueError(f"{file_path}:{line_number}: approved rows require a non-empty response")
+
+            provenance = record.get("provenance")
+            if not isinstance(provenance, dict) or provenance.get("source_kind") != "local-open-weights-teacher":
+                raise ValueError(f"{file_path}:{line_number}: unsupported teacher data provenance")
+            teacher_id = provenance.get("teacher_id")
+            profile = teachers.get(teacher_id)
+            if not profile or not profile.get("enabled") or not profile.get("distillation_allowed"):
+                raise ValueError(f"{file_path}:{line_number}: teacher is not approved in CATALOG/index.json")
+            if provenance.get("provider") != "ollama-local":
+                raise ValueError(f"{file_path}:{line_number}: only local Ollama teacher output is accepted")
+            for field in ("model_tag", "weight_license", "license_url"):
+                if provenance.get(field) != profile.get(field):
+                    raise ValueError(f"{file_path}:{line_number}: teacher {field} does not match catalog")
+
+            conversation = f"User:\n{prompt.strip()}\nAssistant:\n{response.strip()}\n"
+            token_ids.extend(tokenizer.encode(conversation))
+            approved_count += 1
+
+    if approved_count == 0:
+        return []
+    return token_ids
+
+
 def _read_corpus(data_path: Path, tokenizer: ByteTokenizer) -> list[int]:
     if not data_path.exists():
         raise FileNotFoundError(f"Training corpus does not exist: {data_path}")
-    files = [data_path] if data_path.is_file() else sorted(data_path.rglob("*.txt"))
-    if data_path.is_file() and data_path.suffix.lower() != ".txt":
-        raise ValueError("A corpus file must use the .txt extension")
+    if data_path.is_file():
+        if data_path.suffix.lower() not in (".txt", ".jsonl"):
+            raise ValueError("A training file must use .txt or reviewed .jsonl")
+        files = [data_path]
+    else:
+        files = sorted([*data_path.rglob("*.txt"), *data_path.rglob("*.jsonl")])
     if not files:
-        raise ValueError("No .txt files found in the supplied corpus directory")
+        raise ValueError("No .txt or .jsonl training files found in the supplied corpus directory")
+
     token_ids: list[int] = []
     for file_path in files:
+        if file_path.suffix.lower() == ".jsonl":
+            token_ids.extend(_read_teacher_jsonl(file_path, tokenizer))
+            continue
         text = file_path.read_text(encoding="utf-8")
         if text.strip():
             token_ids.extend(tokenizer.encode(text))
     if not token_ids:
-        raise ValueError("The supplied corpus contains no non-whitespace text")
+        raise ValueError(
+            "No usable training text found. Teacher JSONL rows must be manually reviewed and marked approved."
+        )
     return token_ids
 
 
@@ -462,7 +528,7 @@ def build_parser():
     parser = argparse.ArgumentParser(description="OpenMind OM-0 from-scratch byte-level language model")
     commands = parser.add_subparsers(dest="command", required=True)
     train_parser = commands.add_parser("train", help="Train OM-0 from random initialization")
-    train_parser.add_argument("--data", required=True, help="Owned/licensed .txt file or directory of .txt files")
+    train_parser.add_argument("--data", required=True, help="Owned/licensed .txt corpus or directory containing .txt and human-approved teacher .jsonl files")
     train_parser.add_argument("--output", default="artifacts/openmind-om0.pt")
     train_parser.add_argument("--steps", type=int, default=1000)
     train_parser.add_argument("--seq-len", type=int, default=128)

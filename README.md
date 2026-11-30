@@ -90,6 +90,8 @@ npm --prefix library run ai:plan -- "Tìm kiếm và tổng hợp ghi chú liên
 
 Mặc định dùng model `qwen2.5:3b` tại `http://127.0.0.1:11434/v1`. Có thể thay model/endpoint bằng `OPENMIND_MODEL`, `OPENMIND_BASE_URL`; `OPENMIND_API_KEY` chỉ dành cho endpoint HTTPS có xác thực. Chat history chỉ lưu trong RAM. Lệnh plan chỉ tạo DAG nháp, không tự thực thi agent. Model weights của Ollama được tải riêng, không lưu trong Git. OpenMind OM-0 là model native khởi tạo ngẫu nhiên; xem docs/AI_GENERATIVE_RUNTIME.md để biết hướng dẫn runtime và huấn luyện. Website GitHub Pages vẫn là trang tĩnh và không tự chạy model.
 
+Quy trình lấy dữ liệu từ các teacher có trọng số mở, duyệt dữ liệu và huấn luyện OM-0 được mô tả trong docs/AI_GENERATIVE_RUNTIME.md.
+
 ## Chạy website cục bộ
 
 Repository là website tĩnh, không cần cài framework để xem giao diện:

@@ -157,3 +157,76 @@ OPENMIND_MODEL=openmind-om0 OPENMIND_BASE_URL=http://127.0.0.1:8765/v1 npm --pre
 API chỉ bind 127.0.0.1, không phải dịch vụ production hoặc endpoint cho mạng công cộng.
 
 Chưa có corpus do người dùng cung cấp, checkpoint chưa được huấn luyện và inference bằng checkpoint thật chưa được chạy trên máy triển khai. CI kiểm tra tokenizer; test forward/backward chỉ chạy khi môi trường có PyTorch. Không coi mã training là bằng chứng model đã học được ngôn ngữ.
+
+
+## 8. Teacher models và huấn luyện dữ liệu tổng hợp có kiểm soát
+
+OM-0 vẫn khởi tạo ngẫu nhiên và giữ tokenizer/kiến trúc riêng. Để có dữ liệu hướng dẫn ban đầu, OpenMind sử dụng **local open-weight teachers** chạy qua Ollama. Teacher chỉ sinh câu trả lời mẫu; không chuyển trọng số, tokenizer hoặc mã nguồn mô hình teacher vào OM-0.
+
+### Teacher đã đăng ký trong CATALOG/index.json
+
+| Teacher | Tag Ollama | Kích thước | Giấy phép trọng số |
+|---|---|---:|---|
+| DeepSeek-R1-Distill-Qwen-1.5B | deepseek-r1:1.5b | 1.5B | MIT, giữ thông báo Qwen2.5 base |
+| Qwen2.5-1.5B | qwen2.5:1.5b | 1.54B | Apache-2.0 |
+| Phi-4-mini-instruct | phi4-mini | 3.8B | MIT |
+| SmolLM2-1.7B-Instruct | smollm2:1.7b | 1.71B | Apache-2.0 |
+
+Nguồn giấy phép và model card được lưu trong CATALOG/index.json. DeepSeek-R1 công bố giấy phép MIT và nêu rõ hỗ trợ distillation; Qwen2.5-1.5B công bố Apache-2.0; Phi-4-mini-instruct công bố MIT. Giấy phép trọng số không phải bảo đảm rằng mọi câu trả lời sinh ra đều không chứa nội dung bên thứ ba; dữ liệu vẫn cần được kiểm tra trước khi sử dụng.
+
+### Nguồn không được dùng làm teacher cho OM-0
+
+Không lấy đầu ra ChatGPT/OpenAI, Gemini API hoặc Claude làm nhãn huấn luyện cho một chatbot tổng quát cạnh tranh. Chính sách OpenAI cấm dùng đầu ra để tạo dữ liệu, tác vụ, đánh giá hoặc huấn luyện mô hình thay thế; điều khoản Gemini API cấm phát triển mô hình cạnh tranh; Anthropic không cho dùng đầu ra Claude để huấn luyện mô hình sinh tổng quát cạnh tranh nếu không có chấp thuận bằng văn bản. Thay vào đó, dùng bản trọng số mở có giấy phép được ghi rõ trong catalog hoặc dữ liệu do bạn sở hữu/có quyền sử dụng.
+
+### Tải teacher weights về máy cá nhân
+
+Cài và khởi chạy Ollama trước, sau đó tải các teacher cần dùng:
+
+~~~bash
+ollama pull deepseek-r1:1.5b
+ollama pull qwen2.5:1.5b
+ollama pull phi4-mini
+ollama pull smollm2:1.7b
+~~~
+
+Có thể bắt đầu với hai model 1.5B để giảm yêu cầu bộ nhớ; Phi-4-mini và SmolLM2 là lựa chọn bổ sung. SmolLM2 được model card mô tả là thiên về tiếng Anh, nên cần kiểm tra kỹ đầu ra tiếng Việt. Model weights chỉ nằm trong kho của Ollama trên máy local, không commit lên Git.
+
+### Sinh tập dữ liệu teacher
+
+OpenMind có 16 prompt mẫu tự viết trong teacher_prompts.jsonl. Tạo câu trả lời mẫu từ ba teacher:
+
+~~~bash
+python library/foundation_models/teacher_data_pipeline.py generate --models deepseek-r1-distill-qwen-1.5b,qwen2.5-1.5b,phi-4-mini-instruct --output ./training-data/om0-teacher.jsonl
+~~~
+
+Mặc định endpoint chỉ được phép là loopback 127.0.0.1, localhost hoặc ::1; pipeline không gửi dữ liệu đến API cloud. Mỗi bản ghi lưu teacher, tag, giấy phép, model card, prompt và cấu hình sinh. Mẫu mới luôn ở trạng thái pending.
+
+### Duyệt dữ liệu trước khi huấn luyện
+
+Xem số lượng, teacher và ID mẫu đang chờ:
+
+~~~bash
+python library/foundation_models/teacher_data_pipeline.py summary --input ./training-data/om0-teacher.jsonl
+~~~
+
+Đọc từng câu trả lời, loại nội dung sai, thiếu căn cứ, trùng lặp hoặc có dấu hiệu sao chép. Chỉ duyệt các ID đã kiểm tra:
+
+~~~bash
+python library/foundation_models/teacher_data_pipeline.py review --input ./training-data/om0-teacher.jsonl --ids ID_MAU_1,ID_MAU_2 --decision approved --reviewed-by local-reviewer
+~~~
+
+Có thể dùng decision rejected để loại mẫu. OM-0 bỏ qua mẫu pending và rejected; bộ đọc JSONL xác minh teacher và giấy phép khớp với catalog, đồng thời yêu cầu reviewed_by.
+
+### Huấn luyện OM-0 từ khởi tạo ngẫu nhiên
+
+~~~bash
+python library/foundation_models/openmind_lm.py train --data ./training-data/om0-teacher.jsonl --output ./artifacts/openmind-om0.pt --steps 1000
+~~~
+
+Đây là **response distillation/SFT dạng văn bản**, không phải logit distillation. OM-0 học dự đoán token từ hội thoại đã duyệt; nó không nhận trọng số hoặc tokenizer của teacher.
+
+16 prompt mẫu chỉ là bài kiểm tra luồng dữ liệu, không đủ để tạo mô hình tổng quát có chất lượng tốt. Cần mở rộng tập nhiệm vụ, dữ liệu nền hợp pháp, nhiều mẫu được kiểm duyệt, tập validation độc lập và đánh giá factuality trước khi tăng quy mô huấn luyện. Không đưa teacher output chưa kiểm tra vào tập train.
+
+### Dữ liệu và checkpoint nằm ngoài Git
+
+Các đường dẫn cục bộ training-data/ và artifacts/, cùng tệp trọng số .pt, .safetensors và .gguf được ignore. Không commit teacher weights, dữ liệu sinh hoặc checkpoint vào repository.

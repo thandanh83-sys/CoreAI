@@ -4479,6 +4479,85 @@
     "authority": "CATALOG/index.json#runtime_components",
     "manifests": "Legacy metadata only; never read by runtime discovery.",
     "sources": "Research references only; never imported or executed by the runtime.",
-    "model_weights": "Never committed; created locally by explicitly requested training."
-  }
+    "model_weights": "Never committed; created locally by explicitly requested training.",
+    "teacher_data": {
+      "mode": "local-open-weights-only",
+      "endpoint": "Ollama loopback only",
+      "human_review_required": true,
+      "accepted_review_status": "approved",
+      "outputs_are_not_automatically_copyright_clear": true,
+      "restricted_teacher_sources": [
+        "OpenAI/ChatGPT",
+        "Google Gemini API",
+        "Anthropic/Claude"
+      ],
+      "note": "Do not use proprietary service outputs to build a competing general-purpose model. Generated teacher samples remain pending until reviewed."
+    }
+  },
+  "teacher_models": [
+    {
+      "schema_version": 1,
+      "id": "deepseek-r1-distill-qwen-1.5b",
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "provider": "ollama-local",
+      "model_tag": "deepseek-r1:1.5b",
+      "parameters": "1.5B",
+      "weight_license": "MIT (DeepSeek-R1) with Qwen2.5 base-model notice",
+      "license_url": "https://github.com/deepseek-ai/DeepSeek-R1/blob/main/LICENSE",
+      "model_card_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "library_url": "https://ollama.com/library/deepseek-r1",
+      "distillation_allowed": true,
+      "suggested": true,
+      "enabled": true,
+      "usage_basis": "DeepSeek-R1 project explicitly permits distillation; preserve the Qwen2.5 base-model license and attribution."
+    },
+    {
+      "schema_version": 1,
+      "id": "qwen2.5-1.5b",
+      "name": "Qwen2.5-1.5B",
+      "provider": "ollama-local",
+      "model_tag": "qwen2.5:1.5b",
+      "parameters": "1.54B",
+      "weight_license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "library_url": "https://ollama.com/library/qwen2.5",
+      "distillation_allowed": true,
+      "suggested": true,
+      "enabled": true,
+      "usage_basis": "Local open-weight model under Apache-2.0; review generated text independently and retain license provenance."
+    },
+    {
+      "schema_version": 1,
+      "id": "phi-4-mini-instruct",
+      "name": "Microsoft Phi-4-mini-instruct",
+      "provider": "ollama-local",
+      "model_tag": "phi4-mini",
+      "parameters": "3.8B",
+      "weight_license": "MIT",
+      "license_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "model_card_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "library_url": "https://ollama.com/library/phi4-mini",
+      "distillation_allowed": true,
+      "suggested": false,
+      "enabled": true,
+      "usage_basis": "Local open-weight model whose model card states MIT; review generated text independently and retain license provenance."
+    },
+    {
+      "schema_version": 1,
+      "id": "smollm2-1.7b",
+      "name": "HuggingFaceTB SmolLM2-1.7B-Instruct",
+      "provider": "ollama-local",
+      "model_tag": "smollm2:1.7b",
+      "parameters": "1.71B",
+      "weight_license": "Apache-2.0",
+      "license_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "model_card_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "library_url": "https://ollama.com/library/smollm2",
+      "distillation_allowed": true,
+      "suggested": false,
+      "enabled": true,
+      "usage_basis": "Local open-weight model under Apache-2.0; model card notes primarily English performance, so review Vietnamese outputs carefully."
+    }
+  ]
 }

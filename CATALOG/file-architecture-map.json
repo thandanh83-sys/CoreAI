@@ -2,11 +2,11 @@
   "schema_version": 1,
   "branch": "main",
   "source_snapshot_commit": "8c4c380db0de270c5abf8c2bcf6c9d99a3823f30",
-  "generated_from": "Complete parent-repository Git tree plus reviewed native runtime and model contracts",
+  "generated_from": "Parent repository inventory plus reviewed local teacher-data and OM-0 training contracts",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 790,
-    "architecture_records": 790,
+    "tracked_file_paths": 792,
+    "architecture_records": 792,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,7 +18,7 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 790,
+    "file_count": 792,
     "files_by_entity_class": {
       "TestBenchmark": 71,
       "Configuration": 11,
@@ -30,7 +30,7 @@
       "Proxy": 2,
       "Documentation": 85,
       "Bot": 1,
-      "Asset": 30,
+      "Asset": 31,
       "UI": 8,
       "Module": 45,
       "AI": 12,
@@ -38,7 +38,7 @@
       "SchemaRule": 78,
       "PlatformAdapter": 3,
       "Core": 14,
-      "Tooling": 17,
+      "Tooling": 18,
       "Playbook": 1
     },
     "components": 65,
@@ -10618,6 +10618,54 @@
         "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
       },
       "evidence_level": "CODE_AND_TEST",
+      "io_evidence": "CODE_AND_TEST",
+      "content_review": "CONTENT_REVIEWED_FOR_THIS_CHANGE",
+      "review_required": false
+    },
+    {
+      "file_id": "om-file:library/foundation_models/teacher_data_pipeline.py",
+      "path": "library/foundation_models/teacher_data_pipeline.py",
+      "entity_class": "Tooling",
+      "owner_entity_class": null,
+      "component_id": null,
+      "domain": "foundation-models",
+      "role": "local-open-weight-teacher-data-generation-review-and-provenance",
+      "lifecycle_state": "ACTIVE_LOCAL_TRAINING_PIPELINE",
+      "input_contract": [
+        "Catalogued local Ollama teacher models and authored prompt JSONL."
+      ],
+      "output_contract": [
+        "Pending-review teacher response JSONL with license and model provenance."
+      ],
+      "composability": {
+        "composable_with": [],
+        "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      },
+      "evidence_level": "CODE_AND_TEST",
+      "io_evidence": "CODE_AND_TEST",
+      "content_review": "CONTENT_REVIEWED_FOR_THIS_CHANGE",
+      "review_required": false
+    },
+    {
+      "file_id": "om-file:library/foundation_models/teacher_prompts.jsonl",
+      "path": "library/foundation_models/teacher_prompts.jsonl",
+      "entity_class": "Asset",
+      "owner_entity_class": null,
+      "component_id": null,
+      "domain": "foundation-models",
+      "role": "original-seed-prompts-for-teacher-data-generation",
+      "lifecycle_state": "ACTIVE_LOCAL_TRAINING_PIPELINE",
+      "input_contract": [
+        "Original task prompts for Vietnamese, STEM, programming, reading and factuality."
+      ],
+      "output_contract": [
+        "Structured JSONL prompts for multiple local teachers."
+      ],
+      "composability": {
+        "composable_with": [],
+        "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      },
+      "evidence_level": "CONTENT_REVIEWED",
       "io_evidence": "CODE_AND_TEST",
       "content_review": "CONTENT_REVIEWED_FOR_THIS_CHANGE",
       "review_required": false
