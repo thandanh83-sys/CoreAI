@@ -13,9 +13,9 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Component manifests | 64 | Manifest tìm thấy dưới `library/`, có 1 adapter Transformers.js đang disabled |
-| Enabled components | 63 | Thành phần được bật trong catalog phát hiện |
-| Machine-learning modules | 6 | Naive Bayes, KNN, Decision Tree, K-Means, Q-Learning và Collaborative Filtering |
+| Component manifests | 65 | Manifest tìm thấy dưới `library/`, có 1 adapter Transformers.js đang disabled |
+| Enabled components | 64 | Thành phần được bật trong catalog phát hiện |
+| Machine-learning modules | 7 | Naive Bayes, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Q-Learning và Collaborative Filtering |
 | Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | 48 AI submodules + 16 submodules nền tảng/nguồn khác; tất cả vẫn là reference cho tới khi được chuyển hóa và kiểm thử |
@@ -23,7 +23,7 @@ Registry chỉ quét `library/`; archive không được tự động import ho�
 | AI metadata-only references | 17 | Đã rà soát nhưng chưa nhập mã nguồn |
 | Task-bot blueprints | 9 | Cấu hình vai trò trong `agents/bots/registry.json`; chưa phải bot runtime |
 
-Số liệu hiện tại được đối chiếu với `CATALOG/discovered-components.json` và `CATALOG/discovered-agents.json`. Snapshot Git-tree 955 entries ở commit `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` là baseline lịch sử, không phải số file của HEAD hiện tại. Component count bao gồm module experimental bật trong manifest; điều đó không đồng nghĩa chúng đã sẵn sàng production. Agent manifests vẫn là **5**.
+Số liệu hiện tại được đối chiếu với `CATALOG/discovered-components.json` và `CATALOG/discovered-agents.json`. Snapshot Git-tree 955 entries ở commit `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` là baseline lịch sử, không phải số file của HEAD hiện tại. Component count bao gồm module ensemble vừa được kiểm thử trên fixture synthetic; điều đó không đồng nghĩa ensemble đã chứng minh ưu thế trên dữ liệu production. Agent manifests vẫn là **5**.
 
 
 File inventory đầy đủ được ghi tại [OpenMind File Inventory](OPENMIND_FILE_INVENTORY.md); định hướng tự phát triển và kết hợp năng lực nằm trong [Self-Development Master Plan](OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md) và [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md). Lộ trình đọc khuyến nghị được tập trung tại [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md). Đây là điểm vào để phân biệt implementation hiện tại, capability mới có nền tảng, đề xuất chưa làm và source tham khảo.
