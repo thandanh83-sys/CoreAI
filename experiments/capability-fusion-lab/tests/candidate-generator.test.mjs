@@ -99,6 +99,9 @@ test("rejects unknown native component and registered agent references", () => {
   }];
   const report = generateCollisionCandidates({ components, bots: invalidBots, registeredAgentIds: ["agent"] });
   assert.equal(report.bot_pair_count, 0);
+  assert.equal(report.bot_composition_audit[0].status, "BLOCKED_UNKNOWN_NATIVE_REFERENCE");
+  assert.deepEqual(report.bot_composition_audit[0].missing_component_ids, ["does-not-exist"]);
+  assert.deepEqual(report.bot_composition_audit[0].missing_agent_ids, ["unknown-agent"]);
   assert.equal(report.bot_component_pair_count, components.length);
   assert.equal(report.bot_pairs.length, 0);
   const validPair = generateCollisionCandidates({ components, bots: [invalidBots[0], bots[0]], registeredAgentIds: ["agent"] });
@@ -110,6 +113,8 @@ test("rejects unknown native component and registered agent references", () => {
 test("real OpenMind registry produces 36 bot pairs and reference group combinations", async () => {
   const report = await loadCollisionCandidates();
   assert.equal(report.source_bot_blueprint_count, 9);
+  assert.equal(report.bot_composition_audit_count, 9);
+  assert.ok(report.bot_composition_audit.every(item => item.status === "NATIVE_BLUEPRINT_REFERENCES_VALID_NO_RUNTIME"));
   assert.equal(report.bot_pair_count, 36);
   assert.equal(report.bot_component_pair_count, 9 * 64);
   assert.equal(report.bot_agent_pair_count, 9 * 5);
