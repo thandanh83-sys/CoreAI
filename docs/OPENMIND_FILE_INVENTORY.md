@@ -1,11 +1,11 @@
 # OpenMind — Complete File Inventory
 
 - Branch: `main`
-- Snapshot commit: `b587fce55b7d605250845ba47f37bfc85212072b`
-- Parent-repository tracked file blobs: **776**
+- Snapshot commit: `2af3b5b5be979eb60b06b358284e530f2010ff80`
+- Parent-repository tracked file blobs: **777**
 - Submodule gitlinks: **64**
-- Combined tracked entries (files + submodule pointers): **840**
-- Recursive tree entries including directories: **1133**
+- Combined tracked entries (files + submodule pointers): **841**
+- Recursive tree entries including directories: **1134**
 - Git tree truncated: **false**
 
 > This is the complete tracked-file list for the parent repository. The 64 submodule pointers refer to separate Git repositories; their internal files are not expanded here. See the machine-readable [inventory JSON](../CATALOG/repository-file-inventory.json).
@@ -24,7 +24,7 @@
 | `configs` | 11 |
 | `css` | 1 |
 | `docs` | 44 |
-| `experiments` | 5 |
+| `experiments` | 6 |
 | `index.html` | 1 |
 | `js` | 1 |
 | `knowledge` | 1 |
@@ -37,7 +37,7 @@
 | `scripts` | 14 |
 | `sources` | 351 |
 | `tools` | 2 |
-| **Total** | **776** |
+| **Total** | **777** |
 
 ## Library domain counts
 
@@ -235,13 +235,14 @@
 - `docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md`
 - `docs/UNIFIED_MEMORY.md`
 
-### `experiments` (5)
+### `experiments` (6)
 
 - `experiments/README.md`
 - `experiments/capability-fusion-lab/README.md`
 - `experiments/capability-fusion-lab/analyze.mjs`
 - `experiments/capability-fusion-lab/matrix.json`
 - `experiments/capability-fusion-lab/tests/analyze.test.mjs`
+- `experiments/capability-fusion-lab/tests/composition.integration.test.mjs`
 
 ### `index.html` (1)
 

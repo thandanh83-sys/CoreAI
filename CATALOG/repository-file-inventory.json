@@ -2,14 +2,14 @@
   "schema_version": 1,
   "generated_from": "GitHub recursive Git tree",
   "branch": "main",
-  "snapshot_commit": "b587fce55b7d605250845ba47f37bfc85212072b",
+  "snapshot_commit": "2af3b5b5be979eb60b06b358284e530f2010ff80",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1133,
-    "tracked_blobs": 776,
+    "tree_entries": 1134,
+    "tracked_blobs": 777,
     "submodule_gitlinks": 64,
-    "tracked_entries": 840
+    "tracked_entries": 841
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -23,7 +23,7 @@
     "configs": 11,
     "css": 1,
     "docs": 44,
-    "experiments": 5,
+    "experiments": 6,
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
@@ -621,7 +621,7 @@
     },
     {
       "path": "docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md",
-      "size": 11215,
+      "size": 11331,
       "mode": "100644"
     },
     {
@@ -692,6 +692,11 @@
     {
       "path": "experiments/capability-fusion-lab/tests/analyze.test.mjs",
       "size": 3201,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/capability-fusion-lab/tests/composition.integration.test.mjs",
+      "size": 3379,
       "mode": "100644"
     },
     {
