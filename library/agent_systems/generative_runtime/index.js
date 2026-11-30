@@ -886,7 +886,7 @@ export class OpenMindGenerativeRuntime {
       if (taskIntent === "generative.reply") {
         const requestedSessionId = envelope.session?.sessionId || requestId;
         const isolatedSessionId = "om-" + createHash("sha256")
-          .update([authenticated.tenantId || "", authenticated.id, requestedSessionId].join("\\0"))
+          .update(JSON.stringify([authenticated.tenantId || "", authenticated.id, requestedSessionId]))
           .digest("hex")
           .slice(0, 48);
         result = await this.reply({
