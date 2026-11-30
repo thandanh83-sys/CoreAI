@@ -1,7 +1,7 @@
 # OpenMind — File Architecture Map
 
 **Snapshot:** `1a7f455388bed8a6dbdd5009da83f32788ced837`  
-**Coverage:** 785 tracked file paths; 64 pinned submodule pointers are separately enumerated. The source Git tree is complete and not truncated.
+**Coverage:** 787 tracked file paths; 64 pinned submodule pointers are separately enumerated. The source Git tree is complete and not truncated.
 
 ## Purpose
 
@@ -33,7 +33,7 @@ Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG
 | `Platform` | 1 |
 | `Bot` | 1 |
 | `Playbook` | 1 |
-| **Total** | **785** |
+| **Total** | **787** |
 
 ## Entity registries
 
@@ -68,7 +68,7 @@ Each entry in the JSON map includes:
 
 A component manifest declares capability and dependency metadata, not every runtime function signature. The map therefore marks exact entrypoint schemas as requiring source/API/test review. The **30 unmatched files under `library/` are explicitly classified as `Unknown` and need content review**; no responsibilities are invented for them.
 
-Submodules are recorded as pinned Git references. Their internal trees are not included in the 785 parent-repository file records.
+Submodules are recorded as pinned Git references. Their internal trees are not included in the 787 parent-repository file records.
 
 ## Native-first composition rules
 
