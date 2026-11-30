@@ -53,7 +53,7 @@
     "files_needing_content_review": 54,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 37,
-    "generated_candidate_hypotheses": 1833,
+    "generated_candidate_hypotheses": 1900,
     "reference_only_relation_records": 5465
   },
   "io_profiles": {

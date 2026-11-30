@@ -44,7 +44,7 @@ OpenMindGenerativeRuntime
 
 | Lớp | Nội dung có trong repository | Trạng thái đúng |
 |---|---:|---|
-| Runtime components | 65 component | 64 bật trong catalog, 1 bị tắt |
+| Runtime components | 66 component | 65 bật trong catalog, 1 bị tắt |
 | Native agent registry | 5 agent | Registry động từ component manifest |
 | Master / Core profiles | 5 / 5 | Hồ sơ định tuyến và cấu hình orchestration |
 | Task bots | 9 bot | Blueprint; runtime chỉ báo phần composition đã được nạp |

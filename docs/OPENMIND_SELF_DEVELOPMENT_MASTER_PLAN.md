@@ -248,10 +248,10 @@ The nine bot entries in `agents/bots/registry.json` now distinguish **native com
 
 The mapping covers Research Analyst, Study Tutor, Software Engineer, Document Analyst, Content Studio, Voice Assistant, Multimodal Observer, Project Coordinator and Robotics Researcher. It does not claim that each bot can perform its full mission end to end. For example, native ASR/TTS, PDF/DOCX parsing, sandboxed code execution, multimodal inference, distributed queues and robotics adapters remain gaps.
 
-`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates **7,402 relationship records, separated into 1,833 candidate hypotheses, 5,465 reference-only relations, 95 already-declared blueprint relations and 9 blocked disabled-component relations**:
-- 1,261 component-pair hypotheses across same-type, same-category and selected cross-category collisions;
+`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates **7,469 relationship records, separated into 1,900 candidate hypotheses, 5,465 reference-only relations, 95 already-declared blueprint relations and 9 blocked disabled-component relations**:
+- 1,319 component-pair hypotheses across same-type, same-category and selected cross-category collisions;
 - 36 bot-to-bot pairs;
-- 576 bot-to-component extensions;
+- 585 bot-to-component relations not blocked by a disabled component (including already-declared blueprint relations);
 - 45 bot-to-agent pairs;
 - 72 bot-to-platform-group pairs;
 - 63 bot-to-proxy-group pairs;
@@ -261,11 +261,11 @@ The mapping covers Research Analyst, Study Tutor, Software Engineer, Document An
 - cross-category pairs selected from an explicit interaction map;
 - every bot-to-bot pair derived from native compositions (9 choose 2 = 36).
 
-The generator records missing/disabled references, duplicate IDs inside bot blueprints, invalid platform/proxy component references, direct dependency evidence, shared declared capabilities, participating categories, component status, and capability gaps. It distinguishes dependency-backed pairs from weak category/type heuristics. The current registry has 30 native component dependency edges, of which 25 occur inside generated component-pair hypotheses. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
+The generator records missing/disabled references, duplicate IDs inside bot blueprints, invalid platform/proxy component references, direct dependency evidence, shared declared capabilities, participating categories, component status, and capability gaps. It distinguishes dependency-backed pairs from weak category/type heuristics. The current registry has 37 native component dependency edges, of which 32 occur inside generated component-pair hypotheses. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
 
 ## 14. Inventory and development discipline
 
-The current parent repository has **787 tracked file blobs and 64 submodule pointers**. The submodule internals are not part of the parent file count. Every tracked path is classified in [OPENMIND_FILE_ARCHITECTURE.md](OPENMIND_FILE_ARCHITECTURE.md); the complete paths and pins are in [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [repository-file-inventory.json](../CATALOG/repository-file-inventory.json).
+The current parent repository has **829 tracked file blobs and 64 submodule pointers**. The submodule internals are not part of the parent file count. Every tracked path is classified in [OPENMIND_FILE_ARCHITECTURE.md](OPENMIND_FILE_ARCHITECTURE.md); the complete paths and pins are in [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [repository-file-inventory.json](../CATALOG/repository-file-inventory.json).
 
 No new upstream repository is added by default. New development should:
 1. Start from a specific capability gap in the native catalog.
