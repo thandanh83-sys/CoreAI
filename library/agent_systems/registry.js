@@ -260,34 +260,3 @@ export async function createOpenMindMasterNetwork(options = {}) {
  * Compose a primary Master and specialist Masters from CATALOG/index.json.
  * Child Cores inherit shared services while allowing domain-local overrides.
  */
-export async function createOpenMindMasterNetwork(options = {}) {
-  if (!options || typeof options !== "object" || Array.isArray(options)) throw new TypeError("options must be an object");
-  const {masterProfiles:providedProfiles=null,catalogIndexPath:catalogPath=catalogIndexPath,core=openMindCore,...masterOptions}=options;
-  const index=JSON.parse(await readFile(catalogPath,"utf8"));
-  const profiles=providedProfiles||index.master_profiles;
-  if(!Array.isArray(profiles)||!profiles.length)throw new Error("CATALOG/index.json must define master_profiles");
-  const primaryProfiles=profiles.filter(profile=>profile?.role==="primary");
-  if(primaryProfiles.length!==1)throw new Error("Master network requires exactly one primary profile");
-  const primaryProfile=primaryProfiles[0];
-  const createProfileMaster=(profile,selectedCore,extra={})=>createOpenMindMaster({
-    ...masterOptions,...extra,core:selectedCore,id:profile.id,
-    capabilityPatterns:profile.capability_patterns||[],
-    capabilityCategories:profile.capability_categories||null
-  });
-  const primary=await createProfileMaster(primaryProfile,core);
-  const council=new OpenMindMasterCouncil({primary,id:"openmind-master-council"});
-  const sharedRouter=core.getService("modelProviderRouter");
-  for(const profile of profiles.filter(item=>item.role==="specialist")){
-    if(typeof profile.id!=="string"||!profile.id.trim())throw new TypeError("Every specialist Master requires an id");
-    const specialistCore=profile.core_id&&typeof core.createChildCore==="function"
-      ?core.createChildCore({id:profile.core_id}):core;
-    const specialistOptions={...masterOptions};
-    delete specialistOptions.providers;
-    delete specialistOptions.openAICompatible;
-    delete specialistOptions.modelProviderRouter;
-    if(sharedRouter)specialistOptions.modelProviderRouter=sharedRouter;
-    const master=await createProfileMaster(profile,specialistCore,specialistOptions);
-    council.register(master,{id:profile.id,role:"specialist",priority:profile.priority??0,keywords:profile.keywords||[]});
-  }
-  return council;
-}
