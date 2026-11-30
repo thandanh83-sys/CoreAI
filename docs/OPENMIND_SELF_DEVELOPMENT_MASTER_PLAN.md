@@ -226,7 +226,7 @@ More files, more agents, more source repositories or more model names do not by 
 - External source collection: frozen by project policy; future work prioritizes native adaptation and original implementation.
 
 
-## 11. AI breadth and selection discipline
+## 12. AI breadth and selection discipline
 
 The [OpenMind AI Breadth Map](OPENMIND_AI_BREADTH_MAP.md) defines AI as a system spanning representation, perception, learning, knowledge, memory, reasoning, agents, orchestration, tools, platforms, network/proxy infrastructure, governance and operations. It distinguishes same-layer composition from cross-layer composition and explains why platform/proxy catalogs are not active services.
 
@@ -235,7 +235,7 @@ The second fusion wave adds 22 hypotheses. The analyzer treats **any declared fu
 A combination survives only when it beats a baseline on declared metrics, passes failure-injection and security tests, preserves provenance and can be rolled back. No agent may approve its own policy or silently modify its own governing code.
 
 
-## 12. Native bot compositions and collision generation
+## 13. Native bot compositions and collision generation
 
 The nine bot entries in `agents/bots/registry.json` now distinguish **native composition** from **research references**:
 - `native_composition.component_ids` is the set of OpenMind-owned components proposed for that bot.
@@ -245,7 +245,7 @@ The nine bot entries in `agents/bots/registry.json` now distinguish **native com
 
 The mapping covers Research Analyst, Study Tutor, Software Engineer, Document Analyst, Content Studio, Voice Assistant, Multimodal Observer, Project Coordinator and Robotics Researcher. It does not claim that each bot can perform its full mission end to end. For example, native ASR/TTS, PDF/DOCX parsing, sandboxed code execution, multimodal inference, distributed queues and robotics adapters remain gaps.
 
-`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates:
+`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates **1,223 unique component pairs at the current 64-component snapshot**:
 - same-type component pairs;
 - same-category component pairs;
 - cross-category pairs selected from an explicit interaction map;
@@ -253,7 +253,7 @@ The mapping covers Research Analyst, Study Tutor, Software Engineer, Document An
 
 The generator records missing/disabled references, participating categories, component status, and capability gaps. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
 
-## 13. Inventory and development discipline
+## 14. Inventory and development discipline
 
 At the current snapshot the parent repository has 781 tracked blobs and 64 submodule pointers. The submodule internals are not part of the parent tree file count. The complete parent file path list and pin hashes are in [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [repository-file-inventory.json](../CATALOG/repository-file-inventory.json).
 
