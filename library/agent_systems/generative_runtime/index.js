@@ -88,8 +88,14 @@ export async function loadOpenMindCatalogs({
 } = {}) {
   if (!isRecord(paths)) throw new TypeError("paths must be an object");
   const selectedPaths = { ...DEFAULT_CATALOG_PATHS, ...paths };
+  const index = await readJson(repositoryRoot, selectedPaths.index);
+  if (!Object.prototype.hasOwnProperty.call(paths, "botRegistry") && typeof index.bot_registry === "string") {
+    selectedPaths.botRegistry = index.bot_registry;
+  }
   const entries = await Promise.all(
-    Object.entries(selectedPaths).map(async ([key, path]) => [key, await readJson(repositoryRoot, path)])
+    Object.entries(selectedPaths).map(async ([key, path]) =>
+      key === "index" ? [key, index] : [key, await readJson(repositoryRoot, path)]
+    )
   );
   return Object.fromEntries(entries);
 }
@@ -433,6 +439,11 @@ export class OpenMindGenerativeRuntime {
     masterCouncil = null,
     conversation = null,
     botRuntime = null,
+    hostAgent = null,
+    principalResolver = null,
+    botTools = {},
+    botPolicy = null,
+    botEventBus = null,
     knowledge = null,
     systemPrompt = DEFAULT_SYSTEM_PROMPT
   } = {}) {
@@ -473,7 +484,15 @@ export class OpenMindGenerativeRuntime {
     this.botRuntime = botRuntime || new UnifiedBotRuntime({
       bots: asArray(catalogs.botRegistry?.bots),
       conversation: this._conversation(),
-      knowledge
+      knowledge,
+      registry,
+      componentRegistry,
+      core,
+      hostAgent: hostAgent || core?.getService?.("hostAgent") || null,
+      principalResolver,
+      tools: botTools,
+      policy: botPolicy,
+      eventBus: botEventBus
     });
     this.records = buildCatalogRecords(catalogs, componentRegistry, registry);
   }
@@ -547,6 +566,7 @@ export class OpenMindGenerativeRuntime {
       canExecutePlan: Boolean(this.masterCouncil) && executable.canExecuteTask,
       capabilityGaps: [
         ...composition.capabilityGaps,
+        ...(executable.capabilityGaps || []),
         ...(executable.limitation ? [executable.limitation] : [])
       ]
     } : composition;
@@ -586,6 +606,8 @@ export class OpenMindGenerativeRuntime {
       bots: {
         total: bots.length,
         ready: bots.filter(bot => bot.status === "READY").length,
+        partiallyAvailable: bots.filter(bot => bot.status === "PARTIALLY_AVAILABLE").length,
+        unavailable: bots.filter(bot => bot.status === "UNAVAILABLE").length,
         partiallyComposed: bots.filter(bot => bot.compositionStatus === "PARTIAL_RUNTIME_COMPOSITION").length,
         blueprintOnly: bots.filter(bot => bot.status === "BLUEPRINT_ONLY_NOT_RUNTIME").length
       },
@@ -906,6 +928,11 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     masterCouncil,
     conversation: options.conversation || core.getService("generativeConversation"),
     botRuntime: options.botRuntime || null,
+    hostAgent: options.hostAgent || core.getService("hostAgent") || null,
+    principalResolver: options.principalResolver || null,
+    botTools: options.botTools || core.getService("botTools") || {},
+    botPolicy: options.botPolicy || core.getService("botPolicy") || null,
+    botEventBus: options.botEventBus || core.getService("eventBus") || null,
     knowledge,
     systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT
   });

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "CATALOG/index.json#runtime_components",
-  "component_count": 66,
-  "enabled_count": 65,
+  "component_count": 67,
+  "enabled_count": 66,
   "components": [
     {
       "schema_version": 1,
@@ -2453,6 +2453,50 @@
       "manifest_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/component.json",
       "component_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter",
       "entrypoint_path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/index.js"
+    },
+    {
+      "schema_version": 1,
+      "id": "unified-bot-runtime",
+      "type": "system",
+      "name": "Unified Bot Runtime",
+      "version": "1.0.0",
+      "category": "agent_systems",
+      "description": "Catalog-backed execution runtime for the nine OpenMind task bots. Routes only registered local agent capabilities, configured text generation, actual modality adapters and HostAgent-governed side effects; missing dependencies return explicit unavailable results.",
+      "enabled": true,
+      "entrypoint": "index.js",
+      "export": "UnifiedBotRuntime",
+      "capabilities": [
+        "register-and-inspect-catalog-bots",
+        "dispatch-only-declared-agent-capabilities",
+        "execute-configured-model-conversations",
+        "execute-configured-modality-adapters",
+        "bound-bot-collaboration-and-delegation",
+        "enforce-task-timeouts-and-retries",
+        "route-side-effects-through-host-agent"
+      ],
+      "keywords": [
+        "unified bot runtime",
+        "task bot registry",
+        "agent dispatch",
+        "capability gating",
+        "bounded delegation",
+        "host agent",
+        "runtime readiness"
+      ],
+      "tags": [
+        "catalog-backed",
+        "capability-gated",
+        "no-synthetic-fallback-success",
+        "provider-aware",
+        "modality-aware",
+        "host-agent-governed"
+      ],
+      "dependencies": [
+        "nodejs-standard-library"
+      ],
+      "manifest_path": "library/agent_systems/unified_bot_runtime/component.json",
+      "component_path": "library/agent_systems/unified_bot_runtime",
+      "entrypoint_path": "library/agent_systems/unified_bot_runtime/index.js"
     },
     {
       "schema_version": 1,

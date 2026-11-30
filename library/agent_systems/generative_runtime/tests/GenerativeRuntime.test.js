@@ -121,10 +121,15 @@ function makeRuntime({ conversation = null, masterCouncil = null } = {}) {
       return [{
         capability: "search-local-knowledge",
         agentKey: "local-knowledge",
+        componentId: "local-knowledge-agent",
         agentName: "Local Knowledge Agent",
         category: "agent_systems"
       }];
-    }
+    },
+    async dispatch() {
+      return { answer: "Grounded local result", matches: [] };
+    },
+    detectIntent() { return null; }
   };
   return new OpenMindGenerativeRuntime({
     catalogs: makeCatalogs(),
@@ -146,7 +151,7 @@ test("unified search preserves the distinction between support and deployed prox
 test("bot status resolves only declared and actually loaded agent components", () => {
   const runtime = makeRuntime();
   const bot = runtime.getBotStatus("study-tutor");
-  assert.equal(bot.status, "READY");
+  assert.equal(bot.status, "PARTIALLY_AVAILABLE");
   assert.equal(bot.compositionStatus, "PARTIAL_RUNTIME_COMPOSITION");
   assert.deepEqual(bot.loadedComponents, ["local-knowledge-agent"]);
   assert.deepEqual(bot.activeCapabilities.map(item => item.capability), ["search-local-knowledge"]);
@@ -159,7 +164,8 @@ test("catalog summary covers bot, platform, proxy and metadata inventories", () 
   const runtime = makeRuntime();
   const summary = runtime.getCatalogSummary();
   assert.equal(summary.bots.total, 1);
-  assert.equal(summary.bots.ready, 1);
+  assert.equal(summary.bots.ready, 0);
+  assert.equal(summary.bots.partiallyAvailable, 1);
   assert.equal(summary.proxies.total, 1);
   assert.equal(summary.platforms.total, 1);
   assert.equal(summary.metadataFields, 1);
@@ -272,19 +278,21 @@ test("automatic output language follows the detected input language", async()=>{
 });
 
 
-test("explicit bot replies execute through the unified bot runtime without a model", async () => {
+test("explicit bot requests do not report a successful answer without a model or matching local capability", async () => {
   const runtime = makeRuntime();
   const result = await runtime.reply({ sessionId: "bot-session", message: "Giải thích định luật Newton", botId: "study-tutor" });
-  assert.equal(result.ok, true);
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "BOT_CAPABILITY_UNAVAILABLE");
   assert.equal(result.bot.id, "study-tutor");
-  assert.equal(result.mode, "local-tutor-intake");
 });
 
 test("runtime exposes independent bot dispatch and collaboration APIs", async () => {
   const runtime = makeRuntime();
   const status = runtime.getStatus();
   assert.equal(status.botRuntime.total, 1);
-  assert.equal(status.botRuntime.ready, 1);
+  assert.equal(status.botRuntime.ready, 0);
+  assert.equal(status.botRuntime.partiallyAvailable, 1);
   const result = await runtime.runBot({ text: "Tạo dàn ý" }, { botId: "study-tutor" });
-  assert.equal(result.ok, true);
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "BOT_CAPABILITY_UNAVAILABLE");
 });

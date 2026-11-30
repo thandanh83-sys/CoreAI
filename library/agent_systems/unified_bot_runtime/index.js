@@ -1,35 +1,507 @@
-const DEFAULT_TIMEOUT_MS=45000,MAX_HISTORY=30,MAX_DEPTH=2;
-const PROFILES={
-"research-analyst":["research","Nghiên cứu có căn cứ; phân biệt dữ kiện, suy luận và điều chưa xác minh."],
-"study-tutor":["tutor","Gia sư Toán, Lý, Hóa, Văn, Anh. Giải thích theo bước và kiểm tra kết quả."],
-"software-engineer":["engineering","Phân tích mã, đề xuất patch và kiểm thử; không tự ghi tệp hoặc chạy shell nếu chưa cấp quyền."],
-"document-analyst":["document","Phân tích tài liệu dựa trên nội dung được cung cấp; nêu rõ vị trí bằng chứng."],
-"content-studio":["content","Lập dàn ý, viết và biên tập; không thêm dữ kiện thiếu căn cứ."],
-"voice-assistant":["voice","Xử lý hội thoại; chỉ tuyên bố đã nghe/phát âm thanh khi adapter xác nhận."],
-"multimodal-observer":["multimodal","Phân tích đa phương thức dựa trên adapter thực tế; phân biệt quan sát và suy luận."],
-"project-coordinator":["coordinator","Chia mục tiêu, giao đúng bot, theo dõi phụ thuộc và hợp nhất kết quả."],
-"robotics-researcher":["robotics","Nghiên cứu và mô phỏng ngoại tuyến; không điều khiển thiết bị vật lý."]};
-const isRecord=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
-const text=x=>String(x??"").trim();
-const norm=x=>text(x).normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/giu,"d").toLowerCase();
-const id=()=> "run-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
-function timeout(ms,signal){let timer,listener;const promise=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error("Bot execution timed out"),{code:"BOT_TIMEOUT"})),ms);if(signal){listener=()=>{const e=new Error("Task aborted");e.name="AbortError";reject(e);};signal.addEventListener("abort",listener,{once:true});if(signal.aborted)listener();}});return{promise,clear(){clearTimeout(timer);if(signal&&listener)signal.removeEventListener("abort",listener);}};}
-export class UnifiedBotRuntime{
- constructor({bots=[],conversation=null,knowledge=null,tools={},policy=null,eventBus=null,maxParallel=3,maxDelegations=8,timeoutMs=DEFAULT_TIMEOUT_MS}={}){if(!Array.isArray(bots))throw new TypeError("bots must be an array");if(conversation!==null&&typeof conversation.reply!=="function")throw new TypeError("conversation must implement reply()");if(!isRecord(tools))throw new TypeError("tools must be an object");if(policy!==null&&typeof policy!=="function")throw new TypeError("policy must be a function");if(!Number.isInteger(maxParallel)||maxParallel<1||maxParallel>8)throw new RangeError("maxParallel must be 1..8");if(!Number.isInteger(maxDelegations)||maxDelegations<0||maxDelegations>32)throw new RangeError("maxDelegations must be 0..32");if(!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>300000)throw new RangeError("timeoutMs must be 100..300000");this.profiles=new Map();for(const bot of bots){if(bot&&PROFILES[bot.id]){if(this.profiles.has(bot.id))throw new Error("Duplicate bot id: "+bot.id);this.profiles.set(bot.id,{...bot,mode:PROFILES[bot.id][0],prompt:PROFILES[bot.id][1]});}}this.conversation=conversation;this.knowledge=knowledge;this.tools=tools;this.policy=policy||((r)=>["execute_bot","model_inference","local_read","delegate"].includes(r.action));this.eventBus=eventBus;this.maxParallel=maxParallel;this.maxDelegations=maxDelegations;this.timeoutMs=timeoutMs;this.active=new Map();this.history=new Map();this.messages=[];this.listeners=new Set();}
- listBots(){return[...this.profiles.keys()].map(key=>this.getBotStatus(key));}
- getBotStatus(key){const b=this.profiles.get(key);if(!b)return null;return{id:key,name:b.name||key,domain:b.domain||"",mission:b.mission||"",status:"READY",handlerRegistered:true,executionModes:["local","generative","collaborative"],generationAvailable:Boolean(this.conversation),knowledgeAvailable:Boolean(this.knowledge),toolsAvailable:Object.keys(this.tools).filter(k=>typeof this.tools[k]==="function"),canExecuteTask:true,canCollaborate:true,activeRuns:[...this.active.values()].filter(x=>x.botId===key).length,limitation:b.mode==="voice"||b.mode==="multimodal"?"Xử lý âm thanh/hình ảnh cần modality adapter riêng.":b.mode==="engineering"?"Ghi repository và shell cần công cụ/quyền riêng.":null};}
- getStatus(){const bots=this.listBots();return{ok:true,runtime:"openmind-unified-bot-runtime",total:bots.length,ready:bots.length,activeRuns:this.active.size,conversationConfigured:Boolean(this.conversation),knowledge:this.knowledge?.getStatus?.()||{ready:false},bots};}
- subscribe(fn){if(typeof fn!=="function")throw new TypeError("listener must be a function");this.listeners.add(fn);return()=>this.listeners.delete(fn);}
- _emit(event){const item={timestamp:new Date().toISOString(),...event};for(const fn of this.listeners){try{fn(item);}catch{}}try{this.eventBus?.publish?.("bot."+item.type,item);}catch{}return item;}
- sendMessage({from,to,taskId,content}={}){if(!this.profiles.has(from)||!this.profiles.has(to))throw new Error("Unknown bot identity");const message={id:id(),from,to,taskId:taskId||null,content:text(content).slice(0,4000),timestamp:new Date().toISOString()};this.messages.push(message);if(this.messages.length>500)this.messages.shift();this._emit({type:"message",...message});return message;}
- getMessages({botId=null,limit=50}={}){return this.messages.filter(x=>!botId||x.from===botId||x.to===botId).slice(-limit).map(x=>({...x}));}
- _remember(key,entry){const list=this.history.get(key)||[];list.push(entry);while(list.length>MAX_HISTORY)list.shift();this.history.set(key,list);}
- getHistory(key){return(this.history.get(key)||[]).map(x=>({...x}));}
- resolveBot(value){const q=norm(value);const rules=[["software-engineer",/(code|repo|github|lap trinh|sua loi|bug|test|module|commit)/],["study-tutor",/(giai bai|bai tap|toan|vat ly|hoa hoc|ngu van|tieng anh|hoc tap)/],["document-analyst",/(pdf|tai lieu|hop dong|bao cao|docx|van ban)/],["content-studio",/(viet bai|viet lai|noi dung|dan y|bien tap|sang tac)/],["voice-assistant",/(giong noi|am thanh|noi chuyen|phat am|transcript)/],["multimodal-observer",/(hinh anh|anh nay|video|hinh chup|audio|da phuong thuc)/],["robotics-researcher",/(robot|robotics|cam bien|simulation|mo phong)/],["project-coordinator",/(du an|ke hoach|phoi hop|chia viec|dieu phoi|nhieu bot)/],["research-analyst",/(nghien cuu|tim hieu|tong hop|doi chieu|nguon)/]];for(const [key,re]of rules)if(re.test(q))return key;return"research-analyst";}
- _context(bot,input){const q=text(input.question||input.text||input.goal||input.brief||input.input);return this.knowledge&&q?this.knowledge.buildContext(q,{limit:6}):null;}
- _fallback(bot,input,ctx){const q=text(input.text||input.question||input.goal||input.brief||input.code||input.input||input.repository);if(bot.mode==="research")return ctx?.results?.length?{answer:"Tra cứu nội bộ:\n"+ctx.results.map(x=>"- "+x.title+" ("+x.type+"): "+x.description).join("\n"),evidence:ctx.results,mode:"local-retrieval"}:{answer:"Đã tiếp nhận yêu cầu nghiên cứu. Chưa có nguồn cục bộ phù hợp; cần cấu hình search/retrieval adapter hoặc model provider để tổng hợp có căn cứ.",evidence:[],mode:"local-research-intake",requiresSources:true};if(bot.mode==="document"&&q){const paragraphs=q.split(/\n\s*\n/).filter(Boolean);return{answer:"Đã tiếp nhận văn bản ("+q.split(/\s+/).filter(Boolean).length+" từ, "+paragraphs.length+" đoạn). Có thể phân tích nội dung văn bản được cung cấp; chưa có bộ đọc PDF/DOCX/OCR tự động.",document:{wordCount:q.split(/\s+/).filter(Boolean).length,paragraphs:paragraphs.length},mode:"local-text"};}if(bot.mode==="content"&&q)return{answer:"Dàn ý khởi tạo:\n1. Mục tiêu và thông điệp\n2. Bối cảnh và luận điểm\n3. Triển khai bằng dẫn chứng\n4. Kết luận và điểm cần kiểm chứng\n\nĐề bài: "+q,mode:"local-outline"};if(bot.mode==="coordinator"&&q)return{answer:"Mục tiêu đã được phân rã thành các nhánh nghiên cứu, tài liệu và kỹ thuật.",taskGraph:[{botId:"research-analyst",goal:"Nghiên cứu: "+q},{botId:"document-analyst",goal:"Rà soát tài liệu: "+q},{botId:"software-engineer",goal:"Rà soát kỹ thuật: "+q}],mode:"local-planning"};if(bot.mode==="robotics"&&q)return{answer:"Kế hoạch mô phỏng ngoại tuyến:\n1. Xác định yêu cầu và giới hạn.\n2. Mô hình hóa cảm biến, trạng thái và môi trường.\n3. Xây dựng mô phỏng trong sandbox.\n4. Kiểm tra tình huống biên và tiêu chí dừng.\n5. Đánh giá kết quả.\nKhông điều khiển phần cứng.",mode:"offline-planning"};if(bot.mode==="voice"&&typeof input.transcript==="string")return{answer:input.transcript,transcript:input.transcript,mode:"text-from-transcript"};if(bot.mode==="voice"&&q)return{answer:"Đã nhận nội dung hội thoại dạng văn bản: "+q+". Chưa có audio capture, ASR hoặc TTS adapter.",mode:"text-dialogue"};if(bot.mode==="multimodal"&&q)return{answer:"Đầu vào văn bản đã được nhận: "+q,observations:[{modality:"text",content:q}],uncertainties:["Chưa cấu hình adapter ảnh/âm thanh/video."],mode:"text-only"};if(bot.mode==="engineering"){const lines=q.split(/\r?\n/);const markers=lines.map((line,index)=>({line:index+1,text:line.trim()})).filter(x=>/TODO|FIXME|XXX|console\.log|debugger/u.test(x.text));return{answer:"Đã rà soát nội dung được cung cấp ở chế độ chỉ đọc: "+lines.length+" dòng, "+markers.length+" điểm cần xem xét. Không tự ghi tệp hoặc chạy shell.",codeReview:{lineCount:lines.length,reviewMarkers:markers},mode:"read-only"};}if(bot.mode==="tutor"&&q)return{answer:"Đã tiếp nhận yêu cầu học tập. Chủ đề nhận diện sơ bộ: "+(["Toán","Lý","Hóa","Văn","Anh"].find(s=>norm(q).includes(norm(s)))||"chưa xác định")+". Cần model/provider để tạo lời giải chuyên sâu; chưa tự suy đoán đáp án.",evidence:ctx?.results||[],mode:"local-tutor-intake",requiresModelForSolution:true};return null;}
- async _generate(bot,input,{sessionId,signal,context,systemPrompt:systemPromptOverride=null}){if(!this.conversation)return null;if(await this.policy({action:"model_inference",botId:bot.id,input})!==true)return{ok:false,status:"blocked",code:"POLICY_DENIED"};const systemPrompt=[systemPromptOverride, "Bạn là "+(bot.name||bot.id)+" trong hệ sinh thái OpenMind.",bot.mission||"",bot.prompt||"","Vai trò: "+(bot.roles||[]).join(", "),"Quy trình: "+(bot.workflow||[]).join(" -> "),"Tri thức nội bộ: "+JSON.stringify(context),"Không bịa nguồn hoặc hành động; nêu giới hạn. Không tự ghi tệp, chạy shell, gửi mạng hay điều khiển thiết bị nếu không có quyền/công cụ riêng.","Trả lời bằng ngôn ngữ người dùng."].filter(Boolean).join("\n\n");const r=await this.conversation.reply({sessionId,message:JSON.stringify(input).slice(0,18000),signal,systemPrompt});if(!r?.ok||typeof r.message!=="string"||!r.message.trim())return{ok:false,status:r?.status||"unavailable",code:r?.code||"MODEL_GENERATION_FAILED",providerId:r?.providerId||null};return{ok:true,answer:r.message.trim(),providerId:r.providerId||null,model:r.model||null,usage:r.usage||null,mode:"generative"};}
- async run({botId=null,input=null,sessionId=null,signal=null,systemPrompt=null,timeoutMs=this.timeoutMs,collaborateWith=[],parentTaskId=null,delegationDepth=0,taskId=null}={}){const selected=botId||this.resolveBot(isRecord(input)?input.text||input.question||input.goal||input.brief:input),bot=this.profiles.get(selected);if(!bot)return{ok:false,status:"not_found",code:"BOT_NOT_FOUND",botId:selected};if(!isRecord(input)&&typeof input!=="string")throw new TypeError("input must be string or object");const payload=isRecord(input)?{...input}:{text:input};if(!Object.values(payload).some(v=>typeof v==="string"&&v.trim()))throw new TypeError("input must contain non-empty text");if(signal?.aborted){const e=new Error("Task aborted");e.name="AbortError";throw e;}if(!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>300000)throw new RangeError("timeoutMs must be 100..300000");const runId=taskId||id(),started=Date.now(),record={taskId:runId,botId:selected,parentTaskId,status:"running",startedAt:new Date(started).toISOString()};this.active.set(runId,record);this._emit({type:"started",taskId:runId,botId:selected,parentTaskId});const timer=timeout(timeoutMs,signal);try{if(await this.policy({action:"execute_bot",botId:selected,input:payload,parentTaskId})!==true)return{ok:false,status:"blocked",code:"BOT_EXECUTION_DENIED",botId:selected,taskId:runId};const context=this._context(bot,payload),fallback=this._fallback(bot,payload,context);const generated=await Promise.race([this._generate(bot,payload,{sessionId:sessionId||("openmind:"+selected+":"+runId),signal,context,systemPrompt:typeof systemPrompt==="string"?systemPrompt:null}),timer.promise]);let result=generated?.ok?generated:fallback?{ok:true,...fallback,degraded:true,generationError:generated?.code||"GENERATION_UNAVAILABLE"}:{ok:false,status:generated?.status||"unavailable",code:generated?.code||"BOT_CAPABILITY_UNAVAILABLE",message:"Bot đã nhận tác vụ nhưng năng lực cần thiết chưa được cấu hình.",botId:selected};if(result.ok&&collaborateWith.length&&delegationDepth<MAX_DEPTH){result.collaborators=await this.collaborate({from:selected,botIds:collaborateWith,input:payload,signal,parentTaskId:runId,delegationDepth:delegationDepth+1});}const done={...result,botId:selected,taskId:runId,parentTaskId,startedAt:record.startedAt,completedAt:new Date().toISOString(),durationMs:Date.now()-started};record.status=done.ok?"completed":done.status;this._remember(selected,{taskId:runId,input:payload,output:done,completedAt:done.completedAt});this._emit({type:done.ok?"completed":"failed",taskId:runId,botId:selected,status:record.status,durationMs:done.durationMs});return done;}catch(e){const failed={ok:false,status:e?.name==="AbortError"?"cancelled":"failed",code:e?.code||e?.name||"BOT_RUNTIME_ERROR",error:e?.message||String(e),botId:selected,taskId:runId};record.status=failed.status;this._emit({type:"failed",taskId:runId,botId:selected,status:failed.status});return failed;}finally{timer.clear();this.active.delete(runId);}}
- async collaborate({from,botIds,input,signal=null,parentTaskId=null,delegationDepth=1}={}){if(!this.profiles.has(from))throw new Error("Unknown source bot");const targets=[...new Set(botIds||[])].filter(x=>x!==from&&this.profiles.has(x)).slice(0,this.maxDelegations);if(await this.policy({action:"delegate",botId:from,targets,input})!==true)return{ok:false,status:"blocked",code:"DELEGATION_DENIED"};const results=new Array(targets.length);let cursor=0;const workers=Array.from({length:Math.min(this.maxParallel,targets.length)},async()=>{while(cursor<targets.length){const i=cursor++,botId=targets[i];this.sendMessage({from,to:botId,taskId:parentTaskId,content:"Nhận yêu cầu phối hợp: "+text(input.text||input.question||input.goal||input.brief).slice(0,300)});results[i]={botId,...await this.run({botId,input,signal,parentTaskId,delegationDepth})};}});await Promise.all(workers);return{ok:results.every(x=>x?.ok),results};}
- async runProject({goal,botIds=null,sessionId=null,signal=null}={}){const coordinator=await this.run({botId:"project-coordinator",input:{goal},sessionId,signal});if(!coordinator.ok)return coordinator;const graph=coordinator.taskGraph||[{botId:"research-analyst",goal},{botId:"document-analyst",goal},{botId:"software-engineer",goal}];const targets=botIds||graph.map(x=>x.botId);const collaboration=await this.collaborate({from:"project-coordinator",botIds:targets,input:{goal,projectContext:coordinator.answer||""},parentTaskId:coordinator.taskId,delegationDepth:1,signal});return{ok:collaboration.ok,coordinator,taskGraph:graph,collaboration,summary:"Đã điều phối và thu thập kết quả từ các bot được chọn."};}
+const DEFAULT_TIMEOUT_MS = 45000;
+const MAX_HISTORY = 30;
+const MAX_DEPTH = 2;
+const RETRYABLE_CODES = new Set(["PROVIDER_UNAVAILABLE","PROVIDER_TIMEOUT","UPSTREAM_TIMEOUT","NETWORK_ERROR","MODEL_PROVIDER_UNAVAILABLE"]);
+const PROFILES = {
+  "research-analyst":["research","Nghiên cứu có căn cứ; phân biệt dữ kiện, suy luận và điều chưa xác minh."],
+  "study-tutor":["tutor","Gia sư Toán, Lý, Hóa, Văn, Anh; giải thích theo bước và kiểm tra kết quả."],
+  "software-engineer":["engineering","Phân tích mã và kiểm thử; không tự ghi tệp hoặc chạy shell nếu chưa cấp quyền."],
+  "document-analyst":["document","Phân tích tài liệu dựa trên nội dung đã trích xuất; nêu vị trí bằng chứng."],
+  "content-studio":["content","Viết và biên tập; không thêm dữ kiện thiếu căn cứ."],
+  "voice-assistant":["voice","Xử lý transcript và âm thanh chỉ khi adapter thực tế sẵn sàng."],
+  "multimodal-observer":["multimodal","Phân tích đa phương thức chỉ qua adapter thực tế."],
+  "project-coordinator":["coordinator","Điều phối bot có giới hạn; không tự tạo task graph giả."],
+  "robotics-researcher":["robotics","Nghiên cứu và mô phỏng ngoại tuyến; không điều khiển thiết bị vật lý."]
+};
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const text = value => String(value ?? "").trim();
+const normalize = value => text(value).normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/giu,"d").toLowerCase();
+const makeId = () => "run-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,9);
+
+function createDeadline(timeoutMs, parentSignal = null) {
+  let timer;
+  let listener;
+  const controller = new AbortController();
+  const promise = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(Object.assign(new Error("Bot execution timed out"),{code:"BOT_TIMEOUT"}));
+    }, timeoutMs);
+    if (parentSignal) {
+      listener = () => {
+        controller.abort();
+        const error = new Error("Task aborted");
+        error.name = "AbortError";
+        reject(error);
+      };
+      parentSignal.addEventListener("abort",listener,{once:true});
+      if (parentSignal.aborted) listener();
+    }
+  });
+  return {
+    signal:controller.signal,
+    promise,
+    clear() {
+      clearTimeout(timer);
+      if (parentSignal && listener) parentSignal.removeEventListener("abort",listener);
+    }
+  };
 }
+
+const unavailable = (code,botId,details={}) => ({
+  ok:false,status:"unavailable",code,botId,
+  message:"Năng lực được yêu cầu chưa có handler hoặc dependency khả dụng trong runtime.",
+  ...details
+});
+
+export class UnifiedBotRuntime {
+  constructor({
+    bots=[],conversation=null,knowledge=null,tools={},registry=null,componentRegistry=null,core=null,
+    hostAgent=null,principalResolver=null,policy=null,eventBus=null,maxParallel=3,maxDelegations=8,
+    maxRetries=1,timeoutMs=DEFAULT_TIMEOUT_MS
+  }={}) {
+    if (!Array.isArray(bots)) throw new TypeError("bots must be an array");
+    if (conversation!==null && typeof conversation.reply!=="function") throw new TypeError("conversation must implement reply()");
+    if (!isRecord(tools)) throw new TypeError("tools must be an object");
+    if (registry!==null && (typeof registry.listCapabilities!=="function" || typeof registry.dispatch!=="function")) throw new TypeError("registry must implement listCapabilities() and dispatch()");
+    if (componentRegistry!==null && typeof componentRegistry.get!=="function") throw new TypeError("componentRegistry must implement get()");
+    if (core!==null && typeof core.createRunContext!=="function") throw new TypeError("core must implement createRunContext()");
+    if (hostAgent!==null && typeof hostAgent.run!=="function") throw new TypeError("hostAgent must implement run()");
+    if (principalResolver!==null && typeof principalResolver!=="function") throw new TypeError("principalResolver must be a trusted function");
+    if (policy!==null && typeof policy!=="function") throw new TypeError("policy must be a function");
+    if (!Number.isInteger(maxParallel)||maxParallel<1||maxParallel>8) throw new RangeError("maxParallel must be 1..8");
+    if (!Number.isInteger(maxDelegations)||maxDelegations<0||maxDelegations>32) throw new RangeError("maxDelegations must be 0..32");
+    if (!Number.isInteger(maxRetries)||maxRetries<0||maxRetries>3) throw new RangeError("maxRetries must be 0..3");
+    if (!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>300000) throw new RangeError("timeoutMs must be 100..300000");
+    this.profiles=new Map();
+    for (const bot of bots) {
+      if (!bot || !PROFILES[bot.id]) continue;
+      if (this.profiles.has(bot.id)) throw new Error("Duplicate bot id: "+bot.id);
+      this.profiles.set(bot.id,{...bot,mode:PROFILES[bot.id][0],prompt:PROFILES[bot.id][1]});
+    }
+    this.conversation=conversation;
+    this.knowledge=knowledge;
+    this.tools=tools;
+    this.registry=registry;
+    this.componentRegistry=componentRegistry||core?.registry||null;
+    this.core=core;
+    this.hostAgent=hostAgent;
+    this.principalResolver=principalResolver;
+    this.policy=policy||((request)=>["execute_bot","model_inference","local_read","modality_inference","delegate","host_agent_run"].includes(request.action));
+    this.eventBus=eventBus;
+    this.maxParallel=maxParallel;
+    this.maxDelegations=maxDelegations;
+    this.maxRetries=maxRetries;
+    this.timeoutMs=timeoutMs;
+    this.active=new Map();
+    this.history=new Map();
+    this.messages=[];
+    this.listeners=new Set();
+  }
+
+  _localCapabilities(bot) {
+    if (!this.registry || !bot) return [];
+    const declared=new Set(bot.native_composition?.registered_agent_ids||[]);
+    if (!declared.size) return [];
+    for (const componentId of [...declared]) {
+      const component=this.componentRegistry?.get?.(componentId);
+      if (component?.manifest?.agent_key) declared.add(component.manifest.agent_key);
+    }
+    const capabilities=this.registry.listCapabilities();
+    return (Array.isArray(capabilities)?capabilities:[]).filter(item=>
+      declared.has(item.componentId)||declared.has(item.agentKey)
+    );
+  }
+
+  _modalityAdapters(bot) {
+    const has=names=>names.some(name=>typeof this.tools[name]==="function");
+    const adapters=[];
+    if (bot.mode==="voice") {
+      if (has(["speechToText","asr"])) adapters.push("speech_to_text");
+      if (has(["textToSpeech","tts"])) adapters.push("text_to_speech");
+    }
+    if (bot.mode==="multimodal") {
+      if (has(["vision","imageUnderstanding"])) adapters.push("image");
+      if (has(["videoUnderstanding"])) adapters.push("video");
+      if (has(["audioUnderstanding","speechToText","asr"])) adapters.push("audio");
+    }
+    return adapters;
+  }
+
+  getBotStatus(botId) {
+    const bot=this.profiles.get(botId);
+    if (!bot) return null;
+    const localCapabilities=this._localCapabilities(bot);
+    const adapters=this._modalityAdapters(bot);
+    const generationConfigured=Boolean(this.conversation);
+    const inputAdapterReady=bot.mode==="voice"
+      ? adapters.includes("speech_to_text")
+      : bot.mode==="multimodal" && adapters.length>0;
+    const canExecuteTask=localCapabilities.length>0||generationConfigured||inputAdapterReady;
+    const gaps=[...(bot.native_composition?.capability_gaps||[])];
+    if (!generationConfigured) gaps.push("Model provider chưa được cấu hình; generation chưa khả dụng.");
+    if (bot.mode==="voice"&&!adapters.includes("speech_to_text")) gaps.push("Chưa có ASR adapter; chỉ nhận transcript do caller cung cấp.");
+    if (bot.mode==="voice"&&!adapters.includes("text_to_speech")) gaps.push("Chưa có TTS adapter; không thể xác nhận đầu ra âm thanh.");
+    if (bot.mode==="multimodal"&&!adapters.length) gaps.push("Chưa có adapter ảnh, video hoặc âm thanh.");
+    if (bot.mode==="engineering"&&typeof this.tools.repositoryReader!=="function") gaps.push("Chưa có repository reader/sandbox; chỉ xử lý code được cung cấp.");
+    if (bot.mode==="document"&&typeof this.tools.documentParser!=="function") gaps.push("Chưa có PDF/DOCX/OCR parser; chỉ xử lý văn bản đã trích xuất.");
+    if (bot.mode==="robotics"&&typeof this.tools.simulator!=="function") gaps.push("Chưa có simulator; không mô phỏng hoặc điều khiển thiết bị.");
+    return {
+      id:botId,name:bot.name||botId,domain:bot.domain||"",mission:bot.mission||"",
+      status:canExecuteTask?"PARTIALLY_AVAILABLE":"UNAVAILABLE",
+      handlerRegistered:true,canExecuteTask,canCollaborate:this.maxDelegations>0&&this.profiles.size>1,
+      executionModes:[
+        ...(localCapabilities.length?["local_agent"]:[]),
+        ...(generationConfigured?["generative_text"]:[]),
+        ...(inputAdapterReady?["modality_adapter"]:[])
+      ],
+      generationConfigured,generationConnectivity:generationConfigured?"NOT_PROBED":"NOT_CONFIGURED",
+      loadedCapabilities:localCapabilities.map(item=>({
+        capability:item.capability,agentKey:item.agentKey,componentId:item.componentId||null
+      })),
+      modalityAdapters:adapters,capabilityGaps:[...new Set(gaps)],
+      toolsAvailable:Object.keys(this.tools).filter(key=>typeof this.tools[key]==="function"),
+      activeRuns:[...this.active.values()].filter(item=>item.botId===botId).length
+    };
+  }
+
+  listBots() { return [...this.profiles.keys()].map(key=>this.getBotStatus(key)); }
+
+  getStatus() {
+    const bots=this.listBots();
+    return {
+      ok:true,runtime:"openmind-unified-bot-runtime",total:bots.length,
+      ready:bots.filter(bot=>bot.status==="READY").length,
+      partiallyAvailable:bots.filter(bot=>bot.status==="PARTIALLY_AVAILABLE").length,
+      unavailable:bots.filter(bot=>bot.status==="UNAVAILABLE").length,
+      availableForSomeTask:bots.filter(bot=>bot.canExecuteTask).length,
+      activeRuns:this.active.size,conversationConfigured:Boolean(this.conversation),
+      registryConfigured:Boolean(this.registry),hostAgentConfigured:Boolean(this.hostAgent),
+      knowledge:this.knowledge?.getStatus?.()||{ready:false},bots
+    };
+  }
+
+  subscribe(fn) {
+    if (typeof fn!=="function") throw new TypeError("listener must be a function");
+    this.listeners.add(fn);
+    return ()=>this.listeners.delete(fn);
+  }
+
+  _emit(event) {
+    const item={timestamp:new Date().toISOString(),...event};
+    for (const fn of this.listeners) { try { fn(item); } catch {} }
+    try { this.eventBus?.publish?.("bot."+item.type,item); } catch {}
+    return item;
+  }
+
+  sendMessage({from,to,taskId,content}={}) {
+    if (!this.profiles.has(from)||!this.profiles.has(to)) throw new Error("Unknown bot identity");
+    const message={id:makeId(),from,to,taskId:taskId||null,content:text(content).slice(0,4000),timestamp:new Date().toISOString()};
+    this.messages.push(message);
+    if (this.messages.length>500) this.messages.shift();
+    this._emit({type:"message",...message});
+    return message;
+  }
+
+  getMessages({botId=null,limit=50}={}) {
+    return this.messages.filter(item=>!botId||item.from===botId||item.to===botId).slice(-limit).map(item=>({...item}));
+  }
+
+  _remember(key,entry) {
+    const list=this.history.get(key)||[];
+    list.push(entry);
+    while (list.length>MAX_HISTORY) list.shift();
+    this.history.set(key,list);
+  }
+
+  getHistory(key) { return (this.history.get(key)||[]).map(item=>({...item})); }
+
+  resolveBot(value) {
+    const query=normalize(value);
+    const rules=[
+      ["software-engineer",/(code|repo|github|lap trinh|sua loi|bug|test|module|commit)/],
+      ["study-tutor",/(giai bai|bai tap|toan|vat ly|hoa hoc|ngu van|tieng anh|hoc tap)/],
+      ["document-analyst",/(pdf|tai lieu|hop dong|bao cao|docx|van ban)/],
+      ["content-studio",/(viet bai|viet lai|noi dung|dan y|bien tap|sang tac)/],
+      ["voice-assistant",/(giong noi|am thanh|noi chuyen|phat am|transcript)/],
+      ["multimodal-observer",/(hinh anh|anh nay|video|hinh chup|audio|da phuong thuc)/],
+      ["robotics-researcher",/(robot|robotics|cam bien|simulation|mo phong)/],
+      ["project-coordinator",/(du an|ke hoach|phoi hop|chia viec|dieu phoi|nhieu bot)/],
+      ["research-analyst",/(nghien cuu|tim hieu|tong hop|doi chieu|nguon)/]
+    ];
+    for (const [key,pattern] of rules) if (pattern.test(query)) return key;
+    return "research-analyst";
+  }
+
+  _context(bot,input) {
+    const query=text(input.question||input.text||input.goal||input.brief||input.input);
+    if (!this.knowledge||!query) return null;
+    try { return this.knowledge.buildContext(query,{limit:6}); }
+    catch (error) { return {ok:false,error:error?.message||String(error),results:[]}; }
+  }
+
+  _selectLocalCapability(bot,input) {
+    const capabilities=this._localCapabilities(bot);
+    if (!capabilities.length) return {selected:null,requested:false};
+    const requested=text(input.capability||input.intent);
+    if (requested) return {selected:capabilities.find(item=>item.capability===requested)||null,requested:true};
+    const query=text(input.question||input.text||input.goal||input.brief||input.input);
+    const detected=this.registry?.detectIntent?.(query);
+    if (!detected) return {selected:null,requested:false};
+    return {
+      selected:capabilities.find(item=>item.capability===detected.intent&&item.agentKey===detected.agentKey)||null,
+      requested:false,detected
+    };
+  }
+
+  _selectModality(bot,input) {
+    if (bot.mode==="voice"&&(input.audio!==undefined||input.audioStream!==undefined||input.audioBytes!==undefined)) {
+      return {name:"audio_input",handler:this.tools.speechToText||this.tools.asr||null};
+    }
+    if (bot.mode==="multimodal") {
+      if (input.image!==undefined||input.imageBytes!==undefined) return {name:"image",handler:this.tools.vision||this.tools.imageUnderstanding||null};
+      if (input.video!==undefined||input.videoStream!==undefined) return {name:"video",handler:this.tools.videoUnderstanding||null};
+      if (input.audio!==undefined||input.audioStream!==undefined) return {name:"audio",handler:this.tools.audioUnderstanding||this.tools.speechToText||this.tools.asr||null};
+    }
+    return null;
+  }
+
+  async _generate(bot,input,{sessionId,signal,context,systemPrompt:override=null}={}) {
+    if (!this.conversation) return {ok:false,status:"unavailable",code:"MODEL_PROVIDER_NOT_CONFIGURED"};
+    if (await this.policy({action:"model_inference",botId:bot.id,input})!==true) {
+      return {ok:false,status:"blocked",code:"POLICY_DENIED"};
+    }
+    const systemPrompt=[
+      override,"Bạn là "+(bot.name||bot.id)+" trong hệ sinh thái OpenMind.",bot.mission||"",bot.prompt||"",
+      "Vai trò: "+(bot.roles||[]).join(", "),"Quy trình: "+(bot.workflow||[]).join(" -> "),
+      "Tri thức nội bộ: "+JSON.stringify(context),
+      "Không bịa nguồn, kết quả kiểm thử hoặc hành động; nêu rõ giới hạn.",
+      "Không tự ghi tệp, chạy shell, gửi mạng hay điều khiển thiết bị. Hành động có tác động phải đi qua HostAgent với quyền và phê duyệt hợp lệ.",
+      "Trả lời bằng ngôn ngữ người dùng."
+    ].filter(Boolean).join("\n\n");
+    let failure=null;
+    for (let attempt=0;attempt<=this.maxRetries;attempt+=1) {
+      try {
+        const response=await this.conversation.reply({
+          sessionId,message:JSON.stringify(input).slice(0,18000),signal,systemPrompt
+        });
+        if (response?.ok===true&&typeof response.message==="string"&&response.message.trim()) {
+          return {
+            ok:true,status:"completed",answer:response.message.trim(),providerId:response.providerId||null,
+            model:response.model||null,usage:response.usage||null,attempts:attempt+1,mode:"generative"
+          };
+        }
+        failure={ok:false,status:response?.status||"unavailable",code:response?.code||"MODEL_GENERATION_FAILED"};
+        if (!RETRYABLE_CODES.has(failure.code)||attempt===this.maxRetries) return failure;
+      } catch (error) {
+        failure={ok:false,status:"failed",code:error?.code||"MODEL_GENERATION_FAILED",error:error?.message||String(error)};
+        if (!RETRYABLE_CODES.has(failure.code)||attempt===this.maxRetries) return failure;
+      }
+    }
+    return failure||{ok:false,status:"unavailable",code:"MODEL_GENERATION_FAILED"};
+  }
+
+  async _runHostGoal(bot,payload,{signal,taskId}={}) {
+    if (!this.hostAgent||!this.principalResolver) return unavailable("HOST_AGENT_OR_TRUSTED_PRINCIPAL_UNAVAILABLE",bot.id);
+    if (await this.policy({action:"host_agent_run",botId:bot.id,taskId})!==true) {
+      return {ok:false,status:"blocked",code:"HOST_AGENT_POLICY_DENIED",botId:bot.id};
+    }
+    const principal=await this.principalResolver({botId:bot.id,taskId,input:payload});
+    if (!isRecord(principal)||typeof principal.id!=="string"||!principal.id.trim()) {
+      return {ok:false,status:"denied",code:"TRUSTED_PRINCIPAL_REQUIRED",botId:bot.id};
+    }
+    const coreContext=this.core?.createRunContext?.({
+      principal,requestId:taskId,signal,metadata:{botId:bot.id,delegatedToHostAgent:true}
+    })||null;
+    return this.hostAgent.run(payload.hostGoal,{
+      principal,input:payload.hostInput??payload,
+      context:isRecord(payload.hostContext)?payload.hostContext:{},
+      signal,runId:taskId,taskId,coreContext
+    });
+  }
+
+  async run({
+    botId=null,input=null,sessionId=null,signal=null,systemPrompt=null,timeoutMs=this.timeoutMs,
+    collaborateWith=[],parentTaskId=null,delegationDepth=0,taskId=null
+  }={}) {
+    const selected=botId||this.resolveBot(isRecord(input)?input.text||input.question||input.goal||input.brief:input);
+    const bot=this.profiles.get(selected);
+    if (!bot) return {ok:false,status:"not_found",code:"BOT_NOT_FOUND",botId:selected};
+    if (!isRecord(input)&&typeof input!=="string") throw new TypeError("input must be a string or object");
+    const payload=isRecord(input)?{...input}:{text:input};
+    if (!Object.values(payload).some(value=>typeof value==="string"&&value.trim())&&
+        !["audio","audioStream","audioBytes","image","imageBytes","video","videoStream","hostGoal"].some(key=>payload[key]!==undefined)) {
+      throw new TypeError("input must contain non-empty text or a supported modality payload");
+    }
+    if (signal?.aborted) { const error=new Error("Task aborted"); error.name="AbortError"; throw error; }
+    if (!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>300000) throw new RangeError("timeoutMs must be 100..300000");
+    if (!Array.isArray(collaborateWith)) throw new TypeError("collaborateWith must be an array");
+    if (!Number.isInteger(delegationDepth)||delegationDepth<0||delegationDepth>MAX_DEPTH) throw new RangeError("delegationDepth must be 0.."+MAX_DEPTH);
+    const runId=taskId||makeId();
+    if (this.active.has(runId)) return {ok:false,status:"conflict",code:"TASK_ALREADY_RUNNING",botId:selected,taskId:runId};
+    const started=Date.now();
+    const record={taskId:runId,botId:selected,parentTaskId,status:"running",startedAt:new Date(started).toISOString()};
+    this.active.set(runId,record);
+    this._emit({type:"started",taskId:runId,botId:selected,parentTaskId});
+    const deadline=createDeadline(timeoutMs,signal);
+
+    const execute=async()=>{
+      if (await this.policy({action:"execute_bot",botId:selected,input:payload,parentTaskId})!==true) {
+        return {ok:false,status:"blocked",code:"BOT_EXECUTION_DENIED",botId:selected,taskId:runId};
+      }
+      let result;
+      if (payload.hostGoal!==undefined) {
+        result=await this._runHostGoal(bot,payload,{signal:deadline.signal,taskId:runId});
+      } else {
+        let preparedInput=payload;
+        const modality=this._selectModality(bot,payload);
+        if (modality) {
+          if (typeof modality.handler!=="function") return unavailable("MODALITY_ADAPTER_UNAVAILABLE",selected,{modality:modality.name,taskId:runId});
+          if (await this.policy({action:"modality_inference",botId:selected,modality:modality.name})!==true) {
+            return {ok:false,status:"blocked",code:"MODALITY_POLICY_DENIED",botId:selected,taskId:runId};
+          }
+          const adapted=await modality.handler(payload,{signal:deadline.signal,botId:selected,taskId:runId});
+          if (!isRecord(adapted)||adapted.ok!==true) {
+            return {ok:false,status:adapted?.status||"failed",code:adapted?.code||"MODALITY_ADAPTER_FAILED",botId:selected,modality:modality.name};
+          }
+          preparedInput={...payload,modalityResult:adapted};
+          if (typeof adapted.transcript==="string"&&adapted.transcript.trim()) {
+            preparedInput.transcript=adapted.transcript.trim();
+            preparedInput.text=adapted.transcript.trim();
+          }
+        }
+
+        const local=this._selectLocalCapability(bot,preparedInput);
+        if (local.requested&&!local.selected) {
+          return unavailable("BOT_CAPABILITY_NOT_REGISTERED",selected,{
+            requestedCapability:text(preparedInput.capability||preparedInput.intent),
+            availableCapabilities:this._localCapabilities(bot).map(item=>item.capability),taskId:runId
+          });
+        }
+        if (local.selected) {
+          if (await this.policy({action:"local_read",botId:selected,capability:local.selected.capability,input:preparedInput})!==true) {
+            return {ok:false,status:"blocked",code:"LOCAL_AGENT_POLICY_DENIED",botId:selected,taskId:runId};
+          }
+          const agentPayload={...preparedInput,signal:deadline.signal};
+          if (local.selected.capability==="search-local-knowledge"&&!agentPayload.query) {
+            agentPayload.query=text(preparedInput.question||preparedInput.text||preparedInput.goal||preparedInput.brief);
+          }
+          const agentResult=await this.registry.dispatch(
+            local.selected.capability,agentPayload,
+            {agentKey:local.selected.agentKey,core:this.core||undefined}
+          );
+          result=isRecord(agentResult)&&agentResult.ok===false
+            ? {...agentResult,botId:selected,taskId:runId,mode:"local-agent",capability:local.selected.capability}
+            : {
+                ok:true,status:"completed",
+                ...(typeof agentResult?.answer==="string"?{answer:agentResult.answer}:{}),
+                result:agentResult,botId:selected,taskId:runId,mode:"local-agent",
+                capability:local.selected.capability,agentKey:local.selected.agentKey
+              };
+        } else if (this.conversation) {
+          result=await this._generate(bot,preparedInput,{
+            sessionId:sessionId||("openmind:"+selected+":"+runId),
+            signal:deadline.signal,context:this._context(bot,preparedInput),systemPrompt
+          });
+          if (result.ok&&modality) { result.modality=modality.name; result.modalityResult=preparedInput.modalityResult; }
+          if (result.ok&&bot.mode==="voice"&&typeof this.tools.textToSpeech==="function") {
+            const speech=await this.tools.textToSpeech({text:result.answer,language:preparedInput.outputLanguage||null},{signal:deadline.signal,botId:selected,taskId:runId});
+            if (isRecord(speech)&&speech.ok===true) result.audioOutput=speech.audio??speech.output??null;
+            else result.audioOutputStatus="TTS_FAILED";
+          }
+        } else if (modality&&preparedInput.modalityResult) {
+          result={
+            ok:true,status:"completed",mode:"modality-adapter-only",
+            modality:modality.name,modalityResult:preparedInput.modalityResult,
+            ...(preparedInput.transcript?{transcript:preparedInput.transcript,answer:preparedInput.transcript}:{})
+          };
+        } else if (bot.mode==="voice"&&typeof preparedInput.transcript==="string"&&preparedInput.transcript.trim()) {
+          result={ok:true,status:"completed",answer:preparedInput.transcript.trim(),transcript:preparedInput.transcript.trim(),mode:"transcript-only"};
+        } else if (bot.mode==="research") {
+          const matches=Array.isArray(this._context(bot,preparedInput)?.results)?this._context(bot,preparedInput).results:[];
+          result=matches.length?{
+            ok:true,status:"completed",
+            answer:"Kết quả truy xuất nội bộ:\n"+matches.map(item=>"- "+(item.title||item.name||item.id)+": "+(item.description||"")).join("\n"),
+            evidence:matches,mode:"local-retrieval"
+          }:unavailable("LOCAL_EVIDENCE_NOT_FOUND",selected,{requiresSources:true});
+        } else {
+          result=unavailable("BOT_CAPABILITY_UNAVAILABLE",selected,{
+            availableCapabilities:this._localCapabilities(bot).map(item=>item.capability),
+            generationConfigured:Boolean(this.conversation)
+          });
+        }
+      }
+      if (result?.ok===true&&collaborateWith.length&&delegationDepth<MAX_DEPTH) {
+        result.collaborators=await this.collaborate({
+          from:selected,botIds:collaborateWith,input:payload,signal:deadline.signal,
+          parentTaskId:runId,delegationDepth:delegationDepth+1
+        });
+      }
+      return result||unavailable("BOT_EXECUTION_RETURNED_NO_RESULT",selected);
+    };
+
+    try {
+      const result=await Promise.race([execute(),deadline.promise]);
+      const completedAt=new Date().toISOString();
+      const done={...result,botId:selected,taskId:runId,parentTaskId,startedAt:record.startedAt,completedAt,durationMs:Date.now()-started};
+      record.status=done.ok?"completed":(done.status||"failed");
+      this._remember(selected,{taskId:runId,input:payload,output:done,completedAt});
+      this._emit({type:done.ok?"completed":"failed",taskId:runId,botId:selected,status:record.status,durationMs:done.durationMs});
+      return done;
+    } catch(error) {
+      const failed={
+        ok:false,status:error?.name==="AbortError"?"cancelled":"failed",
+        code:error?.code||error?.name||"BOT_RUNTIME_ERROR",error:error?.message||String(error),
+        botId:selected,taskId:runId,durationMs:Date.now()-started
+      };
+      record.status=failed.status;
+      this._emit({type:"failed",taskId:runId,botId:selected,status:failed.status,code:failed.code});
+      return failed;
+    } finally {
+      deadline.clear();
+      this.active.delete(runId);
+    }
+  }
+
+  async collaborate({from,botIds,input,signal=null,parentTaskId=null,delegationDepth=1}={}) {
+    if (!this.profiles.has(from)) throw new Error("Unknown source bot");
+    if (!Number.isInteger(delegationDepth)||delegationDepth<1||delegationDepth>MAX_DEPTH) {
+      return {ok:false,status:"blocked",code:"DELEGATION_DEPTH_EXCEEDED",results:[]};
+    }
+    const targets=[...new Set(botIds||[])].filter(key=>key!==from&&this.profiles.has(key)).slice(0,this.maxDelegations);
+    if (await this.policy({action:"delegate",botId:from,targets,input})!==true) {
+      return {ok:false,status:"blocked",code:"DELEGATION_DENIED",results:[]};
+    }
+    const results=new Array(targets.length);
+    let cursor=0;
+    const workers=Array.from({length:Math.min(this.maxParallel,targets.length)},async()=>{
+      while(cursor<targets.length) {
+        const index=cursor++,botId=targets[index];
+        this.sendMessage({from,to:botId,taskId:parentTaskId,content:"Nhận yêu cầu phối hợp: "+text(input?.text||input?.question||input?.goal||input?.brief).slice(0,300)});
+        results[index]={botId,...await this.run({botId,input,signal,parentTaskId,delegationDepth})};
+      }
+    });
+    await Promise.all(workers);
+    return {ok:results.length>0&&results.every(item=>item?.ok),results};
+  }
+
+  async runProject({goal,botIds=null,sessionId=null,signal=null}={}) {
+    if (typeof goal!=="string"||!goal.trim()) throw new TypeError("goal must be a non-empty string");
+    if (!Array.isArray(botIds)||!botIds.length) {
+      return {ok:false,status:"needs_input",code:"PROJECT_BOT_LIST_REQUIRED",message:"Cần danh sách bot đích rõ ràng; runtime không tự tạo task graph giả."};
+    }
+    const coordinator=await this.run({botId:"project-coordinator",input:{goal},sessionId,signal});
+    if (!coordinator.ok) return {...coordinator,stage:"coordinator"};
+    const collaboration=await this.collaborate({
+      from:"project-coordinator",botIds,input:{goal,projectContext:coordinator.answer||""},
+      parentTaskId:coordinator.taskId,delegationDepth:1,signal
+    });
+    return {
+      ok:collaboration.ok,status:collaboration.ok?"completed":"partial_or_unavailable",
+      coordinator,collaboration,
+      summary:collaboration.ok?"Các bot đích đã thực thi và trả kết quả.":"Một hoặc nhiều bot đích chưa thực thi được; xem từng kết quả."
+    };
+  }
+}
+
+export default UnifiedBotRuntime;
