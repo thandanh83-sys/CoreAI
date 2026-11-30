@@ -135,7 +135,7 @@ export class ComponentRegistry {
     }
     const catalogComponents = descriptors || legacyCatalog.components;
     const report = {
-      source: descriptors ? "catalog-index-runtime-components" : "catalog-index-legacy-fallback",
+      source:"catalog-index",
       indexPath, discovered:catalogComponents.length, loaded:[], skipped:[], errors:[]
     };
 

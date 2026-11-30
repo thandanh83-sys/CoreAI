@@ -160,7 +160,7 @@ test("loads runtime descriptors directly from index without component.json files
     },null,2));
     const registry = new ComponentRegistry();
     const report = await registry.loadFromCatalog({catalogIndexPath:resolve(catalogDirectory,"index.json")});
-    assert.equal(report.source,"catalog-index-runtime-components");
+    assert.equal(report.source,"catalog-index");
     assert.equal(report.loaded.length,1);
     assert.equal(registry.get("index-only-module").instance.ping(),"index-only");
   } finally {

@@ -234,6 +234,7 @@ export async function createOpenMindMasterNetwork(options = {}) {
     capabilityPatterns:profile.capability_patterns || [],
     capabilityCategories:profile.capability_categories || null
   });
+  const {OpenMindMasterCouncil} = await import("./agent_pipeline_orchestrator/index.js");
   const primary = await createProfileMaster(primaryProfile,core);
   const council = new OpenMindMasterCouncil({primary,id:"openmind-master-council"});
   const sharedRouter = core.getService("modelProviderRouter");
