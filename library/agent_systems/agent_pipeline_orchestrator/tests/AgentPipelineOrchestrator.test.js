@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {AgentPipelineOrchestrator,OpenMindMaster} from "../index.js";
+import {createOpenMindMaster} from "../../registry.js";
 import {GenerativePlanCreator} from "../../task_playbook_planner/index.js";
 import {AgentRegistry,componentLoadReport} from "../../registry.js";
-import {openMindCore} from "../../../core_systems/component_registry.js";
+import {openMindCore,OpenMindCore} from "../../../core_systems/component_registry.js";
 function registry(){
  const agents={a:async payload=>({answer:"A:"+payload.query,source:"a"})};
  return {detectIntent:text=>text.includes("go")?{intent:"task-a",agentKey:"a"}:null,
@@ -107,4 +108,45 @@ test("OpenMind Master never executes a generated plan without trusted plan appro
  assert.equal(result.status,"approval_required");
  assert.equal(result.code,"GENERATED_PLAN_REVIEW_REQUIRED");
  assert.equal(calls,0);
+});
+
+test("factory wires indexed agents, provider-backed planning and text generation through shared Core", async () => {
+ const core=new OpenMindCore();
+ const calls=[];
+ const master=await createOpenMindMaster({
+  core,
+  model:"test-model",
+  providers:[{
+   id:"test-generator",
+   operations:["generate-plan","generate-text"],
+   capabilities:["text-generation"],
+   models:["test-model"],
+   invoke:async({request,operation})=>{
+    calls.push(operation);
+    if(operation==="generate-plan")return {
+     intent:"research-topic",
+     summary:"Use the indexed local knowledge agent.",
+     nodes:[{
+      id:"retrieve",
+      capability:"answer-extractive-grounded-qa",
+      agentKey:"local-knowledge",
+      dependsOn:[],
+      requiresApproval:false
+     }]
+    };
+    return "Generated text from the shared provider.";
+   }
+  }]
+ });
+ const generativeAI=core.getService("generativeAI");
+ assert.ok(generativeAI);
+ const generated=await generativeAI.generate({prompt:"Write a brief introduction."});
+ assert.equal(generated.ok,true);
+ assert.equal(generated.text,"Generated text from the shared provider.");
+ const planned=await master.plan({intent:"research-topic",text:"Find relevant knowledge"});
+ assert.equal(planned.ok,true);
+ assert.equal(planned.status,"planned_not_started");
+ assert.ok(planned.master.availableAgentCount>0);
+ assert.ok(planned.master.availableCapabilityCount>0);
+ assert.deepEqual(calls,["generate-text","generate-plan"]);
 });

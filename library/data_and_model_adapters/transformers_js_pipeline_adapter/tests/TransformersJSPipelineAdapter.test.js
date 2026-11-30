@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TransformersJSPipelineAdapter } from "../index.js";
+import { ModelProviderRouter } from "../../model_provider_router/index.js";
+import { GenerativePlanCreator } from "../../../agent_systems/task_playbook_planner/index.js";
 
 test("initializes the external pipeline lazily and only once", async () => {
   let factories = 0;
@@ -69,4 +71,48 @@ test("rejects unsupported tasks and missing host runtime", () => {
   assert.throws(() => new TransformersJSPipelineAdapter({
     task: "text-classification", model: "x"
   }), /pipelineFactory/);
+});
+
+test("exposes a host-supplied text pipeline as a provider for the generative planner", async () => {
+  let observedPrompt = "";
+  const adapter = new TransformersJSPipelineAdapter({
+    task: "text-generation",
+    model: "approved/local-planner",
+    pipelineFactory: async () => async (prompt, options) => {
+      observedPrompt = prompt;
+      assert.equal(options.return_full_text, false);
+      return [{
+        generated_text: JSON.stringify({
+          intent: "research-topic",
+          summary: "Search the available notes.",
+          rationale: "One indexed read capability is sufficient.",
+          nodes: [{
+            id: "retrieve",
+            capability: "search-local-notes",
+            agentKey: "knowledge-agent",
+            dependsOn: [],
+            requiresApproval: false
+          }]
+        })
+      }];
+    }
+  });
+  const router = new ModelProviderRouter({providers:[adapter.asProvider({id:"local-planner"})]});
+  const planner = new GenerativePlanCreator({
+    modelProviderRouter:router,
+    model:"approved/local-planner"
+  });
+  const result = await planner.create({
+    goal:{intent:"research-topic",text:"Find the relevant notes"},
+    availableCapabilities:[{
+      capability:"search-local-notes",
+      agentKey:"knowledge-agent",
+      agentName:"Knowledge Agent"
+    }]
+  });
+  assert.equal(result.ok,true);
+  assert.equal(result.status,"planned_not_started");
+  assert.equal(result.plan.nodes[0].agentKey,"knowledge-agent");
+  assert.match(observedPrompt,/OUTPUT_SCHEMA_JSON/);
+  assert.match(observedPrompt,/availableCapabilities/);
 });

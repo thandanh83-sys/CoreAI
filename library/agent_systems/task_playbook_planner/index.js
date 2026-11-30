@@ -292,7 +292,8 @@ export class GenerativePlanCreator {
     modelProviderRouter = null,
     operation = "generate-plan",
     requiredCapabilities = ["text-generation"],
-    maxSteps = 16
+    maxSteps = 16,
+    model = null
   } = {}) {
     if (generate !== null && typeof generate !== "function") throw new TypeError("generate must be a function");
     if (modelProviderRouter !== null && typeof modelProviderRouter.invoke !== "function") {
@@ -302,6 +303,7 @@ export class GenerativePlanCreator {
       throw new RangeError("maxSteps must be between 1 and 64");
     }
     if (typeof operation !== "string" || !operation.trim()) throw new TypeError("operation is required");
+    if (model !== null && (typeof model !== "string" || !model.trim())) throw new TypeError("model must be null or a non-empty string");
     if (!Array.isArray(requiredCapabilities) || !requiredCapabilities.every(item => typeof item === "string" && item.trim())) {
       throw new TypeError("requiredCapabilities must be an array of non-empty strings");
     }
@@ -310,6 +312,7 @@ export class GenerativePlanCreator {
     this.operation = operation;
     this.requiredCapabilities = [...requiredCapabilities];
     this.maxSteps = maxSteps;
+    this.model = model;
   }
 
   async create({goal = {},availableCapabilities = [],signal = null} = {}) {
@@ -368,6 +371,7 @@ export class GenerativePlanCreator {
       } else {
         const routed = await this.modelProviderRouter.invoke(request,{
           operation:this.operation,
+          model:this.model,
           requiredCapabilities:this.requiredCapabilities,
           signal
         });

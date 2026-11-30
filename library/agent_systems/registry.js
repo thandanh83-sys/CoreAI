@@ -123,8 +123,58 @@ export const componentLoadReport = await AgentRegistry.load();
  * New agents are discovered through CATALOG/index.json; no list is maintained here.
  */
 export async function createOpenMindMaster(options = {}) {
-  const {OpenMindMaster} = await import("./agent_pipeline_orchestrator/index.js");
-  return new OpenMindMaster({...options,registry:options.registry || AgentRegistry});
+  if (!options || typeof options !== "object" || Array.isArray(options)) {
+    throw new TypeError("options must be an object");
+  }
+  const {
+    registry = AgentRegistry,
+    core = openMindCore,
+    planCreator:providedPlanCreator = null,
+    modelProviderRouter:providedRouter = null,
+    providers = null,
+    generate = null,
+    model = null,
+    planOperation = "generate-plan",
+    planRequiredCapabilities = ["text-generation"],
+    maxPlanSteps = 16,
+    ...masterOptions
+  } = options;
+  if (!core || typeof core.createRunContext !== "function" ||
+      typeof core.getService !== "function" || typeof core.registerService !== "function") {
+    throw new TypeError("core must implement run contexts and shared services");
+  }
+
+  const [{OpenMindMaster},{GenerativePlanCreator},{ModelProviderRouter,GenerativeAI}] = await Promise.all([
+    import("./agent_pipeline_orchestrator/index.js"),
+    import("./task_playbook_planner/index.js"),
+    import("../data_and_model_adapters/model_provider_router/index.js")
+  ]);
+
+  let router = providedRouter || core.getService("modelProviderRouter");
+  if (providers !== null) {
+    if (!Array.isArray(providers)) throw new TypeError("providers must be an array");
+    router = new ModelProviderRouter({providers});
+  }
+  if (router) {
+    if (typeof router.invoke !== "function") throw new TypeError("modelProviderRouter must implement invoke()");
+    core.registerService("modelProviderRouter",router,{
+      replace:core.getService("modelProviderRouter") !== null
+    });
+    const generativeAI = new GenerativeAI({router,model});
+    core.registerService("generativeAI",generativeAI,{
+      replace:core.getService("generativeAI") !== null
+    });
+  }
+
+  const planCreator = providedPlanCreator || new GenerativePlanCreator({
+    generate,
+    modelProviderRouter:router,
+    operation:planOperation,
+    requiredCapabilities:planRequiredCapabilities,
+    maxSteps:maxPlanSteps,
+    model
+  });
+  return new OpenMindMaster({...masterOptions,registry,core,planCreator});
 }
 
 export async function dispatchDetectedIntent(text,payload={}) {

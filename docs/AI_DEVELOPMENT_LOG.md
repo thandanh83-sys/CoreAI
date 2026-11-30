@@ -1,3 +1,24 @@
+## 2026-11-30 — Nối runtime tạo sinh với Master, Core và Planner
+
+### I. Luồng tạo sinh mới
+- Mở rộng `TransformersJSPipelineAdapter` bằng `asProvider()`, chuyển pipeline text-generation do host khởi tạo thành adapter tương thích `ModelProviderRouter`.
+- Adapter phục vụ hai operation được định danh rõ: `generate-text` và `generate-plan`; đầu vào có prompt/messages hoặc payload + output schema. Đầu ra được chuẩn hóa về văn bản để `GenerativeAI` hoặc `GenerativePlanCreator` xử lý.
+- Thêm facade `GenerativeAI` ở provider-router để các agent sử dụng cùng một router, model và capability qua dịch vụ Core `generativeAI`.
+- `createOpenMindMaster()` hiện có thể tự dựng Planner từ provider đã inject hoặc từ dịch vụ `modelProviderRouter` trong Core; không cần người gọi tự lắp từng lớp.
+- Planner có thể khóa vào model cụ thể; capability vẫn lấy từ `AgentRegistry.listCapabilities()` đang được nạp từ catalog index.
+
+### II. Cách cấu hình runtime
+- Host phải cung cấp `pipelineFactory`, task text-generation, model ID được phê duyệt và generation options; sau đó chuyển adapter qua `adapter.asProvider()` và truyền danh sách provider vào `createOpenMindMaster({ providers, model })`.
+- Cũng có thể tạo router riêng rồi đăng ký qua `core.registerService("modelProviderRouter", router)`; factory sẽ tái sử dụng router này.
+- Không tự cài `@huggingface/transformers`, tải model weights, mở network, đọc credential hay cấu hình endpoint. Component Transformers.js vẫn là optional runtime và manifest vẫn disabled.
+
+### III. Giới hạn xác minh
+- Bổ sung test tích hợp bằng pipeline/provider giả lập để kiểm tra hợp đồng adapter → router → planner và factory → Core → GenerativeAI/Planner.
+- Các test này xác minh luồng kỹ thuật, **không phải** kết quả inference từ model thật. Repository chưa có model/provider runtime được host cấu hình; không tuyên bố AI đã sẵn sàng chạy độc lập hay production.
+- Master vẫn giữ cổng duyệt kế hoạch, HostAgent giữ authorization/policy/approval và WorkflowGraphEngine giữ thực thi DAG. Không thay đổi giao diện HTML/CSS/JavaScript hoặc danh sách agent hard-code.
+
+---
+
 ## 2026-11-30 — OpenMind Master, shared Core và generative planning
 
 ### I. Kiến trúc điều phối
