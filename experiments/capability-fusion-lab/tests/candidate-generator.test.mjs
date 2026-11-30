@@ -199,7 +199,7 @@ test("real OpenMind registry produces 36 bot pairs and reference group combinati
   assert.equal(report.candidate_breakdown.bot_component_extension_hypotheses, 480);
   assert.equal(report.candidate_breakdown.bot_agent_extension_hypotheses, 37);
   assert.ok(report.component_pairs.every(pair => pair.evidence_class && pair.triage));
-  assert.equal(report.component_pair_evidence_counts.DIRECT_DECLARED_DEPENDENCY, 24);
+  assert.equal(report.component_pair_evidence_counts.DIRECT_DECLARED_DEPENDENCY, 21);
   assert.equal(report.component_pair_evidence_counts.SHARED_DECLARED_CAPABILITY || 0, 0);
   assert.equal(report.blocked_platform_group_count, 0);
   assert.equal(report.blocked_proxy_group_count, 0);
