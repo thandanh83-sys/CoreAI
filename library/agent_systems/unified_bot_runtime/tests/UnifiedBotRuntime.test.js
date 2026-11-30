@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { UnifiedBotRuntime } from "../index.js";
+import { NativeBotCapabilityAgent } from "../../native_bot_capability_agent/index.js";
+import { AgentRegistry, ComponentRegistry, componentLoadReport } from "../../registry.js";
 
 const botIds=[
   "research-analyst","study-tutor","software-engineer","document-analyst","content-studio",
