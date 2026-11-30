@@ -59,11 +59,20 @@ class LocalTeacherPipelineTests(unittest.TestCase):
     def test_teacher_registry_contains_catalogued_local_open_models(self):
         from teacher_data_pipeline import load_teacher_registry
         teachers = load_teacher_registry()
+        self.assertIn("qwen3-0.6b", teachers)
         self.assertIn("deepseek-r1-distill-qwen-1.5b", teachers)
         self.assertIn("qwen2.5-1.5b", teachers)
         self.assertIn("phi-4-mini-instruct", teachers)
         self.assertIn("smollm2-1.7b", teachers)
         self.assertTrue(all(item["provider"] == "ollama-local" for item in teachers.values()))
+
+    def test_training_cli_exposes_checkpoint_resume(self):
+        from openmind_lm import build_parser
+        args = build_parser().parse_args([
+            "train", "--data", "training-data", "--resume", "artifacts/openmind-om0.pt"
+        ])
+        self.assertEqual(args.resume, "artifacts/openmind-om0.pt")
+        self.assertIsNone(args.seq_len)
 
     def test_teacher_endpoint_must_be_loopback(self):
         from teacher_data_pipeline import validate_ollama_base_url

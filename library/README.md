@@ -22,6 +22,7 @@ Việc phát hiện manifest không tự chứng nhận production-ready. Cần 
 | Thư mục | Trách nhiệm |
 |---|---|
 | `machine_learning/` | Bayesian, KNN, decision tree, clustering, recommender và reinforcement learning |
+| `foundation_models/` | Mô hình ngôn ngữ native OM-0, dữ liệu teacher cục bộ, quy trình huấn luyện và test |
 | `input_processing/` | Chuẩn hóa, phân đoạn, nhận diện intent và thực thể |
 | `knowledge_systems/` | JSON registry, cache, lexical/vector search và graph |
 | `memory_systems/` | Task memory, context, state và experience archive |
@@ -38,6 +39,16 @@ Việc phát hiện manifest không tự chứng nhận production-ready. Cần 
 | `adapters/`, `data_and_model_adapters/` | Ranh giới tích hợp do host cung cấp |
 | `templates/` | Khuôn khởi tạo component |
 | `experimental/`, `unclassified/` | Vùng thử nghiệm và phân loại tạm |
+
+## Mô hình nền OM-0
+
+OM-0 được quản lý riêng tại [`foundation_models/openmind_lm.py`](foundation_models/openmind_lm.py). Các file cùng miền:
+
+- `teacher_data_pipeline.py`: sinh và duyệt mẫu từ các teacher có trọng số mở chạy cục bộ.
+- `teacher_prompts.jsonl`: prompt hạt giống do dự án tự viết.
+- `test_openmind_lm.py`: kiểm thử tokenizer, mô hình và cổng dữ liệu.
+
+Trọng số teacher tải bằng Ollama; corpus sinh ra nằm trong `training-data/`; checkpoint OM-0 nằm trong `artifacts/`. Các dữ liệu và trọng số này không thuộc Git. OM-0 dùng tokenizer byte và kiến trúc riêng, vì vậy không thể nạp trực tiếp checkpoint Qwen3 vào OM-0; Qwen3 chỉ là teacher tạo ví dụ văn bản đã qua review.
 
 ## Ranh giới runtime
 

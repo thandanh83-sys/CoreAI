@@ -167,6 +167,7 @@ OM-0 vẫn khởi tạo ngẫu nhiên và giữ tokenizer/kiến trúc riêng. �
 
 | Teacher | Tag Ollama | Kích thước | Giấy phép trọng số |
 |---|---|---:|---|
+| [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) | qwen3:0.6b | 0.6B | Apache-2.0 |
 | DeepSeek-R1-Distill-Qwen-1.5B | deepseek-r1:1.5b | 1.5B | MIT, giữ thông báo Qwen2.5 base |
 | Qwen2.5-1.5B | qwen2.5:1.5b | 1.54B | Apache-2.0 |
 | Phi-4-mini-instruct | phi4-mini | 3.8B | MIT |
@@ -180,9 +181,10 @@ Không lấy đầu ra ChatGPT/OpenAI, Gemini API hoặc Claude làm nhãn huấ
 
 ### Tải teacher weights về máy cá nhân
 
-Cài và khởi chạy Ollama trước, sau đó tải các teacher cần dùng:
+Cài và khởi chạy Ollama trước, sau đó tải các teacher cần dùng. Bắt đầu với Qwen3-0.6B để kiểm tra quy trình; model card chính thức nêu hỗ trợ hơn 100 ngôn ngữ và giấy phép Apache-2.0. Bản Ollama `qwen3:0.6b` được niêm yết khoảng 523 MB; dung lượng này là kích thước tải, không phải mức RAM/VRAM đảm bảo.
 
 ~~~bash
+ollama pull qwen3:0.6b
 ollama pull deepseek-r1:1.5b
 ollama pull qwen2.5:1.5b
 ollama pull phi4-mini
@@ -193,10 +195,10 @@ Có thể bắt đầu với hai model 1.5B để giảm yêu cầu bộ nhớ; 
 
 ### Sinh tập dữ liệu teacher
 
-OpenMind có 16 prompt mẫu tự viết trong teacher_prompts.jsonl. Tạo câu trả lời mẫu từ ba teacher:
+OpenMind có 16 prompt mẫu tự viết trong teacher_prompts.jsonl. Có thể bắt đầu bằng Qwen3 và DeepSeek-R1-Distill để so sánh chất lượng trước khi tải thêm teacher:
 
 ~~~bash
-python library/foundation_models/teacher_data_pipeline.py generate --models deepseek-r1-distill-qwen-1.5b,qwen2.5-1.5b,phi-4-mini-instruct --output ./training-data/om0-teacher.jsonl
+python library/foundation_models/teacher_data_pipeline.py generate --models qwen3-0.6b,deepseek-r1-distill-qwen-1.5b --output ./training-data/om0-teacher.jsonl
 ~~~
 
 Mặc định endpoint chỉ được phép là loopback 127.0.0.1, localhost hoặc ::1; pipeline không gửi dữ liệu đến API cloud. Mỗi bản ghi lưu teacher, tag, giấy phép, model card, prompt và cấu hình sinh. Mẫu mới luôn ở trạng thái pending.
@@ -223,7 +225,15 @@ Có thể dùng decision rejected để loại mẫu. OM-0 bỏ qua mẫu pendin
 python library/foundation_models/openmind_lm.py train --data ./training-data/om0-teacher.jsonl --output ./artifacts/openmind-om0.pt --steps 1000
 ~~~
 
-Đây là **response distillation/SFT dạng văn bản**, không phải logit distillation. OM-0 học dự đoán token từ hội thoại đã duyệt; nó không nhận trọng số hoặc tokenizer của teacher.
+Khi đã có checkpoint và muốn học tiếp trên cùng corpus, dùng `--resume`. Checkpoint mới lưu cả trạng thái AdamW để việc tiếp tục giữ lại optimizer state:
+
+~~~bash
+python library/foundation_models/openmind_lm.py train --data ./training-data/om0-teacher.jsonl --resume ./artifacts/openmind-om0.pt --output ./artifacts/openmind-om0.pt --steps 500
+~~~
+
+Lệnh `--steps 500` là **500 bước bổ sung**, không phải tổng số bước. Khi resume, OM-0 giữ kiến trúc và sequence length từ checkpoint. Checkpoint cũ không có optimizer state vẫn tiếp tục được từ trọng số, nhưng AdamW sẽ khởi tạo state mới.
+
+Đây là **response distillation/SFT dạng văn bản**, không phải logit distillation. OM-0 học dự đoán token từ hội thoại đã duyệt; nó không nhận trọng số hoặc tokenizer của teacher. Qwen3 có tokenizer và kiến trúc riêng (28 lớp, hidden size 1024); OM-0 hiện dùng tokenizer byte và kiến trúc nhỏ riêng, nên không thể nạp trực tiếp trọng số Qwen3 vào OM-0.
 
 16 prompt mẫu chỉ là bài kiểm tra luồng dữ liệu, không đủ để tạo mô hình tổng quát có chất lượng tốt. Cần mở rộng tập nhiệm vụ, dữ liệu nền hợp pháp, nhiều mẫu được kiểm duyệt, tập validation độc lập và đánh giá factuality trước khi tăng quy mô huấn luyện. Không đưa teacher output chưa kiểm tra vào tập train.
 

@@ -4482,6 +4482,7 @@
     "model_weights": "Never committed; created locally by explicitly requested training.",
     "teacher_data": {
       "mode": "local-open-weights-only",
+      "model_discovery_source": "Hugging Face model cards; each selected model must have a reviewed license and local runtime profile",
       "endpoint": "Ollama loopback only",
       "human_review_required": true,
       "accepted_review_status": "approved",
@@ -4495,6 +4496,22 @@
     }
   },
   "teacher_models": [
+    {
+      "schema_version": 1,
+      "id": "qwen3-0.6b",
+      "name": "Qwen3-0.6B",
+      "provider": "ollama-local",
+      "model_tag": "qwen3:0.6b",
+      "parameters": "0.6B",
+      "weight_license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen3-0.6B",
+      "library_url": "https://ollama.com/library/qwen3",
+      "distillation_allowed": true,
+      "suggested": true,
+      "enabled": true,
+      "usage_basis": "Official Qwen3 model card states Apache-2.0 and multilingual support; use as a local teacher only and review Vietnamese outputs independently."
+    },
     {
       "schema_version": 1,
       "id": "deepseek-r1-distill-qwen-1.5b",

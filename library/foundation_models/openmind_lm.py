@@ -349,46 +349,119 @@ def _estimate_loss(model, tokens, *, batch_size: int, sequence_length: int, devi
     return sum(values) / len(values)
 
 
+def _load_checkpoint_file(checkpoint_path: Path, device):
+    if not checkpoint_path.is_file():
+        raise FileNotFoundError("OM-0 checkpoint does not exist: " + str(checkpoint_path))
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
+    if not isinstance(checkpoint, dict):
+        raise ValueError("OM-0 checkpoint must be a dictionary")
+    if checkpoint.get("schema_version") != CHECKPOINT_SCHEMA_VERSION:
+        raise ValueError("Unsupported OM-0 checkpoint schema")
+    if checkpoint.get("model_id") != "openmind-om0" or checkpoint.get("tokenizer") != TOKENIZER_VERSION:
+        raise ValueError("Checkpoint identity or tokenizer version is invalid")
+    if not isinstance(checkpoint.get("model_config"), dict) or not isinstance(checkpoint.get("state_dict"), dict):
+        raise ValueError("Checkpoint is missing model configuration or weights")
+    return checkpoint
+
+
 def train(args) -> dict:
     _require_torch()
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(args.seed)
+
+    device = _choose_device(args.device)
+    resume_checkpoint = None
+    if args.resume:
+        resume_checkpoint = _load_checkpoint_file(Path(args.resume), device)
+        config = ModelConfig(**resume_checkpoint["model_config"]).validate()
+        if args.seq_len is not None and args.seq_len != config.max_seq_len:
+            raise ValueError(
+                "Resume checkpoint uses seq_len=" + str(config.max_seq_len)
+                + "; omit --seq-len or use that exact value"
+            )
+        sequence_length = config.max_seq_len
+    else:
+        sequence_length = args.seq_len or 128
+        config = ModelConfig(
+            max_seq_len=sequence_length, d_model=args.d_model, n_layers=args.layers,
+            n_heads=args.heads, dropout=args.dropout,
+        ).validate()
+
     token_ids = _read_corpus(Path(args.data), ByteTokenizer())
     split = int(len(token_ids) * 0.9)
     train_tokens = torch.tensor(token_ids[:split], dtype=torch.long)
     validation_tokens = torch.tensor(token_ids[split:], dtype=torch.long)
-    if train_tokens.numel() <= args.seq_len + 1 or validation_tokens.numel() <= args.seq_len + 1:
+    if train_tokens.numel() <= sequence_length + 1 or validation_tokens.numel() <= sequence_length + 1:
         raise ValueError("Corpus must contain enough tokens for 90% training and 10% validation")
 
-    config = ModelConfig(
-        max_seq_len=args.seq_len, d_model=args.d_model, n_layers=args.layers,
-        n_heads=args.heads, dropout=args.dropout,
-    ).validate()
-    device = _choose_device(args.device)
-    model = OpenMindDecoderLM(config).to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
-    best_validation_loss = float("inf")
+    if resume_checkpoint is None:
+        model = OpenMindDecoderLM(config).to(device)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+        start_step = 0
+        best_validation_loss = float("inf")
+    else:
+        model = OpenMindDecoderLM(config).to(device)
+        model.load_state_dict(resume_checkpoint["state_dict"], strict=True)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+        optimizer_state = resume_checkpoint.get("optimizer_state_dict")
+        optimizer_restored = isinstance(optimizer_state, dict)
+        if optimizer_restored:
+            optimizer.load_state_dict(optimizer_state)
+            for group in optimizer.param_groups:
+                group["lr"] = args.learning_rate
+        training_state = resume_checkpoint.get("training", {})
+        start_step = max(0, int(training_state.get("steps", 0)))
+        try:
+            best_validation_loss = float(training_state.get("best_validation_loss", float("inf")))
+        except (TypeError, ValueError):
+            best_validation_loss = float("inf")
+        print(
+            "Resuming OM-0 from " + str(args.resume) + " at step " + str(start_step)
+            + "; optimizer_state="
+            + ("restored" if optimizer_restored else "not present (fresh AdamW state)")
+        )
+
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    print(f"OM-0 training from random initialization on {device}; parameters={sum(p.numel() for p in model.parameters()):,}")
-    print(f"Corpus byte-tokens={len(token_ids):,}; train={train_tokens.numel():,}; validation={validation_tokens.numel():,}")
+    if resume_checkpoint is not None and Path(args.resume).resolve() != output_path.resolve():
+        # Preserve the starting checkpoint at the requested destination even if
+        # the new validation loss does not beat the previous run's best value.
+        torch.save(resume_checkpoint, output_path)
 
-    for step in range(1, args.steps + 1):
-        x, y = _sample_batch(train_tokens, args.batch_size, args.seq_len, device)
+    parameter_count = sum(parameter.numel() for parameter in model.parameters())
+    print(
+        "OM-0 training on " + str(device) + "; parameters=" + format(parameter_count, ",")
+        + "; additional_steps=" + str(args.steps)
+        + "; total_target_step=" + str(start_step + args.steps)
+    )
+    print(
+        "Corpus byte-tokens=" + format(len(token_ids), ",")
+        + "; train=" + format(train_tokens.numel(), ",")
+        + "; validation=" + format(validation_tokens.numel(), ",")
+        + "; sequence_length=" + str(sequence_length)
+    )
+
+    for step in range(start_step + 1, start_step + args.steps + 1):
+        x, y = _sample_batch(train_tokens, args.batch_size, sequence_length, device)
         model.train()
         _, loss = model(x, y)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
         optimizer.step()
-        if step == 1 or step % args.eval_every == 0 or step == args.steps:
-            train_loss = _estimate_loss(model, train_tokens, batch_size=args.batch_size,
-                                        sequence_length=args.seq_len, device=device)
-            validation_loss = _estimate_loss(model, validation_tokens, batch_size=args.batch_size,
-                                             sequence_length=args.seq_len, device=device)
-            print(f"step={step} train_loss={train_loss:.4f} validation_loss={validation_loss:.4f}")
+        if step == start_step + 1 or step % args.eval_every == 0 or step == start_step + args.steps:
+            train_loss = _estimate_loss(
+                model, train_tokens, batch_size=args.batch_size,
+                sequence_length=sequence_length, device=device,
+            )
+            validation_loss = _estimate_loss(
+                model, validation_tokens, batch_size=args.batch_size,
+                sequence_length=sequence_length, device=device,
+            )
+            print("step=" + str(step) + " train_loss=" + format(train_loss, ".4f")
+                  + " validation_loss=" + format(validation_loss, ".4f"))
             if validation_loss < best_validation_loss:
                 best_validation_loss = validation_loss
                 checkpoint = {
@@ -397,26 +470,30 @@ def train(args) -> dict:
                     "model_config": asdict(config),
                     "tokenizer": TOKENIZER_VERSION,
                     "state_dict": model.state_dict(),
+                    "optimizer_state_dict": optimizer.state_dict(),
                     "training": {
                         "steps": step,
                         "seed": args.seed,
                         "best_validation_loss": best_validation_loss,
                         "initialization": "random",
                         "created_by": "OpenMind OM-0",
+                        "continued_from": str(args.resume) if args.resume else None,
                     },
                 }
                 torch.save(checkpoint, output_path)
-    print(f"Best checkpoint saved to {output_path}")
-    return {"ok": True, "checkpoint": str(output_path), "best_validation_loss": best_validation_loss}
+
+    print("Best checkpoint saved to " + str(output_path))
+    return {
+        "ok": True,
+        "checkpoint": str(output_path),
+        "best_validation_loss": best_validation_loss,
+        "completed_steps": start_step + args.steps,
+    }
 
 
 def load_model(checkpoint_path: Path, device):
     _require_torch()
-    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
-    if checkpoint.get("schema_version") != CHECKPOINT_SCHEMA_VERSION:
-        raise ValueError("Unsupported OM-0 checkpoint schema")
-    if checkpoint.get("model_id") != "openmind-om0" or checkpoint.get("tokenizer") != TOKENIZER_VERSION:
-        raise ValueError("Checkpoint identity or tokenizer version is invalid")
+    checkpoint = _load_checkpoint_file(checkpoint_path, device)
     config = ModelConfig(**checkpoint["model_config"]).validate()
     model = OpenMindDecoderLM(config).to(device)
     model.load_state_dict(checkpoint["state_dict"], strict=True)
@@ -530,8 +607,12 @@ def build_parser():
     train_parser = commands.add_parser("train", help="Train OM-0 from random initialization")
     train_parser.add_argument("--data", required=True, help="Owned/licensed .txt corpus or directory containing .txt and human-approved teacher .jsonl files")
     train_parser.add_argument("--output", default="artifacts/openmind-om0.pt")
-    train_parser.add_argument("--steps", type=int, default=1000)
-    train_parser.add_argument("--seq-len", type=int, default=128)
+    train_parser.add_argument("--steps", type=int, default=1000, help="Number of additional training steps")
+    train_parser.add_argument("--resume", help="Continue from an existing OM-0 checkpoint")
+    train_parser.add_argument(
+        "--seq-len", type=int, default=None,
+        help="Sequence length (default 128 for new training; resume uses the checkpoint value)",
+    )
     train_parser.add_argument("--d-model", type=int, default=128)
     train_parser.add_argument("--layers", type=int, default=4)
     train_parser.add_argument("--heads", type=int, default=4)
@@ -566,7 +647,7 @@ def main(argv: list[str] | None = None):
     if args.command == "train":
         if args.steps < 1 or args.batch_size < 1 or args.eval_every < 1:
             raise SystemExit("steps, batch-size and eval-every must be positive")
-        if args.seq_len < 8 or args.grad_clip <= 0 or args.learning_rate <= 0:
+        if (args.seq_len is not None and args.seq_len < 8) or args.grad_clip <= 0 or args.learning_rate <= 0:
             raise SystemExit("sequence length, grad-clip and learning-rate must be positive")
     args.handler(args)
 

@@ -34,6 +34,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`js/main.js`](js/main.js) | Chuyển màn hình, menu, theme và trạng thái điều hướng |
 | [`assets/svg-library/`](assets/svg-library/README.md) | Thư viện SVG dùng chung, phẳng, có registry nguồn |
 | [`library/`](library/README.md) | Component và agent manifest được registry nhận diện |
+| [`library/foundation_models/openmind_lm.py`](library/foundation_models/openmind_lm.py) | Mã mô hình gốc OM-0, huấn luyện và suy luận cục bộ |
 | [`agents/bots/registry.json`](agents/bots/registry.json) | 9 bot blueprint được ánh xạ sang component nội bộ; chưa phải runtime |
 | [`experiments/capability-fusion-lab/`](experiments/capability-fusion-lab/README.md) | Ma trận giả thuyết và phòng thí nghiệm va chạm |
 | [`docs/OPENMIND_FILE_ARCHITECTURE.md`](docs/OPENMIND_FILE_ARCHITECTURE.md) | Bản đồ thực thể và vai trò của từng file |
@@ -90,7 +91,7 @@ npm --prefix library run ai:plan -- "Tìm kiếm và tổng hợp ghi chú liên
 
 Mặc định dùng model `qwen2.5:3b` tại `http://127.0.0.1:11434/v1`. Có thể thay model/endpoint bằng `OPENMIND_MODEL`, `OPENMIND_BASE_URL`; `OPENMIND_API_KEY` chỉ dành cho endpoint HTTPS có xác thực. Chat history chỉ lưu trong RAM. Lệnh plan chỉ tạo DAG nháp, không tự thực thi agent. Model weights của Ollama được tải riêng, không lưu trong Git. OpenMind OM-0 là model native khởi tạo ngẫu nhiên; xem docs/AI_GENERATIVE_RUNTIME.md để biết hướng dẫn runtime và huấn luyện. Website GitHub Pages vẫn là trang tĩnh và không tự chạy model.
 
-Quy trình lấy dữ liệu từ các teacher có trọng số mở, duyệt dữ liệu và huấn luyện OM-0 được mô tả trong docs/AI_GENERATIVE_RUNTIME.md.
+OM-0 nằm tại [library/foundation_models/openmind_lm.py](library/foundation_models/openmind_lm.py). Đây là Transformer byte-level do OpenMind tự triển khai, khởi tạo ngẫu nhiên; các teacher như Qwen3 chỉ tạo dữ liệu mẫu cục bộ, không thay thế trọng số của OM-0. Dữ liệu huấn luyện đặt trong `training-data/`, checkpoint đặt trong `artifacts/` và không commit lên Git. Quy trình sinh dữ liệu, duyệt mẫu, huấn luyện lần đầu và tiếp tục từ checkpoint được mô tả trong [docs/AI_GENERATIVE_RUNTIME.md](docs/AI_GENERATIVE_RUNTIME.md).
 
 ## Chạy website cục bộ
 
