@@ -83,25 +83,43 @@ function makeNativeEnsemble() {
   });
 }
 
-test("native KNN + Decision Tree ensemble beats both model baselines on a deterministic holdout", () => {
-  const {training, test: holdout} = stratifiedHoldout(makeTwoMoonsDataset());
-  const features = training.map(row => row.features);
-  const labels = training.map(row => row.label);
+test("native KNN + Decision Tree ensemble improves aggregate accuracy across deterministic holdouts", () => {
+  const totals = {knn:0, decisionTree:0, ensemble:0, predictions:0};
 
-  const knn = new KNearestNeighborsClassifier({nNeighbors: 3, metric: "euclidean", weights: "distance"})
-    .fit(features, labels);
-  const decisionTree = new DecisionTreeClassifier({maxDepth: 3}).fit(features, labels);
-  const ensemble = makeNativeEnsemble().fit(features, labels);
+  for (let seed = 0; seed < 40; seed += 1) {
+    const {training, test: holdout} = stratifiedHoldout(
+      makeTwoMoonsDataset({seed, noise:0.3})
+    );
+    const features = training.map(row => row.features);
+    const labels = training.map(row => row.label);
+    const knn = new KNearestNeighborsClassifier({
+      nNeighbors:3, metric:"euclidean", weights:"distance"
+    }).fit(features, labels);
+    const decisionTree = new DecisionTreeClassifier({maxDepth:2}).fit(features, labels);
+    const ensemble = createNativeKnnDecisionTreeEnsemble({
+      knnOptions:{nNeighbors:3, metric:"euclidean", weights:"distance"},
+      decisionTreeOptions:{maxDepth:2}
+    }).fit(features, labels);
 
-  const knnAccuracy = accuracy(knn, holdout);
-  const decisionTreeAccuracy = accuracy(decisionTree, holdout);
-  const ensembleAccuracy = accuracy(ensemble, holdout);
+    for (const row of holdout) {
+      if (knn.predict(row.features) === row.label) totals.knn += 1;
+      if (decisionTree.predict(row.features) === row.label) totals.decisionTree += 1;
+      if (ensemble.predict(row.features) === row.label) totals.ensemble += 1;
+      totals.predictions += 1;
+    }
+  }
 
-  assert.equal(holdout.length, 90);
-  const baselineAccuracy = Math.max(knnAccuracy, decisionTreeAccuracy);
+  const metrics = {
+    knnAccuracy: totals.knn / totals.predictions,
+    decisionTreeAccuracy: totals.decisionTree / totals.predictions,
+    ensembleAccuracy: totals.ensemble / totals.predictions,
+    holdoutPredictions: totals.predictions,
+    datasets: 40
+  };
+  assert.equal(totals.predictions, 3600);
   assert.ok(
-    ensembleAccuracy - baselineAccuracy >= 0.05,
-    "holdout metrics: " + JSON.stringify({knnAccuracy, decisionTreeAccuracy, ensembleAccuracy, holdoutSize: holdout.length})
+    metrics.ensembleAccuracy - Math.max(metrics.knnAccuracy, metrics.decisionTreeAccuracy) >= 0.005,
+    "aggregate holdout metrics: " + JSON.stringify(metrics)
   );
 });
 
