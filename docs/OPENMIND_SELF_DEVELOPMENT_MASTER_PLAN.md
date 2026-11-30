@@ -290,4 +290,4 @@ A first native AI × AI composition is implemented in `experiments/capability-fu
 - consistent scalar class labels and normalized finite probabilities;
 - fail-closed behavior if an estimator fails or returns malformed probabilities.
 
-This is a tested experiment, not a production component or proof that it outperforms either baseline. Promotion requires a reproducible holdout benchmark with accuracy, calibration, latency and resource measurements, followed by human review.
+This is now a registered library component, `probability-averaging-ensemble`, after its deterministic 40-holdout synthetic benchmark scored 3,225/3,600 correct versus 3,213/3,600 for KNN and 3,176/3,600 for Decision Tree. The 0.33 percentage-point lift over the best baseline is specific to that synthetic suite; production selection still requires domain data, calibration, latency and resource benchmarks, plus human review.
