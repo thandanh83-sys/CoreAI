@@ -5,6 +5,7 @@ OM-0 is OpenMind's small, byte-level decoder-only language-model experiment. It 
 ## Current architecture
 
 - UTF-8 byte tokenizer with 259 IDs (including PAD/BOS/EOS).
+- UTF-8-constrained generation masks invalid continuation bytes and invalid Unicode scalar encodings.
 - RMSNorm and SwiGLU feed-forward blocks.
 - Causal self-attention.
 - RoPE positional encoding for new runs; learned positional embeddings remain supported for older checkpoints.
@@ -34,18 +35,20 @@ Accepted input:
 
 Unreviewed teacher output is not used for training. teacher_prompts.jsonl contains prompts only; it is not a training corpus. Do not copy an entire third-party model repository or its weights into the native runtime directory.
 
+The repository includes a small UTF-8 starter corpus in `training-data/om0/`, separated into mathematics, physics, chemistry, biology, programming, literature, English, reasoning and general knowledge. These authored examples support smoke tests and initial experiments; they are not a large-scale pretraining dataset and do not guarantee strong answer quality.
+
 ## Train a new OM-0 checkpoint
 
 From the repository root, after installing PyTorch in the Python environment:
 
 ~~~bash
 python library/foundation_models/openmind_lm.py train \
-  --data /path/to/owned-or-licensed-corpus \
+  --data training-data/om0 \
   --output artifacts/openmind-om0.pt \
-  --steps 1000 --seq-len 128 \
-  --d-model 128 --layers 4 --heads 4 --kv-heads 2 \
+  --steps 500 --seq-len 128 \
+  --d-model 64 --layers 2 --heads 4 --kv-heads 2 \
   --position-embedding rotary --rope-theta 10000 \
-  --device auto
+  --batch-size 1 --device cpu
 ~~~
 
 Continue from a checkpoint using the configuration stored inside it:
@@ -62,4 +65,4 @@ The resume command restores the checkpoint's architecture configuration. It inte
 
 ## Verified repository training state
 
-The inspected main tree contained the model implementation, teacher prompts and training pipeline, but no tracked OM-0 checkpoint (.pt/.pth) and no approved teacher dataset or standalone training corpus. Therefore this repository snapshot is training-ready code, not evidence of a completed model-training run. A real run requires a local corpus and a machine with PyTorch (and an appropriate compute device).
+The repository tracks the small subject-separated starter corpus under `training-data/om0/`. It does not track OM-0 checkpoints (.pt/.pth), private datasets or completed user training runs. A real run requires a local Python environment with PyTorch. Expand the starter corpus with accurate, properly licensed material before drawing conclusions about model quality.

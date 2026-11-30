@@ -1,0 +1,30 @@
+LẬP TRÌNH — KIẾN THỨC NỀN TẢNG
+
+Lập trình mô tả các bước xử lý để máy tính thực hiện nhiệm vụ. Chương trình nhận dữ liệu đầu vào, xử lý theo thuật toán và tạo kết quả đầu ra. Chương trình tốt cần dễ đọc, có cấu trúc, có thể kiểm thử và xử lý lỗi hợp lý.
+
+Thuật toán là dãy hữu hạn các bước rõ ràng để giải quyết bài toán. Khi thiết kế thuật toán, cần xác định đầu vào, đầu ra, điều kiện và trường hợp biên. Độ phức tạp thời gian mô tả cách số thao tác tăng theo kích thước đầu vào. Một vòng lặp duyệt n phần tử thường có độ phức tạp O(n).
+
+Biến là tên tham chiếu đến một giá trị. Kiểu dữ liệu xác định giá trị và phép toán phù hợp. Các kiểu phổ biến gồm số nguyên, số thực, chuỗi ký tự, giá trị logic, danh sách và từ điển.
+
+Trong Python, phép gán dùng dấu bằng. Ví dụ: so_luong = 5 gán số nguyên 5 cho biến so_luong. Hàm được định nghĩa bằng từ khóa def, có thể nhận tham số và trả về kết quả bằng return.
+
+Ví dụ:
+def tong_hai_so(a, b):
+    return a + b
+
+ket_qua = tong_hai_so(3, 4)
+print(ket_qua)
+
+Câu lệnh if, elif và else cho phép chương trình chọn nhánh xử lý. Vòng lặp for thường dùng để duyệt dãy phần tử. Vòng lặp while lặp khi điều kiện còn đúng. Cần bảo đảm điều kiện dừng có thể đạt được, nếu không chương trình có thể lặp vô hạn.
+
+Danh sách lưu nhiều phần tử theo thứ tự và có thể thay đổi. Tuple có thứ tự nhưng không thể thay đổi sau khi tạo. Từ điển lưu cặp khóa và giá trị. Tập hợp lưu các phần tử duy nhất.
+
+Lỗi cú pháp xảy ra khi mã không tuân thủ quy tắc ngôn ngữ. Lỗi thời gian chạy xuất hiện khi chương trình thực thi, ví dụ chia cho không. Lỗi logic khiến chương trình chạy nhưng cho kết quả sai. Kiểm thử đơn vị kiểm tra một hàm hoặc thành phần nhỏ. Cần thử dữ liệu bình thường, trường hợp biên và dữ liệu không hợp lệ.
+
+Không lưu mật khẩu hoặc khóa bí mật trực tiếp trong mã nguồn công khai. Dữ liệu đầu vào cần được kiểm tra trước khi sử dụng. Không thực thi chuỗi không đáng tin như mã lệnh.
+
+Câu hỏi: Hàm trong Python dùng để làm gì?
+Trả lời: Hàm đóng gói một nhóm lệnh thành đơn vị có thể gọi lại. Hàm có thể nhận tham số và trả về kết quả.
+
+Câu hỏi: For và while khác nhau cơ bản thế nào?
+Trả lời: For thường duyệt phần tử của một dãy hoặc iterable. While lặp khi điều kiện còn đúng.

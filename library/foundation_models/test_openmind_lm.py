@@ -28,6 +28,16 @@ class ByteTokenizerTests(unittest.TestCase):
             tokenizer.decode(["65"])
 
 
+    def test_utf8_next_byte_constraints(self):
+        self.assertEqual(ByteTokenizer.allowed_next_token_ids([ByteTokenizer.BOS_ID, 0xE0]), list(range(0xA0, 0xC0)))
+        self.assertEqual(ByteTokenizer.allowed_next_token_ids([ByteTokenizer.BOS_ID, 0xED]), list(range(0x80, 0xA0)))
+        self.assertEqual(ByteTokenizer.allowed_next_token_ids([ByteTokenizer.BOS_ID, 0xF4]), list(range(0x80, 0x90)))
+        initial = ByteTokenizer.allowed_next_token_ids([ByteTokenizer.BOS_ID])
+        self.assertNotIn(0x80, initial)
+        self.assertNotIn(ByteTokenizer.PAD_ID, initial)
+        self.assertNotIn(ByteTokenizer.BOS_ID, initial)
+
+
 @unittest.skipIf(torch is None, "PyTorch is not installed in this test environment")
 class OpenMindModelTests(unittest.TestCase):
     def setUp(self):
@@ -54,6 +64,16 @@ class OpenMindModelTests(unittest.TestCase):
         prompt = torch.tensor([[ByteTokenizer.BOS_ID, 65, 66]])
         output = self.model.generate(prompt, max_new_tokens=2, temperature=0, eos_token_id=None)
         self.assertEqual(tuple(output.shape), (1, 5))
+
+    def test_generation_output_is_valid_utf8(self):
+        prompt_ids = ByteTokenizer().encode("Tiếng Việt:", add_eos=False)
+        prompt = torch.tensor([prompt_ids])
+        output = self.model.generate(prompt, max_new_tokens=32, temperature=0.8, top_k=10, eos_token_id=None)
+        generated_ids = output[0, len(prompt_ids):].tolist()
+        self.assertTrue(all(0 <= token_id <= 255 for token_id in generated_ids))
+        bytes(generated_ids).decode("utf-8", errors="strict")
+
+
 
     def test_rope_grouped_query_attention_forward_and_backward(self):
         config = ModelConfig(
@@ -197,6 +217,21 @@ class LocalTeacherPipelineTests(unittest.TestCase):
                 _read_corpus(path, ByteTokenizer())
 
 
+
+
+
+class StarterCorpusTests(unittest.TestCase):
+    def test_subject_corpora_are_present_and_loadable(self):
+        from openmind_lm import _read_corpus
+        root = Path(__file__).resolve().parents[2]
+        corpus_dir = root / "training-data" / "om0"
+        expected = {
+            "mathematics.txt", "physics.txt", "chemistry.txt", "biology.txt",
+            "programming.txt", "literature.txt", "english.txt",
+            "reasoning.txt", "general_knowledge.txt",
+        }
+        self.assertEqual({p.name for p in corpus_dir.glob("*.txt")}, expected)
+        self.assertGreater(len(_read_corpus(corpus_dir, ByteTokenizer())), 1000)
 
 
 if __name__ == "__main__":

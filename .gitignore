@@ -1,47 +1,19 @@
-# Local environment and secrets
-.env
-.env.*
-!.env.example
-!.env.*.example
-*.pem
-*.p12
-*.pfx
-*.key
-
-# JavaScript / Node
-node_modules/
-coverage/
-.nyc_output/
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Build output
-dist/
-build/
-
-# Logs and temporary files
-*.log
-*.tmp
-*.bak
-*.swp
-*.swo
-
-# Operating systems and editors
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
-
-# Local OM-0 training data and model weights (never commit)
-/training-data/
+# Local training outputs and private datasets
 /artifacts/
 *.pt
 *.safetensors
 *.gguf
+
+# Track only the curated OM-0 starter corpus; ignore other local training files.
+/training-data/*
+!/training-data/om0/
+/training-data/om0/*
+!/training-data/om0/mathematics.txt
+!/training-data/om0/physics.txt
+!/training-data/om0/chemistry.txt
+!/training-data/om0/biology.txt
+!/training-data/om0/programming.txt
+!/training-data/om0/literature.txt
+!/training-data/om0/english.txt
+!/training-data/om0/reasoning.txt
+!/training-data/om0/general_knowledge.txt
