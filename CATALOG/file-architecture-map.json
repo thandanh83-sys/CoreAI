@@ -3641,6 +3641,30 @@
         "status": "REVIEWED_OPTIONAL_RUNTIME_NOT_INSTALLED"
       },
       {
+        "id": "unified-bot-runtime",
+        "name": "Unified Bot Runtime",
+        "entity_class": "Module",
+        "type": "system",
+        "category": "agent_systems",
+        "enabled": true,
+        "manifest": "library/agent_systems/unified_bot_runtime/component.json",
+        "entrypoint": "library/agent_systems/unified_bot_runtime/index.js",
+        "export": "UnifiedBotRuntime",
+        "capabilities": [
+          "register-and-inspect-catalog-bots",
+          "dispatch-only-declared-agent-capabilities",
+          "execute-configured-model-conversations",
+          "execute-configured-modality-adapters",
+          "bound-bot-collaboration-and-delegation",
+          "enforce-task-timeouts-and-retries",
+          "route-side-effects-through-host-agent"
+        ],
+        "dependencies": [
+          "nodejs-standard-library"
+        ],
+        "status": "CATALOG_ENABLED"
+      },
+      {
         "id": "unified-memory",
         "name": "Provenance-Aware Unified Memory Ledger",
         "entity_class": "Module",
