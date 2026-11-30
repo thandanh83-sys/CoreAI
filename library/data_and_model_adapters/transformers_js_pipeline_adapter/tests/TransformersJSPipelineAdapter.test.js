@@ -113,6 +113,7 @@ test("exposes a host-supplied text pipeline as a provider for the generative pla
   assert.equal(result.ok,true);
   assert.equal(result.status,"planned_not_started");
   assert.equal(result.plan.nodes[0].agentKey,"knowledge-agent");
+  assert.ok(observedPrompt.includes("\n\n"));
   assert.match(observedPrompt,/OUTPUT_SCHEMA_JSON/);
   assert.match(observedPrompt,/availableCapabilities/);
 });
