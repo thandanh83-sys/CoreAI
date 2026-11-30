@@ -2,14 +2,14 @@
   "schema_version": 1,
   "generated_from": "GitHub recursive Git tree",
   "branch": "main",
-  "snapshot_commit": "260d2458f8fd83e8627a1ae0c2153763fcb11b94",
+  "snapshot_commit": "8c4c380db0de270c5abf8c2bcf6c9d99a3823f30",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1142,
-    "tracked_blobs": 785,
+    "tree_entries": 1146,
+    "tracked_blobs": 787,
     "submodule_gitlinks": 64,
-    "tracked_entries": 849
+    "tracked_entries": 851
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -22,11 +22,11 @@
     "configs": 11,
     "css": 1,
     "docs": 47,
-    "experiments": 10,
+    "experiments": 9,
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 264,
+    "library": 267,
     "pages": 5,
     "playbooks": 2,
     "prompts": 1,
@@ -48,7 +48,7 @@
     "governance": 10,
     "input_processing": 13,
     "knowledge_systems": 19,
-    "machine_learning": 21,
+    "machine_learning": 24,
     "memory_systems": 22,
     "output_processing": 7,
     "prompt_engineering": 20,
@@ -301,12 +301,12 @@
     },
     {
       "path": "CATALOG/discovered-components.json",
-      "size": 95707,
+      "size": 97176,
       "mode": "100644"
     },
     {
       "path": "CATALOG/duplicates.json",
-      "size": 7700,
+      "size": 8615,
       "mode": "100644"
     },
     {
@@ -336,7 +336,7 @@
     },
     {
       "path": "CATALOG/index.json",
-      "size": 46720,
+      "size": 47370,
       "mode": "100644"
     },
     {
@@ -616,7 +616,7 @@
     },
     {
       "path": "docs/OPENMIND_OVERVIEW.md",
-      "size": 13948,
+      "size": 14038,
       "mode": "100644"
     },
     {
@@ -626,7 +626,7 @@
     },
     {
       "path": "docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md",
-      "size": 18440,
+      "size": 18945,
       "mode": "100644"
     },
     {
@@ -696,12 +696,12 @@
     },
     {
       "path": "experiments/capability-fusion-lab/native-ensemble.mjs",
-      "size": 5048,
+      "size": 301,
       "mode": "100644"
     },
     {
       "path": "experiments/capability-fusion-lab/README.md",
-      "size": 6223,
+      "size": 6697,
       "mode": "100644"
     },
     {
@@ -717,11 +717,6 @@
     {
       "path": "experiments/capability-fusion-lab/tests/composition.integration.test.mjs",
       "size": 11403,
-      "mode": "100644"
-    },
-    {
-      "path": "experiments/capability-fusion-lab/tests/native-ensemble.test.mjs",
-      "size": 3022,
       "mode": "100644"
     },
     {
@@ -1500,6 +1495,21 @@
       "mode": "100644"
     },
     {
+      "path": "library/machine_learning/probability_averaging_ensemble/component.json",
+      "size": 1047,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/probability_averaging_ensemble/index.js",
+      "size": 6110,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/probability_averaging_ensemble/tests/ProbabilityAveragingEnsemble.test.js",
+      "size": 9015,
+      "mode": "100644"
+    },
+    {
       "path": "library/machine_learning/q_learning_agent/component.json",
       "size": 1134,
       "mode": "100644"
@@ -1516,12 +1526,12 @@
     },
     {
       "path": "library/machine_learning/README.md",
-      "size": 2847,
+      "size": 3666,
       "mode": "100644"
     },
     {
       "path": "library/machine_learning/registry.json",
-      "size": 651,
+      "size": 689,
       "mode": "100644"
     },
     {
@@ -2106,7 +2116,7 @@
     },
     {
       "path": "README.md",
-      "size": 9139,
+      "size": 9318,
       "mode": "100644"
     },
     {
@@ -2211,7 +2221,7 @@
     },
     {
       "path": "scripts/validate-file-architecture-map.mjs",
-      "size": 4950,
+      "size": 4913,
       "mode": "100644"
     },
     {
@@ -4270,5 +4280,5 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-11-30",
-  "verification_note": "Path inventory rebuilt from the complete, non-truncated recursive Git tree at snapshot commit 260d2458f8fd83e8627a1ae0c2153763fcb11b94."
+  "verification_note": "Path inventory rebuilt from the complete, non-truncated recursive Git tree at snapshot commit 8c4c380db0de270c5abf8c2bcf6c9d99a3823f30."
 }
