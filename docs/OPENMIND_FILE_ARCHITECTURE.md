@@ -1,13 +1,13 @@
 # OpenMind — File Architecture Map
 
-**Snapshot:** `a5f21ea6efda7c075667c9b61b9d9a6df6afeac8`  
-**Coverage:** 783 tracked file paths including this map, its companion document and validator; 64 pinned submodule pointers are separately enumerated. The source Git tree was complete and not truncated.
+**Snapshot:** `1a7f455388bed8a6dbdd5009da83f32788ced837`  
+**Coverage:** 785 tracked file paths; 64 pinned submodule pointers are separately enumerated. The source Git tree is complete and not truncated.
 
 ## Purpose
 
-This index maps every tracked repository path to an architectural role, entity class, I/O declaration and composability boundary. It distinguishes native component manifests from bot blueprints, platform/proxy reference catalogs, source archives, tests, docs and presentation assets.
+This map assigns every tracked file a stable ID, entity class, architectural role, input/output declaration and composability boundary. It distinguishes native component files from bot blueprints, platform/proxy reference catalogs, source archives, tests, documentation and presentation resources.
 
-Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG/file-architecture-map.json). Validator: [`scripts/validate-file-architecture-map.mjs`](../scripts/validate-file-architecture-map.mjs).
+Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG/file-architecture-map.json). CI validator: [`scripts/validate-file-architecture-map.mjs`](../scripts/validate-file-architecture-map.mjs). Path-only inventory: [`OPENMIND_FILE_INVENTORY.md`](OPENMIND_FILE_INVENTORY.md).
 
 ## File classification
 
@@ -16,7 +16,7 @@ Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG
 | `SourceReference` | 352 |
 | `Documentation` | 84 |
 | `SchemaRule` | 77 |
-| `TestBenchmark` | 69 |
+| `TestBenchmark` | 70 |
 | `Module` | 45 |
 | `Asset` | 30 |
 | `Unknown` | 30 |
@@ -25,7 +25,7 @@ Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG
 | `Core` | 14 |
 | `Configuration` | 11 |
 | `Agent` | 10 |
-| `AI` | 9 |
+| `AI` | 10 |
 | `UI` | 8 |
 | `PlatformAdapter` | 3 |
 | `Proxy` | 2 |
@@ -33,47 +33,50 @@ Machine-readable per-file map: [`CATALOG/file-architecture-map.json`](../CATALOG
 | `Platform` | 1 |
 | `Bot` | 1 |
 | `Playbook` | 1 |
-| **Total** | **783** |
+| **Total** | **785** |
 
 ## Entity registries
 
-| Registry | Count | Meaning |
+| Registry | Count | What this means |
 |---|---:|---|
 | Component manifests | 64 | 63 enabled, 1 disabled; declarations, not runtime proof |
-| Agent manifests | 5 | Registered definitions, not independent model instances |
-| Bot blueprints | 9 | Role-to-component mappings, not running bots |
-| Platform catalog | 200 | Reference taxonomy, not integrated adapters |
-| Proxy catalog | 200 | Capability/review taxonomy, not live gateways |
-| Submodule pointers | 64 | Pinned repositories; internal file trees are not expanded |
+| Registered agent manifests | 5 | Agent definitions, not separate foundation models |
+| Bot blueprints | 9 | Role-to-component compositions, not running bots |
+| Platform entries | 200 | Reference taxonomy, not integrated adapters |
+| Proxy entries | 200 | Capability/review taxonomy, not live gateways |
+| Submodule pointers | 64 | Pinned repositories; internal files are not expanded in the parent tree |
 
-## Verified architectural facts
+## Facts verified from current registries
 
-- Component types: 26 modules, 30 systems, 3 adapters and 5 agents.
-- 24 component-to-component dependency edges resolve to native component IDs.
-- 60 dependency labels are not component IDs; they need explicit external/runtime dependency typing.
-- No duplicate component IDs were found.
-- Duplicate audit status: `AUDITED_NO_EXACT_DUPLICATES`; it records adjacent but distinct responsibilities, not exact duplicates.
-- Platform related-component IDs and proxy component paths resolve to the native component registry.
-- The ML library lists Naive Bayes, KNN, Decision Tree, K-Means, Collaborative Filtering, Q-Learning and vector retrieval. The Transformers.js adapter is disabled; the catalog does not establish installed model weights or a live LLM runtime.
-- Platform entries are reference-only. Proxy entries include 31 support-capability-only, 144 proposed/not implemented, 6 restricted-review-required and 19 privileged-infrastructure-review entries.
+- Component manifest types: 26 modules, 30 systems, 3 adapters and 5 agents.
+- 63 components are enabled in the manifest catalog; one is disabled. Enabled means discoverable/configured, not deployed.
+- 24 native dependency edges resolve from one component ID to another. 57 non-component dependency labels include runtime libraries, language runtimes and optional host packages; they need typed dependency handling rather than being mistaken for component IDs.
+- The collision generator finds 21 of those dependency edges inside its 1,223 generated component pairs. The remaining dependency edges are not represented by the selected pair families.
+- No duplicate component IDs and no exact duplicate active components were found by the current duplicate audit. Adjacent responsibilities such as agent facade/orchestrator/workflow executor are deliberately separate.
+- The platform registry has 200 entries in 8 groups; all are catalog references, not integrated adapters.
+- The proxy registry has 200 entries in 7 groups: 31 support-capability-only, 144 proposed/not implemented, 6 restricted-review-required and 19 privileged-infrastructure-review.
+- The library's ML implementations include Naive Bayes, KNN, Decision Tree, K-Means, Collaborative Filtering, Q-Learning and vector retrieval. The Transformers.js adapter is disabled; no installed LLM weights or live foundation-model runtime is established by the catalog.
 
-## Per-file contract
+## Per-file contract fields
 
-Each JSON record includes a stable `file_id`, exact path, entity class, owning component when known, declared inputs/outputs, composability, evidence level and review requirement.
+Each entry in the JSON map includes:
+- `file_id` and exact `path`;
+- `entity_class`, `owner_entity_class`, `component_id`, `domain`, `role` and lifecycle state;
+- `input_contract` and `output_contract`;
+- `composability`, including declared component dependencies or reference-only relations;
+- `evidence_level`, `io_evidence`, `content_review` and `review_required`.
 
-Component manifests prove declared capabilities and dependencies, not exact function signatures. The map marks the limits. Path-inferred files require content review before their I/O is treated as an executable contract. Submodules are pinned references, not fully reviewed content.
+A component manifest declares capability and dependency metadata, not every runtime function signature. The map therefore marks exact entrypoint schemas as requiring source/API/test review. The **30 unmatched files under `library/` are explicitly classified as `Unknown` and need content review**; no responsibilities are invented for them.
 
-## Native-first rules
+Submodules are recorded as pinned Git references. Their internal trees are not included in the 785 parent-repository file records.
 
-1. Inspect an existing component and duplicate-audit boundaries before building a replacement.
-2. Prefer declared dependencies; peer/cross-layer fusion needs explicit contracts and integration tests.
-3. Agents/bots cannot grant themselves model, shell, network, proxy or external-write permissions.
-4. Platform/proxy entries remain reference-only until a native adapter and authorization boundary exist.
-5. Each experiment needs positive/negative tests, schema mismatch, timeout, duplicate event, loop/cancellation, permission denial and partial-failure cases where applicable.
-6. Compare quality, latency, resource use, failure recovery and portability against a baseline.
-7. Keep only reproducible improvements and preserve rollback.
-8. Do not delete adjacent components without API/contract/test evidence of duplication or dead flow.
+## Native-first composition rules
 
-## Full file list
-
-The complete 783-path per-file architecture map is in the JSON file. The path-only list is in [`OPENMIND_FILE_INVENTORY.md`](OPENMIND_FILE_INVENTORY.md).
+1. Inspect existing component contracts and the duplicate audit before writing a replacement.
+2. Prefer declared dependencies; every peer or cross-layer pairing needs explicit input/output schema, scope ownership and bounded execution.
+3. Agents and bots cannot grant themselves model, shell, network, proxy or external-write permissions.
+4. Platform/proxy catalog entries remain reference-only until native adapters and host authorization exist.
+5. Test positive and negative paths, schema mismatch, duplicate events, timeout, cancellation, permission denial and partial failure where applicable.
+6. Compare accuracy/quality, latency, resource use, failure recovery and portability against a baseline.
+7. Keep only reproducible improvements, preserve provenance and maintain rollback.
+8. Do not delete adjacent components without evidence of exact duplication or dead flow.
