@@ -7,6 +7,7 @@ This document turns the target architecture into an implementation sequence. It 
 OpenMind is currently a Node.js/ESM component and research foundation. It is **not yet** a deployed multi-platform AI service: there is no verified API Gateway, authentication service, durable distributed workflow supervisor, shared database, live model-provider adapter, mobile client adapter, or approval service.
 
 Read this roadmap together with:
+- [Master Architecture Map & Development Direction](OPENMIND_RUNTIME_ARCHITECTURE.md) — bản đồ toàn hệ sinh thái, quy ước mũi tên và bản ghi nhớ định hướng.
 - [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md) — recommended reading order and map of extension catalogs.
 - [Unified Multi-platform AI Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md)
 - [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md)
