@@ -245,7 +245,7 @@ The nine bot entries in `agents/bots/registry.json` now distinguish **native com
 
 The mapping covers Research Analyst, Study Tutor, Software Engineer, Document Analyst, Content Studio, Voice Assistant, Multimodal Observer, Project Coordinator and Robotics Researcher. It does not claim that each bot can perform its full mission end to end. For example, native ASR/TTS, PDF/DOCX parsing, sandboxed code execution, multimodal inference, distributed queues and robotics adapters remain gaps.
 
-`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates **2,071 candidate records at the current snapshot**:
+`experiments/capability-fusion-lab/candidate-generator.mjs` enumerates **7,355 candidate records at the current snapshot**:
 - 1,223 unique component pairs across same-type, same-category and selected cross-category collisions;
 - 36 bot-to-bot pairs;
 - 576 bot-to-component extensions;
@@ -258,7 +258,7 @@ The mapping covers Research Analyst, Study Tutor, Software Engineer, Document An
 - cross-category pairs selected from an explicit interaction map;
 - every bot-to-bot pair derived from native compositions (9 choose 2 = 36).
 
-The generator records missing/disabled references, participating categories, component status, and capability gaps. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
+The generator records missing/disabled references, duplicate IDs inside bot blueprints, invalid platform/proxy component references, participating categories, component status, and capability gaps. It sets `executed: false` and `promotion_status: NOT_EVALUATED`. This is deliberately a **candidate generator**, not an execution engine. It must never imply that a combination is operational merely because its IDs exist.
 
 ## 14. Inventory and development discipline
 
