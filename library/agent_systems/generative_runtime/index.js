@@ -6,6 +6,7 @@ import { normalizeResponse } from "../../output_processing/response_normalizer/i
 import { UnifiedBotRuntime } from "../unified_bot_runtime/index.js";
 import { VietnameseLiteratureKnowledge } from "../../knowledge_systems/vietnamese_literature/index.js";
 import { VietnameseLiteratureSpecialistNetwork } from "../../knowledge_systems/vietnamese_literature/specialists.js";
+import { PlatformRequestValidator } from "../../validation_and_safety/platform_request_validator/index.js";
 
 const INPUT_PREPROCESSOR = new TextPreprocessor();
 
@@ -444,6 +445,8 @@ export class OpenMindGenerativeRuntime {
     botTools = {},
     botPolicy = null,
     botEventBus = null,
+    requestValidator = new PlatformRequestValidator(),
+    eventBus = null,
     knowledge = null,
     systemPrompt = DEFAULT_SYSTEM_PROMPT
   } = {}) {
@@ -466,6 +469,12 @@ export class OpenMindGenerativeRuntime {
     if (botRuntime !== null && typeof botRuntime.run !== "function") {
       throw new TypeError("botRuntime must implement run()");
     }
+    if (requestValidator !== null && typeof requestValidator.assertAuthenticatedPrincipal !== "function") {
+      throw new TypeError("requestValidator must implement assertAuthenticatedPrincipal()");
+    }
+    if (eventBus !== null && typeof eventBus.publish !== "function") {
+      throw new TypeError("eventBus must implement publish()");
+    }
     if (typeof systemPrompt !== "string" || !systemPrompt.trim()) {
       throw new TypeError("systemPrompt must be a non-empty string");
     }
@@ -476,6 +485,8 @@ export class OpenMindGenerativeRuntime {
     this.masterCouncil = masterCouncil;
     this.conversation = conversation;
     this.systemPrompt = systemPrompt.trim();
+    this.requestValidator = requestValidator;
+    this.eventBus = eventBus;
     this.knowledge = knowledge;
     this.literarySpecialists = knowledge ? new VietnameseLiteratureSpecialistNetwork({
       knowledge,
@@ -818,6 +829,97 @@ export class OpenMindGenerativeRuntime {
     };
   }
 
+  _publishRequestEvent(name, metadata) {
+    if (!this.eventBus) return;
+    try { this.eventBus.publish(name, metadata); } catch { /* Telemetry must not alter request execution. */ }
+  }
+
+  async handlePlatformRequest(envelope, { principal, signal = null, planApproval = null } = {}) {
+    if (!this.requestValidator) return { ok: false, status: "unavailable", code: "PLATFORM_REQUEST_VALIDATOR_UNAVAILABLE" };
+    let authenticated;
+    try {
+      authenticated = this.requestValidator.assertAuthenticatedPrincipal(envelope, principal);
+    } catch (error) {
+      return {
+        ok: false,
+        status: "rejected",
+        code: error?.code || "INVALID_REQUEST_ENVELOPE",
+        issues: Array.isArray(error?.issues) ? error.issues : undefined
+      };
+    }
+
+    const requestId = envelope.requestId;
+    const taskIntent = envelope.task.intent;
+    const parts = envelope.input.parts;
+    if (!parts.every(part => part.type === "text")) {
+      return { ok: false, status: "unsupported", code: "PLATFORM_MODALITY_ADAPTER_REQUIRED", requestId };
+    }
+    const message = parts.map(part => part.text).join("\n").trim();
+    if (!message) return { ok: false, status: "rejected", code: "EMPTY_TEXT_INPUT", requestId };
+    if (signal?.aborted) return { ok: false, status: "cancelled", code: "REQUEST_ABORTED", requestId };
+
+    const startedAt = Date.now();
+    const metadata = {
+      requestId,
+      principalId: authenticated.id,
+      tenantId: authenticated.tenantId,
+      source: envelope.source,
+      taskIntent
+    };
+    this._publishRequestEvent("openmind.request.started", metadata);
+
+    try {
+      let result;
+      if (taskIntent === "generative.reply") {
+        result = await this.reply({
+          sessionId: envelope.session?.sessionId || requestId,
+          message,
+          signal,
+          outputLanguage: envelope.output?.locale || "auto"
+        });
+      } else if (taskIntent === "generative.plan") {
+        result = await this.plan(message, { signal, principal: authenticated, requestId });
+      } else if (taskIntent === "generative.execute") {
+        result = await this.run(message, {
+          signal,
+          principal: authenticated,
+          planApproval,
+          requestId,
+          input: {
+            requestId,
+            source: envelope.source,
+            task: { description: envelope.task.description, intent: taskIntent },
+            text: message
+          },
+          context: envelope.context?.hints || {}
+        });
+      } else {
+        result = { ok: false, status: "unsupported", code: "UNSUPPORTED_PLATFORM_TASK_INTENT" };
+      }
+
+      const status = result?.ok === true ? "completed" : (result?.status || "failed");
+      this._publishRequestEvent("openmind.request.completed", {
+        ...metadata,
+        status,
+        durationMs: Date.now() - startedAt
+      });
+      return { ...result, requestId, requestStatus: status };
+    } catch (error) {
+      const failure = {
+        ok: false,
+        status: "failed",
+        code: error?.code || "PLATFORM_REQUEST_DISPATCH_FAILED"
+      };
+      this._publishRequestEvent("openmind.request.failed", {
+        ...metadata,
+        status: "failed",
+        code: failure.code,
+        durationMs: Date.now() - startedAt
+      });
+      return { ...failure, requestId };
+    }
+  }
+
   async runLiterarySpecialist(options = {}) {
     if (!this.literarySpecialists) return { ok: false, status: "unavailable", code: "LITERARY_KNOWLEDGE_UNAVAILABLE" };
     return this.literarySpecialists.run(options);
@@ -933,6 +1035,8 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     botTools: options.botTools || core.getService("botTools") || {},
     botPolicy: options.botPolicy || core.getService("botPolicy") || null,
     botEventBus: options.botEventBus || core.getService("eventBus") || null,
+    requestValidator: options.requestValidator || new PlatformRequestValidator(),
+    eventBus: options.eventBus || core.getService("eventBus") || null,
     knowledge,
     systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT
   });
