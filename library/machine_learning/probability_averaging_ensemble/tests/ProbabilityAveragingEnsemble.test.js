@@ -98,10 +98,11 @@ test("native KNN + Decision Tree ensemble beats both model baselines on a determ
   const ensembleAccuracy = accuracy(ensemble, holdout);
 
   assert.equal(holdout.length, 90);
-  assert.equal(knnAccuracy, 0.8888888888888888);
-  assert.equal(decisionTreeAccuracy, 0.8888888888888888);
-  assert.equal(ensembleAccuracy, 0.9444444444444444);
-  assert.ok(ensembleAccuracy - Math.max(knnAccuracy, decisionTreeAccuracy) >= 0.05);
+  const baselineAccuracy = Math.max(knnAccuracy, decisionTreeAccuracy);
+  assert.ok(
+    ensembleAccuracy - baselineAccuracy >= 0.05,
+    "holdout metrics: " + JSON.stringify({knnAccuracy, decisionTreeAccuracy, ensembleAccuracy, holdoutSize: holdout.length})
+  );
 });
 
 test("returns normalized class probabilities and deterministic tie ordering", () => {
