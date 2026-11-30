@@ -144,6 +144,21 @@
       "shared_helpers": [
         "library/shared/runtime_types.js"
       ]
+    },
+    {
+      "id": "probability-averaging-ensemble",
+      "relationship": "COMPOSITION_OF_EXISTING_MODELS_NOT_DUPLICATES",
+      "components": [
+        "probability-averaging-ensemble",
+        "knn-classifier",
+        "decision-tree-classifier"
+      ],
+      "boundaries": {
+        "knn-classifier": "Local instance-based classifier that produces neighbor-vote probabilities.",
+        "decision-tree-classifier": "Local CART classifier that produces leaf-class probabilities.",
+        "probability-averaging-ensemble": "Validates and combines probability distributions from compatible classifiers; it does not replace either base model or claim general accuracy superiority."
+      },
+      "recommendation": "Keep all three APIs. Use the ensemble when holdout evaluation shows a repeatable improvement for the target task; otherwise use the best individual classifier. Preserve per-model baselines."
     }
   ],
   "cleanup_actions": [
