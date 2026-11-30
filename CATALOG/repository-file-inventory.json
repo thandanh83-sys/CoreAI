@@ -1,0 +1,4190 @@
+{
+  "schema_version": 1,
+  "generated_from": "GitHub recursive Git tree",
+  "branch": "main",
+  "commit": "c680f777a405d4a59c4a50677350542a70aab0f9",
+  "counted_parent_repository_only": true,
+  "counts": {
+    "tree_entries": 1124,
+    "tracked_blobs": 769,
+    "submodule_gitlinks": 64,
+    "files_and_submodules": 833
+  },
+  "top_level_file_counts": {
+    ".github": 1,
+    ".gitignore": 1,
+    ".gitmodules": 1,
+    ".nojekyll": 1,
+    "CATALOG": 20,
+    "README.md": 1,
+    "agents": 2,
+    "assets": 33,
+    "configs": 11,
+    "css": 1,
+    "docs": 42,
+    "experiments": 1,
+    "index.html": 1,
+    "js": 1,
+    "knowledge": 1,
+    "library": 264,
+    "pages": 5,
+    "playbooks": 2,
+    "prompts": 1,
+    "schemas": 12,
+    "scripts": 14,
+    "sources": 351,
+    "tools": 2
+  },
+  "library_file_counts_by_domain": {
+    "(root)": 3,
+    "adapters": 4,
+    "agent_systems": 36,
+    "conversation_systems": 8,
+    "core_systems": 29,
+    "data_and_model_adapters": 8,
+    "evolution": 7,
+    "experimental": 1,
+    "governance": 10,
+    "input_processing": 13,
+    "knowledge_systems": 19,
+    "machine_learning": 21,
+    "memory_systems": 22,
+    "output_processing": 7,
+    "prompt_engineering": 20,
+    "reasoning_and_decision": 14,
+    "scripts": 1,
+    "shared": 2,
+    "specialized_ai": 12,
+    "templates": 5,
+    "tools_and_automation": 5,
+    "unclassified": 1,
+    "validation_and_safety": 16
+  },
+  "source_snapshot_file_counts_by_domain": {
+    "(root)": 1,
+    "agent-runtime-framework": 7,
+    "ai-ecosystem": 2,
+    "ai-methods-research": 2,
+    "ai-workflow-reference-library": 5,
+    "android-platforms": 5,
+    "apple-platforms": 10,
+    "claude-code": 5,
+    "continuous-work-orchestration": 8,
+    "deepseek": 16,
+    "document-extraction-grounding": 154,
+    "game-content-validation": 34,
+    "model-api-client-contracts": 5,
+    "open-weight-model-runtime": 6,
+    "prompt-quality-evaluation": 7,
+    "research-source-indexes": 13,
+    "simulation-agent-behavior": 22,
+    "speech-generation-interface": 5,
+    "vietnamese-knowledge-and-retrieval": 44
+  },
+  "tracked_files": [
+    {
+      "path": ".github/workflows/openmind-checks.yml",
+      "size": 3691,
+      "mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "size": 399,
+      "mode": "100644"
+    },
+    {
+      "path": ".gitmodules",
+      "size": 11853,
+      "mode": "100644"
+    },
+    {
+      "path": ".nojekyll",
+      "size": 0,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/agents.json",
+      "size": 5613,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/ai-metadata-fields.json",
+      "size": 46677,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/categories.json",
+      "size": 6510,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/dependencies.json",
+      "size": 6428,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/discovered-agents.json",
+      "size": 7650,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/discovered-components.json",
+      "size": 95707,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/duplicates.json",
+      "size": 7700,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/expanded-capabilities.json",
+      "size": 113691,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/future-agent-roles.json",
+      "size": 106469,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/gdscript-support-modules.json",
+      "size": 108625,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/html-meta-reference.json",
+      "size": 4562,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/index.json",
+      "size": 46720,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/integrated-ecosystem-registry.json",
+      "size": 4085,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/modules.json",
+      "size": 67437,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/network-profiles.json",
+      "size": 2075,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/platform-agent-groups.json",
+      "size": 7683,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/platform-registry.json",
+      "size": 273456,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/proxy-types.json",
+      "size": 139596,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/repositories.json",
+      "size": 80239,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/resource-taxonomy.json",
+      "size": 13855,
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "size": 7762,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/README.md",
+      "size": 685,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/bots/registry.json",
+      "size": 15311,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/README.md",
+      "size": 5666,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-accordion-expand.css",
+      "size": 674,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-ambient-gradient-backdrop.css",
+      "size": 801,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-ambient-silk-ribbons.css",
+      "size": 2099,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-chevron-rotate.css",
+      "size": 413,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-floating-dewdrops.css",
+      "size": 1016,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-floating-dewdrops.js",
+      "size": 1140,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-function-card-lift.css",
+      "size": 1162,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-glass-header.css",
+      "size": 667,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-highlight-pulse.css",
+      "size": 529,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-menu-fade-scale.css",
+      "size": 883,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-modal-fade-blur.css",
+      "size": 848,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-primary-button-glow.css",
+      "size": 729,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-reduced-motion.css",
+      "size": 721,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-scroll-reveal.css",
+      "size": 857,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-scroll-reveal.js",
+      "size": 1788,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-silk-view-transition.css",
+      "size": 1404,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-skeleton-shimmer.css",
+      "size": 742,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-spinner-rotate.css",
+      "size": 515,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-toast-slide.css",
+      "size": 432,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-tooltip-reveal.css",
+      "size": 929,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-view-transition.js",
+      "size": 714,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-water-ripple.css",
+      "size": 476,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/effect-water-ripple.js",
+      "size": 3091,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/registry.json",
+      "size": 13828,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/svg-library/README.md",
+      "size": 2964,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/svg-library/ai-interface-network-symbols.svg",
+      "size": 5701,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/svg-library/brand-mark-dark.svg",
+      "size": 840,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/svg-library/brand-mark-light.svg",
+      "size": 840,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/svg-library/heritage-home-book-analysis-settings-icons.svg",
+      "size": 1805,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/svg-library/jade-leaf-emblem.svg",
+      "size": 1501,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/svg-library/navigation-rating-library-profile-theme-icons.svg",
+      "size": 2235,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/svg-library/registry.json",
+      "size": 2601,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/README.md",
+      "size": 3176,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/platform/README.md",
+      "size": 2467,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/platform/agent-runtime.example.ini",
+      "size": 966,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/platform/ai-platform.example.ini",
+      "size": 2855,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/platform/observability.example.ini",
+      "size": 653,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/platform/providers.example.ini",
+      "size": 1124,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/platform/retrieval.example.ini",
+      "size": 623,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/platform/security.example.ini",
+      "size": 857,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/platform/storage.example.ini",
+      "size": 954,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/platform/tool-policy.example.ini",
+      "size": 550,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/proxy/vietnam-protection-suite.conf",
+      "size": 6382,
+      "mode": "100644"
+    },
+    {
+      "path": "css/openmind.css",
+      "size": 15357,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ADDING_COMPONENTS.md",
+      "size": 5584,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/AGENT_BOT_SYSTEM.md",
+      "size": 5207,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/AI_AGENT_INTEGRATION.md",
+      "size": 3403,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/AI_DEVELOPMENT_LOG.md",
+      "size": 1871,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/AI_ECOSYSTEM_SOURCE_REVIEW.md",
+      "size": 25033,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/AI_PARADIGMS_AND_RESEARCH.md",
+      "size": 8870,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ANDROID_PLATFORM_SOURCE_REVIEW.md",
+      "size": 6905,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/APPLE_PLATFORM_SOURCE_REVIEW.md",
+      "size": 5539,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/CLASSIFICATION_RULES.md",
+      "size": 2103,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/CLAUDE_CODE_SOURCE_REVIEW.md",
+      "size": 6921,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/DEEPSEEK_SOURCE_REVIEW.md",
+      "size": 11526,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/DUNGEON_SOURCE_REVIEW.md",
+      "size": 12753,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ECOSYSTEM_REGISTRY.md",
+      "size": 3110,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/EXPANDED_CAPABILITY_CATALOG.md",
+      "size": 3836,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/EXPERIENCE_ARCHIVE.md",
+      "size": 3210,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/FUTURE_AGENT_ROLE_EXPANSION.md",
+      "size": 4065,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/GDSCRIPT_MODULE_ARCHITECTURE.md",
+      "size": 4503,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/GOOGLE_ADK_JS_SOURCE_REVIEW.md",
+      "size": 3724,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/GOOGLE_OSINT_SOURCE_REVIEW.md",
+      "size": 5756,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/GOVERNANCE.md",
+      "size": 2670,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/HTML_METADATA_POLICY.md",
+      "size": 2446,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/IMPORT_STATUS.md",
+      "size": 19364,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/KNOWLEDGE_RETRIEVAL_SOURCE_REVIEW.md",
+      "size": 14646,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/LANGEXTRACT_SOURCE_REVIEW.md",
+      "size": 9232,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/LIBRARY_ARCHITECTURE.md",
+      "size": 3245,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/MVP_BASELINE.md",
+      "size": 11690,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/NETWORK_PROFILE_AUDIT.md",
+      "size": 2593,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OM1_ARCHITECTURE_REFERENCE.md",
+      "size": 5198,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENAI_SOURCE_REVIEW.md",
+      "size": 8849,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_IMPLEMENTATION_ROADMAP.md",
+      "size": 18447,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_LEARNING_PATH.md",
+      "size": 16092,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_OVERVIEW.md",
+      "size": 13337,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_REPOSITORY_AUDIT.md",
+      "size": 13192,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md",
+      "size": 10663,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/PLATFORM_AGENT_ROADMAP.md",
+      "size": 6589,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/PLATFORM_ECOSYSTEM_MAP.md",
+      "size": 5074,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/PROMPT_QUALITY_SOURCE_REVIEW.md",
+      "size": 3856,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/PROXY_ARCHITECTURE.md",
+      "size": 5303,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/SKILL_FORGE.md",
+      "size": 2853,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/THIRD_PARTY_NOTICES.md",
+      "size": 6003,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md",
+      "size": 8606,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/UNIFIED_MEMORY.md",
+      "size": 1841,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/README.md",
+      "size": 1580,
+      "mode": "100644"
+    },
+    {
+      "path": "index.html",
+      "size": 11997,
+      "mode": "100644"
+    },
+    {
+      "path": "js/main.js",
+      "size": 6938,
+      "mode": "100644"
+    },
+    {
+      "path": "knowledge/README.md",
+      "size": 1563,
+      "mode": "100644"
+    },
+    {
+      "path": "library/README.md",
+      "size": 4047,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/README.md",
+      "size": 1019,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/external_agent_adapter/component.json",
+      "size": 1104,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/external_agent_adapter/index.js",
+      "size": 4736,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/external_agent_adapter/tests/ExternalAgentAdapter.test.js",
+      "size": 3232,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/README.md",
+      "size": 1717,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/agent_pipeline_orchestrator/component.json",
+      "size": 1137,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/agent_pipeline_orchestrator/index.js",
+      "size": 2950,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js",
+      "size": 2608,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/game_content_qa_agent/README.md",
+      "size": 1038,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/game_content_qa_agent/component.json",
+      "size": 1199,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/game_content_qa_agent/index.js",
+      "size": 2279,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/game_content_qa_agent/tests/GameContentQAAgent.test.js",
+      "size": 1292,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/host_agent/component.json",
+      "size": 1898,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/host_agent/index.js",
+      "size": 16353,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/host_agent/tests/HostAgent.test.js",
+      "size": 12530,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/local_knowledge_agent/component.json",
+      "size": 1172,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/local_knowledge_agent/index.js",
+      "size": 2847,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/local_knowledge_agent/tests/LocalKnowledgeAgent.test.js",
+      "size": 1335,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/needs_driven_utility_agent/README.md",
+      "size": 1357,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/needs_driven_utility_agent/component.json",
+      "size": 1082,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/needs_driven_utility_agent/index.js",
+      "size": 4010,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/needs_driven_utility_agent/tests/NeedsDrivenUtilityAgent.test.js",
+      "size": 2875,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/network_policy_agent/README.md",
+      "size": 1066,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/network_policy_agent/agent.json",
+      "size": 1400,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/network_policy_agent/ai-explanation-prompt.md",
+      "size": 1302,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/network_policy_agent/component.json",
+      "size": 743,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/network_policy_agent/index.js",
+      "size": 10008,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/network_policy_agent/tests/NetworkPolicyAgent.test.js",
+      "size": 2875,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/package.json",
+      "size": 127,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/registry.js",
+      "size": 3859,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/task_playbook_planner/component.json",
+      "size": 962,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/task_playbook_planner/index.js",
+      "size": 5874,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/task_playbook_planner/tests/TaskPlaybookPlanner.test.js",
+      "size": 3007,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/work_item_dispatch_planner/README.md",
+      "size": 1271,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/work_item_dispatch_planner/component.json",
+      "size": 1339,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/work_item_dispatch_planner/index.js",
+      "size": 5978,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/work_item_dispatch_planner/tests/WorkItemDispatchPlanner.test.js",
+      "size": 2585,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/workflow_graph_engine/component.json",
+      "size": 1515,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/workflow_graph_engine/index.js",
+      "size": 12428,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/workflow_graph_engine/tests/WorkflowGraphEngine.test.js",
+      "size": 5816,
+      "mode": "100644"
+    },
+    {
+      "path": "library/component.schema.json",
+      "size": 1968,
+      "mode": "100644"
+    },
+    {
+      "path": "library/conversation_systems/README.md",
+      "size": 1042,
+      "mode": "100644"
+    },
+    {
+      "path": "library/conversation_systems/contemplative_question_engine/component.json",
+      "size": 1113,
+      "mode": "100644"
+    },
+    {
+      "path": "library/conversation_systems/contemplative_question_engine/index.js",
+      "size": 3175,
+      "mode": "100644"
+    },
+    {
+      "path": "library/conversation_systems/contemplative_question_engine/tests/ContemplativeQuestionEngine.test.js",
+      "size": 1491,
+      "mode": "100644"
+    },
+    {
+      "path": "library/conversation_systems/dialogue_rule_engine/README.md",
+      "size": 1077,
+      "mode": "100644"
+    },
+    {
+      "path": "library/conversation_systems/dialogue_rule_engine/component.json",
+      "size": 875,
+      "mode": "100644"
+    },
+    {
+      "path": "library/conversation_systems/dialogue_rule_engine/index.js",
+      "size": 1015,
+      "mode": "100644"
+    },
+    {
+      "path": "library/conversation_systems/dialogue_rule_engine/tests/DialogueRuleEngine.test.js",
+      "size": 1625,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/README.md",
+      "size": 1264,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/component_registry.js",
+      "size": 6595,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/condition_engine/README.md",
+      "size": 1065,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/condition_engine/component.json",
+      "size": 1044,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/condition_engine/index.js",
+      "size": 4646,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/condition_engine/tests/ConditionEngine.test.js",
+      "size": 2029,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/diagnostic_runner/component.json",
+      "size": 1210,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/diagnostic_runner/index.js",
+      "size": 4186,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/diagnostic_runner/tests/DiagnosticRunner.test.js",
+      "size": 3910,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/event_bus/README.md",
+      "size": 921,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/event_bus/component.json",
+      "size": 816,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/event_bus/index.js",
+      "size": 1978,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/event_bus/tests/EventBus.test.js",
+      "size": 1146,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/lifecycle_state_machine/README.md",
+      "size": 923,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/lifecycle_state_machine/component.json",
+      "size": 796,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/lifecycle_state_machine/index.js",
+      "size": 2124,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/lifecycle_state_machine/tests/LifecycleStateMachine.test.js",
+      "size": 1326,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/local_agent_runtime/README.md",
+      "size": 1200,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/local_agent_runtime/component.json",
+      "size": 934,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/local_agent_runtime/index.js",
+      "size": 5957,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/local_agent_runtime/tests/LocalAgentRuntime.test.js",
+      "size": 2719,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/python_runtime_adapter/README.md",
+      "size": 1230,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/python_runtime_adapter/component.json",
+      "size": 817,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/python_runtime_adapter/index.js",
+      "size": 3686,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/python_runtime_adapter/tests/PythonRuntimeAdapter.test.js",
+      "size": 821,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/request_response_bus/component.json",
+      "size": 966,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/request_response_bus/index.js",
+      "size": 5471,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/request_response_bus/tests/RequestResponseBus.test.js",
+      "size": 2370,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/tests/ComponentRegistry.test.js",
+      "size": 3597,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/README.md",
+      "size": 835,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/model_provider_router/component.json",
+      "size": 1710,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/model_provider_router/index.js",
+      "size": 6619,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/model_provider_router/tests/ModelProviderRouter.test.js",
+      "size": 4722,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/README.md",
+      "size": 1117,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/component.json",
+      "size": 1482,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/index.js",
+      "size": 2645,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/tests/TransformersJSPipelineAdapter.test.js",
+      "size": 2572,
+      "mode": "100644"
+    },
+    {
+      "path": "library/evolution/README.md",
+      "size": 1107,
+      "mode": "100644"
+    },
+    {
+      "path": "library/evolution/evolution_engine/component.json",
+      "size": 1048,
+      "mode": "100644"
+    },
+    {
+      "path": "library/evolution/evolution_engine/index.js",
+      "size": 3869,
+      "mode": "100644"
+    },
+    {
+      "path": "library/evolution/evolution_engine/tests/EvolutionEngine.test.js",
+      "size": 2558,
+      "mode": "100644"
+    },
+    {
+      "path": "library/evolution/skill_forge/component.json",
+      "size": 1165,
+      "mode": "100644"
+    },
+    {
+      "path": "library/evolution/skill_forge/index.js",
+      "size": 6381,
+      "mode": "100644"
+    },
+    {
+      "path": "library/evolution/skill_forge/tests/SkillForge.test.js",
+      "size": 5948,
+      "mode": "100644"
+    },
+    {
+      "path": "library/experimental/README.md",
+      "size": 984,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/README.md",
+      "size": 1057,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/audit_logger/component.json",
+      "size": 956,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/audit_logger/index.js",
+      "size": 4808,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/audit_logger/tests/AuditLogger.test.js",
+      "size": 2581,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/safety_invariant_checker/component.json",
+      "size": 1023,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/safety_invariant_checker/index.js",
+      "size": 3535,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/safety_invariant_checker/tests/SafetyInvariantChecker.test.js",
+      "size": 2398,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/scope_router/component.json",
+      "size": 914,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/scope_router/index.js",
+      "size": 3510,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/scope_router/tests/ScopeRouter.test.js",
+      "size": 2392,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/README.md",
+      "size": 999,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/document_chunker/component.json",
+      "size": 1068,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/document_chunker/index.js",
+      "size": 3254,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/document_chunker/tests/DocumentChunker.test.js",
+      "size": 2231,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/entity_extractor/component.json",
+      "size": 1007,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/entity_extractor/index.js",
+      "size": 2268,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/entity_extractor/tests/EntityExtractor.test.js",
+      "size": 1581,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/intent_classifier/component.json",
+      "size": 1071,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/intent_classifier/index.js",
+      "size": 4530,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/intent_classifier/tests/IntentClassifier.test.js",
+      "size": 1348,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/text_preprocessor/component.json",
+      "size": 973,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/text_preprocessor/index.js",
+      "size": 4437,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/text_preprocessor/tests/TextPreprocessor.test.js",
+      "size": 1094,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/README.md",
+      "size": 1243,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/cached_json_data_hub/README.md",
+      "size": 912,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/cached_json_data_hub/component.json",
+      "size": 945,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/cached_json_data_hub/index.js",
+      "size": 4952,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/cached_json_data_hub/tests/CachedJsonDataHub.test.js",
+      "size": 2082,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/json_content_registry/README.md",
+      "size": 960,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/json_content_registry/component.json",
+      "size": 877,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/json_content_registry/index.js",
+      "size": 3924,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/json_content_registry/tests/JsonContentRegistry.test.js",
+      "size": 2327,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/knowledge_graph/component.json",
+      "size": 884,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/knowledge_graph/index.js",
+      "size": 3636,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/knowledge_graph/tests/KnowledgeGraph.test.js",
+      "size": 1648,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/local_text_search/component.json",
+      "size": 961,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/local_text_search/index.js",
+      "size": 5916,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/local_text_search/tests/LocalTextSearch.test.js",
+      "size": 1949,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vector_similarity_index/README.md",
+      "size": 802,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vector_similarity_index/component.json",
+      "size": 1027,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vector_similarity_index/index.js",
+      "size": 3630,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/vector_similarity_index/tests/VectorSimilarityIndex.test.js",
+      "size": 2189,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/README.md",
+      "size": 2847,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/collaborative_filtering_recommender/component.json",
+      "size": 1011,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/collaborative_filtering_recommender/index.js",
+      "size": 5763,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/collaborative_filtering_recommender/tests/CollaborativeFilteringRecommender.test.js",
+      "size": 2140,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/decision_tree_classifier/component.json",
+      "size": 1116,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/decision_tree_classifier/index.js",
+      "size": 5848,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/decision_tree_classifier/tests/DecisionTreeClassifier.test.js",
+      "size": 1722,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/kmeans_clustering/component.json",
+      "size": 1054,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/kmeans_clustering/index.js",
+      "size": 4534,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/kmeans_clustering/tests/KMeansClustering.test.js",
+      "size": 1729,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/knn_classifier/component.json",
+      "size": 1134,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/knn_classifier/index.js",
+      "size": 3443,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/knn_classifier/tests/KNearestNeighborsClassifier.test.js",
+      "size": 1799,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/naive_bayes_text_classifier/component.json",
+      "size": 1150,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/naive_bayes_text_classifier/index.js",
+      "size": 4783,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/naive_bayes_text_classifier/tests/NaiveBayesTextClassifier.test.js",
+      "size": 2103,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/q_learning_agent/component.json",
+      "size": 1134,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/q_learning_agent/index.js",
+      "size": 5649,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/q_learning_agent/tests/QLearningAgent.test.js",
+      "size": 2198,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/registry.json",
+      "size": 651,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/shared.js",
+      "size": 2060,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/README.md",
+      "size": 1210,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/bounded_task_memory/README.md",
+      "size": 981,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/bounded_task_memory/component.json",
+      "size": 976,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/bounded_task_memory/index.js",
+      "size": 2630,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/bounded_task_memory/tests/BoundedTaskMemory.test.js",
+      "size": 1578,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/conversation_context_memory/component.json",
+      "size": 1015,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/conversation_context_memory/index.js",
+      "size": 2693,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/conversation_context_memory/tests/ConversationContextMemory.test.js",
+      "size": 1745,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/experience_archive/component.json",
+      "size": 1195,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/experience_archive/index.js",
+      "size": 14494,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/experience_archive/tests/ExperienceArchive.test.js",
+      "size": 7237,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/grid_memory/README.md",
+      "size": 1043,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/grid_memory/component.json",
+      "size": 1040,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/grid_memory/index.js",
+      "size": 4728,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/grid_memory/tests/GridMemory.test.js",
+      "size": 2058,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/unified_memory/component.json",
+      "size": 1133,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/unified_memory/index.js",
+      "size": 10189,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/unified_memory/tests/UnifiedMemory.test.js",
+      "size": 4610,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/versioned_state_store/README.md",
+      "size": 1017,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/versioned_state_store/component.json",
+      "size": 820,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/versioned_state_store/index.js",
+      "size": 4505,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/versioned_state_store/tests/VersionedStateStore.test.js",
+      "size": 2547,
+      "mode": "100644"
+    },
+    {
+      "path": "library/output_processing/README.md",
+      "size": 964,
+      "mode": "100644"
+    },
+    {
+      "path": "library/output_processing/extraction_pass_merger/component.json",
+      "size": 1079,
+      "mode": "100644"
+    },
+    {
+      "path": "library/output_processing/extraction_pass_merger/index.js",
+      "size": 1648,
+      "mode": "100644"
+    },
+    {
+      "path": "library/output_processing/extraction_pass_merger/tests/ExtractionPassMerger.test.js",
+      "size": 1465,
+      "mode": "100644"
+    },
+    {
+      "path": "library/output_processing/response_normalizer/component.json",
+      "size": 962,
+      "mode": "100644"
+    },
+    {
+      "path": "library/output_processing/response_normalizer/index.js",
+      "size": 1102,
+      "mode": "100644"
+    },
+    {
+      "path": "library/output_processing/response_normalizer/tests/ResponseNormalizer.test.js",
+      "size": 1443,
+      "mode": "100644"
+    },
+    {
+      "path": "library/package.json",
+      "size": 209,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/README.md",
+      "size": 1101,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/agent_contract_builder/README.md",
+      "size": 1001,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/agent_contract_builder/component.json",
+      "size": 865,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/agent_contract_builder/index.js",
+      "size": 4394,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/agent_contract_builder/tests/AgentContractBuilder.test.js",
+      "size": 1911,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/README.md",
+      "size": 1895,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/__init__.py",
+      "size": 626,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/agent/component.json",
+      "size": 1114,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/agent/index.js",
+      "size": 1877,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/agent/tests/PromptLinterAgent.test.js",
+      "size": 1170,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/bridge.py",
+      "size": 1533,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/component.json",
+      "size": 1122,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/engine.py",
+      "size": 1150,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/error_rules.py",
+      "size": 11206,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/evaluation_contract.py",
+      "size": 3748,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/input_validation.py",
+      "size": 1100,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/json_utils.py",
+      "size": 906,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/rules_v38.py",
+      "size": 29512,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/tests/test_prompt_linter.py",
+      "size": 5697,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/prompt_linter/validator.py",
+      "size": 8970,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/README.md",
+      "size": 974,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/objective_evaluator/README.md",
+      "size": 1034,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/objective_evaluator/component.json",
+      "size": 1084,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/objective_evaluator/dungeon_adapter.js",
+      "size": 992,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/objective_evaluator/index.js",
+      "size": 3997,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/objective_evaluator/tests/ObjectiveEvaluator.test.js",
+      "size": 2704,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/state_assessment_engine/README.md",
+      "size": 1066,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/state_assessment_engine/component.json",
+      "size": 945,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/state_assessment_engine/index.js",
+      "size": 3431,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/state_assessment_engine/tests/state_assessment_engine.test.js",
+      "size": 3279,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/utility_engine/README.md",
+      "size": 1243,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/utility_engine/component.json",
+      "size": 862,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/utility_engine/index.js",
+      "size": 4413,
+      "mode": "100644"
+    },
+    {
+      "path": "library/reasoning_and_decision/utility_engine/tests/UtilityEngine.test.js",
+      "size": 2059,
+      "mode": "100644"
+    },
+    {
+      "path": "library/scripts/build-catalog.js",
+      "size": 3285,
+      "mode": "100644"
+    },
+    {
+      "path": "library/shared/runtime_types.js",
+      "size": 364,
+      "mode": "100644"
+    },
+    {
+      "path": "library/shared/runtime_types.test.js",
+      "size": 819,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/README.md",
+      "size": 947,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/game_content_role_catalog/README.md",
+      "size": 895,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/game_content_role_catalog/component.json",
+      "size": 912,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/game_content_role_catalog/index.js",
+      "size": 2291,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/game_content_role_catalog/tests/GameContentRoleCatalog.test.js",
+      "size": 515,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/game_content_validator/README.md",
+      "size": 996,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/game_content_validator/component.json",
+      "size": 961,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/game_content_validator/index.js",
+      "size": 6123,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/game_content_validator/tests/GameContentValidator.test.js",
+      "size": 2056,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/component.json",
+      "size": 1106,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/index.js",
+      "size": 3287,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/tests/VietnamesePoetrySurfaceAnalyzer.test.js",
+      "size": 1473,
+      "mode": "100644"
+    },
+    {
+      "path": "library/templates/README.md",
+      "size": 1101,
+      "mode": "100644"
+    },
+    {
+      "path": "library/templates/agent/component.json.example",
+      "size": 416,
+      "mode": "100644"
+    },
+    {
+      "path": "library/templates/agent/index.js.example",
+      "size": 410,
+      "mode": "100644"
+    },
+    {
+      "path": "library/templates/module/component.json.example",
+      "size": 355,
+      "mode": "100644"
+    },
+    {
+      "path": "library/templates/module/index.js.example",
+      "size": 130,
+      "mode": "100644"
+    },
+    {
+      "path": "library/tools_and_automation/README.md",
+      "size": 795,
+      "mode": "100644"
+    },
+    {
+      "path": "library/tools_and_automation/sequence_scheduler/README.md",
+      "size": 1027,
+      "mode": "100644"
+    },
+    {
+      "path": "library/tools_and_automation/sequence_scheduler/component.json",
+      "size": 862,
+      "mode": "100644"
+    },
+    {
+      "path": "library/tools_and_automation/sequence_scheduler/index.js",
+      "size": 3264,
+      "mode": "100644"
+    },
+    {
+      "path": "library/tools_and_automation/sequence_scheduler/tests/SequenceScheduler.test.js",
+      "size": 1540,
+      "mode": "100644"
+    },
+    {
+      "path": "library/unclassified/README.md",
+      "size": 738,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/README.md",
+      "size": 1225,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/dataset_integrity_validator/component.json",
+      "size": 1056,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/dataset_integrity_validator/index.js",
+      "size": 2702,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/dataset_integrity_validator/tests/DatasetIntegrityValidator.test.js",
+      "size": 1563,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/evidence_tone_validator/component.json",
+      "size": 1065,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/evidence_tone_validator/index.js",
+      "size": 4670,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/evidence_tone_validator/tests/EvidenceToneValidator.test.js",
+      "size": 2292,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/few_shot_alignment_validator/component.json",
+      "size": 1083,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/few_shot_alignment_validator/index.js",
+      "size": 3377,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/few_shot_alignment_validator/tests/FewShotAlignmentValidator.test.js",
+      "size": 1811,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/platform_request_validator/component.json",
+      "size": 927,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/platform_request_validator/index.js",
+      "size": 11753,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/platform_request_validator/tests/PlatformRequestValidator.test.js",
+      "size": 4092,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/source_span_aligner/component.json",
+      "size": 1212,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/source_span_aligner/index.js",
+      "size": 7367,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/source_span_aligner/tests/SourceSpanAligner.test.js",
+      "size": 2336,
+      "mode": "100644"
+    },
+    {
+      "path": "pages/architecture.html",
+      "size": 7723,
+      "mode": "100644"
+    },
+    {
+      "path": "pages/library.html",
+      "size": 8123,
+      "mode": "100644"
+    },
+    {
+      "path": "pages/principles.html",
+      "size": 6244,
+      "mode": "100644"
+    },
+    {
+      "path": "pages/repository.html",
+      "size": 7704,
+      "mode": "100644"
+    },
+    {
+      "path": "pages/status.html",
+      "size": 6938,
+      "mode": "100644"
+    },
+    {
+      "path": "playbooks/README.md",
+      "size": 1230,
+      "mode": "100644"
+    },
+    {
+      "path": "playbooks/grounded-document-review.json",
+      "size": 807,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/README.md",
+      "size": 1485,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/ai-metadata.schema.json",
+      "size": 36660,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/expanded-capabilities.schema.json",
+      "size": 4314,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/external-agent-envelope.schema.json",
+      "size": 625,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/future-agent-roles.schema.json",
+      "size": 3476,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/gdscript-support-modules.schema.json",
+      "size": 3505,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/goal-contract.schema.json",
+      "size": 2989,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/integrated-ecosystem-registry.schema.json",
+      "size": 3916,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/memory-fact.schema.json",
+      "size": 1007,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/platform-registry.schema.json",
+      "size": 3860,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/platform-request-envelope.schema.json",
+      "size": 6806,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/proxy-types.schema.json",
+      "size": 2631,
+      "mode": "100644"
+    },
+    {
+      "path": "schemas/skill-manifest.schema.json",
+      "size": 3458,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-android-source-import.py",
+      "size": 3780,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-benchmarks.py",
+      "size": 2626,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-claude-code-source-import.py",
+      "size": 5220,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-config-bundle.py",
+      "size": 8775,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-contract-schemas.py",
+      "size": 4416,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-deepseek-submodules.py",
+      "size": 5721,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-ecosystem-registry.py",
+      "size": 4595,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-expanded-capabilities.py",
+      "size": 7280,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-future-agent-roles.py",
+      "size": 3723,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-gdscript-module-catalog.py",
+      "size": 3467,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-platform-config.py",
+      "size": 5589,
+      "mode": "100755"
+    },
+    {
+      "path": "scripts/validate-platform-registry.py",
+      "size": 3085,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-presentation.py",
+      "size": 5082,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-proxy-catalog.py",
+      "size": 2934,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/README.md",
+      "size": 5850,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/agent-runtime-framework/LICENSE",
+      "size": 1063,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/agent-runtime-framework/README.md",
+      "size": 9009,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/agent-runtime-framework/src/agents/agent.py",
+      "size": 55621,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/agent-runtime-framework/src/agents/guardrail.py",
+      "size": 10225,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/agent-runtime-framework/src/agents/memory/session.py",
+      "size": 8805,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/agent-runtime-framework/src/agents/run.py",
+      "size": 156094,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/agent-runtime-framework/src/agents/tracing/span_data.py",
+      "size": 11226,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-ecosystem/README.md",
+      "size": 5722,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-ecosystem/SOURCE_IMPORT.json",
+      "size": 54000,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-methods-research/README.md",
+      "size": 2593,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-methods-research/SOURCE_REVIEW.json",
+      "size": 4154,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-workflow-reference-library/LICENSE",
+      "size": 1063,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-workflow-reference-library/README.md",
+      "size": 1176,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-workflow-reference-library/examples/agents_sdk/deployment_manager/app/trace_store.py",
+      "size": 16721,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-workflow-reference-library/examples/agents_sdk/security_review_helpers.py",
+      "size": 69256,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-workflow-reference-library/examples/audio/duplex_voice_agent_evaluation/assistants/responses/delegation.py",
+      "size": 10060,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/android-platforms/SOURCE_IMPORT.json",
+      "size": 3537,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/android-platforms/research-source-indexes/BITWARDEN_ANDROID_TREE_INDEX.json",
+      "size": 1031189,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/android-platforms/research-source-indexes/HMKCODE_ANDROID_TREE_INDEX.json",
+      "size": 151405,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/android-platforms/research-source-indexes/OPEN_ANDROID_ANDROID_TREE_INDEX.json",
+      "size": 524,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/android-platforms/research-source-indexes/OWNCLOUD_ANDROID_TREE_INDEX.json",
+      "size": 618987,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/SOURCE_IMPORT.json",
+      "size": 2805,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/research-source-indexes/DUCKDUCKGO_IOS_TREE_INDEX_PART_01.json",
+      "size": 344086,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/research-source-indexes/DUCKDUCKGO_IOS_TREE_INDEX_PART_02.json",
+      "size": 340059,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/research-source-indexes/DUCKDUCKGO_IOS_TREE_INDEX_PART_03.json",
+      "size": 315269,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/research-source-indexes/DUCKDUCKGO_IOS_TREE_INDEX_PART_04.json",
+      "size": 96296,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/research-source-indexes/HOME_ASSISTANT_IOS_TREE_INDEX_PART_01.json",
+      "size": 338287,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/research-source-indexes/HOME_ASSISTANT_IOS_TREE_INDEX_PART_02.json",
+      "size": 334138,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/research-source-indexes/HOME_ASSISTANT_IOS_TREE_INDEX_PART_03.json",
+      "size": 352805,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/research-source-indexes/HOME_ASSISTANT_IOS_TREE_INDEX_PART_04.json",
+      "size": 372336,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/apple-platforms/research-source-indexes/NEXTCLOUD_IOS_TREE_INDEX_PART_01.json",
+      "size": 307562,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/claude-code/SOURCE_IMPORT.json",
+      "size": 5704,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/claude-code/research-source-indexes/ANTHROPICS_CLAUDE_CODE_TREE_INDEX.json",
+      "size": 961559,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/claude-code/research-source-indexes/CLAUDE_MEM_TREE_INDEX.json",
+      "size": 897567,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/claude-code/research-source-indexes/FREE_CLAUDE_CODE_TREE_INDEX.json",
+      "size": 253788,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/claude-code/research-source-indexes/LEARN_CLAUDE_CODE_TREE_INDEX.json",
+      "size": 96177,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/LICENSE",
+      "size": 11357,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/NOTICE",
+      "size": 551,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/README.md",
+      "size": 1777,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/SPEC.md",
+      "size": 92077,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/elixir/README.md",
+      "size": 19190,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/elixir/WORKFLOW.md",
+      "size": 19202,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/elixir/lib/symphony_elixir/orchestrator.ex",
+      "size": 65267,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/elixir/lib/symphony_elixir/workspace.ex",
+      "size": 18395,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/README.md",
+      "size": 2825,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/SOURCE_IMPORT.json",
+      "size": 10232,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/INDEX.md",
+      "size": 3901,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/awesome-deepseek-integration.txt",
+      "size": 10805,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-coder.txt",
+      "size": 5164,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-harness-001.txt",
+      "size": 380875,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-harness-002.txt",
+      "size": 257394,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-harness-003.txt",
+      "size": 288764,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-harness-004.txt",
+      "size": 267620,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-harness-005.txt",
+      "size": 249613,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-harness.txt",
+      "size": 306,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-llm.txt",
+      "size": 1120,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-ocr.txt",
+      "size": 1154,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-r1.txt",
+      "size": 281,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-v3.txt",
+      "size": 685,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/deepseek-vl2.txt",
+      "size": 1704,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/CODEOWNERS",
+      "size": 96,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/ISSUE_TEMPLATE/1-bug.md",
+      "size": 791,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/ISSUE_TEMPLATE/2-feature-request.md",
+      "size": 982,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/ISSUE_TEMPLATE/config.yml",
+      "size": 1172,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/PULL_REQUEST_TEMPLATE/pull_request_template.md",
+      "size": 2051,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/scripts/add-new-checks.sh",
+      "size": 1709,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/scripts/add-size-labels.sh",
+      "size": 1925,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/scripts/pr_security_check.py",
+      "size": 30541,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/scripts/revalidate-all-prs.sh",
+      "size": 1272,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/scripts/zenodo_publish.py",
+      "size": 7636,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/auto-update-pr.yaml",
+      "size": 7528,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/check-infrastructure-changes.yml",
+      "size": 5352,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/check-linked-issue.yml",
+      "size": 9341,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/check-pr-security.yml",
+      "size": 5292,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/check-pr-size.yml",
+      "size": 5799,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/check-pr-up-to-date.yaml",
+      "size": 3572,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/ci.yaml",
+      "size": 23040,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/publish.yml",
+      "size": 1557,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/revalidate-pr.yml",
+      "size": 7493,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/validate-community-providers.yaml",
+      "size": 1372,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/validate_pr_template.yaml",
+      "size": 5490,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.github/workflows/zenodo-publish.yml",
+      "size": 2515,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.gitignore",
+      "size": 2414,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.pre-commit-config.yaml",
+      "size": 1723,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/.pylintrc",
+      "size": 13440,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/ARCHIVE_INFO.md",
+      "size": 1134,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/ARCHIVE_MANIFEST.json",
+      "size": 36509,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/BINARY_ASSETS_NOT_INCLUDED.json",
+      "size": 2607,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/CITATION.cff",
+      "size": 1589,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/COMMUNITY_PROVIDERS.md",
+      "size": 4335,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/CONTRIBUTING.md",
+      "size": 8606,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/Dockerfile",
+      "size": 214,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/LICENSE",
+      "size": 11358,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/README.md",
+      "size": 21964,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/autoformat.sh",
+      "size": 3437,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/benchmarks/benchmark.py",
+      "size": 13697,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/benchmarks/config.py",
+      "size": 3181,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/benchmarks/fuzzy_benchmark.py",
+      "size": 15040,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/benchmarks/plotting.py",
+      "size": 20231,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/benchmarks/utils.py",
+      "size": 5279,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/docs/_static/langextract_concept.html",
+      "size": 26263,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/docs/_static/logo.svg",
+      "size": 1589,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/docs/examples/batch_api_example.md",
+      "size": 5911,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/docs/examples/japanese_extraction.md",
+      "size": 2310,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/docs/examples/longer_text_example.md",
+      "size": 10195,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/docs/examples/medication_examples.md",
+      "size": 10548,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/docs/examples/output_schema.md",
+      "size": 8385,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/README.md",
+      "size": 7115,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/langextract_provider_example/__init__.py",
+      "size": 760,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/langextract_provider_example/provider.py",
+      "size": 6105,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/langextract_provider_example/schema.py",
+      "size": 5601,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/pyproject.toml",
+      "size": 1391,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/test_example_provider.py",
+      "size": 1758,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/notebooks/romeo_juliet_extraction.ipynb",
+      "size": 8007,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/ollama/.dockerignore",
+      "size": 350,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/ollama/Dockerfile",
+      "size": 707,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/ollama/README.md",
+      "size": 1706,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/ollama/demo_ollama.py",
+      "size": 17566,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/ollama/docker-compose.yml",
+      "size": 1173,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/__init__.py",
+      "size": 2977,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/_compat/README.md",
+      "size": 2050,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/_compat/__init__.py",
+      "size": 847,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/_compat/exceptions.py",
+      "size": 1335,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/_compat/inference.py",
+      "size": 1870,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/_compat/registry.py",
+      "size": 1059,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/_compat/schema.py",
+      "size": 1466,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/annotation.py",
+      "size": 22033,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/chunking.py",
+      "size": 16352,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/__init__.py",
+      "size": 972,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/base_model.py",
+      "size": 7566,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/data.py",
+      "size": 8557,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/debug_utils.py",
+      "size": 5205,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/exceptions.py",
+      "size": 4986,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/format_handler.py",
+      "size": 16176,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/output_schema.py",
+      "size": 10967,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/schema.py",
+      "size": 5500,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/tokenizer.py",
+      "size": 19244,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/core/types.py",
+      "size": 1989,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/data.py",
+      "size": 955,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/data_lib.py",
+      "size": 4267,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/exceptions.py",
+      "size": 1491,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/extraction.py",
+      "size": 19849,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/factory.py",
+      "size": 11725,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/inference.py",
+      "size": 1107,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/io.py",
+      "size": 10783,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/plugins.py",
+      "size": 6663,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/progress.py",
+      "size": 9906,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/prompt_validation.py",
+      "size": 8665,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/prompting.py",
+      "size": 8647,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/README.md",
+      "size": 22520,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/__init__.py",
+      "size": 4830,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/builtin_registry.py",
+      "size": 1610,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/gemini.py",
+      "size": 23135,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/gemini_batch.py",
+      "size": 37481,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/ollama.py",
+      "size": 22398,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/openai.py",
+      "size": 16160,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/openai_batch.py",
+      "size": 18298,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/patterns.py",
+      "size": 2150,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/router.py",
+      "size": 7409,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/schemas/__init__.py",
+      "size": 892,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/schemas/gemini.py",
+      "size": 6746,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/providers/schemas/openai.py",
+      "size": 11274,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/py.typed",
+      "size": 0,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/registry.py",
+      "size": 1129,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/resolver.py",
+      "size": 52150,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/schema.py",
+      "size": 2671,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/tokenizer.py",
+      "size": 980,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/visualization.py",
+      "size": 21038,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/pyproject.toml",
+      "size": 4429,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/scripts/check_mock_patch_spec.py",
+      "size": 3802,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/scripts/create_provider_plugin.py",
+      "size": 52559,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/scripts/validate_community_providers.py",
+      "size": 6482,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/README.md",
+      "size": 3633,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/SKILL.md",
+      "size": 7042,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/examples/basic_extraction.py",
+      "size": 1664,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/examples/multiple_documents.py",
+      "size": 1769,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/examples/relationship_extraction.py",
+      "size": 2215,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/references/prompt-validation.md",
+      "size": 1847,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/references/providers.md",
+      "size": 4606,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/references/resolver-params.md",
+      "size": 2866,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/.pylintrc",
+      "size": 2244,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/annotation_test.py",
+      "size": 50404,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/check_mock_patch_spec_test.py",
+      "size": 6620,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/chunking_test.py",
+      "size": 19012,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/create_provider_plugin_test.py",
+      "size": 81504,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/data_lib_test.py",
+      "size": 16014,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/extract_precedence_test.py",
+      "size": 29048,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/extract_schema_integration_test.py",
+      "size": 19984,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/factory_schema_test.py",
+      "size": 12972,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/factory_test.py",
+      "size": 22499,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/format_handler_test.py",
+      "size": 14498,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/fuzzy_alignment_cases_test.py",
+      "size": 18562,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/gemini_retry_test.py",
+      "size": 30847,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/inference_test.py",
+      "size": 44469,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/init_test.py",
+      "size": 33730,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/io_test.py",
+      "size": 6553,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/openai_batch_test.py",
+      "size": 26037,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/plugins_test.py",
+      "size": 2861,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/pr_security_check_test.py",
+      "size": 24010,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/progress_test.py",
+      "size": 2726,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/prompt_validation_test.py",
+      "size": 17732,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/prompting_test.py",
+      "size": 20219,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/provider_plugin_test.py",
+      "size": 22393,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/provider_schema_test.py",
+      "size": 32737,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/registry_test.py",
+      "size": 10428,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/resolver_test.py",
+      "size": 95976,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/schema_test.py",
+      "size": 35580,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/test_gemini_batch_api.py",
+      "size": 68710,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/test_kwargs_passthrough.py",
+      "size": 27156,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/test_live_api.py",
+      "size": 40608,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/test_ollama_integration.py",
+      "size": 8325,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/tokenizer_test.py",
+      "size": 36454,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tests/visualization_test.py",
+      "size": 7485,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/tox.ini",
+      "size": 2255,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/.github/workflows/validate-and-export-web.yml",
+      "size": 2893,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/README.md",
+      "size": 10594,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/behaviors/EffectBehavior.gd",
+      "size": 789,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/behaviors/LawnMowerBehavior.gd",
+      "size": 1729,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/behaviors/PlantBehavior.gd",
+      "size": 11722,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/behaviors/ProjectileBehavior.gd",
+      "size": 3072,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/behaviors/README.md",
+      "size": 211,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/behaviors/ZombieBehavior.gd",
+      "size": 7345,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/AudioManager.gd",
+      "size": 4172,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/CardManager.gd",
+      "size": 2858,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/DataLoader.gd",
+      "size": 6053,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/EntityFactory.gd",
+      "size": 2233,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/GameEvents.gd",
+      "size": 163,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/GameManager.gd",
+      "size": 2077,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/GridManager.gd",
+      "size": 7307,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/SaveSystem.gd",
+      "size": 4449,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/SunManager.gd",
+      "size": 1055,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/UITheme.gd",
+      "size": 3438,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/WaveManager.gd",
+      "size": 3958,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/core/ZenGardenManager.gd",
+      "size": 2369,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/docs/AI_CONTENT_STUDIO.md",
+      "size": 3375,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/docs/ART_ASSET_CHECKLIST.md",
+      "size": 2419,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/docs/DEVELOPMENT_TOOLCHAIN.md",
+      "size": 9458,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/docs/QA_UI_UX_CHECKLIST.md",
+      "size": 4259,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/docs/reports/BASELINE_GODOT.md",
+      "size": 6021,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/docs/reports/CURRENT_STATUS.md",
+      "size": 8798,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/export_presets.cfg",
+      "size": 744,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/project.godot",
+      "size": 1003,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/scenes/Main.gd",
+      "size": 41745,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/tools/game_ai_studio.py",
+      "size": 20248,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/tools/rename_assets.py",
+      "size": 976,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/tools/tests/test_game_ai_studio.py",
+      "size": 4422,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/tools/validate_project.py",
+      "size": 7737,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/game-content-validation/web/custom_shell.html",
+      "size": 1699,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/model-api-client-contracts/LICENSE",
+      "size": 11336,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/model-api-client-contracts/README.md",
+      "size": 43268,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/model-api-client-contracts/src/openai/_base_client.py",
+      "size": 84338,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/model-api-client-contracts/src/openai/resources/audio/speech.py",
+      "size": 12776,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/model-api-client-contracts/src/openai/resources/responses/responses.py",
+      "size": 263369,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/open-weight-model-runtime/LICENSE",
+      "size": 11358,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/open-weight-model-runtime/README.md",
+      "size": 24453,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/open-weight-model-runtime/USAGE_POLICY",
+      "size": 216,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/open-weight-model-runtime/gpt_oss/chat.py",
+      "size": 14116,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/open-weight-model-runtime/gpt_oss/responses_api/serve.py",
+      "size": 1850,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/open-weight-model-runtime/gpt_oss/torch/model.py",
+      "size": 16251,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/prompt-quality-evaluation/README.md",
+      "size": 1827,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/prompt-quality-evaluation/error_rules.py",
+      "size": 11206,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/prompt-quality-evaluation/main.py",
+      "size": 18954,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/prompt-quality-evaluation/requirements.txt",
+      "size": 148,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/prompt-quality-evaluation/rules_v38.py",
+      "size": 29512,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/prompt-quality-evaluation/tests/test_validator.py",
+      "size": 2673,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/prompt-quality-evaluation/validator.py",
+      "size": 8956,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json",
+      "size": 7870,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_TREE_INDEX.json",
+      "size": 3325,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json",
+      "size": 19828,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_01.json",
+      "size": 675456,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_02.json",
+      "size": 757587,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_03.json",
+      "size": 672625,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_04.json",
+      "size": 754649,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_05.json",
+      "size": 767619,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_06.json",
+      "size": 677321,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_07.json",
+      "size": 677096,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_08.json",
+      "size": 472180,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/OPENAI_MODELS_AND_AUDIO_TREE_INDEX.json",
+      "size": 51282,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/research-source-indexes/OPENAI_REPOSITORIES_TREE_INDEX.json",
+      "size": 903585,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/README.md",
+      "size": 2009,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/SOURCE_REVIEW.md",
+      "size": 976,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/behaviors/enemy_behavior.gd",
+      "size": 14344,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/behaviors/portal_behavior.gd",
+      "size": 2254,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/behaviors/village_npc.gd",
+      "size": 4302,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/core/campaign_manager.gd",
+      "size": 1260,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/core/content_registry.gd",
+      "size": 4520,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/core/game_manager.gd",
+      "size": 4880,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/core/save_system.gd",
+      "size": 14904,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/data/pet/pet_config.json",
+      "size": 444,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/docs/ARCHITECTURE.md",
+      "size": 6693,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/docs/PET_GAME_ARCHITECTURE.md",
+      "size": 2417,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/pet/pet_agent_coordinator.gd",
+      "size": 4578,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/pet/pet_behavior_agent.gd",
+      "size": 1249,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/pet/pet_home.gd",
+      "size": 4562,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/pet/pet_interaction_agent.gd",
+      "size": 626,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/pet/pet_needs_system.gd",
+      "size": 918,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/pet/pet_runtime.gd",
+      "size": 734,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/pet/pet_state.gd",
+      "size": 1667,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/pet/pet_time_system.gd",
+      "size": 268,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/tests/test_pet_foundation.py",
+      "size": 2455,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/tools/dungeon_content_contract.py",
+      "size": 3823,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/speech-generation-interface/LICENSE",
+      "size": 1053,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/speech-generation-interface/README.md",
+      "size": 3097,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/speech-generation-interface/src/app/api/generate/route.ts",
+      "size": 4083,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/speech-generation-interface/src/components/TTSPage.tsx",
+      "size": 8265,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/speech-generation-interface/src/lib/library.ts",
+      "size": 36845,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/.github/workflows/validate-data.yml",
+      "size": 609,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/README.md",
+      "size": 9473,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/data/manifests/agents-manifest.json",
+      "size": 208,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai.js",
+      "size": 8065,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/analysis.js",
+      "size": 13572,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/character.js",
+      "size": 9692,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/comparison.js",
+      "size": 7104,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/fortune.js",
+      "size": 13749,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/goi-mo.js",
+      "size": 24099,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/history.js",
+      "size": 10385,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/index.js",
+      "size": 17702,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/khuc-tan-thuong.js",
+      "size": 27294,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
+      "size": 10636,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/literature.js",
+      "size": 14185,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/poetics.js",
+      "size": 9866,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/agents/translation.js",
+      "size": 7722,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/contemplative-engine.js",
+      "size": 19457,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/core.js",
+      "size": 15346,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/dialogue-engine.js",
+      "size": 5500,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/identity.js",
+      "size": 3382,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js",
+      "size": 7238,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/literary-engine.js",
+      "size": 6011,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/master.js",
+      "size": 22652,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js",
+      "size": 3369,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/memory-engine.js",
+      "size": 3024,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp-tools.js",
+      "size": 6189,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/entity-extractor.js",
+      "size": 2075,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/intent-definitions.js",
+      "size": 12624,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/language-signals.js",
+      "size": 8653,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/output-ai.js",
+      "size": 28279,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/smart-input-parser.js",
+      "size": 6872,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/ai/validators/insight-validator.js",
+      "size": 17501,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/audit.js",
+      "size": 16298,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/config.js",
+      "size": 12162,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/network/bus.js",
+      "size": 10452,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js",
+      "size": 12960,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/network/dictionary-db.js",
+      "size": 4542,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/network/index.js",
+      "size": 2462,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/offline.js",
+      "size": 9428,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/search.js",
+      "size": 7342,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/js/utils.js",
+      "size": 7225,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/sw.js",
+      "size": 22430,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/tools/normalize_all.py",
+      "size": 8963,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/tools/validate_data.py",
+      "size": 10227,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/benchmarks/README.md",
+      "size": 1616,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/benchmarks/foundation-regression-suite.json",
+      "size": 1584,
+      "mode": "100644"
+    }
+  ],
+  "submodules": [
+    {
+      "path": "sources/ai-ecosystem/agent-harness/akincenk-agent-harness",
+      "sha": "bfdb35622a7c4ef473698c8087b671ac287628fd"
+    },
+    {
+      "path": "sources/ai-ecosystem/agent-harness/deepagents",
+      "sha": "2ae8232767aac617af3742111fedf45736617473"
+    },
+    {
+      "path": "sources/ai-ecosystem/agent-harness/gitpilot-mcp",
+      "sha": "9ed9f153ba4158a2ad230ee4871b25130da29ffd"
+    },
+    {
+      "path": "sources/ai-ecosystem/agent-harness/harnessx",
+      "sha": "bd93d209ad2bd17150291ad02723159b8d976669"
+    },
+    {
+      "path": "sources/ai-ecosystem/agent-harness/openharness",
+      "sha": "6007fcc371541e3d37fc617965378b532e194698"
+    },
+    {
+      "path": "sources/ai-ecosystem/agent-harness/oxygent",
+      "sha": "546333fdadd6ede4e91e82ee6aa968f236c5174f"
+    },
+    {
+      "path": "sources/ai-ecosystem/agent-harness/python-agent-harness",
+      "sha": "eadd19db3bf4a5f923f58ffa5d7186d59e837658"
+    },
+    {
+      "path": "sources/ai-ecosystem/agent-harness/selectools",
+      "sha": "a0a40224635695476b29ba5383d567f7afc1f1b6"
+    },
+    {
+      "path": "sources/ai-ecosystem/coding/cwm",
+      "sha": "7930e0298bf32aae28cc0e35e18a54c772603364"
+    },
+    {
+      "path": "sources/ai-ecosystem/coding/deepcode",
+      "sha": "c0395516e3bce04890ccbd86d8d0d40a03057796"
+    },
+    {
+      "path": "sources/ai-ecosystem/coding/mistral-vibe",
+      "sha": "fb7511a791f80516a57b06525707215b6a00ebd1"
+    },
+    {
+      "path": "sources/ai-ecosystem/coding/stable-diffcoder",
+      "sha": "ece1ffb526ee44fb6c9f212a8ef118d204cb9145"
+    },
+    {
+      "path": "sources/ai-ecosystem/coding/starcoder2",
+      "sha": "ce2ddd0867d6390f8e1eea7d045b8abf361def4b"
+    },
+    {
+      "path": "sources/ai-ecosystem/multimodal/interactiveomni",
+      "sha": "b64f49fb21af5aeb818ba03211943ae5c0f78ae3"
+    },
+    {
+      "path": "sources/ai-ecosystem/multimodal/llava-onevision-2",
+      "sha": "8fcc665d3ef113eff21df6572f6a2536f98ecd2d"
+    },
+    {
+      "path": "sources/ai-ecosystem/multimodal/longcat-flash-omni",
+      "sha": "f6f1f0fbe40da06b25d08033bd8c6d27f352dff0"
+    },
+    {
+      "path": "sources/ai-ecosystem/multimodal/ming",
+      "sha": "2a0c02ae3130190160c215f89fce7de3005db483"
+    },
+    {
+      "path": "sources/ai-ecosystem/multimodal/minicpm-o",
+      "sha": "c338612890a93889f08be0155c62706c6e4d00ef"
+    },
+    {
+      "path": "sources/ai-ecosystem/multimodal/qwen2.5-omni",
+      "sha": "d8a31ca56c0456b6edfcbcbf4bdbb6ae2200ef42"
+    },
+    {
+      "path": "sources/ai-ecosystem/multimodal/qwen3-omni",
+      "sha": "e4235853125589c789f06a2dd83e9f4126df5e9d"
+    },
+    {
+      "path": "sources/ai-ecosystem/multimodal/vllm-omni",
+      "sha": "3edf4f64367e0729443b7a1e3d9537e2877da013"
+    },
+    {
+      "path": "sources/ai-ecosystem/orchestration/ai-maestro",
+      "sha": "ae38e1a3a99ea9f880ee2594cf37599236f73982"
+    },
+    {
+      "path": "sources/ai-ecosystem/orchestration/beeai-framework",
+      "sha": "04f69e8c00770279e86d20d4ae0cf2b43d2bc4aa"
+    },
+    {
+      "path": "sources/ai-ecosystem/orchestration/captain-claw",
+      "sha": "f474ef64cb8e4f6a1f133c4b0fb6cd1b72245c03"
+    },
+    {
+      "path": "sources/ai-ecosystem/orchestration/coagent",
+      "sha": "a078d1447c4af432c843ce9df6c4e48e070686f4"
+    },
+    {
+      "path": "sources/ai-ecosystem/orchestration/crewai",
+      "sha": "a66cefdb004dac2fa8443ab78ff2aaad7efb1f3f"
+    },
+    {
+      "path": "sources/ai-ecosystem/orchestration/lightagent",
+      "sha": "f8083ab03badffe3331bfc0d35e3ac6dab6812c8"
+    },
+    {
+      "path": "sources/ai-ecosystem/orchestration/ms-agent",
+      "sha": "d23a926182ff3550309d87f1bdf16f1c51e1006c"
+    },
+    {
+      "path": "sources/ai-ecosystem/orchestration/stirrup",
+      "sha": "1a5d5e282a5a7e993f53382bb27da283ab39d6cf"
+    },
+    {
+      "path": "sources/ai-ecosystem/orchestration/vibex",
+      "sha": "1bea7b515424b92c49101c98a368d45da39e898b"
+    },
+    {
+      "path": "sources/ai-ecosystem/retrieval/deeprepo",
+      "sha": "1dcac5dee16b3e7ed26c12721df9ba216883b188"
+    },
+    {
+      "path": "sources/ai-ecosystem/retrieval/haiku-rag",
+      "sha": "43b510c8d201c8fbd522dd869be9a369e158b7f4"
+    },
+    {
+      "path": "sources/ai-ecosystem/retrieval/leann",
+      "sha": "494ef3c473922b4de9d578db26c08c40a7e7d796"
+    },
+    {
+      "path": "sources/ai-ecosystem/retrieval/lightrag",
+      "sha": "9e610ee5809b9d7c7e12641ac597d38e6718cf5a"
+    },
+    {
+      "path": "sources/ai-ecosystem/retrieval/piragi",
+      "sha": "ded1d083c0471b91f44c30cc5a9f7bfb79a4f397"
+    },
+    {
+      "path": "sources/ai-ecosystem/retrieval/semantixrag",
+      "sha": "d289acd58a63178e17faa3a0663a111f35fb7188"
+    },
+    {
+      "path": "sources/ai-ecosystem/retrieval/vi-rag",
+      "sha": "fe75feb1b4b2c0da7af49ee12ad09cb8e5b3b1e4"
+    },
+    {
+      "path": "sources/ai-ecosystem/robotics/om1",
+      "sha": "9262ccbb84ace889184d84a60e80ecec02550ba7"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/chatterbox",
+      "sha": "ab55923c27757c90cfcc407baa57dc25a7d25217"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/fun-asr",
+      "sha": "5df2b86c73d19fb9afca24411e4a052d9113e619"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/fun-audio-chat",
+      "sha": "7000b00511479e6131f43cf724e85b97cb138ee2"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/fun-cosyvoice3",
+      "sha": "074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/moonshine",
+      "sha": "d8d8fa29d05ca67441a7719e70099f9f48917a93"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/omnilingual-asr",
+      "sha": "81f51e224ce9e74b02cc2a3eaf21b2d91d743455"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/vibevoice",
+      "sha": "16fb2cb1217c9934a886e1948ffb06120caa2df5"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/vocal",
+      "sha": "c312704d91c38aa884d127afd5ac7f31e18b8177"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/voxcpm",
+      "sha": "300e4260b509066151d623dc9c0aa922cf82232b"
+    },
+    {
+      "path": "sources/ai-ecosystem/speech/whisperspeech",
+      "sha": "a45964589f0a5c7b8518b2fda1b60e334872c4bd"
+    },
+    {
+      "path": "sources/android-platforms/bitwarden-android",
+      "sha": "2461e3bc9b0f77778ff963bb011d83e59aff8f31"
+    },
+    {
+      "path": "sources/android-platforms/owncloud-android",
+      "sha": "268c1284e0be4417a4adf01ca4a7785df7e75287"
+    },
+    {
+      "path": "sources/apple-platforms/duckduckgo-ios",
+      "sha": "7b3f6010d27a3a69fe92a2ad698543f2e67c8900"
+    },
+    {
+      "path": "sources/apple-platforms/home-assistant-ios",
+      "sha": "097ab3533c2717004769ec263cb528590a443d8a"
+    },
+    {
+      "path": "sources/apple-platforms/nextcloud-ios",
+      "sha": "aa4acf95d2d15acfc386423ff058e2cc10a3ed58"
+    },
+    {
+      "path": "sources/claude-code/claude-mem",
+      "sha": "ad682a38da4cdbd2076451f595adc7db512a626c"
+    },
+    {
+      "path": "sources/claude-code/free-claude-code",
+      "sha": "e0fdc169e6d07c2e9830572fe2b52950e4ad211e"
+    },
+    {
+      "path": "sources/claude-code/learn-claude-code",
+      "sha": "448c75bb596917ad196cc1fb7558f459c5c50fdd"
+    },
+    {
+      "path": "sources/deepseek/DeepSeek-Coder",
+      "sha": "2f9fd85927c669dae3c0fbb2d607274023af243e"
+    },
+    {
+      "path": "sources/deepseek/DeepSeek-LLM",
+      "sha": "6712a86bfb7dd25c73383c5ad2eb7a8db540258b"
+    },
+    {
+      "path": "sources/deepseek/DeepSeek-OCR",
+      "sha": "09eaf526153e7a01ed16c9dea8c96282aaea29c0"
+    },
+    {
+      "path": "sources/deepseek/DeepSeek-R1",
+      "sha": "0cf78561f1d51c84a21b2190626b21116d5c68bb"
+    },
+    {
+      "path": "sources/deepseek/DeepSeek-V3",
+      "sha": "9b4e9788e4a3a731f7567338ed15d3ec549ce03b"
+    },
+    {
+      "path": "sources/deepseek/DeepSeek-VL2",
+      "sha": "ef9f91e2b6426536b83294c11742c27be66361b1"
+    },
+    {
+      "path": "sources/deepseek/awesome-deepseek-integration",
+      "sha": "172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7"
+    },
+    {
+      "path": "sources/deepseek/deepseek-harness",
+      "sha": "841f76d3c51966375ebed9b25512ebce4ac02079"
+    }
+  ],
+  "limitation": "Submodule contents are represented by one gitlink each and are not expanded into this parent-repository file list. GitHub tree may be truncated if truncated=true."
+}
