@@ -47,3 +47,18 @@ Dữ liệu tác giả, tác phẩm, thể loại, từ điển, lý thuyết, d
 - runtime.getStatus() — tách trạng thái handler, provider, knowledge và master council.
 
 Xem Unified Intelligence Runtime và chạy npm --prefix library/agent_systems test để kiểm tra.
+
+## Platform ingress contract (implemented)
+
+`OpenMindGenerativeRuntime.handlePlatformRequest(envelope, { principal, signal, planApproval })` is the application-level ingress adapter for the existing `PlatformRequestValidator` contract.
+
+- Validates the complete request envelope and matches its actor/tenant to a trusted principal supplied by the host.
+- Accepts synchronous text requests only. Async dispatch and asset-backed image/audio/video inputs return explicit unsupported statuses until queue and modality adapters are registered.
+- Routes only the explicit intents `generative.reply`, `generative.plan` and `generative.execute`.
+- `generative.execute` still requires the existing Master plan verifier, HostAgent authorization, capability policy and approval verifier. A request field cannot grant approval.
+- Emits request lifecycle metadata through the injected Core EventBus. Prompt, response, asset content and credentials are not included in these events.
+- Rejects expired deadlines and aborted requests before dispatch.
+
+This is an application request-contract boundary, **not a deployed network proxy, reverse proxy, TLS gateway or firewall**. `CATALOG/proxy-types.json` remains a reference inventory; no proxy server is claimed as active. Platform vendor adapters remain unavailable until implemented and explicitly configured.
+
+Run `node --test library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js` and `npm --prefix library/agent_systems test` to validate the ingress and agent subsystem.
