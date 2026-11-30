@@ -170,6 +170,28 @@ export function generateCollisionCandidates({
     return { ...bot, native_composition: composition };
   });
 
+  const botCompositionAudit = normalizedBots.map(bot => {
+    const componentIds = bot.native_composition.component_ids;
+    const agentIds = bot.native_composition.registered_agent_ids;
+    const missingComponents = componentIds.filter(id => !componentById.has(id));
+    const missingAgents = agentIds.filter(id => !knownAgents.has(id));
+    const disabledComponents = componentIds.filter(id => componentById.has(id) && componentById.get(id).enabled !== true);
+    const status = missingComponents.length || missingAgents.length
+      ? "BLOCKED_UNKNOWN_NATIVE_REFERENCE"
+      : disabledComponents.length
+        ? "BLOCKED_DISABLED_COMPONENT"
+        : "NATIVE_BLUEPRINT_REFERENCES_VALID_NO_RUNTIME";
+    return {
+      bot_id: bot.id,
+      component_reference_count: componentIds.length,
+      registered_agent_reference_count: agentIds.length,
+      missing_component_ids: missingComponents,
+      missing_agent_ids: missingAgents,
+      disabled_component_ids: disabledComponents,
+      status
+    };
+  });
+
   const botPairs = [];
   enumeratePairs(normalizedBots, (left, right) => {
     const componentIds = [...new Set([...left.native_composition.component_ids, ...right.native_composition.component_ids])].sort((a, b) => a.localeCompare(b));
@@ -311,6 +333,8 @@ export function generateCollisionCandidates({
     bot_proxy_pair_count: botProxyPairs.length,
     platform_proxy_pair_count: platformProxyPairs.length,
     total_candidate_records: Object.values(sections).reduce((sum, value) => sum + value.length, 0),
+    bot_composition_audit_count: botCompositionAudit.length,
+    bot_composition_audit: botCompositionAudit,
     bot_pair_formula: normalizedBots.length + " choose 2",
     blocked_component_pair_count: sortedPairs.filter(item => item.status === "BLOCKED_DISABLED_COMPONENT").length,
     blocked_bot_pair_count: botPairs.filter(item => item.status.startsWith("BLOCKED_")).length,
