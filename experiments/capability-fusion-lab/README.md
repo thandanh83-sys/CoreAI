@@ -11,7 +11,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 ```
 
 - `analyze.mjs` kiểm tra tính hợp lệ và điều kiện tham chiếu của ma trận giả thuyết.
-- `candidate-generator.mjs` sinh các cặp component cùng loại, cùng miền, khác miền và cặp bot–bot dựa trên `native_composition`.
+- `candidate-generator.mjs` sinh va chạm cùng loại, cùng miền, khác miền; bot–bot; bot–component; bot–agent; bot–nhóm platform; bot–nhóm proxy; và platform–proxy ở cấp nhóm.
 - Bộ test kiểm tra thuật toán sinh ứng viên và một số tổ hợp tích hợp cục bộ có fixture xác định.
 - Không lệnh nào trong phòng thí nghiệm này kích hoạt model, bot, mạng, proxy, thiết bị hoặc external write.
 
@@ -21,7 +21,10 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 - **9 bot blueprint** đã được ánh xạ sang component nội bộ trong `agents/bots/registry.json`.
 - Các tên repository ngoài chỉ còn ở trường `research_reference_modules`, có trạng thái `ARCHIVE_ONLY_NOT_RUNTIME`.
 - Mỗi bot ghi rõ component nội bộ, agent manifest đã đăng ký (nếu có), khoảng trống năng lực và ranh giới thực thi.
-- Với 9 bot, bộ sinh tạo **36 cặp bot–bot** theo quy tắc tổ hợp 9 chọn 2. Đây là ứng viên phân tích, không phải 36 bot đang chạy.
+- Với snapshot hiện tại, bộ sinh tạo **2.071 bản ghi ứng viên**: 1.223 cặp component; 36 cặp bot–bot; 576 cặp bot–component; 45 cặp bot–agent; 72 cặp bot–nhóm platform; 63 cặp bot–nhóm proxy; 56 cặp nhóm platform–proxy.
+- Mỗi bot có một báo cáo kiểm tra component ID, agent ID và trạng thái bật/tắt.
+- Platform/proxy được kết hợp ở cấp nhóm phân loại (8 nhóm platform × 7 nhóm proxy), không tạo tích Descartes 200 × 200 mục gây nhiễu và không coi catalog là adapter hoạt động.
+- Đây là ứng viên phân tích, không phải các bot, platform adapter hoặc proxy đang chạy.
 
 ## Các loại va chạm
 
@@ -29,7 +32,9 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 2. Component cùng `category`: các thành phần cùng miền cần kiểm tra trùng lặp và bổ trợ.
 3. Component khác miền: các cặp miền được khai báo trong `candidate-generator.mjs`, ví dụ agent + memory, agent + knowledge, model adapter + governance, ML + reasoning.
 4. Bot + bot: hợp nhất các component nội bộ của hai bot để tìm năng lực bổ sung, xung đột và khoảng trống.
-5. Đợt tiếp theo có thể mở rộng sang bot + tool, bot + platform adapter, model + memory, workflow + governance và proxy policy + provider routing sau khi hợp đồng tương ứng được xác minh.
+5. Bot + component/agent: phát hiện component bổ sung, agent có thể phối hợp và phần đã nằm trong blueprint.
+6. Bot + platform/proxy group: xác định adapter còn thiếu mà không kích hoạt mạng hoặc dịch vụ.
+7. Platform group + proxy group: phân tích nhu cầu hạ tầng và điểm kiểm soát cần thiết trước khi viết adapter.
 
 ## Ý nghĩa trạng thái
 
