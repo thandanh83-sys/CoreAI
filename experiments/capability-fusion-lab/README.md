@@ -12,7 +12,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 
 - `analyze.mjs` kiểm tra tính hợp lệ và điều kiện tham chiếu của ma trận giả thuyết.
 - `candidate-generator.mjs` sinh va chạm cùng loại, cùng miền, khác miền; bot–bot; bot–component; bot–agent; bot–nhóm platform; bot–nhóm proxy; và platform–proxy ở cấp nhóm.
-- Bộ test kiểm tra thuật toán sinh ứng viên và một số tổ hợp tích hợp cục bộ có fixture xác định.
+- Bộ test kiểm tra thuật toán sinh giả thuyết, audit tham chiếu và các tổ hợp tích hợp cục bộ có fixture xác định. `native-ensemble.mjs` ghép KNN và Decision Tree bằng probability averaging; đây là AI×AI giữa hai thuật toán ML cổ điển, không phải hai LLM.
 - Không lệnh nào trong phòng thí nghiệm này kích hoạt model, bot, mạng, proxy, thiết bị hoặc external write.
 
 ## Tình trạng đầu vào
@@ -21,7 +21,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 - **9 bot blueprint** đã được ánh xạ sang component nội bộ trong `agents/bots/registry.json`.
 - Các tên repository ngoài chỉ còn ở trường `research_reference_modules`, có trạng thái `ARCHIVE_ONLY_NOT_RUNTIME`.
 - Mỗi bot ghi rõ component nội bộ, agent manifest đã đăng ký (nếu có), khoảng trống năng lực và ranh giới thực thi.
-- Với snapshot hiện tại, bộ sinh tạo **7.355 bản ghi ứng viên**: 1.223 cặp component; 10 cặp agent–agent; 36 cặp bot–bot; 576 cặp bot–component; 45 cặp bot–agent; 72 cặp bot–nhóm platform; 63 cặp bot–nhóm proxy; 2.450 cặp platform–platform trong cùng nhóm; 2.775 cặp proxy–proxy trong cùng nhóm; 28 cặp nhóm platform–platform; 21 cặp nhóm proxy–proxy; 56 cặp nhóm platform–proxy.
+- Bộ sinh tạo **7.355 bản ghi quan hệ**, không phải 7.355 ứng viên có giá trị ngang nhau. Trong đó có **1.786 giả thuyết cần đánh giá**: 1.223 cặp component, 10 cặp agent, 36 cặp bot, 480 phần mở rộng bot–component và 37 phần mở rộng bot–agent. Có thêm **5.465 quan hệ tham chiếu** platform/proxy chỉ phục vụ rà soát metadata; 95 quan hệ bot–component/agent đã có sẵn trong blueprint, không được tính là phần mở rộng mới.
 - Mỗi bot có một báo cáo kiểm tra component ID, agent ID, ID trùng lặp và trạng thái bật/tắt. Các tham chiếu component trong platform/proxy catalog cũng được đối chiếu lại với component catalog.
 - Platform/proxy được kết hợp ở cấp nhóm phân loại (8 nhóm platform × 7 nhóm proxy), không tạo tích Descartes 200 × 200 mục gây nhiễu và không coi catalog là adapter hoạt động.
 - Đây là ứng viên phân tích, không phải các bot, platform adapter hoặc proxy đang chạy.
@@ -36,6 +36,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 6. Bot + platform/proxy group: xác định adapter còn thiếu mà không kích hoạt mạng hoặc dịch vụ.
 7. Platform group + proxy group: phân tích nhu cầu hạ tầng và điểm kiểm soát cần thiết trước khi viết adapter.
 8. Platform + platform và proxy + proxy: so sánh những mục cùng nhóm trước khi xem xét khả năng liên thông khác nhóm.
+9. AI + AI: `ProbabilityAveragingEnsemble` ghép `KNearestNeighborsClassifier` và `DecisionTreeClassifier`; kiểm tra xác suất hợp lệ, nhãn nhất quán, giới hạn tối đa 8 estimator và fail-closed khi một estimator trả kết quả sai.
 
 ## Ý nghĩa trạng thái
 
@@ -46,7 +47,7 @@ node --test experiments/capability-fusion-lab/tests/*.test.mjs
 - `REQUIRES_CONTRACT_AND_INTEGRATION_TEST`: cặp component mới được sinh; phải bổ sung hợp đồng và kiểm thử tích hợp.
 - `BLUEPRINT_PAIR_REQUIRES_BOT_CONTRACT_AND_INTEGRATION_TEST`: cặp bot mới ở mức blueprint; chưa có runtime thực thi.
 
-Tất cả candidate đều có `executed: false` và `promotion_status: NOT_EVALUATED`. Bộ sinh không biến cặp component thành một hệ thống chạy được.
+Candidate/hypothesis và reference relation đều có `executed: false` và `promotion_status: NOT_EVALUATED`. Bộ sinh không biến cặp component thành một hệ thống chạy được. Cặp AI×AI trong `native-ensemble.mjs` có unit test thực tế nhưng vẫn là experimental, chưa được promotion vào `library/`.
 
 ## Chu trình chọn lọc
 
