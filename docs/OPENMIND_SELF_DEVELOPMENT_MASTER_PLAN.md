@@ -87,7 +87,7 @@ Use three experiment classes:
 2. **Cross-layer fusion:** combine agents, memory, retrieval, reasoning, governance, providers, tools and platform adapters.
 3. **Adversarial collision:** deliberately test conflicts, stale data, missing dependencies, malformed outputs, timeouts, duplicate events, policy denials, cancellation and partial failures.
 
-The matrix contains 31 proposed experiments. See [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md) and [matrix.json](../experiments/capability-fusion-lab/matrix.json). The analyzer only validates references and readiness. It does not pretend to have executed the experiments.
+The matrix contains 31 proposed experiments. See [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md), [matrix.json](../experiments/capability-fusion-lab/matrix.json), and the [AI breadth map](OPENMIND_AI_BREADTH_MAP.md). The analyzer only validates references and readiness. It does not pretend to have executed the experiments.
 
 ### Required experiment record
 
@@ -221,3 +221,12 @@ More files, more agents, more source repositories or more model names do not by 
 - End-to-end multi-bot runtime: not yet established.
 - Live provider adapters, shared gateway, distributed memory and proxy runtime: not established.
 - External source collection: frozen by project policy; future work prioritizes native adaptation and original implementation.
+
+
+## 11. AI breadth and selection discipline
+
+The [OpenMind AI Breadth Map](OPENMIND_AI_BREADTH_MAP.md) defines AI as a system spanning representation, perception, learning, knowledge, memory, reasoning, agents, orchestration, tools, platforms, network/proxy infrastructure, governance and operations. It distinguishes same-layer composition from cross-layer composition and explains why platform/proxy catalogs are not active services.
+
+The second fusion wave adds 22 hypotheses. The analyzer treats **any declared future adapter or source-only module as gated**, even if every native component exists. This prevents future integrations from being mislabeled as ready.
+
+A combination survives only when it beats a baseline on declared metrics, passes failure-injection and security tests, preserves provenance and can be rolled back. No agent may approve its own policy or silently modify its own governing code.
