@@ -124,7 +124,7 @@ export function generateCollisionCandidates({
   const componentById = new Map(components.map(component => [component.id, component]));
   validateUnique(registeredAgentIds.map(id => ({ id })), "id", "registered agent");
   const knownAgents = new Set(registeredAgentIds);
-  const componentPathSet = new Set(components.map(component => String(component.component_path || "").replace(/\\/$/, "")).filter(Boolean));
+  const componentPathSet = new Set(components.map(component => String(component.component_path || "").replace(/\/$/, "")).filter(Boolean));
   const componentPairs = new Map();
 
   const addPair = (left, right, family) => {
@@ -307,7 +307,7 @@ export function generateCollisionCandidates({
   const proxyGroupAudit = proxySummaries.map(group => {
     const modules = proxyModules.filter(item => item.group === group.id);
     const paths = [...new Set(modules.flatMap(item => Array.isArray(item.existing_coreai_components) ? item.existing_coreai_components : []))];
-    const normalized = paths.map(path => String(path).replace(/\\/$/, ""));
+    const normalized = paths.map(path => String(path).replace(/\/$/, ""));
     const missing = paths.filter((path, index) => !componentPathSet.has(normalized[index]));
     return {
       group_id: group.id,
