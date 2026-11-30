@@ -1,11 +1,11 @@
 # OpenMind — Complete File Inventory
 
 - Branch: `main`
-- Snapshot commit: `16e70905099ae5b1e74d40ad91d95029d46c694a`
-- Parent-repository tracked file blobs: **779**
+- Snapshot commit: `d25df6a0e63ae9c57b3aac29795eb99fa91ac109`
+- Parent-repository tracked file blobs: **781**
 - Submodule gitlinks: **64**
-- Combined tracked entries (files + submodule pointers): **843**
-- Recursive Git tree entries: **1136**
+- Combined tracked entries (files + submodule pointers): **845**
+- Recursive Git tree entries: **1138**
 - Git tree truncated: **false**
 
 > Complete path inventory for the parent repository. Submodule pointers refer to separate Git repositories; their internal files are not expanded into this list. The machine-readable equivalent is [`CATALOG/repository-file-inventory.json`](../CATALOG/repository-file-inventory.json).
@@ -24,7 +24,7 @@
 | `configs` | 11 |
 | `css` | 1 |
 | `docs` | 46 |
-| `experiments` | 6 |
+| `experiments` | 8 |
 | `index.html` | 1 |
 | `js` | 1 |
 | `knowledge` | 1 |
@@ -37,7 +37,7 @@
 | `scripts` | 14 |
 | `sources` | 351 |
 | `tools` | 2 |
-| **Total** | **779** |
+| **Total** | **781** |
 
 ## Library domain counts
 
@@ -105,34 +105,6 @@
 
 - `.nojekyll`
 
-## CATALOG (21)
-
-- `CATALOG/agents.json`
-- `CATALOG/ai-metadata-fields.json`
-- `CATALOG/categories.json`
-- `CATALOG/dependencies.json`
-- `CATALOG/discovered-agents.json`
-- `CATALOG/discovered-components.json`
-- `CATALOG/duplicates.json`
-- `CATALOG/expanded-capabilities.json`
-- `CATALOG/future-agent-roles.json`
-- `CATALOG/gdscript-support-modules.json`
-- `CATALOG/html-meta-reference.json`
-- `CATALOG/index.json`
-- `CATALOG/integrated-ecosystem-registry.json`
-- `CATALOG/modules.json`
-- `CATALOG/network-profiles.json`
-- `CATALOG/platform-agent-groups.json`
-- `CATALOG/platform-registry.json`
-- `CATALOG/proxy-types.json`
-- `CATALOG/repositories.json`
-- `CATALOG/repository-file-inventory.json`
-- `CATALOG/resource-taxonomy.json`
-
-## README.md (1)
-
-- `README.md`
-
 ## agents (2)
 
 - `agents/bots/registry.json`
@@ -173,6 +145,30 @@
 - `assets/svg-library/navigation-rating-library-profile-theme-icons.svg`
 - `assets/svg-library/README.md`
 - `assets/svg-library/registry.json`
+
+## CATALOG (21)
+
+- `CATALOG/agents.json`
+- `CATALOG/ai-metadata-fields.json`
+- `CATALOG/categories.json`
+- `CATALOG/dependencies.json`
+- `CATALOG/discovered-agents.json`
+- `CATALOG/discovered-components.json`
+- `CATALOG/duplicates.json`
+- `CATALOG/expanded-capabilities.json`
+- `CATALOG/future-agent-roles.json`
+- `CATALOG/gdscript-support-modules.json`
+- `CATALOG/html-meta-reference.json`
+- `CATALOG/index.json`
+- `CATALOG/integrated-ecosystem-registry.json`
+- `CATALOG/modules.json`
+- `CATALOG/network-profiles.json`
+- `CATALOG/platform-agent-groups.json`
+- `CATALOG/platform-registry.json`
+- `CATALOG/proxy-types.json`
+- `CATALOG/repositories.json`
+- `CATALOG/repository-file-inventory.json`
+- `CATALOG/resource-taxonomy.json`
 
 ## configs (11)
 
@@ -229,24 +225,26 @@
 - `docs/OPENMIND_LEARNING_PATH.md`
 - `docs/OPENMIND_OVERVIEW.md`
 - `docs/OPENMIND_REPOSITORY_AUDIT.md`
-- `docs/README.md`
 - `docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md`
 - `docs/PLANTS_VS_ZOMBIES_SOURCE_REVIEW.md`
 - `docs/PLATFORM_AGENT_ROADMAP.md`
 - `docs/PLATFORM_ECOSYSTEM_MAP.md`
 - `docs/PROMPT_QUALITY_SOURCE_REVIEW.md`
 - `docs/PROXY_ARCHITECTURE.md`
+- `docs/README.md`
 - `docs/SKILL_FORGE.md`
 - `docs/THIRD_PARTY_NOTICES.md`
 - `docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md`
 - `docs/UNIFIED_MEMORY.md`
 
-## experiments (6)
+## experiments (8)
 
 - `experiments/capability-fusion-lab/analyze.mjs`
+- `experiments/capability-fusion-lab/candidate-generator.mjs`
 - `experiments/capability-fusion-lab/matrix.json`
 - `experiments/capability-fusion-lab/README.md`
 - `experiments/capability-fusion-lab/tests/analyze.test.mjs`
+- `experiments/capability-fusion-lab/tests/candidate-generator.test.mjs`
 - `experiments/capability-fusion-lab/tests/composition.integration.test.mjs`
 - `experiments/README.md`
 
@@ -545,6 +543,10 @@
 ## prompts (1)
 
 - `prompts/README.md`
+
+## README.md (1)
+
+- `README.md`
 
 ## schemas (12)
 
@@ -1009,7 +1011,7 @@
 - `library/` contains OpenMind-owned implementations and tests.
 - `sources/` contains upstream archives, selected snapshots and pinned submodules; presence does not mean runtime activation.
 - `CATALOG/` contains generated inventories, taxonomies, dependency notes and research mappings.
-- `agents/bots/registry.json` contains declarative bot blueprints, not running bots.
+- `agents/bots/registry.json` contains task-bot blueprints mapped to native compositions; these are not running bots.
 - Platform and proxy catalogs are reference maps, not installed integrations or live proxy services.
 - Files inside the 64 submodules are outside the parent-repository file count.
 - File sizes and paths are a snapshot of the commit named above; the inventory file cannot include its own later byte-size changes without creating another snapshot.
