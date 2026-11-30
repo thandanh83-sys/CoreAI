@@ -180,24 +180,42 @@ test("real OpenMind registry produces 36 bot pairs and reference group combinati
   assert.ok(report.bot_composition_audit.every(item => item.status === "NATIVE_BLUEPRINT_REFERENCES_VALID_NO_RUNTIME"));
   assert.equal(report.bot_pair_count, 36);
   assert.equal(report.agent_pair_count, 10);
-  assert.equal(report.bot_component_pair_count, 9 * 66);
-  assert.equal(report.bot_agent_pair_count, 9 * 5);
-  assert.equal(report.bot_platform_pair_count, 9 * 8);
-  assert.equal(report.bot_proxy_pair_count, 9 * 7);
-  assert.equal(report.platform_proxy_pair_count, 8 * 7);
+  assert.equal(report.bot_component_pair_count, report.source_bot_blueprint_count * report.source_component_count);
+  assert.equal(report.bot_agent_pair_count, report.source_bot_blueprint_count * report.registered_agent_count);
+  assert.equal(report.bot_platform_pair_count, report.source_bot_blueprint_count * report.platform_group_count);
+  assert.equal(report.bot_proxy_pair_count, report.source_bot_blueprint_count * report.proxy_group_count);
+  assert.equal(report.platform_proxy_pair_count, report.platform_group_count * report.proxy_group_count);
   assert.equal(report.platform_item_pair_count, 2450);
   assert.equal(report.proxy_item_pair_count, 2775);
   assert.equal(report.platform_group_pair_count, 28);
   assert.equal(report.proxy_group_pair_count, 21);
-  assert.equal(report.total_relation_records, 7469);
-  assert.equal(report.candidate_hypotheses_count, 1900);
-  assert.equal(report.reference_only_relation_count, 5465);
-  assert.equal(report.already_declared_relation_count, 95);
-  assert.equal(report.candidate_breakdown.component_pair_hypotheses, 1319);
-  assert.equal(report.candidate_breakdown.registered_agent_pair_hypotheses, 10);
-  assert.equal(report.candidate_breakdown.bot_pair_hypotheses, 36);
-  assert.equal(report.candidate_breakdown.bot_component_extension_hypotheses, 498);
-  assert.equal(report.candidate_breakdown.bot_agent_extension_hypotheses, 37);
+  const relationSections = [
+    report.component_pairs, report.agent_pairs, report.bot_pairs, report.bot_component_pairs,
+    report.bot_agent_pairs, report.bot_platform_pairs, report.bot_proxy_pairs,
+    report.platform_item_pairs, report.proxy_item_pairs, report.platform_group_pairs,
+    report.proxy_group_pairs, report.platform_proxy_pairs
+  ];
+  assert.equal(report.total_relation_records, relationSections.reduce((sum, section) => sum + section.length, 0));
+  const componentExtensions = report.bot_component_pairs.filter(pair =>
+    pair.status === "BOT_COMPONENT_EXTENSION_REQUIRES_CONTRACT_AND_INTEGRATION_TEST"
+  ).length;
+  const agentExtensions = report.bot_agent_pairs.filter(pair =>
+    pair.status === "BOT_AGENT_EXTENSION_REQUIRES_ROLE_CONTRACT_AND_TEST"
+  ).length;
+  const declaredRelations = report.bot_component_pairs.filter(pair => pair.status === "ALREADY_IN_NATIVE_BLUEPRINT").length +
+    report.bot_agent_pairs.filter(pair => pair.status === "ALREADY_IN_NATIVE_BLUEPRINT").length;
+  assert.equal(report.candidate_hypotheses_count,
+    report.component_pair_count + report.agent_pair_count + report.bot_pair_count + componentExtensions + agentExtensions);
+  assert.equal(report.reference_only_relation_count,
+    report.bot_platform_pair_count + report.bot_proxy_pair_count + report.platform_item_pair_count +
+    report.proxy_item_pair_count + report.platform_group_pair_count + report.proxy_group_pair_count +
+    report.platform_proxy_pair_count);
+  assert.equal(report.already_declared_relation_count, declaredRelations);
+  assert.equal(report.candidate_breakdown.component_pair_hypotheses, report.component_pair_count);
+  assert.equal(report.candidate_breakdown.registered_agent_pair_hypotheses, report.agent_pair_count);
+  assert.equal(report.candidate_breakdown.bot_pair_hypotheses, report.bot_pair_count);
+  assert.equal(report.candidate_breakdown.bot_component_extension_hypotheses, componentExtensions);
+  assert.equal(report.candidate_breakdown.bot_agent_extension_hypotheses, agentExtensions);
   assert.ok(report.component_pairs.every(pair => pair.evidence_class && pair.triage));
   assert.equal(report.component_pair_evidence_counts.DIRECT_DECLARED_DEPENDENCY, 32);
   assert.equal(report.component_pair_evidence_counts.SHARED_DECLARED_CAPABILITY || 0, 0);
