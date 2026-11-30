@@ -1,20 +1,27 @@
 # Capability Fusion Lab
 
-This is an OpenMind-owned experiment harness for testing combinations of existing native components. It does not import or execute upstream source repositories.
+OpenMind-owned planning and validation for combinations of native components. This lab does not import or execute upstream repositories.
 
 ## Run
-
 ```bash
 node experiments/capability-fusion-lab/analyze.mjs
 node --test experiments/capability-fusion-lab/tests/*.test.mjs
 ```
 
-The analyzer reads `CATALOG/discovered-components.json` and `matrix.json`, then checks component references, enabled state, duplicate references and combination status. The matrix now contains 31 combinations spanning input, agents, memory, knowledge, reasoning, ML, model providers, documents, platform contracts, proxy-policy review and governance. Selected local compositions are exercised by `tests/composition.integration.test.mjs`; those tests use deterministic fixtures and injected adapters. This is not a live AI model, agent runtime, proxy server or production workflow executor.
+## Matrix
+- **53 proposed experiments**: 31 initial compositions + 22 second-wave collisions.
+- Wave 2 covers retrieval, memory, model routing, agent handoff, governance, platform clients, proxy/egress, speech, multimodal, code, classical ML, simulation, self-improvement and robotics.
+- Every Wave 2 record includes a hypothesis, collision points, failure cases, measurable metrics, acceptance criteria and a promotion gate.
 
-## Status meanings
+## Status
+- `READY_FOR_REVIEW`: native components exist and are enabled, with no source-only modules or future adapters. Static readiness only.
+- `REFERENCE_OR_ADAPTER_GATED`: depends on source-only modules or future adapters not active.
+- `BLOCKED_MISSING_COMPONENT`: references a missing native component.
+- `BLOCKED_DISABLED_COMPONENT`: references a disabled component.
 
-- `READY_FOR_REVIEW`: all referenced native components exist and are enabled; the combination still needs a real integration test.
-- `REFERENCE_OR_ADAPTER_GATED`: relies on source-only references or future adapters, or is deliberately blocked until an adapter is enabled.
-- `BLOCKED_*`: the matrix refers to missing or disabled components.
+The analyzer is a plan validator, not a model, agent runtime, proxy server, provider gateway or workflow executor. It does not claim any experiment has run.
 
-A ready status is not a claim that the combination already works end-to-end.
+## Iteration
+Inventory → hypothesis → contracts → failure injection → baseline comparison → review → keep/revise/split/merge/reject → record decision.
+
+No new upstream import is the default. Prefer improving OpenMind-native components where that is safe and legally clear.
