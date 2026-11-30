@@ -47,8 +47,6 @@ jobs:
           python-version: "3.12"
       - name: Run provider-independent Prompt Linter tests
         run: python -m unittest discover -s library/prompt_engineering/prompt_linter/tests -v
-      - name: Test OpenMind OM-0 tokenizer and model contract
-        run: python -m unittest discover -s library/foundation_models -p 'test_*.py' -v
       - name: Validate benchmark registry and safe evolution defaults
         run: python scripts/validate-benchmarks.py
       - name: Validate governance and adapter contract schemas
@@ -61,6 +59,18 @@ jobs:
         run: python scripts/validate-claude-code-source-import.py
       - name: Validate 200 future agent-role proposals
         run: python scripts/validate-future-agent-roles.py
+
+  om0-model-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OM-0 CPU runtime dependency
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r library/foundation_models/requirements.txt
+      - name: Run OM-0 tokenizer, model, training and data-pipeline tests
+        run: python -m unittest discover -s library/foundation_models -p 'test_*.py' -v
 
   gdscript-catalog:
     runs-on: ubuntu-latest
