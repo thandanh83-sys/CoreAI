@@ -71,7 +71,26 @@ OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn b�
 - Provider, credential, network, shell và external write cần adapter, policy và quyền do host tin cậy kiểm soát.
 - Catalog tương lai là bản đồ nghiên cứu, **không phải danh sách tính năng đã hoàn thành**. ~~Được liệt kê không có nghĩa là đã được triển khai.~~
 
-## Chạy AI tạo sinh cục bộ\n\nCài Ollama, tải model và chạy CLI theo [hướng dẫn runtime](docs/OPENMIND_GENERATIVE_AI_RUNTIME.md). Các lệnh gồm `ai:status`, `ai:chat`, `ai:ask`, `ai:plan`. Website GitHub Pages vẫn là trang tĩnh và không tự chạy model.\n\n## Chạy website cục bộ
+## Chạy AI tạo sinh cục bộ
+
+OpenMind CLI dùng Ollama làm model server mặc định. Cài Ollama, mở server rồi chạy:
+
+```bash
+ollama pull qwen2.5:3b
+npm --prefix library run ai:status
+npm --prefix library run ai:chat
+```
+
+Lệnh một lượt và lập kế hoạch:
+
+```bash
+npm --prefix library run ai:ask -- "Giải thích cấu trúc tế bào"
+npm --prefix library run ai:plan -- "Tìm kiếm và tổng hợp ghi chú liên quan"
+```
+
+Mặc định dùng model `qwen2.5:3b` tại `http://127.0.0.1:11434/v1`. Có thể thay model/endpoint bằng `OPENMIND_MODEL`, `OPENMIND_BASE_URL`; `OPENMIND_API_KEY` chỉ dành cho endpoint HTTPS có xác thực. Chat history chỉ lưu trong RAM. Lệnh plan chỉ tạo DAG nháp, không tự thực thi agent. Model weights do Ollama tải riêng, không lưu trong Git. Website GitHub Pages vẫn là trang tĩnh và không tự chạy model.
+
+## Chạy website cục bộ
 
 Repository là website tĩnh, không cần cài framework để xem giao diện:
 
