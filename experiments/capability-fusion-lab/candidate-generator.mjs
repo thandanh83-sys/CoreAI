@@ -59,21 +59,72 @@ function enumeratePairs(items, callback) {
   }
 }
 
-export function generateCollisionCandidates({ components, bots, registeredAgentIds = [] } = {}) {
+function validateUnique(items, key, label) {
+  const seen = new Set();
+  for (const item of items) {
+    if (!item || typeof item[key] !== "string" || !item[key].trim()) {
+      throw new TypeError("every " + label + " must have a non-empty " + key);
+    }
+    if (seen.has(item[key])) throw new Error("duplicate " + label + " " + key + ": " + item[key]);
+    seen.add(item[key]);
+  }
+}
+
+function summarizePlatformGroup(group) {
+  const modules = Array.isArray(group.modules) ? group.modules : [];
+  return {
+    id: group.id,
+    title: group.title || group.id,
+    platform_kind: group.platform_kind || null,
+    platform_count: Number.isInteger(group.platform_count) ? group.platform_count : modules.length,
+    related_component_ids: [...new Set(modules.flatMap(item => Array.isArray(item.coreai_related_components) ? item.coreai_related_components : []))].sort(),
+    lifecycle_review_counts: modules.reduce((counts, item) => {
+      const status = item.lifecycle_review || "UNREVIEWED";
+      counts[status] = (counts[status] || 0) + 1;
+      return counts;
+    }, {})
+  };
+}
+
+function summarizeProxyGroup(group, proxyModules) {
+  const modules = proxyModules.filter(item => item.group === group.id);
+  return {
+    id: group.id,
+    title: group.title || group.id,
+    module_count: Number.isInteger(group.module_count) ? group.module_count : modules.length,
+    integration_status_counts: modules.reduce((counts, item) => {
+      const status = item.integration_status || "UNCLASSIFIED";
+      counts[status] = (counts[status] || 0) + 1;
+      return counts;
+    }, {}),
+    related_component_paths: [...new Set(modules.flatMap(item => Array.isArray(item.existing_coreai_components) ? item.existing_coreai_components : []))].sort()
+  };
+}
+
+export function generateCollisionCandidates({
+  components,
+  bots,
+  registeredAgentIds = [],
+  platformGroups = [],
+  proxyGroups = [],
+  proxyModules = []
+} = {}) {
   asArray(components, "components");
   asArray(bots, "bots");
   asArray(registeredAgentIds, "registeredAgentIds");
+  asArray(platformGroups, "platformGroups");
+  asArray(proxyGroups, "proxyGroups");
+  asArray(proxyModules, "proxyModules");
 
-  const componentById = new Map();
-  for (const component of components) {
-    if (!component || typeof component.id !== "string" || !component.id.trim()) {
-      throw new TypeError("every component must have a non-empty id");
-    }
-    if (componentById.has(component.id)) throw new Error("duplicate component id: " + component.id);
-    componentById.set(component.id, component);
-  }
+  validateUnique(components, "id", "component");
+  validateUnique(bots, "id", "bot");
+  validateUnique(platformGroups, "id", "platform group");
+  validateUnique(proxyGroups, "id", "proxy group");
 
+  const componentById = new Map(components.map(component => [component.id, component]));
+  const knownAgents = new Set(registeredAgentIds);
   const componentPairs = new Map();
+
   const addPair = (left, right, family) => {
     if (left.id === right.id) return;
     const ids = [left.id, right.id].sort((a, b) => a.localeCompare(b));
@@ -100,14 +151,10 @@ export function generateCollisionCandidates({ components, bots, registeredAgentI
   };
 
   const byType = makeGroups(components, "type");
-  for (const [type, items] of byType) {
-    enumeratePairs(items, (a, b) => addPair(a, b, "same_type:" + type));
-  }
+  for (const [type, items] of byType) enumeratePairs(items, (a, b) => addPair(a, b, "same_type:" + type));
 
   const byCategory = makeGroups(components, "category");
-  for (const [category, items] of byCategory) {
-    enumeratePairs(items, (a, b) => addPair(a, b, "same_category:" + category));
-  }
+  for (const [category, items] of byCategory) enumeratePairs(items, (a, b) => addPair(a, b, "same_category:" + category));
 
   for (const [leftCategory, rightCategory] of CROSS_CATEGORY_COLLISIONS) {
     const left = byCategory.get(leftCategory) || [];
@@ -115,11 +162,7 @@ export function generateCollisionCandidates({ components, bots, registeredAgentI
     for (const a of left) for (const b of right) addPair(a, b, "cross_category:" + leftCategory + "+" + rightCategory);
   }
 
-  const botIds = new Set();
   const normalizedBots = bots.map(bot => {
-    if (!bot || typeof bot.id !== "string" || !bot.id.trim()) throw new TypeError("every bot must have a non-empty id");
-    if (botIds.has(bot.id)) throw new Error("duplicate bot id: " + bot.id);
-    botIds.add(bot.id);
     const composition = bot.native_composition;
     if (!composition || !Array.isArray(composition.component_ids) || !Array.isArray(composition.registered_agent_ids)) {
       throw new TypeError("bot " + bot.id + " needs native_composition component_ids and registered_agent_ids");
@@ -127,24 +170,14 @@ export function generateCollisionCandidates({ components, bots, registeredAgentI
     return { ...bot, native_composition: composition };
   });
 
-  const knownAgents = new Set(registeredAgentIds);
   const botPairs = [];
   enumeratePairs(normalizedBots, (left, right) => {
-    const componentIds = [...new Set([
-      ...left.native_composition.component_ids,
-      ...right.native_composition.component_ids
-    ])].sort((a, b) => a.localeCompare(b));
-    const agentIds = [...new Set([
-      ...left.native_composition.registered_agent_ids,
-      ...right.native_composition.registered_agent_ids
-    ])].sort((a, b) => a.localeCompare(b));
+    const componentIds = [...new Set([...left.native_composition.component_ids, ...right.native_composition.component_ids])].sort((a, b) => a.localeCompare(b));
+    const agentIds = [...new Set([...left.native_composition.registered_agent_ids, ...right.native_composition.registered_agent_ids])].sort((a, b) => a.localeCompare(b));
     const missingComponents = componentIds.filter(id => !componentById.has(id));
     const missingAgents = agentIds.filter(id => !knownAgents.has(id));
     const disabled = componentIds.filter(id => componentById.has(id) && componentById.get(id).enabled !== true);
-    const gaps = [...new Set([
-      ...(left.native_composition.capability_gaps || []),
-      ...(right.native_composition.capability_gaps || [])
-    ])];
+    const gaps = [...new Set([...(left.native_composition.capability_gaps || []), ...(right.native_composition.capability_gaps || [])])];
     const status = missingComponents.length || missingAgents.length
       ? "BLOCKED_UNKNOWN_NATIVE_REFERENCE"
       : disabled.length
@@ -165,43 +198,151 @@ export function generateCollisionCandidates({ components, bots, registeredAgentI
     });
   });
 
+  const botComponentPairs = [];
+  for (const bot of normalizedBots) {
+    const ownedIds = new Set(bot.native_composition.component_ids);
+    for (const component of components) {
+      const alreadyIncluded = ownedIds.has(component.id);
+      const enabled = component.enabled === true;
+      botComponentPairs.push({
+        id: "bot-component:" + bot.id + "+" + component.id,
+        bot_id: bot.id,
+        component_id: component.id,
+        component_type: component.type || null,
+        component_category: component.category || null,
+        relation: alreadyIncluded ? "ALREADY_IN_NATIVE_BLUEPRINT" : "POTENTIAL_EXTENSION",
+        status: !enabled
+          ? "BLOCKED_DISABLED_COMPONENT"
+          : alreadyIncluded
+            ? "ALREADY_IN_NATIVE_BLUEPRINT"
+            : "BOT_COMPONENT_EXTENSION_REQUIRES_CONTRACT_AND_INTEGRATION_TEST",
+        executed: false,
+        promotion_status: "NOT_EVALUATED"
+      });
+    }
+  }
+
+  const botAgentPairs = [];
+  for (const bot of normalizedBots) {
+    const ownedIds = new Set(bot.native_composition.registered_agent_ids);
+    for (const agentId of [...knownAgents].sort((a, b) => a.localeCompare(b))) {
+      const included = ownedIds.has(agentId);
+      botAgentPairs.push({
+        id: "bot-agent:" + bot.id + "+" + agentId,
+        bot_id: bot.id,
+        registered_agent_id: agentId,
+        relation: included ? "ALREADY_IN_NATIVE_BLUEPRINT" : "POTENTIAL_EXTENSION",
+        status: included ? "ALREADY_IN_NATIVE_BLUEPRINT" : "BOT_AGENT_EXTENSION_REQUIRES_ROLE_CONTRACT_AND_TEST",
+        executed: false,
+        promotion_status: "NOT_EVALUATED"
+      });
+    }
+  }
+
+  const platformSummaries = platformGroups.map(summarizePlatformGroup);
+  const proxySummaries = proxyGroups.map(group => summarizeProxyGroup(group, proxyModules));
+  const botPlatformPairs = [];
+  const botProxyPairs = [];
+  for (const bot of normalizedBots) {
+    for (const group of platformSummaries) {
+      botPlatformPairs.push({
+        id: "bot-platform:" + bot.id + "+" + group.id,
+        bot_id: bot.id,
+        platform_group: group,
+        status: "REFERENCE_ONLY_REQUIRES_NATIVE_PLATFORM_ADAPTER",
+        executed: false,
+        promotion_status: "NOT_EVALUATED"
+      });
+    }
+    for (const group of proxySummaries) {
+      botProxyPairs.push({
+        id: "bot-proxy:" + bot.id + "+" + group.id,
+        bot_id: bot.id,
+        proxy_group: group,
+        status: "REFERENCE_ONLY_REQUIRES_AUTHORIZED_PROXY_OR_GATEWAY_ADAPTER",
+        executed: false,
+        promotion_status: "NOT_EVALUATED"
+      });
+    }
+  }
+
+  const platformProxyPairs = [];
+  for (const platform of platformSummaries) for (const proxy of proxySummaries) {
+    platformProxyPairs.push({
+      id: "platform-proxy:" + platform.id + "+" + proxy.id,
+      platform_group_id: platform.id,
+      proxy_group_id: proxy.id,
+      related_component_ids: platform.related_component_ids,
+      related_proxy_component_paths: proxy.related_component_paths,
+      status: "REFERENCE_ONLY_REQUIRES_VENDOR_AND_TRANSPORT_ADAPTERS",
+      executed: false,
+      promotion_status: "NOT_EVALUATED"
+    });
+  }
+
   const sortedPairs = [...componentPairs.values()].sort((a, b) => a.id.localeCompare(b.id));
   const countsByFamily = {};
-  for (const pair of sortedPairs) {
-    for (const family of pair.families) countsByFamily[family] = (countsByFamily[family] || 0) + 1;
-  }
+  for (const pair of sortedPairs) for (const family of pair.families) countsByFamily[family] = (countsByFamily[family] || 0) + 1;
+
+  const sections = {
+    component_pairs: sortedPairs,
+    bot_pairs: botPairs,
+    bot_component_pairs: botComponentPairs,
+    bot_agent_pairs: botAgentPairs,
+    bot_platform_pairs: botPlatformPairs,
+    bot_proxy_pairs: botProxyPairs,
+    platform_proxy_pairs: platformProxyPairs
+  };
 
   return {
     schema_version: 1,
     mode: "CANDIDATE_GENERATION_ONLY_NOT_EXECUTED",
-    policy: "Generated pairs are hypotheses, not runnable integrations. Each surviving candidate needs contracts, tests, baseline comparison and review.",
+    policy: "Candidates are hypotheses, not runnable integrations. Platform/proxy group entries are reference taxonomies, never active adapter declarations.",
     source_component_count: components.length,
     source_bot_blueprint_count: normalizedBots.length,
     registered_agent_count: knownAgents.size,
+    platform_group_count: platformSummaries.length,
+    proxy_group_count: proxySummaries.length,
     component_pair_count: sortedPairs.length,
     bot_pair_count: botPairs.length,
+    bot_component_pair_count: botComponentPairs.length,
+    bot_agent_pair_count: botAgentPairs.length,
+    bot_platform_pair_count: botPlatformPairs.length,
+    bot_proxy_pair_count: botProxyPairs.length,
+    platform_proxy_pair_count: platformProxyPairs.length,
+    total_candidate_records: Object.values(sections).reduce((sum, value) => sum + value.length, 0),
     bot_pair_formula: normalizedBots.length + " choose 2",
     blocked_component_pair_count: sortedPairs.filter(item => item.status === "BLOCKED_DISABLED_COMPONENT").length,
     blocked_bot_pair_count: botPairs.filter(item => item.status.startsWith("BLOCKED_")).length,
+    blocked_bot_component_pair_count: botComponentPairs.filter(item => item.status.startsWith("BLOCKED_")).length,
     counts_by_family: Object.fromEntries(Object.entries(countsByFamily).sort(([a], [b]) => a.localeCompare(b))),
-    component_pairs: sortedPairs,
-    bot_pairs: botPairs
+    ...sections
   };
 }
 
 export async function loadCollisionCandidates({ rootDirectory = root } = {}) {
-  const [componentText, botText, agentText] = await Promise.all([
+  const [componentText, botText, agentText, platformText, proxyText] = await Promise.all([
     readFile(resolve(rootDirectory, "CATALOG/discovered-components.json"), "utf8"),
     readFile(resolve(rootDirectory, "agents/bots/registry.json"), "utf8"),
-    readFile(resolve(rootDirectory, "CATALOG/discovered-agents.json"), "utf8")
+    readFile(resolve(rootDirectory, "CATALOG/discovered-agents.json"), "utf8"),
+    readFile(resolve(rootDirectory, "CATALOG/platform-registry.json"), "utf8"),
+    readFile(resolve(rootDirectory, "CATALOG/proxy-types.json"), "utf8")
   ]);
   const componentCatalog = JSON.parse(componentText);
   const botRegistry = JSON.parse(botText);
   const agentCatalog = JSON.parse(agentText);
+  const platformCatalog = JSON.parse(platformText);
+  const proxyCatalog = JSON.parse(proxyText);
   return generateCollisionCandidates({
     components: componentCatalog.components,
     bots: botRegistry.bots,
-    registeredAgentIds: agentCatalog.agents.map(agent => agent.id)
+    registeredAgentIds: agentCatalog.agents.map(agent => agent.id),
+    platformGroups: platformCatalog.groups.map(group => ({
+      ...group,
+      modules: platformCatalog.modules.filter(item => item.group === group.id)
+    })),
+    proxyGroups: proxyCatalog.groups,
+    proxyModules: proxyCatalog.modules
   });
 }
 
