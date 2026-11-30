@@ -14,7 +14,7 @@ This catalog assigns each tracked file a stable ID, entity class, architectural 
 
 ## Storage layout
 
-The manifest keeps global policy, summaries, entity registries, I/O profiles, composability profiles and an ordered shard index. The five original sorted shards are preserved. Four new implementation files and one supplemental shard record bring coverage to 811 files; the new records are isolated in a seventh JSON array.
+The manifest keeps global policy, summaries, entity registries, I/O profiles, composability profiles and an ordered shard index. The five original sorted shards and supplemental part-006 are preserved. Eight new native module/documentation paths and the part-007 shard record are stored in the seventh JSON array, bringing coverage to 811 files.
 
 The validator loads all seven shards, verifies their record counts and path ranges, then checks every record contract and compares the combined path list with the repository inventory.
 
