@@ -856,6 +856,12 @@ export class OpenMindGenerativeRuntime {
     };
     const requestId = envelope.requestId;
     const taskIntent = envelope.task.intent;
+    if (envelope.task.mode !== "sync") {
+      return { ok: false, status: "unsupported", code: "ASYNC_DISPATCH_ADAPTER_REQUIRED", requestId };
+    }
+    if (envelope.deadlineAt && Date.parse(envelope.deadlineAt) <= Date.now()) {
+      return { ok: false, status: "expired", code: "REQUEST_DEADLINE_EXPIRED", requestId };
+    }
     const parts = envelope.input.parts;
     if (!parts.every(part => part.type === "text")) {
       return { ok: false, status: "unsupported", code: "PLATFORM_MODALITY_ADAPTER_REQUIRED", requestId };
