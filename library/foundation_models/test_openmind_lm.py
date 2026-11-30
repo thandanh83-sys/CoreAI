@@ -243,3 +243,18 @@ class StarterCorpusTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OM0ServerLanguageContractTests(unittest.TestCase):
+    def test_optional_bcp47_language_tags(self):
+        from om0_server import validate_language_tag
+        self.assertEqual(validate_language_tag("vi", "input_language"), "vi")
+        self.assertEqual(validate_language_tag("zh-Hans", "output_language"), "zh-Hans")
+        self.assertIsNone(validate_language_tag(None, "input_language"))
+
+    def test_invalid_language_tags_are_rejected(self):
+        from om0_server import validate_language_tag
+        for value in ("", "not a language", "en/" + "x" * 40, 123):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    validate_language_tag(value, "output_language")

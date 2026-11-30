@@ -152,6 +152,6 @@ Input processing hiện cung cấp chuẩn hóa Unicode NFC, giữ nguyên dấu
 - Input contract: văn bản gốc, văn bản chuẩn hóa không phá dấu, token, language tag, script, confidence và nguồn nhận biết.
 - Vietnamese legacy path: vẫn giữ mở rộng teencode và từ viết tắt tiếng Việt.
 - Output contract: `answer`, `detail`, `source`, `meta`, `inputLanguage`, `outputLanguage` và thông tin nhận biết ngôn ngữ đầu ra.
-- Runtime: mặc định yêu cầu trả lời theo ngôn ngữ của tin nhắn mới nhất; có thể truyền `outputLanguage` bằng BCP-47 như `en`, `vi`, `fr`, `ja`. Đây là yêu cầu cho provider, không phải cam kết model yếu đã thành thạo ngôn ngữ đó.
+- Runtime và OM-0 local server: mặc định yêu cầu trả lời theo ngôn ngữ của tin nhắn mới nhất; có thể truyền `outputLanguage` ở runtime hoặc `output_language` qua API server bằng BCP-47 như `en`, `vi`, `fr`, `ja`. Có thể truyền `input_language` làm gợi ý rõ ràng. Đây là yêu cầu cho provider, không phải cam kết model đã thành thạo ngôn ngữ đó.
 
 Khoảng 7.000 ngôn ngữ sống là quy mô tham khảo thường gặp, không phải số lượng ngôn ngữ OM-0 đã học. Muốn tuyên bố hỗ trợ một ngôn ngữ cần corpus hợp pháp, tokenizer/encoding phù hợp, dữ liệu huấn luyện đủ đại diện và benchmark riêng cho ngôn ngữ đó.

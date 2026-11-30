@@ -247,7 +247,7 @@ test("reply detects input language and carries an explicit output-language contr
  const result=await runtime.reply({sessionId:"lang-1",message:"Hello, how are you?",outputLanguage:"fr"});
  assert.equal(received.inputLanguage.language,"en");
  assert.equal(received.outputLanguage,"fr");
- assert.match(received.systemPrompt,/Respond in French/);
+ assert.match(received.systemPrompt,/Respond using the language identified by BCP-47 tag fr/);
  assert.equal(result.language.input.language,"en");
  assert.equal(result.language.requestedOutput,"fr");
 });

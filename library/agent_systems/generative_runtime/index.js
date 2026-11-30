@@ -686,7 +686,7 @@ export class OpenMindGenerativeRuntime {
     };
     const outputInstruction = outputLanguage === "auto"
       ? "The requested output language is automatic: mirror the user's latest message language. If the input language is ambiguous, do not invent a language label; follow the user's wording."
-      : "Respond in " + outputLanguage + ". The user explicitly selected this BCP-47 output language tag.";
+      : "Respond using the language identified by BCP-47 tag " + outputLanguage + ". The user explicitly selected this output language.";
     const systemPrompt = [
       this.systemPrompt,
       "Input language metadata: " + JSON.stringify(input),

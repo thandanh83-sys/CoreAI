@@ -45,7 +45,7 @@ const SCRIPT_RULES = Object.freeze([
 ]);
 
 const LATIN_HINTS = Object.freeze([
-  ["vi", /\b(tiếng việt|xin chào|không|được|người|những|chúng tôi|bạn|của|một|và|là)\b/u],
+  ["vi", /\b(tiếng việt|xin chào|không|được|người|những|chúng tôi|bạn|của|một|và|là|ko|hok|hem|dc|dk|ntn|mn|bt|nguyen|truyen|kieu)\b/u],
   ["en", /\b(the|and|is|are|you|what|how|this|that|with|from|please|hello|because)\b/u],
   ["es", /\b(el|la|los|las|que|como|hola|gracias|para|pero|porque|una|con)\b/u],
   ["fr", /\b(le|la|les|des|une|bonjour|merci|avec|pour|est|sont|dans|que)\b/u],
