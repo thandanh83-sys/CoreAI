@@ -17,7 +17,11 @@ OpenMind hiện là component/research foundation. Tài liệu này mô tả ki�
 | Nghiên cứu/đo lường | `experiments/` | Benchmark và log nghiên cứu |
 | Nguồn upstream | `sources/` | Mã/tài liệu gốc; không tự động thực thi |
 
-## 3. Kiến trúc triển khai đích
+## 3. Bản đồ runtime và cộng tác hiện tại
+
+Sơ đồ chi tiết đã được tách thành [OpenMind Runtime Architecture & Collaboration Map](OPENMIND_RUNTIME_ARCHITECTURE.md). Tài liệu đó phân biệt luồng dispatch đi xuống, telemetry đi ngược lên, handoff cộng tác hai chiều và feedback loop có giới hạn; đồng thời mapping từng node về component thực tế và ghi rõ phần nào còn là kiến trúc đích.
+
+## 4. Kiến trúc triển khai đích
 
 ```text
 iOS / Android / Web / CLI / Automation
@@ -51,7 +55,7 @@ iOS / Android / Web / CLI / Automation
 
 Model provider và storage backend được inject qua interface; agent không tự truy cập secrets hoặc database tùy ý.
 
-## 4. Luồng request
+## 5. Luồng request
 
 1. Client xác thực với gateway và gửi envelope theo `schemas/platform-request-envelope.schema.json`.
 2. Gateway dùng authentication adapter để xác minh identity; `PlatformRequestValidator` kiểm tra envelope, kích thước payload và actor binding. Quota, idempotency store và asset authorization vẫn là trách nhiệm của service/adapters triển khai.
@@ -63,7 +67,7 @@ Model provider và storage backend được inject qua interface; agent không t
 8. Hành động có side-effect phải qua policy và human approval khi cần.
 9. Kết quả được lưu theo retention policy và gửi về client qua sync response, polling, WebSocket hoặc push.
 
-## 5. Sáu nhóm agent
+## 6. Sáu nhóm agent
 
 | Nhóm | Ranh giới trách nhiệm |
 |---|---|
@@ -76,7 +80,7 @@ Model provider và storage backend được inject qua interface; agent không t
 
 Danh sách 21 vai trò và trạng thái được theo dõi tại [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md) và [platform-agent-groups.json](../CATALOG/platform-agent-groups.json). Vai trò trong roadmap không đồng nghĩa agent runtime đã được đăng ký.
 
-## 6. Unified Store
+## 7. Unified Store
 
 Kho dữ liệu thống nhất là **một hợp đồng truy cập logic**, không bắt buộc một database:
 - Metadata/relational store cho user, tenant, resource, permissions và provenance.
@@ -87,13 +91,13 @@ Kho dữ liệu thống nhất là **một hợp đồng truy cập logic**, kh�
 
 Hiện OpenMind có local JSON registry/cache, lexical search, in-memory graph và local versioned JSON persistence. Chưa có shared distributed store hoặc vector DB được xác minh.
 
-## 7. Model/provider layer
+## 8. Model/provider layer
 
 OpenMind có `ModelProviderRouter`: bộ chọn adapter được host inject theo operation, model, capability, provider ưu tiên và provider bị loại trừ. Bộ chọn không tự tạo HTTP request, đọc credentials, khám phá model, retry hoặc failover.
 
 Chưa có provider adapter cụ thể được đăng ký và chưa có model inference runtime đang hoạt động. Phần triển khai tiếp theo vẫn cần transport adapter, secret isolation, timeout/cancellation, retry/backoff theo idempotency, usage/cost metadata, capability negotiation, model version pinning và fallback theo policy. Tên model trong file cấu hình mẫu không phải cấu hình thật.
 
-## 8. iOS, Android, Web, CLI
+## 9. iOS, Android, Web, CLI
 
 - Client giữ UI, authentication flow, upload helper và API/WebSocket client.
 - Tệp media upload riêng qua endpoint được cấp quyền; request gửi asset ID thay vì base64 lớn.
@@ -101,7 +105,7 @@ Chưa có provider adapter cụ thể được đăng ký và chưa có model in
 - Session sync do backend quản lý. BroadcastChannel chỉ phù hợp một số browser contexts, không phải đồng bộ thiết bị qua Internet.
 - Không hardcode provider API key trong ứng dụng; device metadata không phải authorization.
 
-## 9. Guardrails và vận hành
+## 10. Guardrails và vận hành
 
 - Tách read tools khỏi write/action tools; default-deny cho side effects.
 - Approval gắn actor, action, target, payload hash, expiry và idempotency.
@@ -111,7 +115,7 @@ Chưa có provider adapter cụ thể được đăng ký và chưa có model in
 - Audit log lưu metadata tối thiểu; không ghi credentials/raw sensitive payload mặc định.
 - Có retention/deletion policy và tenant isolation trước khi bật shared memory.
 
-## 10. Đánh giá bản INI và Python orchestrator mẫu
+## 11. Đánh giá bản INI và Python orchestrator mẫu
 
 - Rule trần dạng `TYPE,...` / `INDUSTRY,...` không phải key/value hợp lệ cho `configparser`.
 - Python demo chỉ sleep rồi trả `ok`; không gọi LLM, crawler, API, database hay agent thật. Biến `rules` không được áp dụng.
@@ -120,7 +124,7 @@ Chưa có provider adapter cụ thể được đăng ký và chưa có model in
 
 Do đó, OpenMind lưu cấu hình mẫu ở trạng thái inert; không dùng Python demo làm runtime.
 
-## 11. Lộ trình triển khai
+## 12. Lộ trình triển khai
 
 1. **Contracts first:** request/response schema, capability registry, error codes, provenance và policy.
 2. **Local MVP:** CLI/Web → gateway → router → fixed workflow → local retrieval → validator.
