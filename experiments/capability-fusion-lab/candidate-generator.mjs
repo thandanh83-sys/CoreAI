@@ -169,6 +169,8 @@ export function generateCollisionCandidates({
     if (!composition || !Array.isArray(composition.component_ids) || !Array.isArray(composition.registered_agent_ids)) {
       throw new TypeError("bot " + bot.id + " needs native_composition component_ids and registered_agent_ids");
     }
+    validateUnique(composition.component_ids.map(id => ({ id })), "id", "bot " + bot.id + " component reference");
+    validateUnique(composition.registered_agent_ids.map(id => ({ id })), "id", "bot " + bot.id + " agent reference");
     return { ...bot, native_composition: composition };
   });
 
