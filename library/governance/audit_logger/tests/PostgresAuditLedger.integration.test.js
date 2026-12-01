@@ -23,7 +23,8 @@ test("PostgreSQL ledger serializes concurrent writers across connections and det
       actionId: "request",
       capability: "runtime.request",
       decision: "allowed",
-      reasonCode: "integration-test"
+      reasonCode: "integration-test",
+      ...(index === 0 ? {planDigest: "a".repeat(64), approvalId: "approval-integration-1"} : {})
     })));
     assert.equal(writes.length, 24);
     assert.equal(new Set(writes.map(item => item.sequence)).size, 24);
@@ -31,6 +32,9 @@ test("PostgreSQL ledger serializes concurrent writers across connections and det
     const verified = await ledger.verify({scopeId});
     assert.equal(verified.valid, true);
     assert.equal(verified.count, 24);
+    const provenance = (await ledger.list({scopeId, limit: 24})).find(event => event.eventId === "integration-0");
+    assert.equal(provenance.planDigest, "a".repeat(64));
+    assert.equal(provenance.approvalId, "approval-integration-1");
 
     await pool.query(`UPDATE ${ledger.eventsTable} SET reason_code=$1 WHERE scope_id=$2 AND sequence=3`, ["tampered", scopeId]);
     const tampered = await ledger.verify({scopeId});
