@@ -55,7 +55,7 @@ export class NonGenerativeTrainingBatchSystem {
   plan() {
     const targets = this.registry.listTargets();
     const algorithmIds = new Set(
-      this.algorithmRunner.listSupportedTargets().map(id => "ai_system:" + String(id).replace(/^ai_system:/, ""))
+      this.algorithmRunner.listSupportedTargets().map(id => asShortAlgorithmId(String(id)))
     );
     const countsByType = {};
     const plannedTargets = targets.map(target => {
@@ -65,7 +65,10 @@ export class NonGenerativeTrainingBatchSystem {
         targetType: target.targetType,
         name: target.name || target.id,
         curriculumAvailable: target.curriculumAvailable === true,
-        executionKind: algorithmIds.has(target.id)
+        executionKind: (
+          algorithmIds.has(asShortAlgorithmId(target.id)) ||
+          (typeof target.key === "string" && algorithmIds.has(target.key))
+        )
           ? "local_fit_or_deterministic_regression"
           : "live_runtime_execution_and_held_out_checkpoint",
         status: target.curriculumAvailable === true ? "READY_FOR_EVIDENCE" : "CURRICULUM_GAP"
@@ -183,7 +186,7 @@ export class NonGenerativeTrainingBatchSystem {
             targetId: target.id,
             targetType: target.targetType,
             executed: false,
-            status: "BLOCKED_OR_FAILED_VALIDATION",
+            status: "EXECUTION_FAILED_VALIDATION",
             reason: summarizeError(error)
           });
         }

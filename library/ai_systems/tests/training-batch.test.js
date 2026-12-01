@@ -18,6 +18,10 @@ test("batch plan covers every registered non-generative target and excludes gene
   });
   assert.equal(plan.generativeAIExcluded, true);
   assert.ok(plan.targets.every(item => item.executionKind));
+  assert.equal(
+    plan.targets.find(item => item.targetId === "ai_system:knn-classifier").executionKind,
+    "local_fit_or_deterministic_regression"
+  );
   assert.ok(plan.targets.every(item => item.curriculumAvailable));
   assert.equal(plan.policy.automaticPromotion, false);
 });
@@ -131,7 +135,7 @@ test("batch isolates failures and keeps other targets runnable", async () => {
   assert.equal(result.executedCount, 1);
   assert.equal(result.blockedCount, 0);
   assert.equal(result.failedCount, 1);
-  assert.equal(result.results[0].status, "BLOCKED_OR_FAILED_VALIDATION");
+  assert.equal(result.results[0].status, "EXECUTION_FAILED_VALIDATION");
   assert.equal(result.results[1].status, "CHECKPOINT_NOT_PASSED");
 });
 
