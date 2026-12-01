@@ -7,7 +7,7 @@ export function presentContent({ content, format = "plain" } = {}) {
   const text = typeof content === "string" ? content : JSON.stringify(content, null, 2);
   if (!["plain","bullets","numbered"].includes(format)) throw new RangeError("format must be plain, bullets, or numbered");
   if (format === "plain") return { ok:true, capability:capabilityInfo.id, format, output:text };
-  const items = text.split(/\\r?\\n/).map(line => line.trim()).filter(Boolean);
-  const output = items.map((item,index) => format === "bullets" ? "- " + item : (index + 1) + ". " + item).join("\\n");
+  const items = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const output = items.map((item,index) => format === "bullets" ? "- " + item : (index + 1) + ". " + item).join("\n");
   return { ok:true, capability:capabilityInfo.id, format, output };
 }
