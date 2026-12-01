@@ -1,0 +1,7 @@
+# CI-only override: expose PostgreSQL on host loopback so the runtime-role
+# integration test can connect from the GitHub Actions runner. Production
+# compose.yaml intentionally keeps PostgreSQL private to the Compose network.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:5432:5432"
