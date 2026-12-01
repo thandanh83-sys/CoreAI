@@ -1,4 +1,4 @@
-import {randomUUID} from "node:crypto";
+import {createHash, randomUUID} from "node:crypto";
 import {Buffer} from "node:buffer";
 import {TaskPlaybookPlanner} from "../task_playbook_planner/index.js";
 import {WorkflowGraphEngine} from "../workflow_graph_engine/index.js";
@@ -31,7 +31,11 @@ function normalizeHandlers(capabilityHandlers) {
   return handlers;
 }
 
-async function appendAuditEvents(auditLogger, {principal, scopeId, steps, decision, reasonCode, selectedCapability, eventType = "host-agent-preflight"} = {}) {
+function auditIdentity(value) {
+  return createHash("sha256").update(String(value ?? "unknown")).digest("hex");
+}
+
+async function appendAuditEvents(auditLogger, {principal, scopeId, requestId = null, steps, decision, reasonCode, selectedCapability, eventType = "host-agent-preflight"} = {}) {
   if (!auditLogger) return true;
   const selected = selectedCapability
     ? steps.filter(step => step.capability === selectedCapability).slice(0, 1)
@@ -290,7 +294,7 @@ export class HostAgent {
       if (!route || route.allowed !== true) {
         try {
           await appendAuditEvents(this.auditLogger, {
-            principal, scopeId, steps, decision: "denied",
+            principal, scopeId, requestId, steps, decision: "denied",
             reasonCode: "scope-policy-denied",
             selectedCapability: route?.deniedCapability
           });
