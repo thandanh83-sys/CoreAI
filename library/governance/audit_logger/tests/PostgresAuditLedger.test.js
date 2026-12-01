@@ -23,7 +23,7 @@ function fakePool() {
     async connect() {
       return {
         async query(sql, values = []) {
-          if (sql === "BEGIN" || sql === "COMMIT" || sql === "ROLLBACK" || sql.startsWith("CREATE TABLE") || sql.startsWith("CREATE INDEX")) return {rowCount: 0, rows: []};
+          if (sql === "BEGIN" || sql === "COMMIT" || sql === "ROLLBACK" || sql.startsWith("CREATE TABLE") || sql.startsWith("ALTER TABLE") || sql.startsWith("CREATE INDEX")) return {rowCount: 0, rows: []};
           if (sql.includes("INSERT INTO") && sql.includes("_audit_heads")) {
             const [scopeId, headHash] = values;
             if (!heads.has(scopeId)) heads.set(scopeId, {headHash, eventCount: 0});
