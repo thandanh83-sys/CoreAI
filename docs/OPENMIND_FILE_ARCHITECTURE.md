@@ -30,7 +30,7 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | `Unknown` | 33 |
 | `Asset` | 31 |
 | `Core` | 30 |
-| `MetadataCatalog` | 33 |
+| `MetadataCatalog` | 34 |
 | `Tooling` | 29 |
 | `Configuration` | 21 |
 | `KnowledgeData` | 21 |
