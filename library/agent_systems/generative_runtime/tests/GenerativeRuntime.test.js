@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import { OpenMindGenerativeRuntime, createOpenMindGenerativeRuntime } from "../index.js";
 
 function makeCatalogs() {
@@ -652,14 +653,20 @@ test("unified request pipeline returns a plan proposal without invoking HostAgen
   const result = await runtime.handle(envelope, {principal: {type: "user", id: "user-1"}});
   assert.equal(result.ok, true, JSON.stringify(result));
   assert.deepEqual(result.output.plan.nodes, proposedPlan.nodes);
+  assert.equal(result.output.planRequestId, "unified-plan-1");
+  assert.equal(result.output.planDigest.length, 64);
+  assert.equal(result.output.goalDigest.length, 64);
   assert.equal(result.execution.status, "not_required");
   assert.equal(executed, false);
 });
 
 test("unified execute requires verified approval, audit and exact-plan HostAgent mediation", async () => {
   const proposedPlan = {nodes: [{id: "read-source", capability: "read-source", dependsOn: []}]};
+  const planDigest = createHash("sha256").update(JSON.stringify(proposedPlan)).digest("hex");
+  const planRequestId = "prior-plan-req-1";
+  const goalDigest = "b".repeat(64);
   const masterCouncil = {
-    async plan() {return {ok: true, status: "planned_not_started", plan: proposedPlan};},
+    async plan() {throw new Error("execute must consume the previously approved plan, not create a new one");},
     async run() {throw new Error("unified execute must not re-plan through MasterCouncil.run");}
   };
   let approvedPlan = null;
@@ -681,8 +688,9 @@ test("unified execute requires verified approval, audit and exact-plan HostAgent
     schemaVersion: "1.0", requestId: "unified-execute-1", source: "web",
     createdAt: new Date().toISOString(),
     actor: {type: "user", id: "user-1"},
-    task: {mode: "sync", description: "Đọc nguồn", intent: "generative.execute"},
-    input: {parts: [{type: "text", text: "Đọc nguồn đã chọn"}]}
+    task: {mode: "sync", description: "Thực thi kế hoạch đã phê duyệt", intent: "generative.execute"},
+    context: {approvedPlan: {plan: proposedPlan, planDigest, planRequestId, goalDigest}},
+    input: {parts: [{type: "text", text: "Thực thi kế hoạch đã phê duyệt"}]}
   };
   assert.equal(typeof runtime.verifyPlanApproval, "function");
   assert.equal(typeof runtime.hostAgent.verifyApprovedPlan, "function");
@@ -694,8 +702,13 @@ test("unified execute requires verified approval, audit and exact-plan HostAgent
   assert.equal(approvalInput?.planDigest?.length, 64);
   assert.equal(result.ok, true, JSON.stringify(result));
   assert.equal(approvalInput.approval.opaque, "host-issued");
-  assert.equal(approvalInput.planDigest, approvedPlan.approved.planDigest);
+  assert.equal(approvalInput.planDigest, planDigest);
+  assert.equal(approvalInput.planRequestId, planRequestId);
+  assert.equal(approvalInput.goalDigest, goalDigest);
+  assert.equal(approvedPlan.approved.planDigest, planDigest);
+  assert.equal(approvedPlan.approved.planRequestId, planRequestId);
   assert.equal(approvedPlan.approved.governanceDecision.approvalId, "approval-ref-1");
+  assert.equal(approvedPlan.approved.governanceDecision.planRequestId, planRequestId);
   assert.equal(approvedPlan.options.principal.id, "user-1");
   assert.equal(auditEvents.some(event => event.decision === "allowed"), true);
   assert.equal(result.output.runId, "host-run-1");
@@ -718,9 +731,37 @@ test("unified execute denies invalid approval before HostAgent", async () => {
     createdAt: new Date().toISOString(),
     actor: {type: "user", id: "user-1"},
     task: {mode: "sync", description: "Thực thi", intent: "generative.execute"},
+    context: {approvedPlan: {
+      plan: {nodes: [{id: "read-source", capability: "read-source"}]},
+      planDigest: createHash("sha256").update(JSON.stringify({nodes: [{id: "read-source", capability: "read-source"}]})).digest("hex"),
+      planRequestId: "prior-plan-denied",
+      goalDigest: "c".repeat(64)
+    }},
     input: {parts: [{type: "text", text: "Thực hiện thao tác"}]}
   };
   const result = await runtime.handle(envelope, {principal: {type: "user", id: "user-1"}, planApproval: {bad: true}});
   assert.equal(result.code, "PLAN_APPROVAL_NOT_VERIFIED");
+  assert.equal(executed, false);
+});
+
+
+test("unified execute rejects a missing approved plan reference before approval verification", async () => {
+  let verified = false;
+  let executed = false;
+  const runtime = makeRuntime({
+    hostAgent: {async run() {return {ok: false};}, verifyApprovedPlan() {return true;}, async runApprovedPlan() {executed = true; return {ok: true};}},
+    verifyPlanApproval: async () => {verified = true; return {verified: true, approvalId: "approval-1"};},
+    auditLogger: {async record() {}}
+  });
+  const envelope = {
+    schemaVersion: "1.0", requestId: "execute-without-plan", source: "web",
+    createdAt: new Date().toISOString(),
+    actor: {type: "user", id: "user-1"},
+    task: {mode: "sync", description: "Execute", intent: "generative.execute"},
+    input: {parts: [{type: "text", text: "Execute"}]}
+  };
+  const result = await runtime.handle(envelope, {principal: {type: "user", id: "user-1"}});
+  assert.equal(result.code, "APPROVED_PLAN_REQUIRED");
+  assert.equal(verified, false);
   assert.equal(executed, false);
 });
