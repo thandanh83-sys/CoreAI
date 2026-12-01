@@ -1,6 +1,7 @@
 import { NonGenerativeAIRegistry } from "../ai_systems/index.js";
 import { ExpertRegistry } from "../expert_systems/index.js";
 import { createCapabilityRegistry } from "../capabilities/index.js";
+import { registerVietnameseLiteratureExperts } from "../expert_systems/vietnamese_literature.js";
 
 const asArray = value => Array.isArray(value) ? value : [];
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -239,7 +240,6 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
   const experts = expertRegistry || new ExpertRegistry();
   if (runtime.knowledge && experts.list().length === 0) {
     try {
-      const { registerVietnameseLiteratureExperts } = await import("../expert_systems/vietnamese_literature.js");
       registerVietnameseLiteratureExperts({registry:experts,knowledge:runtime.knowledge,conversation:runtime.conversation || null});
     } catch (error) {
       warnings.push("Vietnamese literature experts were not registered: " + (error?.message || String(error)));
