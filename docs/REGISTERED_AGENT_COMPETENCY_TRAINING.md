@@ -39,6 +39,14 @@ A report contains `checkpointId`, `evaluator`, and one assessment for every shar
 
 A passing rubric checkpoint is marked `CHECKPOINT_PASSED_PENDING_HUMAN_REVIEW`; submitted evidence is caller-asserted unless independently checked by a trusted test runner. This is not proof of model-weight training or production readiness. These changes do not claim neural-network fine-tuning, production deployment, or live external security testing.
 
+## Integration with the non-generative training registry
+
+This five-profile Agent curriculum is one sub-program of the unified non-generative training registry in `library/ai_systems/index.js`. The broader registry additionally covers the deterministic `native-bot-capabilities` Agent, the nine task bots, seven classical ML modules, two specialized deterministic AI modules and the conditionally available Vietnamese-literature Expert network.
+
+The shared Core service ID is `openmind.nonGenerativeAICompetencyTraining`. Runtime APIs are `listTargets()`, `getCoverageReport()`, `getTrainingPlan(targetId)`, `getStatus(targetId)`, `buildTrainingGuide(targetId)` and `evaluateCheckpoint(targetId, report)`. `AgentRegistry` exposes matching `getUniversalCompetency...` convenience methods.
+
+The Agent checkpoint now includes the evidence-calibration quality gate as a required competency. It remains pending human review after automated evidence checks. This integration does not add the primary Generative AI, its runtime, model/provider adapters or any foundation-model weights to the training scope.
+
 ## Validation
 
 Run:
