@@ -16,13 +16,18 @@ test("curriculum covers all nine registered bots", () => {
   }
 });
 
-test("all bots receive synthesis, collaboration, information and psychological-safety competencies", () => {
+test("all bots receive all ten shared competencies, including the nine requested skill areas", () => {
   for (const id of framework.listAgentIds()) {
     const prompt = framework.buildSystemInstructions(id);
     assert.match(prompt, /Tổng hợp và tư duy hệ thống/);
     assert.match(prompt, /Phối hợp đa agent/);
     assert.match(prompt, /Quản lý thông tin và tri thức/);
     assert.match(prompt, /Giao tiếp và hiểu biết tâm lý an toàn/);
+    assert.match(prompt, /Năng lực chuyên môn đa lĩnh vực/);
+    assert.match(prompt, /Năng lực trả lời câu hỏi/);
+    assert.match(prompt, /Năng lực đọc hiểu/);
+    assert.match(prompt, /Năng lực trình bày/);
+    assert.match(prompt, /Năng lực ngôn ngữ và đa ngôn ngữ/);
     assert.match(prompt, /No diagnosis/);
   }
 });
