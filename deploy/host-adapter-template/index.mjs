@@ -32,6 +32,7 @@ export async function createHostAdapter({env = process.env} = {}) {
     });
   }
   const mediaRouter = executionHost.mediaRouter || runtimeOptions.mediaRouter || null;
+  if (mediaRouter) runtimeOptions.mediaRouter = mediaRouter;
   if (env.OPENMIND_MEDIA_ENABLED === "true") {
     if (!mediaRouter || typeof mediaRouter.register !== "function") {
       throw new Error("media adapters enabled but execution extension did not provide a configured MediaCapabilityRouter");
