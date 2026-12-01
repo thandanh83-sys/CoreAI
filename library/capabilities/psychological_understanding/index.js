@@ -3,10 +3,10 @@ export const capabilityInfo = Object.freeze({
 });
 
 const CUES = [
-  { id:"worry_language", patterns:[/\\b(tôi|mình|em|con) (đang )?(lo|lo lắng|bất an)\\b/iu, /\\b(worried|anxious|nervous)\\b/iu] },
-  { id:"sadness_language", patterns:[/\\b(tôi|mình|em|con) (đang )?(buồn|thất vọng|chán nản)\\b/iu, /\\b(sad|disappointed|down)\\b/iu] },
-  { id:"overwhelm_language", patterns:[/\\b(quá tải|áp lực|không biết bắt đầu từ đâu)\\b/iu, /\\b(overwhelmed|too much to handle)\\b/iu] },
-  { id:"positive_engagement", patterns:[/\\b(hào hứng|mong đợi|vui vì|tự tin)\\b/iu, /\\b(excited|looking forward|confident)\\b/iu] }
+  { id:"worry_language", patterns:[/\b(tôi|mình|em|con) (đang )?(lo|lo lắng|bất an)\b/iu, /\b(worried|anxious|nervous)\b/iu] },
+  { id:"sadness_language", patterns:[/\b(tôi|mình|em|con) (đang )?(buồn|thất vọng|chán nản)\b/iu, /\b(sad|disappointed|down)\b/iu] },
+  { id:"overwhelm_language", patterns:[/\b(quá tải|áp lực|không biết bắt đầu từ đâu)\b/iu, /\b(overwhelmed|too much to handle)\b/iu] },
+  { id:"positive_engagement", patterns:[/\b(hào hứng|mong đợi|vui vì|tự tin)\b/iu, /\b(excited|looking forward|confident)\b/iu] }
 ];
 
 export function analyzeCommunicationSignals({ text = "" } = {}) {
