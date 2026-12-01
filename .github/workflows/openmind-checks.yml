@@ -163,5 +163,26 @@ jobs:
           OPENMIND_BASE_URL: https://models.example/v1
           OPENMIND_MODEL: test-model
         run: docker compose -f deploy/compose.yaml config --quiet
+      - name: Verify database bootstrap and least-privilege runtime role
+        env:
+          POSTGRES_PASSWORD: migration-admin-test-password
+          OPENMIND_DB_RUNTIME_PASSWORD: runtime-db-test-password
+          OPENMIND_HOST_ADAPTER_DIR: /tmp/openmind-host-adapter
+          OPENMIND_EXTENSION_DIR: /tmp/openmind-extensions
+          OPENMIND_BASE_URL: https://models.example/v1
+          OPENMIND_MODEL: test-model
+        run: |
+          docker compose -f deploy/compose.yaml up -d postgres
+          for attempt in $(seq 1 30); do
+            if docker compose -f deploy/compose.yaml exec -T postgres pg_isready -U openmind_admin -d openmind; then break; fi
+            sleep 2
+          done
+          docker compose -f deploy/compose.yaml exec -T postgres psql -U openmind_runtime -d openmind -v ON_ERROR_STOP=1 -c "SELECT COUNT(*) FROM openmind_audit_events"
+          docker compose -f deploy/compose.yaml exec -T postgres psql -U openmind_runtime -d openmind -v ON_ERROR_STOP=1 -c "INSERT INTO openmind_audit_heads(scope_id,head_hash,event_count) VALUES('ci-scope','GENESIS',0); UPDATE openmind_audit_heads SET head_hash=repeat('a',64),event_count=1 WHERE scope_id='ci-scope'"
+          if docker compose -f deploy/compose.yaml exec -T postgres psql -U openmind_runtime -d openmind -v ON_ERROR_STOP=1 -c "UPDATE openmind_audit_events SET reason_code='tampered'"; then
+            echo "Runtime database role unexpectedly modified audit history"
+            exit 1
+          fi
+          docker compose -f deploy/compose.yaml down -v
       - name: Build the production API container
         run: docker build -f deploy/Dockerfile -t openmind-generative-api:ci .
