@@ -341,15 +341,17 @@ test("executes only the exact plan accepted by the trusted governance verifier",
   const agent = makeAgent({
     verifyApprovedPlan: async ({plan, planDigest, governanceDecision}) =>
       plan.nodes[0].id === "approved-step" &&
-      planDigest === "sha256:approved" &&
+      planDigest === "a".repeat(64) &&
       governanceDecision.decision === "allow" &&
-      governanceDecision.approvalId === "approval-123"
+      governanceDecision.approvalId === "approval-123" &&
+      governanceDecision.planRequestId === "plan-request-123"
   });
   const result = await agent.runApprovedPlan({
     intent: "research-topic",
     requestId: "request-123456",
-    planDigest: "sha256:approved",
-    governanceDecision: {decision: "allow", approvalId: "approval-123"},
+    planDigest: "a".repeat(64),
+    planRequestId: "plan-request-123",
+    governanceDecision: {decision: "allow", approvalId: "approval-123", planRequestId: "plan-request-123"},
     plan: {nodes: [{
       id: "approved-step",
       capability: "retrieve-notes",
@@ -372,8 +374,9 @@ test("denies approved-plan execution when the trusted digest verifier is unavail
   });
   const result = await agent.runApprovedPlan({
     intent: "research-topic",
-    planDigest: "sha256:approved",
-    governanceDecision: {decision: "allow", approvalId: "approval-123"},
+    planDigest: "a".repeat(64),
+    planRequestId: "plan-request-123",
+    governanceDecision: {decision: "allow", approvalId: "approval-123", planRequestId: "plan-request-123"},
     plan: {nodes: [{id: "approved-step", capability: "retrieve-notes", dependsOn: []}]}
   }, {principal});
   assert.equal(result.code, "APPROVED_PLAN_VERIFIER_UNAVAILABLE");
@@ -390,8 +393,9 @@ test("rejects approved-plan envelopes without a trusted approval reference", asy
   const result = await agent.runApprovedPlan({
     intent: "research-topic",
     requestId: "request-123456",
-    planDigest: "sha256:approved",
-    governanceDecision: {decision: "allow"},
+    planDigest: "a".repeat(64),
+    planRequestId: "plan-request-123",
+    governanceDecision: {decision: "allow", planRequestId: "plan-request-123"},
     plan: {nodes: [{id: "approved-step", capability: "retrieve-notes", dependsOn: []}]}
   }, {principal});
   assert.equal(result.code, "INVALID_APPROVED_PLAN");
