@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive tree API; base main revision bd7b40c96a30a4e044016a3a171b6f0359dbb119 plus the two identity runtime files.",
+  "generated_from": "GitHub recursive tree API; main snapshot 0901362468a343d1f4dbe8db67d1cf29f0cf7213.",
   "branch": "main",
-  "snapshot_commit": "bd7b40c96a30a4e044016a3a171b6f0359dbb119",
+  "snapshot_commit": "0901362468a343d1f4dbe8db67d1cf29f0cf7213",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1484,
-    "tracked_blobs": 1034,
+    "tree_entries": 1485,
+    "tracked_blobs": 1035,
     "submodule_gitlinks": 64,
-    "tracked_entries": 1098
+    "tracked_entries": 1099
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -19,7 +19,7 @@
     "agents": 4,
     "ai": 2,
     "assets": 32,
-    "CATALOG": 35,
+    "CATALOG": 36,
     "configs": 11,
     "css": 1,
     "deploy": 26,
@@ -238,6 +238,11 @@
     {
       "path": "CATALOG/html-meta-reference.json",
       "size": 4562,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/identity-network.json",
+      "size": 9252,
       "mode": "100644"
     },
     {
@@ -5527,5 +5532,5 @@
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
   "verification_note": "Inventory generated from complete, non-truncated parent tree 8aac4314b7b092a454c8b0082974bb24622e6671; 1031 tracked blobs and 64 submodule gitlinks.",
-  "count": 1034
+  "count": 1035
 }
