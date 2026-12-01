@@ -143,6 +143,56 @@
     "review_required": false
   },
   {
+    "file_id": "om-file:CATALOG/identity-network.json",
+    "path": "CATALOG/identity-network.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "catalog",
+    "role": "universal-identity-and-multi-master-network-catalog",
+    "lifecycle_state": "REFERENCE_OR_GENERATED_METADATA",
+    "input_contract": [
+      "Canonical file architecture map, Master profiles, registered Agent entrypoints, and Bot blueprint registry."
+    ],
+    "output_contract": [
+      "Logical identities, role/domain assignments, source file IDs, communication contracts, authority boundaries, and current coverage limitations."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "om-file:CATALOG/file-architecture-map.json",
+          "relation": "REFERENCES_CANONICAL_FILE_IDENTITIES"
+        },
+        {
+          "target_type": "file",
+          "target_id": "om-file:CATALOG/index.json",
+          "relation": "MIRRORS_MASTER_PROFILES"
+        },
+        {
+          "target_type": "file",
+          "target_id": "om-file:agents/registry.json",
+          "relation": "MIRRORS_AGENT_REGISTRY"
+        },
+        {
+          "target_type": "file",
+          "target_id": "om-file:agents/bots/registry.json",
+          "relation": "MIRRORS_BOT_BLUEPRINT_REGISTRY"
+        },
+        {
+          "target_type": "file",
+          "target_id": "om-file:library/core_systems/identity_message_bus.js",
+          "relation": "DESCRIBES_RUNTIME_MESSAGE_NETWORK"
+        }
+      ],
+      "rule": "Catalog metadata only. Identity does not activate code or grant execution permission; runtime participants must be explicitly registered and authorized."
+    },
+    "evidence_level": "REGISTRY_CONTENT",
+    "io_evidence": "CATALOG_AND_REGISTRY_REVIEW",
+    "content_review": "CATALOG_CONTENT_REVIEWED",
+    "review_required": false
+  },
+  {
     "file_id": "om-file:REPOSITORY_STRUCTURE.md",
     "path": "REPOSITORY_STRUCTURE.md",
     "entity_class": "Documentation",
