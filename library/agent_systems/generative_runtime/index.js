@@ -903,7 +903,10 @@ export class OpenMindGenerativeRuntime {
   }
 
   async handle(envelope, options = {}) {
-    return this.handlePlatformRequest(envelope, options);
+    const principal = options?.principal;
+    const signal = options?.signal ?? null;
+    const planApproval = options?.planApproval ?? null;
+    return this.handlePlatformRequest(envelope, {principal, signal, planApproval});
   }
 
   async generate(options = {}) {
@@ -1161,7 +1164,10 @@ export class OpenMindGenerativeRuntime {
     try { this.eventBus.publish(name, metadata); } catch { /* Telemetry must not alter request execution. */ }
   }
 
-  async handlePlatformRequest(envelope, {principal, signal = null, planApproval = null} = {}) {
+  async handlePlatformRequest(envelope, options = {}) {
+    const principal = options?.principal;
+    const signal = options?.signal ?? null;
+    const planApproval = options?.planApproval ?? null;
     const requestId = isRecord(envelope) && typeof envelope.requestId === "string" ? envelope.requestId : null;
     const metadata = {
       requestId,
