@@ -569,7 +569,8 @@ test("factory composes the real catalog with injected generation and governance 
 test("exposes one generative AI entrypoint with the five unified responsibility layers", () => {
   const runtime = makeRuntime();
   const status = runtime.getStatus();
-  assert.equal(status.runtime, "openmind-generative-ai");
+  assert.equal(status.runtime, "openmind-generative-runtime");
+  assert.equal(status.system, "openmind-generative-ai");
   assert.equal(status.entrypoint, "OpenMindGenerativeRuntime");
   assert.deepEqual(status.architecture.layers.map(layer => layer.id), [
     "request-security",
