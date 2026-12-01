@@ -4,7 +4,7 @@ This is a hardened container baseline, not a turnkey public production service. 
 
 ## Included
 
-- Node 20 API container running as the unprivileged `node` user.
+- Node 22 API container running as the unprivileged `node` user.
 - Read-only application filesystem, dropped Linux capabilities, no-new-privileges and bounded temporary storage.
 - API bound to loopback on the host; place a TLS-terminating reverse proxy/WAF in front before remote exposure.
 - PostgreSQL service for the shared audit chain.
@@ -33,6 +33,24 @@ npm install --omit=dev
 
 Create the auth and execution extension modules in a separate protected directory. Do not commit credentials, approval keys, database passwords or production handlers.
 
+## Identity and execution adapters
+
+The repository now includes a deployable OIDC adapter template at `deploy/oidc-auth-adapter-template/`. Copy it into the private extension mount and install its pinned dependency:
+
+```bash
+mkdir -p /secure/openmind-extensions/auth /secure/openmind-extensions/execution
+cp deploy/oidc-auth-adapter-template/index.mjs /secure/openmind-extensions/auth/index.mjs
+cp deploy/oidc-auth-adapter-template/package.json /secure/openmind-extensions/auth/package.json
+cd /secure/openmind-extensions/auth && npm install --omit=dev
+cp deploy/host-adapter-template/execution-extension-contract.mjs /secure/openmind-extensions/execution/index.mjs
+```
+
+Configure the real OIDC issuer, audience, HTTPS JWKS URL and tenant claim. The adapter validates signed JWTs against the remote JWKS and rejects missing tenant claims when tenant enforcement is enabled. It never trusts forwarded identity headers. The adapter cannot create an identity-provider tenant or client registration; those must be provisioned in the selected IdP.
+
+The execution contract requires a separately reviewed capability module at `OPENMIND_CAPABILITY_MODULE`. That module must export `createCapabilities({env})` and return concrete `capabilityHandlers`, `capabilityPolicies`, `authorizeCapability` and `verifyApproval`. No generic filesystem, shell, network or database write capability is enabled by default. The execution contract rechecks the approval ID and exact plan digests with the HTTPS approval service before HostAgent execution. The approval service must enforce one-time use and expiry; the adapter alone cannot guarantee replay prevention.
+
+Until the real IdP, approval service and capability module are configured and tested, production readiness remains false or execution remains denied. Do not create dummy credentials to make readiness green.
+
 ## Configuration
 
 Start from the secret-free template:
@@ -51,6 +69,9 @@ cp deploy/.env.production.example deploy/.env.production
 - `OPENMIND_BASE_URL`: HTTPS OpenAI-compatible model endpoint reachable from the container.
 - `OPENMIND_MODEL`: exact model ID exposed by that endpoint.
 - `OPENMIND_API_KEY`: provider credential, when required.
+- `OPENMIND_OIDC_ISSUER`, `OPENMIND_OIDC_AUDIENCE`, `OPENMIND_OIDC_JWKS_URL`: exact values from the real IdP.
+- `OPENMIND_APPROVAL_VERIFY_URL`, `OPENMIND_APPROVAL_VERIFY_TOKEN`: trusted HTTPS approval verification service.
+- `OPENMIND_CAPABILITY_MODULE`: absolute path to the separately reviewed capability implementation.
 - `OPENMIND_REQUIRE_TENANT=true`: require the authenticator to supply a tenant ID for every request (default in Compose).
 - `OPENMIND_MEDIA_ENABLED=true`: optional opt-in to the built-in image description, audio transcription/synthesis and text-only document adapters. Requires a host-provided `MediaCapabilityRouter` with tenant-aware asset resolution and generated-asset storage. PDF parsing and video frame extraction remain separate reviewed adapters.
 
@@ -87,3 +108,31 @@ The deployment readiness endpoint is fail-closed. The host adapter checks the sh
 The CI deployment job now runs the real ledger integration test as the restricted `openmind_runtime` database role. It verifies the ledger readiness probe, append/verify behavior and denial of UPDATE/DELETE on audit events. This is an automated integration test against an ephemeral PostgreSQL service; it is not a production penetration test or a deployment to the operator's infrastructure.
 
 The PlatformProfiler records trusted host OS/runtime and resource telemetry, and enforces request part/byte budgets before orchestration. Its concurrency value is advisory; deployment-level concurrency, rate limiting and resource limits remain separate controls.
+
+## TLS, WAF and host firewall
+
+Install Caddy on the host and adapt `deploy/Caddyfile.example` with the real DNS hostname. Caddy terminates HTTPS and proxies only to the loopback API port. Open inbound TCP 80/443 and the explicitly required management port only; never publish PostgreSQL or the API port to the public interface. The Caddy template provides TLS and HTTP security headers; it is **not a WAF**. Enable a managed edge WAF or a separately maintained ModSecurity/CRS gateway before public exposure, and verify that the edge forwards no client-supplied identity headers. Keep the API and database on private networks.
+
+## Encrypted backup and restore
+
+The scripts in `deploy/scripts/` require GPG, Docker Compose, rsync and a configured off-host destination. Backups are encrypted to the configured recipient before off-host replication:
+
+```bash
+export OPENMIND_BACKUP_DIR=/var/backups/openmind
+export OPENMIND_BACKUP_GPG_RECIPIENT=YOUR_OFFLINE_BACKUP_KEY_FINGERPRINT
+export OPENMIND_BACKUP_REMOTE=backup-user@backup-host:/srv/openmind
+bash deploy/scripts/backup-postgres.sh
+```
+
+Restore is destructive, requires an encrypted dump, checks a checksum when available, asks for the exact confirmation phrase and leaves the API stopped if restore fails:
+
+```bash
+export OPENMIND_RESTORE_FILE=/var/backups/openmind/openmind-postgres-YYYYMMDDTHHMMSSZ.dump.gpg
+bash deploy/scripts/restore-postgres.sh
+```
+
+Backups cover the PostgreSQL database only. Any external object/media store, provider configuration and private extension directory require separate encrypted backup and restore procedures. Run restore drills in an isolated environment before production acceptance.
+
+## Production acceptance and penetration testing
+
+Use `docs/PRODUCTION_SECURITY_ACCEPTANCE.md` as the evidence checklist. Repository tests are not an independent penetration test. Obtain written authorization and a bounded scope before any external test; do not test provider or third-party infrastructure without separate permission.
