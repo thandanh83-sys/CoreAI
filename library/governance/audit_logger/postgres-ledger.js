@@ -1,0 +1,138 @@
+import {createHash, randomUUID} from "node:crypto";
+
+const GENESIS = "GENESIS";
+const DECISIONS = new Set(["allowed", "denied", "approval_required", "failed"]);
+const ID = /^[a-z0-9][a-z0-9._:-]{0,127}$/;
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const validId = value => typeof value === "string" && ID.test(value);
+
+function hashEntry(event) {
+  return createHash("sha256").update(JSON.stringify([
+    event.eventId, event.scopeId, event.sequence, event.actorId, event.eventType,
+    event.actionId, event.capability, event.decision, event.reasonCode,
+    event.recordedAt, event.previousHash
+  ])).digest("hex");
+}
+
+function normalizeEvent(input, clock) {
+  if (!isRecord(input)) throw new TypeError("event must be an object");
+  const allowed = new Set(["eventId", "scopeId", "actorId", "eventType", "actionId", "capability", "decision", "reasonCode", "recordedAt"]);
+  for (const key of Object.keys(input)) if (!allowed.has(key)) throw new TypeError("unsupported audit field: " + key);
+  const event = {
+    eventId: input.eventId ?? randomUUID().toLowerCase(),
+    scopeId: input.scopeId, actorId: input.actorId, eventType: input.eventType,
+    actionId: input.actionId, capability: input.capability, decision: input.decision,
+    reasonCode: input.reasonCode, recordedAt: input.recordedAt ?? clock().toISOString()
+  };
+  for (const [key, value] of Object.entries(event)) {
+    if (key === "decision") {
+      if (!DECISIONS.has(value)) throw new TypeError("decision is unsupported");
+    } else if (key === "recordedAt") {
+      if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError("recordedAt must be a valid date");
+    } else if (!validId(value)) throw new TypeError(key + " must be a normalized identifier");
+  }
+  return event;
+}
+
+/**
+ * Shared PostgreSQL audit ledger. A row lock on the per-scope head serializes
+ * appends across processes/instances. The caller supplies a PostgreSQL-compatible
+ * pool (for example pg.Pool); this module intentionally adds no hidden driver.
+ */
+export class PostgresAuditLedger {
+  constructor({pool, clock = () => new Date(), tablePrefix = "openmind"} = {}) {
+    if (!pool || typeof pool.connect !== "function") throw new TypeError("pool must implement connect()");
+    if (typeof clock !== "function") throw new TypeError("clock must be a function");
+    if (typeof tablePrefix !== "string" || !/^[a-z][a-z0-9_]{0,30}$/.test(tablePrefix)) throw new TypeError("tablePrefix is invalid");
+    this.pool = pool;
+    this.clock = clock;
+    this.headsTable = tablePrefix + "_audit_heads";
+    this.eventsTable = tablePrefix + "_audit_events";
+  }
+
+  async initialize() {
+    const client = await this.pool.connect();
+    try {
+      await client.query(`CREATE TABLE IF NOT EXISTS ${this.headsTable} (scope_id VARCHAR(128) PRIMARY KEY, head_hash CHAR(64) NOT NULL, event_count BIGINT NOT NULL DEFAULT 0)`);
+      await client.query(`CREATE TABLE IF NOT EXISTS ${this.eventsTable} (scope_id VARCHAR(128) NOT NULL, sequence BIGINT NOT NULL, event_id VARCHAR(128) NOT NULL UNIQUE, actor_id VARCHAR(128) NOT NULL, event_type VARCHAR(128) NOT NULL, action_id VARCHAR(128) NOT NULL, capability VARCHAR(128) NOT NULL, decision VARCHAR(32) NOT NULL, reason_code VARCHAR(128) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL, previous_hash VARCHAR(64) NOT NULL, hash CHAR(64) NOT NULL, PRIMARY KEY(scope_id, sequence))`);
+      await client.query(`CREATE INDEX IF NOT EXISTS ${this.eventsTable}_scope_recorded_idx ON ${this.eventsTable}(scope_id, recorded_at DESC)`);
+      return {ok: true, tables: [this.headsTable, this.eventsTable]};
+    } finally { client.release(); }
+  }
+
+  async record(input = {}) {
+    const base = normalizeEvent(input, this.clock);
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+      await client.query(`INSERT INTO ${this.headsTable}(scope_id, head_hash, event_count) VALUES($1, $2, 0) ON CONFLICT(scope_id) DO NOTHING`, [base.scopeId, GENESIS]);
+      const headResult = await client.query(`SELECT head_hash, event_count FROM ${this.headsTable} WHERE scope_id = $1 FOR UPDATE`, [base.scopeId]);
+      const head = headResult.rows?.[0];
+      if (!head) throw new Error("audit chain head could not be locked");
+      const sequence = Number(head.event_count) + 1;
+      if (!Number.isSafeInteger(sequence) || sequence < 1) throw new Error("audit sequence is invalid");
+      const event = {...base, sequence, previousHash: head.head_hash};
+      event.hash = hashEntry(event);
+      await client.query(
+        `INSERT INTO ${this.eventsTable}(scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+        [event.scopeId, event.sequence, event.eventId, event.actorId, event.eventType, event.actionId, event.capability, event.decision, event.reasonCode, event.recordedAt, event.previousHash, event.hash]
+      );
+      const update = await client.query(
+        `UPDATE ${this.headsTable} SET head_hash=$2, event_count=$3 WHERE scope_id=$1 AND head_hash=$4 RETURNING event_count`,
+        [event.scopeId, event.hash, event.sequence, event.previousHash]
+      );
+      if (update.rowCount !== 1) throw new Error("audit chain head changed during append");
+      await client.query("COMMIT");
+      return {recorded: true, eventId: event.eventId, sequence, hash: event.hash, count: sequence};
+    } catch (error) {
+      try { await client.query("ROLLBACK"); } catch {}
+      throw error;
+    } finally { client.release(); }
+  }
+
+  async list({scopeId, limit = 100} = {}) {
+    if (!validId(scopeId)) throw new TypeError("scopeId is required");
+    if (!Number.isInteger(limit) || limit < 1 || limit > 10000) throw new RangeError("limit must be between 1 and 10000");
+    const result = await this.pool.query(
+      `SELECT scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash FROM ${this.eventsTable} WHERE scope_id=$1 ORDER BY sequence DESC LIMIT $2`,
+      [scopeId, limit]
+    );
+    return (result.rows || []).map(row => ({
+      scopeId: row.scope_id, sequence: Number(row.sequence), eventId: row.event_id,
+      actorId: row.actor_id, eventType: row.event_type, actionId: row.action_id,
+      capability: row.capability, decision: row.decision, reasonCode: row.reason_code,
+      recordedAt: new Date(row.recorded_at).toISOString(), previousHash: row.previous_hash, hash: row.hash
+    }));
+  }
+
+  async verify({scopeId} = {}) {
+    if (!validId(scopeId)) throw new TypeError("scopeId is required");
+    const result = await this.pool.query(
+      `SELECT scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash FROM ${this.eventsTable} WHERE scope_id=$1 ORDER BY sequence ASC`,
+      [scopeId]
+    );
+    let previous = GENESIS;
+    let sequence = 0;
+    for (const row of result.rows || []) {
+      sequence += 1;
+      const event = {
+        eventId: row.event_id, scopeId: row.scope_id, sequence: Number(row.sequence),
+        actorId: row.actor_id, eventType: row.event_type, actionId: row.action_id,
+        capability: row.capability, decision: row.decision, reasonCode: row.reason_code,
+        recordedAt: new Date(row.recorded_at).toISOString(), previousHash: row.previous_hash
+      };
+      if (event.sequence !== sequence || event.previousHash !== previous || row.hash !== hashEntry(event)) {
+        return {valid: false, count: sequence - 1, failedSequence: sequence, headHash: previous};
+      }
+      previous = row.hash;
+    }
+    const headResult = await this.pool.query(`SELECT head_hash, event_count FROM ${this.headsTable} WHERE scope_id=$1`, [scopeId]);
+    const head = headResult.rows?.[0];
+    if ((Number(head?.event_count || 0) !== sequence) || (head?.head_hash || GENESIS) !== previous) {
+      return {valid: false, count: sequence, failedSequence: sequence + 1, headHash: previous};
+    }
+    return {valid: true, count: sequence, headHash: previous};
+  }
+}
+
+export default PostgresAuditLedger;
