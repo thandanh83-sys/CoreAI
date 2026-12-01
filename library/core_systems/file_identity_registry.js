@@ -69,7 +69,7 @@ export class FileIdentityRegistry {
  }
  getSubmodule(reference){
   if(typeof reference!=="string"||!reference.trim())return null;
-  const value=reference.startsWith("om-submodule:")?reference:"om-submodule:"+reference.replace(/^\\//,"");
+  const value=reference.startsWith("om-submodule:")?reference:"om-submodule:"+reference;
   const record=this.submodulesById.get(value);return record||null;
  }
  listSubmodules({contentReviewStatus=null,limit=null}={}){
