@@ -51,7 +51,7 @@ const architecture = runtime.getArchitecture();
 
 See [OpenMind Generative AI — Unified System Architecture](../../../docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) for the canonical five-layer architecture, component mapping, request flow and implementation limits.
 
-The separately testable `library/agent_systems/unified_runtime/` engine is not silently substituted for this runtime's request path. Any future integration must preserve one authenticated ingress and the same plan-approval-to-HostAgent boundary.
+`handle()` and `handlePlatformRequest()` now enter the `UnifiedRuntime` pipeline by default. The previous dispatch implementation remains private compatibility/reference code, not a second public ingress. `generative.reply` and `generative.plan` are non-side-effect actions; `generative.execute` requires a host-verified approval reference and the exact plan digest before HostAgent is called.
 
 ## Tests
 
@@ -59,4 +59,4 @@ The separately testable `library/agent_systems/unified_runtime/` engine is not s
 npm --prefix library/agent_systems test
 ```
 
-CI and unit tests do not establish provider connectivity or production deployment readiness.
+Use `runtime.probeProviders()` to check configured model endpoints and `runtime.checkReadiness({probeProviders:true})` for readiness diagnostics. See [deployment instructions](../../../deploy/README.md). CI tests cover the HTTP boundary, adapter contracts and PostgreSQL ledger transactions; they do not establish the security of your external identity/execution extensions or prove a live production deployment.
