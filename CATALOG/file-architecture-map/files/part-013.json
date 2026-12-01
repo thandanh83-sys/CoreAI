@@ -1,0 +1,26 @@
+[
+  {
+    "file_id": "om-file:docs/REPOSITORY_CLEANUP_AUDIT.md",
+    "path": "docs/REPOSITORY_CLEANUP_AUDIT.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "repository-governance",
+    "role": "repository-wide-cleanup-decision-record",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
+    "input_contract": [
+      "Current main tree, registry references, manifests, workflows and source provenance."
+    ],
+    "output_contract": [
+      "Auditable keep/remove decisions and cleanup scope; not a runtime dependency."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Maintenance record; future cleanup requires fresh reference and CI checks."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "TREE_AND_REFERENCE_AUDIT",
+    "content_review": "DOCUMENTATION_RECORD",
+    "review_required": false
+  }
+]

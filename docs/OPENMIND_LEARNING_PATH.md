@@ -2,7 +2,7 @@
 
 > **Mục tiêu:** học OpenMind theo một trục kỹ thuật có chiều sâu, không đọc tuần tự mọi danh mục 200 mục và không nhầm tài liệu tham khảo với phần mềm đã triển khai.
 
-- Tình trạng được đối chiếu tại commit `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` (2026-11-29).
+- Tình trạng được đối chiếu tại commit `main (2026-12-01)` (2026-11-29).
 - Đây là **trang điều hướng và lộ trình học**, không thay thế manifest, schema, test, catalog chi tiết hoặc source review gốc.
 - Nguyên tắc: **học một luồng end-to-end trước; chỉ mở rộng theo một nhánh có nhu cầu cụ thể.**
 
@@ -12,12 +12,12 @@ OpenMind hiện là **nền tảng nghiên cứu và thư viện component Node.
 
 | Lớp | Hiện có | Không nên suy diễn thành |
 |---|---|---|
-| `library/` | 56 component enabled qua manifest; 5 manifest agent | 56 hệ thống production-ready hoặc 5 LLM tự vận hành |
+| `library/` | 68 component enabled qua manifest; 6 manifest Agent | 68 hệ thống production-ready hoặc 6 LLM tự vận hành |
 | `CATALOG/` | Registry phát hiện, taxonomy, roadmap, gap analysis và danh mục tham khảo | Mã nguồn runtime hoặc bằng chứng implementation |
 | `sources/` | Source snapshots, submodule và tree index có provenance | Dependency được tự động nạp/chạy hoặc nội dung đã được audit từng dòng |
 | `docs/` | Kiến trúc hiện tại, quyết định, lộ trình và giới hạn | Cam kết rằng các giai đoạn tương lai đã được xây xong |
 
-Ở baseline đã rà soát, Git tree có 955 entries gồm 682 blobs, 257 directory entries và 16 gitlinks trỏ tới source submodules. Các submodule là kho tham khảo tách biệt. Catalog phát hiện báo cáo 56/56 component enabled và 5 agent.
+Ở baseline đã rà soát, Git tree có 1,029 file blobs, 64 submodule gitlinks và 1,479 recursive tree entries trỏ tới source submodules. Các submodule là kho tham khảo tách biệt. Catalog phát hiện báo cáo 69 component descriptors (68 enabled, 1 disabled) và 6 Agent manifests.
 
 **Điểm kỹ thuật cần nhớ:** phần lớn logic hiện có là component deterministic/provider-independent. Chưa xác minh có API Gateway production, dịch vụ authentication, durable distributed workflow supervisor, shared database, live model-provider adapter, vector database, multimodal ingestion service hoặc mobile client adapter đang hoạt động. ModelProviderRouter chọn adapter do host inject; nó không tự gọi API mô hình.
 

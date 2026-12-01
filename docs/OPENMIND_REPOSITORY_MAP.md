@@ -185,10 +185,10 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 
 | Metric | Giá trị |
 |---|---:|
-| Parent-repository file blobs | 1,030 |
+| Parent-repository file blobs | 1,029 |
 | Submodule gitlinks | 64 |
-| Tracked files + submodule gitlinks | 1,094 |
-| Recursive tree entries | 1,480 |
+| Tracked files + submodule gitlinks | 1,093 |
+| Recursive tree entries | 1,479 |
 | Per-file architecture shards | 12 |
 
 - **Đường dẫn/kích thước:** `CATALOG/repository-file-inventory.json`.
@@ -201,6 +201,8 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 
 
 ## 10. Resource organization
+
+- Báo cáo quyết định dọn dẹp: [REPOSITORY_CLEANUP_AUDIT.md](REPOSITORY_CLEANUP_AUDIT.md).
 
 - `agents/` giữ discovery pointers và Bot registry; các implementation Agent hiện vẫn ở `library/agent_systems/` vì component manifests/imports đang tham chiếu các đường dẫn này.
 - `skills/agent-competencies/` giữ Skill theo Agent; `skills/task-bots/` giữ 9 Bot Skills in skills/task-bots/<bot-id>/. Không gộp các Skill vào registry JSON.

@@ -9,12 +9,14 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 
 | Tài liệu | Dùng khi cần |
 |---|---|
-| [OpenMind Generative AI — Unified System Architecture](OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc hợp nhất AI tạo sinh: một entrypoint, 5 lớp trách nhiệm, provider, agent, bot, knowledge, governance và giới hạn implementation |\n| [Unified Runtime Architecture HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md) | HLD chi tiết: stage 0–7, control/data/feedback flow, contracts, governance và audit |
+| [OpenMind Generative AI — Unified System Architecture](OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc hợp nhất AI tạo sinh: một entrypoint, 5 lớp trách nhiệm, provider, agent, bot, knowledge, governance và giới hạn implementation |
+| [Unified Runtime Architecture HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md) | HLD chi tiết: stage 0–7, control/data/feedback flow, contracts, governance và audit |
 | [Tổng quan OpenMind](OPENMIND_OVERVIEW.md) | Hiểu mục tiêu, ranh giới runtime/source và trạng thái hiện tại |
 | [Kiểm kê toàn bộ file](OPENMIND_FILE_INVENTORY.md) | Tra cứu đường dẫn, số lượng file và submodule |
 | [Kiểm toán repository](OPENMIND_REPOSITORY_AUDIT.md) | Xem kết quả audit và các quyết định kỹ thuật đã ghi nhận |
 | [Lộ trình học](OPENMIND_LEARNING_PATH.md) | Đọc tài liệu theo thứ tự |
 | [MVP baseline](MVP_BASELINE.md) | Xác định phạm vi nền tảng tối thiểu |
+| [Báo cáo dọn dẹp repository](REPOSITORY_CLEANUP_AUDIT.md) | Quyết định giữ/xóa sau khi rà soát toàn bộ main |
 
 ## Kiến trúc và thành phần
 
@@ -32,6 +34,8 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 - [Kiến trúc module GDScript](GDSCRIPT_MODULE_ARCHITECTURE.md)
 - [Kiến trúc proxy](PROXY_ARCHITECTURE.md)
 - [Sổ đăng ký hệ sinh thái](ECOSYSTEM_REGISTRY.md)
+- [Intelligence Architecture](INTELLIGENCE_ARCHITECTURE.md) — phân biệt Agent, Bot, Expert, Capability và AI methods.
+- [Intelligence Network](INTELLIGENCE_NETWORK.md) — identity, edges và availability semantics.
 
 ## Lộ trình và bản đồ năng lực
 
@@ -44,10 +48,14 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 - [Catalog năng lực mở rộng](EXPANDED_CAPABILITY_CATALOG.md)
 - [Mở rộng vai trò agent tương lai](FUTURE_AGENT_ROLE_EXPANSION.md)
 - [Skill Forge](SKILL_FORGE.md)
+- [Agent Competency Training](AGENT_COMPETENCY_TRAINING.md) — curriculum riêng cho task bots.
+- [General Agent Competency Training](GENERAL_AGENT_COMPETENCY_TRAINING.md) — curriculum cho primary general profile.
+- [Registered Agent Competency Training](REGISTERED_AGENT_COMPETENCY_TRAINING.md) — curriculum cho Agent components đã đăng ký.
 
 ## Governance, hợp đồng và kiểm định
 
 - [Governance](GOVERNANCE.md)
+- [Production Security Acceptance](PRODUCTION_SECURITY_ACCEPTANCE.md) — repository controls và external deployment gates.
 - [Quy tắc phân loại](CLASSIFICATION_RULES.md)
 - [Audit network profile](NETWORK_PROFILE_AUDIT.md)
 - [Chính sách metadata HTML](HTML_METADATA_POLICY.md)

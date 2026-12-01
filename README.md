@@ -163,3 +163,6 @@ Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`
 ---
 
 <p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+
+
+Repository cleanup decisions: [docs/REPOSITORY_CLEANUP_AUDIT.md](docs/REPOSITORY_CLEANUP_AUDIT.md).

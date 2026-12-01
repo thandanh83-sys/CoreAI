@@ -9,21 +9,21 @@ OpenMind là kho nghiên cứu + thư viện component độc lập. Repository 
 
 Registry chỉ quét `library/`; archive không được tự động import hoặc chạy.
 
-## 2. Inventory cập nhật 2026-11-30
+## 2. Inventory cập nhật 2026-12-01
 
 | Chỉ số | Giá trị | Ý nghĩa |
 |---|---:|---|
-| Component manifests | 65 | Manifest tìm thấy dưới `library/`, có 1 adapter Transformers.js đang disabled |
-| Enabled components | 64 | Thành phần được bật trong catalog phát hiện |
+| Component manifests | 69 | Manifest tìm thấy dưới `library/`, có 1 adapter đang disabled |
+| Enabled components | 68 | Thành phần được bật trong catalog phát hiện |
 | Machine-learning modules | 7 | Naive Bayes, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Q-Learning và Collaborative Filtering |
-| Agent manifests | 5 | Chỉ type `agent`, không tính system điều phối |
+| Agent manifests | 6 | Chỉ type `agent`, không tính system điều phối |
 | Historical module records | 55 | Mục trong `CATALOG/modules.json`; có cả source-only/superseded |
 | Source archive | Separate | 48 AI submodules + 16 submodules nền tảng/nguồn khác; tất cả vẫn là reference cho tới khi được chuyển hóa và kiểm thử |
 | Pinned AI source submodules | 48 | Được quản lý trong `sources/ai-ecosystem/SOURCE_IMPORT.json`; không tự động chạy hoặc cài dependency |
 | AI metadata-only references | 17 | Đã rà soát nhưng chưa nhập mã nguồn |
 | Task-bot blueprints | 9 | Cấu hình vai trò trong `agents/bots/registry.json`; chưa phải bot runtime |
 
-Số liệu hiện tại được đối chiếu với `CATALOG/discovered-components.json` và `CATALOG/discovered-agents.json`. Snapshot Git-tree 955 entries ở commit `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` là baseline lịch sử, không phải số file của HEAD hiện tại. Component count bao gồm module ensemble vừa được kiểm thử trên fixture synthetic; điều đó không đồng nghĩa ensemble đã chứng minh ưu thế trên dữ liệu production. Agent manifests vẫn là **5**.
+Số liệu hiện tại được đối chiếu với `CATALOG/discovered-components.json` và `CATALOG/discovered-agents.json`. Snapshot Git-tree 955 entries ở commit `f4b810e2ccf82b3b4b1be483ccbd91dea356e47a` là baseline lịch sử, không phải số file của HEAD hiện tại. Component count bao gồm module ensemble vừa được kiểm thử trên fixture synthetic; điều đó không đồng nghĩa ensemble đã chứng minh ưu thế trên dữ liệu production. Agent manifests hiện là **6**; chương trình competency cho Agent vẫn giới hạn 5 Agent và loại trừ Native Bot Capability Agent.
 
 
 File inventory đầy đủ được ghi tại [OpenMind File Inventory](OPENMIND_FILE_INVENTORY.md); định hướng tự phát triển và kết hợp năng lực nằm trong [Self-Development Master Plan](OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md) và [Capability Fusion Lab](../experiments/capability-fusion-lab/README.md). Lộ trình đọc khuyến nghị được tập trung tại [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md). Đây là điểm vào để phân biệt implementation hiện tại, capability mới có nền tảng, đề xuất chưa làm và source tham khảo.
@@ -60,7 +60,7 @@ Các nguồn tham khảo được phân loại theo chức năng trong [sources/
 `cached-json-data-hub`, `json-content-registry`, `knowledge-graph`, `local-text-search`, `vector-similarity-index`
 
 ### `machine_learning`
-`naive-bayes-text-classifier`, `knn-classifier`, `decision-tree-classifier`, `kmeans-clustering`, `q-learning-agent`, `collaborative-filtering-recommender`
+`naive-bayes-text-classifier`, `knn-classifier`, `decision-tree-classifier`, `probability-averaging-ensemble`, `kmeans-clustering`, `q-learning-agent`, `collaborative-filtering-recommender`
 
 ### `governance`
 `audit-logger`, `safety-invariant-checker`, `scope-router` — local preflight/audit foundations

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "f500fbb17f613fb44db1a2812b1e5e04e7b134e9",
-  "generated_from": "Repository tree and architecture records reconciled from main at f500fbb17f613fb44db1a2812b1e5e04e7b134e9; duplicate records removed.",
+  "source_snapshot_commit": "a0d74a08aa7a72ff369b6f7891659cf44075b555",
+  "generated_from": "Complete recursive main tree a0d74a08aa7a72ff369b6f7891659cf44075b555; removed two audited orphan files and added cleanup audit.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1030,
-    "architecture_records": 1030,
+    "tracked_file_paths": 1029,
+    "architecture_records": 1029,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,11 +18,11 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 1030,
+    "file_count": 1029,
     "files_by_entity_class": {
       "TestBenchmark": 100,
       "Configuration": 21,
-      "SourceReference": 352,
+      "SourceReference": 351,
       "MetadataCatalog": 33,
       "Agent": 12,
       "ArchitectureMetadata": 9,
@@ -4937,10 +4937,10 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1030,
-    "shard_count": 12,
+    "count": 1029,
+    "shard_count": 13,
     "records_per_shard": 160,
-    "strategy": "Preserve original sorted shards 001-011. Part-012 contains the central AI/Expert registries, independent task-bot Skill/Prompt resources and the task-bot pairing registry. Each tracked file path appears exactly once.",
+    "strategy": "Unique per-file records. Existing task-bot Skill/Prompt records and pairing registry are preserved; part-013 adds the cleanup audit. Two orphan files removed.",
     "shards": [
       {
         "path": "CATALOG/file-architecture-map/files/part-001.json",
@@ -4962,7 +4962,7 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-004.json",
-        "count": 160,
+        "count": 159,
         "first_path": "sources/continuous-work-orchestration/elixir/lib/symphony_elixir/orchestrator.ex",
         "last_path": "sources/document-extraction-grounding/tests/io_test.py"
       },
@@ -4986,7 +4986,7 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-008.json",
-        "count": 35,
+        "count": 34,
         "first_path": "CATALOG/file-architecture-map/files/part-008.json",
         "last_path": "library/knowledge_systems/vietnamese_literature/data/han-viet.json"
       },
@@ -5013,6 +5013,12 @@
         "count": 28,
         "first_path": "agents/bots/skill-prompt-registry.json",
         "last_path": "tools/benchmarks/registered-agent-competency-regression-suite.json"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-013.json",
+        "count": 1,
+        "first_path": "docs/REPOSITORY_CLEANUP_AUDIT.md",
+        "last_path": "docs/REPOSITORY_CLEANUP_AUDIT.md"
       }
     ]
   }

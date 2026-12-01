@@ -360,30 +360,6 @@
     "review_required": false
   },
   {
-    "file_id": "om-file:sources/deepseek/inventory/deepseek-harness.txt",
-    "path": "sources/deepseek/inventory/deepseek-harness.txt",
-    "entity_class": "SourceReference",
-    "owner_entity_class": null,
-    "component_id": null,
-    "domain": "research-and-provenance",
-    "role": "archived-source-or-submodule-reference",
-    "lifecycle_state": "REFERENCE_ONLY",
-    "input_contract": [
-      "Archived source bytes, Git submodule pointer or provenance metadata."
-    ],
-    "output_contract": [
-      "Research/provenance reference only; no runtime import."
-    ],
-    "composability": {
-      "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
-    },
-    "evidence_level": "PATH",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
-  },
-  {
     "file_id": "om-file:sources/deepseek/inventory/deepseek-llm.txt",
     "path": "sources/deepseek/inventory/deepseek-llm.txt",
     "entity_class": "SourceReference",

@@ -1,0 +1,53 @@
+# Repository-wide cleanup audit
+
+Branch: main  
+Reviewed: 2026-12-01  
+Baseline commit: a0d74a08aa7a72ff369b6f7891659cf44075b555  
+Decision: selective cleanup; preserve implementation, tests, contracts, provenance and user-added Bot competency resources.
+
+## Scope and verified size
+
+The complete, non-truncated parent Git tree was inspected. Before cleanup it contained 1,030 file blobs and 64 submodule gitlinks.
+
+| Area | Files | Parent blob bytes | Decision |
+|---|---:|---:|---|
+| library/ | 374 | — | Keep: native components, tests, adapters, runtime and model code |
+| sources/ | 351 | 18,618,018 (~18.62 MB) | Keep source snapshots and provenance; remove only one redundant 304-byte pointer |
+| docs/ | 61 | 533,994 (~0.53 MB) | Keep technical, legal, security and historical records; remove one superseded runtime overview and add this audit |
+| CATALOG/ | 34 before shard update | — | Keep source-of-truth catalogs, generated indexes and validators |
+| Submodule gitlinks | 64 | Not included in parent blob bytes | Keep as optional pinned references; normal git clone does not fetch child repositories unless recursive submodules are requested |
+
+The sources/research-source-indexes group accounts for 6,440,423 bytes (~6.44 MB). Those files preserve complete upstream path/SHA/size inventories; they are not runtime dependencies. The 64 submodule entries are commit pointers, not the full child repositories in this parent tree.
+
+## Files removed
+
+1. docs/UNIFIED_INTELLIGENCE_RUNTIME.md — superseded by OPENMIND_GENERATIVE_AI_ARCHITECTURE.md, OPENMIND_GENERATIVE_UNIFICATION.md, OPENMIND_RUNTIME_ARCHITECTURE.md and normative OPENMIND_UNIFIED_RUNTIME_HLD.md. It was not in the documentation index and had no consumer beyond the generated file map.
+2. sources/deepseek/inventory/deepseek-harness.txt — 304-byte pointer duplicating the complete links/table already present in sources/deepseek/inventory/INDEX.md; no independent consumer was found.
+
+## Preserved
+
+- All current library implementations, component manifests, Agent/Bot runtime files, unit/integration tests, benchmark suites and validation scripts.
+- All current Agent Skills/Prompts and all nine task-Bot Skill/Prompt pairs. They remain draft/review-required; they do not themselves grant runtime permissions.
+- Schemas, configuration examples, deployment templates, governance and security controls.
+- Generated component/Agent catalogs, platform/proxy reference catalogs, future-role and expanded-capability catalogs because they have explicit validators, consumers or documented research roles.
+- Upstream snapshots, source import manifests, license/notice files, pinned commits and complete tree indexes. Source-only does not mean useless: these preserve provenance and reproducibility.
+- Historical audits and milestone documents, clearly labeled as historical.
+
+## Why most of docs/ and sources/ remain
+
+The documentation set is approximately 0.53 MB; deleting it wholesale would save little while removing architecture decisions, security acceptance criteria, license reviews and reproducibility guidance. Source snapshots are approximately 18.62 MB and preserve upstream context; deleting them would discard provenance and exact pinned-tree evidence. Their presence does not cause automatic runtime imports.
+
+A standard clone fetches the parent repository only. The 64 child repositories are fetched only when the user explicitly initializes submodules (for example with --recurse-submodules).
+
+## Git history limitation
+
+This commit removes files from the current tree only. Their previous blob objects remain reachable from earlier commits. Reclaiming historical Git object storage requires a separate, explicitly approved history rewrite (for example git filter-repo) and force-push; that disruptive operation was not performed.
+
+## Post-cleanup target
+
+- 1,029 parent-repository file blobs
+- 64 submodule gitlinks
+- 1,093 tracked entries
+- 1,479 recursive tree entries
+- 13 architecture shards with one unique record per current file
+- CI validation passes on the cleanup commit

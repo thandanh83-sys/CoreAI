@@ -33,7 +33,7 @@ Every path inside a list is relative to the upstream repository root. In a CoreA
 To materialize the source files locally:
 
 ```bash
-git clone --recurse-submodules https://github.com/thandanh83-sys/CoreAI.git
+git clone --recurse-submodules https://github.com/thandanh83-sys/OpenMind.git
 # Or, in an existing checkout:
 git submodule update --init --recursive
 ```
