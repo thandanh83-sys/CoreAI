@@ -375,7 +375,7 @@ test("platform ingress refuses media until a modality adapter is explicitly conn
     principal: { type: "user", id: "user-1", scopeId: "user-1" }
   });
   assert.equal(result.ok, false);
-  assert.equal(result.code, "PLATFORM_MODALITY_ADAPTER_REQUIRED");
+  assert.equal(result.code, "MODALITY_ADAPTER_UNAVAILABLE");
 });
 
 test("platform ingress routes asset references through an explicitly injected media adapter", async () => {
