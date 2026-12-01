@@ -47,3 +47,18 @@ Run:
 npm --prefix library test
 npm --prefix library run catalog:build
 ```
+
+
+## Full registered-Agent assessment matrix
+
+The dedicated regression contract is `tools/benchmarks/registered-agent-competency-regression-suite.json`. It expands the curriculum into per-Agent, per-competency held-out evaluation cases for every in-scope Agent, plus an evidence-calibration gate for each Agent. The matrix is a test specification, not a score report. A real runner must execute the cases and preserve outputs, evaluator identity, fixture/version references and evidence before a checkpoint can be considered.
+
+Recommended sequence:
+
+1. **Baseline:** run Agent unit and contract tests; record results before changing Agent behavior.
+2. **Practice:** use each Agent's registered Skill/Prompt bundle and specialty modules against reviewed examples. Keep generated examples pending review until correctness, privacy, safety, licensing and provenance are checked.
+3. **Assessment:** run held-out cases without reusing practice examples; evaluate each competency separately rather than averaging away a critical failure.
+4. **Checkpoint:** submit evidence for every shared competency, specialty module and evidence gate. Missing evidence is not a pass; passing remains pending human review.
+5. **Promotion:** retain the previous known-good revision and promote only a reviewed candidate after regression tests pass.
+
+This workflow improves and measures Agent behavior through registered contracts and deterministic Agent components. It does not train AI models, update model weights, enable excluded systems, or establish production readiness by itself.

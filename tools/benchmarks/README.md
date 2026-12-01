@@ -9,6 +9,7 @@
 Thư mục này lưu benchmark contract cho governance, memory, Skill Forge và Host Agent. Đây **không phải dịch vụ thực thi benchmark độc lập**.
 
 - `foundation-regression-suite.json` — ID, mô tả, metric và ngưỡng đạt tối thiểu.
+- `registered-agent-competency-regression-suite.json` — ma trận held-out riêng cho 5 Agent đã đăng ký; không bao gồm bot, model, provider, master profile hoặc Generative Runtime.
 - `scripts/validate-benchmarks.py` — kiểm tra cấu trúc registry và policy field.
 - JavaScript component test vẫn là hợp đồng kiểm thử thực thi.
 - Runner bên ngoài có thể thu thập report rồi chuyển kết quả cho EvolutionEngine.
