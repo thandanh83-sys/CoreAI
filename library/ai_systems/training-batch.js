@@ -65,12 +65,13 @@ export class NonGenerativeTrainingBatchSystem {
         targetType: target.targetType,
         name: target.name || target.id,
         curriculumAvailable: target.curriculumAvailable === true,
-        executionKind: (
-          algorithmIds.has(asShortAlgorithmId(target.id)) ||
-          (typeof target.key === "string" && algorithmIds.has(target.key))
-        )
+        executionKind: target.targetType === "non-generative-ai"
           ? "local_fit_or_deterministic_regression"
           : "live_runtime_execution_and_held_out_checkpoint",
+        runnerSupportsTarget: target.targetType === "non-generative-ai" && (
+          algorithmIds.has(asShortAlgorithmId(target.id)) ||
+          (typeof target.key === "string" && algorithmIds.has(target.key))
+        ),
         status: target.curriculumAvailable === true ? "READY_FOR_EVIDENCE" : "CURRICULUM_GAP"
       };
     });
