@@ -46,3 +46,11 @@ Each dependency is injected so the runtime can be tested without network provide
 ## Status
 
 The Unified Runtime is now the default request pipeline composed by `OpenMindGenerativeRuntime`. `PlatformProfiler` and `IngressSecurityProxy` are concrete request-level controls; `PostgresAuditLedger` provides a multi-instance transactional chain adapter; the deployment includes a hardened HTTP boundary, Docker Compose and a least-privilege PostgreSQL role. Image description, audio transcription/synthesis and text-only document adapters are available for explicit opt-in; PDF parsing and video frame extraction remain host-specific. Live production readiness still requires real identity and execution extensions, a reachable provider, a tenant-aware media store, TLS/WAF configuration, external security review and a deployment run.
+
+## Platform profiling and runtime telemetry
+
+`PlatformProfiler` reads host facts from Node's OS/runtime interfaces, not client-supplied device claims. Its versioned profile includes the validated request source/intent, trusted principal type and tenant-scope indicator, input part/byte counts, host OS platform and architecture, Node version, logical CPU count, process uptime, available/total memory, memory-pressure classification and an advisory concurrency hint.
+
+The profiler enforces its own part, text-byte and serialized-request budgets before ingress security and orchestration. Invalid or unavailable host facts return a typed failure; `UnifiedRuntime` stops before ingress, planning, specialist dispatch or generation when profiling explicitly fails. The concurrency hint is advisory only; actual concurrency and rate enforcement remain the responsibility of the API gateway, provider router and host deployment.
+
+No hostname, IP address, environment secret, user-supplied hardware claim or raw prompt content is included in the profile.
