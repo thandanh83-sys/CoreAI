@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { AgentCompetencyTrainingSystem, defaultAgentCompetencyTraining } from "../index.js";
 
 test("discovers exactly the five registered non-bot agent profiles", () => {
@@ -60,4 +61,47 @@ test("rejects duplicate and unknown competency identifiers", () => {
 
 test("validates custom curriculum and thresholds", () => {
   assert.throws(() => new AgentCompetencyTrainingSystem({passingScore:0}), /passingScore/);
+});
+
+
+test("covers every enabled registered non-bot agent in the live catalog", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../../../../CATALOG/index.json", import.meta.url), "utf8"));
+  const report = defaultAgentCompetencyTraining.auditRegistryComponents(catalog.runtime_components);
+  assert.equal(report.status, "COVERAGE_COMPLETE");
+  assert.deepEqual(report.eligibleAgentKeys, [
+    "game-content-qa", "local-knowledge", "needs-driven-utility", "network-policy", "prompt-linter"
+  ]);
+  assert.deepEqual(report.uncoveredAgentKeys, []);
+  assert.deepEqual(report.staleProfileKeys, []);
+  assert.deepEqual(report.excludedAgentKeys, ["native-bot-capabilities"]);
+});
+
+test("fails coverage when a newly registered eligible agent lacks a curriculum", () => {
+  const report = defaultAgentCompetencyTraining.auditRegistryComponents([
+    { type: "agent", id: "new-agent", agent_key: "new-agent", enabled: true, tags: [] }
+  ]);
+  assert.equal(report.status, "COVERAGE_GAPS");
+  assert.deepEqual(report.uncoveredAgentKeys, ["new-agent"]);
+});
+
+test("does not classify disabled, non-agent or explicitly bot-tagged entries as training targets", () => {
+  const report = defaultAgentCompetencyTraining.auditRegistryComponents([
+    { type: "agent", id: "disabled-agent", agent_key: "disabled-agent", enabled: false },
+    { type: "system", id: "system-component", agent_key: "system-component", enabled: true },
+    { type: "agent", id: "task-bot", agent_key: "task-bot", enabled: true, tags: ["task-bot"] }
+  ]);
+  assert.equal(report.status, "COVERAGE_COMPLETE");
+  assert.deepEqual(report.eligibleAgentKeys, []);
+  assert.deepEqual(report.excludedAgentKeys, ["task-bot"]);
+});
+
+test("exposes an operational competency contract for each in-scope agent", () => {
+  for (const key of defaultAgentCompetencyTraining.listAgentKeys()) {
+    const contract = defaultAgentCompetencyTraining.getCompetencyContract(key);
+    assert.equal(contract.agentKey, key);
+    assert.equal(contract.sharedCompetencyIds.length, 9);
+    assert.ok(contract.specialtyModuleIds.length > 0);
+    assert.match(contract.instructions, /OPENMIND REGISTERED-AGENT COMPETENCY CONTRACT/);
+    assert.equal(contract.modelWeightTraining, "NOT_PERFORMED_OR_VERIFIED");
+  }
 });
