@@ -24,6 +24,19 @@ The sources/research-source-indexes group accounts for 6,440,423 bytes (~6.44 MB
 1. docs/UNIFIED_INTELLIGENCE_RUNTIME.md — superseded by OPENMIND_GENERATIVE_AI_ARCHITECTURE.md, OPENMIND_GENERATIVE_UNIFICATION.md, OPENMIND_RUNTIME_ARCHITECTURE.md and normative OPENMIND_UNIFIED_RUNTIME_HLD.md. It was not in `docs/README.md`. A stale documentation link in `agents/README.md` was found during cleanup and replaced with links to the current Unified Runtime HLD and Generative AI architecture documents. No runtime import or code consumer was found.
 2. sources/deepseek/inventory/deepseek-harness.txt — 304-byte pointer duplicating the complete links/table already present in sources/deepseek/inventory/INDEX.md; no independent consumer was found.
 
+## Exact Git-blob duplicate scan
+
+A SHA-based comparison of all 1,030 parent-repository file blobs found four exact-content groups (eight paths). None was deleted because each duplicate has a distinct repository role:
+
+| Identical blobs | Why both paths remain |
+|---|---|
+| `.nojekyll` and `sources/document-extraction-grounding/langextract/py.typed` | Both are zero-byte marker files whose meaning depends on their exact path. |
+| `library/prompt_engineering/prompt_linter/error_rules.py` and `sources/prompt-quality-evaluation/error_rules.py` | Native OpenMind implementation versus preserved upstream research snapshot. |
+| `sources/agent-runtime-framework/LICENSE` and `sources/ai-workflow-reference-library/LICENSE` | Each source repository retains its own license notice. |
+| `sources/document-extraction-grounding/LICENSE` and `sources/open-weight-model-runtime/LICENSE` | Each source repository retains its own license notice. |
+
+This is an exact Git-blob comparison, not a semantic near-duplicate scan. The separate `CATALOG/duplicates.json` audit compares active component responsibilities and correctly keeps adjacent layers distinct.
+
 ## Preserved
 
 - All current library implementations, component manifests, Agent/Bot runtime files, unit/integration tests, benchmark suites and validation scripts.
