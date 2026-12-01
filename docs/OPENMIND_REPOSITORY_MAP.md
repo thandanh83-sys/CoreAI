@@ -205,7 +205,7 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 - Báo cáo quyết định dọn dẹp: [REPOSITORY_CLEANUP_AUDIT.md](REPOSITORY_CLEANUP_AUDIT.md).
 
 - `agents/` giữ discovery pointers và Bot registry; các implementation Agent hiện vẫn ở `library/agent_systems/` vì component manifests/imports đang tham chiếu các đường dẫn này.
-- `skills/agent-competencies/` giữ Skill theo Agent; `skills/task-bots/` giữ 9 Bot Skills in skills/task-bots/<bot-id>/. Không gộp các Skill vào registry JSON.
+- `skills/agent-competencies/` giữ Skill cho Agent không phải Bot; `skills/task-bots/<bot-id>/` giữ một Skill riêng cho từng task bot. Không gộp nội dung Skill vào registry JSON.
 - `prompts/agent-competencies/` giữ từng Prompt độc lập, liên kết một-một với Skill qua competency registry.
 - `experts/` là discovery surface cho domain experts dùng chung. ExpertRegistry và handler vẫn ở `library/expert_systems/`; shared capabilities vẫn ở `library/capabilities/`.
 - `ai/registry.json` chỉ nối các registry gốc. Không dùng nó làm nơi chứa tất cả prompt, skill hoặc code.
