@@ -83,3 +83,10 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 5. Trước khi di chuyển hoặc đổi tên file, phải rà soát import, liên kết Markdown, manifest, workflow, script và Git submodule path.
 6. Không biến tài liệu nghiên cứu hoặc bản ghi đề xuất thành runtime component nếu chưa có manifest, kiểm thử và review phù hợp.
 
+
+## Runtime gateway và multimodal
+
+- [Proxy và Model Gateway](PROXY_ARCHITECTURE.md)
+- [Unified Runtime HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md)
+- [Multimodal Adapter Registry](../library/data_and_model_adapters/multimodal_adapter_registry/README.md)
+- [Model Gateway component](../library/adapters/model_gateway/component.json)
