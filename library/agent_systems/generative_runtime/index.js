@@ -8,6 +8,9 @@ import { UnifiedBotRuntime } from "../unified_bot_runtime/index.js";
 import { VietnameseLiteratureKnowledge } from "../../knowledge_systems/vietnamese_literature/index.js";
 import { VietnameseLiteratureSpecialistNetwork } from "../../knowledge_systems/vietnamese_literature/specialists.js";
 import { PlatformRequestValidator } from "../../validation_and_safety/platform_request_validator/index.js";
+import { UnifiedRuntime } from "../unified_runtime/index.js";
+import { PlatformProfiler } from "../unified_runtime/platform-profiler.js";
+import { IngressSecurityProxy } from "../unified_runtime/ingress-security-proxy.js";
 
 const INPUT_PREPROCESSOR = new TextPreprocessor();
 
@@ -450,6 +453,11 @@ export class OpenMindGenerativeRuntime {
     mediaRouter = null,
     eventBus = null,
     knowledge = null,
+    auditLogger = null,
+    platformProfiler = null,
+    ingressSecurityProxy = null,
+    verifyPlanApproval = null,
+    unifiedRuntime = null,
     systemPrompt = DEFAULT_SYSTEM_PROMPT
   } = {}) {
     if (!isRecord(catalogs)) throw new TypeError("catalogs must be an object");
@@ -480,6 +488,21 @@ export class OpenMindGenerativeRuntime {
     if (eventBus !== null && typeof eventBus.publish !== "function") {
       throw new TypeError("eventBus must implement publish()");
     }
+    if (auditLogger !== null && typeof auditLogger.record !== "function") {
+      throw new TypeError("auditLogger must implement record()");
+    }
+    if (platformProfiler !== null && typeof platformProfiler.profile !== "function") {
+      throw new TypeError("platformProfiler must implement profile()");
+    }
+    if (ingressSecurityProxy !== null && typeof ingressSecurityProxy.inspect !== "function") {
+      throw new TypeError("ingressSecurityProxy must implement inspect()");
+    }
+    if (verifyPlanApproval !== null && typeof verifyPlanApproval !== "function") {
+      throw new TypeError("verifyPlanApproval must be a host-injected function");
+    }
+    if (unifiedRuntime !== null && typeof unifiedRuntime.handle !== "function") {
+      throw new TypeError("unifiedRuntime must implement handle()");
+    }
     if (typeof systemPrompt !== "string" || !systemPrompt.trim()) {
       throw new TypeError("systemPrompt must be a non-empty string");
     }
@@ -493,6 +516,8 @@ export class OpenMindGenerativeRuntime {
     this.requestValidator = requestValidator;
     this.mediaRouter = mediaRouter;
     this.eventBus = eventBus;
+    this.auditLogger = auditLogger || core?.getService?.("auditLogger") || null;
+    this.verifyPlanApproval = verifyPlanApproval;
     this.knowledge = knowledge;
     this.literarySpecialists = knowledge ? new VietnameseLiteratureSpecialistNetwork({
       knowledge,
@@ -512,6 +537,164 @@ export class OpenMindGenerativeRuntime {
       eventBus: botEventBus
     });
     this.records = buildCatalogRecords(catalogs, componentRegistry, registry);
+    this.platformProfiler = platformProfiler || new PlatformProfiler();
+    this.ingressSecurityProxy = ingressSecurityProxy || new IngressSecurityProxy();
+    this.unifiedRuntime = unifiedRuntime || this._createUnifiedRuntime();
+  }
+
+  _createUnifiedRuntime() {
+    const runtime = this;
+    const textFromInput = input => asArray(input?.parts).map(part => {
+      if (part?.type === "text" && typeof part.text === "string") return part.text;
+      if (part?.type === "asset_result" && typeof part.output?.text === "string") {
+        return "[Processed " + String(part.mediaType || "media") + "]: " + part.output.text;
+      }
+      return "";
+    }).filter(Boolean).join("\\n").trim();
+
+    const multimodalProcessor = this.mediaRouter ? {
+      async processParts({requestId, principal, parts, signal}) {
+        const results = [];
+        for (let index = 0; index < parts.length; index += 1) {
+          const part = parts[index];
+          if (part?.type !== "asset_ref") {
+            results.push(part);
+            continue;
+          }
+          const result = await runtime.mediaRouter.processAssetPart({part, principal, requestId, signal});
+          if (result?.ok !== true || typeof result.text !== "string") {
+            return {ok: false, status: result?.status || "failed", code: result?.code || "MEDIA_ADAPTER_FAILED"};
+          }
+          results.push({index, type: "asset_result", mediaType: part.mediaType, output: {text: result.text, adapterId: result.adapterId || null}});
+        }
+        return {ok: true, results};
+      }
+    } : null;
+
+    const digestPlan = plan => createHash("sha256").update(JSON.stringify(plan)).digest("hex");
+    const metaOrchestrator = {
+      async plan(request) {
+        const intent = request.goal.intent;
+        const message = textFromInput(request.input) || request.goal.text;
+        if (intent === "generative.reply") {
+          return {ok: true, action: "respond", plan: {nodes: []}, digest: digestPlan({intent, requestId: request.requestId})};
+        }
+        if (intent !== "generative.plan" && intent !== "generative.execute") {
+          return {ok: false, code: "UNSUPPORTED_PLATFORM_TASK_INTENT"};
+        }
+        const proposed = await runtime.plan(message, {
+          signal: request.signal,
+          principal: request.principal,
+          requestId: request.requestId
+        });
+        if (!isRecord(proposed) || proposed.ok !== true || !isRecord(proposed.plan) || !Array.isArray(proposed.plan.nodes)) {
+          return {ok: false, code: proposed?.code || "PLAN_UNAVAILABLE"};
+        }
+        const action = intent === "generative.execute" ? "execute" : "plan";
+        const digest = digestPlan(proposed.plan);
+        return {ok: true, action, plan: proposed.plan, digest, proposal: proposed};
+      },
+      async revise({plan}) {
+        return {ok: false, code: "PLAN_REVISION_NOT_CONFIGURED", plan};
+      }
+    };
+
+    return new UnifiedRuntime({
+      requestValidator: this.requestValidator,
+      platformProfiler: this.platformProfiler,
+      ingressSecurityProxy: this.ingressSecurityProxy,
+      metaOrchestrator,
+      specialistAI: {
+        async evaluate(request) {
+          if (request.goal.intent !== "generative.reply") return {status: "proposal-only", observations: []};
+          const message = textFromInput(request.input);
+          const requestedSessionId = request.envelope.session?.sessionId || request.requestId;
+          const sessionId = "om-" + createHash("sha256")
+            .update(JSON.stringify([request.principal.tenantId || "", request.principal.id, requestedSessionId]))
+            .digest("hex").slice(0, 48);
+          const response = await runtime.reply({
+            sessionId,
+            message,
+            signal: request.signal,
+            outputLanguage: request.envelope.output?.locale || "auto"
+          });
+          return {status: "generated", response};
+        }
+      },
+      agentBotDispatcher: {
+        async evaluate(request) {
+          const text = textFromInput(request.input);
+          const bot = text ? runtime.resolveBot(text) : null;
+          return {
+            status: "proposal-only",
+            selectedBot: bot ? {id: bot.id, name: bot.name, status: bot.status} : null,
+            liveCapabilities: runtime.registry?.listCapabilities?.().map(item => ({
+              capability: item.capability,
+              agentKey: item.agentKey
+            })) || []
+          };
+        }
+      },
+      contextRanker: {
+        async synthesize({plan, specialist, agents}) {
+          return {
+            action: plan.action,
+            response: specialist.response || null,
+            proposal: plan.proposal || null,
+            plan: plan.plan,
+            selectedBot: agents.selectedBot || null
+          };
+        }
+      },
+      governanceGate: {
+        async evaluate({request, plan}) {
+          if (plan.action !== "execute") return {decision: "allow", reasonCode: "no-side-effect-task"};
+          if (!runtime.verifyPlanApproval || !runtime.hostAgent?.runApprovedPlan) {
+            return {decision: "deny", reasonCode: "trusted-execution-approval-unavailable", code: "EXECUTION_APPROVAL_UNAVAILABLE"};
+          }
+          let verification;
+          try {
+            verification = await runtime.verifyPlanApproval({
+              principal: request.principal,
+              requestId: request.requestId,
+              intent: request.goal.intent,
+              plan: plan.plan,
+              planDigest: plan.digest,
+              approval: request.planApproval
+            });
+          } catch {
+            verification = false;
+          }
+          if (verification !== true && verification?.verified !== true) {
+            return {decision: "deny", reasonCode: "plan-approval-not-verified", code: "PLAN_APPROVAL_NOT_VERIFIED"};
+          }
+          return {
+            decision: "allow",
+            reasonCode: "host-plan-approval-verified",
+            approvalId: typeof verification?.approvalId === "string" ? verification.approvalId : null
+          };
+        }
+      },
+      hostAgent: this.hostAgent,
+      multimodalProcessor,
+      outputEgress: {
+        async process({synthesis, execution, plan}) {
+          if (plan.action === "respond") {
+            if (!synthesis.response || synthesis.response.ok !== true) {
+              throw Object.assign(new Error("generation did not complete"), {code: synthesis.response?.code || "GENERATION_FAILED"});
+            }
+            return synthesis.response;
+          }
+          if (plan.action === "plan") {
+            if (!synthesis.proposal || synthesis.proposal.ok !== true) throw new Error("plan proposal unavailable");
+            return synthesis.proposal;
+          }
+          if (!execution?.ok) throw new Error("execution result unavailable");
+          return execution;
+        }
+      },
+      auditLogger: this.auditLogger
+    });
   }
 
   _conversation() {
@@ -914,7 +1097,32 @@ export class OpenMindGenerativeRuntime {
     try { this.eventBus.publish(name, metadata); } catch { /* Telemetry must not alter request execution. */ }
   }
 
-  async handlePlatformRequest(envelope, { principal, signal = null, planApproval = null } = {}) {
+  async handlePlatformRequest(envelope, {principal, signal = null, planApproval = null} = {}) {
+    const requestId = isRecord(envelope) && typeof envelope.requestId === "string" ? envelope.requestId : null;
+    const metadata = {
+      requestId,
+      source: envelope?.source || "unknown",
+      taskIntent: envelope?.task?.intent || "unknown"
+    };
+    this._publishRequestEvent("openmind.request.started", metadata);
+    const result = await this.unifiedRuntime.handle(envelope, {
+      trustedPrincipal: principal,
+      signal,
+      planApproval
+    });
+    const status = result?.ok === true ? "completed" : (result?.status || "failed");
+    this._publishRequestEvent(result?.ok === true ? "openmind.request.completed" : "openmind.request.failed", {
+      ...metadata, status, code: result?.code || null
+    });
+    if (result?.ok !== true) return {...result, requestId};
+    const output = result.output;
+    if (output && isRecord(output) && typeof output.message === "string") {
+      return {...output, requestId, requestStatus: status, execution: result.execution};
+    }
+    return {ok: true, status, requestId, output, execution: result.execution};
+  }
+
+  async _handlePlatformRequestLegacy(envelope, { principal, signal = null, planApproval = null } = {}) {
     if (!this.requestValidator) return { ok: false, status: "unavailable", code: "PLATFORM_REQUEST_VALIDATOR_UNAVAILABLE" };
     let authenticated;
     try {
@@ -1183,6 +1391,11 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     requestValidator: options.requestValidator || new PlatformRequestValidator(),
     mediaRouter: options.mediaRouter || core.getService("mediaCapabilityRouter") || null,
     eventBus: options.eventBus || core.getService("eventBus") || null,
+    auditLogger: options.auditLogger || core.getService("auditLogger") || null,
+    platformProfiler: options.platformProfiler || null,
+    ingressSecurityProxy: options.ingressSecurityProxy || null,
+    verifyPlanApproval: options.verifyPlanApproval || null,
+    unifiedRuntime: options.unifiedRuntime || null,
     knowledge,
     systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT
   });
