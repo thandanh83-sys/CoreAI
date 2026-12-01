@@ -12,9 +12,9 @@ const envelope = () => ({
 test("profiles only allowlisted request metadata and media types", async () => {
   const result = await new PlatformProfiler().profile({envelope: envelope(), principal});
   assert.equal(result.ok, true);
-  assert.equal(result.platform, "web");
-  assert.equal(result.intent, "generative.reply");
-  assert.equal(result.tenantScoped, true);
+  assert.equal(result.request.source, "web");
+  assert.equal(result.request.intent, "generative.reply");
+  assert.equal(result.request.tenantScoped, true);
   assert.equal(result.input.partCount, 1);
   assert.equal(result.input.textBytes, 5);
 });
@@ -23,7 +23,7 @@ test("reports unsupported platform metadata without trusting client claims", asy
   const request = envelope();
   request.source = "unknown-platform";
   const result = await new PlatformProfiler().profile({envelope: request, principal});
-  assert.equal(result.platform, "unsupported");
+  assert.equal(result.request.source, "unsupported");
 });
 
 test("rejects malformed profile configuration", () => {
