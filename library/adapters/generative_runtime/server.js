@@ -1,0 +1,186 @@
+import http from "node:http";
+import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+import {createOpenMindGenerativeRuntime} from "../../agent_systems/generative_runtime/index.js";
+
+const DEFAULT_MAX_BODY_BYTES = 1024 * 1024;
+const DEFAULT_RATE_LIMIT = 60;
+const WINDOW_MS = 60_000;
+
+function json(response, status, payload) {
+  const body = JSON.stringify(payload);
+  response.writeHead(status, {
+    "content-type": "application/json; charset=utf-8",
+    "content-length": Buffer.byteLength(body),
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+    "x-frame-options": "DENY",
+    "content-security-policy": "default-src 'none'; frame-ancestors 'none'"
+  });
+  response.end(body);
+}
+
+async function readJsonBody(request, maxBytes) {
+  const contentType = String(request.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
+    const error = new Error("JSON content type required");
+    error.statusCode = 415;
+    throw error;
+  }
+  const declaredLength = Number(request.headers["content-length"] || 0);
+  if (declaredLength > maxBytes) {
+    const error = new Error("request body too large");
+    error.statusCode = 413;
+    throw error;
+  }
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request) {
+    size += chunk.length;
+    if (size > maxBytes) {
+      const error = new Error("request body too large");
+      error.statusCode = 413;
+      throw error;
+    }
+    chunks.push(chunk);
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    const error = new Error("invalid JSON request");
+    error.statusCode = 400;
+    throw error;
+  }
+}
+
+function validPrincipal(principal) {
+  return principal && typeof principal === "object" && !Array.isArray(principal) &&
+    ["user", "service"].includes(principal.type) &&
+    typeof principal.id === "string" && principal.id.trim().length > 0;
+}
+
+/**
+ * Hardened HTTP boundary. Authentication, plan approval, storage and provider
+ * credentials are host-injected; forwarded headers are never trusted here.
+ */
+export function createGenerativeApiServer({
+  runtime,
+  hostAdapter,
+  maxBodyBytes = DEFAULT_MAX_BODY_BYTES,
+  rateLimit = DEFAULT_RATE_LIMIT,
+  clock = () => Date.now()
+} = {}) {
+  if (!runtime || typeof runtime.handle !== "function") throw new TypeError("runtime.handle() is required");
+  if (!hostAdapter || typeof hostAdapter.authenticate !== "function") throw new TypeError("hostAdapter.authenticate() is required");
+  if (typeof hostAdapter.checkReady !== "function") throw new TypeError("hostAdapter.checkReady() is required");
+  if (!Number.isSafeInteger(maxBodyBytes) || maxBodyBytes < 1024 || maxBodyBytes > 16 * 1024 * 1024) {
+    throw new RangeError("maxBodyBytes must be between 1024 and 16777216");
+  }
+  if (!Number.isSafeInteger(rateLimit) || rateLimit < 1 || rateLimit > 10000) throw new RangeError("rateLimit is invalid");
+  if (typeof clock !== "function") throw new TypeError("clock must be a function");
+
+  const buckets = new Map();
+  const server = http.createServer(async (request, response) => {
+    if (request.method === "GET" && request.url === "/health/live") {
+      return json(response, 200, {ok: true, status: "live"});
+    }
+    if (request.method === "GET" && request.url === "/health/ready") {
+      try {
+        const readiness = await hostAdapter.checkReady({runtime});
+        return json(response, readiness?.ready === true ? 200 : 503, {
+          ok: readiness?.ready === true,
+          status: readiness?.ready === true ? "ready" : "not_ready"
+        });
+      } catch {
+        return json(response, 503, {ok: false, status: "not_ready"});
+      }
+    }
+    if (request.method !== "POST" || request.url !== "/v1/requests") {
+      return json(response, 404, {ok: false, code: "ROUTE_NOT_FOUND"});
+    }
+
+    const now = clock();
+    const clientKey = request.socket.remoteAddress || "unknown";
+    const bucket = buckets.get(clientKey);
+    if (!bucket || now - bucket.startedAt >= WINDOW_MS) {
+      buckets.set(clientKey, {startedAt: now, count: 1});
+    } else {
+      bucket.count += 1;
+      if (bucket.count > rateLimit) return json(response, 429, {ok: false, code: "RATE_LIMITED"});
+    }
+    if (buckets.size > 10000) {
+      for (const [key, value] of buckets) if (now - value.startedAt >= WINDOW_MS) buckets.delete(key);
+    }
+
+    let principal;
+    try {
+      principal = await hostAdapter.authenticate(request);
+    } catch {
+      return json(response, 401, {ok: false, code: "AUTHENTICATION_FAILED"});
+    }
+    if (!validPrincipal(principal)) return json(response, 401, {ok: false, code: "AUTHENTICATION_REQUIRED"});
+
+    let envelope;
+    try {
+      envelope = await readJsonBody(request, maxBodyBytes);
+    } catch (error) {
+      return json(response, error.statusCode || 400, {
+        ok: false,
+        code: error.statusCode === 413 ? "REQUEST_TOO_LARGE" :
+          error.statusCode === 415 ? "JSON_CONTENT_TYPE_REQUIRED" : "INVALID_JSON"
+      });
+    }
+
+    const controller = new AbortController();
+    request.once("aborted", () => controller.abort());
+    try {
+      const planApproval = typeof hostAdapter.getPlanApproval === "function"
+        ? await hostAdapter.getPlanApproval(request, envelope, principal)
+        : null;
+      const result = await runtime.handle(envelope, {principal, signal: controller.signal, planApproval});
+      if (response.destroyed) return;
+      const status = result?.ok === true ? 200 :
+        result?.code === "ACTOR_MISMATCH" || result?.code === "PLAN_APPROVAL_NOT_VERIFIED" ? 403 :
+        result?.code === "GENERATIVE_CONVERSATION_UNAVAILABLE" || result?.code === "AUDIT_UNAVAILABLE" ? 503 : 400;
+      return json(response, status, result);
+    } catch {
+      if (!response.destroyed) return json(response, 500, {ok: false, code: "REQUEST_DISPATCH_FAILED"});
+    }
+  });
+
+  server.maxHeadersCount = 64;
+  server.headersTimeout = 10_000;
+  server.requestTimeout = 30_000;
+  server.keepAliveTimeout = 5_000;
+  return server;
+}
+
+async function main() {
+  const adapterPath = process.env.OPENMIND_HOST_ADAPTER_MODULE;
+  if (!adapterPath) throw new Error("OPENMIND_HOST_ADAPTER_MODULE must point to a trusted host adapter module");
+  const namespace = await import(pathToFileURL(resolve(adapterPath)).href);
+  if (typeof namespace.createHostAdapter !== "function") throw new Error("host adapter must export createHostAdapter()");
+  const hostAdapter = await namespace.createHostAdapter({env: process.env});
+  if (typeof hostAdapter?.initialize === "function") await hostAdapter.initialize();
+  const runtimeOptions = hostAdapter.runtimeOptions || {};
+  const runtime = await createOpenMindGenerativeRuntime(runtimeOptions);
+  const server = createGenerativeApiServer({runtime, hostAdapter});
+  const port = Number(process.env.PORT || 8080);
+  const host = process.env.HOST || "127.0.0.1";
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT is invalid");
+  server.listen(port, host, () => process.stdout.write("OpenMind Generative API listening on " + host + ":" + port + "\n"));
+  const shutdown = () => server.close(async () => {
+    if (typeof hostAdapter.close === "function") await hostAdapter.close();
+    process.exit(0);
+  });
+  process.once("SIGTERM", shutdown);
+  process.once("SIGINT", shutdown);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch(error => {
+    process.stderr.write("OpenMind API startup failed: " + (error?.message || String(error)) + "\n");
+    process.exitCode = 1;
+  });
+}
