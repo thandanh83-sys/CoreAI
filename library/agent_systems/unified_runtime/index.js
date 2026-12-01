@@ -73,7 +73,7 @@ export class UnifiedRuntime {
     return this.handle(envelope, {trustedPrincipal: principal, signal});
   }
 
-  async handle(envelope, {trustedPrincipal, signal = null} = {}) {
+  async handle(envelope, {trustedPrincipal, signal = null, planApproval = null} = {}) {
     const requestId = isRecord(envelope) && typeof envelope.requestId === "string" ? envelope.requestId : null;
     let principal;
     try {
@@ -141,7 +141,8 @@ export class UnifiedRuntime {
       goal: {intent: envelope.task.intent || "general-task", text: envelope.task.description},
       input: processedInput,
       context: envelope.context || {},
-      requestedCapabilities: envelope.task.requestedCapabilities || []
+      requestedCapabilities: envelope.task.requestedCapabilities || [],
+      planApproval
     };
 
     let plan;
