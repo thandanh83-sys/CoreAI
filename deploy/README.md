@@ -79,3 +79,11 @@ The API is published only on host loopback. Configure TLS, WAF, network segmenta
 - Perform external penetration testing, identity-provider review, authorization review, disaster-recovery tests, load tests and privacy/retention review.
 
 A green CI run verifies repository tests. It cannot prove the security of external extensions, live provider connectivity, production network isolation or a real deployment.
+
+## Readiness and verification
+
+The deployment readiness endpoint is fail-closed. The host adapter checks the shared PostgreSQL ledger's table existence and runtime-role privileges, probes configured model providers, requires a verified HostAgent, and—when `OPENMIND_MEDIA_ENABLED=true`—requires tenant-aware asset resolution/storage plus the configured image, audio transcription, audio synthesis and text-document handlers. A configured provider entry alone is not considered connected.
+
+The CI deployment job now runs the real ledger integration test as the restricted `openmind_runtime` database role. It verifies the ledger readiness probe, append/verify behavior and denial of UPDATE/DELETE on audit events. This is an automated integration test against an ephemeral PostgreSQL service; it is not a production penetration test or a deployment to the operator's infrastructure.
+
+The PlatformProfiler records trusted host OS/runtime and resource telemetry, and enforces request part/byte budgets before orchestration. Its concurrency value is advisory; deployment-level concurrency, rate limiting and resource limits remain separate controls.
