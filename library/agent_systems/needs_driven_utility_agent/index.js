@@ -19,6 +19,7 @@ function requirePayload(payload) {
 
 export const NeedsDrivenUtilityAgent = {
   agentInfo: {
+    id:"agent:needs-driven-utility",
     key: "needs-driven-utility",
     name: "Needs-Driven Utility Agent",
     capabilities: {
