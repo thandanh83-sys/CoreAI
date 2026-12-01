@@ -326,7 +326,7 @@ export async function createOpenMindMasterNetwork(options = {}) {
   const {masterProfiles:providedProfiles=null,catalogIndexPath:catalogPath=catalogIndexPath,core=openMindCore,
    identityRegistry:providedIdentityRegistry=null,messageBus:providedMessageBus=null,transportHub:providedTransportHub=null,
    durableQueue:providedDurableQueue=null,maxParallelMasters:providedMaxParallelMasters=null,
-   authorizeIdentityAction=async()=>false,...masterOptions}=options;
+   authorizeIdentityAction=async()=>false,resolveIdentityPermissions=null,...masterOptions}=options;
   const index=JSON.parse(await readFile(catalogPath,"utf8")),profiles=providedProfiles||index.master_profiles;
   if(!Array.isArray(profiles)||!profiles.length)throw new Error("CATALOG/index.json must define master_profiles");
   const primaryProfiles=profiles.filter(profile=>profile?.role==="primary");
@@ -372,7 +372,11 @@ export async function createOpenMindMasterNetwork(options = {}) {
   // calls automatically join this same bus after passing the manifest and identity checks.
   const participantReport=AgentRegistry.bindMessageBus({messageBus,identityRegistry});
   council.agentRegistrationReport=participantReport;
-  const identityRuntime=new OpenMindIdentityRuntime({identityRegistry,messageBus,masterCouncil:council,authorize:authorizeIdentityAction});
+  const identityRuntime=new OpenMindIdentityRuntime({
+   identityRegistry,messageBus,masterCouncil:council,
+   authorize:authorizeIdentityAction,
+   resolvePermissions:resolveIdentityPermissions
+  });
   const existingIdentityRuntime=core.getService("identityRuntime");
   if(existingIdentityRuntime!==identityRuntime)core.registerService("identityRuntime",identityRuntime,{replace:Boolean(existingIdentityRuntime)});
   council.identityRuntime=identityRuntime;
