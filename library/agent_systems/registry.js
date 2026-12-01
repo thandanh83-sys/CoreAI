@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { componentRegistry, openMindCore } from "../core_systems/component_registry.js";
 import { FileIdentityRegistry } from "../core_systems/file_identity_registry.js";
 import { IdentityMessageBus } from "../core_systems/identity_message_bus.js";
+import { OpenMindIdentityRuntime } from "../core_systems/identity_runtime.js";
 import { defaultAgentCompetencyTraining } from "./registered_agent_competency_training/index.js";
 
 const libraryRoot = resolve(fileURLToPath(new URL("..",import.meta.url)));
@@ -324,7 +325,8 @@ export async function createOpenMindMasterNetwork(options = {}) {
   if(!options||typeof options!=="object"||Array.isArray(options))throw new TypeError("options must be an object");
   const {masterProfiles:providedProfiles=null,catalogIndexPath:catalogPath=catalogIndexPath,core=openMindCore,
    identityRegistry:providedIdentityRegistry=null,messageBus:providedMessageBus=null,transportHub:providedTransportHub=null,
-   durableQueue:providedDurableQueue=null,maxParallelMasters:providedMaxParallelMasters=null,...masterOptions}=options;
+   durableQueue:providedDurableQueue=null,maxParallelMasters:providedMaxParallelMasters=null,
+   authorizeIdentityAction=async()=>false,...masterOptions}=options;
   const index=JSON.parse(await readFile(catalogPath,"utf8")),profiles=providedProfiles||index.master_profiles;
   if(!Array.isArray(profiles)||!profiles.length)throw new Error("CATALOG/index.json must define master_profiles");
   const primaryProfiles=profiles.filter(profile=>profile?.role==="primary");
@@ -370,6 +372,10 @@ export async function createOpenMindMasterNetwork(options = {}) {
   // calls automatically join this same bus after passing the manifest and identity checks.
   const participantReport=AgentRegistry.bindMessageBus({messageBus,identityRegistry});
   council.agentRegistrationReport=participantReport;
+  const identityRuntime=new OpenMindIdentityRuntime({identityRegistry,messageBus,masterCouncil:council,authorize:authorizeIdentityAction});
+  const existingIdentityRuntime=core.getService("identityRuntime");
+  if(existingIdentityRuntime!==identityRuntime)core.registerService("identityRuntime",identityRuntime,{replace:Boolean(existingIdentityRuntime)});
+  council.identityRuntime=identityRuntime;
   return council;
 }
 /**
