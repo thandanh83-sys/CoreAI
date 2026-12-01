@@ -187,13 +187,19 @@ export class HostAgent {
     }
     if (!verified) return {ok: false, status: "denied", code: "APPROVED_PLAN_NOT_VERIFIED"};
 
-    const capabilities = [...new Set(plan.nodes.map(node => node?.capability).filter(
-      capability => typeof capability === "string" && capability.trim()
-    ))];
-    if (capabilities.length !== plan.nodes.length &&
-        plan.nodes.some(node => !isRecord(node) || typeof node.capability !== "string" || !node.capability.trim())) {
+    const nodeIdPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+    const validNodes = plan.nodes.every(node =>
+      isRecord(node) &&
+      typeof node.id === "string" && nodeIdPattern.test(node.id) &&
+      typeof node.capability === "string" && node.capability.trim() &&
+      (node.dependsOn === undefined || (Array.isArray(node.dependsOn) && node.dependsOn.every(id => typeof id === "string"))) &&
+      (node.requiresApproval === undefined || typeof node.requiresApproval === "boolean") &&
+      (node.agentKey === undefined || (typeof node.agentKey === "string" && nodeIdPattern.test(node.agentKey)))
+    );
+    if (!validNodes || new Set(plan.nodes.map(node => node.id)).size !== plan.nodes.length) {
       return {ok: false, status: "rejected", code: "INVALID_APPROVED_PLAN_NODES"};
     }
+    const capabilities = [...new Set(plan.nodes.map(node => node.capability))];
     const playbook = {
       id: "unified-approved-plan",
       version: "1.0.0",
