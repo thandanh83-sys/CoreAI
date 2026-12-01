@@ -102,13 +102,14 @@ export class AgentCompetencyTrainingSystem {
       excludedIds.has(item.id) ||
       item.tags.some(tag => excludedTags.has(tag))
     );
+    const invalidAgentComponents = registered.filter(item => !excluded.includes(item) && (typeof item.agentKey !== "string" || !item.agentKey.trim()));
     const eligible = registered.filter(item => !excluded.includes(item) && typeof item.agentKey === "string" && item.agentKey.trim());
     const eligibleAgentKeys = [...new Set(eligible.map(item => item.agentKey))].sort();
     const coveredAgentKeys = eligibleAgentKeys.filter(key => Boolean(this.curriculum.agents[key]));
     const uncoveredAgentKeys = eligibleAgentKeys.filter(key => !this.curriculum.agents[key]);
     const staleProfileKeys = Object.keys(this.curriculum.agents).filter(key => !eligibleAgentKeys.includes(key)).sort();
     return {
-      status: uncoveredAgentKeys.length || staleProfileKeys.length ? "COVERAGE_GAPS" : "COVERAGE_COMPLETE",
+      status: uncoveredAgentKeys.length || staleProfileKeys.length || invalidAgentComponents.length ? "COVERAGE_GAPS" : "COVERAGE_COMPLETE",
       registeredEnabledAgentCount: registered.length,
       eligibleAgentKeys,
       coveredAgentKeys,
@@ -116,6 +117,7 @@ export class AgentCompetencyTrainingSystem {
       staleProfileKeys,
       excludedAgentKeys: excluded.map(item => item.agentKey).filter(Boolean).sort(),
       excludedComponentIds: excluded.map(item => item.id).filter(Boolean).sort(),
+      invalidAgentComponentIds: invalidAgentComponents.map(item => item.id).filter(Boolean).sort(),
       nonAgentComponentsIgnored: normalized.filter(item => item.type !== "agent").length
     };
   }
