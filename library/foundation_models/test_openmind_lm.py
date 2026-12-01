@@ -235,6 +235,26 @@ class LocalTeacherPipelineTests(unittest.TestCase):
 
 
 
+class CheckpointReadinessTests(unittest.TestCase):
+    def test_checkpoint_status_reports_missing_checkpoint_without_claiming_readiness(self):
+        from openmind_lm import inspect_checkpoint
+        with tempfile.TemporaryDirectory() as directory:
+            result = inspect_checkpoint(Path(directory) / "missing.pt")
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["status"], "missing")
+        self.assertEqual(result["code"], "OM0_CHECKPOINT_NOT_FOUND")
+
+    def test_checkpoint_status_rejects_corrupt_checkpoint(self):
+        from openmind_lm import inspect_checkpoint
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "corrupt.pt"
+            path.write_bytes(b"not-a-pytorch-checkpoint")
+            result = inspect_checkpoint(path, "cpu")
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["status"], "invalid")
+        self.assertEqual(result["code"], "OM0_CHECKPOINT_INVALID")
+
+
 class StarterCorpusTests(unittest.TestCase):
     def test_subject_corpora_are_present_and_loadable(self):
         from openmind_lm import _read_corpus
