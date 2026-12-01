@@ -447,6 +447,7 @@ export class OpenMindGenerativeRuntime {
     botPolicy = null,
     botEventBus = null,
     requestValidator = new PlatformRequestValidator(),
+    mediaRouter = null,
     eventBus = null,
     knowledge = null,
     systemPrompt = DEFAULT_SYSTEM_PROMPT
@@ -473,6 +474,9 @@ export class OpenMindGenerativeRuntime {
     if (requestValidator !== null && typeof requestValidator.assertAuthenticatedPrincipal !== "function") {
       throw new TypeError("requestValidator must implement assertAuthenticatedPrincipal()");
     }
+    if (mediaRouter !== null && typeof mediaRouter.processAssetPart !== "function") {
+      throw new TypeError("mediaRouter must implement processAssetPart()");
+    }
     if (eventBus !== null && typeof eventBus.publish !== "function") {
       throw new TypeError("eventBus must implement publish()");
     }
@@ -487,6 +491,7 @@ export class OpenMindGenerativeRuntime {
     this.conversation = conversation;
     this.systemPrompt = systemPrompt.trim();
     this.requestValidator = requestValidator;
+    this.mediaRouter = mediaRouter;
     this.eventBus = eventBus;
     this.knowledge = knowledge;
     this.literarySpecialists = knowledge ? new VietnameseLiteratureSpecialistNetwork({
@@ -877,10 +882,33 @@ export class OpenMindGenerativeRuntime {
       return { ok: false, status: "expired", code: "REQUEST_DEADLINE_EXPIRED", requestId };
     }
     const parts = envelope.input.parts;
-    if (!parts.every(part => part.type === "text")) {
+    const messageParts = [];
+    for (const part of parts) {
+      if (part.type === "text") {
+        messageParts.push(part.text);
+        continue;
+      }
+      if (part.type === "asset_ref" && this.mediaRouter) {
+        const mediaResult = await this.mediaRouter.processAssetPart({
+          part,
+          principal: trustedPrincipal,
+          requestId,
+          signal
+        });
+        if (mediaResult?.ok !== true || typeof mediaResult.text !== "string") {
+          return {
+            ok: false,
+            status: mediaResult?.status || "unsupported",
+            code: mediaResult?.code || "PLATFORM_MODALITY_ADAPTER_REQUIRED",
+            requestId
+          };
+        }
+        messageParts.push("[Đã xử lý tệp " + part.mediaType + "]:\n" + mediaResult.text);
+        continue;
+      }
       return { ok: false, status: "unsupported", code: "PLATFORM_MODALITY_ADAPTER_REQUIRED", requestId };
     }
-    const message = parts.map(part => part.text).join("\n").trim();
+    const message = messageParts.join("\n").trim();
     if (!message) return { ok: false, status: "rejected", code: "EMPTY_TEXT_INPUT", requestId };
     if (signal?.aborted) return { ok: false, status: "cancelled", code: "REQUEST_ABORTED", requestId };
 
@@ -1067,6 +1095,7 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     botPolicy: options.botPolicy || core.getService("botPolicy") || null,
     botEventBus: options.botEventBus || core.getService("eventBus") || null,
     requestValidator: options.requestValidator || new PlatformRequestValidator(),
+    mediaRouter: options.mediaRouter || core.getService("mediaCapabilityRouter") || null,
     eventBus: options.eventBus || core.getService("eventBus") || null,
     knowledge,
     systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT
