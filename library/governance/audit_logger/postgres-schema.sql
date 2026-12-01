@@ -31,3 +31,21 @@ CREATE INDEX IF NOT EXISTS openmind_audit_events_scope_recorded_idx
   ON openmind_audit_events(scope_id, recorded_at DESC);
 
 -- Do not grant UPDATE or DELETE on openmind_audit_events to the runtime role.
+
+
+-- Tenant/owner-scoped binary assets for the built-in multimodal request path.
+-- Runtime may append and read assets but cannot rewrite or delete stored bytes.
+CREATE TABLE IF NOT EXISTS openmind_media_assets (
+  asset_id UUID PRIMARY KEY,
+  scope_id CHAR(64) NOT NULL,
+  owner_id CHAR(64) NOT NULL,
+  media_type VARCHAR(32) NOT NULL CHECK (media_type IN ('image','audio','document')),
+  content_type VARCHAR(128) NOT NULL,
+  file_name VARCHAR(120),
+  content BYTEA NOT NULL,
+  sha256 CHAR(64) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS openmind_media_assets_owner_idx
+  ON openmind_media_assets(scope_id, owner_id, created_at DESC);
