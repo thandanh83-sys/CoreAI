@@ -69,6 +69,16 @@ Unreviewed teacher output is not used for training. teacher_prompts.jsonl contai
 
 The repository includes a small UTF-8 starter corpus in `training-data/om0/`, separated into mathematics, physics, chemistry, biology, programming, literature, English, reasoning and general knowledge. These authored examples support smoke tests and initial experiments; they are not a large-scale pretraining dataset and do not guarantee strong answer quality.
 
+## Verify the local checkpoint before serving
+
+Check whether a checkpoint exists and whether its metadata and model weights load strictly:
+
+~~~bash
+python library/foundation_models/openmind_lm.py status --checkpoint artifacts/openmind-om0.pt --device auto
+~~~
+
+The command returns `ready` only after loading the checkpoint and validating the model state dictionary. A missing or corrupt checkpoint exits with a non-zero status. It does not create a checkpoint or claim that training has completed.
+
 ## Train a new OM-0 checkpoint
 
 From the repository root, after activating the virtual environment and installing PyTorch:
