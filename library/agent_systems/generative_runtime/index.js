@@ -713,7 +713,8 @@ export class OpenMindGenerativeRuntime {
     const masterCouncil = this.masterCouncil;
     return {
       ok: true,
-      runtime: "openmind-generative-ai",
+      runtime: "openmind-generative-runtime",
+      system: "openmind-generative-ai",
       entrypoint: "OpenMindGenerativeRuntime",
       architecture: this.getArchitecture(),
       generationConfigured: conversationConfigured,
