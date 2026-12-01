@@ -11,7 +11,7 @@ export class InformationStore {
     if (typeof tenantId !== "string" || !tenantId.trim()) throw new TypeError("tenantId is required");
     if (typeof id !== "string" || !id.trim()) throw new TypeError("id is required");
     if (!Array.isArray(tags) || tags.some(tag => typeof tag !== "string")) throw new TypeError("tags must be strings");
-    const key = tenantId + ":" + id;
+    const key = JSON.stringify([tenantId, id]);
     const previous = this.records.get(key);
     const record = Object.freeze({
       tenantId, id, version:(previous?.version || 0) + 1,
@@ -24,7 +24,7 @@ export class InformationStore {
 
   get({ tenantId, id } = {}) {
     if (typeof tenantId !== "string" || typeof id !== "string") return null;
-    const record = this.records.get(tenantId + ":" + id);
+    const record = this.records.get(JSON.stringify([tenantId, id]));
     return record ? clone(record) : null;
   }
 
@@ -41,6 +41,6 @@ export class InformationStore {
 
   delete({ tenantId, id } = {}) {
     if (typeof tenantId !== "string" || typeof id !== "string") return false;
-    return this.records.delete(tenantId + ":" + id);
+    return this.records.delete(JSON.stringify([tenantId, id]));
   }
 }
