@@ -89,6 +89,17 @@ export class UnifiedRuntime {
       });
     }
 
+    if (this.requireDistributedAudit) {
+      if (!this.auditLogger || typeof this.auditLogger.healthCheck !== "function") {
+        return this._safeFailure("AUDIT_UNAVAILABLE", "audit-preflight", requestId);
+      }
+      try {
+        const auditHealth = await this.auditLogger.healthCheck();
+        if (auditHealth?.ok !== true) return this._safeFailure("AUDIT_UNAVAILABLE", "audit-preflight", requestId);
+      } catch {
+        return this._safeFailure("AUDIT_UNAVAILABLE", "audit-preflight", requestId);
+      }
+    }
     if (signal?.aborted) return this._safeFailure("REQUEST_CANCELLED", "request-preflight", requestId);
     const now = this.clock();
     if (!(now instanceof Date) || !Number.isFinite(now.getTime())) throw new TypeError("clock must return a valid Date");
