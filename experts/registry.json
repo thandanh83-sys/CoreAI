@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "openmind-shared-expert-registry-v1",
+  "status": "DISCOVERY_INDEX_ONLY",
+  "runtime_registry": "library/expert_systems/index.js",
+  "shared_capability_registry": "library/capabilities/index.js",
+  "entries": [
+    {
+      "id": "vietnamese-literature-specialist-network",
+      "type": "domain-expert-network",
+      "shared": true,
+      "adapter": "library/expert_systems/vietnamese_literature.js",
+      "implementation": "library/knowledge_systems/vietnamese_literature/specialists.js",
+      "status": "CONDITIONALLY_AVAILABLE",
+      "registration_rule": "Only specialists reported available by the network are registered; translation requires a supplied conversation adapter.",
+      "domain_keys": [
+        "literature",
+        "poetics",
+        "knowledge",
+        "history",
+        "analysis",
+        "khuc-tan-thuong",
+        "goi-mo",
+        "character",
+        "comparison",
+        "translation",
+        "fortune"
+      ]
+    }
+  ],
+  "shared_capabilities": {
+    "registry": "library/capabilities/index.js",
+    "modules": [
+      "coordination",
+      "domain_expertise",
+      "information_management",
+      "presentation",
+      "psychological_understanding",
+      "question_answering",
+      "reading_comprehension",
+      "synthesis"
+    ],
+    "status": "IMPLEMENTED_MODULES_WITH_EXPLICIT_CONTRACTS"
+  },
+  "specialized_ai_root": "library/specialized_ai/",
+  "non_generative_ai_registry": "library/ai_systems/index.js",
+  "policy": "Add one file/module per expert implementation, register it once, provide a stable ID/domain, explicit dependencies and tests. Do not create placeholder experts that claim to be operational."
+}

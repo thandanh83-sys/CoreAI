@@ -38,7 +38,10 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`library/foundation_models/om0_model.py`](library/foundation_models/om0_model.py) | Tokenizer, cấu hình và kiến trúc Transformer OM-0 |
 | [`library/foundation_models/om0_training.py`](library/foundation_models/om0_training.py) | Đọc corpus, kiểm tra dữ liệu, huấn luyện và checkpoint |
 | [`library/foundation_models/om0_server.py`](library/foundation_models/om0_server.py) | API suy luận cục bộ chỉ bind loopback |
+| [`ai/registry.json`](ai/registry.json) | Bản đồ điều hướng trung tâm cho Agent, Bot, Skill, Prompt, Expert và các lớp AI dùng chung |
+| [`agents/registry.json`](agents/registry.json) | Chỉ mục Agent trỏ đến catalog có thẩm quyền, không sao chép định nghĩa |
 | [`agents/bots/registry.json`](agents/bots/registry.json) | 9 bot blueprint được ánh xạ sang component nội bộ; chưa phải runtime |
+| [`experts/registry.json`](experts/registry.json) | Chỉ mục chuyên gia dùng chung và capability nền |
 | [`experiments/capability-fusion-lab/`](experiments/capability-fusion-lab/README.md) | Ma trận giả thuyết và phòng thí nghiệm va chạm |
 | [`docs/OPENMIND_REPOSITORY_MAP.md`](docs/OPENMIND_REPOSITORY_MAP.md) | Bản đồ tổng thể repository, các miền hệ thống và luồng request |
 | [`docs/OPENMIND_FILE_ARCHITECTURE.md`](docs/OPENMIND_FILE_ARCHITECTURE.md) | Bản đồ từng file, I/O contract, lifecycle và composability |

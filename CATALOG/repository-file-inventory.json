@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive Git tree at parent commit bdbd6ad8153dca9ee3597484b02488c67d95585b; refreshed with all current tracked blobs plus docs/OPENMIND_REPOSITORY_MAP.md and part-011 architecture shard.",
+  "generated_from": "Complete recursive Git tree at 9162a3d792370a39f64735849f8797163f27e9bf; refreshed to include 12 existing unindexed files and five new AI resource organization files plus architecture shard part-012.",
   "branch": "main",
-  "snapshot_commit": "bdbd6ad8153dca9ee3597484b02488c67d95585b",
+  "snapshot_commit": "9162a3d792370a39f64735849f8797163f27e9bf",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1430,
-    "tracked_blobs": 1002,
+    "tree_entries": 1451,
+    "tracked_blobs": 1020,
     "submodule_gitlinks": 64,
-    "tracked_entries": 1066
+    "tracked_entries": 1084
   },
   "top_level_file_counts": {
     ".github": 1,
     ".gitignore": 1,
     ".gitmodules": 1,
     ".nojekyll": 1,
-    "CATALOG": 33,
+    "CATALOG": 34,
     "README.md": 1,
-    "agents": 2,
+    "agents": 3,
     "assets": 32,
     "configs": 11,
     "css": 1,
@@ -28,21 +28,23 @@
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 372,
+    "library": 374,
     "pages": 5,
     "playbooks": 2,
     "prompts": 22,
     "schemas": 12,
     "scripts": 17,
-    "skills": 21,
+    "skills": 30,
     "sources": 351,
-    "tools": 4,
-    "training-data": 9
+    "tools": 5,
+    "training-data": 9,
+    "ai": 2,
+    "experts": 2
   },
   "library_file_counts_by_domain": {
     "(root)": 3,
     "adapters": 15,
-    "agent_systems": 64,
+    "agent_systems": 66,
     "ai_systems": 2,
     "capabilities": 11,
     "conversation_systems": 8,
@@ -90,7 +92,7 @@
     "speech-generation-interface": 5,
     "vietnamese-knowledge-and-retrieval": 44
   },
-  "size_note": "Blob sizes are UTF-8 byte counts from Git or exact generated contents. The inventory file itself keeps a null size to avoid a self-referential count. Submodule internals are outside the parent inventory.",
+  "size_note": "UTF-8 Git blob byte sizes. Inventory's own size is null to avoid self-reference; parent repository inventory excludes submodule internals.",
   "tracked_files": [
     {
       "path": ".github/workflows/openmind-checks.yml",
@@ -154,7 +156,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 192309,
+      "size": 192491,
       "mode": "100644"
     },
     {
@@ -210,6 +212,11 @@
     {
       "path": "CATALOG/file-architecture-map/files/part-011.json",
       "size": 113876,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-012.json",
+      "size": null,
       "mode": "100644"
     },
     {
@@ -279,17 +286,32 @@
     },
     {
       "path": "README.md",
-      "size": 13745,
+      "size": 14154,
       "mode": "100644"
     },
     {
       "path": "agents/README.md",
-      "size": 1067,
+      "size": 1479,
       "mode": "100644"
     },
     {
       "path": "agents/bots/registry.json",
-      "size": 31591,
+      "size": 35222,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/registry.json",
+      "size": 2450,
+      "mode": "100644"
+    },
+    {
+      "path": "ai/README.md",
+      "size": 4636,
+      "mode": "100644"
+    },
+    {
+      "path": "ai/registry.json",
+      "size": 4354,
       "mode": "100644"
     },
     {
@@ -919,7 +941,7 @@
     },
     {
       "path": "docs/REGISTERED_AGENT_COMPETENCY_TRAINING.md",
-      "size": 2780,
+      "size": 4345,
       "mode": "100644"
     },
     {
@@ -1010,6 +1032,16 @@
     {
       "path": "experiments/capability-fusion-lab/tests/composition.integration.test.mjs",
       "size": 12332,
+      "mode": "100644"
+    },
+    {
+      "path": "experts/README.md",
+      "size": 1856,
+      "mode": "100644"
+    },
+    {
+      "path": "experts/registry.json",
+      "size": 1693,
       "mode": "100644"
     },
     {
@@ -1323,6 +1355,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/agent_systems/registered_agent_competency_training/tests/RegisteredAgentCompetencyBenchmark.test.js",
+      "size": 2455,
+      "mode": "100644"
+    },
+    {
       "path": "library/agent_systems/registry.js",
       "size": 14049,
       "mode": "100644"
@@ -1340,6 +1377,11 @@
     {
       "path": "library/agent_systems/task_playbook_planner/tests/TaskPlaybookPlanner.test.js",
       "size": 6211,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_bot_runtime/bot-competency-contract.json",
+      "size": 10897,
       "mode": "100644"
     },
     {
@@ -3179,7 +3221,7 @@
     },
     {
       "path": "skills/README.md",
-      "size": 529,
+      "size": 813,
       "mode": "100644"
     },
     {
@@ -3280,6 +3322,51 @@
     {
       "path": "skills/agent-competencies/specialists/prompt-linter/rubric-report-validation.md",
       "size": 1486,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/bot-competencies/content-studio.md",
+      "size": 3213,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/bot-competencies/document-analyst.md",
+      "size": 3221,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/bot-competencies/multimodal-observer.md",
+      "size": 3239,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/bot-competencies/project-coordinator.md",
+      "size": 3240,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/bot-competencies/research-analyst.md",
+      "size": 3203,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/bot-competencies/robotics-researcher.md",
+      "size": 3263,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/bot-competencies/software-engineer.md",
+      "size": 3225,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/bot-competencies/study-tutor.md",
+      "size": 3159,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/bot-competencies/voice-assistant.md",
+      "size": 3176,
       "mode": "100644"
     },
     {
@@ -5039,7 +5126,7 @@
     },
     {
       "path": "tools/benchmarks/README.md",
-      "size": 1616,
+      "size": 1810,
       "mode": "100644"
     },
     {
@@ -5055,6 +5142,11 @@
     {
       "path": "tools/benchmarks/general-agent-competency-regression-suite.json",
       "size": 2929,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/benchmarks/registered-agent-competency-regression-suite.json",
+      "size": 25729,
       "mode": "100644"
     },
     {
@@ -5363,6 +5455,6 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
-  "verification_note": "Verified against the complete main tree at bdbd6ad8153dca9ee3597484b02488c67d95585b; 1002 parent-repository blobs and 64 pinned submodule gitlinks. Generated inventory, map and repository map are included in this snapshot.",
-  "count": 1002
+  "verification_note": "Verified against complete main tree 9162a3d792370a39f64735849f8797163f27e9bf; 1,020 parent blobs and 64 submodule gitlinks. Existing Bot Skills and competency benchmark files are preserved and now indexed.",
+  "count": 1020
 }

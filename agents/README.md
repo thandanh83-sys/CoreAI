@@ -11,3 +11,10 @@ Nine first-party task bots are registered in bots/registry.json and executed by 
 READY means the handler is registered and can accept a task. It does not mean all external tools, audio/video/image adapters, or model endpoints are deployed. Voice and multimodal processing require explicit modality adapters; repository writes and shell execution require sandbox tools and approval; robotics remains simulation/research-only.
 
 See ../docs/UNIFIED_INTELLIGENCE_RUNTIME.md for the current architecture and execution contracts.
+
+
+## Central discovery index
+
+- [Agent discovery index](registry.json) points to the authoritative Agent manifest in `CATALOG/agents.json`.
+- [AI resource map](../ai/README.md) connects Agents, Bots, Skills, Prompts and shared Experts without duplicating their definitions.
+- Agent implementations remain in `library/agent_systems/` until a reviewed compatibility migration updates manifests, imports and tests.

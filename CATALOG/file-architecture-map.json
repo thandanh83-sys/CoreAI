@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "bdbd6ad8153dca9ee3597484b02488c67d95585b",
-  "generated_from": "Refreshed from the complete GitHub recursive tree at bdbd6ad8153dca9ee3597484b02488c67d95585b; added all 108 paths missing from the previous inventory, the human-readable repository map and architecture shard part-011.",
+  "source_snapshot_commit": "9162a3d792370a39f64735849f8797163f27e9bf",
+  "generated_from": "Refreshed from complete main tree 9162a3d792370a39f64735849f8797163f27e9bf; incorporated 12 previously unindexed Bot competency/benchmark files and five new AI resource organization files, plus part-012.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1002,
-    "architecture_records": 1002,
+    "tracked_file_paths": 1020,
+    "architecture_records": 1020,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,30 +18,30 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 1002,
+    "file_count": 1020,
     "files_by_entity_class": {
-      "TestBenchmark": 98,
+      "TestBenchmark": 100,
       "Configuration": 21,
       "SourceReference": 352,
-      "MetadataCatalog": 29,
+      "MetadataCatalog": 32,
       "Agent": 12,
-      "ArchitectureMetadata": 8,
+      "ArchitectureMetadata": 9,
       "Platform": 1,
       "Proxy": 2,
-      "Documentation": 105,
+      "Documentation": 107,
       "Bot": 1,
       "Asset": 31,
       "UI": 8,
       "Module": 69,
       "AI": 20,
       "Unknown": 33,
-      "SchemaRule": 81,
+      "SchemaRule": 82,
       "PlatformAdapter": 12,
       "Core": 30,
       "Tooling": 29,
       "Playbook": 20,
       "KnowledgeData": 21,
-      "PromptTemplate": 19
+      "PromptTemplate": 28
     },
     "components": 69,
     "enabled_components": 68,
@@ -51,7 +51,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 213,
+    "files_needing_content_review": 225,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
@@ -4936,10 +4936,10 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1002,
-    "shard_count": 11,
+    "count": 1020,
+    "shard_count": 12,
     "records_per_shard": 160,
-    "strategy": "Preserve original sorted shards and supplemental parts 006-010; part-011 adds all paths missing from the prior snapshot plus the repository map and its own shard record. Keep generated/source-only artifacts distinct from native runtime.",
+    "strategy": "Preserve original shards 001-011. Part-012 adds all paths previously missing from inventory, five AI resource organization files and this shard. Existing implementation paths are not moved.",
     "shards": [
       {
         "path": "CATALOG/file-architecture-map/files/part-001.json",
@@ -5006,6 +5006,12 @@
         "count": 110,
         "first_path": "CATALOG/file-architecture-map/files/part-011.json",
         "last_path": "tools/benchmarks/general-agent-competency-regression-suite.json"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-012.json",
+        "count": 18,
+        "first_path": "agents/registry.json",
+        "last_path": "tools/benchmarks/registered-agent-competency-regression-suite.json"
       }
     ]
   }

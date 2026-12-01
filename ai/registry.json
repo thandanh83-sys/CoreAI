@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "openmind-ai-resource-map-v1",
+  "version": "1.0.0",
+  "status": "DISCOVERY_INDEX_ONLY",
+  "purpose": "Single navigation manifest for AI resources. It points to authoritative registries and independent implementation files; it does not duplicate runtime definitions or auto-load components.",
+  "authoritative_registries": {
+    "agents": "CATALOG/agents.json",
+    "bots": "agents/bots/registry.json",
+    "skill_prompt_pairs": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
+    "components": "CATALOG/index.json",
+    "dependencies": "CATALOG/dependencies.json"
+  },
+  "groups": {
+    "agents": {
+      "root": "agents/",
+      "registry": "agents/registry.json",
+      "authoritative_manifest": "CATALOG/agents.json",
+      "runtime_registry": "library/agent_systems/registry.js",
+      "implementation_root": "library/agent_systems/",
+      "note": "Agent source implementations remain in existing component directories under library/agent_systems for import and manifest compatibility. agents/ is the discovery surface during staged migration."
+    },
+    "bots": {
+      "root": "agents/bots/",
+      "registry": "agents/bots/registry.json",
+      "runtime": "library/agent_systems/unified_bot_runtime/index.js",
+      "skills_root": "skills/bot-competencies/",
+      "count": 9,
+      "lifecycle": "BLUEPRINT_REGISTRY_NOT_DEPLOYMENT_PROOF"
+    },
+    "skills": {
+      "root": "skills/",
+      "agent_competencies": "skills/agent-competencies/",
+      "bot_competencies": "skills/bot-competencies/",
+      "paired_registry": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
+      "storage_rule": "One Skill per file with a globally unique Skill ID."
+    },
+    "prompts": {
+      "root": "prompts/",
+      "agent_competencies": "prompts/agent-competencies/",
+      "paired_registry": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
+      "storage_rule": "One Prompt per file with a globally unique Prompt ID; one-to-one pairing is declared in the paired registry."
+    },
+    "shared_experts": {
+      "root": "experts/",
+      "registry": "experts/registry.json",
+      "runtime_registry": "library/expert_systems/index.js",
+      "implementations_root": "library/expert_systems/",
+      "shared_foundations": {
+        "capabilities": "library/capabilities/index.js",
+        "knowledge_specialists": "library/knowledge_systems/vietnamese_literature/specialists.js",
+        "specialist_ai": "library/specialized_ai/",
+        "non_generative_ai": "library/ai_systems/index.js"
+      },
+      "note": "Expert definitions are shared domain handlers, not copies of Agents. Only implemented and dependency-ready experts should be registered."
+    },
+    "generative_ai": {
+      "runtime": "library/agent_systems/generative_runtime/index.js",
+      "provider_router": "library/data_and_model_adapters/model_provider_router/index.js",
+      "foundation_models": "library/foundation_models/",
+      "note": "Provider/model readiness depends on host configuration and model availability."
+    },
+    "knowledge_and_memory": {
+      "knowledge": "library/knowledge_systems/",
+      "memory": "library/memory_systems/",
+      "retrieval_agent": "library/agent_systems/local_knowledge_agent/"
+    },
+    "governance_and_execution": {
+      "governance": "library/governance/",
+      "host_agent": "library/agent_systems/host_agent/",
+      "request_validation": "library/validation_and_safety/platform_request_validator/"
+    }
+  },
+  "organization_rules": [
+    "Keep ai/registry.json as an index only; never place implementation code or every prompt body in it.",
+    "Keep each Agent, Bot Skill, Agent Skill, Prompt and domain Expert in an independent file or component folder.",
+    "Shared experts and capabilities are registered once and referenced by Agents; do not copy shared implementations into each Agent.",
+    "Keep authoritative runtime manifests separate from navigation maps and generated catalogs.",
+    "Do not move existing library implementation paths until imports, component manifests, tests and deployment references have compatibility coverage.",
+    "Mark blueprints, drafts, reference snapshots and production-ready implementations with distinct lifecycle states."
+  ]
+}
