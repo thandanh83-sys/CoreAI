@@ -135,3 +135,12 @@ https://github.com/thandanh83-sys/OpenMind/actions/runs/46554960759
 - Probe the configured provider: `npm --prefix library run ai:health`.
 - Validate the local OM-0 checkpoint before serving: `python library/foundation_models/openmind_lm.py status --checkpoint artifacts/openmind-om0.pt --device auto`.
 - Connect media processors by constructing `MediaCapabilityRouter` with host asset resolver/storage callbacks and registering explicit handlers. The repository does not install model weights or media storage automatically.
+
+
+## Canonical generative AI composition root
+
+The canonical application entrypoint is now `OpenMindGenerativeRuntime` in `library/agent_systems/generative_runtime/`. New platform adapters should call `runtime.handle(envelope, { principal, signal })`; `handlePlatformRequest()` remains for compatibility. Trusted application callers may use `generate()`, `plan()`, `run()`, bot/specialist methods and read-only diagnostics. The runtime exposes `getArchitecture()` and includes the five-layer implementation map in `getStatus().architecture`.
+
+The canonical architecture, component mapping, request flow and explicit implementation limits are documented in [OPENMIND_GENERATIVE_AI_ARCHITECTURE.md](OPENMIND_GENERATIVE_AI_ARCHITECTURE.md). This document remains the detailed integration and runtime-wiring audit; it is subordinate to that architecture decision.
+
+The separate `library/agent_systems/unified_runtime/` engine remains independently testable and is not silently substituted for the existing generative request path. The current generative runtime composes the Master Council, live AgentRegistry, UnifiedBotRuntime, provider-backed conversation, knowledge/specialists and HostAgent governance path. Any future merger with the lower-level engine must retain one authenticated ingress and exact-plan approval binding; it must not create a second public request path or bypass HostAgent.
