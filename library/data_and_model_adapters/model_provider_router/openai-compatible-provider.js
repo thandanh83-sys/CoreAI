@@ -141,7 +141,9 @@ export function createOpenAICompatibleProvider({
         const modelAvailable = models
           ? models.some(item => item && (item.id === modelId || item.name === modelId))
           : null;
-        return { ok: true, status: "reachable", providerId: id, model: modelId, modelAvailable };
+        return modelAvailable === true
+          ? { ok: true, status: "reachable", providerId: id, model: modelId, modelAvailable: true }
+          : { ok: false, status: "unverified", code: "MODEL_PROVIDER_MODEL_UNVERIFIED", providerId: id, model: modelId, modelAvailable };
       } catch {
         return {
           ok: false,
