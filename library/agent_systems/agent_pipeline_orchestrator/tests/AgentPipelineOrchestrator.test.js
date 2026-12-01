@@ -447,3 +447,37 @@ test("aggregateResults rejects conflicting node contracts instead of silently ch
  assert.equal(result.conflicts[0].nodeId,"shared");
  assert.equal(result.executable,false);
 });
+
+
+test("master council aggregates cross-master execution results and preserves partial failures", async () => {
+ const primary={id:"primary",plan:async()=>({ok:true}),run:async()=>({ok:true})};
+ const council=new OpenMindMasterCouncil({primary});
+ const aggregate=council.aggregateMasterResults([
+  {taskId:"k-1",masterId:"knowledge-master",domain:"knowledge",status:"fulfilled",
+   result:{ok:true,summary:"Found three grounded sources.",output:{text:"Knowledge result."},
+    artifacts:[{id:"shared-report",content:"source-backed"}]}},
+  {taskId:"q-1",masterId:"quality-master",domain:"quality",status:"fulfilled",
+   result:{ok:true,summary:"Validation passed.",artifacts:[{id:"shared-report",content:"different-version"}]}},
+  {taskId:"w-1",masterId:"workflow-master",domain:"workflow",status:"rejected",
+   error:{code:"MASTER_TIMEOUT"}}
+ ]);
+ assert.equal(aggregate.status,"partial");
+ assert.equal(aggregate.successful,2);
+ assert.equal(aggregate.failed,1);
+ assert.deepEqual(aggregate.sourceMasters,["knowledge-master","quality-master","workflow-master"]);
+ assert.equal(aggregate.summaries.length,2);
+ assert.equal(aggregate.conflicts.length,1);
+ assert.equal(aggregate.conflicts[0].artifactId,"shared-report");
+ assert.equal(aggregate.requiresPrimaryReview,true);
+ assert.equal(aggregate.executable,false);
+ assert.equal(aggregate.contributions.length,3);
+});
+
+test("master result aggregation reports an empty input without fabricating a result", () => {
+ const primary={id:"primary",plan:async()=>({ok:true}),run:async()=>({ok:true})};
+ const council=new OpenMindMasterCouncil({primary});
+ const result=council.aggregateMasterResults([]);
+ assert.equal(result.status,"empty");
+ assert.equal(result.total,0);
+ assert.deepEqual(result.contributions,[]);
+});
