@@ -907,7 +907,7 @@ export class OpenMindGenerativeRuntime {
           stages: ["specialist-ai", "agents-and-bots", "knowledge-retrieval", "generation", "context-synthesis"],
           status: "IMPLEMENTED_WITH_LIMITS",
           components: ["GenerativeConversation", "ModelProviderRouter", "UnifiedBotRuntime", "VietnameseLiteratureSpecialistNetwork", "VietnameseLiteratureKnowledge", "ResponseNormalizer"],
-          limits: ["provider availability depends on host configuration", "catalog search is not vector retrieval", "each modality needs its own installed adapter"]
+          limits: ["provider availability depends on configured endpoint, model and credentials", "catalog search is not vector retrieval", "PDF/video and non-default modalities need additional reviewed adapters"]
         },
         {
           id: "governance-execution",
@@ -921,13 +921,13 @@ export class OpenMindGenerativeRuntime {
           stages: ["response-normalization", "request-lifecycle-events", "execution-status"],
           status: "IMPLEMENTED_WITH_LIMITS",
           components: ["ResponseNormalizer", "Core EventBus", "HostAgent audit hooks"],
-          limits: ["PostgresAuditLedger adapter is available but requires a shared PostgreSQL service and host-injected pool", "local AuditLogger remains single-host storage", "normalization does not prove factual correctness"]
+          limits: ["production host adapter wires PostgresAuditLedger and requires a healthy shared PostgreSQL service", "local AuditLogger remains single-host storage and is rejected by distributed-audit production policy", "normalization does not prove factual correctness"]
         }
       ],
       crossCutting: {
         capabilityRegistry: "AgentRegistry + component registry + read-only catalogs",
         sharedContext: "request-scoped context, knowledge evidence and Core run context",
-        audit: this.auditLogger ? "host-injected metadata audit adapter; inspect adapter status before production" : "not configured; execution fails closed",
+        audit: this.auditLogger?.constructor?.name === "PostgresAuditLedger" ? "shared PostgreSQL transactional hash-chain ledger" : this.auditLogger ? "local or host-injected audit adapter; not accepted as distributed production audit" : "not configured; execution fails closed",
         orchestration: "UnifiedRuntime is the default authenticated request pipeline",
         executionBoundary: "HostAgent"
       }
@@ -971,7 +971,7 @@ export class OpenMindGenerativeRuntime {
         supportedTaskIntents: ["generative.reply", "generative.plan", "generative.execute"],
         executionMode: "unified-governed-synchronous",
         asyncDispatch: false,
-        mediaAdapters: Boolean(this.mediaRouter)
+        mediaAdapters: Boolean(this.mediaRouter),\n        requireDistributedAudit: this.requireDistributedAudit
       },
       audit: {
         configured: Boolean(this.auditLogger),
