@@ -98,50 +98,50 @@
   {
     "file_id": "om-file:library/agent_systems/package.json",
     "path": "library/agent_systems/package.json",
-    "entity_class": "Unknown",
+    "entity_class": "Configuration",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "agent-systems",
+    "role": "node-esm-package-and-test-script-manifest",
+    "lifecycle_state": "PACKAGE_CONFIG",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Node.js package metadata and supported engine version."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Declares ESM package mode, test script and minimum Node.js version; it does not install runtime providers or enable Agents."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Package metadata only; execution remains controlled by the root test and runtime commands."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "PACKAGE_JSON_REVIEW",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/agent_systems/README.md",
     "path": "library/agent_systems/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "agent-systems",
+    "role": "agent-runtime-and-governance-category-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/agent_systems/registry.js",
@@ -644,50 +644,55 @@
   {
     "file_id": "om-file:library/conversation_systems/README.md",
     "path": "library/conversation_systems/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "conversation-systems",
+    "role": "conversation-component-category-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/core_systems/component_registry.js",
     "path": "library/core_systems/component_registry.js",
-    "entity_class": "Unknown",
+    "entity_class": "Core",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "core-systems",
+    "role": "manifest-driven-component-loader-and-identity-aware-registry",
+    "lifecycle_state": "RUNTIME_SERVICE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Validated component manifests or catalog descriptors.",
+      "Optional repository FileIdentityRegistry for entrypoint identity lookup."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Immutable registered component records, loaded exports and structured catalog load reports with fileId/stableId metadata."
     ],
     "composability": {
-      "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "composable_with": [
+        "AgentRegistry",
+        "FileIdentityRegistry",
+        "OpenMindCore"
+      ],
+      "rule": "Core registry accepts only enabled, valid catalog components; loading a component does not independently grant its capabilities."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "SOURCE_AND_CATALOG_REVIEW",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/core_systems/condition_engine/component.json",
@@ -1308,26 +1313,26 @@
   {
     "file_id": "om-file:library/core_systems/README.md",
     "path": "library/core_systems/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "core-systems",
+    "role": "shared-core-primitives-category-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/core_systems/request_response_bus/component.json",
@@ -1500,26 +1505,26 @@
   {
     "file_id": "om-file:library/data_and_model_adapters/README.md",
     "path": "library/data_and_model_adapters/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "data-and-model-adapters",
+    "role": "provider-and-model-adapter-category-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/transformers_js_pipeline_adapter/component.json",
@@ -1692,26 +1697,26 @@
   {
     "file_id": "om-file:library/evolution/README.md",
     "path": "library/evolution/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "evolution",
+    "role": "evidence-driven-evolution-boundary-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/evolution/skill_forge/component.json",
@@ -1806,26 +1811,26 @@
   {
     "file_id": "om-file:library/experimental/README.md",
     "path": "library/experimental/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "experimental",
+    "role": "experimental-component-isolation-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/foundation_models/openmind_lm.py",
@@ -2016,26 +2021,26 @@
   {
     "file_id": "om-file:library/governance/README.md",
     "path": "library/governance/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "governance",
+    "role": "local-governance-component-category-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/governance/safety_invariant_checker/component.json",
@@ -2418,26 +2423,26 @@
   {
     "file_id": "om-file:library/input_processing/README.md",
     "path": "library/input_processing/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "input-processing",
+    "role": "structured-input-processing-category-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/input_processing/text_preprocessor/component.json",
@@ -2850,26 +2855,26 @@
   {
     "file_id": "om-file:library/knowledge_systems/README.md",
     "path": "library/knowledge_systems/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "knowledge-systems",
+    "role": "local-knowledge-and-retrieval-category-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/knowledge_systems/vector_similarity_index/component.json",
@@ -3485,74 +3490,84 @@
   {
     "file_id": "om-file:library/machine_learning/README.md",
     "path": "library/machine_learning/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "machine-learning",
+    "role": "classical-machine-learning-catalog-and-scope-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/machine_learning/registry.json",
     "path": "library/machine_learning/registry.json",
-    "entity_class": "Unknown",
+    "entity_class": "MetadataCatalog",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "machine-learning",
+    "role": "machine-learning-module-and-related-adapter-registry",
+    "lifecycle_state": "GENERATED_REGISTRY",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Stable machine-learning module keys and related module references."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Catalog metadata for local ML algorithms plus links to separately owned vector and optional transformer components."
     ],
     "composability": {
-      "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "composable_with": [
+        "library/machine_learning/*",
+        "library/knowledge_systems/vector_similarity_index",
+        "library/data_and_model_adapters/transformers_js_pipeline_adapter"
+      ],
+      "rule": "Reference catalog only; listed modules are not automatically activated."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "JSON_REGISTRY_REVIEW",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/machine_learning/shared.js",
     "path": "library/machine_learning/shared.js",
-    "entity_class": "Unknown",
+    "entity_class": "Module",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "machine-learning",
+    "role": "shared-feature-label-validation-and-numeric-helpers",
+    "lifecycle_state": "RUNTIME_ENABLED",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Feature matrices, labels, numeric vectors and optional integer seeds."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Validated copies of data, seeded random generator, distance functions and stable label counts."
     ],
     "composability": {
-      "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "composable_with": [
+        "naive-bayes-text-classifier",
+        "knn-classifier",
+        "decision-tree-classifier",
+        "kmeans-clustering",
+        "probability-averaging-ensemble"
+      ],
+      "rule": "Pure shared helpers; callers own training data, model lifecycle and persistence."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "SOURCE_AND_CONSUMER_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/memory_systems/bounded_task_memory/component.json",
@@ -3935,26 +3950,26 @@
   {
     "file_id": "om-file:library/memory_systems/README.md",
     "path": "library/memory_systems/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "memory-systems",
+    "role": "bounded-memory-and-retention-category-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/memory_systems/unified_memory/component.json",
