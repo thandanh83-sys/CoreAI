@@ -278,10 +278,17 @@
       "master.describe",
       "master.plan",
       "master.run",
-      "master.message"
+      "master.message",
+      "agent.describe",
+      "agent.message",
+      "bot.describe",
+      "bot.message",
+      "bot.run"
     ],
     "event_types": [
-      "master.broadcast"
+      "master.broadcast",
+      "agent.broadcast",
+      "bot.broadcast"
     ],
     "guarantees": [
       "explicit participant registration",
@@ -297,16 +304,20 @@
       "durable message queue",
       "replay after restart",
       "automatic participant discovery for every file",
-      "distributed delivery guarantees"
+      "distributed delivery guarantees",
+      "durable message queue and outbox/inbox persistence",
+      "message replay after process restart",
+      "production HTTP ingress and deployment health checks",
+      "automatic registration of arbitrary new source files as autonomous workers"
     ],
     "runtime_registration": {
       "masters": "REGISTERED_AS_IDENTITY_MESSAGE_BUS_PARTICIPANTS",
       "agents": "AUTOMATICALLY_REGISTERED_WHEN_CREATE_OPENMIND_MASTER_NETWORK_BUILDS_THE_COUNCIL",
-      "bots": "BLUEPRINT_REGISTRY_ONLY_UNTIL_RUNTIME_HANDLERS_ARE_CONFIRMED"
+      "bots": "AUTOMATICALLY_REGISTERED_BY_OPENMIND_GENERATIVE_RUNTIME_WHEN_SHARED_IDENTITY_BUS_AND_FILE_IDENTITY_REGISTRY_ARE_AVAILABLE; BOT_RUN_IS_MASTER_ONLY; MESSAGE_INBOX_IS_BOUNDED"
     },
     "self_identification": {
-      "api": "FileIdentityRegistry.identifySelf(import.meta.url)",
-      "status": "FILE_IDENTITY_LOOKUP_AVAILABLE_FOR_ALL_PARENT_TRACKED_FILES; EXECUTABLE AGENTS RECEIVE THEIR ENTRYPOINT FILE ID DURING NETWORK REGISTRATION",
+      "api": "FileIdentityRegistry.identifySelf(import.meta.url); stableIdForPath(); getByStableId()",
+      "status": "ALL_PARENT_TRACKED_FILES_HAVE_PERSISTENT_OM_FILE_STABLE_IDS_AND_CAN_BE_LOOKED_UP_BY_STABLE_ID_OR_PATH",
       "note": "Static assets, docs, prompts and datasets are identity-addressable resources, not autonomous message participants."
     },
     "federation": {
