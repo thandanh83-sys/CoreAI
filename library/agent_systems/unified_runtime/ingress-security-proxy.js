@@ -23,6 +23,7 @@ export class IngressSecurityProxy {
     if (!isRecord(envelope) || !isRecord(principal) || !isRecord(profile)) return {allowed: false, code: "INVALID_INGRESS_CONTEXT"};
     if (signal?.aborted) return {allowed: false, code: "REQUEST_CANCELLED"};
     if (!this.allowedSources.has(envelope.source)) return {allowed: false, code: "PLATFORM_SOURCE_DENIED"};
+    if (envelope.task?.mode !== "sync") return {allowed: false, code: "ASYNC_DISPATCH_ADAPTER_REQUIRED"};
     if (!this.allowedIntents.has(envelope.task?.intent)) return {allowed: false, code: "TASK_INTENT_DENIED"};
     if (this.requireTenant && !(principal.tenantId || principal.scopeId)) return {allowed: false, code: "TENANT_SCOPE_REQUIRED"};
     const parts = envelope.input?.parts;
