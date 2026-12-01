@@ -104,7 +104,7 @@ function makeCatalogs() {
   };
 }
 
-function makeRuntime({ conversation = null, masterCouncil = null, eventBus = null, mediaRouter = null } = {}) {
+function makeRuntime({ conversation = null, masterCouncil = null, eventBus = null, mediaRouter = null, hostAgent = null, auditLogger = null, verifyPlanApproval = null, platformProfiler = null, ingressSecurityProxy = null } = {}) {
   const component = {
     id: "local-knowledge-agent",
     type: "agent",
@@ -138,7 +138,12 @@ function makeRuntime({ conversation = null, masterCouncil = null, eventBus = nul
     conversation,
     masterCouncil,
     eventBus,
-    mediaRouter
+    mediaRouter,
+    hostAgent,
+    auditLogger,
+    verifyPlanApproval,
+    platformProfiler,
+    ingressSecurityProxy
   });
 }
 
@@ -623,4 +628,95 @@ test("generate() delegates to the canonical conversation pipeline", async () => 
   });
   assert.equal(result.ok, true);
   assert.equal(result.output.answer, "Generated response.");
+});
+
+
+test("unified request pipeline returns a plan proposal without invoking HostAgent", async () => {
+  const proposedPlan = {nodes: [{id: "read-source", capability: "read-source", dependsOn: []}]};
+  const masterCouncil = {
+    async plan() {return {ok: true, status: "planned_not_started", plan: proposedPlan};},
+    async run() {throw new Error("planning must not execute");}
+  };
+  let executed = false;
+  const runtime = makeRuntime({
+    masterCouncil,
+    hostAgent: {async runApprovedPlan() {executed = true; return {ok: true};}}
+  });
+  const envelope = {
+    schemaVersion: "1.0", requestId: "unified-plan-1", source: "web",
+    createdAt: new Date().toISOString(),
+    actor: {type: "user", id: "user-1"},
+    task: {mode: "sync", description: "Lập kế hoạch", intent: "generative.plan"},
+    input: {parts: [{type: "text", text: "Lập kế hoạch đọc nguồn"}]}
+  };
+  const result = await runtime.handle(envelope, {principal: {type: "user", id: "user-1"}});
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.deepEqual(result.output.plan.nodes, proposedPlan.nodes);
+  assert.equal(result.execution.status, "not_required");
+  assert.equal(executed, false);
+});
+
+test("unified execute requires verified approval, audit and exact-plan HostAgent mediation", async () => {
+  const proposedPlan = {nodes: [{id: "read-source", capability: "read-source", dependsOn: []}]};
+  const masterCouncil = {
+    async plan() {return {ok: true, status: "planned_not_started", plan: proposedPlan};},
+    async run() {throw new Error("unified execute must not re-plan through MasterCouncil.run");}
+  };
+  let approvedPlan = null;
+  let approvalInput = null;
+  const auditEvents = [];
+  const runtime = makeRuntime({
+    masterCouncil,
+    hostAgent: {async runApprovedPlan(approved, options) {
+      approvedPlan = {approved, options};
+      return {ok: true, status: "completed", runId: "host-run-1"};
+    }},
+    auditLogger: {async record(event) {auditEvents.push(event);}},
+    verifyPlanApproval: async input => {
+      approvalInput = input;
+      return {verified: true, approvalId: "approval-ref-1"};
+    }
+  });
+  const envelope = {
+    schemaVersion: "1.0", requestId: "unified-execute-1", source: "web",
+    createdAt: new Date().toISOString(),
+    actor: {type: "user", id: "user-1"},
+    task: {mode: "sync", description: "Đọc nguồn", intent: "generative.execute"},
+    input: {parts: [{type: "text", text: "Đọc nguồn đã chọn"}]}
+  };
+  const result = await runtime.handle(envelope, {
+    principal: {type: "user", id: "user-1"},
+    planApproval: {opaque: "host-issued"}
+  });
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.equal(approvalInput.approval.opaque, "host-issued");
+  assert.equal(approvalInput.planDigest, approvedPlan.approved.planDigest);
+  assert.equal(approvedPlan.approved.governanceDecision.approvalId, "approval-ref-1");
+  assert.equal(approvedPlan.options.principal.id, "user-1");
+  assert.equal(auditEvents.some(event => event.decision === "allowed"), true);
+  assert.equal(result.output.runId, "host-run-1");
+});
+
+test("unified execute denies invalid approval before HostAgent", async () => {
+  const masterCouncil = {
+    async plan() {return {ok: true, plan: {nodes: [{id: "read-source", capability: "read-source"}]}};},
+    async run() {throw new Error("must not run");}
+  };
+  let executed = false;
+  const runtime = makeRuntime({
+    masterCouncil,
+    hostAgent: {async runApprovedPlan() {executed = true; return {ok: true};}},
+    auditLogger: {async record() {}},
+    verifyPlanApproval: async () => false
+  });
+  const envelope = {
+    schemaVersion: "1.0", requestId: "unified-execute-denied", source: "web",
+    createdAt: new Date().toISOString(),
+    actor: {type: "user", id: "user-1"},
+    task: {mode: "sync", description: "Thực thi", intent: "generative.execute"},
+    input: {parts: [{type: "text", text: "Thực hiện thao tác"}]}
+  };
+  const result = await runtime.handle(envelope, {principal: {type: "user", id: "user-1"}, planApproval: {bad: true}});
+  assert.equal(result.code, "PLAN_APPROVAL_NOT_VERIFIED");
+  assert.equal(executed, false);
 });
