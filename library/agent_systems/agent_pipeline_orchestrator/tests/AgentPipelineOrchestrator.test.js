@@ -392,6 +392,26 @@ test("federated HTTP transport delivers authenticated messages between server no
  a.close();b.close();serverA.close();serverB.close();
 });
 
+test("federated HTTP ingress authenticates and delivers signed peer messages",async()=>{
+ const secret="test-federation-secret-that-is-long-enough-123456";
+ let received=null;
+ const serverB=new FederatedHttpTransportHub({nodeId:"server-b",peers:[{id:"server-a",url:"https://server-a.example/messages",secret,participantIds:["agent:a"]}]});
+ const b=serverB.connect("agent:b");
+ b.subscribe(message=>{received=message;});
+ const serverA=new FederatedHttpTransportHub({nodeId:"server-a",peers:[{id:"server-b",url:"https://server-b.example/messages",secret,participantIds:["agent:b"]}],
+  fetchImpl:async(_url,init)=>{
+   const headers=new Map(Object.entries(init.headers));
+   return serverB.handleHttpRequest({method:"POST",headers:{get:name=>headers.get(name)},text:async()=>init.body});
+  }});
+ const a=serverA.connect("agent:a");
+ a.send({kind:"event",type:"agent.message",from:"agent:a",to:"agent:b",data:{text:"through HTTP ingress"},requestId:"federated-http-1"});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(received?.data?.text,"through HTTP ingress");
+ const rejected=await serverB.handleHttpRequest({method:"GET",headers:{get:()=>null},text:async()=>""});
+ assert.equal(rejected.status,405);
+ a.close();b.close();serverA.close();serverB.close();
+});
+
 test("federated HTTP transport rejects unknown peers and expired timestamps",()=>{
  const hub=new FederatedHttpTransportHub({nodeId:"server-b",peers:[{id:"server-a",url:"https://server-a.example/messages",secret:"test-federation-secret-that-is-long-enough-123456"}],now:()=>100000});
  assert.equal(hub.accept({peerId:"unknown",timestamp:100000,nonce:"0123456789abcdef",signature:"0".repeat(64),message:{from:"agent:a",to:"agent:b"}}).code,"UNKNOWN_FEDERATION_PEER");
