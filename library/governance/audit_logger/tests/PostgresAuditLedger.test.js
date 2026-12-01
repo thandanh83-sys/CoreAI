@@ -93,7 +93,7 @@ test("health check requires shared tables and append-only least-privilege runtim
   const pool = {
     ...base,
     async query(sql) {
-      if (sql.includes("to_regclass")) {
+      if (sql.includes("SELECT to_regclass")) {
         return {rows: [{events_table: "openmind_audit_events", heads_table: "openmind_audit_heads"}]};
       }
       if (sql.includes("has_table_privilege")) {
@@ -112,7 +112,7 @@ test("health check requires shared tables and append-only least-privilege runtim
   assert.equal(ready.status, "ready");
 
   pool.query = async sql => {
-    if (sql.includes("to_regclass")) {
+    if (sql.includes("SELECT to_regclass")) {
       return {rows: [{events_table: "openmind_audit_events", heads_table: "openmind_audit_heads"}]};
     }
     if (sql.includes("has_table_privilege")) {
