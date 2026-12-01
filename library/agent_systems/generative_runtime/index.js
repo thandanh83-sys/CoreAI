@@ -650,7 +650,7 @@ export class OpenMindGenerativeRuntime {
       governanceGate: {
         async evaluate({request, plan}) {
           if (plan.action !== "execute") return {decision: "allow", reasonCode: "no-side-effect-task"};
-          if (!runtime.verifyPlanApproval || !runtime.hostAgent?.runApprovedPlan) {
+          if (!runtime.verifyPlanApproval || !runtime.hostAgent?.runApprovedPlan || !runtime.hostAgent?.verifyApprovedPlan) {
             return {decision: "deny", reasonCode: "trusted-execution-approval-unavailable", code: "EXECUTION_APPROVAL_UNAVAILABLE"};
           }
           let verification;
@@ -980,7 +980,7 @@ export class OpenMindGenerativeRuntime {
       providerConnectivity: providerHealth ? providerHealth.ok : null,
       multimodal: !this.mediaRouter || typeof this.mediaRouter.processAssetPart === "function",
       auditConfigured: Boolean(this.auditLogger),
-      executionHost: Boolean(this.hostAgent && typeof this.hostAgent.runApprovedPlan === "function"),
+      executionHost: Boolean(this.hostAgent && typeof this.hostAgent.runApprovedPlan === "function" && typeof this.hostAgent.verifyApprovedPlan === "function"),
       executionAudit: Boolean(this.auditLogger)
     };
     const ready = checks.requestPipeline && checks.generation &&
