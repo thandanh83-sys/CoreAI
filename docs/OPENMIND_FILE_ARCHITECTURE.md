@@ -5,7 +5,7 @@
 
 ## Purpose
 
-This catalog assigns every tracked parent-repository file a stable ID, entity class, domain, role, lifecycle, I/O contract, composability boundary and review status. It distinguishes native implementation from source archives, bot blueprints, schemas, tests, configuration templates and draft guidance.
+This catalog assigns every tracked parent-repository file a stable ID, entity class, domain, role, lifecycle, I/O contract, composability boundary and review status. It distinguishes native implementation from source archives, task-bot profiles, schemas, tests, configuration templates and draft guidance.
 
 - [Global architecture manifest](../CATALOG/file-architecture-map.json)
 - [Detailed file records](../CATALOG/file-architecture-map/files/)

@@ -44,6 +44,9 @@ This page explains the top-level repository layout. The complete machine-readabl
 | `assets/` | 32 |
 | `deploy/` | 26 |
 | `prompts/` | 31 |
+| `agents/` | 4 |
+| `ai/` | 2 |
+| `experts/` | 2 |
 | `skills/` | 30 |
 | `scripts/` | 17 |
 | `experiments/` | 13 |
@@ -65,6 +68,6 @@ This page explains the top-level repository layout. The complete machine-readabl
 
 1. Regenerate from a non-truncated recursive Git tree after file changes.
 2. Count parent-repository blobs and submodule gitlinks separately.
-3. Do not describe source archives, catalog entries, blueprints or draft guidance as runtime integrations.
+3. Do not describe source archives, catalog entries, draft bot profiles or draft guidance as runtime integrations.
 4. Before moving files, validate imports, Markdown links, manifests, workflows, scripts and submodule declarations.
 5. Preserve source provenance and pinned upstream revisions.

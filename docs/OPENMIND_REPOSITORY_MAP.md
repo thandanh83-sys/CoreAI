@@ -130,7 +130,7 @@ flowchart LR
 
 ## 5. Agent, Bot, Skill, Prompt và chuyên gia dùng chung
 
-Registry quản lý **20 cặp Skill/Prompt** cho 5 Agent; ngoài ra có **9 Bot Skills** được lưu thành từng file riêng. Mỗi trong 5 Agent thuộc chương trình nhận 10 shared + 2 specialty; từng Skill và Prompt có file cùng ID riêng. `native-bot-capabilities` bị loại khỏi chương trình competency này.
+Registry Agent quản lý **20 cặp Skill/Prompt** cho 5 Agent không phải bot; registry Bot quản lý thêm **9 cặp Skill/Prompt** riêng cho 9 task bot. Mỗi Agent trong chương trình nhận 10 shared + 2 specialty; mỗi task bot hiện có một Skill và một Prompt riêng, mỗi tài nguyên có ID độc lập. `native-bot-capabilities` bị loại khỏi chương trình competency Agent.
 
 Các điểm vào:
 - `ai/registry.json`: bản đồ điều hướng trung tâm, không phải runtime registry.
@@ -138,8 +138,11 @@ Các điểm vào:
 - `experts/registry.json`: trỏ đến các chuyên gia dùng chung và capability nền.
 - `library/agent_systems/registry.js`: facade tra cứu Agent và competency bundle.
 - `library/agent_systems/registered_agent_competency_training/`: curriculum, registry, API và tests.
-- `skills/agent-competencies/`: nội dung Skill.
-- `prompts/agent-competencies/`: Prompt ghép một-một với Skill.
+- `skills/agent-competencies/`: nội dung Skill của Agent thành phần.
+- `prompts/agent-competencies/`: Prompt ghép một-một với Skill Agent.
+- `skills/task-bots/<bot-id>/`: Skill riêng theo task bot.
+- `prompts/task-bots/<bot-id>/`: Prompt riêng theo task bot.
+- `agents/bots/skill-prompt-registry.json`: registry ghép cặp Skill/Prompt của task bot.
 
 **Trạng thái:** `DRAFT_REVIEW_REQUIRED`. Registry có thể trả bundle nhưng host/orchestrator phải quyết định cách nạp, chọn phiên bản và áp dụng. Đây là guidance/evaluation framework, không phải fine-tuning hoặc bằng chứng model weights đã thay đổi.
 
@@ -171,7 +174,7 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 |---|---|---|
 | Generative Runtime | Có entrypoint, handler, registry integration và tests | Không mặc định có model/provider hoặc production traffic |
 | Unified Runtime | Có engine riêng và các module/tests tương ứng | Chưa phải đường request mặc định thay thế Generative Runtime |
-| Agent/Skill/Prompt | 6 Agent manifests; 5 competency targets; 20 cặp tài nguyên | Không phải model training hoặc tự động nạp prompt |
+| Agent/Skill/Prompt | 6 Agent manifests; 5 competency targets; 20 cặp Agent và 9 cặp task-bot Skill/Prompt | Không phải model training hoặc tự động nạp mọi tài nguyên |
 | Bots | Có 9 task bot có handler đăng ký và UnifiedBotRuntime code | Không có nghĩa mọi bot đã được kích hoạt/vận hành |
 | Platform/Proxy | Catalog tham chiếu và adapter foundations | Không phải 400 integration đang hoạt động |
 | Multimodal | Router/registry/asset abstractions | Không phải mọi modality đã sẵn sàng |
@@ -184,8 +187,8 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 |---|---:|
 | Parent-repository file blobs | 1,030 |
 | Submodule gitlinks | 64 |
-| Tracked files + submodule gitlinks | 1,084 |
-| Recursive tree entries | 1,451 |
+| Tracked files + submodule gitlinks | 1,094 |
+| Recursive tree entries | 1,480 |
 | Per-file architecture shards | 12 |
 
 - **Đường dẫn/kích thước:** `CATALOG/repository-file-inventory.json`.
