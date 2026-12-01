@@ -969,7 +969,7 @@ export class OpenMindGenerativeRuntime {
     };
   }
 
-  async checkReadiness({probeProviders = false, signal = null} = {}) {
+  async checkReadiness({probeProviders = false, requireAudit = true, requireExecutionHost = true, signal = null} = {}) {
     const status = this.getStatus();
     const providerHealth = probeProviders ? await this.probeProviders({signal}) : null;
     const checks = {
@@ -983,6 +983,8 @@ export class OpenMindGenerativeRuntime {
       executionAudit: Boolean(this.auditLogger)
     };
     const ready = checks.requestPipeline && checks.generation &&
+      (!requireAudit || checks.auditConfigured) &&
+      (!requireExecutionHost || checks.executionHost) &&
       (!probeProviders || checks.providerConnectivity === true);
     return {ok: ready, status: ready ? "ready" : "degraded", checks};
   }
