@@ -1,3 +1,7 @@
+import { NonGenerativeAIRegistry } from "../ai_systems/index.js";
+import { ExpertRegistry } from "../expert_systems/index.js";
+import { createCapabilityRegistry } from "../capabilities/index.js";
+
 const asArray = value => Array.isArray(value) ? value : [];
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const entityId = (type, id) => type + ":" + String(id);
@@ -88,8 +92,6 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
   if (!isRecord(runtime) || !isRecord(runtime.catalogs)) {
     throw new TypeError("runtime with loaded catalogs is required");
   }
-  const { NonGenerativeAIRegistry } = {};
-  const { ExpertRegistry } = {};
   const graph = new IntelligenceNetworkRegistry();
   const warnings = [];
   const catalogs = runtime.catalogs;
@@ -106,8 +108,7 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
     if (has(from) && has(to)) graph.connect({from,to,relation,metadata});
   };
 
-  const { NonGenerativeAIRegistry: AIRegistry } = globalThis.__openMindNetworkTypes || {};
-  const ai = aiRegistry || (AIRegistry ? new AIRegistry() : null);
+  const ai = aiRegistry || new NonGenerativeAIRegistry();
   if (ai) {
     for (const item of ai.list()) add("ai",item.id,{
       name:item.id,status:item.status || "IMPLEMENTATION_REFERENCE",
@@ -235,11 +236,7 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
     }
   }
 
-  let experts = expertRegistry;
-  if (!experts) {
-    const { ExpertRegistry: Registry } = await import("../expert_systems/index.js");
-    experts = new Registry();
-  }
+  const experts = expertRegistry || new ExpertRegistry();
   if (runtime.knowledge && experts.list().length === 0) {
     try {
       const { registerVietnameseLiteratureExperts } = await import("../expert_systems/vietnamese_literature.js");
@@ -255,14 +252,9 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
       description:expert.description,
       metadata:{entityId:entityId("expert",expert.id),domain:expert.domain,keywords:expert.keywords}
     });
-    edge("expert:"+expert.id,"capability:domain-expertise","exposed_through");
   }
 
-  let capabilities = capabilityRegistry;
-  if (!capabilities) {
-    const { createCapabilityRegistry } = await import("../capabilities/index.js");
-    capabilities = createCapabilityRegistry({expertRegistry:experts});
-  }
+  const capabilities = capabilityRegistry || createCapabilityRegistry({expertRegistry:experts});
   for (const capability of capabilities.list()) {
     add("capability",capability.id,{
       name:capability.id,status:"REGISTERED",available:capabilities.has(capability.id),
@@ -280,13 +272,13 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
       source:"CATALOG/index.json#master_profiles",
       metadata:{role:profile.role,priority:profile.priority ?? null,coreId:profile.core_id || null}
     });
-    if (profile.core_id) edge("master:"+profile.id,"core:"+profile.core_id,"operates_in");
   }
   const primary = masters.find(item => item.role === "primary");
   if (primary) for (const specialist of masters.filter(item => item.role === "specialist")) {
     edge("master:"+primary.id,"master:"+specialist.id,"coordinates");
   }
 
+  for (const expert of experts.list()) edge("expert:"+expert.id,"capability:domain-expertise","exposed_through");
   for (const profile of asArray(index.core_profiles)) {
     if (!profile?.id) continue;
     add("core",profile.id,{
@@ -294,7 +286,6 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
       available:true,source:"CATALOG/index.json#core_profiles",
       metadata:{role:profile.role,serviceScope:profile.service_scope || null}
     });
-    if (profile.parent) edge("core:"+profile.id,"core:"+profile.parent,"inherits_from");
   }
 
   for (const platform of asArray(catalogs.platforms?.modules)) {
@@ -315,6 +306,9 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
       metadata:{riskLevel:proxy.risk_level || null}
     });
   }
+
+  for (const profile of masters) if (profile.core_id) edge("master:"+profile.id,"core:"+profile.core_id,"operates_in");
+  for (const profile of asArray(index.core_profiles)) if (profile.parent) edge("core:"+profile.id,"core:"+profile.parent,"inherits_from");
 
   for (const descriptor of componentDescriptors) {
     for (const dependency of asArray(descriptor.dependencies)) {
