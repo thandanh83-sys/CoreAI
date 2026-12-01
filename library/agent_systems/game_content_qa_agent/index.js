@@ -13,6 +13,7 @@ function validate(kind, payload = {}) {
 
 export const GameContentQAAgent = {
   agentInfo: {
+    id:"agent:game-content-qa",
     key: "game-content-qa",
     name: "Game Content QA Agent",
     capabilities: {
