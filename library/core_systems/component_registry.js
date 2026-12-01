@@ -67,9 +67,18 @@ function resolveWithinRoot(rootDirectory, pathValue, label = "catalog path") {
 }
 
 export class ComponentRegistry {
-  constructor() {
+  constructor({identityRegistry = null} = {}) {
     this.components = new Map();
     this.loadErrors = [];
+    this.identityRegistry = identityRegistry;
+  }
+
+  setIdentityRegistry(identityRegistry) {
+    if (identityRegistry !== null && typeof identityRegistry.get !== "function") {
+      throw new TypeError("identityRegistry must implement get()");
+    }
+    this.identityRegistry = identityRegistry;
+    return this;
   }
 
   clear() {
@@ -78,13 +87,20 @@ export class ComponentRegistry {
     return this;
   }
 
-  register({manifest,instance=null,manifestPath=null}) {
+  register({manifest,instance=null,manifestPath=null,entrypointPath=null,fileIdentity=null}) {
     validateManifest(manifest,manifestPath || manifest?.id || "<memory>");
     if (!manifest.enabled) throw new Error("Disabled components cannot be registered: " + manifest.id);
     if (this.components.has(manifest.id)) throw new Error("Duplicate component id: " + manifest.id);
     const record = Object.freeze({
       id:manifest.id,type:manifest.type,name:manifest.name,category:manifest.category,
-      version:manifest.version,enabled:manifest.enabled,manifest,instance,manifestPath
+      version:manifest.version,enabled:manifest.enabled,manifest,instance,manifestPath,entrypointPath,
+      fileIdentity:fileIdentity?Object.freeze({
+        fileId:fileIdentity.file_id||fileIdentity.fileId||null,
+        stableId:fileIdentity.stable_id||fileIdentity.stableId||null,
+        path:fileIdentity.path||null,
+        entityClass:fileIdentity.entity_class||fileIdentity.entityClass||null,
+        domain:fileIdentity.domain||null
+      }):null
     });
     this.components.set(record.id,record);
     return record;
@@ -110,7 +126,8 @@ export class ComponentRegistry {
     });
   }
 
-  async loadFromCatalog({catalogIndexPath,repositoryRoot} = {}) {
+  async loadFromCatalog({catalogIndexPath,repositoryRoot,identityRegistry=this.identityRegistry} = {}) {
+    if (identityRegistry !== this.identityRegistry) this.setIdentityRegistry(identityRegistry);
     if (typeof catalogIndexPath !== "string" || !catalogIndexPath.trim()) {
       throw new TypeError("catalogIndexPath is required");
     }
@@ -164,9 +181,10 @@ export class ComponentRegistry {
         }
 
         let instance = null;
+        let entrypointPath = null;
         if (manifest.entrypoint) {
           const componentDirectory = resolveWithinRoot(root,descriptor.component_path,"component_path");
-          const entrypointPath = resolveEntrypoint(componentDirectory,manifest.entrypoint);
+          entrypointPath = resolveEntrypoint(componentDirectory,manifest.entrypoint);
           if (descriptor.entrypoint_path !== null && descriptor.entrypoint_path !== undefined) {
             const declaredEntrypoint = resolveWithinRoot(root,descriptor.entrypoint_path,"entrypoint_path");
             if (entrypointPath !== declaredEntrypoint) {
@@ -181,8 +199,9 @@ export class ComponentRegistry {
           throw new Error("Catalog declares an entrypoint for a metadata-only component");
         }
 
-        const record = this.register({manifest,instance,manifestPath});
-        report.loaded.push({id:record.id,type:record.type,name:record.name});
+        const fileIdentity = entrypointPath && this.identityRegistry ? this.identityRegistry.get(entrypointPath) : null;
+        const record = this.register({manifest,instance,manifestPath,entrypointPath,fileIdentity});
+        report.loaded.push({id:record.id,type:record.type,name:record.name,fileId:record.fileIdentity?.fileId||null,stableFileId:record.fileIdentity?.stableId||null});
       } catch (error) {
         report.errors.push({
           id:descriptor?.id ?? null,
@@ -212,16 +231,18 @@ export class ComponentRegistry {
           continue;
         }
         let instance = null;
+        let entrypointPath = null;
         if (manifest.entrypoint) {
           const componentDirectory = resolve(manifestPath,"..");
-          const entrypointPath = resolveEntrypoint(componentDirectory,manifest.entrypoint);
+          entrypointPath = resolveEntrypoint(componentDirectory,manifest.entrypoint);
           const namespace = await import(pathToFileURL(entrypointPath).href);
           const exportName = manifest.export || "default";
           instance = exportName === "*" ? namespace : namespace[exportName];
           if (instance === undefined) throw new Error("Export '" + exportName + "' not found in " + manifest.entrypoint);
         }
-        const record = this.register({manifest,instance,manifestPath});
-        report.loaded.push({id:record.id,type:record.type,name:record.name});
+        const fileIdentity = entrypointPath && this.identityRegistry ? this.identityRegistry.get(entrypointPath) : null;
+        const record = this.register({manifest,instance,manifestPath,entrypointPath,fileIdentity});
+        report.loaded.push({id:record.id,type:record.type,name:record.name,fileId:record.fileIdentity?.fileId||null,stableFileId:record.fileIdentity?.stableId||null});
       } catch (error) {
         report.errors.push({manifest_path:manifestPath,error:error instanceof Error ? error.message : String(error)});
       }
