@@ -21,7 +21,7 @@ The sources/research-source-indexes group accounts for 6,440,423 bytes (~6.44 MB
 
 ## Files removed
 
-1. docs/UNIFIED_INTELLIGENCE_RUNTIME.md — superseded by OPENMIND_GENERATIVE_AI_ARCHITECTURE.md, OPENMIND_GENERATIVE_UNIFICATION.md, OPENMIND_RUNTIME_ARCHITECTURE.md and normative OPENMIND_UNIFIED_RUNTIME_HLD.md. It was not in the documentation index and had no consumer beyond the generated file map.
+1. docs/UNIFIED_INTELLIGENCE_RUNTIME.md — superseded by OPENMIND_GENERATIVE_AI_ARCHITECTURE.md, OPENMIND_GENERATIVE_UNIFICATION.md, OPENMIND_RUNTIME_ARCHITECTURE.md and normative OPENMIND_UNIFIED_RUNTIME_HLD.md. It was not in `docs/README.md`. A stale documentation link in `agents/README.md` was found during cleanup and replaced with links to the current Unified Runtime HLD and Generative AI architecture documents. No runtime import or code consumer was found.
 2. sources/deepseek/inventory/deepseek-harness.txt — 304-byte pointer duplicating the complete links/table already present in sources/deepseek/inventory/INDEX.md; no independent consumer was found.
 
 ## Preserved

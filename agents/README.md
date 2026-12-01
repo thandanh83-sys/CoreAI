@@ -14,4 +14,4 @@ Skills describe reusable procedures and acceptance criteria. Prompts define the 
 
 READY means the handler is registered and can accept a task. It does not mean all external tools, audio/video/image adapters, or model endpoints are deployed. Voice and multimodal processing require explicit modality adapters; repository writes and shell execution require sandbox tools and approval; robotics remains simulation/research-only.
 
-See `../docs/UNIFIED_INTELLIGENCE_RUNTIME.md` for the current architecture and execution contracts.
+See `../docs/OPENMIND_UNIFIED_RUNTIME_HLD.md` for runtime stages and execution contracts, and `../docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md` for the end-to-end generative architecture.
