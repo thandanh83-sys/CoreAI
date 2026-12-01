@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "id": "openmind-universal-identity-network-v1",
+  "status": "ARCHITECTURE_CATALOG_WITH_LOCAL_RUNTIME_MESSAGING",
+  "source_of_truth": {
+    "file_identity_map": "CATALOG/file-architecture-map.json",
+    "master_profiles": "CATALOG/index.json#master_profiles",
+    "agent_registry": "agents/registry.json",
+    "bot_registry": "agents/bots/registry.json"
+  },
+  "identity_namespaces": {
+    "file": "om-file:<canonical-repository-relative-path>",
+    "agent": "agent:<registered-agent-key>",
+    "master": "om-master:<master-profile-id>",
+    "bot": "bot:<bot-blueprint-id>",
+    "submodule": "om-submodule:<canonical-submodule-path>"
+  },
+  "identity_rules": [
+    "Every tracked parent-repository file has exactly one canonical om-file ID in the file architecture map.",
+    "A file ID identifies metadata and provenance; it is not an execution capability, permission, or proof that the file is loaded.",
+    "Runtime participants register an actor ID, implementation file ID, role, domain, message allowlist, event allowlist, and handler.",
+    "A source file is not automatically an autonomous agent. Only executable components with explicit contracts may become runtime participants.",
+    "Submodule IDs identify pinned external repository boundaries; their internal files are not included in the parent repository map."
+  ],
+  "masters": [
+    {
+      "id": "om-master:openmind-primary",
+      "profile_id": "openmind-primary",
+      "tier": "primary",
+      "role": "global-conductor",
+      "domain": "global",
+      "core_id": "openmind-core",
+      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+      "configuration_file_id": "om-file:CATALOG/index.json",
+      "responsibilities": [
+        "receive global goal",
+        "select and coordinate domain Masters",
+        "resolve cross-domain conflicts",
+        "collect partial results and reconcile final outcome",
+        "preserve governance and approval boundaries"
+      ],
+      "must_not": [
+        "execute every specialist task itself",
+        "bypass HostAgent or capability authorization",
+        "grant permissions through messaging"
+      ]
+    },
+    {
+      "id": "om-master:knowledge-master",
+      "profile_id": "knowledge-master",
+      "tier": "secondary",
+      "role": "domain-master",
+      "domain": "knowledge",
+      "core_id": "knowledge-core",
+      "priority": 60,
+      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+      "configuration_file_id": "om-file:CATALOG/index.json",
+      "responsibilities": [
+        "retrieval",
+        "source grounding",
+        "evidence and provenance",
+        "knowledge graph and memory coordination"
+      ]
+    },
+    {
+      "id": "om-master:workflow-master",
+      "profile_id": "workflow-master",
+      "tier": "secondary",
+      "role": "domain-master",
+      "domain": "workflow",
+      "core_id": "workflow-core",
+      "priority": 50,
+      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+      "configuration_file_id": "om-file:CATALOG/index.json",
+      "responsibilities": [
+        "task decomposition",
+        "workflow planning",
+        "dispatch and scheduling",
+        "dependency and retry coordination"
+      ]
+    },
+    {
+      "id": "om-master:quality-master",
+      "profile_id": "quality-master",
+      "tier": "secondary",
+      "role": "domain-master",
+      "domain": "quality",
+      "core_id": "quality-core",
+      "priority": 40,
+      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+      "configuration_file_id": "om-file:CATALOG/index.json",
+      "responsibilities": [
+        "validation and verification",
+        "quality review",
+        "safety and policy checks",
+        "audit and regression evidence"
+      ]
+    },
+    {
+      "id": "om-master:language-master",
+      "profile_id": "language-master",
+      "tier": "secondary",
+      "role": "domain-master",
+      "domain": "language",
+      "core_id": "language-core",
+      "priority": 30,
+      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+      "configuration_file_id": "om-file:CATALOG/index.json",
+      "responsibilities": [
+        "language generation",
+        "editing and localization",
+        "dialogue and literature tasks",
+        "response clarity and normalization"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent:game-content-qa",
+      "manifest_id": "game-content-qa-agent",
+      "file_id": "om-file:library/agent_systems/game_content_qa_agent/index.js",
+      "status": "LOCAL_ONLY_DETERMINISTIC_QA",
+      "domain": "quality"
+    },
+    {
+      "id": "agent:local-knowledge",
+      "manifest_id": "local-knowledge-agent",
+      "file_id": "om-file:library/agent_systems/local_knowledge_agent/index.js",
+      "status": "LOCAL_ONLY_DETERMINISTIC_RETRIEVAL",
+      "domain": "knowledge"
+    },
+    {
+      "id": "agent:native-bot-capabilities",
+      "manifest_id": "native-bot-capability-agent",
+      "file_id": "om-file:library/agent_systems/native_bot_capability_agent/index.js",
+      "status": "LOCAL_ONLY_DETERMINISTIC_CAPABILITIES",
+      "domain": "workflow"
+    },
+    {
+      "id": "agent:needs-driven-utility",
+      "manifest_id": "needs-driven-utility-agent",
+      "file_id": "om-file:library/agent_systems/needs_driven_utility_agent/index.js",
+      "status": "LOCAL_ONLY_NEEDS_REVIEW",
+      "domain": "workflow"
+    },
+    {
+      "id": "agent:network-policy",
+      "manifest_id": "network-policy-agent",
+      "file_id": "om-file:library/agent_systems/network_policy_agent/index.js",
+      "status": "NEEDS_ADAPTATION",
+      "domain": "quality"
+    },
+    {
+      "id": "agent:prompt-linter",
+      "manifest_id": "prompt-linter-agent",
+      "file_id": "om-file:library/prompt_engineering/prompt_linter/agent/index.js",
+      "status": "LOCAL_ONLY_PROVIDER_INDEPENDENT",
+      "domain": "quality"
+    }
+  ],
+  "bots": [
+    {
+      "id": "bot:research-analyst",
+      "file_id": "om-file:agents/bots/registry.json",
+      "status": "BLUEPRINT_ONLY_NOT_A_RUNNING_AGENT"
+    },
+    {
+      "id": "bot:study-tutor",
+      "file_id": "om-file:agents/bots/registry.json",
+      "status": "BLUEPRINT_ONLY_NOT_A_RUNNING_AGENT"
+    },
+    {
+      "id": "bot:software-engineer",
+      "file_id": "om-file:agents/bots/registry.json",
+      "status": "BLUEPRINT_ONLY_NOT_A_RUNNING_AGENT"
+    },
+    {
+      "id": "bot:document-analyst",
+      "file_id": "om-file:agents/bots/registry.json",
+      "status": "BLUEPRINT_ONLY_NOT_A_RUNNING_AGENT"
+    },
+    {
+      "id": "bot:content-studio",
+      "file_id": "om-file:agents/bots/registry.json",
+      "status": "BLUEPRINT_ONLY_NOT_A_RUNNING_AGENT"
+    },
+    {
+      "id": "bot:voice-assistant",
+      "file_id": "om-file:agents/bots/registry.json",
+      "status": "BLUEPRINT_ONLY_NOT_A_RUNNING_AGENT"
+    },
+    {
+      "id": "bot:multimodal-observer",
+      "file_id": "om-file:agents/bots/registry.json",
+      "status": "BLUEPRINT_ONLY_NOT_A_RUNNING_AGENT"
+    },
+    {
+      "id": "bot:project-coordinator",
+      "file_id": "om-file:agents/bots/registry.json",
+      "status": "BLUEPRINT_ONLY_NOT_A_RUNNING_AGENT"
+    },
+    {
+      "id": "bot:robotics-researcher",
+      "file_id": "om-file:agents/bots/registry.json",
+      "status": "BLUEPRINT_ONLY_NOT_A_RUNNING_AGENT"
+    }
+  ],
+  "communication": {
+    "runtime_bus_file_id": "om-file:library/core_systems/identity_message_bus.js",
+    "transport_dependency_file_id": "om-file:library/core_systems/request_response_bus/index.js",
+    "current_transport": "IN_PROCESS_MEMORY_HUB",
+    "request_types": [
+      "master.describe",
+      "master.plan",
+      "master.run",
+      "master.message"
+    ],
+    "event_types": [
+      "master.broadcast"
+    ],
+    "guarantees": [
+      "explicit participant registration",
+      "typed message allowlists",
+      "request/reply",
+      "bounded payload size",
+      "timeouts",
+      "trace IDs",
+      "isolated handler failures"
+    ],
+    "not_yet_guaranteed": [
+      "cross-process or cross-host delivery",
+      "durable message queue",
+      "replay after restart",
+      "automatic participant discovery for every file",
+      "distributed delivery guarantees"
+    ]
+  },
+  "orchestration": {
+    "strategy": "PRIMARY_CONDUCTOR_WITH_DOMAIN_SECONDARIES",
+    "max_parallel_masters": 3,
+    "planning": "PARALLEL_FOR_MATCHED_DOMAINS",
+    "execution": "INDEPENDENT_APPROVED_TASKS",
+    "failure_policy": "PRESERVE_PARTIAL_RESULTS_AND_ISOLATE_FAILURES",
+    "authority_boundary": "Every Master must pass plan verification, capability policy, authorization and HostAgent. Identity and message delivery never grant execution permission."
+  },
+  "coverage": {
+    "parent_repository_files": 1034,
+    "parent_repository_file_ids": 1034,
+    "file_map_shards": 13,
+    "submodule_gitlinks": 64,
+    "submodule_internal_files_mapped": 0,
+    "files_requiring_content_review": 234,
+    "snapshot_commit": "8419ef98b9c43d50fd24c21d481a0fa6bf2f6caf",
+    "note": "Refresh when file paths, Master profiles, Agent entrypoints, or bot IDs change."
+  }
+}
