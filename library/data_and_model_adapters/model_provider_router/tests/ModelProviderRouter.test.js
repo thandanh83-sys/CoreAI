@@ -197,6 +197,27 @@ test("reports provider model mismatch and missing health probes without fallback
   assert.equal((await router.probe("unknown")).code, "PROVIDER_NOT_REGISTERED");
 });
 
+test("CLI health command probes the configured model endpoint without generation", async () => {
+  const { runOpenMindCLI } = await import("../index.js");
+  let output = "";
+  const result = await runOpenMindCLI(["health"], {
+    env: {
+      OPENMIND_MODEL: "local-model",
+      OPENMIND_BASE_URL: "http://127.0.0.1:11434/v1",
+      OPENMIND_TIMEOUT_MS: "5000"
+    },
+    output: { write: value => { output += value; } },
+    fetchImpl: async (url, options) => {
+      assert.equal(url, "http://127.0.0.1:11434/v1/models");
+      assert.equal(options.method, "GET");
+      return { ok: true, status: 200, json: async () => ({ data: [{ id: "local-model" }] }) };
+    }
+  });
+  assert.equal(result.ok, true);
+  assert.match(output, /"connectivity": "reachable"/);
+  assert.match(output, /"modelAvailable": true/);
+});
+
 test("GenerativeConversation bounds history and isolates sessions", async () => {
   const seen=[];
   const router=new ModelProviderRouter({providers:[{
