@@ -20,6 +20,7 @@ function normalizeProvider(provider, index) {
     models: Object.freeze(models),
     priority,
     enabled,
+    healthCheck: typeof provider.healthCheck === "function" ? provider.healthCheck : null,
     invoke: provider.invoke
   });
 }
@@ -109,6 +110,25 @@ export class ModelProviderRouter {
       provider: publicProvider(candidates[0]),
       alternatives: candidates.slice(1).map(publicProvider)
     };
+  }
+
+  async probe(providerId, { signal = null } = {}) {
+    if (typeof providerId !== "string" || !providerId.trim()) throw new TypeError("providerId is required");
+    const provider = this.providers.get(providerId);
+    if (!provider) return { ok: false, status: "unavailable", code: "PROVIDER_NOT_REGISTERED", providerId };
+    if (!provider.enabled) return { ok: false, status: "disabled", code: "PROVIDER_DISABLED", providerId };
+    if (typeof provider.healthCheck !== "function") {
+      return { ok: false, status: "unverified", code: "PROVIDER_HEALTH_CHECK_UNAVAILABLE", providerId };
+    }
+    try {
+      const result = await provider.healthCheck({ signal });
+      if (!isRecord(result) || typeof result.ok !== "boolean" || typeof result.status !== "string") {
+        return { ok: false, status: "unverified", code: "INVALID_PROVIDER_HEALTH_RESULT", providerId };
+      }
+      return { ...result, providerId };
+    } catch {
+      return { ok: false, status: "unavailable", code: "PROVIDER_HEALTH_CHECK_FAILED", providerId };
+    }
   }
 
   async invoke(request, options = {}) {
