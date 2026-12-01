@@ -21,7 +21,7 @@ export class UnifiedRuntime {
     agentBotDispatcher,
     contextRanker,
     governanceGate,
-    hostAgent,
+    hostAgent = null,
     multimodalProcessor = null,
     outputEgress,
     auditLogger = null,
