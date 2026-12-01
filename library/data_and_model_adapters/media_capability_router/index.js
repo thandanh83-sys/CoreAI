@@ -43,6 +43,9 @@ export class MediaCapabilityRouter {
     if (!["extract-text", "transcribe-audio", "describe-image", "describe-video", "extract-document", "synthesize-audio"].includes(operation)) {
       throw new TypeError("unsupported media operation");
     }
+    if (operation === "synthesize-audio" && (mediaTypes.length !== 1 || mediaTypes[0] !== "audio")) {
+      throw new TypeError("synthesize-audio adapters must declare only the audio media type");
+    }
     if (!Number.isSafeInteger(priority) || typeof enabled !== "boolean" || typeof handler !== "function") {
       throw new TypeError("adapter requires a safe priority, enabled flag and handler");
     }
@@ -135,8 +138,17 @@ export class MediaCapabilityRouter {
     }
     if (signal?.aborted) return { ok: false, status: "cancelled", code: "MEDIA_REQUEST_ABORTED" };
 
+    const allowedOperations = {
+      image: ["describe-image", "extract-text"],
+      audio: ["transcribe-audio", "extract-text"],
+      video: ["describe-video", "extract-text"],
+      pdf: ["extract-document", "extract-text"],
+      document: ["extract-document", "extract-text"],
+      other: ["extract-text"]
+    }[part.mediaType];
     const candidates = [...this.adapters.values()]
-      .filter(adapter => adapter.enabled && adapter.mediaTypes.includes(part.mediaType))
+      .filter(adapter => adapter.enabled && adapter.mediaTypes.includes(part.mediaType) &&
+        allowedOperations.includes(adapter.operation))
       .sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
     if (!candidates.length) {
       return { ok: false, status: "unsupported", code: "MEDIA_ADAPTER_UNAVAILABLE", mediaType: part.mediaType };
