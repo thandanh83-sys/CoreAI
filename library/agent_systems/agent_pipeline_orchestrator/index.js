@@ -344,6 +344,44 @@ export class OpenMindMasterCouncil {
    proposalCount:proposals.length,sourceMasters:[...sourceMasters].sort(),domains:[...domains].sort(),summaries,
    nodes,conflicts,unresolvedDependencies,requiresPrimaryReview:true,executable:false};
  }
+ aggregateMasterResults(outcomes=[]){
+  if(!Array.isArray(outcomes))throw new TypeError("outcomes must be an array");
+  const successful=outcomes.filter(item=>item?.status==="fulfilled"&&item?.result?.ok!==false);
+  const failed=outcomes.filter(item=>!successful.includes(item));
+  const sourceMasters=new Set(),domains=new Set(),summaries=[],contributions=[],artifactsById=new Map(),artifactConflicts=[];
+  for(const item of outcomes){
+   if(!item||typeof item!=="object")continue;
+   if(typeof item.masterId==="string")sourceMasters.add(item.masterId);
+   if(typeof item.domain==="string")domains.add(item.domain);
+   const result=item.result&&typeof item.result==="object"?item.result:null;
+   const output=result?.output??result?.result??null;
+   const summary=[result?.summary,result?.answer,result?.message,result?.output?.summary,result?.output?.text]
+    .find(value=>typeof value==="string"&&value.trim())||null;
+   const taskId=String(item.taskId??item.id??contributions.length);
+   contributions.push({taskId,masterId:item.masterId||null,domain:item.domain||null,status:item.status||"unknown",
+    summary,error:item.error||null,result:item.result??null});
+   if(summary)summaries.push({taskId,masterId:item.masterId||null,domain:item.domain||null,text:summary});
+   const supplied=Array.isArray(result?.artifacts)?result.artifacts:Array.isArray(output?.artifacts)?output.artifacts:[];
+   for(const artifact of supplied){
+    if(!artifact||typeof artifact!=="object"||Array.isArray(artifact))continue;
+    const artifactId=artifact.id||artifact.artifactId;
+    if(typeof artifactId!=="string"||!artifactId.trim())continue;
+    const fingerprint=JSON.stringify(artifact);
+    const existing=artifactsById.get(artifactId);
+    if(!existing){artifactsById.set(artifactId,{artifactId,artifact,fingerprint,sources:[item.masterId||null]});continue;}
+    if(existing.fingerprint!==fingerprint)artifactConflicts.push({artifactId,sources:[...existing.sources,item.masterId||null],
+     reason:"SAME_ARTIFACT_ID_DIFFERENT_CONTENT",variants:[existing.artifact,artifact]});
+    else existing.sources.push(item.masterId||null);
+   }
+  }
+  const mergedArtifacts=[...artifactsById.values()].map(({artifactId,artifact,sources})=>({
+   artifactId,artifact,sourceMasters:[...new Set(sources.filter(Boolean))]
+  }));
+  const status=outcomes.length===0?"empty":failed.length===0?"completed":successful.length>0?"partial":"failed";
+  return {schemaVersion:1,status,coordinator:this.primaryId,total:outcomes.length,successful:successful.length,failed:failed.length,
+   sourceMasters:[...sourceMasters].sort(),domains:[...domains].sort(),summaries,contributions,artifacts:mergedArtifacts,
+   conflicts:artifactConflicts,requiresPrimaryReview:true,executable:false};
+ }
  async planTogether(goal={},options={}){
   const requestedMaxMasters=options.maxMasters??this.maxParallelMasters;
   if(!Number.isSafeInteger(requestedMaxMasters)||requestedMaxMasters<1)throw new RangeError("maxMasters must be positive");
@@ -376,7 +414,7 @@ export class OpenMindMasterCouncil {
   }
   const reconciliationFailed=reconciliation?.status==="failed";
   const complete=success===results.length&&!reconciliationFailed;
-  return {ok:success>0,status:complete?"completed":success>0?"partial":"failed",mode:"parallel-domain-planning",coordinator:this.primaryId,maxParallelMasters:this.maxParallelMasters,requestedMaxMasters,effectiveMaxMasters,aggregation:success>0?this.aggregateResults(successfulProposals.map(({masterId,domain,matchedKeyword,result})=>({masterId,domain,matchedKeyword,intent:result?.intent||null,summary:result?.summary||null,plan:result?.plan||null}))):null,reconciliation,results};
+  return {ok:success>0,status:complete?"completed":success>0?"partial":"failed",mode:"parallel-domain-planning",coordinator:this.primaryId,maxParallelMasters:this.maxParallelMasters,requestedMaxMasters,effectiveMaxMasters,aggregation:success>0?this.aggregateResults(successfulProposals.map(({masterId,domain,matchedKeyword,result})=>({masterId,domain,matchedKeyword,intent:result?.intent||null,summary:result?.summary||null,plan:result?.plan||null}))):null,masterResultAggregation:this.aggregateMasterResults(results),reconciliation,results};
  }
  async runIndependent(tasks,{maxConcurrency=this.maxParallelMasters,timeoutMs=this.messageTimeoutMs}={}){
   if(!Array.isArray(tasks)||tasks.length===0)throw new TypeError("tasks must be a non-empty array");if(tasks.length>32)throw new RangeError("runIndependent accepts at most 32 tasks");
@@ -396,7 +434,7 @@ export class OpenMindMasterCouncil {
   }};
   await Promise.all(Array.from({length:Math.min(effectiveMaxConcurrency,tasks.length)},worker));
   const completed=outcomes.filter(x=>x?.status==="fulfilled").length,failed=outcomes.length-completed;
-  return {ok:failed===0,status:failed===0?"completed":completed>0?"partial":"failed",mode:"independent-master-execution",maxConcurrency:effectiveMaxConcurrency,requestedMaxConcurrency,results:outcomes};}
+  return {ok:failed===0,status:failed===0?"completed":completed>0?"partial":"failed",mode:"independent-master-execution",maxConcurrency:effectiveMaxConcurrency,requestedMaxConcurrency,aggregation:this.aggregateMasterResults(outcomes),results:outcomes};}
  async _delegate(method,goal,options){const route=this.resolve(goal);let result=await this.masters.get(route.id).master[method](goal,options),fallback=false;
   if(route.role==="specialist"&&result?.ok===false&&result.code==="NO_AVAILABLE_AGENT_CAPABILITIES"){result=await this.primary[method](goal,options);fallback=true;}
   return {...result,masterRoute:{...route,fallback}};}
