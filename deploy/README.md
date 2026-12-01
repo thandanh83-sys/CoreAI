@@ -38,7 +38,7 @@ Create the auth and execution extension modules in a separate protected director
 The repository now includes a deployable OIDC adapter template at `deploy/oidc-auth-adapter-template/`. Copy it into the private extension mount and install its pinned dependency:
 
 ```bash
-mkdir -p /secure/openmind-extensions/auth /secure/openmind-extensions/execution
+mkdir -p /secure/openmind-extensions/auth /secure/openmind-extensions/execution /secure/openmind-extensions/capabilities
 cp deploy/oidc-auth-adapter-template/index.mjs /secure/openmind-extensions/auth/index.mjs
 cp deploy/oidc-auth-adapter-template/package.json /secure/openmind-extensions/auth/package.json
 cd /secure/openmind-extensions/auth && npm install --omit=dev
@@ -47,7 +47,7 @@ cp deploy/host-adapter-template/execution-extension-contract.mjs /secure/openmin
 
 Configure the real OIDC issuer, audience, HTTPS JWKS URL and tenant claim. The adapter validates signed JWTs against the remote JWKS and rejects missing tenant claims when tenant enforcement is enabled. It never trusts forwarded identity headers. The adapter cannot create an identity-provider tenant or client registration; those must be provisioned in the selected IdP.
 
-The execution contract requires a separately reviewed capability module at `OPENMIND_CAPABILITY_MODULE`. That module must export `createCapabilities({env})` and return concrete `capabilityHandlers`, `capabilityPolicies`, `authorizeCapability` and `verifyApproval`. No generic filesystem, shell, network or database write capability is enabled by default. The execution contract rechecks the approval ID and exact plan digests with the HTTPS approval service before HostAgent execution. The approval service must enforce one-time use and expiry; the adapter alone cannot guarantee replay prevention.
+The execution contract requires a separately reviewed capability module at `OPENMIND_CAPABILITY_MODULE`; use `deploy/capability-extension-template/README.md` as its exact interface and safety contract. The module must export `createCapabilities({env})`, concrete `capabilityHandlers`, `capabilityPolicies`, `authorizeCapability`, `verifyApproval` and `checkReady`. That module must export `createCapabilities({env})` and return concrete `capabilityHandlers`, `capabilityPolicies`, `authorizeCapability` and `verifyApproval`. No generic filesystem, shell, network or database write capability is enabled by default. The execution contract rechecks the approval ID and exact plan digests with the HTTPS approval service before HostAgent execution. The approval service must enforce one-time use and expiry; the adapter alone cannot guarantee replay prevention.
 
 Until the real IdP, approval service and capability module are configured and tested, production readiness remains false or execution remains denied. Do not create dummy credentials to make readiness green.
 
