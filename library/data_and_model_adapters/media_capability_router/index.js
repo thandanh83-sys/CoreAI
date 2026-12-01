@@ -20,11 +20,15 @@ function byteLength(value) {
  * chooses a model. The host owns asset resolution, storage and authorization.
  */
 export class MediaCapabilityRouter {
-  constructor({ resolveAsset, maxAssetBytes = 20 * 1024 * 1024, maxOutputBytes = 128 * 1024 } = {}) {
+  constructor({ resolveAsset, storeGeneratedAsset = null, maxAssetBytes = 20 * 1024 * 1024, maxOutputBytes = 128 * 1024 } = {}) {
     if (typeof resolveAsset !== "function") throw new TypeError("host-injected resolveAsset is required");
     if (!Number.isSafeInteger(maxAssetBytes) || maxAssetBytes < 1) throw new RangeError("maxAssetBytes must be positive");
     if (!Number.isSafeInteger(maxOutputBytes) || maxOutputBytes < 1) throw new RangeError("maxOutputBytes must be positive");
+    if (storeGeneratedAsset !== null && typeof storeGeneratedAsset !== "function") {
+      throw new TypeError("storeGeneratedAsset must be a host-injected function or null");
+    }
     this.resolveAsset = resolveAsset;
+    this.storeGeneratedAsset = storeGeneratedAsset;
     this.maxAssetBytes = maxAssetBytes;
     this.maxOutputBytes = maxOutputBytes;
     this.adapters = new Map();
@@ -36,7 +40,7 @@ export class MediaCapabilityRouter {
         !mediaTypes.every(type => MEDIA_TYPES.has(type)) || new Set(mediaTypes).size !== mediaTypes.length) {
       throw new TypeError("mediaTypes must be a non-empty unique list of supported media types");
     }
-    if (!["extract-text", "transcribe-audio", "describe-image", "describe-video", "extract-document"].includes(operation)) {
+    if (!["extract-text", "transcribe-audio", "describe-image", "describe-video", "extract-document", "synthesize-audio"].includes(operation)) {
       throw new TypeError("unsupported media operation");
     }
     if (!Number.isSafeInteger(priority) || typeof enabled !== "boolean" || typeof handler !== "function") {
@@ -55,6 +59,63 @@ export class MediaCapabilityRouter {
     return [...this.adapters.values()]
       .map(({ id, mediaTypes, operation, priority, enabled }) => ({ id, mediaTypes: [...mediaTypes], operation, priority, enabled }))
       .sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
+  }
+
+  async synthesizeAudio({ text, principal, requestId, signal = null } = {}) {
+    if (typeof text !== "string" || !text.trim() || Buffer.byteLength(text, "utf8") > this.maxOutputBytes) {
+      return { ok: false, status: "rejected", code: "INVALID_AUDIO_SYNTHESIS_TEXT" };
+    }
+    if (!isRecord(principal) || !["user", "service"].includes(principal.type) ||
+        typeof principal.id !== "string" || !principal.id.trim()) {
+      return { ok: false, status: "denied", code: "TRUSTED_MEDIA_PRINCIPAL_REQUIRED" };
+    }
+    if (typeof requestId !== "string" || !requestId.trim()) {
+      return { ok: false, status: "rejected", code: "MEDIA_REQUEST_ID_REQUIRED" };
+    }
+    if (typeof this.storeGeneratedAsset !== "function") {
+      return { ok: false, status: "unavailable", code: "MEDIA_ASSET_STORAGE_UNAVAILABLE" };
+    }
+    if (signal?.aborted) return { ok: false, status: "cancelled", code: "MEDIA_REQUEST_ABORTED" };
+    const adapter = [...this.adapters.values()]
+      .filter(item => item.enabled && item.mediaTypes.includes("audio") && item.operation === "synthesize-audio")
+      .sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id))[0];
+    if (!adapter) return { ok: false, status: "unsupported", code: "AUDIO_SYNTHESIS_ADAPTER_UNAVAILABLE" };
+
+    let generated;
+    try {
+      generated = await adapter.handler({ text: text.trim(), mediaType: "audio", principal, requestId, signal });
+    } catch {
+      return { ok: false, status: "failed", code: "AUDIO_SYNTHESIS_FAILED", adapterId: adapter.id };
+    }
+    const audio = isRecord(generated) ? generated.content : generated;
+    const contentType = isRecord(generated) ? generated.contentType : null;
+    const size = byteLength(audio);
+    if (size < 1 || size > this.maxAssetBytes || typeof contentType !== "string" || !contentType.startsWith("audio/")) {
+      return { ok: false, status: "failed", code: "AUDIO_SYNTHESIS_INVALID_OUTPUT", adapterId: adapter.id };
+    }
+    let stored;
+    try {
+      stored = await this.storeGeneratedAsset({
+        content: audio,
+        mediaType: "audio",
+        contentType,
+        tenantId: principal.tenantId ?? null,
+        principal,
+        requestId
+      });
+    } catch {
+      return { ok: false, status: "failed", code: "GENERATED_AUDIO_STORAGE_FAILED", adapterId: adapter.id };
+    }
+    if (!isRecord(stored) || typeof stored.assetId !== "string" || !stored.assetId.trim() ||
+        typeof stored.sha256 !== "string" || !/^[a-fA-F0-9]{64}$/.test(stored.sha256)) {
+      return { ok: false, status: "failed", code: "GENERATED_AUDIO_STORAGE_INVALID_REFERENCE" };
+    }
+    return {
+      ok: true,
+      status: "completed",
+      adapterId: adapter.id,
+      asset: { type: "asset_ref", assetId: stored.assetId, mediaType: "audio", sha256: stored.sha256 }
+    };
   }
 
   async processAssetPart({ part, principal, requestId, signal = null } = {}) {
