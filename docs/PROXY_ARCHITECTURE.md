@@ -8,7 +8,9 @@ This is an architecture and gap-analysis catalog, **not a claim that OpenMind cu
 
 ## Current verified building blocks
 
-- `ModelProviderRouter`: selects caller-injected model adapters. It does not implement HTTP proxying, provider-specific transport, credentials, retry or automatic failover.
+- `ModelProviderRouter`: selects caller-injected model adapters and exposes an explicit provider readiness probe.
+- `library/adapters/model_gateway/`: implements an authenticated loopback-only HTTP model gateway for the Chat Completions route. It forwards only to an injected `ModelProviderRouter`; it is not a general-purpose HTTP CONNECT/SOCKS proxy, TLS interceptor or unrestricted egress gateway.
+- `openai-compatible-provider.js`: performs bounded HTTP transport to one configured provider and rejects redirects. Its `healthCheck()` probes `GET /models` without invoking generation.
 - `AgentPipelineOrchestrator`, `WorkflowGraphEngine`, `WorkItemDispatchPlanner` and `TaskPlaybookPlanner`: different agent routing, execution and planning layers; they are not network proxies.
 - `EventBus` and `RequestResponseBus`: complementary in-process messaging patterns.
 - `LocalTextSearch`, `DocumentChunker`, `KnowledgeGraph`, `LocalKnowledgeAgent` and `SourceSpanAligner`: retrieval/grounding capabilities, not vector database proxy servers.
@@ -37,16 +39,16 @@ This is an architecture and gap-analysis catalog, **not a claim that OpenMind cu
 
 ## Recommended implementation sequence
 
-1. Start with provider-neutral, authenticated application gateway contracts and request/response envelopes.
-2. Add policy, identity, audit, rate limits, timeouts and secret-manager interfaces before transport.
-3. Implement one authorized HTTP(S) reverse-proxy/API-gateway adapter with explicit allowlists and integration tests.
-4. Add streaming protocols only after transport contracts and cancellation semantics are tested.
+1. The narrow model gateway is implemented at `library/adapters/model_gateway/`; it binds only to `127.0.0.1` or `::1`, requires a 32-character bearer token and a host authorization callback, limits request size and model selection, and rejects streaming and unknown routes.
+2. The gateway forwards only `POST /v1/chat/completions` to an injected provider router. It does not accept upstream URLs from callers and does not implement CONNECT, SOCKS, TLS interception or arbitrary egress.
+3. The host must manage `OPENMIND_GATEWAY_TOKEN`, provider credentials, process supervision, network namespace and operational monitoring.
+4. Streaming protocols and remote gateway binding remain disabled until a separate threat model, TLS/identity deployment and cancellation/backpressure tests exist.
 5. Treat database/vector, crawl, mobile OS, VPN, packet-level and service-mesh integrations as independent adapters with their own platform-specific tests.
 6. Keep privileged and restricted categories disabled until an owner, threat model, rollback plan and security review are recorded.
 
 ## Validation
 
-`scripts/validate-proxy-catalog.py` checks the 200-item inventory, unique IDs, seven group counts, status/risk totals and repository path references. It validates the catalog, not network behavior. A real proxy implementation requires protocol tests, authorization tests, abuse-case tests and deployment review.
+`scripts/validate-proxy-catalog.py` checks the 200-item inventory, unique IDs, seven group counts, status/risk totals and repository path references. Gateway integration tests are in `library/adapters/model_gateway/tests/ModelGateway.test.js`; provider probe tests are in `library/data_and_model_adapters/model_provider_router/tests/ModelProviderRouter.test.js`. These tests validate the loopback model gateway, not arbitrary network proxy behavior or production deployment.
 
 ## Mapping precision correction
 
