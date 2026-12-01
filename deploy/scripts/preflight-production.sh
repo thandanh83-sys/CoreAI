@@ -29,7 +29,12 @@ extension_dir="$(awk -F= '/^OPENMIND_EXTENSION_DIR=/{print substr($0,index($0,"=
 [[ -f "$extension_dir/auth/index.mjs" && -d "$extension_dir/auth/node_modules/jose" ]] || fail "OIDC auth adapter or jose dependency is missing"
 [[ -f "$extension_dir/execution/index.mjs" && -f "$extension_dir/capabilities/index.mjs" ]] || fail "execution adapter or reviewed capability module is missing"
 docker compose --env-file "$ENV_FILE" -f "$ROOT/deploy/compose.yaml" config --quiet || fail "Docker Compose configuration is invalid"
+public_host="$(awk -F= '/^OPENMIND_PUBLIC_HOST=/{print substr($0,index($0,"=")+1)}' "$ENV_FILE" | tail -n 1)"
+grep -Fq "$public_host" "$CADDYFILE" || fail "Caddyfile hostname does not match OPENMIND_PUBLIC_HOST"
 grep -Eq '^[[:space:]]*[^#[:space:]]+\.[A-Za-z0-9.-]+[[:space:]]*\{' "$CADDYFILE" || fail "Caddyfile must contain a configured public hostname"
 if grep -q 'api.example.com' "$CADDYFILE"; then fail "Caddyfile still uses the example hostname"; fi
+firewall_status="$(ufw status)"
+grep -Eq '(^|[[:space:]])80/tcp[[:space:]]+ALLOW|(^|[[:space:]])80[[:space:]]+ALLOW' <<<"$firewall_status" || fail "UFW must allow inbound TCP 80 for ACME HTTP validation"
+grep -Eq '(^|[[:space:]])443/tcp[[:space:]]+ALLOW|(^|[[:space:]])443[[:space:]]+ALLOW' <<<"$firewall_status" || fail "UFW must allow inbound TCP 443"
 caddy validate --config "$CADDYFILE" || fail "Caddy configuration is invalid"
 echo "Preflight passed. This verifies configuration only; it does not prove WAF coverage, IdP connectivity, provider health or penetration-test status."
