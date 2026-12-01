@@ -334,3 +334,47 @@ test("fails closed when the configured audit journal cannot append", async () =>
   assert.equal(JSON.stringify(result).includes("private audit storage detail"), false);
 });
 
+
+
+test("executes only the exact plan accepted by the trusted governance verifier", async () => {
+  let calls = 0;
+  const agent = makeAgent({
+    verifyApprovedPlan: async ({plan, planDigest, governanceDecision}) =>
+      plan.nodes[0].id === "approved-step" &&
+      planDigest === "sha256:approved" &&
+      governanceDecision.decision === "allow"
+  });
+  const result = await agent.runApprovedPlan({
+    intent: "research-topic",
+    requestId: "request-123456",
+    planDigest: "sha256:approved",
+    governanceDecision: {decision: "allow", approval: "signed"},
+    plan: {nodes: [{
+      id: "approved-step",
+      capability: "retrieve-notes",
+      dependsOn: [],
+      requiresApproval: false
+    }]}
+  }, {principal, input: {notes: "verified notes"}});
+  assert.equal(result.ok, true);
+  assert.equal(result.status, "completed");
+  assert.equal(result.execution.results["approved-step"], "verified notes");
+});
+
+test("denies approved-plan execution when the trusted digest verifier is unavailable", async () => {
+  let calls = 0;
+  const agent = makeAgent({
+    capabilityHandlers: {
+      "retrieve-notes": async () => { calls += 1; return "should not run"; },
+      "summarize-notes": async () => "summary"
+    }
+  });
+  const result = await agent.runApprovedPlan({
+    intent: "research-topic",
+    planDigest: "sha256:approved",
+    governanceDecision: {decision: "allow"},
+    plan: {nodes: [{id: "approved-step", capability: "retrieve-notes", dependsOn: []}]}
+  }, {principal});
+  assert.equal(result.code, "APPROVED_PLAN_VERIFIER_UNAVAILABLE");
+  assert.equal(calls, 0);
+});
