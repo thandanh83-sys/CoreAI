@@ -129,14 +129,14 @@ flowchart TB
 | Specialist and bot collaboration | Implemented with limits | Only registered handlers; bounded delegation |
 | Knowledge and catalog grounding | Implemented with limits | Existing lexical/local retrieval is not automatically vector RAG |
 | Plan approval and HostAgent execution | Implemented with limits | Trusted host verifier, policies, handlers and audit hooks must be injected |
-| Multimodal processing | Adapter-dependent | Missing modality handler returns unsupported/unavailable |
-| Platform Profiler as a separate service | Design / host metadata only | No independent universal profiler is claimed |
+| Multimodal processing | Implemented with limits | OpenAI-compatible image/audio and text-document adapters are opt-in; PDF parsing and video frame extraction require host adapters |
+| Platform Profiler and Ingress Security Proxy | Implemented with limits | Concrete request metadata profiler and request-level guard; not a network firewall/WAF |
 | Network ingress/egress proxy | Not provided by this application runtime | Model gateway is a separate narrow loopback adapter; catalog proxy entries are not deployed proxies |
-| Distributed durable audit ledger | Not implemented | Local audit metadata journal is not a distributed immutable ledger |
+| Shared transactional audit ledger | Adapter implemented; deployment configured | PostgreSQL row-lock/transaction adapter plus schema and real PostgreSQL CI test; production DB, backup and permissions are deployment-owned |
 | Async distributed job execution | Not implemented | Requires a queue/worker adapter |
-| Production deployment and isolation | Environment-dependent | CI does not prove production readiness |
+| Production deployment baseline | Implemented with limits | Docker, Compose, unprivileged container, least-privilege DB role and HTTP boundary are provided; external auth/execution extensions, TLS/WAF and live deployment remain required |
 
-`library/agent_systems/unified_runtime/` remains a separately testable orchestration engine with stricter stage adapters. It is not silently substituted for the existing Generative Runtime request path. Any future composition must preserve the same trusted-principal, exact-plan approval and HostAgent execution boundaries; there must not be two competing public ingress paths.
+`library/agent_systems/unified_runtime/` is now composed by `OpenMindGenerativeRuntime` and is the default path for `handle()` / `handlePlatformRequest()`. It supports response-only and planning-only actions without crossing HostAgent, and execute actions only after host plan-approval verification. There is one public authenticated ingress. The old dispatch body remains private during compatibility transition.
 
 ## 8. Validation
 
@@ -152,4 +152,4 @@ Run the broader repository workflow:
 # GitHub Actions: OpenMind Checks
 ```
 
-A passing unit test or CI job confirms only the tested repository behavior. It does not prove that a provider endpoint is reachable, that credentials are valid, that optional host hooks are configured, or that the system has been deployed securely.
+A passing CI job now includes the real PostgreSQL ledger integration test. It still does not prove the security of the external authentication or execution extensions, production TLS/WAF configuration, live provider credentials, network isolation, disaster recovery or penetration-test results. Run the deployment readiness endpoint only after those extensions are installed.
