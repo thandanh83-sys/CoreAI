@@ -296,3 +296,27 @@ test("OpenMind CLI wires a local provider to conversation and model-generated pl
  let help="";const result=await runOpenMindCLI(["help"],{output:{write:s=>{help+=s;}}});
  assert.equal(result.ok,true);assert.match(help,/ai:chat/);
 });
+
+
+test("OpenAI-compatible provider honors validated per-request token and temperature bounds", async () => {
+  let payload;
+  const provider = createOpenAICompatibleProvider({
+    model: "local-model",
+    fetchImpl: async (_url, options) => {
+      payload = JSON.parse(options.body);
+      return {ok:true,status:200,json:async()=>({model:"local-model",choices:[{message:{content:"ok"},finish_reason:"stop"}]})};
+    }
+  });
+  await provider.invoke({
+    model:"local-model",
+    request:{messages:[{role:"user",content:"hello"}],max_tokens:64,temperature:0.4}
+  });
+  assert.equal(payload.max_tokens,64);
+  assert.equal(payload.temperature,0.4);
+  await assert.rejects(provider.invoke({
+    model:"local-model",request:{messages:[{role:"user",content:"hello"}],max_tokens:0}
+  }),error=>error.code==="INVALID_MAX_TOKENS");
+  await assert.rejects(provider.invoke({
+    model:"local-model",request:{messages:[{role:"user",content:"hello"}],temperature:3}
+  }),error=>error.code==="INVALID_TEMPERATURE");
+});
