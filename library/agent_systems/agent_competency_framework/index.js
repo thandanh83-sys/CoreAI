@@ -1,6 +1,4 @@
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-
 const DEFAULT_CURRICULUM = JSON.parse(readFileSync(new URL("./competency-curriculum.json", import.meta.url), "utf8"));
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const asText = (value, field) => {

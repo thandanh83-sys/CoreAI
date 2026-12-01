@@ -52,5 +52,5 @@ test("UnifiedBotRuntime injects competency guidance into real model requests", a
   const result = await runtime.run({botId:"study-tutor",input:{question:"Giải thích phương trình bậc nhất."}});
   assert.equal(result.ok, true);
   assert.match(captured, /OPENMIND COMPETENCY CURRICULUM/);
-  assert.match(captured, /Phương pháp học tập/);
+  assert.match(captured, /Giải thích theo bước/);
 });
