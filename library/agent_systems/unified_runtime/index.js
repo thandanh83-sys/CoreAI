@@ -51,9 +51,9 @@ export class UnifiedRuntime {
     });
   }
 
-  async _audit({principal, requestId, decision, reasonCode, capability = "runtime.request", actionId = "request"}) {
+  async _audit({principal, requestId, decision, reasonCode, capability = "runtime.request", actionId = "request", planDigest = null, approvalId = null}) {
     if (!this.auditLogger) return;
-    await this.auditLogger.record({
+    const event = {
       scopeId: auditId(principal.scopeId || principal.tenantId || principal.id, "default-scope"),
       actorId: auditId(principal.id, "unknown-actor"),
       eventType: "runtime-governance",
@@ -62,7 +62,10 @@ export class UnifiedRuntime {
       decision,
       reasonCode: auditId(reasonCode, "unspecified"),
       eventId: randomUUID().toLowerCase()
-    });
+    };
+    if (typeof planDigest === "string" && /^[a-f0-9]{64}$/.test(planDigest)) event.planDigest = planDigest;
+    if (typeof approvalId === "string" && approvalId.trim()) event.approvalId = auditId(approvalId, "approval");
+    await this.auditLogger.record(event);
   }
 
   _safeFailure(code, stage, requestId, details = {}) {
@@ -224,7 +227,9 @@ export class UnifiedRuntime {
       await this._audit({
         principal, requestId, decision: "allowed",
         reasonCode: action === "execute" ? "governance-approved" : "governance-approved-no-side-effect",
-        actionId: action
+        actionId: action,
+        planDigest: action === "execute" ? plan.digest : null,
+        approvalId: action === "execute" ? governance.approvalId : null
       });
     } catch {
       return this._safeFailure("AUDIT_UNAVAILABLE", "audit", requestId);
