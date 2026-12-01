@@ -38,7 +38,7 @@ export class NonGenerativeAIRegistry {
     if (handler !== null && typeof handler !== "function" && typeof handler !== "object") throw new TypeError("AI handler must be callable or an adapter object");
     if (handler && typeof handler !== "function" && typeof handler.run !== "function") throw new TypeError("AI adapter object must implement run()");
     if (this.entries.has(id)) throw new Error("Duplicate AI system: " + id);
-    const record = Object.freeze({ id, entityId:"ai:" + id, entityType:"ai_system", type, generative:false, path, status:status || (handler ? "runtime_registered" : "implementation_reference"), handler });
+    const record = Object.freeze({ id, entityId:"ai_system:" + id, entityType:"ai_system", type, generative:false, path, status:status || (handler ? "runtime_registered" : "implementation_reference"), handler });
     this.entries.set(id, record);
     return record;
   }
