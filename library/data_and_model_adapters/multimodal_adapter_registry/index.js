@@ -30,7 +30,7 @@ export class MultimodalAdapterRegistry{
 
   supportedMediaTypes(){return [...this.handlers.keys()].sort();}
   async processParts({requestId,scopeId,principal,parts,signal=null}={}){
-    if(typeof requestId!=="string"||!requestId||typeof scopeId!=="string"||!scopeId||!isRecord(principal)||principal.scopeId!==scopeId||!Array.isArray(parts)){
+    if(typeof requestId!=="string"||!requestId||typeof scopeId!=="string"||!scopeId||!isRecord(principal)||(principal.scopeId||principal.tenantId||principal.id)!==scopeId||!Array.isArray(parts)){
       return {ok:false,status:"rejected",code:"INVALID_MULTIMODAL_REQUEST"};
     }
     const results=[];
@@ -68,7 +68,7 @@ export class MultimodalAdapterRegistry{
   }
 
   async synthesizeSpeech({requestId,scopeId,principal,text,voice=null,signal=null}={}){
-    if(typeof text!=="string"||!text.trim()||!isRecord(principal)||(principal.scopeId||principal.tenantId)!==scopeId){
+    if(typeof text!=="string"||!text.trim()||!isRecord(principal)||(principal.scopeId||principal.tenantId||principal.id)!==scopeId){
       return {ok:false,status:"rejected",code:"INVALID_SPEECH_REQUEST"};
     }
     if(!this.speechSynthesis||!this.assetWriter)return {ok:false,status:"unsupported",code:"SPEECH_SYNTHESIS_UNAVAILABLE"};
@@ -80,7 +80,7 @@ export class MultimodalAdapterRegistry{
       const bytes=audio?.bytes;
       if(byteLength(bytes)<0||byteLength(bytes)>this.maxOutputBytes||typeof audio.mimeType!=="string")return {ok:false,status:"failed",code:"INVALID_SYNTHESIZED_AUDIO"};
       const stored=await this.assetWriter({bytes,mimeType:audio.mimeType,scopeId,principal,requestId,mediaType:"audio"});
-      if(!isRecord(stored)||typeof stored.assetId!=="string")return {ok:false,status:"failed",code:"AUDIO_ASSET_STORE_FAILED"};
+      if(!isRecord(stored)||typeof stored.assetId!=="string"||stored.scopeId!==scopeId)return {ok:false,status:"failed",code:"AUDIO_ASSET_STORE_FAILED"};
       return {ok:true,status:"completed",asset:{type:"asset_ref",assetId:stored.assetId,mediaType:"audio",mimeType:audio.mimeType}};
     }catch{return {ok:false,status:"failed",code:"SPEECH_SYNTHESIS_FAILED"};}
   }
