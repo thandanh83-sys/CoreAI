@@ -765,3 +765,32 @@ test("unified execute rejects a missing approved plan reference before approval 
   assert.equal(verified, false);
   assert.equal(executed, false);
 });
+
+
+test("unified execute rejects a modified plan whose digest no longer matches", async () => {
+  let verified = false;
+  let executed = false;
+  const changedPlan = {nodes: [{id: "changed-step", capability: "write-record"}]};
+  const runtime = makeRuntime({
+    hostAgent: {async run() {return {ok: false};}, verifyApprovedPlan() {return true;}, async runApprovedPlan() {executed = true; return {ok: true};}},
+    verifyPlanApproval: async () => {verified = true; return {verified: true, approvalId: "approval-1"};},
+    auditLogger: {async record() {}}
+  });
+  const envelope = {
+    schemaVersion: "1.0", requestId: "execute-modified-plan", source: "web",
+    createdAt: new Date().toISOString(),
+    actor: {type: "user", id: "user-1"},
+    task: {mode: "sync", description: "Execute", intent: "generative.execute"},
+    context: {hints: {approvedPlan: {
+      plan: changedPlan,
+      planDigest: "d".repeat(64),
+      planRequestId: "prior-plan-modified",
+      goalDigest: "e".repeat(64)
+    }}},
+    input: {parts: [{type: "text", text: "Execute"}]}
+  };
+  const result = await runtime.handle(envelope, {principal: {type: "user", id: "user-1"}});
+  assert.equal(result.code, "APPROVED_PLAN_DIGEST_MISMATCH");
+  assert.equal(verified, false);
+  assert.equal(executed, false);
+});
