@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {MultimodalAdapterRegistry,createTransformersModalityHandler,createTransformersSpeechSynthesis} from "../index.js";
+import {MultimodalAdapterRegistry,createTransformersModalityHandler,createTransformersSpeechSynthesis,createTransformersSpeechRecognition} from "../index.js";
 
 const principal={id:"user-1",scopeId:"tenant-1"};
 const asset=(assetId,scopeId,mediaType,bytes=Buffer.from("fixture"))=>({assetId,scopeId,mediaType,mimeType:mediaType==="audio"?"audio/wav":"application/octet-stream",bytes});
@@ -51,4 +51,11 @@ test("converts Transformers.js text-to-audio output into a WAV asset payload",as
  assert.equal(result.bytes.toString("ascii",0,4),"RIFF");
  assert.equal(result.bytes.readUInt32LE(24),16000);
  assert.equal(result.bytes.length,50);
+});
+
+
+test("normalizes Transformers.js automatic speech recognition output",async()=>{
+ const adapter={task:"automatic-speech-recognition",run:async bytes=>({text:"recognized "+bytes.length})};
+ const recognize=createTransformersSpeechRecognition(adapter);
+ assert.deepEqual(await recognize({bytes:Buffer.from("voice")}),{transcript:"recognized 5"});
 });
