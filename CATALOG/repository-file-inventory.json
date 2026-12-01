@@ -6,10 +6,10 @@
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1495,
-    "tracked_blobs": 1043,
+    "tree_entries": 1497,
+    "tracked_blobs": 1045,
     "submodule_gitlinks": 64,
-    "tracked_entries": 1107
+    "tracked_entries": 1109
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -29,7 +29,7 @@
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 376,
+    "library": 378,
     "pages": 5,
     "playbooks": 2,
     "prompts": 31,
@@ -49,7 +49,7 @@
     "ai_systems": 2,
     "capabilities": 11,
     "conversation_systems": 8,
-    "core_systems": 31,
+    "core_systems": 33,
     "data_and_model_adapters": 26,
     "evolution": 7,
     "experimental": 1,
@@ -1696,6 +1696,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/core_systems/identity_runtime.js",
+      "size": 5169,
+      "mode": "100644"
+    },
+    {
       "path": "library/core_systems/lifecycle_state_machine/component.json",
       "size": 796,
       "mode": "100644"
@@ -1778,6 +1783,11 @@
     {
       "path": "library/core_systems/tests/ComponentRegistry.test.js",
       "size": 11723,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/tests/IdentityRuntime.test.js",
+      "size": 4287,
       "mode": "100644"
     },
     {
@@ -5572,5 +5582,5 @@
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
   "verification_note": "Verified against main a80a5f698f6da235d5f532e23d0e68b8cc909f74: 1,043 parent-repository blobs, 64 submodule gitlinks and 1,495 recursive entries. Planned catalog/document registry updates are included in tracked file sizes. Submodule internals are separate.",
-  "count": 1043
+  "count": 1045
 }
