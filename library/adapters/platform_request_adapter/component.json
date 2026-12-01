@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "platform-request-adapter",
+  "type": "adapter",
+  "name": "Platform Request Adapter",
+  "version": "1.0.0",
+  "category": "adapters",
+  "description": "Host-authenticated ingress registry for web, iOS, Android, CLI and automation request sources.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "PlatformAdapterRegistry",
+  "capabilities": ["authenticated-platform-ingress", "trusted-principal-binding", "platform-source-registration", "request-cancellation"],
+  "tags": ["host-authentication-required", "deny-by-default", "no-client-identity-trust"],
+  "dependencies": ["platform-request-validator", "unified-runtime"],
+  "status": "IMPLEMENTED_WITH_HOST_AUTHENTICATOR_INJECTION"
+}
