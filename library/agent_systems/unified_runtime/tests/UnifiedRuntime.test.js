@@ -101,3 +101,39 @@ test("fails closed when audit append fails before execution", async () => {
   assert.equal(result.code, "AUDIT_UNAVAILABLE");
   assert.equal(executed, false);
 });
+
+
+test("fails closed for asset references when multimodal adapters are not configured", async () => {
+  const request = envelope();
+  request.input.parts = [{type: "asset_ref", assetId: "image-1", mediaType: "image"}];
+  const {runtime} = setup();
+  const result = await runtime.handle(request, {trustedPrincipal: principal});
+  assert.equal(result.code, "MODALITY_ADAPTER_UNAVAILABLE");
+  assert.equal(result.stage, "multimodal");
+});
+
+test("processes scoped media before planning and passes extracted results to HostAgent", async () => {
+  const request = envelope();
+  request.input.parts = [{type: "asset_ref", assetId: "audio-1", mediaType: "audio"}];
+  let plannedInput;
+  let executedInput;
+  const {runtime} = setup({
+    multimodalProcessor: {processParts: async ({scopeId, parts}) => {
+      assert.equal(scopeId, "scope-1");
+      assert.equal(parts[0].assetId, "audio-1");
+      return {ok: true, results: [{index: 0, type: "asset_result", mediaType: "audio", output: {transcript: "hello"}}]};
+    }},
+    metaOrchestrator: {plan: async ({input}) => {
+      plannedInput = input;
+      return {ok: true, digest: "digest-1", plan: {nodes: []}};
+    }},
+    hostAgent: {runApprovedPlan: async (_approved, {input}) => {
+      executedInput = input;
+      return {ok: true, status: "completed", runId: "run-1"};
+    }}
+  });
+  const result = await runtime.handle(request, {trustedPrincipal: principal});
+  assert.equal(result.ok, true);
+  assert.equal(plannedInput.parts[0].output.transcript, "hello");
+  assert.equal(executedInput.parts[0].output.transcript, "hello");
+});
