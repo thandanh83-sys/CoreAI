@@ -3,9 +3,9 @@
   "id": "transformers-js-pipeline-adapter",
   "type": "adapter",
   "name": "Transformers.js Pipeline Adapter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "data_and_model_adapters",
-  "description": "An optional host-injected adapter for text, image and audio pipeline tasks; the host supplies the Transformers.js pipeline factory and approved model identifier.",
+  "description": "An optional host-injected Transformers.js adapter for text, image, speech recognition and text-to-audio tasks; the host supplies approved models and pipeline factories.",
   "enabled": false,
   "entrypoint": "index.js",
   "export": "TransformersJSPipelineAdapter",
@@ -13,7 +13,9 @@
     "adapt-transformers-js-text-pipelines",
     "adapt-transformers-js-vision-pipelines",
     "adapt-transformers-js-audio-pipelines",
-    "lazy-initialize-host-supplied-pipeline"
+    "lazy-initialize-host-supplied-pipeline",
+    "adapt-transformers-js-speech-recognition",
+    "adapt-transformers-js-speech-synthesis"
   ],
   "keywords": [
     "Hugging Face Transformers.js",
