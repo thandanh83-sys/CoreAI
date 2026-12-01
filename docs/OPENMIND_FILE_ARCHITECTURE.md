@@ -1,7 +1,7 @@
 # OpenMind — Per-file Architecture Map
 
-**Branch:** `main` · **Snapshot base:** `a00d732fbcf0dd5c3124269dde52cf2503602238` · **Verified:** 2026-12-01  
-**Coverage:** **1,020 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
+**Branch:** `main` · **Snapshot base:** `311166ee570e996f0e9a0aff9123ae551aab6049` · **Verified:** 2026-12-01  
+**Coverage:** **1,030 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ This catalog assigns every tracked parent-repository file a stable ID, entity cl
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the 12 Bot Skill/competency benchmark files that were not yet indexed, five AI organization files and its own shard record.** The result is 1,020 records across 12 shards.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the 12 Bot Skill/competency benchmark files that were not yet indexed, five AI organization files and its own shard record.** The result is 1,030 records across 12 shards.
 
 The validator loads all shards and checks record count, stable IDs, unique paths, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -30,13 +30,13 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | `Unknown` | 33 |
 | `Asset` | 31 |
 | `Core` | 30 |
-| `MetadataCatalog` | 32 |
+| `MetadataCatalog` | 33 |
 | `Tooling` | 29 |
 | `Configuration` | 21 |
 | `KnowledgeData` | 21 |
 | `AI` | 20 |
 | `Playbook` | 20 |
-| `PromptTemplate` | 28 |
+| `PromptTemplate` | 37 |
 | `Agent` | 12 |
 | `PlatformAdapter` | 12 |
 | `ArchitectureMetadata` | 9 |
@@ -44,7 +44,7 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | `Proxy` | 2 |
 | `Platform` | 1 |
 | `Bot` | 1 |
-| **Total** | **1020** |
+| **Total** | **1030** |
 
 ## Registry snapshot
 
@@ -52,7 +52,7 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 |---|---:|---|
 | Discovered component manifests | 69 | 68 enabled, 1 disabled; declarations, not process counts |
 | Registered Agent manifests | 6 | The competency program applies to 5 non-bot Agents |
-| Bot blueprints | 9 | Declarative compositions, not deployed bots |
+| Task bots | 9 | Registered handlers with capability gates; not proof of production deployment |
 | Platform references | 200 | Reference catalog, not 200 live adapters |
 | Proxy references | 200 | Reference taxonomy, not 200 live gateways |
 | Submodule pointers | 64 | Pinned repositories; inner trees are outside the parent inventory |
@@ -67,7 +67,7 @@ Each record contains `file_id`, exact `path`, `entity_class`, `owner_entity_clas
 
 1. Regenerate inventory and architecture records from the exact recursive Git tree; never edit counts in isolation.
 2. Keep native OpenMind adaptations in `library/` and upstream snapshots/provenance in `sources/`.
-3. Keep task bots as blueprints until registered handlers, permissions, persistence and tests establish runtime behavior.
+3. Keep task-bot handler readiness distinct from provider, tool, modality-adapter, permission and deployment readiness.
 4. Keep platform/proxy metadata reference-only until adapters and host authorization exist.
 5. Require explicit contracts, bounded execution and tests before composition.
 6. Keep draft Skills/Prompts and proposed roles distinct from verified capabilities.

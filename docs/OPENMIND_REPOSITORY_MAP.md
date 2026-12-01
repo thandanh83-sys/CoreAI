@@ -1,6 +1,6 @@
 # OpenMind — Repository Map
 
-> **Branch:** `main` · **Snapshot base:** `a00d732fbcf0dd5c3124269dde52cf2503602238` · **Generated:** 2026-12-01  
+> **Branch:** `main` · **Snapshot base:** `311166ee570e996f0e9a0aff9123ae551aab6049` · **Generated:** 2026-12-01  
 > Bản đồ tổng thể này giúp lần từ cấu trúc thư mục đến request flow, registry, runtime, dữ liệu và trạng thái triển khai. Đây là bản đồ repository, không khẳng định mọi thành phần đã được kết nối hoặc đang chạy production.
 
 ## 1. Bức tranh tổng thể
@@ -14,7 +14,7 @@ flowchart TB
     REG["AgentRegistry + Component Registry"]
     CAT["CATALOG manifests / schemas / indexes"]
     AG["6 registered Agent manifests"]
-    BOT["UnifiedBotRuntime + 9 bot blueprints"]
+    BOT["UnifiedBotRuntime + 9 registered task bots"]
     REG <--> CAT
     REG --> AG
     REG --> BOT
@@ -25,7 +25,7 @@ flowchart TB
     PROVIDER["ModelProviderRouter + configured provider"]
     KNOW["LocalTextSearch / KnowledgeGraph / Memory"]
     MEDIA["MediaCapabilityRouter + multimodal adapters"]
-    SKILLS["20 Skill files + 20 Prompt files"]
+    SKILLS["29 Skill files + 29 Prompt files"]
   end
   GR <--> CONV
   CONV <--> PROVIDER
@@ -69,7 +69,7 @@ flowchart TB
 | `CATALOG/` | Component, Agent, Bot, platform, proxy, schema, dependency, inventory và architecture map | Metadata/discovery; không đồng nghĩa mọi entry đã được tích hợp |
 | `library/` | Mã nguồn native của OpenMind | Cần kiểm tra entrypoint, manifest, tests và dependencies |
 | `agents/` | Chỉ mục Agent và registry Bot | Discovery index; implementation vẫn nằm trong `library/` để giữ tương thích |
-| `agents/bots/` | Registry các bot composition | 9 blueprint khai báo; không phải 9 bot đang chạy |
+| `agents/bots/` | Registry các bot composition | 9 task bot có handler đăng ký; capability và triển khai production vẫn có readiness gate |
 | `ai/` | Bản đồ điều hướng trung tâm cho toàn bộ tài nguyên AI | Index trỏ đến registry gốc, không chứa implementation |
 | `experts/` | Registry chuyên gia dùng chung | Chỉ mục domain expert; code riêng nằm trong `library/expert_systems/` |
 | `skills/`, `prompts/` | Agent Skills, Bot Skills và Prompt riêng lẻ | Mỗi tài nguyên là một file; registry ghép cặp và index riêng |
@@ -172,7 +172,7 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 | Generative Runtime | Có entrypoint, handler, registry integration và tests | Không mặc định có model/provider hoặc production traffic |
 | Unified Runtime | Có engine riêng và các module/tests tương ứng | Chưa phải đường request mặc định thay thế Generative Runtime |
 | Agent/Skill/Prompt | 6 Agent manifests; 5 competency targets; 20 cặp tài nguyên | Không phải model training hoặc tự động nạp prompt |
-| Bots | Có 9 blueprint và UnifiedBotRuntime code | Không có nghĩa mọi bot đã được kích hoạt/vận hành |
+| Bots | Có 9 task bot có handler đăng ký và UnifiedBotRuntime code | Không có nghĩa mọi bot đã được kích hoạt/vận hành |
 | Platform/Proxy | Catalog tham chiếu và adapter foundations | Không phải 400 integration đang hoạt động |
 | Multimodal | Router/registry/asset abstractions | Không phải mọi modality đã sẵn sàng |
 | PostgreSQL Audit | Implementation, schema, CI/integration tests | Không phải xác nhận production security acceptance |

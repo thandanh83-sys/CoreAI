@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "a00d732fbcf0dd5c3124269dde52cf2503602238",
+  "source_snapshot_commit": "311166ee570e996f0e9a0aff9123ae551aab6049",
   "generated_from": "Repository map and inventory synchronized after AI resource organization commit a00d732fbcf0dd5c3124269dde52cf2503602238.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1020,
-    "architecture_records": 1020,
+    "tracked_file_paths": 1030,
+    "architecture_records": 1030,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,12 +18,12 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 1020,
+    "file_count": 1030,
     "files_by_entity_class": {
       "TestBenchmark": 100,
       "Configuration": 21,
       "SourceReference": 352,
-      "MetadataCatalog": 32,
+      "MetadataCatalog": 33,
       "Agent": 12,
       "ArchitectureMetadata": 9,
       "Platform": 1,
@@ -41,7 +41,7 @@
       "Tooling": 29,
       "Playbook": 20,
       "KnowledgeData": 21,
-      "PromptTemplate": 28
+      "PromptTemplate": 37
     },
     "components": 69,
     "enabled_components": 68,
@@ -51,7 +51,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 225,
+    "files_needing_content_review": 234,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
@@ -4936,7 +4936,7 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1020,
+    "count": 1030,
     "shard_count": 12,
     "records_per_shard": 160,
     "strategy": "Preserve original shards 001-011. Part-012 adds all paths previously missing from inventory, five AI resource organization files and this shard. Existing implementation paths are not moved.",
@@ -5009,8 +5009,8 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-012.json",
-        "count": 18,
-        "first_path": "agents/registry.json",
+        "count": 28,
+        "first_path": "agents/bots/skill-prompt-registry.json",
         "last_path": "tools/benchmarks/registered-agent-competency-regression-suite.json"
       }
     ]

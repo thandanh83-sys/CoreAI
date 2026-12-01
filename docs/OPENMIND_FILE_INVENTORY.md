@@ -6,21 +6,21 @@ This page explains the top-level repository layout. The complete machine-readabl
 
 | Metric | Count |
 |---|---:|
-| Tracked file blobs | 1,020 |
+| Tracked file blobs | 1,030 |
 | Pinned submodule references | 64 |
-| Files plus submodule references | 1,084 |
-| Recursive Git tree entries | 1,451 |
+| Files plus submodule references | 1,094 |
+| Recursive Git tree entries | 1,480 |
 | Per-file architecture shards | 12 |
 | Git tree truncated | No |
 
-**Snapshot base:** `a00d732fbcf0dd5c3124269dde52cf2503602238` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
+**Snapshot base:** `311166ee570e996f0e9a0aff9123ae551aab6049` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
 
 ## Repository layout
 
 | Directory | Responsibility |
 |---|---|
 | `.github/` | CI workflows and repository automation |
-| `agents/` | Agent discovery pointers and Bot blueprints |
+| `agents/` | Agent discovery pointers, task-bot registry and Skill/Prompt pair registry |
 | `ai/`, `experts/` | Central AI resource map and shared domain-expert registry |
 | `assets/`, `css/`, `js/`, `pages/` | Static website presentation |
 | `CATALOG/` | Registry, discovery snapshots, schema references, inventory and architecture map |
@@ -43,7 +43,7 @@ This page explains the top-level repository layout. The complete machine-readabl
 | `CATALOG/` | 34 |
 | `assets/` | 32 |
 | `deploy/` | 26 |
-| `prompts/` | 22 |
+| `prompts/` | 31 |
 | `skills/` | 30 |
 | `scripts/` | 17 |
 | `experiments/` | 13 |

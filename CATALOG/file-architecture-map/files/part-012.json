@@ -1,5 +1,29 @@
 [
   {
+    "file_id": "om-file:agents/bots/skill-prompt-registry.json",
+    "path": "agents/bots/skill-prompt-registry.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "agent-systems",
+    "role": "task-bot-skill-prompt-pair-registry",
+    "lifecycle_state": "DISCOVERY_METADATA",
+    "input_contract": [
+      "Repository registries, source manifests and explicit resource references."
+    ],
+    "output_contract": [
+      "Navigation, discovery and architecture metadata; does not execute or auto-register components."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "MAP_CONTENT_REVIEWED",
+    "review_required": false
+  },
+  {
     "file_id": "om-file:agents/registry.json",
     "path": "agents/registry.json",
     "entity_class": "MetadataCatalog",
@@ -192,14 +216,14 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/bot-competencies/content-studio.md",
-    "path": "skills/bot-competencies/content-studio.md",
+    "file_id": "om-file:prompts/task-bots/content-studio/task-bot-prompt-content-studio.md",
+    "path": "prompts/task-bots/content-studio/task-bot-prompt-content-studio.md",
     "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills/bot-competencies",
-    "role": "independent-bot-skill-guidance",
-    "lifecycle_state": "DISCOVERY_METADATA",
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
       "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
     ],
@@ -210,20 +234,20 @@
       "composable_with": [],
       "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/bot-competencies/document-analyst.md",
-    "path": "skills/bot-competencies/document-analyst.md",
+    "file_id": "om-file:prompts/task-bots/document-analyst/task-bot-prompt-document-analyst.md",
+    "path": "prompts/task-bots/document-analyst/task-bot-prompt-document-analyst.md",
     "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills/bot-competencies",
-    "role": "independent-bot-skill-guidance",
-    "lifecycle_state": "DISCOVERY_METADATA",
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
       "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
     ],
@@ -234,20 +258,20 @@
       "composable_with": [],
       "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/bot-competencies/multimodal-observer.md",
-    "path": "skills/bot-competencies/multimodal-observer.md",
+    "file_id": "om-file:prompts/task-bots/multimodal-observer/task-bot-prompt-multimodal-observer.md",
+    "path": "prompts/task-bots/multimodal-observer/task-bot-prompt-multimodal-observer.md",
     "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills/bot-competencies",
-    "role": "independent-bot-skill-guidance",
-    "lifecycle_state": "DISCOVERY_METADATA",
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
       "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
     ],
@@ -258,20 +282,20 @@
       "composable_with": [],
       "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/bot-competencies/project-coordinator.md",
-    "path": "skills/bot-competencies/project-coordinator.md",
+    "file_id": "om-file:prompts/task-bots/project-coordinator/task-bot-prompt-project-coordinator.md",
+    "path": "prompts/task-bots/project-coordinator/task-bot-prompt-project-coordinator.md",
     "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills/bot-competencies",
-    "role": "independent-bot-skill-guidance",
-    "lifecycle_state": "DISCOVERY_METADATA",
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
       "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
     ],
@@ -282,20 +306,20 @@
       "composable_with": [],
       "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/bot-competencies/research-analyst.md",
-    "path": "skills/bot-competencies/research-analyst.md",
+    "file_id": "om-file:prompts/task-bots/research-analyst/task-bot-prompt-research-analyst.md",
+    "path": "prompts/task-bots/research-analyst/task-bot-prompt-research-analyst.md",
     "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills/bot-competencies",
-    "role": "independent-bot-skill-guidance",
-    "lifecycle_state": "DISCOVERY_METADATA",
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
       "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
     ],
@@ -306,20 +330,20 @@
       "composable_with": [],
       "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/bot-competencies/robotics-researcher.md",
-    "path": "skills/bot-competencies/robotics-researcher.md",
+    "file_id": "om-file:prompts/task-bots/robotics-researcher/task-bot-prompt-robotics-researcher.md",
+    "path": "prompts/task-bots/robotics-researcher/task-bot-prompt-robotics-researcher.md",
     "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills/bot-competencies",
-    "role": "independent-bot-skill-guidance",
-    "lifecycle_state": "DISCOVERY_METADATA",
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
       "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
     ],
@@ -330,20 +354,20 @@
       "composable_with": [],
       "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/bot-competencies/software-engineer.md",
-    "path": "skills/bot-competencies/software-engineer.md",
+    "file_id": "om-file:prompts/task-bots/software-engineer/task-bot-prompt-software-engineer.md",
+    "path": "prompts/task-bots/software-engineer/task-bot-prompt-software-engineer.md",
     "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills/bot-competencies",
-    "role": "independent-bot-skill-guidance",
-    "lifecycle_state": "DISCOVERY_METADATA",
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
       "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
     ],
@@ -354,20 +378,20 @@
       "composable_with": [],
       "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/bot-competencies/study-tutor.md",
-    "path": "skills/bot-competencies/study-tutor.md",
+    "file_id": "om-file:prompts/task-bots/study-tutor/task-bot-prompt-study-tutor.md",
+    "path": "prompts/task-bots/study-tutor/task-bot-prompt-study-tutor.md",
     "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills/bot-competencies",
-    "role": "independent-bot-skill-guidance",
-    "lifecycle_state": "DISCOVERY_METADATA",
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
       "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
     ],
@@ -378,20 +402,20 @@
       "composable_with": [],
       "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/bot-competencies/voice-assistant.md",
-    "path": "skills/bot-competencies/voice-assistant.md",
+    "file_id": "om-file:prompts/task-bots/voice-assistant/task-bot-prompt-voice-assistant.md",
+    "path": "prompts/task-bots/voice-assistant/task-bot-prompt-voice-assistant.md",
     "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills/bot-competencies",
-    "role": "independent-bot-skill-guidance",
-    "lifecycle_state": "DISCOVERY_METADATA",
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
       "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
     ],
@@ -402,9 +426,225 @@
       "composable_with": [],
       "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:skills/task-bots/content-studio/task-bot-skill-content-studio.md",
+    "path": "skills/task-bots/content-studio/task-bot-skill-content-studio.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:skills/task-bots/document-analyst/task-bot-skill-document-analyst.md",
+    "path": "skills/task-bots/document-analyst/task-bot-skill-document-analyst.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:skills/task-bots/multimodal-observer/task-bot-skill-multimodal-observer.md",
+    "path": "skills/task-bots/multimodal-observer/task-bot-skill-multimodal-observer.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:skills/task-bots/project-coordinator/task-bot-skill-project-coordinator.md",
+    "path": "skills/task-bots/project-coordinator/task-bot-skill-project-coordinator.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:skills/task-bots/research-analyst/task-bot-skill-research-analyst.md",
+    "path": "skills/task-bots/research-analyst/task-bot-skill-research-analyst.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:skills/task-bots/robotics-researcher/task-bot-skill-robotics-researcher.md",
+    "path": "skills/task-bots/robotics-researcher/task-bot-skill-robotics-researcher.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:skills/task-bots/software-engineer/task-bot-skill-software-engineer.md",
+    "path": "skills/task-bots/software-engineer/task-bot-skill-software-engineer.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:skills/task-bots/study-tutor/task-bot-skill-study-tutor.md",
+    "path": "skills/task-bots/study-tutor/task-bot-skill-study-tutor.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true
+  },
+  {
+    "file_id": "om-file:skills/task-bots/voice-assistant/task-bot-skill-voice-assistant.md",
+    "path": "skills/task-bots/voice-assistant/task-bot-skill-voice-assistant.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
     "review_required": true
   },
   {
