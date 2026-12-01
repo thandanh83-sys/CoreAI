@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {MultimodalAdapterRegistry,createTransformersModalityHandler} from "../index.js";
+import {MultimodalAdapterRegistry,createTransformersModalityHandler,createTransformersSpeechSynthesis} from "../index.js";
 
 const principal={id:"user-1",scopeId:"tenant-1"};
 const asset=(assetId,scopeId,mediaType,bytes=Buffer.from("fixture"))=>({assetId,scopeId,mediaType,mimeType:mediaType==="audio"?"audio/wav":"application/octet-stream",bytes});
@@ -40,4 +40,15 @@ test("synthesizes speech only with authorization and a scoped asset writer",asyn
 test("wraps host-provided Transformers.js tasks without downloading models",async()=>{
  const handler=createTransformersModalityHandler({run:async input=>({transcript:input.length})},{inputMapper:ctx=>ctx.bytes,outputMapper:x=>x});
  assert.deepEqual(await handler({bytes:Buffer.from("audio")}),{transcript:5});
+});
+
+
+test("converts Transformers.js text-to-audio output into a WAV asset payload",async()=>{
+ const adapter={task:"text-to-audio",run:async text=>({audio:Float32Array.from([0,0.5,-0.5]),sampling_rate:16000})};
+ const synthesize=createTransformersSpeechSynthesis(adapter);
+ const result=await synthesize({text:"Hello"});
+ assert.equal(result.mimeType,"audio/wav");
+ assert.equal(result.bytes.toString("ascii",0,4),"RIFF");
+ assert.equal(result.bytes.readUInt32LE(24),16000);
+ assert.equal(result.bytes.length,50);
 });
