@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {AgentPipelineOrchestrator,OpenMindMaster} from "../index.js";
+import {AgentPipelineOrchestrator,OpenMindMaster,OpenMindMasterCouncil} from "../index.js";
 import {createOpenMindMaster} from "../../registry.js";
 import {GenerativePlanCreator} from "../../task_playbook_planner/index.js";
 import {AgentRegistry,componentLoadReport} from "../../registry.js";
@@ -382,4 +382,33 @@ test("federated HTTP transport rejects unknown peers and expired timestamps",()=
  assert.equal(hub.accept({peerId:"unknown",timestamp:100000,nonce:"0123456789abcdef",signature:"0".repeat(64),message:{from:"agent:a",to:"agent:b"}}).code,"UNKNOWN_FEDERATION_PEER");
  assert.equal(hub.accept({peerId:"server-a",timestamp:1,nonce:"0123456789abcdef",signature:"0".repeat(64),message:{from:"agent:a",to:"agent:b"}}).code,"FEDERATION_TIMESTAMP_REJECTED");
  hub.close();
+});
+
+
+test("aggregateResults keeps matching proposals, flags conflicts and never marks drafts executable",()=>{
+ const primary={id:"primary",plan:async()=>({ok:true}),run:async()=>({ok:true})};
+ const council=new OpenMindMasterCouncil({primary});
+ const result=council.aggregateResults([
+  {masterId:"knowledge-master",domain:"knowledge",summary:"grounded sources",plan:{nodes:[{id:"retrieve",capability:"search",agentKey:"knowledge-agent",dependsOn:[]},{id:"summarize",capability:"summarize",dependsOn:["retrieve"]}]}},
+  {masterId:"workflow-master",domain:"workflow",summary:"workflow plan",plan:{nodes:[{id:"retrieve",capability:"search",agentKey:"knowledge-agent",dependsOn:[]},{id:"publish",capability:"publish",dependsOn:["missing-node"]}]}}
+ ]);
+ assert.equal(result.status,"needs_review");
+ assert.equal(result.nodes.length,3);
+ assert.deepEqual(result.nodes.find(node=>node.id==="retrieve").sourceMasters,["knowledge-master","workflow-master"]);
+ assert.equal(result.unresolvedDependencies[0].dependency,"missing-node");
+ assert.equal(result.executable,false);
+ assert.equal(result.requiresPrimaryReview,true);
+});
+
+test("aggregateResults rejects conflicting node contracts instead of silently choosing one",()=>{
+ const primary={id:"primary",plan:async()=>({ok:true}),run:async()=>({ok:true})};
+ const council=new OpenMindMasterCouncil({primary});
+ const result=council.aggregateResults([
+  {masterId:"knowledge-master",plan:{nodes:[{id:"shared",capability:"read",dependsOn:[]}]}},
+  {masterId:"quality-master",plan:{nodes:[{id:"shared",capability:"write",dependsOn:[]}]}}
+ ]);
+ assert.equal(result.status,"conflicted");
+ assert.equal(result.conflicts.length,1);
+ assert.equal(result.conflicts[0].nodeId,"shared");
+ assert.equal(result.executable,false);
 });
