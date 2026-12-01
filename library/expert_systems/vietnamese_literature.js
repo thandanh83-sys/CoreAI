@@ -19,6 +19,7 @@ export function registerVietnameseLiteratureExperts({ registry, knowledge, conve
   const network = new VietnameseLiteratureSpecialistNetwork({ knowledge, conversation });
   const registered = [];
   for (const specialist of network.list()) {
+    if (!specialist.available) continue;
     const domain = EXPERT_DOMAINS[specialist.id];
     const expertId = "vietnamese-literature-" + specialist.id;
     registry.register({
