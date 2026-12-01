@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { OpenMindGenerativeRuntime } from "../index.js";
+import { OpenMindGenerativeRuntime, createOpenMindGenerativeRuntime } from "../index.js";
 
 function makeCatalogs() {
   return {
@@ -423,4 +423,62 @@ test("platform ingress rejects asynchronous dispatch until a queue adapter exist
   });
   assert.equal(result.ok, false);
   assert.equal(result.code, "ASYNC_DISPATCH_ADAPTER_REQUIRED");
+});
+
+
+test("factory composes the real catalog with injected generation and governance services", async () => {
+  const registry = {
+    listCapabilities() { return []; },
+    getAllAgentKeys() { return []; },
+    getAgent() { return null; },
+    async dispatch() { throw new Error("No live capability is registered in this isolated factory test."); }
+  };
+  const componentRegistry = {
+    get() { return null; },
+    list() { return []; }
+  };
+  const core = {
+    getService() { return null; },
+    createRunContext(options = {}) { return { ...options, core: this }; }
+  };
+  const conversation = {
+    async reply() {
+      return { ok: true, status: "completed", message: "Factory composition verified." };
+    }
+  };
+  const masterCouncil = {
+    async plan() { return { ok: true, status: "planned_not_started", plan: { nodes: [] } }; },
+    async run() { return { ok: false, status: "approval_required" }; },
+    listMasters() { return [{ id: "test-primary", role: "primary" }]; }
+  };
+  const knowledge = {
+    getStatus() { return { ready: true, source: "injected-test-fixture" }; },
+    buildContext() { return { results: [] }; }
+  };
+
+  const runtime = await createOpenMindGenerativeRuntime({
+    registry,
+    componentRegistry,
+    core,
+    masterCouncil,
+    conversation,
+    knowledge,
+    useEnvironmentProvider: false
+  });
+  const status = runtime.getStatus();
+
+  assert.equal(status.runtime, "openmind-generative-runtime");
+  assert.equal(status.generationConfigured, true);
+  assert.equal(status.masterCouncilAvailable, true);
+  assert.equal(status.catalog.runtimeComponents, 68);
+  assert.equal(status.catalog.bots.total, 9);
+  assert.equal(status.networkProxy.available, false);
+  assert.equal(status.providerConnectivity, "NOT_PROBED");
+
+  const result = await runtime.reply({
+    sessionId: "factory-test-session",
+    message: "Kiểm tra runtime hợp nhất."
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.output.answer, "Factory composition verified.");
 });
