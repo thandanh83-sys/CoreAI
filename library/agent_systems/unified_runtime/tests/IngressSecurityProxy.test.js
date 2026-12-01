@@ -6,7 +6,7 @@ const principal = {type: "user", id: "user-1", tenantId: "tenant-1"};
 const profile = {ok: true};
 const envelope = () => ({
   source: "web",
-  task: {intent: "generative.reply"},
+  task: {mode: "sync", intent: "generative.reply"},
   input: {parts: [{type: "text", text: "Hello"}]}
 });
 
