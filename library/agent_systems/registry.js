@@ -282,6 +282,14 @@ export async function createOpenMindMasterNetwork(options = {}) {
     const agent=component?.instance;
     const info=agent?.agentInfo;
     if(!info?.key){participantReport.skipped.push({componentId:descriptor.id,reason:"agent instance unavailable"});continue;}
+    // Only publish Agents that the canonical AgentRegistry has actually loaded.
+    // The wider runtime catalog also contains enabled agent-like adapters and
+    // compatibility entries; registering those here creates duplicate identities
+    // and makes the communication network disagree with the live Agent records.
+    if(AgentRegistry.getAgent(info.key)!==agent){
+     participantReport.skipped.push({componentId:descriptor.id,agentId:"agent:"+info.key,reason:"not present in the canonical live AgentRegistry"});
+     continue;
+    }
     const fileId=identityRegistry.fileIdForPath(descriptor.entrypoint_path);
     if(!fileId){participantReport.errors.push({agentId:"agent:"+info.key,code:"AGENT_FILE_IDENTITY_MISSING",entrypoint:descriptor.entrypoint_path});continue;}
     const participantId="agent:"+info.key;
