@@ -22,3 +22,7 @@ ENV/
 !/training-data/om0/english.txt
 !/training-data/om0/reasoning.txt
 !/training-data/om0/general_knowledge.txt
+
+# Private deployment credentials and host extensions
+deploy/.env.production
+deploy/host-adapter/index.mjs
