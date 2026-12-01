@@ -5,7 +5,7 @@ export const capabilityInfo = Object.freeze({
 export function answerFromEvidence({ question, evidence = [] } = {}) {
   if (typeof question !== "string" || !question.trim()) throw new TypeError("question is required");
   if (!Array.isArray(evidence)) throw new TypeError("evidence must be an array");
-  const terms = question.toLocaleLowerCase().match(/[\\p{L}\\p{N}]{3,}/gu) || [];
+  const terms = question.toLocaleLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || [];
   const ranked = evidence.map((item, index) => {
     const text = typeof item === "string" ? item : String(item?.text ?? "");
     const normalized = text.toLocaleLowerCase();
