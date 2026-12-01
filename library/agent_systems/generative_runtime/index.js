@@ -683,6 +683,24 @@ export class OpenMindGenerativeRuntime {
             if (!synthesis.response || synthesis.response.ok !== true) {
               throw Object.assign(new Error("generation did not complete"), {code: synthesis.response?.code || "GENERATION_FAILED"});
             }
+            if (request.envelope.output?.format === "audio") {
+              if (!runtime.mediaRouter || typeof runtime.mediaRouter.synthesizeAudio !== "function") {
+                throw Object.assign(new Error("audio synthesis adapter unavailable"), {code: "AUDIO_SYNTHESIS_ADAPTER_REQUIRED"});
+              }
+              const answer = typeof synthesis.response.message === "string"
+                ? synthesis.response.message
+                : synthesis.response.output?.answer;
+              if (typeof answer !== "string" || !answer.trim()) {
+                throw Object.assign(new Error("generated text unavailable"), {code: "AUDIO_SYNTHESIS_TEXT_UNAVAILABLE"});
+              }
+              const audio = await runtime.mediaRouter.synthesizeAudio({
+                text: answer, principal: request.principal, requestId: request.requestId, signal: request.signal
+              });
+              if (audio?.ok !== true || !isRecord(audio.asset)) {
+                throw Object.assign(new Error("audio synthesis failed"), {code: audio?.code || "AUDIO_SYNTHESIS_FAILED"});
+              }
+              return {...synthesis.response, generatedAudio: audio.asset, outputFormat: "audio"};
+            }
             return synthesis.response;
           }
           if (plan.action === "plan") {
