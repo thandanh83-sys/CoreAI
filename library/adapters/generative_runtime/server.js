@@ -1,9 +1,16 @@
 import http from "node:http";
+import {randomUUID} from "node:crypto";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {createOpenMindGenerativeRuntime} from "../../agent_systems/generative_runtime/index.js";
 
 const DEFAULT_MAX_BODY_BYTES = 1024 * 1024;
+const DEFAULT_MAX_ASSET_BYTES = 20 * 1024 * 1024;
+const UPLOAD_TYPES = Object.freeze({
+  image: new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]),
+  audio: new Set(["audio/mpeg", "audio/wav", "audio/x-wav", "audio/ogg", "audio/webm"]),
+  document: new Set(["text/plain", "text/markdown", "text/csv", "application/json"])
+});
 const DEFAULT_RATE_LIMIT = 60;
 const WINDOW_MS = 60_000;
 
@@ -54,6 +61,33 @@ async function readJsonBody(request, maxBytes) {
   }
 }
 
+
+async function readRawBody(request, maxBytes) {
+  const declaredLength = Number(request.headers["content-length"] || 0);
+  if (declaredLength > maxBytes) {
+    const error = new Error("asset body too large");
+    error.statusCode = 413;
+    throw error;
+  }
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request) {
+    size += chunk.length;
+    if (size > maxBytes) {
+      const error = new Error("asset body too large");
+      error.statusCode = 413;
+      throw error;
+    }
+    chunks.push(chunk);
+  }
+  if (size < 1) {
+    const error = new Error("asset body is empty");
+    error.statusCode = 400;
+    throw error;
+  }
+  return Buffer.concat(chunks, size);
+}
+
 function validPrincipal(principal) {
   return principal && typeof principal === "object" && !Array.isArray(principal) &&
     ["user", "service"].includes(principal.type) &&
@@ -77,7 +111,7 @@ export function createGenerativeApiServer({
   if (!Number.isSafeInteger(maxBodyBytes) || maxBodyBytes < 1024 || maxBodyBytes > 16 * 1024 * 1024) {
     throw new RangeError("maxBodyBytes must be between 1024 and 16777216");
   }
-  if (!Number.isSafeInteger(rateLimit) || rateLimit < 1 || rateLimit > 10000) throw new RangeError("rateLimit is invalid");
+  if (!Number.isSafeInteger(maxAssetBytes) || maxAssetBytes < 1024 || maxAssetBytes > 64 * 1024 * 1024) throw new RangeError("maxAssetBytes must be between 1024 and 67108864");\n  if (!Number.isSafeInteger(rateLimit) || rateLimit < 1 || rateLimit > 10000) throw new RangeError("rateLimit is invalid");
   if (typeof clock !== "function") throw new TypeError("clock must be a function");
 
   const buckets = new Map();
@@ -96,7 +130,10 @@ export function createGenerativeApiServer({
         return json(response, 503, {ok: false, status: "not_ready"});
       }
     }
-    if (request.method !== "POST" || request.url !== "/v1/requests") {
+    const routeUrl = new URL(request.url || "/", "http://localhost");
+    const isAssetUpload = request.method === "POST" && routeUrl.pathname === "/v1/assets";
+    const isRequest = request.method === "POST" && routeUrl.pathname === "/v1/requests" && routeUrl.search === "";
+    if (!isAssetUpload && !isRequest) {
       return json(response, 404, {ok: false, code: "ROUTE_NOT_FOUND"});
     }
 
@@ -120,6 +157,46 @@ export function createGenerativeApiServer({
       return json(response, 401, {ok: false, code: "AUTHENTICATION_FAILED"});
     }
     if (!validPrincipal(principal)) return json(response, 401, {ok: false, code: "AUTHENTICATION_REQUIRED"});
+
+    if (isAssetUpload) {
+      if (typeof hostAdapter.storeAsset !== "function") {
+        return json(response, 503, {ok: false, code: "MEDIA_ASSET_STORAGE_UNAVAILABLE"});
+      }
+      const mediaType = routeUrl.searchParams.get("mediaType");
+      const contentType = String(request.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+      if (!UPLOAD_TYPES[mediaType] || !UPLOAD_TYPES[mediaType].has(contentType)) {
+        return json(response, 415, {ok: false, code: "MEDIA_CONTENT_TYPE_UNSUPPORTED"});
+      }
+      let content;
+      try {
+        content = await readRawBody(request, maxAssetBytes);
+      } catch (error) {
+        return json(response, error.statusCode || 400, {
+          ok: false,
+          code: error.statusCode === 413 ? "MEDIA_ASSET_TOO_LARGE" : "MEDIA_ASSET_INVALID"
+        });
+      }
+      try {
+        const stored = await hostAdapter.storeAsset({
+          content,
+          mediaType,
+          contentType,
+          fileName: request.headers["x-file-name"] || null,
+          principal,
+          requestId: randomUUID().toLowerCase()
+        });
+        if (!stored || typeof stored.assetId !== "string" || !/^[a-f0-9-]{36}$/.test(stored.assetId) ||
+            typeof stored.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(stored.sha256)) {
+          return json(response, 503, {ok: false, code: "MEDIA_ASSET_STORAGE_FAILED"});
+        }
+        return json(response, 201, {
+          ok: true,
+          asset: {type: "asset_ref", assetId: stored.assetId, mediaType, sha256: stored.sha256}
+        });
+      } catch {
+        return json(response, 400, {ok: false, code: "MEDIA_ASSET_REJECTED"});
+      }
+    }
 
     let envelope;
     try {
