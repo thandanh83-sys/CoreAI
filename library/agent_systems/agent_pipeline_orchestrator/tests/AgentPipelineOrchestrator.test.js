@@ -335,7 +335,17 @@ test("default Master network separates primary conductor from seven domain Maste
  assert.equal(masters.filter(item=>item.tier==="secondary").length,7);
  assert.deepEqual(masters.filter(item=>item.tier==="secondary").map(item=>item.domain).sort(),
   ["engineering","knowledge","language","models","multimodal","quality","workflow"]);
- assert.equal(network.messageBus.listParticipants().length,8);
+ assert.equal(network.agentRegistrationReport.registered.length,6);
+ assert.equal(network.agentRegistrationReport.errors.length,0);
+ const participants=network.messageBus.listParticipants();
+ assert.equal(participants.filter(item=>item.id.startsWith("om-master:")).length,8);
+ assert.equal(participants.filter(item=>item.id.startsWith("agent:")).length,6);
+ const described=await network.messageBus.request({
+  from:"om-master:openmind-primary",to:"agent:local-knowledge",type:"agent.describe"
+ });
+ assert.equal(described.ok,true);
+ assert.equal(described.payload.id,"agent:local-knowledge");
+ assert.equal(described.payload.fileId,"om-file:library/agent_systems/local_knowledge_agent/index.js");
  network.messageBus.close();
 });
 
