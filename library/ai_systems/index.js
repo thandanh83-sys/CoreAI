@@ -188,6 +188,18 @@ const EXPERT_NETWORK_PROFILE = Object.freeze({
   boundaries:["Only registered specialists are callable.","Translation requires a separately configured conversation adapter.","No invented quotations or source citations."]
 });
 
+const BUILT_INS = Object.freeze([
+  { id:"naive-bayes-text-classifier", type:TYPES.SUPERVISED_LEARNING, generative:false, path:"library/machine_learning/naive_bayes_text_classifier", status:"implemented_module" },
+  { id:"knn-classifier", type:TYPES.SUPERVISED_LEARNING, generative:false, path:"library/machine_learning/knn_classifier", status:"implemented_module" },
+  { id:"decision-tree-classifier", type:TYPES.SUPERVISED_LEARNING, generative:false, path:"library/machine_learning/decision_tree_classifier", status:"implemented_module" },
+  { id:"kmeans-clustering", type:TYPES.UNSUPERVISED_LEARNING, generative:false, path:"library/machine_learning/kmeans_clustering", status:"implemented_module" },
+  { id:"collaborative-filtering-recommender", type:TYPES.RECOMMENDATION, generative:false, path:"library/machine_learning/collaborative_filtering_recommender", status:"implemented_module" },
+  { id:"q-learning-agent", type:TYPES.REINFORCEMENT_LEARNING, generative:false, path:"library/machine_learning/q_learning_agent", status:"implemented_module" },
+  { id:"probability-averaging-ensemble", type:TYPES.SUPERVISED_LEARNING, generative:false, path:"library/machine_learning/probability_averaging_ensemble", status:"implemented_module" },
+  { id:"game-content-validator", type:TYPES.RULE_BASED, generative:false, path:"library/specialized_ai/game_content_validator", status:"implemented_module" },
+  { id:"vietnamese-poetry-surface-analyzer", type:TYPES.RULE_BASED, generative:false, path:"library/specialized_ai/vietnamese_poetry_surface_analyzer", status:"implemented_module" }
+]);
+
 export { TYPES as NON_GENERATIVE_AI_TYPES };
 
 export class NonGenerativeAIRegistry {
@@ -400,9 +412,11 @@ export class NonGenerativeAICompetencyTrainingSystem {
     }
     for(const bot of this.botCatalog.bots){
       if(!bot||typeof bot.id!=="string")continue;
+      const curriculumAvailable=Boolean(this.botTraining.getProfile(bot.id));
       targets.push({
         id:"bot:"+bot.id,targetType:"task-bot",key:bot.id,name:bot.name||bot.id,
         path:"agents/bots/registry.json",status:"REGISTERED_ROLE_PROFILE",generative:false,
+        curriculumAvailable,
         generativeDependency:"May use a host-configured generative conversation adapter; this program trains the bot role and does not modify the base model."
       });
     }
@@ -506,7 +520,7 @@ export class NonGenerativeAICompetencyTrainingSystem {
     const plan=this.getTrainingPlan(targetId);
     if(!plan)return {targetId,status:"AI_TRAINING_TARGET_NOT_FOUND",curriculumAvailable:false};
     return {
-      targetId:plan.targetId,targetType:plan.targetType||plan.targetType,
+      targetId:plan.targetId,targetType:plan.targetType||null,
       curriculumAvailable:!["CURRICULUM_GAP"].includes(plan.status),
       status:plan.status||"CURRICULUM_READY_EVIDENCE_PENDING",
       requiredCompetencyCount:plan.requiredCompetencyIds?.length||plan.technicalCompetencies?.length||0,
@@ -536,8 +550,8 @@ export class NonGenerativeAICompetencyTrainingSystem {
   evaluateCheckpoint(targetId, report) {
     const plan=this.getTrainingPlan(targetId);
     if(!plan||plan.status==="CURRICULUM_GAP")return {ok:false,status:"AI_TRAINING_TARGET_NOT_AVAILABLE",targetId};
-    if(plan.targetType==="registered-agent"&&plan.requiredCompetencyIds){
-      const result=this.agentTraining.evaluateCheckpoint(plan.key||targetId.slice("agent:".length),report);
+    if(plan.targetType==="registered-agent"&&plan.key!=="native-bot-capabilities"&&plan.requiredCompetencyIds){
+      const result=this.agentTraining.evaluateCheckpoint(plan.agentKey||targetId.slice("agent:".length),report);
       return {...result,targetId,requiredCompetencyIds:[...plan.requiredCompetencyIds]};
     }
     if(plan.targetType==="non-generative-ai"){
