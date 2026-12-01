@@ -362,6 +362,11 @@ test("provided FileIdentityRegistry is registered on the shared Core", async () 
  assert.equal(core.getService("fileIdentityRegistry"),identities);
  assert.equal(core.getService("identityMessageBus"),network.messageBus);
  assert.equal(network.listMasters()[0].parentId,null);
+ const ownRecord=identities.get("library/core_systems/file_identity_registry.js");
+ assert.match(ownRecord.stable_id,/^OM-FILE-[0-9]{6}$/);
+ assert.equal(identities.getByStableId(ownRecord.stable_id).path,ownRecord.path);
+ assert.equal(identities.get(ownRecord.stable_id).file_id,ownRecord.file_id);
+ assert.equal(identities.stableIdForPath(ownRecord.path),ownRecord.stable_id);
  network.messageBus.close();
 });
 
