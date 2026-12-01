@@ -36,10 +36,12 @@ test("PostgreSQL ledger serializes concurrent writers across connections and det
     assert.equal(provenance.planDigest, "a".repeat(64));
     assert.equal(provenance.approvalId, "approval-integration-1");
 
-    await pool.query(`UPDATE ${ledger.eventsTable} SET reason_code=$1 WHERE scope_id=$2 AND sequence=3`, ["tampered", scopeId]);
+    const target = await pool.query(`SELECT sequence FROM ${ledger.eventsTable} WHERE scope_id=$1 AND event_id=$2`, [scopeId, "integration-0"]);
+    const targetSequence = Number(target.rows[0].sequence);
+    await pool.query(`UPDATE ${ledger.eventsTable} SET plan_digest=$1 WHERE scope_id=$2 AND event_id=$3`, ["b".repeat(64), scopeId, "integration-0"]);
     const tampered = await ledger.verify({scopeId});
     assert.equal(tampered.valid, false);
-    assert.equal(tampered.failedSequence, 3);
+    assert.equal(tampered.failedSequence, targetSequence);
   } finally {
     await pool.query(`DROP TABLE IF EXISTS ${ledger.eventsTable}`);
     await pool.query(`DROP TABLE IF EXISTS ${ledger.headsTable}`);
