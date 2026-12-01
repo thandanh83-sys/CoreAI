@@ -70,12 +70,25 @@ cp deploy/.env.production.example deploy/.env.production
 - `OPENMIND_MODEL`: exact model ID exposed by that endpoint.
 - `OPENMIND_API_KEY`: provider credential, when required.
 - `OPENMIND_OIDC_ISSUER`, `OPENMIND_OIDC_AUDIENCE`, `OPENMIND_OIDC_JWKS_URL`: exact values from the real IdP.
-- `OPENMIND_APPROVAL_VERIFY_URL`, `OPENMIND_APPROVAL_VERIFY_TOKEN`: trusted HTTPS approval verification service.
+- `OPENMIND_APPROVAL_VERIFY_URL`, `OPENMIND_APPROVAL_HEALTH_URL`, `OPENMIND_APPROVAL_VERIFY_TOKEN`: trusted HTTPS approval verification service and its authenticated readiness endpoint.
 - `OPENMIND_CAPABILITY_MODULE`: absolute path to the separately reviewed capability implementation.
 - `OPENMIND_REQUIRE_TENANT=true`: require the authenticator to supply a tenant ID for every request (default in Compose).
 - `OPENMIND_MEDIA_ENABLED=true`: optional opt-in to the built-in image description, audio transcription/synthesis and text-only document adapters. Requires a host-provided `MediaCapabilityRouter` with tenant-aware asset resolution and generated-asset storage. PDF parsing and video frame extraction remain separate reviewed adapters.
 
 The built-in provider refuses non-loopback HTTP endpoints. Use HTTPS for remote model servers. A local model server must be attached to a private container network and configured through a reviewed adapter; do not assume `127.0.0.1` inside the API container refers to the host.
+
+## Production host deployment
+
+After installing Docker Compose, Caddy, UFW, GPG, rsync and the configured host extensions, copy `deploy/Caddyfile.example` to `/etc/caddy/Caddyfile` and replace its hostname. Configure UFW rules for SSH management plus TCP 80/443, then enable UFW. Keep ports 8080 and 5432 closed to public interfaces.
+
+Set `deploy/.env.production` with mode 600 and configure all real values. Run:
+
+```bash
+bash deploy/scripts/preflight-production.sh
+bash deploy/scripts/deploy-production.sh
+```
+
+The deploy script builds and starts Compose, reloads Caddy and checks both loopback and public HTTPS readiness. It must be run on the actual production host; a repository commit cannot perform this deployment remotely.
 
 ## Start
 
@@ -122,6 +135,18 @@ export OPENMIND_BACKUP_DIR=/var/backups/openmind
 export OPENMIND_BACKUP_GPG_RECIPIENT=YOUR_OFFLINE_BACKUP_KEY_FINGERPRINT
 export OPENMIND_BACKUP_REMOTE=backup-user@backup-host:/srv/openmind
 bash deploy/scripts/backup-postgres.sh
+```
+
+To schedule daily backups with systemd, install the service and timer after setting `/etc/openmind/backup.env` (mode 600) with `OPENMIND_ENV_FILE`, `OPENMIND_BACKUP_DIR`, `OPENMIND_BACKUP_GPG_RECIPIENT` and `OPENMIND_BACKUP_REMOTE`:
+
+```bash
+sudo install -d -m 0700 /etc/openmind /var/backups/openmind
+sudo install -m 0600 deploy/systemd/backup.env.example /etc/openmind/backup.env
+sudo install -m 0644 deploy/systemd/openmind-backup.service /etc/systemd/system/
+sudo install -m 0644 deploy/systemd/openmind-backup.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now openmind-backup.timer
+systemctl list-timers openmind-backup.timer
 ```
 
 Restore is destructive, requires an encrypted dump, checks a checksum when available, asks for the exact confirmation phrase and leaves the API stopped if restore fails:
