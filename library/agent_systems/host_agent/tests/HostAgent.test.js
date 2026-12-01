@@ -342,13 +342,14 @@ test("executes only the exact plan accepted by the trusted governance verifier",
     verifyApprovedPlan: async ({plan, planDigest, governanceDecision}) =>
       plan.nodes[0].id === "approved-step" &&
       planDigest === "sha256:approved" &&
-      governanceDecision.decision === "allow"
+      governanceDecision.decision === "allow" &&
+      governanceDecision.approvalId === "approval-123"
   });
   const result = await agent.runApprovedPlan({
     intent: "research-topic",
     requestId: "request-123456",
     planDigest: "sha256:approved",
-    governanceDecision: {decision: "allow", approval: "signed"},
+    governanceDecision: {decision: "allow", approvalId: "approval-123"},
     plan: {nodes: [{
       id: "approved-step",
       capability: "retrieve-notes",
@@ -376,5 +377,23 @@ test("denies approved-plan execution when the trusted digest verifier is unavail
     plan: {nodes: [{id: "approved-step", capability: "retrieve-notes", dependsOn: []}]}
   }, {principal});
   assert.equal(result.code, "APPROVED_PLAN_VERIFIER_UNAVAILABLE");
+  assert.equal(calls, 0);
+});
+
+
+test("rejects approved-plan envelopes without a trusted approval reference", async () => {
+  let calls = 0;
+  const agent = makeAgent({
+    verifyApprovedPlan: async () => {calls += 1; return true;},
+    capabilityHandlers: {"retrieve-notes": async () => "must not run"}
+  });
+  const result = await agent.runApprovedPlan({
+    intent: "research-topic",
+    requestId: "request-123456",
+    planDigest: "sha256:approved",
+    governanceDecision: {decision: "allow"},
+    plan: {nodes: [{id: "approved-step", capability: "retrieve-notes", dependsOn: []}]}
+  }, {principal});
+  assert.equal(result.code, "INVALID_APPROVED_PLAN");
   assert.equal(calls, 0);
 });
