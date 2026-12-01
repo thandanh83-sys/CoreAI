@@ -648,7 +648,7 @@ export class OpenMindGenerativeRuntime {
         }
       },
       governanceGate: {
-        async evaluate({request, plan}) {
+        async evaluate({principal, requestId, goal, plan, planApproval}) {
           if (plan.action !== "execute") return {decision: "allow", reasonCode: "no-side-effect-task"};
           if (!runtime.verifyPlanApproval || !runtime.hostAgent?.runApprovedPlan || !runtime.hostAgent?.verifyApprovedPlan) {
             return {decision: "deny", reasonCode: "trusted-execution-approval-unavailable", code: "EXECUTION_APPROVAL_UNAVAILABLE"};
@@ -656,12 +656,12 @@ export class OpenMindGenerativeRuntime {
           let verification;
           try {
             verification = await runtime.verifyPlanApproval({
-              principal: request.principal,
-              requestId: request.requestId,
-              intent: request.goal.intent,
+              principal,
+              requestId,
+              intent: goal.intent,
               plan: plan.plan,
               planDigest: plan.digest,
-              approval: request.planApproval
+              approval: planApproval
             });
           } catch {
             verification = false;
