@@ -45,6 +45,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`library/machine_learning/`](library/machine_learning/README.md) | Bayesian, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Q-Learning và recommender |
 | [`sources/`](sources/README.md) | Snapshot, submodule và tư liệu upstream để nghiên cứu |
 | [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
+| [`docs/OPENMIND_UNIFIED_RUNTIME_HLD.md`](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | HLD chuẩn cho Unified Runtime: 5 lớp, luồng xử lý, governance, contracts và roadmap P0–P7 |
 | [`docs/`](docs/README.md) | Mục lục tài liệu: kiến trúc, audit, governance, review nguồn và lộ trình |
 | [`configs/`](configs/README.md) | Profile cấu hình mẫu và ranh giới vận hành |
 | [`schemas/`](schemas/) | Schema và hợp đồng dữ liệu |
@@ -132,6 +133,7 @@ Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`
 
 ## Đọc sâu hơn
 
+- [Unified Runtime Architecture HLD — bản thiết kế chuẩn](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md)
 - [Sơ đồ runtime và cộng tác Agent](docs/OPENMIND_RUNTIME_ARCHITECTURE.md)
 - [Tổng quan kiến trúc](docs/OPENMIND_OVERVIEW.md)
 - [Kiến trúc thư viện](docs/LIBRARY_ARCHITECTURE.md)
