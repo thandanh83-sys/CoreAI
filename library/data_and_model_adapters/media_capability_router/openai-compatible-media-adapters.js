@@ -130,7 +130,8 @@ export function createOpenAICompatibleMediaAdapters({
       if (!response.ok) throw Object.assign(new Error("speech provider rejected request"), {code: await readError(response)});
       const bytes = Buffer.from(await response.arrayBuffer());
       if (!bytes.length || bytes.length > maxAssetBytes) throw Object.assign(new Error("speech output size is invalid"), {code: "MEDIA_PROVIDER_INVALID_OUTPUT"});
-      return {content: bytes, contentType: response.headers.get("content-type") || "audio/mpeg"};
+      const returnedType = response.headers.get("content-type") || "audio/mpeg";
+      return {content: bytes, contentType: returnedType.toLowerCase().startsWith("audio/") ? returnedType : "audio/mpeg"};
     } finally { operation.cleanup(); }
   };
 
