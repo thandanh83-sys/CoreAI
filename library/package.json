@@ -11,6 +11,7 @@
     "ai:status": "node data_and_model_adapters/model_provider_router/index.js status",
     "ai:chat": "node data_and_model_adapters/model_provider_router/index.js chat",
     "ai:ask": "node data_and_model_adapters/model_provider_router/index.js ask",
-    "ai:plan": "node data_and_model_adapters/model_provider_router/index.js plan"
+    "ai:plan": "node data_and_model_adapters/model_provider_router/index.js plan",
+    "ai:health": "node data_and_model_adapters/model_provider_router/index.js health"
   }
 }
