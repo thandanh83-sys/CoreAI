@@ -67,7 +67,7 @@ export function createOpenMindGatewayServer({
       res.writeHead(status,{"content-type":"application/json; charset=utf-8","content-length":Buffer.byteLength(body),"cache-control":"no-store","x-content-type-options":"nosniff","x-request-id":requestId});
       res.end(body);
     };
-    if(req.method==="GET"&&req.url==="/healthz")return send(200,{ok:true,status:"ready"});
+    if(req.method==="GET"&&req.url==="/healthz")return send(200,{ok:true,status:"alive"});
     if(!bearerMatches(req.headers.authorization,gatewayApiKey))return send(401,{error:{code:"UNAUTHENTICATED",message:"A valid gateway bearer token is required."}});
     const now=clock(),ip=req.socket.remoteAddress||"unknown";
     const rate=rates.get(ip)||{start:now,count:0};
@@ -81,6 +81,10 @@ export function createOpenMindGatewayServer({
     if(req.method!=="POST"||req.url!=="/v1/chat/completions")return send(404,{error:{code:"ROUTE_NOT_FOUND",message:"Unsupported gateway route."}});
     if(active>=maxConcurrent)return send(503,{error:{code:"CAPACITY_EXCEEDED",message:"Gateway concurrency limit reached."}});
     active+=1;
+    const controller=new AbortController();
+    const abortRequest=()=>controller.abort();
+    req.once("aborted",abortRequest);
+    res.once("close",()=>{if(!res.writableEnded)abortRequest();});
     try{
       const body=await readJson(req,maxBodyBytes);
       if(body.stream===true)return send(400,{error:{code:"STREAMING_NOT_SUPPORTED",message:"Streaming is not enabled on this gateway route."}});
@@ -91,7 +95,8 @@ export function createOpenMindGatewayServer({
       if(!validMessages)return send(400,{error:{code:"INVALID_MESSAGES",message:"This text gateway accepts string message content only; route media through the multimodal adapter registry."}});
       const result=await modelProvider.invoke({
         request:{messages:body.messages},
-        model:upstreamModel
+        model:upstreamModel,
+        signal:controller.signal
       });
       if(!isRecord(result)||typeof result.text!=="string")return send(502,{error:{code:"UPSTREAM_INVALID_RESPONSE",message:"Configured model provider returned an invalid response."}});
       const payload={
@@ -107,7 +112,7 @@ export function createOpenMindGatewayServer({
       const code=error?.code||"UPSTREAM_FAILURE";
       const status=code==="BODY_TOO_LARGE"?413:code==="INVALID_JSON"?400:502;
       return send(status,{error:{code,message:status===502?"Configured model upstream is unavailable or returned an invalid response.":error.message}});
-    }finally{active-=1;}
+    }finally{req.removeListener("aborted",abortRequest);active-=1;}
   });
   return {server,listen:(port=0)=>new Promise((resolve,reject)=>{
     server.once("error",reject);server.listen(port,host,()=>{server.removeListener("error",reject);resolve(server.address());});
