@@ -105,3 +105,12 @@ test("exposes an operational competency contract for each in-scope agent", () =>
     assert.equal(contract.modelWeightTraining, "NOT_PERFORMED_OR_VERIFIED");
   }
 });
+
+
+test("reports enabled agent registrations without stable agent keys", () => {
+  const report = defaultAgentCompetencyTraining.auditRegistryComponents([
+    { type: "agent", id: "malformed-agent", enabled: true, tags: [] }
+  ]);
+  assert.equal(report.status, "COVERAGE_GAPS");
+  assert.deepEqual(report.invalidAgentComponentIds, ["malformed-agent"]);
+});
