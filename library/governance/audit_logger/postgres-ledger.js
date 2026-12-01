@@ -10,13 +10,14 @@ function hashEntry(event) {
   return createHash("sha256").update(JSON.stringify([
     event.eventId, event.scopeId, event.sequence, event.actorId, event.eventType,
     event.actionId, event.capability, event.decision, event.reasonCode,
-    event.recordedAt, event.previousHash
+    event.recordedAt, event.previousHash,
+    ...(event.planDigest || event.approvalId ? [event.planDigest ?? null, event.approvalId ?? null] : [])
   ])).digest("hex");
 }
 
 function normalizeEvent(input, clock) {
   if (!isRecord(input)) throw new TypeError("event must be an object");
-  const allowed = new Set(["eventId", "scopeId", "actorId", "eventType", "actionId", "capability", "decision", "reasonCode", "recordedAt"]);
+  const allowed = new Set(["eventId", "scopeId", "actorId", "eventType", "actionId", "capability", "decision", "reasonCode", "recordedAt", "planDigest", "approvalId"]);
   for (const key of Object.keys(input)) if (!allowed.has(key)) throw new TypeError("unsupported audit field: " + key);
   const event = {
     eventId: input.eventId ?? randomUUID().toLowerCase(),
@@ -29,6 +30,10 @@ function normalizeEvent(input, clock) {
       if (!DECISIONS.has(value)) throw new TypeError("decision is unsupported");
     } else if (key === "recordedAt") {
       if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError("recordedAt must be a valid date");
+    } else if (key === "planDigest") {
+      if (value !== null && !/^[a-f0-9]{64}$/.test(value)) throw new TypeError("planDigest must be a SHA-256 hex digest");
+    } else if (key === "approvalId") {
+      if (value !== null && !validId(value)) throw new TypeError("approvalId must be a normalized identifier");
     } else if (!validId(value)) throw new TypeError(key + " must be a normalized identifier");
   }
   return event;
@@ -54,7 +59,9 @@ export class PostgresAuditLedger {
     const client = await this.pool.connect();
     try {
       await client.query(`CREATE TABLE IF NOT EXISTS ${this.headsTable} (scope_id VARCHAR(128) PRIMARY KEY, head_hash CHAR(64) NOT NULL, event_count BIGINT NOT NULL DEFAULT 0)`);
-      await client.query(`CREATE TABLE IF NOT EXISTS ${this.eventsTable} (scope_id VARCHAR(128) NOT NULL, sequence BIGINT NOT NULL, event_id VARCHAR(128) NOT NULL UNIQUE, actor_id VARCHAR(128) NOT NULL, event_type VARCHAR(128) NOT NULL, action_id VARCHAR(128) NOT NULL, capability VARCHAR(128) NOT NULL, decision VARCHAR(32) NOT NULL, reason_code VARCHAR(128) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL, previous_hash VARCHAR(64) NOT NULL, hash CHAR(64) NOT NULL, PRIMARY KEY(scope_id, sequence))`);
+      await client.query(`CREATE TABLE IF NOT EXISTS ${this.eventsTable} (scope_id VARCHAR(128) NOT NULL, sequence BIGINT NOT NULL, event_id VARCHAR(128) NOT NULL UNIQUE, actor_id VARCHAR(128) NOT NULL, event_type VARCHAR(128) NOT NULL, action_id VARCHAR(128) NOT NULL, capability VARCHAR(128) NOT NULL, decision VARCHAR(32) NOT NULL, reason_code VARCHAR(128) NOT NULL, recorded_at TIMESTAMPTZ NOT NULL, previous_hash VARCHAR(64) NOT NULL, hash CHAR(64) NOT NULL, plan_digest VARCHAR(64), approval_id VARCHAR(128), PRIMARY KEY(scope_id, sequence))`);
+      await client.query(`ALTER TABLE ${this.eventsTable} ADD COLUMN IF NOT EXISTS plan_digest VARCHAR(64)`);
+      await client.query(`ALTER TABLE ${this.eventsTable} ADD COLUMN IF NOT EXISTS approval_id VARCHAR(128)`);
       await client.query(`CREATE INDEX IF NOT EXISTS ${this.eventsTable}_scope_recorded_idx ON ${this.eventsTable}(scope_id, recorded_at DESC)`);
       return {ok: true, tables: [this.headsTable, this.eventsTable]};
     } finally { client.release(); }
@@ -74,8 +81,8 @@ export class PostgresAuditLedger {
       const event = {...base, sequence, previousHash: String(head.head_hash).trim()};
       event.hash = hashEntry(event);
       await client.query(
-        `INSERT INTO ${this.eventsTable}(scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
-        [event.scopeId, event.sequence, event.eventId, event.actorId, event.eventType, event.actionId, event.capability, event.decision, event.reasonCode, event.recordedAt, event.previousHash, event.hash]
+        `INSERT INTO ${this.eventsTable}(scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash, plan_digest, approval_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+        [event.scopeId, event.sequence, event.eventId, event.actorId, event.eventType, event.actionId, event.capability, event.decision, event.reasonCode, event.recordedAt, event.previousHash, event.hash, event.planDigest, event.approvalId]
       );
       const update = await client.query(
         `UPDATE ${this.headsTable} SET head_hash=$2, event_count=$3 WHERE scope_id=$1 AND head_hash=$4 RETURNING event_count`,
@@ -94,14 +101,15 @@ export class PostgresAuditLedger {
     if (!validId(scopeId)) throw new TypeError("scopeId is required");
     if (!Number.isInteger(limit) || limit < 1 || limit > 10000) throw new RangeError("limit must be between 1 and 10000");
     const result = await this.pool.query(
-      `SELECT scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash FROM ${this.eventsTable} WHERE scope_id=$1 ORDER BY sequence DESC LIMIT $2`,
+      `SELECT scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash, plan_digest, approval_id FROM ${this.eventsTable} WHERE scope_id=$1 ORDER BY sequence DESC LIMIT $2`,
       [scopeId, limit]
     );
     return (result.rows || []).map(row => ({
       scopeId: row.scope_id, sequence: Number(row.sequence), eventId: row.event_id,
       actorId: row.actor_id, eventType: row.event_type, actionId: row.action_id,
       capability: row.capability, decision: row.decision, reasonCode: row.reason_code,
-      recordedAt: new Date(row.recorded_at).toISOString(), previousHash: row.previous_hash, hash: row.hash
+      recordedAt: new Date(row.recorded_at).toISOString(), previousHash: row.previous_hash, hash: row.hash,
+      planDigest: row.plan_digest || null, approvalId: row.approval_id || null
     }));
   }
 
@@ -119,7 +127,8 @@ export class PostgresAuditLedger {
         eventId: row.event_id, scopeId: row.scope_id, sequence: Number(row.sequence),
         actorId: row.actor_id, eventType: row.event_type, actionId: row.action_id,
         capability: row.capability, decision: row.decision, reasonCode: row.reason_code,
-        recordedAt: new Date(row.recorded_at).toISOString(), previousHash: String(row.previous_hash).trim()
+        recordedAt: new Date(row.recorded_at).toISOString(), previousHash: String(row.previous_hash).trim(),
+        planDigest: row.plan_digest || null, approvalId: row.approval_id || null
       };
       const storedHash = String(row.hash).trim();
       if (event.sequence !== sequence || event.previousHash !== previous || storedHash !== hashEntry(event)) {
