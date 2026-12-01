@@ -1,0 +1,40 @@
+import { NonGenerativeAIRegistry } from "../ai_systems/index.js";
+import { ExpertRegistry } from "../expert_systems/index.js";
+import { createCapabilityRegistry } from "../capabilities/index.js";
+
+export const INTELLIGENCE_ENTITY_TYPES = Object.freeze(["ai_system","agent","bot","expert","capability"]);
+
+export function classifyIntelligenceEntity(entity) {
+  if (!entity || typeof entity !== "object" || Array.isArray(entity)) throw new TypeError("entity must be an object");
+  if (entity.type === "ai_system") {
+    if (entity.generative === true) throw new Error("Generative models belong to the generative runtime, not the non-generative AI layer");
+    return "ai_system";
+  }
+  if (entity.type === "agent") {
+    if (!entity.agentInfo || typeof entity.agentInfo.key !== "string") throw new TypeError("Agent requires agentInfo.key");
+    return "agent";
+  }
+  if (entity.type === "bot") {
+    if (typeof entity.id !== "string" || !entity.id.trim()) throw new TypeError("Bot requires id");
+    return "bot";
+  }
+  if (entity.type === "expert") {
+    if (!entity.expertInfo || typeof entity.expertInfo.id !== "string") throw new TypeError("Expert requires expertInfo.id");
+    return "expert";
+  }
+  if (entity.type === "capability") {
+    if (!entity.capabilityInfo || typeof entity.capabilityInfo.id !== "string") throw new TypeError("Capability requires capabilityInfo.id");
+    return "capability";
+  }
+  throw new TypeError("Unsupported intelligence entity type");
+}
+
+export function createIntelligenceArchitecture(options = {}) {
+  return Object.freeze({
+    aiSystems:new NonGenerativeAIRegistry(),
+    experts:new ExpertRegistry(),
+    capabilities:createCapabilityRegistry(options),
+    classify:classifyIntelligenceEntity,
+    entityTypes:INTELLIGENCE_ENTITY_TYPES
+  });
+}
