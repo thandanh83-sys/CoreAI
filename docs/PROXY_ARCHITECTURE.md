@@ -9,7 +9,7 @@ This is an architecture and gap-analysis catalog, **not a claim that OpenMind cu
 ## Current verified building blocks
 
 - `ModelProviderRouter`: selects caller-injected model adapters and exposes an explicit provider readiness probe.
-- `library/adapters/model_gateway/`: implements an authenticated loopback-only HTTP model gateway for the Chat Completions route. It forwards only to an injected `ModelProviderRouter`; it is not a general-purpose HTTP CONNECT/SOCKS proxy, TLS interceptor or unrestricted egress gateway.
+- `library/adapters/model_gateway/`: implements an authenticated loopback-only HTTP model gateway for the Chat Completions route, with bounded body size, model authorization, per-IP rate limits, concurrency limits and request cancellation. It forwards only to an injected `ModelProviderRouter`; it is not a general-purpose HTTP CONNECT/SOCKS proxy, TLS interceptor or unrestricted egress gateway.
 - `openai-compatible-provider.js`: performs bounded HTTP transport to one configured provider and rejects redirects. Its `healthCheck()` probes `GET /models` without invoking generation.
 - `AgentPipelineOrchestrator`, `WorkflowGraphEngine`, `WorkItemDispatchPlanner` and `TaskPlaybookPlanner`: different agent routing, execution and planning layers; they are not network proxies.
 - `EventBus` and `RequestResponseBus`: complementary in-process messaging patterns.
