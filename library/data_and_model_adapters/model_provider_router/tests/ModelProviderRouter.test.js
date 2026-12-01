@@ -161,6 +161,42 @@ test("OpenAI-compatible provider rejects insecure remote HTTP and malformed mode
   await assert.rejects(provider.invoke({request:{prompt:"hello"}}),error=>error.code==="MODEL_PROVIDER_INVALID_RESPONSE");
 });
 
+test("probes provider reachability and configured model availability without invoking generation", async () => {
+  let observed = null;
+  const provider = createOpenAICompatibleProvider({
+    id: "probe-local",
+    baseURL: "http://127.0.0.1:11434/v1",
+    model: "qwen2.5:3b",
+    apiKey: "host-secret",
+    fetchImpl: async (url, options) => {
+      observed = { url, options };
+      return { ok: true, status: 200, json: async () => ({ data: [{ id: "qwen2.5:3b" }] }) };
+    }
+  });
+  const router = new ModelProviderRouter({ providers: [provider] });
+  const result = await router.probe("probe-local");
+  assert.equal(result.ok, true);
+  assert.equal(result.status, "reachable");
+  assert.equal(result.modelAvailable, true);
+  assert.equal(observed.url, "http://127.0.0.1:11434/v1/models");
+  assert.equal(observed.options.method, "GET");
+  assert.equal(observed.options.headers.authorization, "Bearer host-secret");
+  assert.equal(observed.options.redirect, "error");
+});
+
+test("reports provider model mismatch and missing health probes without fallback", async () => {
+  const provider = createOpenAICompatibleProvider({
+    id: "probe-missing-model",
+    baseURL: "http://127.0.0.1:11434/v1",
+    model: "configured-model",
+    fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ data: [{ id: "another-model" }] }) })
+  });
+  const router = new ModelProviderRouter({ providers: [provider, adapter("no-probe")] });
+  assert.equal((await router.probe("probe-missing-model")).modelAvailable, false);
+  assert.equal((await router.probe("no-probe")).code, "PROVIDER_HEALTH_CHECK_UNAVAILABLE");
+  assert.equal((await router.probe("unknown")).code, "PROVIDER_NOT_REGISTERED");
+});
+
 test("GenerativeConversation bounds history and isolates sessions", async () => {
   const seen=[];
   const router=new ModelProviderRouter({providers:[{
