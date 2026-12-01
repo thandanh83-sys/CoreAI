@@ -109,7 +109,7 @@ Mở `http://localhost:8000`. Dùng web server tĩnh thay vì mở trực tiếp
 
 ## Kiểm tra dự án
 
-Workflow chính: [OpenMind Checks](.github/workflows/openmind-checks.yml). Các nhóm kiểm tra bao gồm JavaScript, catalog tích hợp, Python, GDScript catalog, capability mở rộng, platform registry và proxy catalog.
+Workflow chính: [OpenMind Checks](.github/workflows/openmind-checks.yml). Các nhóm kiểm tra bao gồm JavaScript, catalog tích hợp, Python, GDScript catalog, capability mở rộng, platform registry, proxy catalog và kiểm thử ledger PostgreSQL thực tế.
 
 Một số lệnh kiểm tra thủ công:
 
@@ -133,6 +133,8 @@ Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`
 
 ## Đọc sâu hơn
 
+- [Kiến trúc AI tạo sinh hợp nhất](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md)
+- [Hướng dẫn triển khai API và PostgreSQL](deploy/README.md)
 - [Unified Runtime Architecture HLD — bản thiết kế chuẩn](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md)
 - [Proxy và Model Gateway](docs/PROXY_ARCHITECTURE.md)
 - [Multimodal Adapter Registry](library/data_and_model_adapters/multimodal_adapter_registry/README.md)
