@@ -55,4 +55,5 @@ export function attachIntelligenceArchitecture(core, options = {}) {
   core.registerService(serviceName, architecture);
   return architecture;
 }
-\nexport { IntelligenceNetworkRegistry, createOpenMindIntelligenceNetwork } from "./network.js";\n
+
+export { IntelligenceNetworkRegistry, createOpenMindIntelligenceNetwork } from "./network.js";
