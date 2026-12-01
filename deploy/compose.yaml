@@ -4,12 +4,16 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_DB: openmind
-      POSTGRES_USER: openmind_runtime
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the deployment environment}
+      POSTGRES_USER: openmind_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for the database migration administrator}
+      OPENMIND_DB_RUNTIME_PASSWORD: ${OPENMIND_DB_RUNTIME_PASSWORD:?Set a separate runtime database password}
     volumes:
       - openmind-postgres:/var/lib/postgresql/data
+      - ./postgres-init/001-create-runtime-role.sql:/docker-entrypoint-initdb.d/001-create-runtime-role.sql:ro
+      - ../library/governance/audit_logger/postgres-schema.sql:/docker-entrypoint-initdb.d/002-audit-schema.sql:ro
+      - ./postgres-init/003-audit-grants.sql:/docker-entrypoint-initdb.d/003-audit-grants.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U openmind_runtime -d openmind"]
+      test: ["CMD-SHELL", "pg_isready -U openmind_admin -d openmind"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -34,7 +38,7 @@ services:
       OPENMIND_HOST_ADAPTER_MODULE: /run/openmind/host-adapter/index.mjs
       OPENMIND_AUTH_ADAPTER_MODULE: /run/openmind/extensions/auth/index.mjs
       OPENMIND_EXECUTION_HOST_MODULE: /run/openmind/extensions/execution/index.mjs
-      DATABASE_URL: postgres://openmind_runtime:${POSTGRES_PASSWORD}@postgres:5432/openmind
+      DATABASE_URL: postgres://openmind_runtime:${OPENMIND_DB_RUNTIME_PASSWORD}@postgres:5432/openmind
       OPENMIND_BASE_URL: ${OPENMIND_BASE_URL:?Set an HTTPS model endpoint reachable from this container}
       OPENMIND_MODEL: ${OPENMIND_MODEL:?Set OPENMIND_MODEL}
       OPENMIND_API_KEY: ${OPENMIND_API_KEY:-}
