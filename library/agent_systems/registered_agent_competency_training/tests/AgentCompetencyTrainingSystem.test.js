@@ -256,7 +256,7 @@ test("classical ML and deterministic specialist AI have domain-specific evaluati
     assert.ok(plan.trainingApi.length>0);
     assert.ok(plan.technicalCompetencies.length>=5);
     assert.ok(plan.specialtyModules.length>=2);
-    assert.equal(plan.evaluation.requireHumanReview,true);
+    assert.equal(plan.evaluation.humanReviewRequired,true);
     assert.equal(plan.evaluation.automaticPromotion,false);
   }
   assert.equal(nonGenerativeAIRegistry.list().length,9);
