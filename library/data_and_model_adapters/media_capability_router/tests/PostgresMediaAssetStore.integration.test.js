@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {randomUUID} from "node:crypto";
-import pg from "pg";
 import {PostgresMediaAssetStore} from "../postgres-asset-store.js";
 
 const databaseUrl = process.env.OPENMIND_RUNTIME_TEST_DATABASE_URL;
@@ -9,6 +8,7 @@ const databaseUrl = process.env.OPENMIND_RUNTIME_TEST_DATABASE_URL;
 test("restricted PostgreSQL runtime role can append/read scoped assets but cannot rewrite or delete them", {
   skip: !databaseUrl && "OPENMIND_RUNTIME_TEST_DATABASE_URL is not configured"
 }, async () => {
+  const {default: pg} = await import("pg");
   const pool = new pg.Pool({connectionString: databaseUrl, max: 2});
   try {
     const store = new PostgresMediaAssetStore({pool});
