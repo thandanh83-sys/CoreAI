@@ -1002,22 +1002,58 @@ export class OpenMindGenerativeRuntime {
     };
   }
 
-  async checkReadiness({probeProviders = false, requireAudit = true, requireExecutionHost = true, signal = null} = {}) {
+  async checkReadiness({
+    probeProviders = false,
+    requireAudit = true,
+    requireExecutionHost = true,
+    requireMultimodal = false,
+    signal = null
+  } = {}) {
     const status = this.getStatus();
     const providerHealth = probeProviders ? await this.probeProviders({signal}) : null;
+    let auditHealth = null;
+    if (requireAudit && this.auditLogger && typeof this.auditLogger.healthCheck === "function") {
+      auditHealth = await this.auditLogger.healthCheck();
+    }
+    const mediaAdapters = this.mediaRouter && typeof this.mediaRouter.list === "function"
+      ? this.mediaRouter.list().filter(adapter => adapter.enabled === true)
+      : [];
+    const mediaOperations = new Set(mediaAdapters.map(adapter => adapter.operation));
+    const requiredMediaOperations = [
+      "describe-image", "transcribe-audio", "synthesize-audio", "extract-document"
+    ];
+    const mediaStorageReady = Boolean(
+      this.mediaRouter &&
+      typeof this.mediaRouter.resolveAsset === "function" &&
+      typeof this.mediaRouter.storeGeneratedAsset === "function"
+    );
+    const multimodalReady = !requireMultimodal || (
+      Boolean(this.mediaRouter && typeof this.mediaRouter.processAssetPart === "function") &&
+      mediaStorageReady &&
+      requiredMediaOperations.every(operation => mediaOperations.has(operation))
+    );
     const checks = {
       requestPipeline: Boolean(this.unifiedRuntime && this.requestValidator && this.platformProfiler && this.ingressSecurityProxy),
       generation: Boolean(this._conversation()),
       providerConfigured: Boolean(status.providerConfigured),
       providerConnectivity: providerHealth ? providerHealth.ok : null,
-      multimodal: !this.mediaRouter || typeof this.mediaRouter.processAssetPart === "function",
+      multimodal: multimodalReady,
+      multimodalStorage: requireMultimodal ? mediaStorageReady : null,
+      multimodalOperations: requireMultimodal
+        ? requiredMediaOperations.filter(operation => !mediaOperations.has(operation))
+        : [],
       auditConfigured: Boolean(this.auditLogger),
+      auditIntegrity: auditHealth ? auditHealth.ok === true : null,
       executionHost: Boolean(this.hostAgent && typeof this.hostAgent.runApprovedPlan === "function" && typeof this.hostAgent.verifyApprovedPlan === "function"),
       executionAudit: Boolean(this.auditLogger)
     };
+    const auditReady = !requireAudit || (
+      checks.auditConfigured && (auditHealth === null || auditHealth.ok === true)
+    );
     const ready = checks.requestPipeline && checks.generation &&
-      (!requireAudit || checks.auditConfigured) &&
+      auditReady &&
       (!requireExecutionHost || checks.executionHost) &&
+      multimodalReady &&
       (!probeProviders || checks.providerConnectivity === true);
     return {ok: ready, status: ready ? "ready" : "degraded", checks};
   }
