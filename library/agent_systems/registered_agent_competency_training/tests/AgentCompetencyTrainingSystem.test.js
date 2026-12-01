@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { AgentCompetencyTrainingSystem, defaultAgentCompetencyTraining } from "../index.js";
+import {
+  defaultNonGenerativeAICompetencyTraining,
+  NON_GENERATIVE_USER_COMPETENCIES,
+  nonGenerativeAIRegistry
+} from "../../../ai_systems/index.js";
 
 test("discovers exactly the five registered non-bot agent profiles", () => {
   assert.deepEqual(defaultAgentCompetencyTraining.listAgentKeys(), [
@@ -40,7 +45,8 @@ test("checkpoint passes only when every shared and specialty criterion has evide
   const plan = defaultAgentCompetencyTraining.getTrainingPlan("game-content-qa");
   const assessments = [
     ...plan.sharedCompetencies.map(x => ({competencyId:x.id,passed:true,evidence:"Verified with reproducible fixture and assertion."})),
-    ...plan.specialtyModules.map(x => ({competencyId:x.id,passed:true,evidence:"Verified with reproducible fixture and assertion."}))
+    ...plan.specialtyModules.map(x => ({competencyId:x.id,passed:true,evidence:"Verified with reproducible fixture and assertion."})),
+    {competencyId:plan.qualityGate.id,passed:true,evidence:"Evidence provenance and independent fixture check recorded."}
   ];
   const result = defaultAgentCompetencyTraining.evaluateCheckpoint("game-content-qa", {
     checkpointId:"fixture-suite-v1",evaluator:"automated-test",assessments
@@ -104,6 +110,8 @@ test("exposes an operational competency contract for each in-scope agent", () =>
     const contract = defaultAgentCompetencyTraining.getCompetencyContract(key);
     assert.equal(contract.agentKey, key);
     assert.equal(contract.sharedCompetencyIds.length, 10);
+    assert.equal(contract.qualityGateCompetencyId, "evidence_calibration");
+    assert.ok(contract.requiredCompetencyIds.includes("evidence_calibration"));
     assert.ok(contract.specialtyModuleIds.length > 0);
     assert.match(contract.instructions, /OPENMIND REGISTERED-AGENT COMPETENCY CONTRACT/);
     assert.equal(contract.modelWeightTraining, "NOT_PERFORMED_OR_VERIFIED");
@@ -181,4 +189,139 @@ test("registers the Skill/Prompt authoring pair for every in-scope Agent", () =>
     assert.equal(defaultAgentCompetencyTraining.getSkill(pair.skillId).id, pair.skillId);
     assert.equal(defaultAgentCompetencyTraining.getPrompt(pair.promptId).id, pair.promptId);
   }
+});
+
+
+test("unified training scope covers all registered non-generative AI targets and excludes generative systems", () => {
+  const report=defaultNonGenerativeAICompetencyTraining.getCoverageReport();
+  assert.equal(report.status,"COVERAGE_COMPLETE");
+  assert.equal(report.targetCount,25);
+  assert.equal(report.coveredCount,25);
+  assert.deepEqual(report.counts,{
+    "domain-expert-network":1,
+    "non-generative-ai":9,
+    "registered-agent":6,
+    "task-bot":9
+  });
+  assert.equal(report.generativeAIExcluded,true);
+  assert.equal(report.policy.generativeModelWeightsModified,false);
+  assert.deepEqual(report.competencies,NON_GENERATIVE_USER_COMPETENCIES.map(item=>item.id));
+  assert.equal(defaultNonGenerativeAICompetencyTraining.getTrainingPlan("openmind-primary"),null);
+  assert.equal(defaultNonGenerativeAICompetencyTraining.getTrainingPlan("generative-runtime"),null);
+});
+
+test("every registered Agent and task Bot has a separate training plan", () => {
+  const report=defaultNonGenerativeAICompetencyTraining.getCoverageReport();
+  assert.equal(report.status,"COVERAGE_COMPLETE");
+  for(const targetId of [
+    "agent:game-content-qa","agent:local-knowledge","agent:needs-driven-utility",
+    "agent:network-policy","agent:prompt-linter","agent:native-bot-capabilities"
+  ]) {
+    const plan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan(targetId);
+    assert.ok(plan, targetId);
+    assert.ok(plan.requiredCompetencyIds.length>0);
+    assert.equal(plan.targetId,targetId);
+  }
+  for(const targetId of [
+    "bot:research-analyst","bot:study-tutor","bot:software-engineer",
+    "bot:document-analyst","bot:content-studio","bot:voice-assistant",
+    "bot:multimodal-observer","bot:project-coordinator","bot:robotics-researcher"
+  ]) {
+    const plan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan(targetId);
+    assert.ok(plan, targetId);
+    assert.equal(plan.sharedCompetencies.length,10);
+    assert.ok(plan.requiredCompetencyIds.includes("domain_expertise"));
+    assert.ok(plan.requiredCompetencyIds.includes("question_answering"));
+    assert.ok(plan.requiredCompetencyIds.includes("reading_comprehension"));
+    assert.ok(plan.requiredCompetencyIds.includes("presentation"));
+    assert.ok(plan.requiredCompetencyIds.includes("language"));
+  }
+});
+
+test("classical ML and deterministic specialist AI have domain-specific evaluation plans", () => {
+  const expected=[
+    "ai_system:naive-bayes-text-classifier",
+    "ai_system:knn-classifier",
+    "ai_system:decision-tree-classifier",
+    "ai_system:kmeans-clustering",
+    "ai_system:collaborative-filtering-recommender",
+    "ai_system:q-learning-agent",
+    "ai_system:probability-averaging-ensemble",
+    "ai_system:game-content-validator",
+    "ai_system:vietnamese-poetry-surface-analyzer"
+  ];
+  for(const targetId of expected) {
+    const plan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan(targetId);
+    assert.ok(plan,targetId);
+    assert.ok(plan.trainingApi.length>0);
+    assert.ok(plan.technicalCompetencies.length>=5);
+    assert.ok(plan.specialtyModules.length>=2);
+    assert.equal(plan.evaluation.requireHumanReview,true);
+    assert.equal(plan.evaluation.automaticPromotion,false);
+  }
+  assert.equal(nonGenerativeAIRegistry.list().length,9);
+  assert.throws(()=>nonGenerativeAIRegistry.register({
+    id:"fake-generative-model",type:"supervised_learning",generative:true
+  }),/Generative AI/);
+});
+
+test("native deterministic Agent checkpoints use contract evidence instead of an out-of-scope Agent evaluator", () => {
+  const plan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan("agent:native-bot-capabilities");
+  const report={
+    checkpointId:"native-agent-contract-v1",
+    evaluator:"node-regression-suite",
+    heldOutCases:12,
+    baselineScore:0.95,
+    candidateScore:0.98,
+    evaluationFingerprint:"a".repeat(64),
+    assessments:plan.requiredCompetencyIds.map(competencyId=>({
+      competencyId,passed:true,evidence:"Verified against bounded input and output fixtures.",heldOutCases:12
+    }))
+  };
+  const result=defaultNonGenerativeAICompetencyTraining.evaluateCheckpoint("agent:native-bot-capabilities",report);
+  assert.equal(result.status,"CHECKPOINT_PASSED_PENDING_HUMAN_REVIEW");
+  assert.equal(result.modelWeightTraining,"NOT_APPLICABLE_OR_NOT_VERIFIED");
+});
+
+test("ML checkpoints require dataset provenance, held-out metrics and a reported fitted artifact", () => {
+  const plan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan("ai_system:naive-bayes-text-classifier");
+  const report={
+    checkpointId:"naive-bayes-holdout-v1",
+    evaluator:"independent-benchmark-runner",
+    datasetFingerprint:"b".repeat(64),
+    artifactFingerprint:"c".repeat(64),
+    heldOutCases:40,
+    baselineMetrics:{macro_f1:0.72},
+    candidateMetrics:{macro_f1:0.86},
+    assessments:[
+      ...plan.technicalCompetencies,
+      ...plan.specialtyModules
+    ].map(item=>({
+      competencyId:item.id,passed:true,evidence:"Measured with a frozen held-out fixture and reproducible runner.",heldOutCases:40
+    }))
+  };
+  const result=defaultNonGenerativeAICompetencyTraining.evaluateCheckpoint("ai_system:naive-bayes-text-classifier",report);
+  assert.equal(result.status,"CHECKPOINT_PASSED_PENDING_HUMAN_REVIEW");
+  assert.equal(result.metric.improved,true);
+  assert.equal(result.heldOutCases,40);
+  assert.equal(result.humanReviewRequired,true);
+  assert.equal(result.automaticPromotion,false);
+  const incomplete=defaultNonGenerativeAICompetencyTraining.evaluateCheckpoint("ai_system:naive-bayes-text-classifier",{
+    checkpointId:"missing-data",evaluator:"test",assessments:[]
+  });
+  assert.equal(incomplete.status,"ASSESSMENT_INCOMPLETE");
+});
+
+test("expert network training remains conditional on its real adapter and source evidence", () => {
+  const plan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan("expert:vietnamese-literature-specialist-network");
+  assert.equal(plan.availability,"CONDITIONALLY_AVAILABLE");
+  assert.ok(plan.domainKeys.includes("literature"));
+  assert.ok(plan.boundaries.some(item=>item.includes("Translation")));
+});
+
+test("unified training target identifiers never include Generative AI, providers or model weights", () => {
+  const ids=defaultNonGenerativeAICompetencyTraining.listTargets().map(item=>item.id);
+  assert.ok(ids.every(id=>!/(generative|provider|foundation-model|openmind-primary)/i.test(id)));
+  assert.ok(ids.includes("agent:native-bot-capabilities"));
+  assert.ok(ids.includes("ai_system:game-content-validator"));
 });
