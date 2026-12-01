@@ -167,7 +167,9 @@ export class HostAgent {
     if (!isRecord(plan) || !Array.isArray(plan.nodes) || plan.nodes.length < 1 ||
         typeof digest !== "string" || !digest.trim() ||
         typeof approved.intent !== "string" || !approved.intent.trim() ||
-        !isRecord(approved.governanceDecision) || approved.governanceDecision.decision !== "allow") {
+        !isRecord(approved.governanceDecision) || approved.governanceDecision.decision !== "allow" ||
+        typeof approved.governanceDecision.approvalId !== "string" ||
+        !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(approved.governanceDecision.approvalId)) {
       return {ok: false, status: "rejected", code: "INVALID_APPROVED_PLAN"};
     }
     if (!this.verifyApprovedPlan) {
