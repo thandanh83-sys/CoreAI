@@ -94,7 +94,9 @@ export async function createOpenMindModelGateway({
   authorize,
   host = "127.0.0.1",
   port = 8766,
-  maxBodyBytes = 1_048_576
+  maxBodyBytes = 1_048_576,
+  maxConcurrentRequests = 16,
+  requestsPerMinute = 60
 } = {}) {
   if (!router || typeof router.invoke !== "function" || typeof router.list !== "function") {
     throw new TypeError("router must implement invoke() and list()");
@@ -108,6 +110,14 @@ export async function createOpenMindModelGateway({
   if (!Number.isSafeInteger(maxBodyBytes) || maxBodyBytes < 1024 || maxBodyBytes > 16 * 1024 * 1024) {
     throw new RangeError("maxBodyBytes must be between 1024 and 16 MiB");
   }
+  if (!Number.isSafeInteger(maxConcurrentRequests) || maxConcurrentRequests < 1 || maxConcurrentRequests > 1024) {
+    throw new RangeError("maxConcurrentRequests must be between 1 and 1024");
+  }
+  if (!Number.isSafeInteger(requestsPerMinute) || requestsPerMinute < 1 || requestsPerMinute > 100000) {
+    throw new RangeError("requestsPerMinute must be between 1 and 100000");
+  }
+  let activeRequests = 0;
+  const rateBuckets = new Map();
 
   const server = createServer(async (request, response) => {
     const requestId = randomUUID();
@@ -124,6 +134,16 @@ export async function createOpenMindModelGateway({
         return json(response, 404, { error: { code: "ROUTE_NOT_FOUND" } });
       }
       if (!hasBearerToken(request, token)) return json(response, 401, { error: { code: "UNAUTHENTICATED" } });
+      const remoteAddress = request.socket.remoteAddress || "unknown";
+      const now = Date.now();
+      const bucket = rateBuckets.get(remoteAddress) || { start: now, count: 0 };
+      if (now - bucket.start >= 60_000) { bucket.start = now; bucket.count = 0; }
+      bucket.count += 1;
+      rateBuckets.set(remoteAddress, bucket);
+      if (rateBuckets.size > 10_000) {
+        for (const [key, value] of rateBuckets) if (now - value.start >= 60_000) rateBuckets.delete(key);
+      }
+      if (bucket.count > requestsPerMinute) return json(response, 429, { error: { code: "RATE_LIMITED" } });
 
       let body;
       try {
@@ -149,15 +169,26 @@ export async function createOpenMindModelGateway({
       }
       if (!allowed) return json(response, 403, { error: { code: "MODEL_REQUEST_NOT_AUTHORIZED" } });
 
+      if (activeRequests >= maxConcurrentRequests) {
+        return json(response, 503, { error: { code: "GATEWAY_CAPACITY_EXCEEDED", request_id: requestId } });
+      }
+      activeRequests += 1;
+      const controller = new AbortController();
+      const abortRequest = () => controller.abort();
+      request.once("aborted", abortRequest);
+      response.once("close", () => { if (!response.writableEnded) abortRequest(); });
       let routed;
       try {
         routed = await router.invoke(
           { messages: body.messages, ...(body.temperature === undefined ? {} : { temperature: body.temperature }),
             ...(body.max_tokens === undefined ? {} : { max_tokens: body.max_tokens }) },
-          { operation: "generate-text", model: body.model, requiredCapabilities: ["text-generation"] }
+          { operation: "generate-text", model: body.model, requiredCapabilities: ["text-generation"], signal: controller.signal }
         );
       } catch {
         return json(response, 502, { error: { code: "MODEL_PROVIDER_FAILED", request_id: requestId } });
+      } finally {
+        request.removeListener("aborted", abortRequest);
+        activeRequests -= 1;
       }
       if (!routed?.ok || typeof routed.result?.text !== "string") {
         return json(response, 503, { error: { code: routed?.code || "MODEL_PROVIDER_UNAVAILABLE", request_id: requestId } });
