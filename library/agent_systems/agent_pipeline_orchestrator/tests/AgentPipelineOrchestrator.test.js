@@ -277,7 +277,6 @@ test("identity message bus routes typed messages between registered file identit
 
 test("identity runtime resolves file and participant IDs, queries host permissions and gates task delivery", async () => {
  const {OpenMindIdentityRuntime}=await import("../../../core_systems/identity_runtime.js");
- const {FileIdentityRegistry}=await import("../../../core_systems/file_identity_registry.js");
  const files=new Map([
   ["om-file:library/core_systems/file_identity_registry.js",{
    file_id:"om-file:library/core_systems/file_identity_registry.js",stable_id:"OM-FILE-000001",path:"library/core_systems/file_identity_registry.js"
@@ -461,6 +460,8 @@ test("provided FileIdentityRegistry is registered on the shared Core", async () 
  const {createOpenMindMasterNetwork}=await import("../../registry.js");
  const network=await createOpenMindMasterNetwork({
   core,registry:{listCapabilities:()=>[],dispatch:async()=>({ok:true})},identityRegistry:identities,durableQueue,
+  resolveIdentityPermissions:async({principal,resource})=>({subject:principal.id,resourceId:resource.id,actions:["identity.read"]}),
+  authorizeIdentityAction:async({principal,action})=>principal.id==="identity-user"&&action==="identity.read",
   masterProfiles:[{id:"identity-primary",role:"primary",keywords:[],capability_patterns:[]}]
  });
  assert.equal(identities.loaded,true);
@@ -469,12 +470,25 @@ test("provided FileIdentityRegistry is registered on the shared Core", async () 
  assert.equal(durableQueue.initialized,true);
  assert.equal(network.messageBus.durableQueue,durableQueue);
  assert.equal(core.getService("durableMessageQueue"),durableQueue);
+ assert.equal(core.getService("identityRuntime"),network.identityRuntime);
  assert.equal(network.listMasters()[0].parentId,null);
  const ownRecord=identities.get("library/core_systems/file_identity_registry.js");
  assert.match(ownRecord.stable_id,/^OM-FILE-[0-9]{6}$/);
  assert.equal(identities.getByStableId(ownRecord.stable_id).path,ownRecord.path);
  assert.equal(identities.get(ownRecord.stable_id).file_id,ownRecord.file_id);
  assert.equal(identities.stableIdForPath(ownRecord.path),ownRecord.stable_id);
+ const permissionView=await network.identityRuntime.getPermissions({
+  principal:{type:"user",id:"identity-user"},reference:ownRecord.stable_id
+ });
+ assert.equal(permissionView.ok,true);
+ assert.deepEqual(permissionView.permissions.actions,["identity.read"]);
+ const permissionDecision=await network.identityRuntime.checkPermission({
+  principal:{type:"user",id:"identity-user"},action:"identity.read",reference:ownRecord.stable_id
+ });
+ assert.equal(permissionDecision.allowed,true);
+ const primaryIdentity=network.identityRuntime.identify("om-master:identity-primary");
+ assert.equal(primaryIdentity.ok,true);
+ assert.equal(primaryIdentity.kind,"runtime_participant");
  network.messageBus.close();
 });
 
