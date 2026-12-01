@@ -87,9 +87,9 @@ for (const entry of botResourceEntries) {
     readFile(resolve(root, entry.promptPath), "utf8")
   ]);
   const getFrontmatterField = (source, field) => {
-    const match = source.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);
+    const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     if (!match) return null;
-    const line = match[1].split(/\\r?\\n/).find(item => item.startsWith(field + ":"));
+    const line = match[1].split(/\r?\n/).find(item => item.startsWith(field + ":"));
     return line ? line.slice(field.length + 1).trim().replace(/^["']|["']$/g, "") : null;
   };
   if (getFrontmatterField(skillText, "id") !== entry.skillId ||
