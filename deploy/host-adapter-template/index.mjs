@@ -87,6 +87,12 @@ export async function createHostAdapter({env = process.env} = {}) {
     async checkReady({runtime}) {
       try {
         const ledgerReady = await auditLogger.healthCheck();
+        const identityReady = typeof authenticator.checkReady === "function"
+          ? await authenticator.checkReady()
+          : {ok: false, code: "IDENTITY_HEALTH_CHECK_REQUIRED"};
+        const executionReady = typeof executionHost.checkReady === "function"
+          ? await executionHost.checkReady()
+          : {ok: false, code: "EXECUTION_HEALTH_CHECK_REQUIRED"};
         const runtimeReady = await runtime.checkReadiness({
           probeProviders: true,
           requireAudit: true,
@@ -94,9 +100,12 @@ export async function createHostAdapter({env = process.env} = {}) {
           requireMultimodal: env.OPENMIND_MEDIA_ENABLED === "true"
         });
         return {
-          ready: ledgerReady.ok === true && runtimeReady.ok === true,
+          ready: ledgerReady.ok === true && identityReady.ok === true &&
+            executionReady.ok === true && runtimeReady.ok === true,
           checks: {
             distributedAudit: ledgerReady.ok === true,
+            identityProvider: identityReady.ok === true,
+            executionExtensions: executionReady.ok === true,
             runtime: runtimeReady.ok === true
           }
         };
