@@ -36,7 +36,7 @@ export class UnifiedRuntime {
     requiredMethod(agentBotDispatcher, "evaluate", "agentBotDispatcher");
     requiredMethod(contextRanker, "synthesize", "contextRanker");
     requiredMethod(governanceGate, "evaluate", "governanceGate");
-    requiredMethod(hostAgent, "runApprovedPlan", "hostAgent");
+    if (hostAgent !== null) requiredMethod(hostAgent, "runApprovedPlan", "hostAgent");
     if (multimodalProcessor !== null) requiredMethod(multimodalProcessor, "processParts", "multimodalProcessor");
     requiredMethod(outputEgress, "process", "outputEgress");
     if (auditLogger !== null) requiredMethod(auditLogger, "record", "auditLogger");
@@ -209,13 +209,38 @@ export class UnifiedRuntime {
       return this._safeFailure("GOVERNANCE_NOT_APPROVED", "governance", requestId);
     }
 
-    // The only side-effect boundary: candidates and specialist outputs are never executable.
-    let execution;
+    const action = plan.action || "execute";
+    if (!["respond", "plan", "execute"].includes(action)) {
+      await this._audit({principal, requestId, decision: "denied", reasonCode: "unsupported-plan-action"});
+      return this._safeFailure("UNSUPPORTED_PLAN_ACTION", "governance", requestId);
+    }
+
+    // All approved outcomes are audited. Only execute plans may cross HostAgent.
     try {
-      await this._audit({principal, requestId, decision: "allowed", reasonCode: "governance-approved"});
+      if (action === "execute" && !this.auditLogger) {
+        return this._safeFailure("AUDIT_UNAVAILABLE", "audit", requestId);
+      }
+      await this._audit({
+        principal, requestId, decision: "allowed",
+        reasonCode: action === "execute" ? "governance-approved" : "governance-approved-no-side-effect",
+        actionId: action
+      });
     } catch {
       return this._safeFailure("AUDIT_UNAVAILABLE", "audit", requestId);
     }
+
+    if (action !== "execute") {
+      try {
+        const output = await this.outputEgress.process({request, execution: null, synthesis, plan});
+        return {ok: true, status: "completed", requestId, output, execution: {status: "not_required", runId: null}};
+      } catch {
+        await this._audit({principal, requestId, decision: "failed", reasonCode: "output-egress-failed", actionId: action});
+        return this._safeFailure("OUTPUT_EGRESS_FAILED", "output-egress", requestId);
+      }
+    }
+
+    if (!this.hostAgent) return this._safeFailure("HOST_AGENT_UNAVAILABLE", "host-execution", requestId);
+    let execution;
     try {
       const approved = {
         plan,
