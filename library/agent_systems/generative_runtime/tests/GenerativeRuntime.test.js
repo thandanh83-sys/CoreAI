@@ -419,6 +419,44 @@ test("platform ingress routes asset references through an explicitly injected me
   assert.match(receivedMessage, /Nội dung lời nói đã được chuyển thành văn bản/);
 });
 
+test("platform ingress returns an audio asset reference only after approved synthesis and storage", async () => {
+  let synthesisInput = null;
+  const runtime = makeRuntime({
+    mediaRouter: {
+      async processAssetPart() { return { ok: false, code: "unused" }; },
+      async synthesizeAudio(input) {
+        synthesisInput = input;
+        return {
+          ok: true,
+          status: "completed",
+          asset: { type: "asset_ref", assetId: "speech-asset-1", mediaType: "audio", sha256: "a".repeat(64) }
+        };
+      }
+    },
+    conversation: {
+      async reply() { return { ok: true, status: "completed", message: "Xin chào." }; }
+    }
+  });
+  const envelope = {
+    schemaVersion: "1.0",
+    requestId: "request-audio-0001",
+    source: "web",
+    createdAt: new Date().toISOString(),
+    actor: { type: "user", id: "user-1" },
+    task: { mode: "sync", description: "Đọc câu trả lời", intent: "generative.reply" },
+    input: { parts: [{ type: "text", text: "Xin chào" }] },
+    output: { format: "audio", locale: "vi" }
+  };
+  const result = await runtime.handlePlatformRequest(envelope, {
+    principal: { type: "user", id: "user-1", scopeId: "user-1" }
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.generatedAudio.assetId, "speech-asset-1");
+  assert.equal(result.outputFormat, "audio");
+  assert.equal(synthesisInput.text, "Xin chào.");
+  assert.equal(synthesisInput.principal.id, "user-1");
+});
+
 test("platform conversation sessions are isolated by authenticated principal", async () => {
   const sessionIds = [];
   const runtime = makeRuntime({
