@@ -81,7 +81,7 @@ export class MultimodalAdapterRegistry{
       if(byteLength(bytes)<0||byteLength(bytes)>this.maxOutputBytes||typeof audio.mimeType!=="string")return {ok:false,status:"failed",code:"INVALID_SYNTHESIZED_AUDIO"};
       const stored=await this.assetWriter({bytes,mimeType:audio.mimeType,scopeId,principal,requestId,mediaType:"audio"});
       if(!isRecord(stored)||typeof stored.assetId!=="string"||stored.scopeId!==scopeId)return {ok:false,status:"failed",code:"AUDIO_ASSET_STORE_FAILED"};
-      return {ok:true,status:"completed",asset:{type:"asset_ref",assetId:stored.assetId,mediaType:"audio",mimeType:audio.mimeType}};
+      return {ok:true,status:"completed",asset:{type:"asset_ref",assetId:stored.assetId,mediaType:"audio"},mimeType:audio.mimeType};
     }catch{return {ok:false,status:"failed",code:"SPEECH_SYNTHESIS_FAILED"};}
   }
 }
