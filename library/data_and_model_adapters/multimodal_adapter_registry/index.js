@@ -104,6 +104,23 @@ function encodeMonoFloat32Wav(samples,sampleRate){
   return wav;
 }
 
+/** Configure a Transformers.js ASR pipeline as a transcript-producing audio handler. */
+export function createTransformersSpeechRecognition(adapter){
+  if(!adapter||typeof adapter.run!=="function"||adapter.task!=="automatic-speech-recognition"){
+    throw new TypeError("a TransformersJSPipelineAdapter configured for automatic-speech-recognition is required");
+  }
+  return async ({bytes,signal=null}={})=>{
+    if(!(bytes instanceof Uint8Array))throw new TypeError("audio bytes must be a Uint8Array");
+    if(signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
+    const output=await adapter.run(bytes,signal?{signal}:{});
+    if(signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
+    const candidate=Array.isArray(output)?output[0]:output;
+    const transcript=typeof candidate==="string"?candidate:candidate?.text;
+    if(typeof transcript!=="string")throw new TypeError("ASR pipeline returned no transcript text");
+    return {transcript};
+  };
+}
+
 /** Convert a host-created Transformers.js text-to-audio pipeline into WAV assets. */
 export function createTransformersSpeechSynthesis(adapter,{optionsForRequest=()=>({})}={}){
   if(!adapter||typeof adapter.run!=="function"||adapter.task!=="text-to-audio"){
