@@ -36,6 +36,11 @@ export async function createExecutionHost({env = process.env} = {}) {
     throw new TypeError("capabilityPolicies must be a Map or object");
   }
   const {url, token} = httpsEndpoint(env);
+  const healthRaw = env.OPENMIND_APPROVAL_HEALTH_URL;
+  if (!healthRaw) throw new Error("OPENMIND_APPROVAL_HEALTH_URL is required");
+  const healthUrl = new URL(healthRaw);
+  if (healthUrl.protocol !== "https:") throw new Error("Approval health endpoint must use HTTPS");
+  if (typeof capabilities.checkReady !== "function") throw new TypeError("Capability module must implement checkReady()");
   const hostAgent = new HostAgent({
     playbooks: [],
     capabilityHandlers: capabilities.capabilityHandlers,
@@ -76,6 +81,31 @@ export async function createExecutionHost({env = process.env} = {}) {
     hostAgent,
     runtimeOptions: capabilities.runtimeOptions || {},
     ...(capabilities.mediaRouter ? {mediaRouter: capabilities.mediaRouter} : {}),
+    async checkReady() {
+      try {
+        const [approvalResponse, capabilityHealth] = await Promise.all([
+          fetch(healthUrl, {
+            headers: {authorization: "Bearer " + token, accept: "application/json"},
+            signal: AbortSignal.timeout(5000),
+            redirect: "error"
+          }),
+          capabilities.checkReady()
+        ]);
+        const approvalDocument = approvalResponse.ok &&
+          String(approvalResponse.headers.get("content-type") || "").toLowerCase().includes("application/json")
+          ? await approvalResponse.json()
+          : null;
+        return {
+          ok: approvalDocument?.ok === true && isRecord(capabilityHealth) && capabilityHealth.ok === true,
+          checks: {
+            approvalService: approvalDocument?.ok === true,
+            capabilities: capabilityHealth?.ok === true
+          }
+        };
+      } catch {
+        return {ok: false, checks: {approvalService: false, capabilities: false}};
+      }
+    },
     async close() {
       if (typeof capabilities.close === "function") await capabilities.close();
     }
