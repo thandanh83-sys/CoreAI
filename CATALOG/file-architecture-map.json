@@ -2,7 +2,7 @@
   "schema_version": 1,
   "branch": "main",
   "source_snapshot_commit": "72452522626ca305721ba85cbec73b96e82244f0",
-  "generated_from": "GitHub recursive tree API; main snapshot 72f84565f5cfe4ef084662786291721625bec3fe; all 1,035 parent-repository file paths matched inventory and 13 architecture shards.",
+  "generated_from": "GitHub recursive tree API; main snapshot 72f84565f5cfe4ef084662786291721625bec3fe; all 1,043 parent-repository file paths matched inventory and 13 architecture shards.",
   "coverage": {
     "tree_truncated": false,
     "tracked_file_paths": 1043,
