@@ -648,6 +648,64 @@ export class OpenMindGenerativeRuntime {
     };
   }
 
+  getArchitecture() {
+    return {
+      entrypoint: "OpenMindGenerativeRuntime",
+      requestPath: "single",
+      layers: [
+        {
+          id: "request-security",
+          stages: ["request-preflight", "trusted-principal-binding", "media-ingress"],
+          status: this.requestValidator ? "IMPLEMENTED_WITH_LIMITS" : "UNAVAILABLE",
+          components: ["PlatformRequestValidator", "host-authenticated principal", "MediaCapabilityRouter"],
+          limits: ["host authentication is external", "async dispatch requires a queue adapter", "network firewall and general egress proxy are not provided here"]
+        },
+        {
+          id: "orchestration",
+          stages: ["platform-profile", "intent-routing", "meta-orchestration"],
+          status: this.masterCouncil && this.registry ? "IMPLEMENTED_WITH_LIMITS" : "PARTIAL",
+          components: ["OpenMindMasterCouncil", "AgentRegistry", "catalog retrieval", "Core service registry"],
+          limits: ["routing uses registered profiles and capabilities", "distributed scheduling is not implied"]
+        },
+        {
+          id: "intelligence-collaboration",
+          stages: ["specialist-ai", "agents-and-bots", "knowledge-retrieval", "generation", "context-synthesis"],
+          status: "IMPLEMENTED_WITH_LIMITS",
+          components: ["GenerativeConversation", "ModelProviderRouter", "UnifiedBotRuntime", "VietnameseLiteratureSpecialistNetwork", "VietnameseLiteratureKnowledge", "ResponseNormalizer"],
+          limits: ["provider availability depends on host configuration", "catalog search is not vector retrieval", "each modality needs its own installed adapter"]
+        },
+        {
+          id: "governance-execution",
+          stages: ["plan-validation", "approval-verification", "capability-authorization", "host-execution"],
+          status: "IMPLEMENTED_WITH_LIMITS",
+          components: ["OpenMindMaster plan verifier", "HostAgent", "ScopeRouter", "SafetyInvariantChecker", "AuditLogger"],
+          limits: ["execution requires trusted host-injected authorization and approval hooks", "agents and bots do not receive implicit side-effect authority"]
+        },
+        {
+          id: "output-audit",
+          stages: ["response-normalization", "request-lifecycle-events", "execution-status"],
+          status: "IMPLEMENTED_WITH_LIMITS",
+          components: ["ResponseNormalizer", "Core EventBus", "HostAgent audit hooks"],
+          limits: ["EventBus lifecycle events are telemetry, not a durable distributed audit ledger", "normalization does not prove factual correctness"]
+        }
+      ],
+      crossCutting: {
+        capabilityRegistry: "AgentRegistry + component registry + read-only catalogs",
+        sharedContext: "request-scoped context, knowledge evidence and Core run context",
+        audit: "metadata-only HostAgent AuditLogger hooks plus request lifecycle events",
+        executionBoundary: "HostAgent"
+      }
+    };
+  }
+
+  async handle(envelope, options = {}) {
+    return this.handlePlatformRequest(envelope, options);
+  }
+
+  async generate(options = {}) {
+    return this.reply(options);
+  }
+
   getStatus() {
     const router = this._router();
     const providers = router?.list?.() || [];
@@ -655,7 +713,9 @@ export class OpenMindGenerativeRuntime {
     const masterCouncil = this.masterCouncil;
     return {
       ok: true,
-      runtime: "openmind-generative-runtime",
+      runtime: "openmind-generative-ai",
+      entrypoint: "OpenMindGenerativeRuntime",
+      architecture: this.getArchitecture(),
       generationConfigured: conversationConfigured,
       providerConfigured: providers.length > 0,
       providerConnectivity: "NOT_PROBED",
