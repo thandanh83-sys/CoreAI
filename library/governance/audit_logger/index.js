@@ -7,7 +7,8 @@ const validId=value=>typeof value==="string"&&ID.test(value);
 function hashEntry(event){
  return createHash("sha256").update(JSON.stringify([
   event.eventId,event.scopeId,event.actorId,event.eventType,event.actionId,
-  event.capability,event.decision,event.reasonCode,event.recordedAt,event.previousHash
+  event.capability,event.decision,event.reasonCode,event.recordedAt,event.previousHash,
+  ...(event.planDigest || event.approvalId ? [event.planDigest ?? null,event.approvalId ?? null] : [])
  ])).digest("hex");
 }
 function validateState(data){
@@ -48,19 +49,24 @@ export class AuditLogger{
  record(input={}){
   const operation=async()=>{
    if(!input||typeof input!=="object"||Array.isArray(input))throw new TypeError("event must be an object");
-   const allowed=new Set(["eventId","scopeId","actorId","eventType","actionId","capability","decision","reasonCode","recordedAt"]);
+   const allowed=new Set(["eventId","scopeId","actorId","eventType","actionId","capability","decision","reasonCode","recordedAt","planDigest","approvalId"]);
    for(const key of Object.keys(input))if(!allowed.has(key))throw new TypeError("unsupported audit field: "+key);
    const event={
     eventId:input.eventId??randomUUID().toLowerCase(),
     scopeId:input.scopeId,actorId:input.actorId,eventType:input.eventType,
     actionId:input.actionId,capability:input.capability,decision:input.decision,
-    reasonCode:input.reasonCode,recordedAt:input.recordedAt??this.clock().toISOString()
+    reasonCode:input.reasonCode,recordedAt:input.recordedAt??this.clock().toISOString(),
+    planDigest:input.planDigest??null,approvalId:input.approvalId??null
    };
    for(const [key,value] of Object.entries(event)){
     if(key==="decision"){
      if(!DECISIONS.has(value))throw new TypeError("decision is unsupported");
     }else if(key==="recordedAt"){
      if(typeof value!=="string"||!Number.isFinite(Date.parse(value)))throw new TypeError("recordedAt must be a valid date");
+    }else if(key==="planDigest"){
+     if(value!==null&&!/^[a-f0-9]{64}$/.test(value))throw new TypeError("planDigest must be a SHA-256 hex digest");
+    }else if(key==="approvalId"){
+     if(value!==null&&!validId(value))throw new TypeError("approvalId must be a normalized identifier");
     }else if(!validId(value))throw new TypeError(key+" must be a normalized identifier");
    }
    const loaded=await this._load();
