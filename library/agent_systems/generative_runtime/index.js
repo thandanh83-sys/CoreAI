@@ -456,6 +456,7 @@ export class OpenMindGenerativeRuntime {
     auditLogger = null,
     platformProfiler = null,
     ingressSecurityProxy = null,
+    requireDistributedAudit = false,
     verifyPlanApproval = null,
     unifiedRuntime = null,
     systemPrompt = DEFAULT_SYSTEM_PROMPT
@@ -540,6 +541,7 @@ export class OpenMindGenerativeRuntime {
     this.records = buildCatalogRecords(catalogs, componentRegistry, registry);
     this.platformProfiler = platformProfiler || new PlatformProfiler();
     this.ingressSecurityProxy = ingressSecurityProxy || new IngressSecurityProxy();
+    this.requireDistributedAudit = requireDistributedAudit === true;
     this.unifiedRuntime = unifiedRuntime || this._createUnifiedRuntime();
   }
 
@@ -742,7 +744,8 @@ export class OpenMindGenerativeRuntime {
           return execution;
         }
       },
-      auditLogger: this.auditLogger
+      auditLogger: this.auditLogger,
+      requireDistributedAudit: this.requireDistributedAudit
     });
   }
 
@@ -1533,6 +1536,7 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     mediaRouter: options.mediaRouter || core.getService("mediaCapabilityRouter") || null,
     eventBus: options.eventBus || core.getService("eventBus") || null,
     auditLogger: options.auditLogger || core.getService("auditLogger") || null,
+    requireDistributedAudit: options.requireDistributedAudit === true,
     platformProfiler: options.platformProfiler || null,
     ingressSecurityProxy: options.ingressSecurityProxy || null,
     verifyPlanApproval: options.verifyPlanApproval || null,
