@@ -3,6 +3,7 @@ import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {PostgresAuditLedger} from "/opt/openmind/library/governance/audit_logger/postgres-ledger.js";
 import {createOpenAICompatibleMediaAdapters} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/openai-compatible-media-adapters.js";
+import {IngressSecurityProxy} from "/opt/openmind/library/agent_systems/unified_runtime/ingress-security-proxy.js";
 
 async function loadRequiredModule(path, label) {
   if (!path) throw new Error(label + " is required; no permissive fallback is provided");
@@ -25,6 +26,11 @@ export async function createHostAdapter({env = process.env} = {}) {
   }
 
   const runtimeOptions = {...(executionHost.runtimeOptions || {})};
+  if (!runtimeOptions.ingressSecurityProxy) {
+    runtimeOptions.ingressSecurityProxy = new IngressSecurityProxy({
+      requireTenant: env.OPENMIND_REQUIRE_TENANT !== "false"
+    });
+  }
   const mediaRouter = executionHost.mediaRouter || runtimeOptions.mediaRouter || null;
   if (env.OPENMIND_MEDIA_ENABLED === "true") {
     if (!mediaRouter || typeof mediaRouter.register !== "function") {
