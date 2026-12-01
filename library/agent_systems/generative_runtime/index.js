@@ -839,8 +839,8 @@ export class OpenMindGenerativeRuntime {
         {
           id: "request-security",
           stages: ["request-preflight", "trusted-principal-binding", "media-ingress"],
-          status: this.requestValidator ? "IMPLEMENTED_WITH_LIMITS" : "UNAVAILABLE",
-          components: ["PlatformRequestValidator", "host-authenticated principal", "MediaCapabilityRouter"],
+          status: this.requestValidator && this.platformProfiler && this.ingressSecurityProxy ? "IMPLEMENTED_WITH_LIMITS" : "UNAVAILABLE",
+          components: ["PlatformRequestValidator", "PlatformProfiler", "IngressSecurityProxy", "MediaCapabilityRouter"],
           limits: ["host authentication is external", "async dispatch requires a queue adapter", "network firewall and general egress proxy are not provided here"]
         },
         {
@@ -869,13 +869,14 @@ export class OpenMindGenerativeRuntime {
           stages: ["response-normalization", "request-lifecycle-events", "execution-status"],
           status: "IMPLEMENTED_WITH_LIMITS",
           components: ["ResponseNormalizer", "Core EventBus", "HostAgent audit hooks"],
-          limits: ["EventBus lifecycle events are telemetry, not a durable distributed audit ledger", "normalization does not prove factual correctness"]
+          limits: ["PostgresAuditLedger adapter is available but requires a shared PostgreSQL service and host-injected pool", "local AuditLogger remains single-host storage", "normalization does not prove factual correctness"]
         }
       ],
       crossCutting: {
         capabilityRegistry: "AgentRegistry + component registry + read-only catalogs",
         sharedContext: "request-scoped context, knowledge evidence and Core run context",
-        audit: "metadata-only HostAgent AuditLogger hooks plus request lifecycle events",
+        audit: this.auditLogger ? "host-injected metadata audit adapter; inspect adapter status before production" : "not configured; execution fails closed",
+        orchestration: "UnifiedRuntime is the default authenticated request pipeline",
         executionBoundary: "HostAgent"
       }
     };
@@ -907,12 +908,21 @@ export class OpenMindGenerativeRuntime {
       masterCouncilAvailable: Boolean(masterCouncil),
       masters: masterCouncil?.listMasters?.() || [],
       platformIngress: {
-        available: Boolean(this.requestValidator),
+        available: Boolean(this.requestValidator && this.unifiedRuntime),
         adapter: this.requestValidator ? "PlatformRequestValidator" : null,
+        orchestration: this.unifiedRuntime ? "UnifiedRuntime" : null,
+        profiler: this.platformProfiler ? "PlatformProfiler" : null,
+        ingressGuard: this.ingressSecurityProxy ? "IngressSecurityProxy" : null,
         supportedTaskIntents: ["generative.reply", "generative.plan", "generative.execute"],
-        executionMode: "synchronous-text-only",
+        executionMode: "unified-governed-synchronous",
         asyncDispatch: false,
-        mediaAdapters: false
+        mediaAdapters: Boolean(this.mediaRouter)
+      },
+      audit: {
+        configured: Boolean(this.auditLogger),
+        adapter: this.auditLogger?.constructor?.name || null,
+        distributed: this.auditLogger?.constructor?.name === "PostgresAuditLedger",
+        executionFailsClosedWithoutAudit: true
       },
       networkProxy: {
         available: false,
@@ -924,6 +934,38 @@ export class OpenMindGenerativeRuntime {
       literarySpecialists: this.literarySpecialists?.list?.() || [],
       catalog: this.getCatalogSummary()
     };
+  }
+
+  async probeProviders({signal = null} = {}) {
+    const router = this._router();
+    if (!router || typeof router.list !== "function" || typeof router.probe !== "function") {
+      return {ok: false, status: "unavailable", code: "MODEL_PROVIDER_ROUTER_UNAVAILABLE", providers: []};
+    }
+    const providers = router.list({enabledOnly: true});
+    const results = await Promise.all(providers.map(provider => router.probe(provider.id, {signal})));
+    return {
+      ok: results.length > 0 && results.every(result => result.ok === true && result.modelAvailable !== false),
+      status: results.length ? (results.every(result => result.ok === true && result.modelAvailable !== false) ? "ready" : "degraded") : "unavailable",
+      providers: results
+    };
+  }
+
+  async checkReadiness({probeProviders = false, signal = null} = {}) {
+    const status = this.getStatus();
+    const providerHealth = probeProviders ? await this.probeProviders({signal}) : null;
+    const checks = {
+      requestPipeline: Boolean(this.unifiedRuntime && this.requestValidator && this.platformProfiler && this.ingressSecurityProxy),
+      generation: Boolean(this._conversation()),
+      providerConfigured: Boolean(status.providerConfigured),
+      providerConnectivity: providerHealth ? providerHealth.ok : null,
+      multimodal: !this.mediaRouter || typeof this.mediaRouter.processAssetPart === "function",
+      auditConfigured: Boolean(this.auditLogger),
+      executionHost: Boolean(this.hostAgent && typeof this.hostAgent.runApprovedPlan === "function"),
+      executionAudit: Boolean(this.auditLogger)
+    };
+    const ready = checks.requestPipeline && checks.generation &&
+      (!probeProviders || checks.providerConnectivity === true);
+    return {ok: ready, status: ready ? "ready" : "degraded", checks};
   }
 
   _prepareGoal(goal, { botId = null, retrievalLimit = 8 } = {}) {
