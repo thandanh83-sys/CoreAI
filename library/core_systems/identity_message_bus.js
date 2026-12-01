@@ -179,13 +179,32 @@ export class FederatedHttpTransportHub {
   const expected=this._signature(peer.secret,Number(timestamp),nonce,message);
   const supplied=Buffer.from(signature,"hex"),wanted=Buffer.from(expected,"hex");
   if(supplied.length!==wanted.length||!timingSafeEqual(supplied,wanted))return {ok:false,code:"FEDERATION_SIGNATURE_INVALID"};
+  if(message.to!=="all"&&!this.connections.has(message.to))return {ok:false,code:"FEDERATION_RECIPIENT_NOT_FOUND"};
   const replayKey=peerId+":"+nonce;
   if(this.seenNonces.has(replayKey))return {ok:false,code:"FEDERATION_REPLAY_REJECTED"};
   if(this.seenNonces.size>=this.maxReplayEntries)this.seenNonces.delete(this.seenNonces.keys().next().value);
   this.seenNonces.set(replayKey,Number(timestamp));
   this.remoteRoutes.set(message.from,peerId);
-  if(message.to==="all"||this.connections.has(message.to))this._deliverLocal(message);
+  this._deliverLocal(message);
   return {ok:true,code:"FEDERATION_MESSAGE_ACCEPTED",deliveredTo:message.to};
+ }
+ async handleHttpRequest(request){
+  const respond=(body,status)=>new Response(JSON.stringify(body),{status,headers:{"content-type":"application/json; charset=utf-8"}});
+  if(!request||typeof request.method!=="string")return respond({ok:false,code:"FEDERATION_REQUEST_INVALID"},400);
+  if(request.method.toUpperCase()!=="POST")return respond({ok:false,code:"FEDERATION_METHOD_NOT_ALLOWED"},405);
+  try{
+   const body=await request.text();
+   if(typeof body!=="string"||Buffer.byteLength(body,"utf8")>this.maxPayloadBytes)return respond({ok:false,code:"FEDERATION_PAYLOAD_TOO_LARGE"},413);
+   let message;try{message=JSON.parse(body);}catch{return respond({ok:false,code:"FEDERATION_JSON_INVALID"},400);}
+   const header=name=>request.headers?.get?.(name)||request.headers?.[name.toLowerCase()]||null;
+   const result=this.accept({
+    peerId:header("x-openmind-peer"),timestamp:header("x-openmind-timestamp"),
+    nonce:header("x-openmind-nonce"),signature:header("x-openmind-signature"),message
+   });
+   return respond(result,result.ok?202:401);
+  }catch(error){
+   return respond({ok:false,code:"FEDERATION_REQUEST_FAILED",error:error instanceof Error?error.message:String(error)},400);
+  }
  }
  listPeers(){return [...this.peers.values()].map(({id,url,participantIds})=>({id,url,participantIds:participantIds?[...participantIds]:null}));}
  close(){if(this.closed)return false;this.closed=true;this.connections.clear();this.remoteRoutes.clear();this.seenNonces.clear();return true;}
