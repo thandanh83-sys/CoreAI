@@ -78,6 +78,21 @@ export class ComponentRegistry {
       throw new TypeError("identityRegistry must implement get()");
     }
     this.identityRegistry = identityRegistry;
+    for (const [id, component] of this.components) {
+      const fileIdentity = component.entrypointPath && identityRegistry
+        ? identityRegistry.get(component.entrypointPath)
+        : null;
+      this.components.set(id,Object.freeze({
+        ...component,
+        fileIdentity:fileIdentity ? Object.freeze({
+          fileId:fileIdentity.file_id||fileIdentity.fileId||null,
+          stableId:fileIdentity.stable_id||fileIdentity.stableId||null,
+          path:fileIdentity.path||null,
+          entityClass:fileIdentity.entity_class||fileIdentity.entityClass||null,
+          domain:fileIdentity.domain||null
+        }) : null
+      }));
+    }
     return this;
   }
 
