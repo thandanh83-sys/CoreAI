@@ -294,6 +294,42 @@ def load_model(checkpoint_path: Path, device):
     model.eval()
     return model, checkpoint
 
+def inspect_checkpoint(checkpoint_path: Path, requested_device: str = "auto") -> dict:
+    """Validate a real checkpoint and its strict model weights without generating text."""
+    path = Path(checkpoint_path).expanduser()
+    if not path.is_file():
+        return {
+            "ok": False,
+            "status": "missing",
+            "code": "OM0_CHECKPOINT_NOT_FOUND",
+            "checkpoint": str(path),
+        }
+    try:
+        device = _choose_device(requested_device)
+        _, checkpoint = load_model(path, device)
+        stat = path.stat()
+        training = checkpoint.get("training", {})
+        return {
+            "ok": True,
+            "status": "ready",
+            "model_id": checkpoint["model_id"],
+            "checkpoint": str(path.resolve()),
+            "size_bytes": stat.st_size,
+            "device": str(device),
+            "completed_steps": training.get("completed_steps") if isinstance(training, dict) else None,
+            "best_validation_loss": training.get("best_validation_loss") if isinstance(training, dict) else None,
+            "tokenizer": checkpoint["tokenizer"],
+            "schema_version": checkpoint["schema_version"],
+        }
+    except Exception as error:
+        return {
+            "ok": False,
+            "status": "invalid",
+            "code": "OM0_CHECKPOINT_INVALID",
+            "checkpoint": str(path),
+            "error_type": type(error).__name__,
+        }
+
 
 def generate(args) -> str:
     device = _choose_device(args.device)
