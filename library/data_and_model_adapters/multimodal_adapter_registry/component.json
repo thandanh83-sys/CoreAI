@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "multimodal-adapter-registry",
+  "type": "adapter",
+  "name": "Multimodal Adapter Registry",
+  "version": "0.1.0",
+  "category": "data_and_model_adapters",
+  "description": "Scoped dispatch for image, audio, video, PDF and document assets using explicit host-provided handlers.",
+  "enabled": false,
+  "entrypoint": "index.js",
+  "export": "MultimodalAdapterRegistry",
+  "capabilities": ["scoped-image-processing", "speech-recognition-adapter-dispatch", "speech-synthesis-with-scoped-asset-storage", "video-processing-adapter-dispatch", "pdf-extraction-adapter-dispatch", "document-extraction-adapter-dispatch"],
+  "tags": ["host-asset-store-required", "per-modality-authorization", "no-arbitrary-url-input", "no-implicit-model-download", "deny-when-adapter-missing"],
+  "dependencies": ["nodejs-standard-library", "host-injected-modality-adapters"],
+  "status": "IMPLEMENTED_REGISTRY_ADAPTERS_REQUIRED"
+}
