@@ -31,6 +31,9 @@ export async function createHostAdapter({env = process.env} = {}) {
       requireTenant: env.OPENMIND_REQUIRE_TENANT !== "false"
     });
   }
+  if (env.OPENMIND_REQUIRE_TENANT !== "false" && runtimeOptions.ingressSecurityProxy.requireTenant !== true) {
+    throw new Error("tenant-scoped ingress is required by deployment policy");
+  }
   const mediaRouter = executionHost.mediaRouter || runtimeOptions.mediaRouter || null;
   if (mediaRouter) runtimeOptions.mediaRouter = mediaRouter;
   if (env.OPENMIND_MEDIA_ENABLED === "true") {
