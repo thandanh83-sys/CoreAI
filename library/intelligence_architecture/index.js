@@ -30,10 +30,11 @@ export function classifyIntelligenceEntity(entity) {
 }
 
 export function createIntelligenceArchitecture(options = {}) {
+  const experts = options.expertRegistry || new ExpertRegistry();
   return Object.freeze({
     aiSystems:new NonGenerativeAIRegistry(),
-    experts:new ExpertRegistry(),
-    capabilities:createCapabilityRegistry(options),
+    experts,
+    capabilities:createCapabilityRegistry({...options, expertRegistry:experts}),
     classify:classifyIntelligenceEntity,
     entityTypes:INTELLIGENCE_ENTITY_TYPES
   });
