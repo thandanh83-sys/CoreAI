@@ -6,6 +6,7 @@ import {createOpenMindGenerativeRuntime} from "../../agent_systems/generative_ru
 
 const DEFAULT_MAX_BODY_BYTES = 1024 * 1024;
 const DEFAULT_MAX_ASSET_BYTES = 20 * 1024 * 1024;
+const DEFAULT_MAX_FEDERATION_BYTES = 256 * 1024;
 const UPLOAD_TYPES = Object.freeze({
   image: new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]),
   audio: new Set(["audio/mpeg", "audio/wav", "audio/x-wav", "audio/ogg", "audio/webm"]),
@@ -133,6 +134,53 @@ export function createGenerativeApiServer({
       }
     }
     const routeUrl = new URL(request.url || "/", "http://localhost");
+    const isFederationEndpoint = routeUrl.pathname === "/internal/federation/messages";
+    if (isFederationEndpoint) {
+      if (request.method !== "POST") {
+        response.setHeader("allow", "POST");
+        return json(response, 405, {ok: false, code: "FEDERATION_METHOD_NOT_ALLOWED"});
+      }
+      const peerId = String(request.headers["x-openmind-peer"] || "unknown");
+      const clientKey = request.socket.remoteAddress || "unknown";
+      const now = clock();
+      const bucketKey = "federation:" + clientKey + ":" + peerId;
+      const bucket = buckets.get(bucketKey);
+      if (!bucket || now - bucket.startedAt >= WINDOW_MS) {
+        buckets.set(bucketKey, {startedAt: now, count: 1});
+      } else {
+        bucket.count += 1;
+        if (bucket.count > rateLimit) return json(response, 429, {ok: false, code: "FEDERATION_RATE_LIMITED"});
+      }
+      const federationHub = runtime.core?.getService?.("federatedHttpTransportHub") ||
+        runtime.masterCouncil?.messageBus?.transportHub || null;
+      if (!federationHub || typeof federationHub.handleHttpRequest !== "function") {
+        return json(response, 503, {ok: false, code: "FEDERATION_TRANSPORT_UNAVAILABLE"});
+      }
+      const contentType = String(request.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+      if (contentType !== "application/json") {
+        return json(response, 415, {ok: false, code: "FEDERATION_JSON_CONTENT_TYPE_REQUIRED"});
+      }
+      let body;
+      try {
+        body = await readRawBody(request, DEFAULT_MAX_FEDERATION_BYTES);
+      } catch (error) {
+        return json(response, error.statusCode || 400, {
+          ok: false,
+          code: error.statusCode === 413 ? "FEDERATION_PAYLOAD_TOO_LARGE" : "FEDERATION_PAYLOAD_INVALID"
+        });
+      }
+      try {
+        const upstream = await federationHub.handleHttpRequest({
+          method: request.method,
+          headers: {get: name => request.headers[String(name).toLowerCase()] || null},
+          text: async () => body.toString("utf8")
+        });
+        const payload = await upstream.json();
+        return json(response, upstream.status, payload);
+      } catch {
+        return json(response, 400, {ok: false, code: "FEDERATION_REQUEST_REJECTED"});
+      }
+    }
     const isAssetUpload = request.method === "POST" && routeUrl.pathname === "/v1/assets";
     const isRequest = request.method === "POST" && routeUrl.pathname === "/v1/requests" && routeUrl.search === "";
     if (!isAssetUpload && !isRequest) {
