@@ -156,6 +156,15 @@ export function createOpenAICompatibleProvider({
     invoke:async ({request,model:requestedModel=null,signal=null}={}) => {
       if (requestedModel !== null && requestedModel !== modelId) throw codedError("MODEL_MISMATCH","The requested model does not match this provider.");
       const messages = buildOpenAICompatibleMessages(request);
+      if (request.max_tokens !== undefined &&
+          (!Number.isInteger(request.max_tokens) || request.max_tokens < 1 || request.max_tokens > 131072)) {
+        throw codedError("INVALID_MAX_TOKENS", "max_tokens must be an integer between 1 and 131072.");
+      }
+      if (request.temperature !== undefined &&
+          (typeof request.temperature !== "number" || !Number.isFinite(request.temperature) ||
+           request.temperature < 0 || request.temperature > 2)) {
+        throw codedError("INVALID_TEMPERATURE", "temperature must be between 0 and 2.");
+      }
       if (signal !== null && (
         typeof signal.aborted !== "boolean" ||
         typeof signal.addEventListener !== "function" ||
@@ -174,8 +183,8 @@ export function createOpenAICompatibleProvider({
         model:modelId,
         messages,
         stream:false,
-        ...(maxTokens === null ? {} : {max_tokens:maxTokens}),
-        ...(temperature === null ? {} : {temperature}),
+        ...((request.max_tokens ?? maxTokens) === null ? {} : {max_tokens:request.max_tokens ?? maxTokens}),
+        ...((request.temperature ?? temperature) === null ? {} : {temperature:request.temperature ?? temperature}),
         ...(request.outputSchema === undefined ? {} : {response_format:{type:"json_object"}})
       };
       try {
