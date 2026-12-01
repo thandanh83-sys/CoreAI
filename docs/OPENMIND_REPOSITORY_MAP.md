@@ -126,7 +126,7 @@ flowchart LR
 - **HTTP/server adapter** ở `library/adapters/generative_runtime/`; xác thực danh tính và principal binding vẫn thuộc host boundary.
 - **Unified Runtime** ở `library/agent_systems/unified_runtime/` vẫn là engine riêng. Có `index.js`, `platform-profiler.js` và tests không đồng nghĩa đã thay thế hoặc được gắn hoàn toàn vào đường request mặc định.
 - **Platform Profiler** có module và test; mức tích hợp host, tính độc lập và production operation còn cần xác minh theo HLD/acceptance gates.
-- **AgentRegistry** discovery Agent từ manifest/catalog. Agent handler là implementation; bot registry là blueprint, không phải cùng loại thực thể.
+- **AgentRegistry** discovery Agent từ manifest/catalog. Agent handler là implementation; bot registry là hồ sơ task-bot và không đồng nhất với Agent manifest.
 
 ## 5. Agent, Bot, Skill, Prompt và chuyên gia dùng chung
 
@@ -149,7 +149,7 @@ Các điểm vào:
 |---|---:|---|
 | Component manifests được discovery | 69 (68 enabled, 1 disabled) | Khai báo component, không phải số process đang chạy |
 | Registered Agent manifests | 6 | Gồm native bot-capability Agent; training áp dụng 5 Agent còn lại |
-| Bot blueprints | 9 | Composition blueprint, không phải 9 production bots |
+| Task-bot profiles | 9 | Registered task handlers; not proof of provider/tool deployment |
 | Platform reference entries | 200 | Danh mục tham khảo; không phải 200 adapter hoạt động |
 | Proxy reference entries | 200 | Cần adapter, policy và host config trước khi tích hợp |
 | Future Agent role catalog | 200 | Role metadata; không tự được đăng ký |
@@ -182,7 +182,7 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 
 | Metric | Giá trị |
 |---|---:|
-| Parent-repository file blobs | 1,020 |
+| Parent-repository file blobs | 1,030 |
 | Submodule gitlinks | 64 |
 | Tracked files + submodule gitlinks | 1,084 |
 | Recursive tree entries | 1,451 |
@@ -200,7 +200,7 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 ## 10. Resource organization
 
 - `agents/` giữ discovery pointers và Bot registry; các implementation Agent hiện vẫn ở `library/agent_systems/` vì component manifests/imports đang tham chiếu các đường dẫn này.
-- `skills/agent-competencies/` giữ Skill theo Agent; `skills/bot-competencies/` giữ 9 Bot Skills riêng biệt. Không gộp các Skill vào registry JSON.
+- `skills/agent-competencies/` giữ Skill theo Agent; `skills/task-bots/` giữ 9 Bot Skills in skills/task-bots/<bot-id>/. Không gộp các Skill vào registry JSON.
 - `prompts/agent-competencies/` giữ từng Prompt độc lập, liên kết một-một với Skill qua competency registry.
 - `experts/` là discovery surface cho domain experts dùng chung. ExpertRegistry và handler vẫn ở `library/expert_systems/`; shared capabilities vẫn ở `library/capabilities/`.
 - `ai/registry.json` chỉ nối các registry gốc. Không dùng nó làm nơi chứa tất cả prompt, skill hoặc code.

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_from": "Complete recursive Git tree at a00d732fbcf0dd5c3124269dde52cf2503602238; refreshed documentation and repository AI resource map references.",
+  "generated_from": "GitHub recursive tree API; generated from main at 71b437e2c01ff690eeb8392bae6dcdbb9570799a.",
   "branch": "main",
-  "snapshot_commit": "311166ee570e996f0e9a0aff9123ae551aab6049",
+  "snapshot_commit": "71b437e2c01ff690eeb8392bae6dcdbb9570799a",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
@@ -346,7 +346,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 192409,
+      "size": 192427,
       "mode": "100644"
     },
     {
@@ -406,7 +406,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-012.json",
-      "size": 18666,
+      "size": 30093,
       "mode": "100644"
     },
     {
@@ -466,7 +466,7 @@
     },
     {
       "path": "CATALOG/repository-file-inventory.json",
-      "size": 143122,
+      "size": 144762,
       "mode": "100644"
     },
     {
@@ -841,12 +841,12 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 4086,
+      "size": 4113,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
-      "size": 3492,
+      "size": 3523,
       "mode": "100644"
     },
     {
@@ -886,7 +886,7 @@
     },
     {
       "path": "docs/OPENMIND_REPOSITORY_MAP.md",
-      "size": 15660,
+      "size": 15731,
       "mode": "100644"
     },
     {
@@ -5505,6 +5505,6 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
-  "verification_note": "Inventory and map verified against parent tree a00d732fbcf0dd5c3124269dde52cf2503602238; 1,020 tracked blobs and 64 submodule gitlinks.",
+  "verification_note": "Inventory generated from complete, non-truncated parent tree 71b437e2c01ff690eeb8392bae6dcdbb9570799a; 1030 tracked blobs and 64 submodule gitlinks.",
   "count": 1030
 }

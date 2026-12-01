@@ -57,7 +57,7 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | Proxy references | 200 | Reference taxonomy, not 200 live gateways |
 | Submodule pointers | 64 | Pinned repositories; inner trees are outside the parent inventory |
 
-**Review state:** 225 file records are flagged for content review. New entries in part-012 include the Bot Skill and benchmark paths as path-only evidence; review the source content and consumers before promoting runtime/composability claims. Read source, tests and actual consumers before promoting runtime/composability claims.
+**Review state:** 234 file records are flagged for content review. Task-bot Skills and Prompts are indexed as separate files with unique IDs and one-to-one links. They remain review-required and do not auto-activate in runtime. Read source, tests and actual consumers before promoting runtime/composability claims.
 
 ## Per-file contract
 
