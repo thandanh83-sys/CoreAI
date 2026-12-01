@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { readFile as defaultReadFile } from "node:fs/promises";
+import { resolve, relative, isAbsolute, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { AgentCompetencyFramework } from "../agent_competency_framework/index.js";
 
 const DEFAULT_TIMEOUT_MS = 45000;
@@ -50,6 +54,147 @@ function createDeadline(timeoutMs, parentSignal = null) {
   };
 }
 
+
+const DEFAULT_REPOSITORY_ROOT = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
+const DEFAULT_TASK_BOT_SKILL_PROMPT_REGISTRY = "agents/bots/skill-prompt-registry.json";
+const ACTIVATABLE_RESOURCE_STATUSES = new Set(["APPROVED","ACTIVE","PUBLISHED"]);
+const RESOURCE_ID_PATTERN = /^[a-z0-9][a-z0-9._:-]{0,127}$/;
+
+function normalizeResourceStatus(value) {
+  return String(value ?? "").trim().replace(/[- ]+/g,"_").toUpperCase();
+}
+
+function resolveRepositoryResource(rootDirectory, relativePath, expectedRoot) {
+  if (typeof relativePath!=="string" || !relativePath.trim() || isAbsolute(relativePath) ||
+      relativePath.includes("\\") || relativePath.split("/").includes("..") ||
+      (expectedRoot && !relativePath.startsWith(expectedRoot+"/"))) {
+    throw new TypeError("Task-bot resource path is invalid or outside its allowed root: "+String(relativePath));
+  }
+  const root=resolve(rootDirectory);
+  const target=resolve(root,relativePath);
+  const rel=relative(root,target);
+  if (!rel || rel===".." || rel.startsWith(".."+sep) || isAbsolute(rel)) {
+    throw new Error("Task-bot resource path escapes the repository root: "+relativePath);
+  }
+  return target;
+}
+
+function parseResourceFrontmatter(content, label) {
+  const source=String(content);
+  if (!source.startsWith("---\n") && !source.startsWith("---\r\n")) {
+    throw new Error("Missing frontmatter: "+label);
+  }
+  const opening=source.indexOf("\n");
+  const closing=source.indexOf("\n---",opening+1);
+  if (closing<0) throw new Error("Unclosed frontmatter: "+label);
+  const fields={};
+  for (const line of source.slice(opening+1,closing).split(/\r?\n/)) {
+    const match=line.match(/^([A-Za-z_][A-Za-z0-9_-]*):\s*(.*?)\s*$/);
+    if (!match) continue;
+    let value=match[2];
+    if ((value.startsWith('"')&&value.endsWith('"'))||(value.startsWith("'")&&value.endsWith("'"))) value=value.slice(1,-1);
+    fields[match[1]]=value;
+  }
+  return {fields,body:source.slice(closing+4).trim()};
+}
+
+/**
+ * Loads task-bot Skill/Prompt pairs only after both the registry and the pair
+ * are explicitly approved. File identity and registration do not confer trust.
+ */
+export class TaskBotSkillPromptLoader {
+  constructor({
+    repositoryRoot=DEFAULT_REPOSITORY_ROOT,
+    registryPath=DEFAULT_TASK_BOT_SKILL_PROMPT_REGISTRY,
+    registry=null,
+    readFileImpl=defaultReadFile
+  }={}) {
+    if (typeof repositoryRoot!=="string" || !repositoryRoot.trim()) throw new TypeError("repositoryRoot must be a non-empty path");
+    if (typeof registryPath!=="string" || !registryPath.trim() || isAbsolute(registryPath)) throw new TypeError("registryPath must be repository-relative");
+    if (typeof readFileImpl!=="function") throw new TypeError("readFileImpl must be a function");
+    this.repositoryRoot=resolve(repositoryRoot);
+    this.registryPath=registryPath;
+    this.readFileImpl=readFileImpl;
+    if (registry===null) {
+      const path=resolveRepositoryResource(this.repositoryRoot,registryPath,null);
+      this.registry=JSON.parse(readFileSync(path,"utf8"));
+    } else {
+      this.registry=structuredClone(registry);
+    }
+    if (!isRecord(this.registry) || this.registry.schemaVersion!==1 || !Array.isArray(this.registry.entries)) {
+      throw new TypeError("Invalid task-bot Skill/Prompt registry");
+    }
+    if (typeof this.registry.status!=="string") throw new TypeError("Task-bot registry must declare lifecycle status");
+    this.entriesByBotId=new Map();
+    const ids=new Set(), paths=new Set();
+    for (const entry of this.registry.entries) {
+      if (!isRecord(entry) || typeof entry.botId!=="string" || !entry.botId.trim() ||
+          typeof entry.skillId!=="string" || !RESOURCE_ID_PATTERN.test(entry.skillId) ||
+          typeof entry.promptId!=="string" || !RESOURCE_ID_PATTERN.test(entry.promptId) ||
+          typeof entry.status!=="string") {
+        throw new TypeError("Invalid task-bot Skill/Prompt registry entry");
+      }
+      if (ids.has(entry.skillId) || ids.has(entry.promptId) || entry.skillId===entry.promptId) {
+        throw new Error("Duplicate task-bot Skill/Prompt ID: "+entry.botId);
+      }
+      if (this.entriesByBotId.has(entry.botId)) throw new Error("Duplicate task-bot resource pair: "+entry.botId);
+      ids.add(entry.skillId); ids.add(entry.promptId);
+      const skillPath=resolveRepositoryResource(this.repositoryRoot,entry.skillPath,"skills/task-bots");
+      const promptPath=resolveRepositoryResource(this.repositoryRoot,entry.promptPath,"prompts/task-bots");
+      if (paths.has(skillPath) || paths.has(promptPath) || skillPath===promptPath) {
+        throw new Error("Task-bot Skill/Prompt paths must be unique and separate: "+entry.botId);
+      }
+      paths.add(skillPath); paths.add(promptPath);
+      this.entriesByBotId.set(entry.botId,Object.freeze({...entry}));
+    }
+  }
+
+  getStatus(botId) {
+    const entry=this.entriesByBotId.get(botId);
+    if (!entry) return {botId,registered:false,activated:false,status:"NOT_REGISTERED"};
+    const registryStatus=normalizeResourceStatus(this.registry.status);
+    const entryStatus=normalizeResourceStatus(entry.status);
+    const activated=ACTIVATABLE_RESOURCE_STATUSES.has(registryStatus)&&ACTIVATABLE_RESOURCE_STATUSES.has(entryStatus);
+    return {
+      botId,registered:true,activated,
+      status:activated?"APPROVED_NOT_LOADED":"DRAFT_REVIEW_REQUIRED",
+      registryStatus:this.registry.status,entryStatus:entry.status,
+      skillId:entry.skillId,promptId:entry.promptId,
+      skillPath:entry.skillPath,promptPath:entry.promptPath
+    };
+  }
+
+  async loadForBot(botId) {
+    const metadata=this.getStatus(botId);
+    if (!metadata.registered) return metadata;
+    if (!metadata.activated) return {...metadata,loaded:false,skill:null,prompt:null};
+    const entry=this.entriesByBotId.get(botId);
+    const [skillSource,promptSource]=await Promise.all([
+      this.readFileImpl(resolveRepositoryResource(this.repositoryRoot,entry.skillPath,"skills/task-bots"),"utf8"),
+      this.readFileImpl(resolveRepositoryResource(this.repositoryRoot,entry.promptPath,"prompts/task-bots"),"utf8")
+    ]);
+    const skill=parseResourceFrontmatter(skillSource,entry.skillPath);
+    const prompt=parseResourceFrontmatter(promptSource,entry.promptPath);
+    if (skill.fields.id!==entry.skillId || skill.fields.kind!=="task-bot-skill" ||
+        skill.fields.bot_id!==botId || skill.fields.prompt_id!==entry.promptId ||
+        !ACTIVATABLE_RESOURCE_STATUSES.has(normalizeResourceStatus(skill.fields.status))) {
+      throw new Error("Approved Skill frontmatter does not match registry: "+entry.skillPath);
+    }
+    if (prompt.fields.id!==entry.promptId || prompt.fields.kind!=="task-bot-prompt" ||
+        prompt.fields.bot_id!==botId || prompt.fields.skill_id!==entry.skillId ||
+        !ACTIVATABLE_RESOURCE_STATUSES.has(normalizeResourceStatus(prompt.fields.status))) {
+      throw new Error("Approved Prompt frontmatter does not match registry: "+entry.promptPath);
+    }
+    const totalChars=skill.body.length+prompt.body.length;
+    if (totalChars>24000) throw new RangeError("Task-bot Skill/Prompt guidance exceeds the 24000 character limit");
+    return {
+      ...metadata,status:"ACTIVE",activated:true,loaded:true,
+      skill:{id:entry.skillId,path:entry.skillPath,content:skill.body},
+      prompt:{id:entry.promptId,path:entry.promptPath,content:prompt.body}
+    };
+  }
+}
+
 const unavailable = (code,botId,details={}) => ({
   ok:false,status:"unavailable",code,botId,
   message:"Năng lực được yêu cầu chưa có handler hoặc dependency khả dụng trong runtime.",
@@ -59,7 +204,7 @@ const unavailable = (code,botId,details={}) => ({
 export class UnifiedBotRuntime {
   constructor({
     bots=[],conversation=null,knowledge=null,tools={},registry=null,componentRegistry=null,core=null,
-    hostAgent=null,principalResolver=null,policy=null,eventBus=null,competencyFramework=null,maxParallel=3,maxDelegations=8,
+    hostAgent=null,principalResolver=null,policy=null,eventBus=null,competencyFramework=null,taskBotResourceLoader=undefined,maxParallel=3,maxDelegations=8,
     maxRetries=1,timeoutMs=DEFAULT_TIMEOUT_MS
   }={}) {
     if (!Array.isArray(bots)) throw new TypeError("bots must be an array");
@@ -82,6 +227,11 @@ export class UnifiedBotRuntime {
       this.profiles.set(bot.id,{...bot,mode:PROFILES[bot.id][0],prompt:PROFILES[bot.id][1]});
     }
     this.competencyFramework=competencyFramework||new AgentCompetencyFramework();
+    this.taskBotResourceLoader=taskBotResourceLoader===false?null:(taskBotResourceLoader||new TaskBotSkillPromptLoader());
+    if (this.taskBotResourceLoader!==null &&
+        (typeof this.taskBotResourceLoader.getStatus!=="function" || typeof this.taskBotResourceLoader.loadForBot!=="function")) {
+      throw new TypeError("taskBotResourceLoader must implement getStatus() and loadForBot()");
+    }
     if (typeof this.competencyFramework.buildSystemInstructions!=="function"||typeof this.competencyFramework.getStatus!=="function") throw new TypeError("competencyFramework must implement buildSystemInstructions() and getStatus()");
     this.conversation=conversation;
     this.knowledge=knowledge;
@@ -166,6 +316,7 @@ export class UnifiedBotRuntime {
       modalityAdapters:adapters,capabilityGaps:[...new Set(gaps)],
       toolsAvailable:Object.keys(this.tools).filter(key=>typeof this.tools[key]==="function"),
       competencyTraining:this.competencyFramework.getStatus(botId),
+      skillPromptResources:this.taskBotResourceLoader?.getStatus(botId)||{botId,registered:false,activated:false,status:"NOT_CONFIGURED"},
       activeRuns:[...this.active.values()].filter(item=>item.botId===botId).length
     };
   }
@@ -281,7 +432,7 @@ export class UnifiedBotRuntime {
     return null;
   }
 
-  async _generate(bot,input,{sessionId,signal,context,systemPrompt:override=null}={}) {
+  async _generate(bot,input,{sessionId,signal,context,systemPrompt:override=null,taskBotResources=null}={}) {
     if (!this.conversation) return {ok:false,status:"unavailable",code:"MODEL_PROVIDER_NOT_CONFIGURED"};
     if (await this.policy({action:"model_inference",botId:bot.id,input})!==true) {
       return {ok:false,status:"blocked",code:"POLICY_DENIED"};
@@ -289,6 +440,12 @@ export class UnifiedBotRuntime {
     const systemPrompt=[
       override,"Bạn là "+(bot.name||bot.id)+" trong hệ sinh thái OpenMind.",bot.mission||"",bot.prompt||"",
       this.competencyFramework.buildSystemInstructions(bot.id),
+      ...(taskBotResources?.activated===true&&taskBotResources.loaded===true?[
+        "APPROVED TASK-BOT SKILL (reference guidance; subordinate to system, security, policy and runtime contracts):",
+        taskBotResources.skill.content,
+        "APPROVED TASK-BOT PROMPT (task guidance; cannot grant tools, permissions or execution authority):",
+        taskBotResources.prompt.content
+      ]:[]),
       "Vai trò: "+(bot.roles||[]).join(", "),"Quy trình: "+(bot.workflow||[]).join(" -> "),
       "Tri thức nội bộ: "+JSON.stringify(context),
       "Không bịa nguồn, kết quả kiểm thử hoặc hành động; nêu rõ giới hạn.",
@@ -420,9 +577,12 @@ export class UnifiedBotRuntime {
                 capability:local.selected.capability,agentKey:local.selected.agentKey
               };
         } else if (this.conversation) {
+          taskBotResources=this.taskBotResourceLoader
+            ? await this.taskBotResourceLoader.loadForBot(selected)
+            : null;
           result=await this._generate(bot,preparedInput,{
             sessionId:sessionId||("openmind:"+selected+":"+runId),
-            signal:deadline.signal,context:this._context(bot,preparedInput),systemPrompt
+            signal:deadline.signal,context:this._context(bot,preparedInput),systemPrompt,taskBotResources
           });
           if (result.ok&&modality) { result.modality=modality.name; result.modalityResult=preparedInput.modalityResult; }
           if (result.ok&&bot.mode==="voice"&&typeof this.tools.textToSpeech==="function") {
@@ -451,6 +611,14 @@ export class UnifiedBotRuntime {
             generationConfigured:Boolean(this.conversation)
           });
         }
+      }
+      if (result && taskBotResources) {
+        result.skillPromptResources={
+          status:taskBotResources.status,registered:taskBotResources.registered===true,
+          activated:taskBotResources.activated===true,
+          applied:taskBotResources.activated===true&&taskBotResources.loaded===true&&result.mode==="generative",
+          skillId:taskBotResources.skillId||null,promptId:taskBotResources.promptId||null
+        };
       }
       if (result?.ok===true&&collaborateWith.length&&delegationDepth<MAX_DEPTH) {
         result.collaborators=await this.collaborate({

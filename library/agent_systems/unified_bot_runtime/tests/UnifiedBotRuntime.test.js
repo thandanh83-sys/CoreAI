@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { UnifiedBotRuntime } from "../index.js";
+import { UnifiedBotRuntime, TaskBotSkillPromptLoader } from "../index.js";
 import { NativeBotCapabilityAgent } from "../../native_bot_capability_agent/index.js";
 import { AgentRegistry, ComponentRegistry, componentLoadReport } from "../../registry.js";
 
@@ -290,3 +290,87 @@ test("project coordinator rejects cycles, missing bot assignments and unapproved
   });
   assert.equal(denied.code,"PROJECT_TASK_BOT_NOT_ALLOWED");
 });
+
+test("task-bot Skill/Prompt registry is visible but draft guidance is not activated",async()=>{
+  const runtime=new UnifiedBotRuntime({
+    bots,
+    conversation:{async reply(){return{ok:true,message:"Draft-safe answer"};}}
+  });
+  const status=runtime.getBotStatus("study-tutor").skillPromptResources;
+  assert.equal(status.registered,true);
+  assert.equal(status.activated,false);
+  assert.equal(status.status,"DRAFT_REVIEW_REQUIRED");
+  const result=await runtime.run({botId:"study-tutor",input:{question:"Explain a concept"}});
+  assert.equal(result.ok,true);
+  assert.equal(result.skillPromptResources.status,"DRAFT_REVIEW_REQUIRED");
+  assert.equal(result.skillPromptResources.applied,false);
+});
+
+test("approved task-bot Skill and Prompt are cross-checked and injected into generation",async()=>{
+  const botId="study-tutor";
+  const registry={
+    schemaVersion:1,status:"APPROVED",
+    entries:[{
+      botId,skillId:"study-tutor-skill",promptId:"study-tutor-prompt",
+      skillPath:"skills/task-bots/study-tutor/study-tutor-skill.md",
+      promptPath:"prompts/task-bots/study-tutor/study-tutor-prompt.md",status:"approved"
+    }]
+  };
+  const skill=[
+    "---","id: study-tutor-skill","kind: task-bot-skill","bot_id: study-tutor",
+    "prompt_id: study-tutor-prompt","status: approved","---","Approved skill instruction."
+  ].join("\n");
+  const prompt=[
+    "---","id: study-tutor-prompt","kind: task-bot-prompt","bot_id: study-tutor",
+    "skill_id: study-tutor-skill","status: approved","---","Approved prompt instruction."
+  ].join("\n");
+  const loader=new TaskBotSkillPromptLoader({
+    repositoryRoot:"/virtual/repository",registry,
+    readFileImpl:async path=>{
+      const value=String(path).replace(/\\/g,"/");
+      if(value.endsWith("/skills/task-bots/study-tutor/study-tutor-skill.md"))return skill;
+      if(value.endsWith("/prompts/task-bots/study-tutor/study-tutor-prompt.md"))return prompt;
+      throw new Error("Unexpected resource path: "+value);
+    }
+  });
+  let request=null;
+  const runtime=new UnifiedBotRuntime({
+    bots,taskBotResourceLoader:loader,
+    conversation:{async reply(value){request=value;return{ok:true,message:"Approved guidance used"};}}
+  });
+  const result=await runtime.run({botId,input:{question:"Explain a topic"}});
+  assert.equal(result.ok,true);
+  assert.equal(result.skillPromptResources.activated,true);
+  assert.equal(result.skillPromptResources.applied,true);
+  assert.match(request.systemPrompt,/Approved skill instruction/);
+  assert.match(request.systemPrompt,/Approved prompt instruction/);
+  assert.match(request.systemPrompt,/cannot grant tools, permissions or execution authority/);
+});
+
+test("task-bot Skill/Prompt loader rejects traversal and mismatched frontmatter",async()=>{
+  const invalidRegistry={
+    schemaVersion:1,status:"APPROVED",
+    entries:[{
+      botId:"study-tutor",skillId:"study-tutor-skill",promptId:"study-tutor-prompt",
+      skillPath:"skills/task-bots/../secret.md",
+      promptPath:"prompts/task-bots/study-tutor/prompt.md",status:"approved"
+    }]
+  };
+  assert.throws(()=>new TaskBotSkillPromptLoader({registry:invalidRegistry,repositoryRoot:"/virtual/repository"}),/invalid|outside|escapes/i);
+  const registry={
+    schemaVersion:1,status:"APPROVED",
+    entries:[{
+      botId:"study-tutor",skillId:"study-tutor-skill",promptId:"study-tutor-prompt",
+      skillPath:"skills/task-bots/study-tutor/skill.md",
+      promptPath:"prompts/task-bots/study-tutor/prompt.md",status:"approved"
+    }]
+  };
+  const loader=new TaskBotSkillPromptLoader({
+    repositoryRoot:"/virtual/repository",registry,
+    readFileImpl:async path=>String(path).includes("/skills/")
+      ?"---\nid: wrong-id\nkind: task-bot-skill\nbot_id: study-tutor\nprompt_id: study-tutor-prompt\nstatus: approved\n---\nBody"
+      :"---\nid: study-tutor-prompt\nkind: task-bot-prompt\nbot_id: study-tutor\nskill_id: study-tutor-skill\nstatus: approved\n---\nBody"
+  });
+  await assert.rejects(()=>loader.loadForBot("study-tutor"),/frontmatter does not match registry/);
+});
+
