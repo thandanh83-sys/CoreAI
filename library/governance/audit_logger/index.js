@@ -7,7 +7,7 @@ const validId=value=>typeof value==="string"&&ID.test(value);
 function hashEntry(event){
  return createHash("sha256").update(JSON.stringify([
   event.eventId,event.scopeId,event.actorId,event.eventType,event.actionId,
-  event.capability,event.decision,event.reasonCode,event.recordedAt,event.previousHash,
+  ...(event.requestId ? [event.requestId] : []),event.capability,event.decision,event.reasonCode,event.recordedAt,event.previousHash,
   ...(event.planDigest || event.approvalId ? [event.planDigest ?? null,event.approvalId ?? null] : [])
  ])).digest("hex");
 }
@@ -90,6 +90,12 @@ export class AuditLogger{
  async verify(){
   await this.queue;const loaded=await this._load();const events=loaded.data.events;
   return {valid:true,count:events.length,headHash:events.at(-1)?.hash??GENESIS,source:loaded.source,recovered:loaded.recovered};
+ }
+ async healthCheck(){
+  try{
+   const result=await this.verify();
+   return {ok:result.valid===true,status:result.valid?"ready":"integrity_failed",code:result.valid?null:"AUDIT_LOG_INTEGRITY_FAILED",count:result.count};
+  }catch{return {ok:false,status:"unavailable",code:"AUDIT_LOG_UNAVAILABLE"};}
  }
 }
 export {PostgresAuditLedger} from "./postgres-ledger.js";
