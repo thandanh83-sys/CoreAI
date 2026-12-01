@@ -42,8 +42,8 @@
       "Playbook": 1,
       "KnowledgeData": 19
     },
-    "components": 67,
-    "enabled_components": 66,
+    "components": 69,
+    "enabled_components": 68,
     "disabled_components": 1,
     "registered_agents": 6,
     "bots": 9,
@@ -2386,7 +2386,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:agent-contract-builder",
+        "entity_type": "component"
       },
       {
         "id": "agent-pipeline-orchestrator",
@@ -2409,7 +2411,9 @@
           "text-preprocessor",
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:agent-pipeline-orchestrator",
+        "entity_type": "component"
       },
       {
         "id": "audit-logger",
@@ -2431,7 +2435,9 @@
           "versioned-state-store",
           "nodejs-standard-library"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:audit-logger",
+        "entity_type": "component"
       },
       {
         "id": "bounded-task-memory",
@@ -2453,7 +2459,9 @@
           "versioned-state-store",
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:bounded-task-memory",
+        "entity_type": "component"
       },
       {
         "id": "cached-json-data-hub",
@@ -2474,7 +2482,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:cached-json-data-hub",
+        "entity_type": "component"
       },
       {
         "id": "collaborative-filtering-recommender",
@@ -2495,7 +2505,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "ORIGINAL_PROVIDER_INDEPENDENT_IMPLEMENTATION"
+        "status": "ORIGINAL_PROVIDER_INDEPENDENT_IMPLEMENTATION",
+        "entity_id": "component:collaborative-filtering-recommender",
+        "entity_type": "component"
       },
       {
         "id": "condition-engine",
@@ -2517,7 +2529,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:condition-engine",
+        "entity_type": "component"
       },
       {
         "id": "contemplative-question-engine",
@@ -2537,7 +2551,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:contemplative-question-engine",
+        "entity_type": "component"
       },
       {
         "id": "conversation-context-memory",
@@ -2557,7 +2573,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:conversation-context-memory",
+        "entity_type": "component"
       },
       {
         "id": "dataset-integrity-validator",
@@ -2578,7 +2596,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:dataset-integrity-validator",
+        "entity_type": "component"
       },
       {
         "id": "decision-tree-classifier",
@@ -2600,7 +2620,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:decision-tree-classifier",
+        "entity_type": "component"
       },
       {
         "id": "diagnostic-runner",
@@ -2621,7 +2643,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:diagnostic-runner",
+        "entity_type": "component"
       },
       {
         "id": "dialogue-rule-engine",
@@ -2642,7 +2666,9 @@
           "condition-engine",
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:dialogue-rule-engine",
+        "entity_type": "component"
       },
       {
         "id": "document-chunker",
@@ -2663,7 +2689,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:document-chunker",
+        "entity_type": "component"
       },
       {
         "id": "entity-extractor",
@@ -2684,7 +2712,9 @@
           "local-text-search",
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:entity-extractor",
+        "entity_type": "component"
       },
       {
         "id": "event-bus",
@@ -2705,7 +2735,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:event-bus",
+        "entity_type": "component"
       },
       {
         "id": "evidence-tone-validator",
@@ -2726,7 +2758,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:evidence-tone-validator",
+        "entity_type": "component"
       },
       {
         "id": "evolution-engine",
@@ -2747,7 +2781,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:evolution-engine",
+        "entity_type": "component"
       },
       {
         "id": "experience-archive",
@@ -2771,7 +2807,9 @@
           "versioned-state-store",
           "nodejs-standard-library"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:experience-archive",
+        "entity_type": "component"
       },
       {
         "id": "external-agent-adapter",
@@ -2793,7 +2831,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:external-agent-adapter",
+        "entity_type": "component"
       },
       {
         "id": "extraction-pass-merger",
@@ -2814,7 +2854,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:extraction-pass-merger",
+        "entity_type": "component"
       },
       {
         "id": "few-shot-alignment-validator",
@@ -2835,7 +2877,9 @@
         "dependencies": [
           "source-span-aligner"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:few-shot-alignment-validator",
+        "entity_type": "component"
       },
       {
         "id": "game-content-qa-agent",
@@ -2857,7 +2901,9 @@
         "dependencies": [
           "game-content-validator"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:game-content-qa-agent",
+        "entity_type": "component"
       },
       {
         "id": "game-content-role-catalog",
@@ -2876,7 +2922,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:game-content-role-catalog",
+        "entity_type": "component"
       },
       {
         "id": "game-content-validator",
@@ -2897,7 +2945,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:game-content-validator",
+        "entity_type": "component"
       },
       {
         "id": "generative-runtime",
@@ -2926,7 +2976,9 @@
           "scope-router",
           "safety-invariant-checker"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:generative-runtime",
+        "entity_type": "component"
       },
       {
         "id": "grid-memory",
@@ -2948,7 +3000,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:grid-memory",
+        "entity_type": "component"
       },
       {
         "id": "host-agent",
@@ -2978,7 +3032,9 @@
           "workflow-graph-engine",
           "nodejs-standard-library"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:host-agent",
+        "entity_type": "component"
       },
       {
         "id": "intent-classifier",
@@ -2998,7 +3054,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:intent-classifier",
+        "entity_type": "component"
       },
       {
         "id": "json-content-registry",
@@ -3020,7 +3078,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:json-content-registry",
+        "entity_type": "component"
       },
       {
         "id": "kmeans-clustering",
@@ -3041,7 +3101,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:kmeans-clustering",
+        "entity_type": "component"
       },
       {
         "id": "knn-classifier",
@@ -3062,7 +3124,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:knn-classifier",
+        "entity_type": "component"
       },
       {
         "id": "knowledge-graph",
@@ -3083,7 +3147,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:knowledge-graph",
+        "entity_type": "component"
       },
       {
         "id": "lifecycle-state-machine",
@@ -3103,7 +3169,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:lifecycle-state-machine",
+        "entity_type": "component"
       },
       {
         "id": "local-agent-runtime",
@@ -3126,7 +3194,9 @@
           "versioned-state-store",
           "lifecycle-state-machine"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:local-agent-runtime",
+        "entity_type": "component"
       },
       {
         "id": "local-knowledge-agent",
@@ -3147,7 +3217,9 @@
           "local-text-search",
           "knowledge-graph"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:local-knowledge-agent",
+        "entity_type": "component"
       },
       {
         "id": "local-text-search",
@@ -3168,7 +3240,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:local-text-search",
+        "entity_type": "component"
       },
       {
         "id": "model-provider-router",
@@ -3189,7 +3263,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:model-provider-router",
+        "entity_type": "component"
       },
       {
         "id": "naive-bayes-text-classifier",
@@ -3210,7 +3286,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:naive-bayes-text-classifier",
+        "entity_type": "component"
       },
       {
         "id": "native-bot-capability-agent",
@@ -3236,7 +3314,9 @@
           "simulate-constant-acceleration"
         ],
         "dependencies": [],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:native-bot-capability-agent",
+        "entity_type": "component"
       },
       {
         "id": "needs-driven-utility-agent",
@@ -3260,7 +3340,9 @@
           "utility-engine",
           "state-assessment-engine"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:needs-driven-utility-agent",
+        "entity_type": "component"
       },
       {
         "id": "network-policy-agent",
@@ -3277,7 +3359,9 @@
           "explain-network-rule"
         ],
         "dependencies": [],
-        "status": "NEEDS_ADAPTATION"
+        "status": "NEEDS_ADAPTATION",
+        "entity_id": "component:network-policy-agent",
+        "entity_type": "component"
       },
       {
         "id": "objective-evaluator",
@@ -3300,7 +3384,9 @@
           "condition-engine",
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:objective-evaluator",
+        "entity_type": "component"
       },
       {
         "id": "platform-request-validator",
@@ -3320,7 +3406,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:platform-request-validator",
+        "entity_type": "component"
       },
       {
         "id": "probability-averaging-ensemble",
@@ -3343,7 +3431,9 @@
           "decision-tree-classifier",
           "nodejs-standard-library"
         ],
-        "status": "PROMOTED_TO_NATIVE_LIBRARY"
+        "status": "PROMOTED_TO_NATIVE_LIBRARY",
+        "entity_id": "component:probability-averaging-ensemble",
+        "entity_type": "component"
       },
       {
         "id": "prompt-linter-agent",
@@ -3365,7 +3455,9 @@
           "python-runtime-adapter",
           "python-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:prompt-linter-agent",
+        "entity_type": "component"
       },
       {
         "id": "prompt-linter-core",
@@ -3388,7 +3480,9 @@
           "Python standard library",
           "CoreAI Local Python Runtime Adapter"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:prompt-linter-core",
+        "entity_type": "component"
       },
       {
         "id": "python-runtime-adapter",
@@ -3410,7 +3504,9 @@
           "Node.js standard library",
           "Python 3.10+"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:python-runtime-adapter",
+        "entity_type": "component"
       },
       {
         "id": "q-learning-agent",
@@ -3431,7 +3527,32 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "REVIEWED_TABULAR_RL_PRIMITIVE"
+        "status": "REVIEWED_TABULAR_RL_PRIMITIVE",
+        "entity_id": "component:q-learning-agent",
+        "entity_type": "component"
+      },
+      {
+        "id": "registered-agent-competency-training",
+        "name": "Registered Agent Competency Training System",
+        "entity_class": "Module",
+        "type": "system",
+        "category": "agent_systems",
+        "enabled": true,
+        "manifest": "library/agent_systems/registered_agent_competency_training/component.json",
+        "entrypoint": "library/agent_systems/registered_agent_competency_training/index.js",
+        "export": "AgentCompetencyTrainingSystem",
+        "capabilities": [
+          "list-registered-agent-training-profiles",
+          "build-agent-competency-instructions",
+          "create-agent-training-plans",
+          "evaluate-agent-competency-checkpoints"
+        ],
+        "dependencies": [
+          "nodejs-standard-library"
+        ],
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:registered-agent-competency-training",
+        "entity_type": "component"
       },
       {
         "id": "request-response-bus",
@@ -3452,7 +3573,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:request-response-bus",
+        "entity_type": "component"
       },
       {
         "id": "response-normalizer",
@@ -3472,7 +3595,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:response-normalizer",
+        "entity_type": "component"
       },
       {
         "id": "safety-invariant-checker",
@@ -3494,7 +3619,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:safety-invariant-checker",
+        "entity_type": "component"
       },
       {
         "id": "scope-router",
@@ -3515,7 +3642,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:scope-router",
+        "entity_type": "component"
       },
       {
         "id": "sequence-scheduler",
@@ -3536,7 +3665,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:sequence-scheduler",
+        "entity_type": "component"
       },
       {
         "id": "skill-forge",
@@ -3559,7 +3690,9 @@
           "experience-archive",
           "nodejs-standard-library"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:skill-forge",
+        "entity_type": "component"
       },
       {
         "id": "source-span-aligner",
@@ -3580,7 +3713,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:source-span-aligner",
+        "entity_type": "component"
       },
       {
         "id": "state-assessment-engine",
@@ -3600,7 +3735,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:state-assessment-engine",
+        "entity_type": "component"
       },
       {
         "id": "task-playbook-planner",
@@ -3622,7 +3759,9 @@
           "workflow-graph-engine",
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:task-playbook-planner",
+        "entity_type": "component"
       },
       {
         "id": "text-preprocessor",
@@ -3643,7 +3782,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:text-preprocessor",
+        "entity_type": "component"
       },
       {
         "id": "transformers-js-pipeline-adapter",
@@ -3664,7 +3805,9 @@
         "dependencies": [
           "@huggingface/transformers (optional; installed and configured by host)"
         ],
-        "status": "REVIEWED_OPTIONAL_RUNTIME_NOT_INSTALLED"
+        "status": "REVIEWED_OPTIONAL_RUNTIME_NOT_INSTALLED",
+        "entity_id": "component:transformers-js-pipeline-adapter",
+        "entity_type": "component"
       },
       {
         "id": "unified-bot-runtime",
@@ -3688,7 +3831,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:unified-bot-runtime",
+        "entity_type": "component"
       },
       {
         "id": "unified-memory",
@@ -3713,7 +3858,9 @@
           "knowledge-graph",
           "nodejs-standard-library"
         ],
-        "status": "EXPERIMENTAL"
+        "status": "EXPERIMENTAL",
+        "entity_id": "component:unified-memory",
+        "entity_type": "component"
       },
       {
         "id": "utility-engine",
@@ -3735,7 +3882,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:utility-engine",
+        "entity_type": "component"
       },
       {
         "id": "vector-similarity-index",
@@ -3757,7 +3906,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "VECTOR_INDEX_ONLY_NO_EMBEDDING_MODEL"
+        "status": "VECTOR_INDEX_ONLY_NO_EMBEDDING_MODEL",
+        "entity_id": "component:vector-similarity-index",
+        "entity_type": "component"
       },
       {
         "id": "versioned-state-store",
@@ -3778,7 +3929,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:versioned-state-store",
+        "entity_type": "component"
       },
       {
         "id": "vietnamese-poetry-surface-analyzer",
@@ -3799,7 +3952,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:vietnamese-poetry-surface-analyzer",
+        "entity_type": "component"
       },
       {
         "id": "work-item-dispatch-planner",
@@ -3821,7 +3976,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:work-item-dispatch-planner",
+        "entity_type": "component"
       },
       {
         "id": "workflow-graph-engine",
@@ -3845,7 +4002,9 @@
         "dependencies": [
           "nodejs-standard-library"
         ],
-        "status": "CATALOG_ENABLED"
+        "status": "CATALOG_ENABLED",
+        "entity_id": "component:workflow-graph-engine",
+        "entity_type": "component"
       }
     ],
     "agents": [
@@ -3860,7 +4019,9 @@
           "validate-zombie-content",
           "validate-level-content",
           "list-game-content-contracts"
-        ]
+        ],
+        "entity_id": "agent:game-content-qa",
+        "entity_type": "agent"
       },
       {
         "id": "local-knowledge-agent",
@@ -3871,7 +4032,9 @@
           "search-local-knowledge",
           "find-related-entities",
           "compare-record-metadata"
-        ]
+        ],
+        "entity_id": "agent:local-knowledge",
+        "entity_type": "agent"
       },
       {
         "id": "native-bot-capability-agent",
@@ -3890,7 +4053,9 @@
           "validate-modality-envelope",
           "validate-project-task-graph",
           "simulate-constant-acceleration"
-        ]
+        ],
+        "entity_id": "agent:native-bot-capabilities",
+        "entity_type": "agent"
       },
       {
         "id": "needs-driven-utility-agent",
@@ -3904,7 +4069,9 @@
           "apply-interaction",
           "cap-offline-time",
           "assess-state"
-        ]
+        ],
+        "entity_id": "agent:needs-driven-utility",
+        "entity_type": "agent"
       },
       {
         "id": "network-policy-agent",
@@ -3914,7 +4081,9 @@
         "capabilities": [
           "inspect-network-profile",
           "explain-network-rule"
-        ]
+        ],
+        "entity_id": "agent:network-policy",
+        "entity_type": "agent"
       },
       {
         "id": "prompt-linter-agent",
@@ -3926,7 +4095,9 @@
           "prepare-prompt-evaluation",
           "finalize-prompt-evaluation",
           "list-prompt-error-rules"
-        ]
+        ],
+        "entity_id": "agent:prompt-linter",
+        "entity_type": "agent"
       }
     ],
     "bots": [
@@ -3955,7 +4126,9 @@
           "No general-purpose model inference provider is guaranteed.",
           "Retrieval is limited to records supplied through approved local inputs."
         ],
-        "state": "BLUEPRINT_ONLY"
+        "state": "BLUEPRINT_ONLY",
+        "entity_id": "bot:research-analyst",
+        "entity_type": "bot"
       },
       {
         "id": "study-tutor",
@@ -3982,7 +4155,9 @@
           "The poetry analyzer is narrow and does not establish broad literature understanding.",
           "Model-based tutoring requires a separately configured provider adapter."
         ],
-        "state": "BLUEPRINT_ONLY"
+        "state": "BLUEPRINT_ONLY",
+        "entity_id": "bot:study-tutor",
+        "entity_type": "bot"
       },
       {
         "id": "software-engineer",
@@ -4008,7 +4183,9 @@
           "No AST-aware code indexer or patch generator is established.",
           "HostAgent requires trusted host-injected handlers, identity and authorization."
         ],
-        "state": "BLUEPRINT_ONLY"
+        "state": "BLUEPRINT_ONLY",
+        "entity_id": "bot:software-engineer",
+        "entity_type": "bot"
       },
       {
         "id": "document-analyst",
@@ -4032,7 +4209,9 @@
           "OCR, image-table extraction and vision inference are not established.",
           "Page-level citations require format-specific source-location adapters."
         ],
-        "state": "BLUEPRINT_ONLY"
+        "state": "BLUEPRINT_ONLY",
+        "entity_id": "bot:document-analyst",
+        "entity_type": "bot"
       },
       {
         "id": "content-studio",
@@ -4057,7 +4236,9 @@
           "No native publishing or outbound posting adapter is included.",
           "Evidence validators check declared rules and spans; they are not universal fact detectors."
         ],
-        "state": "BLUEPRINT_ONLY"
+        "state": "BLUEPRINT_ONLY",
+        "entity_id": "bot:content-studio",
+        "entity_type": "bot"
       },
       {
         "id": "voice-assistant",
@@ -4078,7 +4259,9 @@
           "Native text-to-speech inference is not configured.",
           "Audio capture, streaming and device-permission adapters are not established."
         ],
-        "state": "BLUEPRINT_ONLY"
+        "state": "BLUEPRINT_ONLY",
+        "entity_id": "bot:voice-assistant",
+        "entity_type": "bot"
       },
       {
         "id": "multimodal-observer",
@@ -4100,7 +4283,9 @@
           "Audio perception and multimodal alignment are not established.",
           "No native multimodal provider adapter or media ingestion runtime is registered."
         ],
-        "state": "BLUEPRINT_ONLY"
+        "state": "BLUEPRINT_ONLY",
+        "entity_id": "bot:multimodal-observer",
+        "entity_type": "bot"
       },
       {
         "id": "project-coordinator",
@@ -4126,7 +4311,9 @@
           "HostAgent execution requires trusted host-injected handlers and policy callbacks.",
           "Distributed queues, multi-process coordination and persistent run storage are not established."
         ],
-        "state": "BLUEPRINT_ONLY"
+        "state": "BLUEPRINT_ONLY",
+        "entity_id": "bot:project-coordinator",
+        "entity_type": "bot"
       },
       {
         "id": "robotics-researcher",
@@ -4149,7 +4336,9 @@
           "No sensor, perception or hardware-driver adapters are established.",
           "This composition is research/simulation planning only; physical device control is excluded."
         ],
-        "state": "BLUEPRINT_ONLY"
+        "state": "BLUEPRINT_ONLY",
+        "entity_id": "bot:robotics-researcher",
+        "entity_type": "bot"
       }
     ],
     "platforms": {
