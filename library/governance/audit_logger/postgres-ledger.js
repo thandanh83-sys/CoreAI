@@ -23,7 +23,8 @@ function normalizeEvent(input, clock) {
     eventId: input.eventId ?? randomUUID().toLowerCase(),
     scopeId: input.scopeId, actorId: input.actorId, eventType: input.eventType,
     actionId: input.actionId, capability: input.capability, decision: input.decision,
-    reasonCode: input.reasonCode, recordedAt: input.recordedAt ?? clock().toISOString()
+    reasonCode: input.reasonCode, recordedAt: input.recordedAt ?? clock().toISOString(),
+    planDigest: input.planDigest ?? null, approvalId: input.approvalId ?? null
   };
   for (const [key, value] of Object.entries(event)) {
     if (key === "decision") {
@@ -116,7 +117,7 @@ export class PostgresAuditLedger {
   async verify({scopeId} = {}) {
     if (!validId(scopeId)) throw new TypeError("scopeId is required");
     const result = await this.pool.query(
-      `SELECT scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash FROM ${this.eventsTable} WHERE scope_id=$1 ORDER BY sequence ASC`,
+      `SELECT scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash, plan_digest, approval_id FROM ${this.eventsTable} WHERE scope_id=$1 ORDER BY sequence ASC`,
       [scopeId]
     );
     let previous = GENESIS;
