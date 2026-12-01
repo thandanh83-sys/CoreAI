@@ -25,7 +25,7 @@ flowchart TB
     PROVIDER["ModelProviderRouter + configured provider"]
     KNOW["LocalTextSearch / KnowledgeGraph / Memory"]
     MEDIA["MediaCapabilityRouter + multimodal adapters"]
-    SKILLS["29 Skill files + 29 Prompt files"]
+    SKILLS["29 Skill files + 30 Prompt files"]
   end
   GR <--> CONV
   CONV <--> PROVIDER
