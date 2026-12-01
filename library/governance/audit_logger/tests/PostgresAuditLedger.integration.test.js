@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {randomUUID} from "node:crypto";
 import {PostgresAuditLedger} from "../postgres-ledger.js";
+import {PostgresIdentityMessageQueue} from "../../../core_systems/identity_message_bus.js";
 
 const databaseUrl = process.env.OPENMIND_TEST_DATABASE_URL;
 
@@ -45,6 +46,54 @@ test("PostgreSQL ledger serializes concurrent writers across connections and det
   } finally {
     await pool.query(`DROP TABLE IF EXISTS ${ledger.eventsTable}`);
     await pool.query(`DROP TABLE IF EXISTS ${ledger.headsTable}`);
+    await pool.end();
+  }
+});
+
+
+test("PostgreSQL identity message queue leases work concurrently and dead-letters exhausted messages", {
+  skip: !databaseUrl ? "OPENMIND_TEST_DATABASE_URL is not configured" : false
+}, async () => {
+  const {default: pg} = await import("pg");
+  const pool = new pg.Pool({connectionString: databaseUrl, max: 8});
+  const tableName = "ommsg" + randomUUID().replace(/-/g, "").slice(0, 12);
+  const queue = new PostgresIdentityMessageQueue({pool, tableName});
+  try {
+    await queue.initialize();
+    for (let index = 0; index < 10; index += 1) {
+      await queue.enqueue({
+        id: "durable-" + index, kind: "request", sender: "om-master:primary",
+        recipient: "agent:knowledge", type: "agent.message",
+        payload: {index}, traceId: "durable-" + index
+      });
+    }
+    const duplicate = await queue.enqueue({
+      id: "durable-0", kind: "request", sender: "om-master:primary",
+      recipient: "agent:knowledge", type: "agent.message",
+      payload: {index: 0}, traceId: "durable-0"
+    });
+    assert.equal(duplicate.duplicate, true);
+    const [workerA, workerB] = await Promise.all([
+      queue.claim({workerId: "worker-a", limit: 5, leaseMs: 5000}),
+      queue.claim({workerId: "worker-b", limit: 5, leaseMs: 5000})
+    ]);
+    assert.equal(workerA.length + workerB.length, 10);
+    assert.equal(new Set([...workerA, ...workerB].map(item => item.id)).size, 10);
+    const completed = workerA[0];
+    assert.equal(await queue.acknowledge({id: completed.id, workerId: "wrong-worker"}), false);
+    assert.equal(await queue.acknowledge({id: completed.id, workerId: "worker-a"}), true);
+    const exhausted = workerB[0];
+    const deadLetter = await queue.fail({
+      id: exhausted.id, workerId: "worker-b", error: "permanent test failure",
+      retryDelayMs: 0, maxAttempts: 1
+    });
+    assert.equal(deadLetter.status, "dead_letter");
+    const status = await queue.getStatus();
+    assert.equal(status.counts.delivered, 1);
+    assert.equal(status.counts.dead_letter, 1);
+    assert.equal(status.counts.processing, 8);
+  } finally {
+    await pool.query(`DROP TABLE IF EXISTS ${tableName}`);
     await pool.end();
   }
 });
