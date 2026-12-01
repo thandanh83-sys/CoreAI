@@ -1,0 +1,85 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {PostgresAuditLedger} from "../postgres-ledger.js";
+
+function fakePool() {
+  const heads = new Map();
+  const events = new Map();
+  return {
+    heads, events,
+    async query(sql, values = []) {
+      if (sql.includes("SELECT scope_id, sequence")) {
+        const [scopeId] = values;
+        const rows = [...(events.get(scopeId) || [])].sort((a,b) => a.sequence-b.sequence);
+        return {rows: rows.map(row => ({...row, recorded_at: row.recordedAt}))};
+      }
+      if (sql.includes("SELECT head_hash, event_count")) {
+        const [scopeId] = values;
+        const head = heads.get(scopeId);
+        return {rows: head ? [{head_hash: head.headHash, event_count: head.eventCount}] : []};
+      }
+      throw new Error("unexpected pool query: " + sql);
+    },
+    async connect() {
+      return {
+        async query(sql, values = []) {
+          if (sql === "BEGIN" || sql === "COMMIT" || sql === "ROLLBACK" || sql.startsWith("CREATE TABLE") || sql.startsWith("CREATE INDEX")) return {rowCount: 0, rows: []};
+          if (sql.includes("INSERT INTO") && sql.includes("_audit_heads")) {
+            const [scopeId, headHash] = values;
+            if (!heads.has(scopeId)) heads.set(scopeId, {headHash, eventCount: 0});
+            return {rowCount: 1, rows: []};
+          }
+          if (sql.includes("SELECT head_hash, event_count") && sql.includes("FOR UPDATE")) {
+            const head = heads.get(values[0]);
+            return {rows: head ? [{head_hash: head.headHash, event_count: head.eventCount}] : []};
+          }
+          if (sql.includes("INSERT INTO") && sql.includes("_audit_events")) {
+            const [scopeId, sequence, eventId, actorId, eventType, actionId, capability, decision, reasonCode, recordedAt, previousHash, hash] = values;
+            const list = events.get(scopeId) || [];
+            list.push({scope_id: scopeId, sequence, event_id: eventId, actor_id: actorId, event_type: eventType, action_id: actionId, capability, decision, reason_code: reasonCode, recordedAt, previous_hash: previousHash, hash});
+            events.set(scopeId, list);
+            return {rowCount: 1, rows: []};
+          }
+          if (sql.includes("UPDATE") && sql.includes("_audit_heads")) {
+            const [scopeId, headHash, count, previousHash] = values;
+            const head = heads.get(scopeId);
+            if (!head || head.headHash !== previousHash) return {rowCount: 0, rows: []};
+            heads.set(scopeId, {headHash, eventCount: count});
+            return {rowCount: 1, rows: []};
+          }
+          throw new Error("unexpected client query: " + sql);
+        },
+        release() {}
+      };
+    }
+  };
+}
+
+const event = (eventId, overrides = {}) => ({
+  eventId, scopeId: "tenant-1", actorId: "user-1", eventType: "runtime-governance",
+  actionId: "request", capability: "runtime.request", decision: "allowed",
+  reasonCode: "policy-approved", ...overrides
+});
+
+test("initializes shared tables and appends verifiable per-scope hash-chain events", async () => {
+  const pool = fakePool();
+  const ledger = new PostgresAuditLedger({pool});
+  assert.equal((await ledger.initialize()).ok, true);
+  await ledger.record(event("event-1"));
+  await ledger.record(event("event-2", {decision: "denied", reasonCode: "policy-denied"}));
+  const result = await ledger.verify({scopeId: "tenant-1"});
+  assert.equal(result.valid, true);
+  assert.equal(result.count, 2);
+  assert.notEqual(result.headHash, "GENESIS");
+  assert.equal((await ledger.list({scopeId: "tenant-1"})).length, 2);
+});
+
+test("rejects payload fields that could persist prompts or secrets", async () => {
+  const ledger = new PostgresAuditLedger({pool: fakePool()});
+  await assert.rejects(ledger.record({...event("event-1"), prompt: "private"}), /unsupported audit field/);
+});
+
+test("requires a shared transactional pool and safe table prefix", () => {
+  assert.throws(() => new PostgresAuditLedger({pool: {query() {}}}), /connect/);
+  assert.throws(() => new PostgresAuditLedger({pool: fakePool(), tablePrefix: "bad-prefix;drop"}), /tablePrefix/);
+});
