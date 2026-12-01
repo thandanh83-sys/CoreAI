@@ -13,7 +13,7 @@ This page explains the top-level repository layout. The complete machine-readabl
 | Per-file architecture shards | 13 |
 | Git tree truncated | No |
 
-**Snapshot base:** `311166ee570e996f0e9a0aff9123ae551aab6049` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
+**Snapshot base:** `d4e5d8532410ec7f6bd9876cf379937969566197` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
 
 ## Repository layout
 

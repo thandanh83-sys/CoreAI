@@ -1,6 +1,6 @@
 # OpenMind — Repository Map
 
-> **Branch:** `main` · **Snapshot base:** `311166ee570e996f0e9a0aff9123ae551aab6049` · **Generated:** 2026-12-01  
+> **Branch:** `main` · **Snapshot base:** `d4e5d8532410ec7f6bd9876cf379937969566197` · **Generated:** 2026-12-01  
 > Bản đồ tổng thể này giúp lần từ cấu trúc thư mục đến request flow, registry, runtime, dữ liệu và trạng thái triển khai. Đây là bản đồ repository, không khẳng định mọi thành phần đã được kết nối hoặc đang chạy production.
 
 ## 1. Bức tranh tổng thể
