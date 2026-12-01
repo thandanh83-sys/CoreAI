@@ -35,7 +35,14 @@ Create the auth and execution extension modules in a separate protected director
 
 ## Configuration
 
-Export these variables in the deployment environment (or a protected environment file not committed to Git):
+Start from the secret-free template:
+
+```bash
+cp deploy/.env.production.example deploy/.env.production
+# Edit deploy/.env.production in a protected editor; replace every placeholder.
+```
+
+`deploy/.env.production` is ignored by Git. Never commit it or print its values in CI logs. The deployment variables are:
 
 - `POSTGRES_PASSWORD`: strong random password for the PostgreSQL migration administrator.
 - `OPENMIND_DB_RUNTIME_PASSWORD`: a separate strong, URL-safe random password for the restricted runtime database role.
@@ -52,10 +59,10 @@ The built-in provider refuses non-loopback HTTP endpoints. Use HTTPS for remote 
 ## Start
 
 ```bash
-docker compose -f deploy/compose.yaml config
-docker compose -f deploy/compose.yaml build
-docker compose -f deploy/compose.yaml up -d
-docker compose -f deploy/compose.yaml ps
+docker compose --env-file deploy/.env.production -f deploy/compose.yaml config
+docker compose --env-file deploy/.env.production -f deploy/compose.yaml build
+docker compose --env-file deploy/.env.production -f deploy/compose.yaml up -d
+docker compose --env-file deploy/.env.production -f deploy/compose.yaml ps
 curl http://127.0.0.1:8080/health/ready
 ```
 
