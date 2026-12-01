@@ -243,7 +243,7 @@ export async function dispatchDetectedIntent(text,payload={}) {
 export async function createOpenMindMasterNetwork(options = {}) {
   if(!options||typeof options!=="object"||Array.isArray(options))throw new TypeError("options must be an object");
   const {masterProfiles:providedProfiles=null,catalogIndexPath:catalogPath=catalogIndexPath,core=openMindCore,
-   identityRegistry:providedIdentityRegistry=null,messageBus:providedMessageBus=null,maxParallelMasters:providedMaxParallelMasters=null,...masterOptions}=options;
+   identityRegistry:providedIdentityRegistry=null,messageBus:providedMessageBus=null,transportHub:providedTransportHub=null,maxParallelMasters:providedMaxParallelMasters=null,...masterOptions}=options;
   const index=JSON.parse(await readFile(catalogPath,"utf8")),profiles=providedProfiles||index.master_profiles;
   if(!Array.isArray(profiles)||!profiles.length)throw new Error("CATALOG/index.json must define master_profiles");
   const primaryProfiles=profiles.filter(profile=>profile?.role==="primary");
@@ -255,7 +255,7 @@ export async function createOpenMindMasterNetwork(options = {}) {
   const registeredIdentityRegistry=core.getService("fileIdentityRegistry");
   if(registeredIdentityRegistry!==identityRegistry)core.registerService("fileIdentityRegistry",identityRegistry,{replace:Boolean(registeredIdentityRegistry)});
   const existingMessageBus=core.getService("identityMessageBus");
-  const messageBus=providedMessageBus||new IdentityMessageBus({identityRegistry});
+  const messageBus=providedMessageBus||new IdentityMessageBus({identityRegistry,transportHub:providedTransportHub||undefined});
   if(existingMessageBus!==messageBus) {
     core.registerService("identityMessageBus",messageBus,{replace:Boolean(existingMessageBus)});
   }
