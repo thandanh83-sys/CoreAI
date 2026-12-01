@@ -20,7 +20,18 @@
       "master-profiles",
       "future-role-proposals"
     ],
-    "selectionRule": "Only enabled components registered with type=agent in CATALOG/index.json, excluding entries explicitly identified as bot capability agents."
+    "selectionRule": "Include every enabled CATALOG/index.json runtime component with type=agent and a non-empty agent_key, except entries matching excludedAgentKeys, excludedComponentIds or excludedTags. Components with type=bot, model, provider, system, adapter, master profiles and future-role proposals are outside scope. Any newly eligible agent without a curriculum profile is reported as a coverage gap.",
+    "excludedAgentKeys": [
+      "native-bot-capabilities"
+    ],
+    "excludedComponentIds": [
+      "native-bot-capability-agent"
+    ],
+    "excludedTags": [
+      "bot",
+      "task-bot",
+      "bot-capability-agent"
+    ]
   },
   "sharedCompetencies": [
     {
