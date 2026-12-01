@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive tree API; main snapshot 57bb2b4fcd91369f24251870384bc55b004c63b3; complete, non-truncated tree. Inventory reconciled with all 1,046 parent blobs and 64 submodule gitlinks.",
+  "generated_from": "GitHub recursive tree API; main snapshot 57a56ededc14919e01cb032aa1dfc68ab42d9993; complete, non-truncated tree. Inventory covers all 1,046 parent blobs and 64 submodule gitlinks; blob sizes verified against the tree response.",
   "branch": "main",
-  "snapshot_commit": "57bb2b4fcd91369f24251870384bc55b004c63b3",
+  "snapshot_commit": "57a56ededc14919e01cb032aa1dfc68ab42d9993",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
@@ -347,7 +347,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 421790,
+      "size": 421853,
       "mode": "100644"
     },
     {
@@ -437,7 +437,7 @@
     },
     {
       "path": "CATALOG/identity-network.json",
-      "size": 235767,
+      "size": 237532,
       "mode": "100644"
     },
     {
@@ -897,7 +897,7 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 9184,
+      "size": 10658,
       "mode": "100644"
     },
     {
@@ -907,7 +907,7 @@
     },
     {
       "path": "docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md",
-      "size": 14157,
+      "size": 14991,
       "mode": "100644"
     },
     {
@@ -1217,7 +1217,7 @@
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js",
-      "size": 32621,
+      "size": 39209,
       "mode": "100644"
     },
     {
@@ -1702,7 +1702,7 @@
     },
     {
       "path": "library/core_systems/identity_runtime.js",
-      "size": 13331,
+      "size": 13737,
       "mode": "100644"
     },
     {
@@ -1767,7 +1767,7 @@
     },
     {
       "path": "library/core_systems/README.md",
-      "size": 1264,
+      "size": 1674,
       "mode": "100644"
     },
     {
