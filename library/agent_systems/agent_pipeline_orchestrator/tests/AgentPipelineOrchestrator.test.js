@@ -5,7 +5,7 @@ import {createOpenMindMaster} from "../../registry.js";
 import {GenerativePlanCreator} from "../../task_playbook_planner/index.js";
 import {AgentRegistry,componentLoadReport} from "../../registry.js";
 import {openMindCore,OpenMindCore} from "../../../core_systems/component_registry.js";
-import {FederatedHttpTransportHub} from "../../../core_systems/identity_message_bus.js";
+import {IdentityMessageBus,FederatedHttpTransportHub} from "../../../core_systems/identity_message_bus.js";
 function registry(){
  const agents={a:async payload=>({answer:"A:"+payload.query,source:"a"})};
  return {detectIntent:text=>text.includes("go")?{intent:"task-a",agentKey:"a"}:null,
@@ -370,6 +370,30 @@ test("provided FileIdentityRegistry is registered on the shared Core", async () 
  network.messageBus.close();
 });
 
+
+test("IdentityMessageBus enqueues and drains durable request messages through a leased queue",async()=>{
+ const stored=[];
+ const queue={
+  async enqueue(item){if(stored.some(existing=>existing.id===item.id))return {duplicate:true};stored.push({...item,status:"pending",message_type:item.type,trace_id:item.traceId});return {duplicate:false};},
+  async claim({workerId}){const batch=stored.filter(item=>item.status==="pending");for(const item of batch){item.status="processing";item.worker=workerId;}return batch.map(item=>({...item}));},
+  async acknowledge({id,workerId}){const item=stored.find(x=>x.id===id);if(!item||item.worker!==workerId)return false;item.status="delivered";return true;},
+  async fail({id,workerId,error}){const item=stored.find(x=>x.id===id);if(!item||item.worker!==workerId)return {status:"lease_lost"};item.status="pending";item.error=error;return {status:"retry_scheduled"};}
+ };
+ const bus=new IdentityMessageBus({durableQueue:queue});
+ let received=null;
+ bus.register({id:"om-master:primary",fileId:"om-file:library/agent_systems/registry.js",role:"master-primary",allowedTypes:[],handler:async()=>({ok:true})});
+ bus.register({id:"agent:knowledge",fileId:"om-file:library/agent_systems/local_knowledge_agent/index.js",role:"specialist-agent",allowedTypes:["agent.message"],handler:async envelope=>{received=envelope.payload;return {accepted:true};}});
+ const queued=await bus.enqueueDurable({from:"om-master:primary",to:"agent:knowledge",type:"agent.message",payload:{text:"retrieve this"},traceId:"durable-test-1"});
+ assert.equal(queued.status,"queued");
+ const duplicate=await bus.enqueueDurable({from:"om-master:primary",to:"agent:knowledge",type:"agent.message",payload:{text:"retrieve this"},traceId:"durable-test-1"});
+ assert.equal(duplicate.duplicate,true);
+ const processed=await bus.processDurableQueue({workerId:"worker-test",limit:5});
+ assert.equal(processed.status,"completed");
+ assert.equal(processed.delivered,1);
+ assert.equal(received.text,"retrieve this");
+ assert.equal(stored[0].status,"delivered");
+ bus.close();
+});
 
 test("federated HTTP transport delivers authenticated messages between server nodes",async()=>{
  const secret="test-federation-secret-that-is-long-enough-123456";
