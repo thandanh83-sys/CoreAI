@@ -114,6 +114,7 @@ function orderTasks(tasks) {
 
 export const NativeBotCapabilityAgent = {
   agentInfo: {
+    id:"agent:native-bot-capabilities",
     key: "native-bot-capabilities",
     name: "OpenMind Native Bot Capability Agent",
     description: "Deterministic, bounded local task capabilities shared by OpenMind bots; no external network, model inference, file writes, shell execution, speech recognition or visual perception.",
