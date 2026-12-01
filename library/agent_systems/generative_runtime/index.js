@@ -826,6 +826,8 @@ export class OpenMindGenerativeRuntime {
     return executable ? {
       ...composition,
       ...executable,
+      entityId:"bot:"+bot.id,
+      entityType:"bot",
       compositionStatus: composition.status,
       status: executable.status,
       canExecutePlan: Boolean(this.masterCouncil) && executable.canExecuteTask,
@@ -834,7 +836,7 @@ export class OpenMindGenerativeRuntime {
         ...(executable.capabilityGaps || []),
         ...(executable.limitation ? [executable.limitation] : [])
       ]
-    } : composition;
+    } : {...composition,entityId:"bot:"+bot.id,entityType:"bot"};
   }
 
   listBots() {
