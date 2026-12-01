@@ -971,7 +971,8 @@ export class OpenMindGenerativeRuntime {
         supportedTaskIntents: ["generative.reply", "generative.plan", "generative.execute"],
         executionMode: "unified-governed-synchronous",
         asyncDispatch: false,
-        mediaAdapters: Boolean(this.mediaRouter),\n        requireDistributedAudit: this.requireDistributedAudit
+        mediaAdapters: Boolean(this.mediaRouter),
+        requireDistributedAudit: this.requireDistributedAudit
       },
       audit: {
         configured: Boolean(this.auditLogger),
@@ -1053,7 +1054,7 @@ export class OpenMindGenerativeRuntime {
         : [],
       auditConfigured: Boolean(this.auditLogger),
       auditIntegrity: auditHealth ? auditHealth.ok === true : null,
-      auditDistributed: status.audit.distributed,\n      auditDistributed: status.audit.distributed,
+      auditDistributed: status.audit.distributed,
       executionHost: Boolean(this.hostAgent && typeof this.hostAgent.runApprovedPlan === "function" && typeof this.hostAgent.verifyApprovedPlan === "function"),
       executionAudit: Boolean(this.auditLogger)
     };
