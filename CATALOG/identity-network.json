@@ -123,6 +123,57 @@
         "response clarity and normalization"
       ],
       "construction_file_id": "om-file:library/agent_systems/registry.js"
+    },
+    {
+      "id": "om-master:engineering-master",
+      "profile_id": "engineering-master",
+      "tier": "secondary",
+      "role": "domain-master",
+      "domain": "engineering",
+      "core_id": "engineering-core",
+      "priority": 55,
+      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+      "configuration_file_id": "om-file:CATALOG/index.json",
+      "responsibilities": [
+        "software architecture and repository analysis",
+        "implementation planning and code review",
+        "test strategy and engineering quality"
+      ],
+      "construction_file_id": "om-file:library/agent_systems/registry.js"
+    },
+    {
+      "id": "om-master:model-master",
+      "profile_id": "model-master",
+      "tier": "secondary",
+      "role": "domain-master",
+      "domain": "models",
+      "core_id": "model-core",
+      "priority": 45,
+      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+      "configuration_file_id": "om-file:CATALOG/index.json",
+      "responsibilities": [
+        "foundation-model architecture and lifecycle",
+        "training data, evaluation and checkpoint workflow",
+        "inference and provider integration"
+      ],
+      "construction_file_id": "om-file:library/agent_systems/registry.js"
+    },
+    {
+      "id": "om-master:multimodal-master",
+      "profile_id": "multimodal-master",
+      "tier": "secondary",
+      "role": "domain-master",
+      "domain": "multimodal",
+      "core_id": "multimodal-core",
+      "priority": 35,
+      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+      "configuration_file_id": "om-file:CATALOG/index.json",
+      "responsibilities": [
+        "image, audio, video and document input routing",
+        "multimodal adapter readiness and output validation",
+        "media-specific capability composition"
+      ],
+      "construction_file_id": "om-file:library/agent_systems/registry.js"
     }
   ],
   "agents": [
@@ -263,7 +314,17 @@
     "execution": "INDEPENDENT_APPROVED_TASKS",
     "failure_policy": "PRESERVE_PARTIAL_RESULTS_AND_ISOLATE_FAILURES",
     "authority_boundary": "Every Master must pass plan verification, capability policy, authorization and HostAgent. Identity and message delivery never grant execution permission.",
-    "primary_reconciliation": "ENABLED_AFTER_SUCCESSFUL_SECONDARY_PROPOSALS; RETURNS_A_PLAN_DRAFT_ONLY"
+    "primary_reconciliation": "ENABLED_AFTER_SUCCESSFUL_SECONDARY_PROPOSALS; RETURNS_A_PLAN_DRAFT_ONLY",
+    "secondary_master_count": 7,
+    "secondary_domains": [
+      "knowledge",
+      "workflow",
+      "quality",
+      "language",
+      "engineering",
+      "models",
+      "multimodal"
+    ]
   },
   "coverage": {
     "parent_repository_files": 1035,

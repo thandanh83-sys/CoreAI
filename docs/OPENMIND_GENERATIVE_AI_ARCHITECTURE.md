@@ -89,7 +89,7 @@ flowchart TB
 
 ### Multi-Master coordination
 
-The Master Council is a conductor-and-domain model, not a single overloaded planner. The primary Master owns global routing, task coordination and final reconciliation. Secondary Masters own bounded domains: Knowledge, Workflow, Quality and Language. Each secondary uses a child Core with inherited shared services and domain-local capability filters.
+The Master Council is a conductor-and-domain model, not a single overloaded planner. The primary Master owns global routing, task coordination and final reconciliation. Secondary Masters own bounded domains: Knowledge, Workflow, Quality, Language, Engineering, Models and Multimodal. Each secondary uses a child Core with inherited shared services and domain-local capability filters.
 
 When a goal matches several domains, `planTogether()` requests independent proposals from the matching secondary Masters in parallel (bounded to three by default), then asks the primary Master to reconcile the successful proposals into one global plan draft. This reconciliation does not execute the plan or claim final answer-level conflict resolution. `runIndependent()` routes separately approved tasks to selected Masters with isolated outcomes. Masters exchange typed `master.describe`, `master.plan`, `master.run` and `master.message` messages through the identity-aware bus. Existing single-route `plan()` and `run()` methods remain compatible.
 

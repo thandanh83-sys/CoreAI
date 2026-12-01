@@ -68,7 +68,7 @@ Runtime participants use separate identity namespaces: registered agents retain 
 
 \`IdentityMessageBus\` reuses the existing \`RequestResponseBus\` over a bounded in-process transport. It validates registration, message types, payload size and timeouts. It is process-local coordination, not a distributed network or durable queue.
 
-The Master Council has one primary conductor plus domain-specific secondary Masters: Knowledge, Workflow, Quality and Language. The conductor can request plans from several matching domains concurrently (default maximum: three), preserve partial failures, exchange typed messages and dispatch independent tasks. Each secondary keeps a child Core and a domain-specific capability filter. Parallel planning produces proposals only; execution still passes each Master's approval verifier, capability policy, authorization checks and HostAgent.
+The Master Council has one primary conductor plus domain-specific secondary Masters: Knowledge, Workflow, Quality, Language, Engineering, Models and Multimodal. The conductor can request plans from several matching domains concurrently (default maximum: three), preserve partial failures, exchange typed messages and dispatch independent tasks. Each secondary keeps a child Core and a domain-specific capability filter. Parallel planning produces proposals only; execution still passes each Master's approval verifier, capability policy, authorization checks and HostAgent.
 
 ## Per-file contract
 

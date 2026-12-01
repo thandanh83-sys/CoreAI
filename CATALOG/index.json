@@ -4740,6 +4740,115 @@
       "tier": "secondary",
       "domain": "language",
       "collaboration_scope": "language-generation-editing-and-localization"
+    },
+    {
+      "id": "engineering-master",
+      "role": "specialist",
+      "priority": 55,
+      "core_id": "engineering-core",
+      "keywords": [
+        "lập trình",
+        "code",
+        "mã nguồn",
+        "sửa lỗi",
+        "repository",
+        "software",
+        "engineering",
+        "debug",
+        "refactor",
+        "kiến trúc phần mềm"
+      ],
+      "capability_patterns": [
+        "code",
+        "software",
+        "engineering",
+        "repository",
+        "debug",
+        "test",
+        "refactor",
+        "programming"
+      ],
+      "tier": "secondary",
+      "domain": "engineering",
+      "collaboration_scope": "software-architecture-code-review-and-engineering-quality",
+      "capability_categories": [
+        "agent_systems",
+        "prompt_engineering",
+        "validation_and_safety",
+        "core_systems"
+      ]
+    },
+    {
+      "id": "model-master",
+      "role": "specialist",
+      "priority": 45,
+      "core_id": "model-core",
+      "keywords": [
+        "mô hình",
+        "model",
+        "OM-0",
+        "huấn luyện",
+        "training",
+        "inference",
+        "tokenizer",
+        "provider",
+        "LLM"
+      ],
+      "capability_patterns": [
+        "model",
+        "training",
+        "inference",
+        "token",
+        "provider",
+        "generation",
+        "foundation"
+      ],
+      "tier": "secondary",
+      "domain": "models",
+      "collaboration_scope": "foundation-models-training-inference-and-provider-routing",
+      "capability_categories": [
+        "foundation_models",
+        "data_and_model_adapters",
+        "machine_learning"
+      ]
+    },
+    {
+      "id": "multimodal-master",
+      "role": "specialist",
+      "priority": 35,
+      "core_id": "multimodal-core",
+      "keywords": [
+        "hình ảnh",
+        "âm thanh",
+        "video",
+        "giọng nói",
+        "đa phương thức",
+        "multimodal",
+        "image",
+        "audio",
+        "video",
+        "voice",
+        "vision",
+        "document"
+      ],
+      "capability_patterns": [
+        "media",
+        "image",
+        "audio",
+        "video",
+        "voice",
+        "multimodal",
+        "document",
+        "vision"
+      ],
+      "tier": "secondary",
+      "domain": "multimodal",
+      "collaboration_scope": "media-ingestion-perception-and-multimodal-adapters",
+      "capability_categories": [
+        "data_and_model_adapters",
+        "input_processing",
+        "output_processing"
+      ]
     }
   ],
   "core_profiles": [
@@ -4769,6 +4878,24 @@
     },
     {
       "id": "language-core",
+      "role": "child",
+      "parent": "openmind-core",
+      "service_scope": "inherit-with-local-overrides"
+    },
+    {
+      "id": "engineering-core",
+      "role": "child",
+      "parent": "openmind-core",
+      "service_scope": "inherit-with-local-overrides"
+    },
+    {
+      "id": "model-core",
+      "role": "child",
+      "parent": "openmind-core",
+      "service_scope": "inherit-with-local-overrides"
+    },
+    {
+      "id": "multimodal-core",
       "role": "child",
       "parent": "openmind-core",
       "service_scope": "inherit-with-local-overrides"
@@ -4908,6 +5035,17 @@
     "plan_mode": "PARALLEL_FOR_MATCHED_DOMAINS",
     "execution_mode": "INDEPENDENT_APPROVED_TASKS",
     "failure_policy": "PRESERVE_PARTIAL_RESULTS_AND_ISOLATE_FAILURES",
-    "authority_boundary": "Every Master must use OpenMindMaster plan verification, capability policy, authorization and HostAgent. Message routing does not grant execution authority."
+    "authority_boundary": "Every Master must use OpenMindMaster plan verification, capability policy, authorization and HostAgent. Message routing does not grant execution authority.",
+    "primary_master_count": 1,
+    "secondary_master_count": 7,
+    "secondary_domains": [
+      "knowledge",
+      "workflow",
+      "quality",
+      "language",
+      "engineering",
+      "models",
+      "multimodal"
+    ]
   }
 }

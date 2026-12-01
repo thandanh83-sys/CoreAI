@@ -4,7 +4,7 @@
 
 This curriculum applies only to the primary general-purpose runtime profile `openmind-primary` in `CATALOG/index.json#master_profiles`. This is the repository's general request path; the current catalog does not register a separate independent general-purpose agent component in `AgentRegistry`.
 
-It does **not** train or alter task bots, specialist agents, specialist Master profiles (Knowledge, Workflow, Quality, Language), model weights, or other AI systems. The existing bot curriculum remains separate.
+It does **not** train or alter task bots, specialist agents, specialist Master profiles (Knowledge, Workflow, Quality, Language, Engineering, Models, Multimodal), model weights, or other AI systems. The existing bot curriculum remains separate.
 
 ## Competencies
 

@@ -324,6 +324,20 @@ test("Master Council caps requested fan-out and exposes explicit primary-seconda
  council.messageBus.close();
 });
 
+test("default Master network separates primary conductor from seven domain Masters", async () => {
+ const core=new OpenMindCore();
+ const registry={listCapabilities:()=>[],dispatch:async()=>({ok:true})};
+ const {createOpenMindMasterNetwork}=await import("../../registry.js");
+ const network=await createOpenMindMasterNetwork({core,registry});
+ const masters=network.listMasters();
+ assert.equal(masters.filter(item=>item.tier==="primary").length,1);
+ assert.equal(masters.filter(item=>item.tier==="secondary").length,7);
+ assert.deepEqual(masters.filter(item=>item.tier==="secondary").map(item=>item.domain).sort(),
+  ["engineering","knowledge","language","models","multimodal","quality","workflow"]);
+ assert.equal(network.messageBus.listParticipants().length,8);
+ network.messageBus.close();
+});
+
 test("provided FileIdentityRegistry is registered on the shared Core", async () => {
  const core=new OpenMindCore();
  const {FileIdentityRegistry}=await import("../../../core_systems/file_identity_registry.js");
