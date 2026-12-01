@@ -8,7 +8,9 @@ fail() { echo "PRODUCTION PREFLIGHT FAILED: $*" >&2; exit 1; }
 [[ -f "$ENV_FILE" && -r "$ENV_FILE" ]] || fail "missing readable env file: $ENV_FILE"
 mode="$(stat -c '%a' "$ENV_FILE")"
 (( (8#$mode & 077) == 0 )) || fail "env file permissions must not grant group/other access (expected 600)"
-grep -Eq '^(POSTGRES_PASSWORD|OPENMIND_DB_RUNTIME_PASSWORD|OPENMIND_API_KEY|OPENMIND_APPROVAL_VERIFY_TOKEN)=.+' "$ENV_FILE" || fail "required secrets are missing"
+for key in POSTGRES_PASSWORD OPENMIND_DB_RUNTIME_PASSWORD OPENMIND_API_KEY OPENMIND_APPROVAL_VERIFY_TOKEN OPENMIND_OIDC_ISSUER OPENMIND_OIDC_AUDIENCE OPENMIND_OIDC_JWKS_URL OPENMIND_APPROVAL_VERIFY_URL OPENMIND_BASE_URL OPENMIND_MODEL OPENMIND_PUBLIC_HOST OPENMIND_HOST_ADAPTER_DIR OPENMIND_EXTENSION_DIR; do
+  grep -Eq "^${key}=.+" "$ENV_FILE" || fail "required setting is missing: $key"
+done
 grep -Eq '^OPENMIND_OIDC_ISSUER=https://' "$ENV_FILE" || fail "OIDC issuer must be configured with HTTPS"
 grep -Eq '^OPENMIND_OIDC_JWKS_URL=https://' "$ENV_FILE" || fail "OIDC JWKS URL must be configured with HTTPS"
 grep -Eq '^OPENMIND_APPROVAL_VERIFY_URL=https://' "$ENV_FILE" || fail "approval verifier must be configured with HTTPS"
@@ -20,6 +22,11 @@ command -v curl >/dev/null || fail "curl is not installed"
 command -v caddy >/dev/null || fail "Caddy is not installed"
 command -v ufw >/dev/null || fail "UFW is not installed; configure an equivalent host firewall"
 ufw status | grep -q "Status: active" || fail "host firewall is not active"
+host_adapter_dir="$(awk -F= '/^OPENMIND_HOST_ADAPTER_DIR=/{print substr($0,index($0,"=")+1)}' "$ENV_FILE" | tail -n 1)"
+extension_dir="$(awk -F= '/^OPENMIND_EXTENSION_DIR=/{print substr($0,index($0,"=")+1)}' "$ENV_FILE" | tail -n 1)"
+[[ -f "$host_adapter_dir/index.mjs" ]] || fail "host adapter module is missing"
+[[ -f "$extension_dir/auth/index.mjs" && -d "$extension_dir/auth/node_modules/jose" ]] || fail "OIDC auth adapter or jose dependency is missing"
+[[ -f "$extension_dir/execution/index.mjs" && -f "$extension_dir/capabilities/index.mjs" ]] || fail "execution adapter or reviewed capability module is missing"
 docker compose --env-file "$ENV_FILE" -f "$ROOT/deploy/compose.yaml" config --quiet || fail "Docker Compose configuration is invalid"
 grep -Eq '^[[:space:]]*[^#[:space:]]+\.[A-Za-z0-9.-]+[[:space:]]*\{' "$CADDYFILE" || fail "Caddyfile must contain a configured public hostname"
 if grep -q 'api.example.com' "$CADDYFILE"; then fail "Caddyfile still uses the example hostname"; fi
