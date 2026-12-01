@@ -34,9 +34,9 @@ function fakePool() {
             return {rows: head ? [{head_hash: head.headHash, event_count: head.eventCount}] : []};
           }
           if (sql.includes("INSERT INTO") && sql.includes("_audit_events")) {
-            const [scopeId, sequence, eventId, actorId, eventType, actionId, capability, decision, reasonCode, recordedAt, previousHash, hash, planDigest, approvalId] = values;
+            const [scopeId, sequence, eventId, actorId, eventType, actionId, capability, decision, reasonCode, recordedAt, previousHash, hash, planDigest, approvalId, requestId] = values;
             const list = events.get(scopeId) || [];
-            list.push({scope_id: scopeId, sequence, event_id: eventId, actor_id: actorId, event_type: eventType, action_id: actionId, capability, decision, reason_code: reasonCode, recordedAt, previous_hash: previousHash, hash, plan_digest: planDigest, approval_id: approvalId});
+            list.push({scope_id: scopeId, sequence, event_id: eventId, actor_id: actorId, event_type: eventType, action_id: actionId, capability, decision, reason_code: reasonCode, recordedAt, previous_hash: previousHash, hash, plan_digest: planDigest, approval_id: approvalId, request_id: requestId});
             events.set(scopeId, list);
             return {rowCount: 1, rows: []};
           }
@@ -75,7 +75,7 @@ test("initializes shared tables and appends verifiable per-scope hash-chain even
   assert.equal(listed.length, 2);
   const approved = listed.find(item => item.eventId === "event-2");
   assert.equal(approved.planDigest, "a".repeat(64));
-  assert.equal(approved.approvalId, "approval-2");
+  assert.equal(approved.approvalId, "approval-2");\n  assert.equal(approved.requestId, "request-0002");
 });
 
 test("rejects payload fields that could persist prompts or secrets", async () => {
