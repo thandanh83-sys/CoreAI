@@ -145,3 +145,35 @@ test("exposes the platform adapter contract using the host-authenticated princip
   assert.equal(result.ok, true);
   assert.equal(result.status, "completed");
 });
+
+
+test("approved response and planning actions never cross the HostAgent side-effect boundary", async () => {
+  for (const action of ["respond", "plan"]) {
+    let executed = false;
+    const {runtime} = setup({
+      metaOrchestrator: {plan: async () => ({ok: true, action, plan: {nodes: []}, digest: "safe-digest"})},
+      hostAgent: {runApprovedPlan: async () => {executed = true; return {ok: true};}}
+    });
+    const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
+    assert.equal(result.ok, true);
+    assert.equal(result.execution.status, "not_required");
+    assert.equal(executed, false);
+  }
+});
+
+test("execution fails closed when a durable audit adapter is not configured", async () => {
+  let executed = false;
+  const {runtime} = setup({
+    auditLogger: null,
+    hostAgent: {runApprovedPlan: async () => {executed = true; return {ok: true};}}
+  });
+  const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
+  assert.equal(result.code, "AUDIT_UNAVAILABLE");
+  assert.equal(executed, false);
+});
+
+test("execution action fails closed when HostAgent is not configured", async () => {
+  const {runtime} = setup({hostAgent: null});
+  const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
+  assert.equal(result.code, "HOST_AGENT_UNAVAILABLE");
+});
