@@ -323,7 +323,7 @@
     "federation": {
       "adapter_file_id": "om-file:library/core_systems/identity_message_bus.js",
       "transport": "SIGNED_HTTPS_PEER_TRANSPORT",
-      "status": "IMPLEMENTED_LIBRARY_ADAPTER_NOT_YET_WIRED_TO_PRODUCTION_INGRESS",
+      "status": "IMPLEMENTED_FETCH_COMPATIBLE_HTTP_INGRESS_HANDLER_NOT_YET_MOUNTED_IN_PRODUCTION_HOST",
       "security": [
         "explicit HTTPS peer allowlist",
         "per-peer shared-secret HMAC-SHA256 authentication",
@@ -333,8 +333,8 @@
         "payload byte limit",
         "sender participant allowlist when configured"
       ],
-      "delivery": "best-effort asynchronous HTTP POST; no durable broker, retry queue, or exactly-once guarantee",
-      "deployment_requirement": "A trusted server ingress must pass the authenticated headers and parsed message to FederatedHttpTransportHub.accept()."
+      "delivery": "authenticated best-effort asynchronous HTTP POST; local ingress validates HMAC, timestamp, nonce replay and recipient identity; no durable broker, retry queue, or exactly-once guarantee",
+      "deployment_requirement": "Mount FederatedHttpTransportHub.handleHttpRequest(request) on a trusted HTTPS server route, inject peer secrets from a secret manager, configure explicit peer and participant allowlists, and operate health checks and delivery monitoring."
     }
   },
   "orchestration": {
