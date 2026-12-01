@@ -20,13 +20,14 @@ class InMemoryTransportHub {
 }
 /** Typed, identity-aware local messaging layered on the existing RequestResponseBus. */
 export class IdentityMessageBus {
- constructor({identityRegistry=null,maxPayloadBytes=DEFAULT_MAX_PAYLOAD_BYTES,timeoutMs=DEFAULT_TIMEOUT_MS,maxHops=4,transportHub=new InMemoryTransportHub()}={}){
+ constructor({identityRegistry=null,maxPayloadBytes=DEFAULT_MAX_PAYLOAD_BYTES,timeoutMs=DEFAULT_TIMEOUT_MS,maxHops=4,transportHub=new InMemoryTransportHub(),durableQueue=null}={}){
   if(identityRegistry!==null&&typeof identityRegistry.get!=="function")throw new TypeError("identityRegistry must implement get()");
   if(!Number.isSafeInteger(maxPayloadBytes)||maxPayloadBytes<1)throw new RangeError("maxPayloadBytes must be positive");
   if(!Number.isFinite(timeoutMs)||timeoutMs<1)throw new RangeError("timeoutMs must be positive");
   if(!Number.isSafeInteger(maxHops)||maxHops<1)throw new RangeError("maxHops must be positive");
   if(!transportHub||typeof transportHub.connect!=="function")throw new TypeError("transportHub must implement connect()");
-  this.identityRegistry=identityRegistry;this.maxPayloadBytes=maxPayloadBytes;this.timeoutMs=timeoutMs;this.maxHops=maxHops;this.transportHub=transportHub;
+  if(durableQueue!==null&&(!durableQueue||typeof durableQueue.enqueue!=="function"||typeof durableQueue.claim!=="function"||typeof durableQueue.acknowledge!=="function"||typeof durableQueue.fail!=="function"))throw new TypeError("durableQueue must implement enqueue(), claim(), acknowledge() and fail()");
+  this.identityRegistry=identityRegistry;this.maxPayloadBytes=maxPayloadBytes;this.timeoutMs=timeoutMs;this.maxHops=maxHops;this.transportHub=transportHub;this.durableQueue=durableQueue;
   this.participants=new Map();this.closed=false;
  }
  register({id,fileId,role,domain=null,handler,allowedTypes=[],eventTypes=[]}={}){
@@ -88,12 +89,123 @@ export class IdentityMessageBus {
   source.requestBus.publish(messageType,{schemaVersion:1,traceId,createdAt:new Date().toISOString(),hopCount:1,fromFileId:source.fileId,fromStableFileId:source.stableFileId,payload},to);
   return {ok:true,status:"published",traceId,recipients:recipients.map(x=>x.id)};
  }
+ async enqueueDurable({kind="request",from,to,type,payload={},traceId=randomUUID()}={}){
+  if(!this.durableQueue)return {ok:false,status:"unavailable",code:"DURABLE_MESSAGE_QUEUE_NOT_CONFIGURED"};
+  if(!["request","event"].includes(kind))throw new TypeError("durable message kind must be request or event");
+  const source=this.participants.get(from),target=to==="all"?null:this.participants.get(to);
+  if(!source)return {ok:false,status:"rejected",code:"UNKNOWN_MESSAGE_SENDER"};
+  if(to!=="all"&&!target)return {ok:false,status:"rejected",code:"UNKNOWN_MESSAGE_RECIPIENT"};
+  const messageType=validateType(type);
+  if(kind==="request"&&(!target||!target.allowedTypes.includes(messageType)))return {ok:false,status:"rejected",code:"MESSAGE_TYPE_NOT_ALLOWED"};
+  if(kind==="event"&&to!=="all"&&!target.eventTypes.includes(messageType))return {ok:false,status:"rejected",code:"MESSAGE_TYPE_NOT_ALLOWED"};
+  if(kind==="request"&&to==="all")return {ok:false,status:"rejected",code:"REQUEST_REQUIRES_ONE_RECIPIENT"};
+  if(payloadBytes(payload)>this.maxPayloadBytes)return {ok:false,status:"rejected",code:"MESSAGE_PAYLOAD_TOO_LARGE"};
+  if(typeof traceId!=="string"||!traceId.trim())throw new TypeError("traceId must be a non-empty string");
+  const stored=await this.durableQueue.enqueue({id:traceId,kind,sender:from,recipient:to,type:messageType,payload,traceId});
+  return {ok:true,status:"queued",messageId:traceId,duplicate:stored?.duplicate===true};
+ }
+ async processDurableQueue({workerId="openmind-message-worker",limit=10,leaseMs=30000,maxAttempts=5,retryDelayMs=1000,timeoutMs=this.timeoutMs}={}){
+  if(!this.durableQueue)return {ok:false,status:"unavailable",code:"DURABLE_MESSAGE_QUEUE_NOT_CONFIGURED",results:[]};
+  if(typeof workerId!=="string"||!workerId.trim())throw new TypeError("workerId must be a non-empty string");
+  const claimed=await this.durableQueue.claim({workerId,limit,leaseMs});
+  const results=[];
+  for(const item of claimed){
+   try{
+    const delivery=item.kind==="request"
+     ?await this.request({from:item.sender,to:item.recipient,type:item.message_type,payload:item.payload,traceId:item.trace_id,timeoutMs})
+     :this.publish({from:item.sender,to:item.recipient,type:item.message_type,payload:item.payload,traceId:item.trace_id});
+    if(delivery?.ok!==true)throw Object.assign(new Error(delivery?.error||delivery?.code||"message delivery failed"),{code:delivery?.code||"MESSAGE_DELIVERY_FAILED"});
+    await this.durableQueue.acknowledge({id:item.id,workerId});
+    results.push({messageId:item.id,status:"delivered",delivery});
+   }catch(error){
+    const failure=await this.durableQueue.fail({id:item.id,workerId,error:error instanceof Error?error.message:String(error),retryDelayMs,maxAttempts});
+    results.push({messageId:item.id,status:failure?.status||"retry_scheduled",error:error instanceof Error?error.message:String(error)});
+   }
+  }
+  const delivered=results.filter(item=>item.status==="delivered").length;
+  return {ok:results.every(item=>item.status==="delivered"),status:delivered===results.length?"completed":delivered?"partial":"failed",workerId,claimed:claimed.length,delivered,failed:results.length-delivered,results};
+ }
  unregister(id){const participant=this.participants.get(id);if(!participant)return false;participant.requestBus.close({closeTransport:true});this.participants.delete(id);return true;}
  listParticipants(){return [...this.participants.values()].map(x=>({id:x.id,fileId:x.fileId,stableFileId:x.stableFileId,role:x.role,domain:x.domain,allowedTypes:[...x.allowedTypes],eventTypes:[...x.eventTypes],requestsHandled:x.requestsHandled,eventsHandled:x.eventsHandled})).sort((a,b)=>a.id.localeCompare(b.id));}
  close(){if(this.closed)return false;this.closed=true;for(const p of this.participants.values())p.requestBus.close({closeTransport:true});this.participants.clear();return true;}
 }
 export default IdentityMessageBus;
 
+
+/**
+ * PostgreSQL-backed durable outbox with worker leases and dead-letter handling.
+ * Delivery is at-least-once; consumers should deduplicate using traceId.
+ */
+export class PostgresIdentityMessageQueue {
+ constructor({pool,tableName="openmind_identity_message_queue"}={}){
+  if(!pool||typeof pool.query!=="function"||typeof pool.connect!=="function")throw new TypeError("pool must implement query() and connect()");
+  if(typeof tableName!=="string"||!/^[a-z_][a-z0-9_]{0,62}$/.test(tableName))throw new TypeError("tableName must be a safe SQL identifier");
+  this.pool=pool;this.tableName=tableName;this.initialized=false;
+ }
+ async initialize(){
+  await this.pool.query(`CREATE TABLE IF NOT EXISTS ${this.tableName} (
+   id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('request','event')),
+   sender TEXT NOT NULL, recipient TEXT NOT NULL, message_type TEXT NOT NULL,
+   payload JSONB NOT NULL DEFAULT '{}'::jsonb, trace_id TEXT NOT NULL,
+   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','processing','delivered','dead_letter')),
+   attempts INTEGER NOT NULL DEFAULT 0, available_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+   lease_owner TEXT, lease_until TIMESTAMPTZ, last_error TEXT,
+   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+   delivered_at TIMESTAMPTZ
+  )`);
+  await this.pool.query(`CREATE INDEX IF NOT EXISTS ${this.tableName}_claim_idx ON ${this.tableName} (status, available_at, created_at)`);
+  this.initialized=true;return {ok:true,table:this.tableName};
+ }
+ _assertInitialized(){if(!this.initialized)throw new Error("PostgresIdentityMessageQueue.initialize() must be called first");}
+ async enqueue({id,kind,sender,recipient,type,payload={},traceId=id}={}){
+  this._assertInitialized();
+  if(typeof id!=="string"||!id.trim()||!["request","event"].includes(kind)||typeof sender!=="string"||!sender.trim()||typeof recipient!=="string"||!recipient.trim())throw new TypeError("durable message identity and route are required");
+  validateType(type);payloadBytes(payload);
+  const inserted=await this.pool.query(`INSERT INTO ${this.tableName} (id,kind,sender,recipient,message_type,payload,trace_id) VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7) ON CONFLICT (id) DO NOTHING RETURNING id`,[id,kind,sender,recipient,type,JSON.stringify(payload),traceId]);
+  return {id,duplicate:inserted.rowCount===0};
+ }
+ async claim({workerId,limit=10,leaseMs=30000}={}){
+  this._assertInitialized();
+  if(typeof workerId!=="string"||!workerId.trim())throw new TypeError("workerId is required");
+  if(!Number.isSafeInteger(limit)||limit<1||limit>500)throw new RangeError("limit must be 1..500");
+  if(!Number.isSafeInteger(leaseMs)||leaseMs<1000||leaseMs>300000)throw new RangeError("leaseMs must be 1000..300000");
+  const client=await this.pool.connect();
+  try{
+   await client.query("BEGIN");
+   const result=await client.query(`WITH picked AS (
+    SELECT id FROM ${this.tableName}
+    WHERE (status='pending' AND available_at<=NOW()) OR (status='processing' AND lease_until<=NOW())
+    ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT $1
+   ) UPDATE ${this.tableName} AS queued SET status='processing',attempts=queued.attempts+1,
+    lease_owner=$2,lease_until=NOW()+($3 * INTERVAL '1 millisecond'),updated_at=NOW()
+    FROM picked WHERE queued.id=picked.id RETURNING queued.*`,[limit,workerId,leaseMs]);
+   await client.query("COMMIT");return result.rows||[];
+  }catch(error){try{await client.query("ROLLBACK");}catch{}throw error;}
+  finally{client.release();}
+ }
+ async acknowledge({id,workerId}={}){
+  this._assertInitialized();
+  const result=await this.pool.query(`UPDATE ${this.tableName} SET status='delivered',delivered_at=NOW(),updated_at=NOW(),lease_owner=NULL,lease_until=NULL,last_error=NULL WHERE id=$1 AND status='processing' AND lease_owner=$2 RETURNING id`,[id,workerId]);
+  return result.rowCount===1;
+ }
+ async fail({id,workerId,error,retryDelayMs=1000,maxAttempts=5}={}){
+  this._assertInitialized();
+  if(!Number.isSafeInteger(retryDelayMs)||retryDelayMs<0||retryDelayMs>3600000)throw new RangeError("retryDelayMs must be 0..3600000");
+  if(!Number.isSafeInteger(maxAttempts)||maxAttempts<1||maxAttempts>100)throw new RangeError("maxAttempts must be 1..100");
+  const result=await this.pool.query(`UPDATE ${this.tableName} SET
+   status=CASE WHEN attempts >= $4 THEN 'dead_letter' ELSE 'pending' END,
+   available_at=NOW()+($5 * INTERVAL '1 millisecond'),updated_at=NOW(),
+   lease_owner=NULL,lease_until=NULL,last_error=$3
+   WHERE id=$1 AND status='processing' AND lease_owner=$2 RETURNING status`,
+  [id,workerId,String(error||"delivery failed").slice(0,2000),maxAttempts,retryDelayMs]);
+  return {ok:result.rowCount===1,status:result.rows?.[0]?.status||"lease_lost"};
+ }
+ async getStatus(){
+  this._assertInitialized();
+  const result=await this.pool.query(`SELECT status,COUNT(*)::int AS count FROM ${this.tableName} GROUP BY status`);
+  return {table:this.tableName,counts:Object.fromEntries((result.rows||[]).map(row=>[row.status,row.count]))};
+ }
+}
 
 /**
  * Signed HTTP federation transport for IdentityMessageBus.
