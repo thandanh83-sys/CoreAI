@@ -18,6 +18,7 @@ export const AgentRegistry = {
   register(agent,{componentId=null}={}) {
     const info = agent?.agentInfo;
     if (!info || typeof info !== "object" || typeof info.key !== "string" || !info.key.trim()) throw new TypeError("Agent must expose agentInfo.key");
+    if (info.id !== undefined && info.id !== "agent:" + info.key) throw new Error("Agent entity id must match its stable key: " + info.key);
     if (!info.capabilities || typeof info.capabilities !== "object") throw new TypeError("Agent must expose agentInfo.capabilities");
     if (AgentMap[info.key]) throw new Error("Duplicate agent key: " + info.key);
     for (const [capability,methodName] of Object.entries(info.capabilities)) {
