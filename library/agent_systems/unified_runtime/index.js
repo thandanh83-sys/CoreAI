@@ -69,6 +69,10 @@ export class UnifiedRuntime {
     return {ok: false, status: "safe_failure", code, stage, requestId, ...details};
   }
 
+  async handlePlatformRequest(envelope, {principal, signal = null} = {}) {
+    return this.handle(envelope, {trustedPrincipal: principal, signal});
+  }
+
   async handle(envelope, {trustedPrincipal, signal = null} = {}) {
     const requestId = isRecord(envelope) && typeof envelope.requestId === "string" ? envelope.requestId : null;
     let principal;
