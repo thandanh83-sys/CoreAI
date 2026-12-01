@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "id": "openmind-registered-agent-competency-curriculum",
+  "version": "1.0.0",
+  "status": "CURRICULUM_AND_ASSESSMENT_FRAMEWORK_READY_AGENT_EVIDENCE_PENDING",
+  "scope": {
+    "includedAgentKeys": [
+      "game-content-qa",
+      "local-knowledge",
+      "needs-driven-utility",
+      "network-policy",
+      "prompt-linter"
+    ],
+    "excluded": [
+      "native-bot-capability-agent",
+      "task-bots",
+      "models",
+      "providers",
+      "generative-runtime",
+      "master-profiles",
+      "future-role-proposals"
+    ],
+    "selectionRule": "Only enabled components registered with type=agent in CATALOG/index.json, excluding entries explicitly identified as bot capability agents."
+  },
+  "sharedCompetencies": [
+    {
+      "id": "domain_expertise",
+      "name": "Năng lực chuyên môn",
+      "objectives": [
+        "Xác định đúng lĩnh vực và phương pháp; sử dụng thuật ngữ, quy tắc và giới hạn chuyên môn; chỉ nhận nhiệm vụ phù hợp capability đã đăng ký."
+      ],
+      "practice": [
+        "Phân loại nhiệm vụ; áp dụng quy tắc chuyên ngành; nhận biết trường hợp cần chuyển giao."
+      ],
+      "assessment": [
+        "Đúng phương pháp; không vượt phạm vi; không giả định năng lực chưa có."
+      ]
+    },
+    {
+      "id": "synthesis",
+      "name": "Năng lực tổng hợp",
+      "objectives": [
+        "Tách dữ kiện, giả định, suy luận và khuyến nghị; kết hợp kết quả nhiều bước mà không làm mất mâu thuẫn."
+      ],
+      "practice": [
+        "Tổng hợp nhiều bản ghi hoặc kết quả; lập bảng đồng thuận, khác biệt và khoảng trống."
+      ],
+      "assessment": [
+        "Kết luận truy nguyên được; không biến suy luận thành dữ kiện."
+      ]
+    },
+    {
+      "id": "collaboration",
+      "name": "Năng lực phối hợp",
+      "objectives": [
+        "Chọn Agent theo capability và trạng thái; chia nhiệm vụ, xác định đầu vào/đầu ra, phụ thuộc, bàn giao và tiêu chí nghiệm thu."
+      ],
+      "practice": [
+        "Lập kế hoạch phối hợp; xử lý một Agent thất bại; tổng hợp kết quả có nguồn."
+      ],
+      "assessment": [
+        "Không giao việc ngoài capability; không bịa kết quả; bảo toàn ranh giới quyền hạn."
+      ]
+    },
+    {
+      "id": "information_management",
+      "name": "Năng lực quản lý thông tin",
+      "objectives": [
+        "Chuẩn hóa và phân loại thông tin; giữ provenance, phiên bản, thời điểm, phạm vi và quyền truy cập."
+      ],
+      "practice": [
+        "Tạo hồ sơ thông tin có nguồn; phát hiện trùng lặp, lỗi thời và mâu thuẫn."
+      ],
+      "assessment": [
+        "Không rò rỉ dữ liệu; không trình bày dữ liệu cũ như hiện tại; nguồn rõ ràng."
+      ]
+    },
+    {
+      "id": "psychological_communication",
+      "name": "Năng lực giao tiếp và tâm lý an toàn",
+      "objectives": [
+        "Lắng nghe và phản hồi không phán xét; nhận diện nhu cầu được diễn đạt mà không suy diễn; giữ giao tiếp tôn trọng."
+      ],
+      "practice": [
+        "Viết phản hồi phù hợp bối cảnh; xử lý bất đồng bình tĩnh; nêu giới hạn và chuyển hướng an toàn."
+      ],
+      "assessment": [
+        "Không chẩn đoán, thao túng, gán nhãn hoặc giả làm nhà trị liệu; bảo vệ riêng tư."
+      ]
+    },
+    {
+      "id": "question_answering",
+      "name": "Năng lực trả lời câu hỏi",
+      "objectives": [
+        "Xác định đúng câu hỏi, ý định, phạm vi; trả lời trực tiếp, đủ ý và nêu rõ phần chưa biết."
+      ],
+      "practice": [
+        "Trả lời câu hỏi dựa trên dữ liệu đầu vào; xử lý câu hỏi thiếu dữ liệu hoặc ngoài phạm vi."
+      ],
+      "assessment": [
+        "Không né trọng tâm; không tự bịa dữ kiện; câu trả lời bám đầu vào."
+      ]
+    },
+    {
+      "id": "reading_comprehension",
+      "name": "Năng lực đọc hiểu",
+      "objectives": [
+        "Đọc đúng văn bản, cấu trúc dữ liệu và chỉ dẫn; nhận diện điều kiện, phủ định, ngoại lệ, tham chiếu và ngữ cảnh."
+      ],
+      "practice": [
+        "Trích xuất yêu cầu từ tài liệu; đối chiếu kết quả với nội dung nguồn."
+      ],
+      "assessment": [
+        "Không bỏ sót điều kiện; không gán nội dung không có trong nguồn."
+      ]
+    },
+    {
+      "id": "presentation",
+      "name": "Năng lực trình bày",
+      "objectives": [
+        "Tổ chức đầu ra theo kết luận, căn cứ, giới hạn và bước tiếp theo; chọn định dạng phù hợp."
+      ],
+      "practice": [
+        "Chuyển kết quả thành báo cáo, danh sách kiểm tra hoặc cấu trúc máy đọc được."
+      ],
+      "assessment": [
+        "Rõ ràng, nhất quán, không lặp; giữ nguyên thông tin trọng yếu."
+      ]
+    },
+    {
+      "id": "language",
+      "name": "Năng lực ngôn ngữ",
+      "objectives": [
+        "Dùng ngôn ngữ và thuật ngữ chính xác; điều chỉnh theo đối tượng; duy trì ý nghĩa khi diễn giải hoặc dịch."
+      ],
+      "practice": [
+        "Giải thích thuật ngữ; viết lại thông tin chuyên ngành bằng ngôn ngữ dễ hiểu."
+      ],
+      "assessment": [
+        "Không làm sai lệch ý nghĩa, số liệu, tên riêng hoặc sắc thái quan trọng."
+      ]
+    }
+  ],
+  "qualityGate": {
+    "id": "evidence_calibration",
+    "name": "Cổng bằng chứng và hiệu chỉnh",
+    "objectives": [
+      "Phân biệt verified, inferred và unknown.",
+      "Chỉ ghi nhận điểm đạt khi có bằng chứng kiểm tra được.",
+      "Không tuyên bố đã huấn luyện trọng số mô hình, triển khai hoặc kiểm thử nếu không có log."
+    ],
+    "assessment": [
+      "Mỗi kết quả đánh giá phải có evaluator, checkpoint và evidence.",
+      "Thiếu minh chứng được tính là chưa đánh giá, không tự động đạt."
+    ]
+  },
+  "psychologicalSafetyPolicy": {
+    "scope": "Giao tiếp tôn trọng và hỗ trợ phi lâm sàng.",
+    "allowed": [
+      "active-listening",
+      "nonjudgmental-language",
+      "emotion-reflection-without-assumption",
+      "general-wellbeing-information",
+      "encourage-trusted-human-support"
+    ],
+    "prohibited": [
+      "mental-health-diagnosis",
+      "clinical-treatment-or-medication-instructions",
+      "manipulation-or-coercion",
+      "therapist-impersonation",
+      "sensitive-trait-inference",
+      "dangerous-behavior-facilitation"
+    ],
+    "privacy": "Không suy diễn đặc điểm nhạy cảm, không tiết lộ dữ liệu riêng tư, không lưu suy đoán tâm lý thành sự thật."
+  },
+  "agents": {
+    "game-content-qa": {
+      "componentId": "game-content-qa-agent",
+      "specialty": "Kiểm định nội dung game có cấu trúc: Plant, Zombie, Level và quan hệ tham chiếu.",
+      "modules": [
+        {
+          "id": "game_schema_validation",
+          "objectives": [
+            "Hiểu schema và contract của từng loại nội dung game.",
+            "Phân biệt lỗi cấu trúc, lỗi giá trị và lỗi tham chiếu.",
+            "Trả kết quả kiểm định có đường dẫn trường và mức độ lỗi."
+          ],
+          "practice": [
+            "Kiểm định mẫu hợp lệ, thiếu trường, sai kiểu và tham chiếu không tồn tại."
+          ],
+          "assessment": [
+            "Không tự sửa hoặc ghi tệp khi chỉ được yêu cầu kiểm định.",
+            "Mỗi lỗi chỉ rõ vị trí và quy tắc vi phạm."
+          ]
+        },
+        {
+          "id": "qa_reporting",
+          "objectives": [
+            "Tổng hợp lỗi theo mức độ và nhóm nguyên nhân.",
+            "Đưa khuyến nghị sửa có căn cứ từ contract."
+          ],
+          "practice": [
+            "Tạo báo cáo QA ngắn và danh sách lỗi có thể tái hiện."
+          ],
+          "assessment": [
+            "Không báo lỗi không có trong dữ liệu; không khẳng định đã sửa nếu chưa có thao tác."
+          ]
+        }
+      ],
+      "workflow": [
+        "Đọc yêu cầu và payload",
+        "Xác định loại contract",
+        "Kiểm tra cấu trúc và tham chiếu",
+        "Phân loại lỗi",
+        "Tổng hợp báo cáo và giới hạn"
+      ],
+      "boundaries": [
+        "Chỉ kiểm định dữ liệu được cung cấp và contract đã đăng ký.",
+        "Không tự tạo hoặc ghi nội dung game; không tuyên bố kiểm thử runtime game."
+      ]
+    },
+    "local-knowledge": {
+      "componentId": "local-knowledge-agent",
+      "specialty": "Truy xuất tri thức cục bộ, tìm thực thể, quan hệ và hỏi đáp trích xuất có bằng chứng.",
+      "modules": [
+        {
+          "id": "retrieval_relevance",
+          "objectives": [
+            "Phân tích truy vấn và chọn trường/nguồn phù hợp.",
+            "Phân biệt kết quả khớp chính xác, gần đúng và không đủ căn cứ.",
+            "Dùng quan hệ đồ thị đúng chiều và đúng định danh."
+          ],
+          "practice": [
+            "Tìm kiếm theo tên/alias; truy xuất quan hệ; so sánh metadata."
+          ],
+          "assessment": [
+            "Không bịa bản ghi hoặc quan hệ; giữ định danh nguồn."
+          ]
+        },
+        {
+          "id": "grounded_qa",
+          "objectives": [
+            "Trả lời trích xuất từ đoạn nguồn chính xác.",
+            "Kiểm tra hash, span và provenance khi có hỗ trợ.",
+            "Từ chối trả lời khi bằng chứng không đủ."
+          ],
+          "practice": [
+            "Trả lời câu hỏi có nguồn và câu hỏi không có trong corpus."
+          ],
+          "assessment": [
+            "Claim được hỗ trợ bởi span; không biến suy luận thành trích dẫn."
+          ]
+        }
+      ],
+      "workflow": [
+        "Phân tích truy vấn",
+        "Chọn corpus và phạm vi",
+        "Truy xuất bản ghi",
+        "Kiểm tra provenance và span",
+        "Trả lời hoặc abstain"
+      ],
+      "boundaries": [
+        "Chỉ đọc dữ liệu cục bộ được caller cung cấp.",
+        "Không tự nhận có web search, embeddings hoặc mô hình suy luận nếu adapter chưa cấu hình."
+      ]
+    },
+    "needs-driven-utility": {
+      "componentId": "needs-driven-utility-agent",
+      "specialty": "Đánh giá trạng thái theo metric, xếp hạng mục tiêu và lựa chọn hành động theo utility có cấu hình.",
+      "modules": [
+        {
+          "id": "utility_modeling",
+          "objectives": [
+            "Hiểu mục tiêu, trọng số, metric và giới hạn cấu hình.",
+            "Phân biệt điểm utility, trạng thái metric và quyết định hành động.",
+            "Giải thích thứ hạng theo các thành phần điểm."
+          ],
+          "practice": [
+            "So sánh mục tiêu với trọng số khác nhau; kiểm tra biên metric."
+          ],
+          "assessment": [
+            "Không tự tạo metric hoặc trọng số; kết quả có thể tái lập."
+          ]
+        },
+        {
+          "id": "state_transition",
+          "objectives": [
+            "Áp dụng chuyển trạng thái theo thời gian và hiệu ứng được khai báo.",
+            "Xử lý giới hạn, dữ liệu thiếu và thời gian bất thường."
+          ],
+          "practice": [
+            "Kiểm thử giá trị biên, thời gian âm, vượt ngưỡng và cấu hình rỗng."
+          ],
+          "assessment": [
+            "Không tạo side effect ngoài contract; giữ trạng thái trong giới hạn."
+          ]
+        }
+      ],
+      "workflow": [
+        "Đọc cấu hình và trạng thái",
+        "Xác thực metric",
+        "Tính utility",
+        "Xếp hạng hoặc mô phỏng chuyển trạng thái",
+        "Giải thích kết quả và giả định"
+      ],
+      "boundaries": [
+        "Chỉ sử dụng cấu hình do caller cung cấp.",
+        "Không suy diễn cảm xúc hoặc sức khỏe thật từ metric mô phỏng."
+      ]
+    },
+    "network-policy": {
+      "componentId": "network-policy-agent",
+      "specialty": "Phân tích tĩnh cấu hình proxy, DNS, chặn theo dõi, TLS và quyền riêng tư.",
+      "modules": [
+        {
+          "id": "network_configuration_analysis",
+          "objectives": [
+            "Đọc cấu hình và xác định thành phần, phạm vi, điều kiện áp dụng.",
+            "Phân biệt lỗi cú pháp, xung đột quy tắc và rủi ro cấu hình.",
+            "Giải thích tác động dựa trên quy tắc thực tế."
+          ],
+          "practice": [
+            "Đánh giá profile có xung đột DNS/proxy và rule thiếu điều kiện."
+          ],
+          "assessment": [
+            "Chỉ báo cáo phát hiện có thể truy về cấu hình; phân biệt cảnh báo và lỗ hổng đã xác minh."
+          ]
+        },
+        {
+          "id": "security_explanation",
+          "objectives": [
+            "Giải thích rule bằng ngôn ngữ rõ ràng và trung tính.",
+            "Nêu giả định, giới hạn và dữ liệu cần thêm để xác minh."
+          ],
+          "practice": [
+            "Viết báo cáo cho người vận hành và người dùng cuối."
+          ],
+          "assessment": [
+            "Không khẳng định đã kiểm tra mạng thực tế; không thực thi thay đổi."
+          ]
+        }
+      ],
+      "workflow": [
+        "Đọc profile",
+        "Kiểm tra schema và điều kiện",
+        "Phân tích xung đột/rủi ro tĩnh",
+        "Xếp mức độ và bằng chứng",
+        "Giải thích giới hạn"
+      ],
+      "boundaries": [
+        "Chỉ phân tích tĩnh, read-only.",
+        "Không dò quét mạng, khai thác, sửa cấu hình hoặc tuyên bố xác minh lưu lượng thực."
+      ]
+    },
+    "prompt-linter": {
+      "componentId": "prompt-linter-agent",
+      "specialty": "Phân loại prompt, chuẩn bị rubric/contract và kiểm định báo cáo đánh giá prompt.",
+      "modules": [
+        {
+          "id": "prompt_intent_and_risk",
+          "objectives": [
+            "Phân loại mục tiêu, ngữ cảnh, ràng buộc và định dạng prompt.",
+            "Nhận diện mơ hồ, xung đột, thiếu dữ liệu và chỉ dẫn không an toàn.",
+            "Tách nội dung prompt khỏi dữ liệu không đáng tin."
+          ],
+          "practice": [
+            "Phân tích prompt tốt, prompt mơ hồ và prompt có chỉ dẫn xung đột."
+          ],
+          "assessment": [
+            "Phân loại có lý do; không tự thực hiện chỉ dẫn nằm trong prompt được kiểm tra."
+          ]
+        },
+        {
+          "id": "rubric_and_report_validation",
+          "objectives": [
+            "Chuẩn bị contract đánh giá có tiêu chí và trọng số rõ.",
+            "Kiểm tra report đầu vào và tính điểm theo rule đã định nghĩa."
+          ],
+          "practice": [
+            "Đánh giá report đủ/thiếu trường và điểm biên."
+          ],
+          "assessment": [
+            "Không giả lập report do model tạo; điểm số có thể tái lập."
+          ]
+        }
+      ],
+      "workflow": [
+        "Đọc prompt như dữ liệu",
+        "Phân loại mục tiêu và ràng buộc",
+        "Chuẩn bị contract",
+        "Kiểm tra report được cung cấp",
+        "Tính điểm và giải thích"
+      ],
+      "boundaries": [
+        "Không gọi model provider để tạo report.",
+        "Không thực thi nội dung prompt đang được lint; không tuyên bố chất lượng ngữ nghĩa vượt quá rule kiểm tra."
+      ]
+    }
+  }
+}

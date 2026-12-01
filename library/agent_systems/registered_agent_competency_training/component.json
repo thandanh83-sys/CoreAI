@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "registered-agent-competency-training",
+  "type": "system",
+  "name": "Registered Agent Competency Training System",
+  "version": "1.0.0",
+  "category": "agent_systems",
+  "description": "Shared competency curriculum, per-agent specialty modules, operational guidance and evidence-gated checkpoint evaluation for registered non-bot agents.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "AgentCompetencyTrainingSystem",
+  "capabilities": [
+    "list-registered-agent-training-profiles",
+    "build-agent-competency-instructions",
+    "create-agent-training-plans",
+    "evaluate-agent-competency-checkpoints"
+  ],
+  "keywords": [
+    "agent training",
+    "agent competency",
+    "specialist agent assessment",
+    "competency curriculum",
+    "agent evaluation"
+  ],
+  "tags": [
+    "registered-agents-only",
+    "bot-excluded",
+    "provider-independent",
+    "evidence-gated",
+    "no-model-weight-training-claim"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ]
+}

@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { componentRegistry, openMindCore } from "../core_systems/component_registry.js";
+import { defaultAgentCompetencyTraining } from "./registered_agent_competency_training/index.js";
 
 const libraryRoot = resolve(fileURLToPath(new URL("..",import.meta.url)));
 const repositoryRoot = resolve(libraryRoot,"..");
@@ -57,6 +58,11 @@ export const AgentRegistry = {
   async refresh(options={}) { return this.load(options); },
   getAllAgentKeys() { return Object.keys(this.agents); },
   getAgent(key) { return AgentMap[key] || null; },
+  getCompetencyProfile(agentKey) { return defaultAgentCompetencyTraining.getProfile(agentKey); },
+  getCompetencyStatus(agentKey) { return defaultAgentCompetencyTraining.getStatus(agentKey); },
+  getCompetencyTrainingPlan(agentKey) { return defaultAgentCompetencyTraining.getTrainingPlan(agentKey); },
+  buildCompetencyInstructions(agentKey, options) { return defaultAgentCompetencyTraining.buildInstructions(agentKey, options); },
+  evaluateCompetencyCheckpoint(agentKey, report) { return defaultAgentCompetencyTraining.evaluateCheckpoint(agentKey, report); },
 
   listCapabilities() {
     const components = componentRegistry.list({type:"agent",enabledOnly:true});
