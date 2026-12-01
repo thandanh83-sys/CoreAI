@@ -523,6 +523,7 @@ export class UnifiedBotRuntime {
         return {ok:false,status:"blocked",code:"BOT_EXECUTION_DENIED",botId:selected,taskId:runId};
       }
       let result;
+      let taskBotResources=this.taskBotResourceLoader?.getStatus(selected)||null;
       if (payload.hostGoal!==undefined) {
         result=await this._runHostGoal(bot,payload,{signal:deadline.signal,taskId:runId});
       } else {
