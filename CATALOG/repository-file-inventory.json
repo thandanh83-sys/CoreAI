@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_from": "Complete recursive Git tree at 9162a3d792370a39f64735849f8797163f27e9bf; refreshed to include 12 existing unindexed files and five new AI resource organization files plus architecture shard part-012.",
+  "generated_from": "Complete recursive Git tree at a00d732fbcf0dd5c3124269dde52cf2503602238; refreshed documentation and repository AI resource map references.",
   "branch": "main",
-  "snapshot_commit": "9162a3d792370a39f64735849f8797163f27e9bf",
+  "snapshot_commit": "a00d732fbcf0dd5c3124269dde52cf2503602238",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
@@ -156,7 +156,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 192491,
+      "size": 192409,
       "mode": "100644"
     },
     {
@@ -841,12 +841,12 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 4018,
+      "size": 4065,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
-      "size": 3343,
+      "size": 3475,
       "mode": "100644"
     },
     {
@@ -886,7 +886,7 @@
     },
     {
       "path": "docs/OPENMIND_REPOSITORY_MAP.md",
-      "size": 13717,
+      "size": 15660,
       "mode": "100644"
     },
     {
@@ -936,7 +936,7 @@
     },
     {
       "path": "docs/README.md",
-      "size": 5901,
+      "size": 6203,
       "mode": "100644"
     },
     {
@@ -5455,6 +5455,6 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
-  "verification_note": "Verified against complete main tree 9162a3d792370a39f64735849f8797163f27e9bf; 1,020 parent blobs and 64 submodule gitlinks. Existing Bot Skills and competency benchmark files are preserved and now indexed.",
+  "verification_note": "Inventory and map verified against parent tree a00d732fbcf0dd5c3124269dde52cf2503602238; 1,020 tracked blobs and 64 submodule gitlinks.",
   "count": 1020
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "9162a3d792370a39f64735849f8797163f27e9bf",
-  "generated_from": "Refreshed from complete main tree 9162a3d792370a39f64735849f8797163f27e9bf; incorporated 12 previously unindexed Bot competency/benchmark files and five new AI resource organization files, plus part-012.",
+  "source_snapshot_commit": "a00d732fbcf0dd5c3124269dde52cf2503602238",
+  "generated_from": "Repository map and inventory synchronized after AI resource organization commit a00d732fbcf0dd5c3124269dde52cf2503602238.",
   "coverage": {
     "tree_truncated": false,
     "tracked_file_paths": 1020,

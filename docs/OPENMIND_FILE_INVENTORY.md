@@ -6,29 +6,30 @@ This page explains the top-level repository layout. The complete machine-readabl
 
 | Metric | Count |
 |---|---:|
-| Tracked file blobs | 1,002 |
+| Tracked file blobs | 1,020 |
 | Pinned submodule references | 64 |
-| Files plus submodule references | 1,066 |
-| Recursive Git tree entries | 1,430 |
-| Per-file architecture shards | 11 |
+| Files plus submodule references | 1,084 |
+| Recursive Git tree entries | 1,451 |
+| Per-file architecture shards | 12 |
 | Git tree truncated | No |
 
-**Snapshot base:** `bdbd6ad8153dca9ee3597484b02488c67d95585b` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
+**Snapshot base:** `a00d732fbcf0dd5c3124269dde52cf2503602238` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
 
 ## Repository layout
 
 | Directory | Responsibility |
 |---|---|
 | `.github/` | CI workflows and repository automation |
-| `agents/` | Agent-facing metadata and bot blueprints |
+| `agents/` | Agent discovery pointers and Bot blueprints |
+| `ai/`, `experts/` | Central AI resource map and shared domain-expert registry |
 | `assets/`, `css/`, `js/`, `pages/` | Static website presentation |
 | `CATALOG/` | Registry, discovery snapshots, schema references, inventory and architecture map |
 | `configs/`, `schemas/` | Configuration examples and typed contracts |
 | `deploy/` | Docker/Compose, Caddy, PostgreSQL, systemd, deployment scripts and adapter templates |
 | `docs/` | Architecture, audit, acceptance, security and usage documentation |
 | `experiments/`, `tools/` | Capability research, test fixtures and benchmarks |
-| `library/` | Native OpenMind runtime, agents, adapters, knowledge, memory, governance, models and tests |
-| `skills/`, `prompts/`, `playbooks/`, `knowledge/` | Declarative agent guidance, prompts, procedures and curated data |
+| `library/` | Native OpenMind runtime, Agent implementations, shared capabilities, experts, adapters, knowledge, memory, governance, models and tests |
+| `skills/`, `prompts/`, `playbooks/`, `knowledge/` | Independent Agent/Bot Skills, Prompts, procedures and curated data |
 | `sources/` | Upstream research snapshots and pinned submodules |
 | `scripts/` | Build, validation and audit tooling |
 | `training-data/` | Subject-separated OM-0 starter corpus |
@@ -36,18 +37,18 @@ This page explains the top-level repository layout. The complete machine-readabl
 ## Largest top-level areas
 
 | Root path | Files |
-| `library/` | 372 |
+| `library/` | 374 |
 | `sources/` | 351 |
 | `docs/` | 61 |
-| `CATALOG/` | 33 |
+| `CATALOG/` | 34 |
 | `assets/` | 32 |
 | `deploy/` | 26 |
 | `prompts/` | 22 |
-| `skills/` | 21 |
+| `skills/` | 30 |
 | `scripts/` | 17 |
 | `experiments/` | 13 |
 | `schemas/` | 12 |
-| `configs/` | 11 |
+| `configs/` | 12 |
 | `training-data/` | 9 |
 | `pages/` | 5 |
 

@@ -4,6 +4,9 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 
 ## Bắt đầu từ đây
 
+- [Bản đồ tài nguyên AI](../ai/README.md) — điểm điều hướng cho Agents, Bots, Skills, Prompts, shared Experts và runtime AI.
+- [Registry Agent](../agents/registry.json) và [Registry chuyên gia](../experts/registry.json) — discovery pointers, không thay thế registry runtime.
+
 | Tài liệu | Dùng khi cần |
 |---|---|
 | [OpenMind Generative AI — Unified System Architecture](OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc hợp nhất AI tạo sinh: một entrypoint, 5 lớp trách nhiệm, provider, agent, bot, knowledge, governance và giới hạn implementation |\n| [Unified Runtime Architecture HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md) | HLD chi tiết: stage 0–7, control/data/feedback flow, contracts, governance và audit |

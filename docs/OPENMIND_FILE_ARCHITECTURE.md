@@ -1,7 +1,7 @@
 # OpenMind — Per-file Architecture Map
 
-**Branch:** `main` · **Snapshot base:** `bdbd6ad8153dca9ee3597484b02488c67d95585b` · **Verified:** 2026-12-01  
-**Coverage:** **1,002 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
+**Branch:** `main` · **Snapshot base:** `a00d732fbcf0dd5c3124269dde52cf2503602238` · **Verified:** 2026-12-01  
+**Coverage:** **1,020 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ This catalog assigns every tracked parent-repository file a stable ID, entity cl
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–010 are preserved. **Part-011 adds the 108 paths missing from the previous inventory plus this repository-map document and the shard itself.** The result is 1,002 records across 11 shards.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–010 are preserved. **Part-011 adds the 108 paths missing from the previous inventory plus this repository-map document and the shard itself.** The result is 1,020 records across 12 shards.
 
 The validator loads all shards and checks record count, stable IDs, unique paths, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -23,28 +23,28 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 
 | Entity class | Files |
 | `SourceReference` | 352 |
-| `Documentation` | 105 |
-| `TestBenchmark` | 98 |
-| `SchemaRule` | 81 |
+| `Documentation` | 107 |
+| `TestBenchmark` | 100 |
+| `SchemaRule` | 82 |
 | `Module` | 69 |
 | `Unknown` | 33 |
 | `Asset` | 31 |
 | `Core` | 30 |
-| `MetadataCatalog` | 29 |
+| `MetadataCatalog` | 32 |
 | `Tooling` | 29 |
 | `Configuration` | 21 |
 | `KnowledgeData` | 21 |
 | `AI` | 20 |
 | `Playbook` | 20 |
-| `PromptTemplate` | 19 |
+| `PromptTemplate` | 28 |
 | `Agent` | 12 |
 | `PlatformAdapter` | 12 |
-| `ArchitectureMetadata` | 8 |
+| `ArchitectureMetadata` | 9 |
 | `UI` | 8 |
 | `Proxy` | 2 |
 | `Platform` | 1 |
 | `Bot` | 1 |
-| **Total** | **1002** |
+| **Total** | **1020** |
 
 ## Registry snapshot
 
@@ -57,7 +57,7 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | Proxy references | 200 | Reference taxonomy, not 200 live gateways |
 | Submodule pointers | 64 | Pinned repositories; inner trees are outside the parent inventory |
 
-**Review state:** 213 file records are flagged for content review. New entries in part-011 use conservative path-only evidence unless the resource is the map document or generated shard itself. Read source, tests and actual consumers before promoting runtime/composability claims.
+**Review state:** 225 file records are flagged for content review. New entries in part-012 includes the newly discovered Bot Skill and benchmark paths as path-only evidence unless the resource is the map document or generated shard itself. Read source, tests and actual consumers before promoting runtime/composability claims.
 
 ## Per-file contract
 
