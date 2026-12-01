@@ -88,9 +88,19 @@ test("PostgreSQL identity message queue leases work concurrently and dead-letter
       retryDelayMs: 0, maxAttempts: 1
     });
     assert.equal(deadLetter.status, "dead_letter");
+    await queue.enqueue({
+      id: "worker-crash", kind: "request", sender: "om-master:primary",
+      recipient: "agent:knowledge", type: "agent.message",
+      payload: {recovery: true}, traceId: "worker-crash"
+    });
+    const abandoned = await queue.claim({workerId: "worker-crashed", limit: 1, leaseMs: 1000, maxAttempts: 1});
+    assert.equal(abandoned.length, 1);
+    await new Promise(resolve => setTimeout(resolve, 1100));
+    const recovered = await queue.claim({workerId: "worker-recovery", limit: 1, leaseMs: 1000, maxAttempts: 1});
+    assert.equal(recovered.length, 0);
     const status = await queue.getStatus();
     assert.equal(status.counts.delivered, 1);
-    assert.equal(status.counts.dead_letter, 1);
+    assert.equal(status.counts.dead_letter, 2);
     assert.equal(status.counts.processing, 8);
   } finally {
     await pool.query(`DROP TABLE IF EXISTS ${tableName}`);
