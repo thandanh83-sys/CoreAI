@@ -244,13 +244,13 @@
     "authority_boundary": "Every Master must pass plan verification, capability policy, authorization and HostAgent. Identity and message delivery never grant execution permission."
   },
   "coverage": {
-    "parent_repository_files": 1034,
-    "parent_repository_file_ids": 1034,
+    "parent_repository_files": 1035,
+    "parent_repository_file_ids": 1035,
     "file_map_shards": 13,
     "submodule_gitlinks": 64,
     "submodule_internal_files_mapped": 0,
     "files_requiring_content_review": 234,
-    "snapshot_commit": "8419ef98b9c43d50fd24c21d481a0fa6bf2f6caf",
-    "note": "Refresh when file paths, Master profiles, Agent entrypoints, or bot IDs change."
+    "snapshot_commit": "0901362468a343d1f4dbe8db67d1cf29f0cf7213",
+    "note": "Counts describe the main-branch snapshot 0901362468a343d1f4dbe8db67d1cf29f0cf7213, including this identity catalog. The file architecture map and repository inventory are refreshed in subsequent catalog commits."
   }
 }
