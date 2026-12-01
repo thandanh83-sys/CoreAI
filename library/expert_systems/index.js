@@ -11,7 +11,7 @@ export class ExpertRegistry {
     const id = info.id.trim();
     if (this.experts.has(id)) throw new Error("Duplicate expert id: " + id);
     const record = Object.freeze({
-      expertInfo:Object.freeze({ id, domain:info.domain.trim(), description:String(info.description ?? ""), keywords:Object.freeze(Array.isArray(info.keywords) ? [...info.keywords] : []) }),
+      expertInfo:Object.freeze({ id, entityId:"expert:" + id, entityType:"expert", domain:info.domain.trim(), description:String(info.description ?? ""), keywords:Object.freeze(Array.isArray(info.keywords) ? [...info.keywords] : []) }),
       execute:expert.execute.bind(expert)
     });
     this.experts.set(id, record);
