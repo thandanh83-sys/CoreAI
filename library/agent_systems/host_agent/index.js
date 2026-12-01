@@ -95,6 +95,7 @@ export class HostAgent {
     capabilityPolicies = new Map(),
     authorizeCapability,
     verifyApproval,
+    verifyApprovedPlan,
     experienceArchive = null,
     scopeRouter = null,
     safetyInvariantChecker = null,
@@ -107,6 +108,9 @@ export class HostAgent {
     }
     if (verifyApproval !== undefined && typeof verifyApproval !== "function") {
       throw new TypeError("verifyApproval must be a function when provided");
+    }
+    if (verifyApprovedPlan !== undefined && typeof verifyApprovedPlan !== "function") {
+      throw new TypeError("verifyApprovedPlan must be a function when provided");
     }
     if (experienceArchive !== null && typeof experienceArchive.record !== "function") {
       throw new TypeError("experienceArchive must implement record() when provided");
@@ -132,6 +136,7 @@ export class HostAgent {
     this.capabilityPolicies = normalizePolicies(capabilityPolicies);
     this.authorizeCapability = authorizeCapability;
     this.verifyApproval = verifyApproval ?? null;
+    this.verifyApprovedPlan = verifyApprovedPlan ?? null;
     this.experienceArchive = experienceArchive;
     this.scopeRouter = scopeRouter;
     this.safetyInvariantChecker = safetyInvariantChecker;
@@ -143,6 +148,83 @@ export class HostAgent {
   plan(goal = {}) {
     if (!isRecord(goal)) throw new TypeError("goal must be an object");
     return this.planner.plan(goal);
+  }
+
+  /**
+   * Execute the exact plan approved by the unified governance gate.
+   * A separate trusted verifier must bind the decision to the supplied digest.
+   * The plan is converted to a temporary reviewed playbook so the normal
+   * HostAgent authorization, policy, approval, safety and DAG checks still run.
+   */
+  async runApprovedPlan(approved = {}, options = {}) {
+    if (!isRecord(approved) || !isRecord(options)) {
+      return {ok: false, status: "rejected", code: "INVALID_APPROVED_PLAN"};
+    }
+    const planEnvelope = approved.plan;
+    const plan = isRecord(planEnvelope?.plan) ? planEnvelope.plan : planEnvelope;
+    const digest = approved.planDigest;
+    const principal = options.principal;
+    if (!isRecord(plan) || !Array.isArray(plan.nodes) || plan.nodes.length < 1 ||
+        typeof digest !== "string" || !digest.trim() ||
+        typeof approved.intent !== "string" || !approved.intent.trim() ||
+        !isRecord(approved.governanceDecision) || approved.governanceDecision.decision !== "allow") {
+      return {ok: false, status: "rejected", code: "INVALID_APPROVED_PLAN"};
+    }
+    if (!this.verifyApprovedPlan) {
+      return {ok: false, status: "denied", code: "APPROVED_PLAN_VERIFIER_UNAVAILABLE"};
+    }
+    let verified = false;
+    try {
+      verified = await this.verifyApprovedPlan({
+        principal,
+        plan,
+        planDigest: digest,
+        governanceDecision: approved.governanceDecision,
+        requestId: approved.requestId ?? null
+      }) === true;
+    } catch {
+      verified = false;
+    }
+    if (!verified) return {ok: false, status: "denied", code: "APPROVED_PLAN_NOT_VERIFIED"};
+
+    const capabilities = [...new Set(plan.nodes.map(node => node?.capability).filter(
+      capability => typeof capability === "string" && capability.trim()
+    ))];
+    if (capabilities.length !== plan.nodes.length &&
+        plan.nodes.some(node => !isRecord(node) || typeof node.capability !== "string" || !node.capability.trim())) {
+      return {ok: false, status: "rejected", code: "INVALID_APPROVED_PLAN_NODES"};
+    }
+    const playbook = {
+      id: "unified-approved-plan",
+      version: "1.0.0",
+      description: "Immutable plan approved by the unified runtime governance gate.",
+      intents: [approved.intent.trim().toLocaleLowerCase()],
+      capabilities,
+      steps: plan.nodes.map(node => ({
+        id: node.id,
+        capability: node.capability,
+        dependsOn: Array.isArray(node.dependsOn) ? node.dependsOn : [],
+        requiresApproval: node.requiresApproval === true,
+        ...(node.agentKey ? {agentKey: node.agentKey} : {})
+      }))
+    };
+    const executor = new HostAgent({
+      playbooks: [playbook],
+      capabilityHandlers: this.capabilityHandlers,
+      capabilityPolicies: this.capabilityPolicies,
+      authorizeCapability: this.authorizeCapability,
+      ...(this.verifyApproval ? {verifyApproval: this.verifyApproval} : {}),
+      experienceArchive: this.experienceArchive,
+      scopeRouter: this.scopeRouter,
+      safetyInvariantChecker: this.safetyInvariantChecker,
+      auditLogger: this.auditLogger,
+      maxConcurrency: this.maxConcurrency,
+      timeoutMs: this.timeoutMs
+    });
+    return executor.run(
+      {intent: approved.intent.trim(), requestedCapabilities: capabilities},
+      options
+    );
   }
 
   async run(goal = {}, {
