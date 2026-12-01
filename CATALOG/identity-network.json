@@ -20,7 +20,8 @@
     "A file ID identifies metadata and provenance; it is not an execution capability, permission, or proof that the file is loaded.",
     "Runtime participants register an actor ID, implementation file ID, role, domain, message allowlist, event allowlist, and handler.",
     "A source file is not automatically an autonomous agent. Only executable components with explicit contracts may become runtime participants.",
-    "Submodule IDs identify pinned external repository boundaries; their internal files are not included in the parent repository map."
+    "Submodule IDs identify pinned external repository boundaries; their internal files are not included in the parent repository map.",
+    "Path-based om-file IDs are canonical within the current tree. A file rename changes its path ID and must be handled as an explicit identity migration."
   ],
   "masters": [
     {
@@ -33,17 +34,22 @@
       "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
       "configuration_file_id": "om-file:CATALOG/index.json",
       "responsibilities": [
-        "receive global goal",
-        "select and coordinate domain Masters",
-        "resolve cross-domain conflicts",
-        "collect partial results and reconcile final outcome",
-        "preserve governance and approval boundaries"
+        "accept the global goal and own the top-level coordination boundary",
+        "route requests to matching domain Masters",
+        "coordinate bounded parallel planning",
+        "collect partial results and per-domain status",
+        "dispatch independent approved tasks and preserve partial failures"
       ],
       "must_not": [
         "execute every specialist task itself",
         "bypass HostAgent or capability authorization",
         "grant permissions through messaging"
-      ]
+      ],
+      "planned_responsibilities": [
+        "semantic cross-domain conflict resolution",
+        "final synthesis of multiple specialist results into one unified answer"
+      ],
+      "construction_file_id": "om-file:library/agent_systems/registry.js"
     },
     {
       "id": "om-master:knowledge-master",
@@ -60,7 +66,8 @@
         "source grounding",
         "evidence and provenance",
         "knowledge graph and memory coordination"
-      ]
+      ],
+      "construction_file_id": "om-file:library/agent_systems/registry.js"
     },
     {
       "id": "om-master:workflow-master",
@@ -77,7 +84,8 @@
         "workflow planning",
         "dispatch and scheduling",
         "dependency and retry coordination"
-      ]
+      ],
+      "construction_file_id": "om-file:library/agent_systems/registry.js"
     },
     {
       "id": "om-master:quality-master",
@@ -94,7 +102,8 @@
         "quality review",
         "safety and policy checks",
         "audit and regression evidence"
-      ]
+      ],
+      "construction_file_id": "om-file:library/agent_systems/registry.js"
     },
     {
       "id": "om-master:language-master",
@@ -111,7 +120,8 @@
         "editing and localization",
         "dialogue and literature tasks",
         "response clarity and normalization"
-      ]
+      ],
+      "construction_file_id": "om-file:library/agent_systems/registry.js"
     }
   ],
   "agents": [
@@ -233,7 +243,17 @@
       "replay after restart",
       "automatic participant discovery for every file",
       "distributed delivery guarantees"
-    ]
+    ],
+    "runtime_registration": {
+      "masters": "REGISTERED_AS_IDENTITY_MESSAGE_BUS_PARTICIPANTS",
+      "agents": "AGENT_REGISTRY_ENTRIES_EXIST_BUT_AUTOMATIC_MESSAGE_BUS_PARTICIPANT_BRIDGE_IS_NOT_IMPLEMENTED",
+      "bots": "BLUEPRINT_REGISTRY_ONLY_UNTIL_RUNTIME_HANDLERS_ARE_CONFIRMED"
+    },
+    "self_identification": {
+      "api": "FileIdentityRegistry.identifySelf(import.meta.url)",
+      "status": "LOOKUP_SUPPORTED_BUT_NOT_AUTOMATICALLY_INJECTED_INTO_EVERY_MODULE",
+      "note": "A module must call the API while loaded; static assets, docs, prompts and datasets remain addressable resources rather than running participants."
+    }
   },
   "orchestration": {
     "strategy": "PRIMARY_CONDUCTOR_WITH_DOMAIN_SECONDARIES",
