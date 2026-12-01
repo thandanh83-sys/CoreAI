@@ -470,6 +470,11 @@ test("Master Council promotes a healthy secondary and rebuilds the primary hiera
  assert.equal(promoted.primaryId,"knowledge");
  assert.equal(promoted.previousPrimaryId,"primary");
  assert.equal(council.primaryId,"knowledge");
+ const status=council.getStatus();
+ assert.equal(status.totalMasters,3);
+ assert.equal(status.primaryCount,1);
+ assert.equal(status.secondaryCount,2);
+ assert.equal(status.messageBus.participantCount,3);
  const masters=council.listMasters();
  assert.equal(masters.filter(item=>item.role==="primary").length,1);
  assert.equal(masters.find(item=>item.id==="primary").parentId,"knowledge");
