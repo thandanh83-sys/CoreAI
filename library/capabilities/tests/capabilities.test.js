@@ -79,3 +79,11 @@ test("capability registry keeps each function addressable independently", async 
   assert.equal(classifyIntelligenceEntity({type:"bot",id:"study-tutor"}),"bot");
   assert.throws(() => classifyIntelligenceEntity({type:"ai_system",generative:true}),/Generative models/);
 });
+
+test("existing Vietnamese literature specialist network can register as domain experts", async () => {
+  const { registerVietnameseLiteratureExperts } = await import("../../expert_systems/vietnamese_literature.js");
+  const registry = new ExpertRegistry();
+  const result = registerVietnameseLiteratureExperts({registry,knowledge:{}});
+  assert.equal(result.registered.length,11);
+  assert.ok(registry.resolve("Poetics and Literary Dictionary"));
+});
