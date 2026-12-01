@@ -177,7 +177,7 @@ Rules:
 - Enforce access control, retention, deletion and privacy classification. Append-only does not mean data can never be deleted under an approved retention/deletion process.
 - Commit required final audit metadata before output egress. If mandatory audit is unavailable, do not claim a fully completed audited operation; apply the configured fail-closed policy.
 
-**Current implementation note:** `AuditLogger` is a local metadata journal with a SHA-256 hash chain backed by `VersionedStateStore`. It detects accidental or unsophisticated edits; it is not a signed, remote, tamper-proof distributed ledger. `ExperienceArchive` and `UnifiedMemory` are separate scoped local stores, not one shared distributed context service.
+**Current implementation note:** `AuditLogger` remains a local metadata journal with a SHA-256 hash chain backed by `VersionedStateStore`. `PostgresAuditLedger` now provides a shared transactional per-scope hash chain using PostgreSQL row locks and append-only event rows; the repository includes a real PostgreSQL concurrency/tamper-detection CI test. It is not a digital signature service and does not prevent a database superuser from rewriting all history. Production use requires the supplied least-privilege role, off-host backups and operational monitoring. `ExperienceArchive` and `UnifiedMemory` remain separate scoped local stores, not one shared distributed context service.
 
 ## 5. Capability Registry and Core Ecosystem
 
