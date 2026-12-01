@@ -14,6 +14,6 @@
     "ai:plan": "node data_and_model_adapters/model_provider_router/index.js plan",
     "ai:health": "node data_and_model_adapters/model_provider_router/index.js health",
     "ai:gateway": "node adapters/model_gateway/server.js",
-    "gateway:start": "node data_and_model_adapters/model_provider_router/gateway/cli.js"
+    "gateway:start": "node adapters/model_gateway/server.js"
   }
 }
