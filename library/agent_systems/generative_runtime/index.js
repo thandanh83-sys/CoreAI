@@ -665,13 +665,14 @@ export class OpenMindGenerativeRuntime {
           } catch {
             verification = false;
           }
-          if (verification !== true && verification?.verified !== true) {
+          if (!isRecord(verification) || verification.verified !== true ||
+              typeof verification.approvalId !== "string" || !/^[a-zA-Z0-9._:-]{1,128}$/.test(verification.approvalId)) {
             return {decision: "deny", reasonCode: "plan-approval-not-verified", code: "PLAN_APPROVAL_NOT_VERIFIED"};
           }
           return {
             decision: "allow",
             reasonCode: "host-plan-approval-verified",
-            approvalId: typeof verification?.approvalId === "string" ? verification.approvalId : null
+            approvalId: verification.approvalId
           };
         }
       },
