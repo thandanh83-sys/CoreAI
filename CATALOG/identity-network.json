@@ -377,7 +377,23 @@
       "engineering",
       "models",
       "multimodal"
-    ]
+    ],
+    "master_failover": {
+      "mode": "HOST_SUPERVISED",
+      "api": "OpenMindMasterCouncil.promoteBestAvailable({isHealthy,exclude,reason})",
+      "manual_api": "OpenMindMasterCouncil.promoteMaster(masterId,{expectedPrimaryId,reason})",
+      "behavior": [
+        "one active primary at a time",
+        "re-registers Master participant roles on promotion",
+        "reparents secondary Masters to the promoted primary",
+        "rejects stale promotion attempts using expectedPrimaryId"
+      ],
+      "constraints": [
+        "health probes must be supplied by the host",
+        "promotion is not automatic without a supervisor",
+        "in-flight requests during promotion may time out and should be retried with idempotent trace IDs"
+      ]
+    }
   },
   "coverage": {
     "parent_repository_files": 1043,
