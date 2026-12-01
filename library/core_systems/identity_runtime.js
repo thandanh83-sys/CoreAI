@@ -38,6 +38,42 @@ export class OpenMindIdentityRuntime {
     };
   }
 
+  resolve(reference) {
+    const file = this.identify(reference);
+    if (file.ok) return { kind: "file", ...file };
+    const participant = this.messageBus.listParticipants().find(item => item.id === reference);
+    if (participant) return { ok: true, kind: "participant", participant };
+    const master = this.masterCouncil?.listMasters().find(item => item.id === reference);
+    if (master) return { ok: true, kind: "master", master };
+    return { ok: false, status: "not_found", code: "IDENTITY_NOT_FOUND", reference };
+  }
+
+  async checkPermission({ principal, action, resource, context = {} } = {}) {
+    const allowed = await this._authorize({ principal, action, resource, context });
+    return { ok: true, allowed, effect: allowed ? "allow" : "deny", action };
+  }
+
+  async registerParticipant({ principal, participant, context = {} } = {}) {
+    if (!participant || typeof participant !== "object") {
+      return { ok: false, status: "rejected", code: "PARTICIPANT_REQUIRED" };
+    }
+    const identity = this.identityRegistry.get(participant.fileId);
+    if (!identity) return { ok: false, status: "rejected", code: "PARTICIPANT_FILE_IDENTITY_NOT_FOUND" };
+    const allowed = await this._authorize({
+      principal, action: "identity.participant.register",
+      resource: { id: participant.id, fileId: participant.fileId, role: participant.role },
+      context
+    });
+    if (!allowed) return { ok: false, status: "denied", code: "PARTICIPANT_REGISTRATION_DENIED" };
+    try {
+      const registered = this.messageBus.register(participant);
+      return { ok: true, status: "registered", participant: registered };
+    } catch (error) {
+      return { ok: false, status: "rejected", code: "PARTICIPANT_REGISTRATION_FAILED",
+        error: error instanceof Error ? error.message : String(error) };
+    }
+  }
+
   describeNetwork() {
     return {
       ok: true,
