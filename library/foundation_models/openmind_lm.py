@@ -4,12 +4,20 @@ from __future__ import annotations
 import argparse
 if __package__:
     from .om0_model import ByteTokenizer, ModelConfig, OpenMindDecoderLM, torch, TOKENIZER_VERSION, CHECKPOINT_SCHEMA_VERSION
-    from .om0_training import _read_teacher_jsonl, _read_corpus, _choose_device, _sample_batch, _estimate_loss, _load_checkpoint_file, train, load_model, generate
+    from .om0_training import _read_teacher_jsonl, _read_corpus, _choose_device, _sample_batch, _estimate_loss, _load_checkpoint_file, train, load_model, generate, inspect_checkpoint
     from .om0_server import serve
 else:
     from om0_model import ByteTokenizer, ModelConfig, OpenMindDecoderLM, torch, TOKENIZER_VERSION, CHECKPOINT_SCHEMA_VERSION
     from om0_training import _read_teacher_jsonl, _read_corpus, _choose_device, _sample_batch, _estimate_loss, _load_checkpoint_file, train, load_model, generate
     from om0_server import serve
+
+def checkpoint_status(args):
+    import json
+    result = inspect_checkpoint(args.checkpoint, args.device)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if not result["ok"]:
+        raise SystemExit(2)
+    return result
 
 def build_parser():
     parser = argparse.ArgumentParser(description="OpenMind OM-0 from-scratch byte-level language model")
@@ -52,6 +60,11 @@ def build_parser():
     serve_parser.add_argument("--host-port", type=int, default=8765)
     serve_parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
     serve_parser.set_defaults(handler=serve)
+
+    status_parser = commands.add_parser("status", help="Validate the configured OM-0 checkpoint and model weights")
+    status_parser.add_argument("--checkpoint", default="artifacts/openmind-om0.pt")
+    status_parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
+    status_parser.set_defaults(handler=checkpoint_status)
     return parser
 
 def main(argv: list[str] | None = None):
