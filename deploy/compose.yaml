@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16.4-alpine
+    image: postgres:16-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: openmind
@@ -38,6 +38,11 @@ services:
       OPENMIND_BASE_URL: ${OPENMIND_BASE_URL:?Set an HTTPS model endpoint reachable from this container}
       OPENMIND_MODEL: ${OPENMIND_MODEL:?Set OPENMIND_MODEL}
       OPENMIND_API_KEY: ${OPENMIND_API_KEY:-}
+      OPENMIND_MEDIA_ENABLED: ${OPENMIND_MEDIA_ENABLED:-false}
+      OPENMIND_VISION_MODEL: ${OPENMIND_VISION_MODEL:-gpt-4o-mini}
+      OPENMIND_TRANSCRIPTION_MODEL: ${OPENMIND_TRANSCRIPTION_MODEL:-whisper-1}
+      OPENMIND_SPEECH_MODEL: ${OPENMIND_SPEECH_MODEL:-gpt-4o-mini-tts}
+      OPENMIND_SPEECH_VOICE: ${OPENMIND_SPEECH_VOICE:-alloy}
     volumes:
       - ${OPENMIND_HOST_ADAPTER_DIR:?Set OPENMIND_HOST_ADAPTER_DIR to the host-adapter directory}:/run/openmind/host-adapter:ro
       - ${OPENMIND_EXTENSION_DIR:?Set OPENMIND_EXTENSION_DIR to the trusted auth and execution extension directory}:/run/openmind/extensions:ro
