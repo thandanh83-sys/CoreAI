@@ -106,8 +106,10 @@ export class MediaCapabilityRouter {
     } catch {
       return { ok: false, status: "failed", code: "GENERATED_AUDIO_STORAGE_FAILED", adapterId: adapter.id };
     }
+    const expectedDigest = createHash("sha256").update(audio).digest("hex");
     if (!isRecord(stored) || typeof stored.assetId !== "string" || !stored.assetId.trim() ||
-        typeof stored.sha256 !== "string" || !/^[a-fA-F0-9]{64}$/.test(stored.sha256)) {
+        typeof stored.sha256 !== "string" || !/^[a-fA-F0-9]{64}$/.test(stored.sha256) ||
+        stored.sha256.toLowerCase() !== expectedDigest) {
       return { ok: false, status: "failed", code: "GENERATED_AUDIO_STORAGE_INVALID_REFERENCE" };
     }
     return {
