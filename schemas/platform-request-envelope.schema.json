@@ -274,7 +274,8 @@
           "enum": [
             "text",
             "json",
-            "files"
+            "files",
+            "audio"
           ]
         },
         "locale": {
