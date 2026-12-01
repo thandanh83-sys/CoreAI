@@ -679,7 +679,7 @@ export class OpenMindGenerativeRuntime {
       hostAgent: this.hostAgent,
       multimodalProcessor,
       outputEgress: {
-        async process({synthesis, execution, plan}) {
+        async process({request, synthesis, execution, plan}) {
           if (plan.action === "respond") {
             if (!synthesis.response || synthesis.response.ok !== true) {
               throw Object.assign(new Error("generation did not complete"), {code: synthesis.response?.code || "GENERATION_FAILED"});
