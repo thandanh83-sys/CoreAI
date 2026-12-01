@@ -11,4 +11,4 @@ Each capability has one bounded responsibility and an independent entry point:
 - `reading_comprehension`: extract text structure and terms.
 - `presentation`: format supplied content without changing facts.
 
-Use `createCapabilityRegistry()` to access them independently. Domain expertise is unavailable until an expert registry is injected. These deterministic foundations do not claim general semantic understanding or replace configured generative models.
+Use `createCapabilityRegistry()` to access all eight independently. Domain expertise is registered by default but returns `DOMAIN_EXPERT_NOT_REGISTERED` until an executable expert is registered. These deterministic foundations do not claim general semantic understanding or replace configured generative models.
