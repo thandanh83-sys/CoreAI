@@ -5,6 +5,7 @@ import {createOpenMindMaster} from "../../registry.js";
 import {GenerativePlanCreator} from "../../task_playbook_planner/index.js";
 import {AgentRegistry,componentLoadReport} from "../../registry.js";
 import {openMindCore,OpenMindCore} from "../../../core_systems/component_registry.js";
+import {FederatedHttpTransportHub} from "../../../core_systems/identity_message_bus.js";
 function registry(){
  const agents={a:async payload=>({answer:"A:"+payload.query,source:"a"})};
  return {detectIntent:text=>text.includes("go")?{intent:"task-a",agentKey:"a"}:null,
@@ -352,4 +353,33 @@ test("provided FileIdentityRegistry is registered on the shared Core", async () 
  assert.equal(core.getService("identityMessageBus"),network.messageBus);
  assert.equal(network.listMasters()[0].parentId,null);
  network.messageBus.close();
+});
+
+
+test("federated HTTP transport delivers authenticated messages between server nodes",async()=>{
+ const secret="test-federation-secret-that-is-long-enough-123456";
+ let received=null,acceptedEnvelope=null;
+ const serverB=new FederatedHttpTransportHub({nodeId:"server-b",peers:[{id:"server-a",url:"https://server-a.example/messages",secret,participantIds:["agent:a"]}]});
+ const serverA=new FederatedHttpTransportHub({nodeId:"server-a",peers:[{id:"server-b",url:"https://server-b.example/messages",secret,participantIds:["agent:b"]}],
+  fetchImpl:async(_url,init)=>{
+   const message=JSON.parse(init.body),h=init.headers;
+   acceptedEnvelope={peerId:h["x-openmind-peer"],timestamp:h["x-openmind-timestamp"],nonce:h["x-openmind-nonce"],signature:h["x-openmind-signature"],message};
+   const result=serverB.accept(acceptedEnvelope);
+   return {ok:result.ok,status:result.ok?202:401};
+  }});
+ const a=serverA.connect("agent:a"),b=serverB.connect("agent:b");
+ b.subscribe(message=>{received=message;});
+ a.send({kind:"event",type:"agent.message",from:"agent:a",to:"agent:b",data:{text:"hello"},requestId:"federated-1"});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(received?.data?.text,"hello");
+ assert.equal(received?.from,"agent:a");
+ assert.equal(serverB.accept(acceptedEnvelope).code,"FEDERATION_REPLAY_REJECTED");
+ a.close();b.close();serverA.close();serverB.close();
+});
+
+test("federated HTTP transport rejects unknown peers and expired timestamps",()=>{
+ const hub=new FederatedHttpTransportHub({nodeId:"server-b",peers:[{id:"server-a",url:"https://server-a.example/messages",secret:"test-federation-secret-that-is-long-enough-123456"}],now:()=>100000});
+ assert.equal(hub.accept({peerId:"unknown",timestamp:100000,nonce:"0123456789abcdef",signature:"0".repeat(64),message:{from:"agent:a",to:"agent:b"}}).code,"UNKNOWN_FEDERATION_PEER");
+ assert.equal(hub.accept({peerId:"server-a",timestamp:1,nonce:"0123456789abcdef",signature:"0".repeat(64),message:{from:"agent:a",to:"agent:b"}}).code,"FEDERATION_TIMESTAMP_REJECTED");
+ hub.close();
 });
