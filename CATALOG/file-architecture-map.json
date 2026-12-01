@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "72f84565f5cfe4ef084662786291721625bec3fe",
+  "source_snapshot_commit": "72452522626ca305721ba85cbec73b96e82244f0",
   "generated_from": "GitHub recursive tree API; main snapshot 72f84565f5cfe4ef084662786291721625bec3fe; all 1,035 parent-repository file paths matched inventory and 13 architecture shards.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1035,
-    "architecture_records": 1035,
+    "tracked_file_paths": 1043,
+    "architecture_records": 1043,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,12 +18,12 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 1035,
+    "file_count": 1043,
     "files_by_entity_class": {
       "TestBenchmark": 100,
       "Configuration": 21,
       "SourceReference": 351,
-      "MetadataCatalog": 35,
+      "MetadataCatalog": 43,
       "Agent": 12,
       "ArchitectureMetadata": 9,
       "Platform": 1,
@@ -4966,7 +4966,7 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1035,
+    "count": 1043,
     "shard_count": 13,
     "records_per_shard": 160,
     "strategy": "Unique per-file records. Existing task-bot Skill/Prompt records, cleanup audit, identity runtime files, and universal identity network catalog are preserved.",
@@ -5045,16 +5045,16 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-013.json",
-        "count": 7,
+        "count": 15,
         "first_path": "CATALOG/file-architecture-map/files/part-013.json",
-        "last_path": "REPOSITORY_STRUCTURE.md"
+        "last_path": "CATALOG/submodules/inventory/part-008.json"
       }
     ]
   },
   "stable_identity_ledger": {
     "schema_version": 1,
     "policy": "Stable IDs are assigned once and retained across file renames/moves. For a rename, update the record path and legacy file_id but preserve stable_id.",
-    "count": 1035,
+    "count": 1043,
     "records": [
       {
         "path": ".github/workflows/openmind-checks.yml",
@@ -10230,6 +10230,46 @@
         "path": "training-data/om0/reasoning.txt",
         "file_id": "om-file:training-data/om0/reasoning.txt",
         "stable_id": "OM-FILE-001035"
+      },
+      {
+        "path": "CATALOG/submodules/inventory/part-001.json",
+        "file_id": "om-file:CATALOG/submodules/inventory/part-001.json",
+        "stable_id": "OM-FILE-001036"
+      },
+      {
+        "path": "CATALOG/submodules/inventory/part-002.json",
+        "file_id": "om-file:CATALOG/submodules/inventory/part-002.json",
+        "stable_id": "OM-FILE-001037"
+      },
+      {
+        "path": "CATALOG/submodules/inventory/part-003.json",
+        "file_id": "om-file:CATALOG/submodules/inventory/part-003.json",
+        "stable_id": "OM-FILE-001038"
+      },
+      {
+        "path": "CATALOG/submodules/inventory/part-004.json",
+        "file_id": "om-file:CATALOG/submodules/inventory/part-004.json",
+        "stable_id": "OM-FILE-001039"
+      },
+      {
+        "path": "CATALOG/submodules/inventory/part-005.json",
+        "file_id": "om-file:CATALOG/submodules/inventory/part-005.json",
+        "stable_id": "OM-FILE-001040"
+      },
+      {
+        "path": "CATALOG/submodules/inventory/part-006.json",
+        "file_id": "om-file:CATALOG/submodules/inventory/part-006.json",
+        "stable_id": "OM-FILE-001041"
+      },
+      {
+        "path": "CATALOG/submodules/inventory/part-007.json",
+        "file_id": "om-file:CATALOG/submodules/inventory/part-007.json",
+        "stable_id": "OM-FILE-001042"
+      },
+      {
+        "path": "CATALOG/submodules/inventory/part-008.json",
+        "file_id": "om-file:CATALOG/submodules/inventory/part-008.json",
+        "stable_id": "OM-FILE-001043"
       }
     ]
   }
