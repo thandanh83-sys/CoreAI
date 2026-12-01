@@ -42,8 +42,9 @@ async function appendAuditEvents(auditLogger, {principal, scopeId, requestId = n
     : steps;
   for (const step of selected) {
     await auditLogger.record({
-      scopeId,
-      actorId: principal.id,
+      scopeId: auditIdentity(scopeId),
+      actorId: auditIdentity(principal.id),
+      ...(typeof requestId === "string" && requestId ? {requestId: auditIdentity(requestId)} : {}),
       eventType,
       actionId: step.id,
       capability: step.capability,
@@ -244,7 +245,7 @@ export class HostAgent {
     }
     return executor.run(
       {intent: approved.intent.trim(), requestedCapabilities: capabilities},
-      options
+      {...options, requestId: approved.requestId ?? options.requestId ?? null}
     );
   }
 
@@ -259,7 +260,8 @@ export class HostAgent {
     taskId = runId,
     evaluation,
     artifactRefs = [],
-    coreContext = null
+    coreContext = null,
+    requestId = null
   } = {}) {
     if (!isRecord(goal)) throw new TypeError("goal must be an object");
     if (!isRecord(principal) || typeof principal.id !== "string" || !principal.id.trim()) {
@@ -505,7 +507,7 @@ export class HostAgent {
     if (this.auditLogger) {
       try {
         await appendAuditEvents(this.auditLogger, {
-          principal, scopeId, steps, decision: "allowed",
+          principal, scopeId, requestId, steps, decision: "allowed",
           reasonCode: "preflight-passed"
         });
       } catch {
@@ -569,6 +571,7 @@ export class HostAgent {
         await appendAuditEvents(this.auditLogger, {
           principal,
           scopeId,
+          requestId,
           steps,
           decision: execution.status === "completed" ? "allowed" : "failed",
           reasonCode: execution.status === "completed" ? "execution-completed" : "execution-not-completed",
