@@ -24,29 +24,29 @@ The validator loads all shards and checks record count, unique legacy path IDs, 
 | Entity class | Files |
 |---|---:|
 | `SourceReference` | 351 |
-| `Documentation` | 108 |
-| `TestBenchmark` | 100 |
+| `Documentation` | 128 |
+| `TestBenchmark` | 101 |
 | `SchemaRule` | 82 |
-| `Module` | 69 |
-| `Unknown` | 33 |
+| `Module` | 73 |
+| `MetadataCatalog` | 44 |
+| `PromptTemplate` | 38 |
+| `Core` | 33 |
 | `Asset` | 31 |
-| `Core` | 32 |
-| `MetadataCatalog` | 35 |
 | `Tooling` | 30 |
-| `Configuration` | 21 |
+| `Configuration` | 24 |
 | `KnowledgeData` | 21 |
 | `AI` | 20 |
 | `Playbook` | 20 |
-| `PromptTemplate` | 37 |
-| `Skill` | 9 |
 | `Agent` | 12 |
 | `PlatformAdapter` | 12 |
+| `Skill` | 10 |
 | `ArchitectureMetadata` | 9 |
 | `UI` | 8 |
 | `Proxy` | 2 |
 | `Platform` | 1 |
 | `Bot` | 1 |
-| **Total** | **1,035** |
+| `Unknown` | 1 |
+| **Total** | **1,043** |
 
 ## Registry snapshot
 
