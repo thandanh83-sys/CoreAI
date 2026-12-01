@@ -55,8 +55,9 @@ export class UnifiedRuntime {
   async _audit({principal, requestId, decision, reasonCode, capability = "runtime.request", actionId = "request", planDigest = null, approvalId = null}) {
     if (!this.auditLogger) return;
     const event = {
-      scopeId: auditId(principal.scopeId || principal.tenantId || principal.id, "default-scope"),
-      actorId: auditId(principal.id, "unknown-actor"),
+      scopeId: auditIdentity(principal.scopeId || principal.tenantId || principal.id || "default-scope"),
+      actorId: auditIdentity(principal.id || "unknown-actor"),
+      ...(typeof requestId === "string" && requestId ? {requestId: auditIdentity(requestId)} : {}),
       eventType: "runtime-governance",
       actionId: auditId(actionId, "request"),
       capability: auditId(capability, "runtime.request"),
