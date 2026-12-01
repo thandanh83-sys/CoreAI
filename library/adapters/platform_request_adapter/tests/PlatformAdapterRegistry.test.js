@@ -30,15 +30,20 @@ test("authenticates each registered source before dispatching to the runtime", a
   assert.equal(calls[0].options.principal, principal);
 });
 
-test("does not trust a caller-provided principal or mismatched envelope actor", async () => {
-  let dispatched = false;
+test("uses only the principal returned by the host authenticator", async () => {
+  let observed = null;
   const registry = new PlatformAdapterRegistry({
-    runtime: { async handlePlatformRequest() { dispatched = true; return { ok: true }; } }
+    runtime: { async handlePlatformRequest(_request, options) { observed = options.principal; return { ok: true }; } }
   });
-  registry.register({ source: "web", authenticate: async () => principal });
-  const result = await registry.handle(envelope("web", { type: "user", id: "attacker", tenantId: "tenant-a" }));
+  registry.register({ source: "web", authenticate: async ({ requestContext }) => {
+    assert.equal(requestContext.untrustedPrincipal.id, "attacker");
+    return principal;
+  } });
+  const result = await registry.handle(envelope(), {
+    requestContext: { untrustedPrincipal: { type: "user", id: "attacker" } }
+  });
   assert.equal(result.ok, true);
-  assert.equal(dispatched, true);
+  assert.equal(observed, principal);
 });
 
 test("fails closed when authentication is missing, throws or returns an invalid principal", async () => {
