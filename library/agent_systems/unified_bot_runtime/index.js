@@ -165,6 +165,7 @@ export class UnifiedBotRuntime {
       })),
       modalityAdapters:adapters,capabilityGaps:[...new Set(gaps)],
       toolsAvailable:Object.keys(this.tools).filter(key=>typeof this.tools[key]==="function"),
+      competencyTraining:this.competencyFramework.getStatus(botId),
       activeRuns:[...this.active.values()].filter(item=>item.botId===botId).length
     };
   }
