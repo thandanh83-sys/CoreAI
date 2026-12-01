@@ -1,6 +1,6 @@
 # OpenMind — Per-file Architecture Map
 
-**Branch:** `main` · **Snapshot base:** `72f84565f5cfe4ef084662786291721625bec3fe` · **Verified:** 2026-12-01  
+**Branch:** `main` · **Snapshot base:** `a80a5f698f6da235d5f532e23d0e68b8cc909f74` · **Verified:** 2026-12-01  
 **Coverage:** **1,043 tracked parent-repository file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
@@ -17,7 +17,7 @@ This catalog assigns every tracked parent-repository file a persistent stable ID
 
 The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins, an ordered shard index and a persistent stable-identity ledger. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide, submodule inventory records and its own shard record.** The result is 1,043 unique records across 13 shards. The 64 pinned upstream repositories also have separate tree inventories in `CATALOG/submodules/inventory/part-001.json` through `part-008.json`; these record pinned tree metadata, counts, top-level paths and selected key files, not a completed line-by-line review of every upstream file.
 
-The validator loads all shards and checks record count, unique legacy path IDs, stable-identity ledger coverage and uniqueness, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
+The validator loads all shards and checks record count, unique legacy path IDs, stable-identity ledger coverage and uniqueness, logical owner/provenance/dependency fields, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
 ## Entity classification
 
@@ -63,7 +63,7 @@ The validator loads all shards and checks record count, unique legacy path IDs, 
 
 ## Runtime identity and collaboration
 
-Every tracked parent-repository file has a persistent identity such as `OM-FILE-000001` in `stable_identity_ledger`, plus a canonical legacy locator in the form `om-file:<repository-relative-path>`. The stable ID is retained when a file is renamed or moved, provided the migration updates the ledger path and legacy locator without changing the stable ID. IDs identify resources; they do not grant execution permission. `FileIdentityRegistry` validates ledger coverage and uniqueness and supports lookup by stable ID, legacy ID, repository path or a module's own `import.meta.url`. A file can inspect its domain, role, lifecycle, input/output contracts and declared relationships.
+Every tracked parent-repository file has a persistent identity such as `OM-FILE-000001` in `stable_identity_ledger`, plus a canonical legacy locator in the form `om-file:<repository-relative-path>`. The stable ID is retained when a file is renamed or moved, provided the migration updates the ledger path and legacy locator without changing the stable ID. IDs identify resources; they do not grant execution permission. `FileIdentityRegistry` validates ledger coverage and uniqueness and supports lookup by stable ID, legacy ID, repository path or a module's own `import.meta.url`. A file can inspect its domain, role, lifecycle, input/output contracts, logical owner, provenance evidence, dependency assessment and declared relationships through `FileIdentityRegistry.getMetadata()` or `getRelationships()`.
 
 Runtime participants use separate identity namespaces: registered agents retain `agent:<key>`; Master instances use `om-master:<master-profile-id>`; task bots use `bot:<bot-id>`. The Master network registers six canonical executable Agents. `OpenMindGenerativeRuntime` registers its loaded task-bot profiles when the shared Core has an active identity registry and message bus. Bot execution messages are accepted only from Master participants; Master/Agent/Bot messages are stored in the bounded bot inbox. Documentation, source snapshots, tests, prompts and configuration files remain addressable resources but are not automatically started as agents.
 
@@ -71,11 +71,19 @@ Runtime participants use separate identity namespaces: registered agents retain 
 
 ## Per-file contract
 
-Each record contains `file_id`, exact `path`, `entity_class`, `owner_entity_class`, optional `component_id`, `domain`, `role`, `lifecycle_state`, `input_contract`, `output_contract`, `composability`, `evidence_level`, `io_evidence`, `content_review` and `review_required`. Manifest capabilities do not automatically describe function signatures.
+Each record contains `file_id`, exact `path`, `entity_class`, `owner_entity_class`, optional `component_id`, `domain`, `role`, `lifecycle_state`, `input_contract`, `output_contract`, `composability`, `evidence_level`, `io_evidence`, `content_review`, `review_required`, `owner`, `provenance` and `dependency_assessment`. Manifest capabilities do not automatically describe function signatures.
+
+## Ownership, provenance and dependency evidence
+
+- **Owner:** all 1,043 parent-file records have a logical `owner_id`, owner namespace, scope path and evidence basis. Ownership is derived from component manifests, Agent/Bot Skill-Prompt registries, or a directory/registry boundary. It is not a claim that an individual maintainer has been assigned; `accountable_human_owner` remains `NOT_DECLARED`.
+- **Provenance:** every record has an origin classification and evidence label. The 171 file records carrying an upstream `source_repository`/commit/path are populated from discovered component manifests; that metadata has not been independently re-verified against every upstream commit. Other origin labels are explicitly path/registry classifications.
+- **Dependencies:** 237 file records inherit manifest-declared dependency labels from component manifests. Each record separately lists resolved component references, other dependency labels and composability relations. A composability edge is not treated as an import. **324 code records without a component dependency manifest are flagged `STATIC_IMPORT_SCAN_REQUIRED`; direct imports have not yet been scanned or verified.**
+- **Submodules:** 64 Git submodule pointers each have an `om-submodule:<path>` identity with repository URL, tracking branch, pinned commit, logical owner and a `SUBMODULE_PIN_ONLY` dependency status. Their 136,164 internal file paths are catalogued in eight separate submodule tree-index shards, not folded into the parent repository's 1,043-file ID ledger. Tree indexing is not a full code/security review.
+- **Review state:** 204 parent-repository files still require content review. A stable ID or a complete metadata record does not change a draft lifecycle or grant runtime authority.
 
 ## Cleanup decisions
 
-See [REPOSITORY_CLEANUP_AUDIT.md](REPOSITORY_CLEANUP_AUDIT.md) for the two removed orphan files and the rationale for retaining the remaining source archives, catalogs and technical documentation.
+See [REPOSITORY_CLEANUP_AUDIT.md](REPOSITORY_CLEANUP_AUDIT.md) for the historical two-file cleanup. The current exact-duplicate audit remains `AUDITED_NO_EXACT_DUPLICATES`; no current module or documentation file was deleted merely because its responsibility or name resembles another.
 
 ## Maintenance rules
 

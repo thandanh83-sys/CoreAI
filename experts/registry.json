@@ -44,5 +44,24 @@
   },
   "specialized_ai_root": "library/specialized_ai/",
   "non_generative_ai_registry": "library/ai_systems/index.js",
-  "policy": "Add one file/module per expert implementation, register it once, provide a stable ID/domain, explicit dependencies and tests. Do not create placeholder experts that claim to be operational."
+  "policy": "Add one file/module per expert implementation, register it once, provide a stable ID/domain, explicit dependencies and tests. Do not create placeholder experts that claim to be operational.",
+  "entity_taxonomy": {
+    "domain_expert": "Reusable domain handler with a stable expert ID/domain and executable method, registered once by ExpertRegistry.",
+    "shared_capability": "Reusable callable primitive from library/capabilities, exposed to experts and agents; it is not an expert record.",
+    "specialist_ai": "Domain-specific analyzer/validator under library/specialized_ai; not a generative model.",
+    "non_generative_ai": "Rule-based/classical ML implementations in library/ai_systems; the registry enforces non-generative entries.",
+    "generative_model": "Model architecture/weights under library/foundation_models; separate from providers and adapters.",
+    "provider_or_model_adapter": "Integration/routing layer; exposes a configured provider or modality but is not the underlying model or expert."
+  },
+  "runtime_observation": {
+    "registered_expert_networks": 1,
+    "declared_domain_keys": 11,
+    "specialists_available_without_optional_conversation": 10,
+    "conditional_specialists": {
+      "translation": "Requires an injected conversation adapter."
+    },
+    "verification_basis": "library/capabilities/tests/capabilities.test.js and library/expert_systems/vietnamese_literature.js",
+    "status": "CONDITIONALLY_AVAILABLE",
+    "note": "Counts describe the tested specialist registration path, not deployed service instances."
+  }
 }

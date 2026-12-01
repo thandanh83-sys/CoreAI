@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive tree API; main snapshot d6459e246eb447705ccfa7ab149d81fe2ae6136d; complete, non-truncated tree.",
+  "generated_from": "GitHub recursive tree API; main snapshot a80a5f698f6da235d5f532e23d0e68b8cc909f74; complete, non-truncated tree.",
   "branch": "main",
-  "snapshot_commit": "d6459e246eb447705ccfa7ab149d81fe2ae6136d",
+  "snapshot_commit": "a80a5f698f6da235d5f532e23d0e68b8cc909f74",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
@@ -97,7 +97,7 @@
   "tracked_files": [
     {
       "path": ".github/workflows/openmind-checks.yml",
-      "size": 10937,
+      "size": 11073,
       "mode": "100644"
     },
     {
@@ -142,7 +142,7 @@
     },
     {
       "path": "ai/registry.json",
-      "size": 5233,
+      "size": 9672,
       "mode": "100644"
     },
     {
@@ -347,72 +347,72 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 192647,
+      "size": 420945,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-001.json",
-      "size": 163114,
+      "size": 325846,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-002.json",
-      "size": 171636,
+      "size": 373753,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-003.json",
-      "size": 156044,
+      "size": 333212,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-004.json",
-      "size": 147597,
+      "size": 294396,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-005.json",
-      "size": 143532,
+      "size": 288808,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-006.json",
-      "size": 4763,
+      "size": 9705,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-007.json",
-      "size": 8920,
+      "size": 18370,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-008.json",
-      "size": 36840,
+      "size": 73046,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-009.json",
-      "size": 3990,
+      "size": 8231,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-010.json",
-      "size": 55833,
+      "size": 103004,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-011.json",
-      "size": 113876,
+      "size": 223096,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-012.json",
-      "size": 30093,
+      "size": 56606,
       "mode": "100644"
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-013.json",
-      "size": 2724,
+      "size": 30617,
       "mode": "100644"
     },
     {
@@ -432,12 +432,12 @@
     },
     {
       "path": "CATALOG/identity-network.json",
-      "size": 10814,
+      "size": 235767,
       "mode": "100644"
     },
     {
       "path": "CATALOG/index.json",
-      "size": 164460,
+      "size": 168788,
       "mode": "100644"
     },
     {
@@ -477,7 +477,7 @@
     },
     {
       "path": "CATALOG/repository-file-inventory.json",
-      "size": 144917,
+      "size": 146389,
       "mode": "100644"
     },
     {
@@ -812,7 +812,7 @@
     },
     {
       "path": "docs/GENERAL_AGENT_COMPETENCY_TRAINING.md",
-      "size": 2714,
+      "size": 2747,
       "mode": "100644"
     },
     {
@@ -847,7 +847,7 @@
     },
     {
       "path": "docs/INTELLIGENCE_NETWORK.md",
-      "size": 3688,
+      "size": 7578,
       "mode": "100644"
     },
     {
@@ -892,17 +892,17 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 4373,
+      "size": 9184,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
-      "size": 3668,
+      "size": 3725,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md",
-      "size": 12798,
+      "size": 14157,
       "mode": "100644"
     },
     {
@@ -932,12 +932,12 @@
     },
     {
       "path": "docs/OPENMIND_REPOSITORY_AUDIT.md",
-      "size": 11899,
+      "size": 12241,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_REPOSITORY_MAP.md",
-      "size": 16552,
+      "size": 20792,
       "mode": "100644"
     },
     {
@@ -1092,7 +1092,7 @@
     },
     {
       "path": "experts/registry.json",
-      "size": 1693,
+      "size": 3065,
       "mode": "100644"
     },
     {
@@ -1127,12 +1127,12 @@
     },
     {
       "path": "library/adapters/generative_runtime/server.js",
-      "size": 10966,
+      "size": 13561,
       "mode": "100644"
     },
     {
       "path": "library/adapters/generative_runtime/tests/server.test.js",
-      "size": 6910,
+      "size": 9355,
       "mode": "100644"
     },
     {
@@ -1207,12 +1207,12 @@
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "size": 14244,
+      "size": 32198,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js",
-      "size": 12574,
+      "size": 32621,
       "mode": "100644"
     },
     {
@@ -1257,7 +1257,7 @@
     },
     {
       "path": "library/agent_systems/generative_runtime/index.js",
-      "size": 68735,
+      "size": 75114,
       "mode": "100644"
     },
     {
@@ -1267,7 +1267,7 @@
     },
     {
       "path": "library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js",
-      "size": 37051,
+      "size": 39432,
       "mode": "100644"
     },
     {
@@ -1407,7 +1407,7 @@
     },
     {
       "path": "library/agent_systems/registry.js",
-      "size": 14049,
+      "size": 21657,
       "mode": "100644"
     },
     {
@@ -1437,12 +1437,12 @@
     },
     {
       "path": "library/agent_systems/unified_bot_runtime/index.js",
-      "size": 32446,
+      "size": 42383,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/unified_bot_runtime/tests/UnifiedBotRuntime.test.js",
-      "size": 13196,
+      "size": 17990,
       "mode": "100644"
     },
     {
@@ -1577,7 +1577,7 @@
     },
     {
       "path": "library/capabilities/tests/capabilities.test.js",
-      "size": 10629,
+      "size": 13522,
       "mode": "100644"
     },
     {
@@ -1627,7 +1627,7 @@
     },
     {
       "path": "library/core_systems/component_registry.js",
-      "size": 14025,
+      "size": 16101,
       "mode": "100644"
     },
     {
@@ -1687,12 +1687,12 @@
     },
     {
       "path": "library/core_systems/file_identity_registry.js",
-      "size": 6417,
+      "size": 12764,
       "mode": "100644"
     },
     {
       "path": "library/core_systems/identity_message_bus.js",
-      "size": 8904,
+      "size": 28175,
       "mode": "100644"
     },
     {
@@ -1777,7 +1777,7 @@
     },
     {
       "path": "library/core_systems/tests/ComponentRegistry.test.js",
-      "size": 8301,
+      "size": 11723,
       "mode": "100644"
     },
     {
@@ -2042,7 +2042,7 @@
     },
     {
       "path": "library/governance/audit_logger/tests/PostgresAuditLedger.integration.test.js",
-      "size": 2505,
+      "size": 5334,
       "mode": "100644"
     },
     {
@@ -3187,7 +3187,7 @@
     },
     {
       "path": "REPOSITORY_STRUCTURE.md",
-      "size": 6655,
+      "size": 9292,
       "mode": "100644"
     },
     {
@@ -3302,7 +3302,7 @@
     },
     {
       "path": "scripts/validate-file-architecture-map.mjs",
-      "size": 8759,
+      "size": 14816,
       "mode": "100644"
     },
     {
@@ -5571,6 +5571,6 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
-  "verification_note": "Verified against main d6459e246eb447705ccfa7ab149d81fe2ae6136d: 1,043 parent-repository blobs, 64 submodule gitlinks and 1,495 recursive entries. Submodule internals are separately catalogued and excluded from the parent file inventory.",
+  "verification_note": "Verified against main a80a5f698f6da235d5f532e23d0e68b8cc909f74: 1,043 parent-repository blobs, 64 submodule gitlinks and 1,495 recursive entries. Planned catalog/document registry updates are included in tracked file sizes. Submodule internals are separate.",
   "count": 1043
 }

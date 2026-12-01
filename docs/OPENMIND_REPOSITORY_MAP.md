@@ -1,6 +1,6 @@
 # OpenMind — Repository Map
 
-> **Branch:** `main` · **Snapshot base:** `72f84565f5cfe4ef084662786291721625bec3fe` · **Generated:** 2026-12-01  
+> **Branch:** `main` · **Snapshot base:** `a80a5f698f6da235d5f532e23d0e68b8cc909f74` · **Generated:** 2026-12-01  
 > Bản đồ tổng thể này giúp lần từ cấu trúc thư mục đến request flow, registry, runtime, dữ liệu và trạng thái triển khai. Đây là bản đồ repository, không khẳng định mọi thành phần đã được kết nối hoặc đang chạy production.
 
 ## 1. Bức tranh tổng thể
@@ -19,18 +19,21 @@ flowchart TB
     REG --> AG
     REG --> BOT
   end
-  GR <--> REG
+  GR --> UR["UnifiedRuntime · default governed request engine"]
+  UR --> PROF["PlatformProfiler"]
+  UR --> INGRESS_PROXY["IngressSecurityProxy"]
+  UR <--> REG
   subgraph INTELLIGENCE["INTELLIGENCE PLANE · GENERATION & SPECIALISTS"]
     CONV["GenerativeConversation / GenerativeAI"]
     PROVIDER["ModelProviderRouter + configured provider"]
     KNOW["LocalTextSearch / KnowledgeGraph / Memory"]
     MEDIA["MediaCapabilityRouter + multimodal adapters"]
-    SKILLS["30 Skill files + 31 Prompt files"]
+    SKILLS["Agent/Bot Skill + Prompt resources · approval-gated"]
   end
-  GR <--> CONV
+  UR <--> CONV
   CONV <--> PROVIDER
-  GR <--> KNOW
-  GR <--> MEDIA
+  UR <--> KNOW
+  UR <--> MEDIA
   AG -. "draft guidance; host must load" .-> SKILLS
   BOT --> CONV
   GR --> RESULT["Answer or declarative plan"]
@@ -46,12 +49,6 @@ flowchart TB
   GATE <--> SAFETY
   HOSTAGENT --> AUDIT
   OUT --> USER
-  subgraph SEPARATE["SEPARATE / NOT THE DEFAULT REQUEST ROUTE"]
-    UR["library/agent_systems/unified_runtime"]
-    PROF["PlatformProfiler module"]
-    UR --> PROF
-  end
-  GR -. "not yet a full replacement / automatic route" .-> UR
   SOURCES["sources/ · upstream snapshots + 64 submodule pins"]
   RESEARCH["Platform / Proxy reference catalogs"]
   SOURCES -. "research and provenance only" .-> CAT
@@ -122,10 +119,10 @@ flowchart LR
 
 ## 4. Ranh giới giữa các runtime
 
-- **Generative Runtime** ở `library/agent_systems/generative_runtime/` là canonical application entrypoint hiện được tài liệu hóa cho request `handle()`.
+- **Generative Runtime** ở `library/agent_systems/generative_runtime/` là canonical application entrypoint; nó tạo `UnifiedRuntime` mặc định và expose request `handle()` / `handlePlatformRequest()`.
 - **HTTP/server adapter** ở `library/adapters/generative_runtime/`; xác thực danh tính và principal binding vẫn thuộc host boundary.
-- **Unified Runtime** ở `library/agent_systems/unified_runtime/` vẫn là engine riêng. Có `index.js`, `platform-profiler.js` và tests không đồng nghĩa đã thay thế hoặc được gắn hoàn toàn vào đường request mặc định.
-- **Platform Profiler** có module và test; mức tích hợp host, tính độc lập và production operation còn cần xác minh theo HLD/acceptance gates.
+- **Unified Runtime** ở `library/agent_systems/unified_runtime/` được khởi tạo mặc định bởi `OpenMindGenerativeRuntime._createUnifiedRuntime()` và nhận `requestValidator`, `PlatformProfiler`, `IngressSecurityProxy`, Meta Orchestrator cùng các adapter được inject. `handlePlatformRequest()` chuyển request chuẩn qua `unifiedRuntime.handle()`.
+- **Platform Profiler và IngressSecurityProxy** là các thành phần request-level được compose vào Unified Runtime; điều đó không tự chứng minh production deployment, external security review hoặc cấu hình host thực tế.
 - **AgentRegistry** discovery Agent từ manifest/catalog. Agent handler là implementation; bot registry là hồ sơ task-bot và không đồng nhất với Agent manifest.
 
 ## 5. Agent, Bot, Skill, Prompt và chuyên gia dùng chung
@@ -144,7 +141,13 @@ Các điểm vào:
 - `prompts/task-bots/<bot-id>/`: Prompt riêng theo task bot.
 - `agents/bots/skill-prompt-registry.json`: registry ghép cặp Skill/Prompt của task bot.
 
-**Trạng thái:** `DRAFT_REVIEW_REQUIRED`. Registry có thể trả bundle nhưng host/orchestrator phải quyết định cách nạp, chọn phiên bản và áp dụng. Đây là guidance/evaluation framework, không phải fine-tuning hoặc bằng chứng model weights đã thay đổi.
+**Trạng thái hiện tại:** cả registry Agent và registry task-Bot đều là `DRAFT_REVIEW_REQUIRED`. `AgentRegistry` cung cấp API đọc bundle/checkpoint nhưng cặp Agent chưa tự động được đưa vào request prompt. `UnifiedBotRuntime` đã có `TaskBotSkillPromptLoader`: chỉ cặp có trạng thái registry + entry `APPROVED`/`ACTIVE`/`PUBLISHED`, đường dẫn hợp lệ và frontmatter khớp ID hai chiều mới được đưa vào system prompt sinh văn bản. Cặp nháp hiện tại vẫn không được nạp. Skill/Prompt là guidance, không phải fine-tuning hoặc bằng chứng model weights đã thay đổi; chúng cũng không cấp quyền tool hay side-effect.
+
+**Ranh giới thực thể cần giữ rõ:**
+- **Expert** là handler chuyên môn dùng chung, đăng ký qua `ExpertRegistry`; **shared capability** là hàm dùng lại được trong `library/capabilities/`, không phải một chuyên gia khác.
+- **Specialized AI** là thuật toán/phân tích giới hạn miền trong `library/specialized_ai/`; **non-generative AI** là nhóm rule-based/classical ML trong `library/ai_systems/`.
+- **Generative model** nằm ở miền model/weights trong `library/foundation_models/`; **ModelProviderRouter** chỉ chọn provider đã cấu hình; adapter là lớp tích hợp host/provider/platform/multimodal, không phải model hay Expert.
+- Registry `experts/registry.json` hiện chỉ khai báo một mạng chuyên gia văn học với 11 domain keys; 10 handler có thể đăng ký khi không cấp conversation adapter, còn translation cần adapter. Đây là trạng thái theo test, không phải số service production.
 
 ## 6. Registry, nguồn và tích hợp
 
@@ -158,7 +161,7 @@ Các điểm vào:
 | Future Agent role catalog | 200 | Role metadata; không tự được đăng ký |
 | Expanded capability catalog | 200 | Capability reference; không phải toàn bộ implementation |
 
-Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file bên trong repository con không được tính vào inventory của parent repository và cần lập inventory riêng nếu muốn audit sâu.
+Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các tree index riêng hiện ghi nhận 159,481 tree entries, gồm 136,164 file paths và 23,317 directories; các file bên trong repository con không được tính vào inventory 1,043 tệp của parent. Đây là tree indexing, chưa phải full content/security review.
 
 ## 7. Provider, multimodal, model và audit
 
@@ -173,22 +176,29 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 | Khu vực | Hiện trạng có thể khẳng định | Không nên suy diễn |
 |---|---|---|
 | Generative Runtime | Có entrypoint, handler, registry integration và tests | Không mặc định có model/provider hoặc production traffic |
-| Unified Runtime | Có engine riêng và các module/tests tương ứng | Chưa phải đường request mặc định thay thế Generative Runtime |
-| Agent/Skill/Prompt | 6 Agent manifests; 5 competency targets; 20 cặp Agent và 9 cặp task-bot Skill/Prompt | Không phải model training hoặc tự động nạp mọi tài nguyên |
+| Unified Runtime | Được Generative Runtime khởi tạo mặc định, xử lý request qua `unifiedRuntime.handle()`, kèm profiler và ingress-security controls | Không đồng nghĩa đã xác nhận production deployment/security acceptance |
+| Agent/Skill/Prompt | 6 Agent manifests; 5 competency targets; 20 cặp Agent và 9 cặp task-bot Skill/Prompt; loader có approval/frontmatter gate | Các registry hiện vẫn là draft; không có fine-tuning hoặc quyền tool phát sinh từ Skill/Prompt |
 | Bots | Có 9 task bot có handler đăng ký và UnifiedBotRuntime code | Không có nghĩa mọi bot đã được kích hoạt/vận hành |
 | Platform/Proxy | Catalog tham chiếu và adapter foundations | Không phải 400 integration đang hoạt động |
 | Multimodal | Router/registry/asset abstractions | Không phải mọi modality đã sẵn sàng |
 | PostgreSQL Audit | Implementation, schema, CI/integration tests | Không phải xác nhận production security acceptance |
 | Deployment | Compose, Docker, Caddy, migrations, scripts, templates | Cần secrets, identity, backup/restore, hardening và acceptance |
 
+### Library audit — bằng chứng và giới hạn
+
+- Recursive tree hiện có **88 thư mục module chứa `index.js`** và **89 tệp test**. 11 thư mục module không có test đặt ngay trong thư mục của chúng: `library/ai_systems/`, `library/expert_systems/`, `library/intelligence_architecture/` và tám miền con của `library/capabilities/`. Đây không phải 11 module “chưa được test”: aggregate suite `library/capabilities/tests/capabilities.test.js` trực tiếp import/kiểm tra cả tám capability, `ExpertRegistry`, `NonGenerativeAIRegistry` và `IntelligenceNetworkRegistry`.
+- `CATALOG/duplicates.json` hiện có trạng thái `AUDITED_NO_EXACT_DUPLICATES`. Các module có trách nhiệm liền kề nhưng khác contract/runtime boundary được giữ riêng; không xóa theo tên gần giống.
+- Không gắn nhãn module nào là “không có người dùng” chỉ vì không thấy trong một registry. 324 file code chưa có dependency manifest được đánh dấu cần quét import; chưa có static-import graph đầy đủ để chứng minh mọi consumer hoặc kết luận orphan.
+- Các điểm **chưa phải integration đang hoạt động** vẫn giữ trạng thái tham chiếu: 200 platform entries và 200 proxy entries không phải 400 adapter triển khai; model/provider và multimodal readiness tiếp tục phụ thuộc adapter/configuration/host.
+
 ## 9. Kiểm kê snapshot và cách tra cứu sâu
 
 | Metric | Giá trị |
 |---|---:|
-| Parent-repository file blobs | 1,035 |
+| Parent-repository file blobs | 1,043 |
 | Submodule gitlinks | 64 |
-| Tracked files + submodule gitlinks | 1,099 |
-| Recursive tree entries | 1,485 |
+| Tracked files + submodule gitlinks | 1,107 |
+| Recursive tree entries | 1,495 |
 | Per-file architecture shards | 13 |
 
 - **Đường dẫn/kích thước:** `CATALOG/repository-file-inventory.json`.
@@ -198,6 +208,10 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 - **Implementation audit/acceptance:** `docs/OPENMIND_REPOSITORY_AUDIT.md`, `docs/OPENMIND_PRODUCTION_ACCEPTANCE.md`, `docs/PRODUCTION_SECURITY_ACCEPTANCE.md`.
 
 **Quy tắc bảo trì:** sau khi thêm/xóa/di chuyển file, build lại inventory và architecture shards trên đúng Git tree; không sửa tổng số thủ công. Blueprint, source-only, draft resource và production runtime phải được phân loại riêng.
+
+Per-file catalog hiện có owner logic, provenance và dependency assessment cho đủ 1,043 file records. Owner không tuyên bố người chịu trách nhiệm khi repo chưa khai báo; provenance nguồn upstream chỉ được xác định từ manifest; dependency assessment phân biệt declared dependencies với composability. 324 file code chưa có manifest dependency metadata được gắn cờ cần quét import; chưa có direct-import scan được xác nhận.
+
+Library test review: aggregate suite `library/capabilities/tests/capabilities.test.js` trực tiếp kiểm tra tám shared capabilities, `ExpertRegistry`, `NonGenerativeAIRegistry` và `IntelligenceNetworkRegistry`. Thiếu test folder đặt cạnh một số module không có nghĩa chúng chưa được test; dedicated module-local test coverage vẫn là hạng mục riêng cần nâng cấp.
 
 
 ## 10. Resource organization
