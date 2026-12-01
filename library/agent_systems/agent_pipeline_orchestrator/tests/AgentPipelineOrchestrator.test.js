@@ -251,6 +251,10 @@ test("file identity registry loads the mapped files and identifies this test mod
  const {FileIdentityRegistry}=await import("../../../core_systems/file_identity_registry.js");
  const identities=new FileIdentityRegistry(),summary=await identities.load();
  assert.equal(summary.loaded,true);assert.ok(summary.fileCount>=1033);
+ assert.equal(summary.submoduleCount,64);
+ assert.equal(summary.submoduleTreesMapped,64);
+ assert.equal(summary.submoduleInternalFilesCatalogued,136164);
+ assert.equal(summary.submoduleContentReviewed,0);
  const self=identities.identifySelf(import.meta.url);
  assert.equal(self.file_id,"om-file:library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js");
  assert.equal(identities.get(self.file_id).path,self.path);
@@ -339,7 +343,9 @@ test("default Master network separates primary conductor from seven domain Maste
  assert.equal(network.agentRegistrationReport.errors.length,0);
  const participants=network.messageBus.listParticipants();
  assert.equal(participants.filter(item=>item.id.startsWith("om-master:")).length,8);
- assert.equal(participants.filter(item=>item.id.startsWith("agent:")).length,6);
+ const agentParticipants=participants.filter(item=>item.id.startsWith("agent:"));
+ assert.equal(agentParticipants.length,6);
+ assert.ok(agentParticipants.every(item=>/^OM-FILE-[0-9]{6}$/.test(item.stableFileId)));
  const described=await network.messageBus.request({
   from:"om-master:openmind-primary",to:"agent:local-knowledge",type:"agent.describe"
  });
