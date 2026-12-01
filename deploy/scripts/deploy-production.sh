@@ -9,6 +9,7 @@ OPENMIND_PUBLIC_HOST="$(awk -F= '/^OPENMIND_PUBLIC_HOST=/{print substr($0,index(
 "$ROOT/deploy/scripts/preflight-production.sh"
 
 docker compose --env-file "$ENV_FILE" -f "$ROOT/deploy/compose.yaml" build --pull
+bash "$ROOT/deploy/scripts/migrate-postgres.sh"
 docker compose --env-file "$ENV_FILE" -f "$ROOT/deploy/compose.yaml" up -d
 sudo caddy validate --config "$CADDYFILE"
 sudo systemctl reload caddy
