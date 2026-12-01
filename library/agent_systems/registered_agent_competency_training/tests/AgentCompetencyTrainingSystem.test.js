@@ -103,7 +103,7 @@ test("exposes an operational competency contract for each in-scope agent", () =>
   for (const key of defaultAgentCompetencyTraining.listAgentKeys()) {
     const contract = defaultAgentCompetencyTraining.getCompetencyContract(key);
     assert.equal(contract.agentKey, key);
-    assert.equal(contract.sharedCompetencyIds.length, 9);
+    assert.equal(contract.sharedCompetencyIds.length, 10);
     assert.ok(contract.specialtyModuleIds.length > 0);
     assert.match(contract.instructions, /OPENMIND REGISTERED-AGENT COMPETENCY CONTRACT/);
     assert.equal(contract.modelWeightTraining, "NOT_PERFORMED_OR_VERIFIED");
@@ -120,9 +120,9 @@ test("reports enabled agent registrations without stable agent keys", () => {
 });
 
 
-test("registers 19 one-file Skills and 19 one-file Prompts with unique IDs", () => {
+test("registers 20 one-file Skills and 20 one-file Prompts with unique IDs", () => {
   const entries=defaultAgentCompetencyTraining.skillPromptRegistry.entries;
-  assert.equal(entries.length,19);
+  assert.equal(entries.length,20);
   const ids=entries.flatMap(item=>[item.skillId,item.promptId]);
   assert.equal(new Set(ids).size,ids.length);
   assert.equal(new Set(entries.map(item=>item.skillPath)).size,entries.length);
@@ -137,15 +137,15 @@ test("registers 19 one-file Skills and 19 one-file Prompts with unique IDs", () 
   }
 });
 
-test("every in-scope Agent receives nine shared and two specialty Skill/Prompt pairs", () => {
+test("every in-scope Agent receives ten shared and two specialty Skill/Prompt pairs", () => {
   for(const key of defaultAgentCompetencyTraining.listAgentKeys()){
     const pairs=defaultAgentCompetencyTraining.listSkillPromptPairs(key);
-    assert.equal(pairs.length,11);
-    assert.equal(pairs.filter(x=>x.scope==="shared").length,9);
+    assert.equal(pairs.length,12);
+    assert.equal(pairs.filter(x=>x.scope==="shared").length,10);
     assert.equal(pairs.filter(x=>x.scope==="specialty").length,2);
     const bundle=defaultAgentCompetencyTraining.getTrainingBundle(key);
-    assert.equal(bundle.skills.length,11);
-    assert.equal(bundle.prompts.length,11);
+    assert.equal(bundle.skills.length,12);
+    assert.equal(bundle.prompts.length,12);
   }
 });
 
