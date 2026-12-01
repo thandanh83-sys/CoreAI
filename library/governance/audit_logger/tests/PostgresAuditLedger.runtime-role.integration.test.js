@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {randomUUID} from "node:crypto";
-import pg from "pg";
 import {PostgresAuditLedger} from "../postgres-ledger.js";
 
 const connectionString = process.env.OPENMIND_RUNTIME_TEST_DATABASE_URL;
@@ -9,6 +8,7 @@ const connectionString = process.env.OPENMIND_RUNTIME_TEST_DATABASE_URL;
 test("restricted runtime database role can append and verify but cannot rewrite audit history", {
   skip: !connectionString ? "OPENMIND_RUNTIME_TEST_DATABASE_URL is not configured" : false
 }, async () => {
+  const {default: pg} = await import("pg");
   const pool = new pg.Pool({connectionString, max: 4, connectionTimeoutMillis: 5000});
   const ledger = new PostgresAuditLedger({pool});
   const scopeId = "runtime-check-" + randomUUID().replace(/-/g, "").slice(0, 16);
