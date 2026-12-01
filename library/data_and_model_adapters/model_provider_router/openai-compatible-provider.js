@@ -109,6 +109,50 @@ export function createOpenAICompatibleProvider({
     models:[modelId],
     priority,
     enabled,
+    healthCheck: async ({ signal = null } = {}) => {
+      if (signal !== null && (
+        typeof signal.aborted !== "boolean" ||
+        typeof signal.addEventListener !== "function" ||
+        typeof signal.removeEventListener !== "function"
+      )) throw new TypeError("signal must be an AbortSignal");
+      const controller = new AbortController();
+      let timeoutHandle = null;
+      let callerAbort = null;
+      if (signal?.aborted) controller.abort();
+      else if (signal) {
+        callerAbort = () => controller.abort();
+        signal.addEventListener("abort", callerAbort, { once: true });
+      }
+      timeoutHandle = setTimeout(() => controller.abort(), Math.min(timeoutMs, 10000));
+      try {
+        const response = await fetchImpl(parsedURL.toString().replace(/\\/+$/, "") + "/models", {
+          method: "GET",
+          headers: { ...(apiKey ? { authorization: "Bearer " + apiKey } : {}), ...headers },
+          signal: controller.signal,
+          redirect: "error"
+        });
+        if (!response.ok) {
+          return { ok: false, status: "unavailable", code: "MODEL_PROVIDER_PROBE_HTTP_ERROR", httpStatus: response.status };
+        }
+        let payload;
+        try { payload = await response.json(); }
+        catch { return { ok: false, status: "unverified", code: "MODEL_PROVIDER_PROBE_INVALID_RESPONSE" }; }
+        const models = Array.isArray(payload?.data) ? payload.data : null;
+        const modelAvailable = models
+          ? models.some(item => item && (item.id === modelId || item.name === modelId))
+          : null;
+        return { ok: true, status: "reachable", providerId: id, model: modelId, modelAvailable };
+      } catch {
+        return {
+          ok: false,
+          status: "unavailable",
+          code: controller.signal.aborted ? "MODEL_PROVIDER_PROBE_ABORTED" : "MODEL_PROVIDER_CONNECTION_FAILED"
+        };
+      } finally {
+        clearTimeout(timeoutHandle);
+        if (signal && callerAbort) signal.removeEventListener("abort", callerAbort);
+      }
+    },
     invoke:async ({request,model:requestedModel=null,signal=null}={}) => {
       if (requestedModel !== null && requestedModel !== modelId) throw codedError("MODEL_MISMATCH","The requested model does not match this provider.");
       const messages = buildOpenAICompatibleMessages(request);
@@ -143,7 +187,8 @@ export function createOpenAICompatibleProvider({
             ...headers
           },
           body:JSON.stringify(body),
-          signal:controller.signal
+          signal:controller.signal,
+          redirect:"error"
         });
         let payload;
         try { payload = await response.json(); }
