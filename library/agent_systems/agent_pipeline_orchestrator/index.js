@@ -481,7 +481,11 @@ export class OpenMindMasterCouncil {
  async _delegate(method,goal,options){const route=this.resolve(goal);let result=await this.masters.get(route.id).master[method](goal,options),fallback=false;
   if(route.role==="specialist"&&result?.ok===false&&result.code==="NO_AVAILABLE_AGENT_CAPABILITIES"){result=await this.primary[method](goal,options);fallback=true;}
   return {...result,masterRoute:{...route,fallback}};}
- async plan(goal={},options={}){return this._delegate("plan",goal,options);}
+ async plan(goal={},options={}){
+  const routes=this.resolveAll(goal,{maxMasters:options.maxMasters??this.maxParallelMasters});
+  if(routes.length>1)return this.planTogether(goal,options);
+  return this._delegate("plan",goal,options);
+ }
  async run(goal={},options={}){return this._delegate("run",goal,options);}
 }
 export default AgentPipelineOrchestrator;
