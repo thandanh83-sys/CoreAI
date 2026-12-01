@@ -16,6 +16,7 @@ async function invoke(operation, payload = {}) {
 
 export const PromptLinterAgent = {
   agentInfo: {
+    id:"agent:prompt-linter",
     key: "prompt-linter",
     name: "Prompt Linter Agent",
     capabilities: {
