@@ -25,7 +25,7 @@ The Master network registers the same default service on the shared Core using `
 - **Classical ML:** call the implementation's existing `fit` / update / training API only with approved and versioned data; tune on validation data and evaluate on a frozen holdout. Store dataset/artifact fingerprints, metrics, reviewer and experiment records.
 - **Deterministic specialized AI:** regression fixtures, schema/contract coverage, false-positive/false-negative checks, edge cases and repeatability. These modules are not neural networks and do not have model weights to fine-tune.
 
-The curriculum and evaluator do **not** themselves run training jobs, produce fitted model artifacts or verify the contents of an artifact. A submitted checkpoint remains pending human review. The evaluator requires evidence, and ML checkpoints additionally require a dataset fingerprint, held-out metrics, baseline comparison and a reported artifact fingerprint. Automatic promotion is disabled.
+The curriculum/evaluator do not themselves run jobs. The executable `NonGenerativeTrainingExecutionSystem` in `training-execution.js` calls the real local ML `fit()` / Q-Learning `update()` APIs or runs deterministic regression fixtures; it requires caller-approved data and returns held-out metrics plus fingerprints. It does not persist artifacts unless the host explicitly stores an opt-in artifact snapshot. A submitted checkpoint remains pending human review. The evaluator requires evidence, and ML checkpoints additionally require a dataset fingerprint, held-out metrics, baseline comparison and a reported artifact fingerprint. Automatic promotion is disabled.
 
 ## Generative AI exclusion
 
@@ -39,3 +39,7 @@ Generative Runtime, primary general-purpose Generative AI profile, foundation-mo
 - Preserve prior known-good artifacts. A candidate does not replace a working version until a human-reviewed comparison and regression acceptance are recorded.
 - Keep unavailable adapters and unsupported operations as explicit gaps; curricula do not create PDF/OCR, ASR/TTS, vision, web-search, shell, robotics or network permissions.
 
+
+## Executable algorithm runner
+
+Import `defaultNonGenerativeTrainingExecution` from this directory's `training-execution.js` or from `index.js`. The runner supports all nine registered algorithmic targets, rejects datasets without provenance, license, reviewer approval and a privacy-review flag, checks train/holdout leakage for fitted models, and requires at least 20 holdout cases. It evaluates classifiers with macro-F1/balanced accuracy, K-Means with silhouette score, recommendations with NDCG@K, Q-Learning with mean episode return, and deterministic modules with fixture pass rate. See `docs/NON_GENERATIVE_TRAINING_EXECUTION.md` for dataset contracts.
