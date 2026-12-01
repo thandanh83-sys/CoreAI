@@ -21,7 +21,7 @@ Two cross-cutting facilities support these layers:
 
 ### Non-negotiable execution boundary
 
-`Candidate`, `CapabilityPlan` and `ExecutionPlan` are data, not permission. Specialist AI, Agents and Bots may analyze, retrieve permitted read-only evidence, propose a plan and prepare arguments. Any operation classified as `write`, external mutation, device action, code execution or other side effect must pass Governance and be executed only by HostAgent using a trusted, host-injected handler. Missing principal, policy, handler, authorization, required approval or mandatory audit means deny / safe failure.
+`Candidate`, `CapabilityPlan` and `ExecutionPlan` are data, not permission. 4a. SPECIALIST AI, Agents and Bots may analyze, retrieve permitted read-only evidence, propose a plan and prepare arguments. Any operation classified as `write`, external mutation, device action, code execution or other side effect must pass Governance and be executed only by HostAgent using a trusted, host-injected handler. Missing principal, policy, handler, authorization, required approval or mandatory audit means deny / safe failure.
 
 ## 2. Canonical request lifecycle
 
@@ -30,22 +30,22 @@ flowchart TB
   U["USER / CLIENT REQUEST"]
   subgraph RQ["LAYER 1 · REQUEST & SECURITY"]
     EDGE["Ingress Boundary\nTLS · host authentication · rate limit"]
-    PRE["Minimal Preflight\nsize · envelope schema · content-type"]
-    SEC["Security Proxy / Input Boundary\nprincipal binding · sanitization · trust labels"]
+    PRE["0. REQUEST PREFLIGHT\nsize · envelope schema · content-type"]
+    SEC["2. INGRESS / SECURITY PROXY\nprincipal binding · sanitization · trust labels"]
   end
   subgraph OR["LAYER 2 · ORCHESTRATION"]
-    PROF["Platform / Runtime Profile\nhost facts · resource budget · available adapters"]
-    META["Meta Orchestrator\nregistry discovery · route · schedule · budgets"]
+    PROF["1. PLATFORM PROFILER\nhost facts · resource budget · available adapters"]
+    META["3. META ORCHESTRATOR\nregistry discovery · route · schedule · budgets"]
     PATH{"Execution path"}
   end
   subgraph INT["LAYER 3 · INTELLIGENCE & COLLABORATION"]
-    SPEC["Specialist AI\nretrieval · classification · reasoning · verification"]
-    AGENT["Agents & Bots\nanalysis · capability planning · draft arguments"]
+    SPEC["4a. SPECIALIST AI\nretrieval · classification · reasoning · verification"]
+    AGENT["4b. AGENTS & BOTS\nanalysis · capability planning · draft arguments"]
     CROSS["Cross-check / Reconciliation\nstructured evidence · conflict status"]
   end
-  SYN["SYNTHESIS\nrank · deduplicate · reconcile · response or Candidate DAG"]
+  SYN["5. CONTEXT RANKER & GOAL SYNTHESIZER\nrank · deduplicate · reconcile · response or Candidate DAG"]
   subgraph GOV["LAYER 4 · GOVERNANCE & EXECUTION"]
-    GATE["Governance Gate\nplan validation · scope · RBAC/AuthZ · policy · approval"]
+    GATE["6. GOVERNANCE & EXECUTION GATE\nplan validation · scope · RBAC/AuthZ · policy · approval"]
     DEC{"Decision"}
     HOST["HostAgent\napproved capability mediation"]
     HANDLER["Host-injected handler / approved workflow"]
@@ -53,7 +53,7 @@ flowchart TB
   subgraph OUT["LAYER 5 · OUTPUT & AUDIT"]
     VALID["Output Validation\nschema · evidence · safety · normalization"]
     COMMIT["Final Audit Commit\nrequired metadata event"]
-    EGRESS["OUTPUT EGRESS\nanswer · status · evidence refs · provenance"]
+    EGRESS["7. OUTPUT EGRESS\nanswer · status · evidence refs · provenance"]
     FAIL["SAFE FAILURE / ESCALATION\nerror code · reason · recovery state"]
   end
   REG["CAPABILITY REGISTRY / CATALOG\nmanifest · version · state · permission metadata"]
@@ -93,19 +93,35 @@ flowchart TB
   COMMIT -.->|"commit status"| LEDGER
 ```
 
+### Stage numbering inside the five layers
+
+The five responsibility layers are the architectural grouping; the numbered stages are the processing nodes inside those layers.
+
+| Stage | Canonical node | Responsibility |
+|---|---|---|
+| 0 | Request Preflight | Bounded schema, size and format checks; no raw unauthenticated payload is written to audit |
+| 1 | Platform Profiler | Trusted host/runtime facts and resource budget |
+| 2 | Ingress / Security Proxy | Sanitization, trust labels and host-bound principal context |
+| 3 | Meta Orchestrator | Capability discovery, routing, scheduling and bounded re-dispatch |
+| 4a | Specialist AI | Retrieval, ranking, classification, reasoning and verification |
+| 4b | Agents & Bots | Task analysis and capability planning; no implicit side-effect authority |
+| 5 | Context Ranker & Goal Synthesizer | Reconcile candidates and produce response or declarative plan proposal |
+| 6 | Governance & Execution Gate | Policy, authorization, approval and HostAgent-controlled execution |
+| 7 | Output Egress | Return validated answer, evidence references, execution status and provenance after required audit commit |
+
 ### Arrow semantics
 
 - **Solid arrows:** request, context, candidate, plan or result propagation.
 - **Dotted arrows:** telemetry, provenance, feedback and bounded re-dispatch.
 - **Collaboration:** logical exchange of structured evidence through the orchestrator/runtime contract; not unrestricted agent-to-agent authority.
-- **Fast path:** Meta Orchestrator → Synthesis. It skips unnecessary specialist fan-out only; it does not skip input security, Governance, output validation or required audit.
+- **Fast path:** 3. META ORCHESTRATOR → Synthesis. It skips unnecessary specialist fan-out only; it does not skip input security, Governance, output validation or required audit.
 - **No usable provider:** attempt only an explicitly configured, policy-compatible fallback. If none is available, return a typed safe failure; never fabricate a successful result.
 
 ## 3. Control-flow rules
 
 ### 3.1 Signal conflict — bounded feedback loop #1
 
-`Specialist / Agent → Meta Orchestrator → bounded re-dispatch → Specialist / Agent → Synthesis`
+`Specialist / Agent → 3. META ORCHESTRATOR → bounded re-dispatch → Specialist / Agent → Synthesis`
 
 A conflict can mean contradictory evidence, missing evidence, incompatible candidate schemas or an unavailable capability. The orchestrator classifies the conflict and may dispatch a targeted cross-check. It may instead forward an unresolved candidate with explicit uncertainty. Conflict does not automatically imply retry.
 
