@@ -11,6 +11,7 @@ import { ExpertRegistry } from "../../expert_systems/index.js";
 import { createCapabilityRegistry } from "../index.js";
 import { NonGenerativeAIRegistry } from "../../ai_systems/index.js";
 import { attachIntelligenceArchitecture, classifyIntelligenceEntity } from "../../intelligence_architecture/index.js";
+import { IntelligenceNetworkRegistry, createOpenMindIntelligenceNetwork } from "../../intelligence_architecture/network.js";
 
 test("synthesis groups matching claims and exposes conflicting values", () => {
   const result = synthesizeEvidence({sources:[
@@ -129,4 +130,85 @@ test("architecture exposes the same expert registry to domain expertise", async 
   assert.equal(result.expertId,"chemistry-basics");
   assert.equal(result.result.answer,"registered");
   assert.equal(architecture.capabilities.list().length,8);
+});
+
+test("intelligence network assigns stable IDs and connects live entity registries", () => {
+  const experts = new ExpertRegistry();
+  experts.register({
+    expertInfo:{id:"math-basics",domain:"Mathematics"},
+    execute:async () => ({ok:true})
+  });
+  const components = [
+    {id:"agent-a-component",type:"agent",agent_key:"agent-a",name:"Agent A"},
+    {id:"component-a",type:"system",name:"Reusable component"}
+  ];
+  const runtime = {
+    catalogs:{
+      index:{
+        runtime_components:components,
+        models:[{id:"om0",name:"OM-0",status:"TRAINING_SCAFFOLD"}],
+        teacher_models:[{id:"teacher-a",name:"Teacher A"}],
+        master_profiles:[
+          {id:"primary",role:"primary",core_id:"root"},
+          {id:"specialist",role:"specialist",core_id:"child"}
+        ],
+        core_profiles:[
+          {id:"root",role:"root"},
+          {id:"child",role:"child",parent:"root"}
+        ]
+      },
+      botRegistry:{bots:[{
+        id:"bot-a",name:"Bot A",
+        native_composition:{
+          runtime_id:"openmind-unified-bot-runtime",
+          registered_agent_ids:["agent-a-component"],
+          component_ids:["component-a"],
+          execution_modes:["generative"]
+        }
+      }]},
+      platforms:{modules:[{id:"platform-a",integration_status:"REFERENCE_ONLY"}]},
+      proxyTypes:{modules:[{id:"proxy-a",integration_status:"PROPOSED_ADAPTER_NOT_IMPLEMENTED"}]}
+    },
+    registry:{
+      getAllAgentKeys:() => ["agent-a"],
+      agents:{"agent-a":{name:"Agent A",capabilities:{inspect:"inspect"}}},
+      getAgent:() => ({})
+    },
+    componentRegistry:{
+      get:id => components.some(item => item.id===id) ? {enabled:true,instance:{}} : null
+    },
+    botRuntime:{getBotStatus:() => ({id:"bot-a",status:"PARTIALLY_AVAILABLE",canExecuteTask:true})},
+    listBots:() => [{id:"bot-a",status:"PARTIALLY_AVAILABLE",canExecuteTask:true}],
+    core:{getService:() => null},
+    knowledge:null
+  };
+  const network = createOpenMindIntelligenceNetwork({runtime,expertRegistry:experts});
+  assert.ok(network.get("ai_system:naive-bayes-text-classifier"));
+  assert.equal(network.get("generative_model:om0").status,"TRAINING_SCAFFOLD");
+  assert.ok(network.get("teacher_model:teacher-a"));
+  assert.equal(network.get("agent:agent-a").metadata.entityId,"agent:agent-a");
+  assert.equal(network.get("bot:bot-a").metadata.entityId,"bot:bot-a");
+  assert.ok(network.get("expert:math-basics"));
+  assert.ok(network.get("capability:domain-expertise"));
+  assert.ok(network.listEdges({from:"bot:bot-a",to:"agent:agent-a",relation:"delegates_to"}).length);
+  assert.ok(network.listEdges({from:"agent:agent-a",to:"component:agent-a-component",relation:"implemented_by"}).length);
+  assert.ok(network.listEdges({from:"master:primary",to:"master:specialist",relation:"coordinates"}).length);
+  assert.ok(network.listEdges({from:"core:child",to:"core:root",relation:"inherits_from"}).length);
+  assert.ok(network.listEdges({from:"expert:math-basics",to:"capability:domain-expertise",relation:"exposed_through"}).length);
+  assert.equal(network.get("platform:platform-a").available,false);
+  assert.equal(network.get("proxy:proxy-a").available,false);
+  assert.ok(network.summary().edgeCount>=8);
+});
+
+test("intelligence network rejects duplicate identities and dangling edges", () => {
+  const graph = new IntelligenceNetworkRegistry();
+  graph.registerNode({id:"agent:alpha",entityType:"agent"});
+  assert.throws(() => graph.registerNode({id:"agent:alpha",entityType:"agent"}),/Duplicate/);
+  assert.throws(() => graph.connect({from:"agent:alpha",to:"bot:missing",relation:"delegates_to"}),/Unknown target/);
+});
+
+test("entity classifier keeps generative models distinct from non-generative AI", () => {
+  assert.equal(classifyIntelligenceEntity({type:"generative_model",id:"om0"}),"generative_model");
+  assert.equal(classifyIntelligenceEntity({type:"ai_system",id:"knn",generative:false}),"ai_system");
+  assert.throws(() => classifyIntelligenceEntity({type:"ai_system",id:"text-model",generative:true}),/Generative models/);
 });
