@@ -111,7 +111,7 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
 
   const ai = aiRegistry || new NonGenerativeAIRegistry();
   if (ai) {
-    for (const item of ai.list()) add("ai",item.id,{
+    for (const item of ai.list()) add("ai_system",item.id,{
       name:item.id,status:item.status || "IMPLEMENTATION_REFERENCE",
       available:item.status === "runtime_registered",source:item.path,
       description:item.type,metadata:{algorithmType:item.type,generative:false,entityId:item.entityId || entityId("ai",item.id)}
