@@ -184,6 +184,7 @@ export class HostAgent {
         plan,
         planDigest: digest,
         planRequestId: approved.planRequestId,
+        goalDigest: approved.goalDigest ?? null,
         governanceDecision: approved.governanceDecision,
         requestId: approved.requestId ?? null
       }) === true;
