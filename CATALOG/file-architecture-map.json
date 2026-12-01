@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "ad1af5fda36b427106d3e14a475003f541bac836",
-  "generated_from": "GitHub recursive tree at main ad1af5fda36b427106d3e14a475003f541bac836, plus canonical REPOSITORY_STRUCTURE.md in this commit.",
+  "source_snapshot_commit": "8aac4314b7b092a454c8b0082974bb24622e6671",
+  "generated_from": "GitHub recursive tree API; regenerated from main at 8aac4314b7b092a454c8b0082974bb24622e6671.",
   "coverage": {
     "tree_truncated": false,
     "tracked_file_paths": 1031,

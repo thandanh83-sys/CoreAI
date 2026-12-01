@@ -1,6 +1,6 @@
 # OpenMind — Per-file Architecture Map
 
-**Branch:** `main` · **Snapshot base:** `ad1af5fda36b427106d3e14a475003f541bac836` · **Verified:** 2026-12-01  
+**Branch:** `main` · **Snapshot base:** `8aac4314b7b092a454c8b0082974bb24622e6671` · **Verified:** 2026-12-01  
 **Coverage:** **1,031 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
