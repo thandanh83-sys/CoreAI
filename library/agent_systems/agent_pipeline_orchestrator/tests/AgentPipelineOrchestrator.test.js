@@ -431,6 +431,12 @@ test("default Master network separates primary conductor from seven domain Maste
   ["engineering","knowledge","language","models","multimodal","quality","workflow"]);
  assert.equal(network.agentRegistrationReport.registered.length,6);
  assert.equal(network.agentRegistrationReport.errors.length,0);
+ const training=core.getService("openmind.nonGenerativeAICompetencyTraining");
+ assert.ok(training);
+ assert.equal(training,network.nonGenerativeAICompetencyTraining);
+ assert.equal(training.getCoverageReport().status,"COVERAGE_COMPLETE");
+ assert.equal(training.getCoverageReport().targetCount,25);
+ assert.ok(AgentRegistry.getUniversalCompetencyTrainingPlan("bot:study-tutor"));
  const participants=network.messageBus.listParticipants();
  assert.equal(participants.filter(item=>item.id.startsWith("om-master:")).length,8);
  const agentParticipants=participants.filter(item=>item.id.startsWith("agent:"));
