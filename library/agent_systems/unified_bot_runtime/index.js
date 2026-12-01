@@ -151,7 +151,7 @@ export class UnifiedBotRuntime {
     if (bot.mode==="document"&&typeof this.tools.documentParser!=="function") gaps.push("Chưa có PDF/DOCX/OCR parser; chỉ xử lý văn bản đã trích xuất.");
     if (bot.mode==="robotics"&&typeof this.tools.simulator!=="function") gaps.push("Chưa có simulator; không mô phỏng hoặc điều khiển thiết bị.");
     return {
-      id:botId,name:bot.name||botId,domain:bot.domain||"",mission:bot.mission||"",
+      id:botId,entityId:"bot:"+botId,entityType:"bot",name:bot.name||botId,domain:bot.domain||"",mission:bot.mission||"",
       status:canExecuteTask?"PARTIALLY_AVAILABLE":"UNAVAILABLE",
       handlerRegistered:true,canExecuteTask,canCollaborate:this.maxDelegations>0&&this.profiles.size>1,
       executionModes:[
