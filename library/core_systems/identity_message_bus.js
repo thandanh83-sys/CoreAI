@@ -127,6 +127,13 @@ export class IdentityMessageBus {
  }
  unregister(id){const participant=this.participants.get(id);if(!participant)return false;participant.requestBus.close({closeTransport:true});this.participants.delete(id);return true;}
  listParticipants(){return [...this.participants.values()].map(x=>({id:x.id,fileId:x.fileId,stableFileId:x.stableFileId,role:x.role,domain:x.domain,allowedTypes:[...x.allowedTypes],eventTypes:[...x.eventTypes],requestsHandled:x.requestsHandled,eventsHandled:x.eventsHandled})).sort((a,b)=>a.id.localeCompare(b.id));}
+ getStatus(){
+  const participants=this.listParticipants(),roles={};
+  for(const participant of participants)roles[participant.role]=(roles[participant.role]||0)+1;
+  return {status:this.closed?"closed":"registered",closed:this.closed,participantCount:participants.length,roles,
+   durableQueueConfigured:Boolean(this.durableQueue),durableQueueInitialized:this.durableQueue?.initialized===true,
+   transport:this.transportHub?.constructor?.name||"custom"};
+ }
  close(){if(this.closed)return false;this.closed=true;for(const p of this.participants.values())p.requestBus.close({closeTransport:true});this.participants.clear();return true;}
 }
 export default IdentityMessageBus;
