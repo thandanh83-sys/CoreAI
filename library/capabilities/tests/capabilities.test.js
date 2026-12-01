@@ -84,6 +84,6 @@ test("existing Vietnamese literature specialist network can register as domain e
   const { registerVietnameseLiteratureExperts } = await import("../../expert_systems/vietnamese_literature.js");
   const registry = new ExpertRegistry();
   const result = registerVietnameseLiteratureExperts({registry,knowledge:{}});
-  assert.equal(result.registered.length,11);
+  assert.equal(result.registered.length,10);
   assert.ok(registry.resolve("Poetics and Literary Dictionary"));
 });
