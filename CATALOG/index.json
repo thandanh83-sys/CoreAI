@@ -4750,6 +4750,7 @@
   "models": [
     {
       "id": "openmind-om0",
+      "entity_id": "generative_model:openmind-om0",
       "name": "OpenMind OM-0",
       "type": "decoder-only-transformer",
       "runtime": "python",
@@ -4790,6 +4791,7 @@
     {
       "schema_version": 1,
       "id": "qwen3-0.6b",
+      "entity_id": "teacher_model:qwen3-0.6b",
       "name": "Qwen3-0.6B",
       "provider": "ollama-local",
       "model_tag": "qwen3:0.6b",
@@ -4806,6 +4808,7 @@
     {
       "schema_version": 1,
       "id": "deepseek-r1-distill-qwen-1.5b",
+      "entity_id": "teacher_model:deepseek-r1-distill-qwen-1.5b",
       "name": "DeepSeek-R1-Distill-Qwen-1.5B",
       "provider": "ollama-local",
       "model_tag": "deepseek-r1:1.5b",
@@ -4822,6 +4825,7 @@
     {
       "schema_version": 1,
       "id": "qwen2.5-1.5b",
+      "entity_id": "teacher_model:qwen2.5-1.5b",
       "name": "Qwen2.5-1.5B",
       "provider": "ollama-local",
       "model_tag": "qwen2.5:1.5b",
@@ -4838,6 +4842,7 @@
     {
       "schema_version": 1,
       "id": "phi-4-mini-instruct",
+      "entity_id": "teacher_model:phi-4-mini-instruct",
       "name": "Microsoft Phi-4-mini-instruct",
       "provider": "ollama-local",
       "model_tag": "phi4-mini",
@@ -4854,6 +4859,7 @@
     {
       "schema_version": 1,
       "id": "smollm2-1.7b",
+      "entity_id": "teacher_model:smollm2-1.7b",
       "name": "HuggingFaceTB SmolLM2-1.7B-Instruct",
       "provider": "ollama-local",
       "model_tag": "smollm2:1.7b",
