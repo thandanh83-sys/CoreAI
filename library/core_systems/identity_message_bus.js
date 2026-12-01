@@ -107,7 +107,7 @@ export class IdentityMessageBus {
  async processDurableQueue({workerId="openmind-message-worker",limit=10,leaseMs=30000,maxAttempts=5,retryDelayMs=1000,timeoutMs=this.timeoutMs}={}){
   if(!this.durableQueue)return {ok:false,status:"unavailable",code:"DURABLE_MESSAGE_QUEUE_NOT_CONFIGURED",results:[]};
   if(typeof workerId!=="string"||!workerId.trim())throw new TypeError("workerId must be a non-empty string");
-  const claimed=await this.durableQueue.claim({workerId,limit,leaseMs});
+  const claimed=await this.durableQueue.claim({workerId,limit,leaseMs,maxAttempts});
   const results=[];
   for(const item of claimed){
    try{
@@ -139,7 +139,7 @@ export default IdentityMessageBus;
 export class PostgresIdentityMessageQueue {
  constructor({pool,tableName="openmind_identity_message_queue"}={}){
   if(!pool||typeof pool.query!=="function"||typeof pool.connect!=="function")throw new TypeError("pool must implement query() and connect()");
-  if(typeof tableName!=="string"||!/^[a-z_][a-z0-9_]{0,62}$/.test(tableName))throw new TypeError("tableName must be a safe SQL identifier");
+  if(typeof tableName!=="string"||!/^[a-z_][a-z0-9_]{0,39}$/.test(tableName))throw new TypeError("tableName must be a safe SQL identifier of at most 40 characters");
   this.pool=pool;this.tableName=tableName;this.initialized=false;
  }
  async initialize(){
@@ -164,21 +164,26 @@ export class PostgresIdentityMessageQueue {
   const inserted=await this.pool.query(`INSERT INTO ${this.tableName} (id,kind,sender,recipient,message_type,payload,trace_id) VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7) ON CONFLICT (id) DO NOTHING RETURNING id`,[id,kind,sender,recipient,type,JSON.stringify(payload),traceId]);
   return {id,duplicate:inserted.rowCount===0};
  }
- async claim({workerId,limit=10,leaseMs=30000}={}){
+ async claim({workerId,limit=10,leaseMs=30000,maxAttempts=5}={}){
   this._assertInitialized();
   if(typeof workerId!=="string"||!workerId.trim())throw new TypeError("workerId is required");
   if(!Number.isSafeInteger(limit)||limit<1||limit>500)throw new RangeError("limit must be 1..500");
   if(!Number.isSafeInteger(leaseMs)||leaseMs<1000||leaseMs>300000)throw new RangeError("leaseMs must be 1000..300000");
+  if(!Number.isSafeInteger(maxAttempts)||maxAttempts<1||maxAttempts>100)throw new RangeError("maxAttempts must be 1..100");
   const client=await this.pool.connect();
   try{
    await client.query("BEGIN");
+   await client.query(`UPDATE ${this.tableName} SET status='dead_letter',updated_at=NOW(),lease_owner=NULL,lease_until=NULL,
+    last_error=COALESCE(last_error,'worker lease expired after maximum attempts')
+    WHERE status='processing' AND lease_until<=NOW() AND attempts >= $1`,[maxAttempts]);
    const result=await client.query(`WITH picked AS (
     SELECT id FROM ${this.tableName}
-    WHERE (status='pending' AND available_at<=NOW()) OR (status='processing' AND lease_until<=NOW())
+    WHERE ((status='pending' AND available_at<=NOW()) OR (status='processing' AND lease_until<=NOW()))
+      AND attempts < $4
     ORDER BY created_at LIMIT $1 FOR UPDATE SKIP LOCKED
    ) UPDATE ${this.tableName} AS queued SET status='processing',attempts=queued.attempts+1,
     lease_owner=$2,lease_until=NOW()+($3 * INTERVAL '1 millisecond'),updated_at=NOW()
-    FROM picked WHERE queued.id=picked.id RETURNING queued.*`,[limit,workerId,leaseMs]);
+    FROM picked WHERE queued.id=picked.id RETURNING queued.*`,[limit,workerId,leaseMs,maxAttempts]);
    await client.query("COMMIT");return result.rows||[];
   }catch(error){try{await client.query("ROLLBACK");}catch{}throw error;}
   finally{client.release();}
