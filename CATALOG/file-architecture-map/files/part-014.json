@@ -1,0 +1,122 @@
+[
+  {
+    "file_id": "om-file:library/core_systems/identity_runtime.js",
+    "path": "library/core_systems/identity_runtime.js",
+    "entity_class": "Core",
+    "owner_entity_class": "Core",
+    "component_id": null,
+    "domain": "core-systems",
+    "role": "unified-identity-and-task-runtime",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "Trusted principal, participant IDs, task envelopes and host authorization callback."
+    ],
+    "output_contract": [
+      "Resolved file identity and relationships; permission-gated identity messages; authorized parallel Master planning and independent task delegation."
+    ],
+    "composability": {
+      "composable_with": [
+        "library/core_systems/file_identity_registry.js",
+        "library/core_systems/identity_message_bus.js",
+        "library/agent_systems/agent_pipeline_orchestrator/index.js"
+      ],
+      "rule": "Identity lookup is descriptive only. Message delivery and task delegation require a host-supplied authorization callback; default behavior denies."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/core_systems",
+      "owner_ids": [
+        "directory:library/core_systems"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/core_systems/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/core_systems/file_identity_registry.js",
+        "library/core_systems/identity_message_bus.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "library/core_systems/file_identity_registry.js",
+        "library/core_systems/identity_message_bus.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/core_systems/tests/IdentityRuntime.test.js",
+    "path": "library/core_systems/tests/IdentityRuntime.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "Core",
+    "component_id": null,
+    "domain": "core-systems",
+    "role": "identity-runtime-regression-tests",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "OpenMindIdentityRuntime and isolated identity/message/Master test doubles."
+    ],
+    "output_contract": [
+      "Regression assertions for identity lookup, authorization denial/allow, parallel planning and independent task execution."
+    ],
+    "composability": {
+      "composable_with": [
+        "library/core_systems/identity_runtime.js"
+      ],
+      "rule": "Test-only module; not registered as an autonomous runtime participant."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/core_systems/tests",
+      "owner_ids": [
+        "directory:library/core_systems/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/core_systems/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/core_systems/identity_runtime.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "library/core_systems/identity_runtime.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  }
+]
