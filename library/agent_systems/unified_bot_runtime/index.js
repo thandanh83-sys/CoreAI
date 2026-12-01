@@ -1,3 +1,5 @@
+import { AgentCompetencyFramework } from "../agent_competency_framework/index.js";
+
 const DEFAULT_TIMEOUT_MS = 45000;
 const MAX_HISTORY = 30;
 const MAX_DEPTH = 2;
@@ -57,7 +59,7 @@ const unavailable = (code,botId,details={}) => ({
 export class UnifiedBotRuntime {
   constructor({
     bots=[],conversation=null,knowledge=null,tools={},registry=null,componentRegistry=null,core=null,
-    hostAgent=null,principalResolver=null,policy=null,eventBus=null,maxParallel=3,maxDelegations=8,
+    hostAgent=null,principalResolver=null,policy=null,eventBus=null,competencyFramework=null,maxParallel=3,maxDelegations=8,
     maxRetries=1,timeoutMs=DEFAULT_TIMEOUT_MS
   }={}) {
     if (!Array.isArray(bots)) throw new TypeError("bots must be an array");
@@ -79,6 +81,8 @@ export class UnifiedBotRuntime {
       if (this.profiles.has(bot.id)) throw new Error("Duplicate bot id: "+bot.id);
       this.profiles.set(bot.id,{...bot,mode:PROFILES[bot.id][0],prompt:PROFILES[bot.id][1]});
     }
+    this.competencyFramework=competencyFramework||new AgentCompetencyFramework();
+    if (typeof this.competencyFramework.buildSystemInstructions!=="function"||typeof this.competencyFramework.getStatus!=="function") throw new TypeError("competencyFramework must implement buildSystemInstructions() and getStatus()");
     this.conversation=conversation;
     this.knowledge=knowledge;
     this.tools=tools;
@@ -272,7 +276,7 @@ export class UnifiedBotRuntime {
       return {ok:false,status:"blocked",code:"POLICY_DENIED"};
     }
     const systemPrompt=[
-      override,"Bạn là "+(bot.name||bot.id)+" trong hệ sinh thái OpenMind.",bot.mission||"",bot.prompt||"",
+      override,"Bạn là "+(bot.name||bot.id)+" trong hệ sinh thái OpenMind.",bot.mission||"",bot.prompt||"",\n      this.competencyFramework.buildSystemInstructions(bot.id),
       "Vai trò: "+(bot.roles||[]).join(", "),"Quy trình: "+(bot.workflow||[]).join(" -> "),
       "Tri thức nội bộ: "+JSON.stringify(context),
       "Không bịa nguồn, kết quả kiểm thử hoặc hành động; nêu rõ giới hạn.",
