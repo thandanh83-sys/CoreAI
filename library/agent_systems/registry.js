@@ -259,6 +259,11 @@ export async function createOpenMindMasterNetwork(options = {}) {
   if(existingMessageBus!==messageBus) {
     core.registerService("identityMessageBus",messageBus,{replace:Boolean(existingMessageBus)});
   }
+  const activeTransportHub=messageBus.transportHub||providedTransportHub;
+  if(activeTransportHub&&typeof activeTransportHub.handleHttpRequest==="function"){
+   const existingFederationHub=core.getService("federatedHttpTransportHub");
+   if(existingFederationHub!==activeTransportHub)core.registerService("federatedHttpTransportHub",activeTransportHub,{replace:Boolean(existingFederationHub)});
+  }
   const createProfileMaster=(profile,selectedCore,extra={})=>createOpenMindMaster({...masterOptions,...extra,core:selectedCore,id:profile.id,capabilityPatterns:profile.capability_patterns||[],capabilityCategories:profile.capability_categories||null});
   const {OpenMindMasterCouncil}=await import("./agent_pipeline_orchestrator/index.js");
   const primary=await createProfileMaster(primaryProfiles[0],core);
