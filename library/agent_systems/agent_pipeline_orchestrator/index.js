@@ -316,6 +316,7 @@ export class OpenMindMasterCouncil {
   const candidate=this.masters.get(masterId);
   if(!candidate)return {ok:false,status:"rejected",code:"UNKNOWN_MASTER",masterId};
   if(candidate.role==="primary")return {ok:true,status:"already_primary",primaryId:this.primaryId};
+  if(typeof this.messageBus.unregister!=="function")return {ok:false,status:"unavailable",code:"MASTER_PROMOTION_REQUIRES_UNREGISTER"};
   const previousPrimaryId=this.primaryId;
   const previous=[...this.masters.values()];
   for(const record of previous)this.messageBus.unregister?.("om-master:"+record.id);
