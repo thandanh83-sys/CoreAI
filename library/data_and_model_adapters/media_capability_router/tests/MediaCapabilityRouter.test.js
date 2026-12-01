@@ -11,6 +11,10 @@ function makeRouter(overrides = {}) {
     resolveAsset: async ({ assetId, mediaType, tenantId }) => ({
       assetId, mediaType, content: Buffer.from("sample-media"), tenantId
     }),
+    storeGeneratedAsset: async ({ content }) => ({
+      assetId: "generated-audio-1",
+      sha256: createHash("sha256").update(content).digest("hex")
+    }),
     ...overrides
   });
 }
@@ -78,6 +82,39 @@ test("checks size, principal, cancellation and handler output", async () => {
   assert.equal((await invalid.processAssetPart({
     part: { type: "asset_ref", assetId: "asset-1", mediaType: "audio" }, principal, requestId
   })).code, "MEDIA_ADAPTER_INVALID_OUTPUT");
+});
+
+test("synthesizes audio only through an approved adapter and host asset store", async () => {
+  let stored = null;
+  const router = new MediaCapabilityRouter({
+    resolveAsset: async () => ({ mediaType: "audio", content: "unused" }),
+    storeGeneratedAsset: async input => {
+      stored = input;
+      return { assetId: "speech-1", sha256: createHash("sha256").update(input.content).digest("hex") };
+    }
+  });
+  router.register({
+    id: "local-tts",
+    mediaTypes: ["audio"],
+    operation: "synthesize-audio",
+    handler: async ({ text }) => ({ content: Buffer.from("audio-bytes:" + text), contentType: "audio/wav" })
+  });
+  const result = await router.synthesizeAudio({ text: "Xin chào", principal, requestId });
+  assert.equal(result.ok, true);
+  assert.equal(result.asset.assetId, "speech-1");
+  assert.equal(result.asset.mediaType, "audio");
+  assert.equal(stored.tenantId, "tenant-1");
+  assert.equal(stored.contentType, "audio/wav");
+});
+
+test("refuses audio synthesis when storage or a speech adapter is missing", async () => {
+  const noStore = makeRouter();
+  assert.equal((await noStore.synthesizeAudio({ text: "hello", principal, requestId })).code, "MEDIA_ASSET_STORAGE_UNAVAILABLE");
+  const noAdapter = new MediaCapabilityRouter({
+    resolveAsset: async () => ({}),
+    storeGeneratedAsset: async () => ({ assetId: "a", sha256: "0".repeat(64) })
+  });
+  assert.equal((await noAdapter.synthesizeAudio({ text: "hello", principal, requestId })).code, "AUDIO_SYNTHESIS_ADAPTER_UNAVAILABLE");
 });
 
 test("verifies the supplied asset digest before calling a media adapter", async () => {
