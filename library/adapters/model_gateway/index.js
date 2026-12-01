@@ -9,6 +9,7 @@ function isRecord(value) {
 }
 
 function json(response, status, payload) {
+  if (response.destroyed || response.writableEnded) return;
   const body = Buffer.from(JSON.stringify(payload), "utf8");
   response.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
@@ -96,7 +97,8 @@ export async function createOpenMindModelGateway({
   port = 8766,
   maxBodyBytes = 1_048_576,
   maxConcurrentRequests = 16,
-  requestsPerMinute = 60
+  requestsPerMinute = 60,
+  requestTimeoutMs = 120000
 } = {}) {
   if (!router || typeof router.invoke !== "function" || typeof router.list !== "function") {
     throw new TypeError("router must implement invoke() and list()");
@@ -115,6 +117,9 @@ export async function createOpenMindModelGateway({
   }
   if (!Number.isSafeInteger(requestsPerMinute) || requestsPerMinute < 1 || requestsPerMinute > 100000) {
     throw new RangeError("requestsPerMinute must be between 1 and 100000");
+  }
+  if (!Number.isSafeInteger(requestTimeoutMs) || requestTimeoutMs < 1000 || requestTimeoutMs > 600000) {
+    throw new RangeError("requestTimeoutMs must be between 1000 and 600000");
   }
   let activeRequests = 0;
   const rateBuckets = new Map();
@@ -174,6 +179,7 @@ export async function createOpenMindModelGateway({
       }
       activeRequests += 1;
       const controller = new AbortController();
+      const timeoutHandle = setTimeout(() => controller.abort(), requestTimeoutMs);
       const abortRequest = () => controller.abort();
       request.once("aborted", abortRequest);
       response.once("close", () => { if (!response.writableEnded) abortRequest(); });
@@ -187,6 +193,7 @@ export async function createOpenMindModelGateway({
       } catch {
         return json(response, 502, { error: { code: "MODEL_PROVIDER_FAILED", request_id: requestId } });
       } finally {
+        clearTimeout(timeoutHandle);
         request.removeListener("aborted", abortRequest);
         activeRequests -= 1;
       }
