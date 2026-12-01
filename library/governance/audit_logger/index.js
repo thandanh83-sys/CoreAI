@@ -84,4 +84,5 @@ export class AuditLogger{
   return {valid:true,count:events.length,headHash:events.at(-1)?.hash??GENESIS,source:loaded.source,recovered:loaded.recovered};
  }
 }
+export {PostgresAuditLedger} from "./postgres-ledger.js";
 export default AuditLogger;
