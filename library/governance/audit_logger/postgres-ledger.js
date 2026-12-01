@@ -98,6 +98,55 @@ export class PostgresAuditLedger {
     } finally { client.release(); }
   }
 
+  async healthCheck() {
+    try {
+      const tables = await this.pool.query(
+        "SELECT to_regclass($1) AS events_table, to_regclass($2) AS heads_table",
+        [this.eventsTable, this.headsTable]
+      );
+      const row = tables.rows?.[0];
+      if (!row?.events_table || !row?.heads_table) {
+        return {ok: false, status: "schema_unavailable", code: "AUDIT_LEDGER_SCHEMA_MISSING"};
+      }
+      const privileges = await this.pool.query(
+        `SELECT
+          has_table_privilege(current_user, to_regclass($1), 'SELECT') AS events_select,
+          has_table_privilege(current_user, to_regclass($1), 'INSERT') AS events_insert,
+          has_table_privilege(current_user, to_regclass($1), 'UPDATE') AS events_update,
+          has_table_privilege(current_user, to_regclass($1), 'DELETE') AS events_delete,
+          has_table_privilege(current_user, to_regclass($2), 'SELECT') AS heads_select,
+          has_table_privilege(current_user, to_regclass($2), 'INSERT') AS heads_insert,
+          has_table_privilege(current_user, to_regclass($2), 'UPDATE') AS heads_update,
+          has_table_privilege(current_user, to_regclass($2), 'DELETE') AS heads_delete,
+          NOT role.rolsuper AND NOT role.rolcreaterole AND NOT role.rolcreatedb
+            AND NOT role.rolreplication AND NOT role.rolbypassrls AS role_restricted,
+          NOT has_schema_privilege(current_user, 'public', 'CREATE') AS schema_create_denied
+        FROM pg_roles AS role
+        WHERE role.rolname = current_user`,
+        [this.eventsTable, this.headsTable]
+      );
+      const access = privileges.rows?.[0];
+      if (!access) return {ok: false, status: "role_unavailable", code: "AUDIT_LEDGER_ROLE_UNAVAILABLE"};
+      const checks = {
+        eventsReadable: access.events_select === true,
+        eventsAppendOnly: access.events_insert === true && access.events_update === false && access.events_delete === false,
+        headsReadable: access.heads_select === true,
+        headsWritable: access.heads_insert === true && access.heads_update === true && access.heads_delete === false,
+        roleRestricted: access.role_restricted === true,
+        schemaDdlDenied: access.schema_create_denied === true
+      };
+      const ok = Object.values(checks).every(Boolean);
+      return {
+        ok,
+        status: ok ? "ready" : "privilege_mismatch",
+        code: ok ? null : "AUDIT_LEDGER_PRIVILEGE_MISMATCH",
+        checks
+      };
+    } catch {
+      return {ok: false, status: "unavailable", code: "AUDIT_LEDGER_UNAVAILABLE"};
+    }
+  }
+
   async list({scopeId, limit = 100} = {}) {
     if (!validId(scopeId)) throw new TypeError("scopeId is required");
     if (!Number.isInteger(limit) || limit < 1 || limit > 10000) throw new RangeError("limit must be between 1 and 10000");
