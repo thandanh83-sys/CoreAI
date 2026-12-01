@@ -144,7 +144,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install PostgreSQL test driver
-        run: npm install --no-save --package-lock=false pg@8.16.3
+        run: npm install --prefix library --no-save --package-lock=false pg@8.16.3
       - name: Test shared audit ledger transactions and tamper detection
         env:
           OPENMIND_TEST_DATABASE_URL: postgres://openmind_test:openmind_test_password@127.0.0.1:5432/openmind_test
