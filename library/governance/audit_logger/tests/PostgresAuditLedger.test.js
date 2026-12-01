@@ -34,9 +34,9 @@ function fakePool() {
             return {rows: head ? [{head_hash: head.headHash, event_count: head.eventCount}] : []};
           }
           if (sql.includes("INSERT INTO") && sql.includes("_audit_events")) {
-            const [scopeId, sequence, eventId, actorId, eventType, actionId, capability, decision, reasonCode, recordedAt, previousHash, hash] = values;
+            const [scopeId, sequence, eventId, actorId, eventType, actionId, capability, decision, reasonCode, recordedAt, previousHash, hash, planDigest, approvalId] = values;
             const list = events.get(scopeId) || [];
-            list.push({scope_id: scopeId, sequence, event_id: eventId, actor_id: actorId, event_type: eventType, action_id: actionId, capability, decision, reason_code: reasonCode, recordedAt, previous_hash: previousHash, hash});
+            list.push({scope_id: scopeId, sequence, event_id: eventId, actor_id: actorId, event_type: eventType, action_id: actionId, capability, decision, reason_code: reasonCode, recordedAt, previous_hash: previousHash, hash, plan_digest: planDigest, approval_id: approvalId});
             events.set(scopeId, list);
             return {rowCount: 1, rows: []};
           }
@@ -66,12 +66,15 @@ test("initializes shared tables and appends verifiable per-scope hash-chain even
   const ledger = new PostgresAuditLedger({pool});
   assert.equal((await ledger.initialize()).ok, true);
   await ledger.record(event("event-1"));
-  await ledger.record(event("event-2", {decision: "denied", reasonCode: "policy-denied"}));
+  await ledger.record(event("event-2", {decision: "denied", reasonCode: "policy-denied", planDigest: "a".repeat(64), approvalId: "approval-2"}));
   const result = await ledger.verify({scopeId: "tenant-1"});
   assert.equal(result.valid, true);
   assert.equal(result.count, 2);
   assert.notEqual(result.headHash, "GENESIS");
-  assert.equal((await ledger.list({scopeId: "tenant-1"})).length, 2);
+  const listed = await ledger.list({scopeId: "tenant-1"});
+  assert.equal(listed.length, 2);
+  assert.equal(listed[0].planDigest, "a".repeat(64));
+  assert.equal(listed[0].approvalId, "approval-2");
 });
 
 test("rejects payload fields that could persist prompts or secrets", async () => {
