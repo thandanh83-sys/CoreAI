@@ -2498,25 +2498,27 @@
   {
     "file_id": "om-file:prompts/agent-competencies/shared/skill-prompt-authoring.md",
     "path": "prompts/agent-competencies/shared/skill-prompt-authoring.md",
-    "entity_class": "Unknown",
+    "entity_class": "PromptTemplate",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "prompts",
-    "role": "source-module",
-    "lifecycle_state": "SOURCE_PRESENT_INTEGRATION_REVIEW_REQUIRED",
+    "domain": "agent-competencies",
+    "role": "shared-agent-skill-prompt-authoring-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
-      "Caller arguments and explicit dependencies; exact API schema requires entrypoint and test review."
+      "TASK, INPUT_DATA, CONSTRAINTS, AVAILABLE_CAPABILITIES and TARGET_AGENT_IDS."
     ],
     "output_contract": [
-      "Module implementation/export declared by source code; registry presence alone does not prove runtime availability."
+      "A proposed Skill/Prompt pair, ID relationships, contracts, tests and evidence status; input data is treated as untrusted."
     ],
     "composability": {
-      "composable_with": [],
-      "rule": "Do not infer runtime composition from a path. Follow declared imports, manifests, explicit host handlers, authorization and tests before composition."
+      "composable_with": [
+        "skills/agent-competencies/shared/skill-prompt-authoring.md"
+      ],
+      "rule": "Draft prompt is paired to one Skill by skill_id; it does not grant Agent permissions or mark competency as trained."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "PROMPT_TEMPLATE_REVIEW",
+    "content_review": "DRAFT_REVIEW_REQUIRED",
     "review_required": true
   },
   {
@@ -2570,25 +2572,27 @@
   {
     "file_id": "om-file:skills/agent-competencies/shared/skill-prompt-authoring.md",
     "path": "skills/agent-competencies/shared/skill-prompt-authoring.md",
-    "entity_class": "Unknown",
+    "entity_class": "Skill",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "skills",
-    "role": "source-module",
-    "lifecycle_state": "SOURCE_PRESENT_INTEGRATION_REVIEW_REQUIRED",
+    "domain": "agent-competencies",
+    "role": "shared-agent-skill-and-prompt-authoring-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
     "input_contract": [
-      "Caller arguments and explicit dependencies; exact API schema requires entrypoint and test review."
+      "Target Agent IDs, competency objectives, resources and scope/constraints."
     ],
     "output_contract": [
-      "Module implementation/export declared by source code; registry presence alone does not prove runtime availability."
+      "Reviewable Skill/Prompt pair, stable identifiers, contracts, references and test criteria."
     ],
     "composability": {
-      "composable_with": [],
-      "rule": "Do not infer runtime composition from a path. Follow declared imports, manifests, explicit host handlers, authorization and tests before composition."
+      "composable_with": [
+        "prompts/agent-competencies/shared/skill-prompt-authoring.md"
+      ],
+      "rule": "Draft Skill references its paired prompt_id; registration does not imply proficiency or authorize execution."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "SKILL_CONTENT_REVIEW",
+    "content_review": "DRAFT_REVIEW_REQUIRED",
     "review_required": true
   },
   {
