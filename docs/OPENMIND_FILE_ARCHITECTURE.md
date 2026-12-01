@@ -5,7 +5,7 @@
 
 ## Purpose
 
-This catalog assigns every tracked parent-repository file a stable ID, entity class, domain, role, lifecycle, I/O contract, composability boundary and review status. It distinguishes native implementation from source archives, task-bot profiles, schemas, tests, configuration templates and draft guidance.
+This catalog assigns every tracked parent-repository file a persistent stable ID, a canonical path locator, entity class, domain, role, lifecycle, I/O contract, composability boundary and review status. It distinguishes native implementation from source archives, task-bot profiles, schemas, tests, configuration templates and draft guidance.
 
 - [Global architecture manifest](../CATALOG/file-architecture-map.json)
 - [Detailed file records](../CATALOG/file-architecture-map/files/)
@@ -15,9 +15,9 @@ This catalog assigns every tracked parent-repository file a stable ID, entity cl
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide and its own shard record.** The result is 1,035 unique records across 13 shards.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins, an ordered shard index and a persistent stable-identity ledger. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide and its own shard record.** The result is 1,035 unique records across 13 shards.
 
-The validator loads all shards and checks record count, stable IDs, unique paths, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
+The validator loads all shards and checks record count, unique legacy path IDs, stable-identity ledger coverage and uniqueness, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
 ## Entity classification
 
@@ -63,13 +63,11 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 
 ## Runtime identity and collaboration
 
-Every tracked parent-repository file has a canonical ID in the form \`om-file:<repository-relative-path>\`. This identifies a resource; it does not grant execution permission. \`FileIdentityRegistry\` loads all map shards, validates uniqueness, and supports lookup by ID, repository path or a module's own \`import.meta.url\`. A file can inspect its domain, role, lifecycle, input/output contracts and declared relationships.
+Every tracked parent-repository file has a persistent identity such as `OM-FILE-000001` in `stable_identity_ledger`, plus a canonical legacy locator in the form `om-file:<repository-relative-path>`. The stable ID is retained when a file is renamed or moved, provided the migration updates the ledger path and legacy locator without changing the stable ID. IDs identify resources; they do not grant execution permission. `FileIdentityRegistry` validates ledger coverage and uniqueness and supports lookup by stable ID, legacy ID, repository path or a module's own `import.meta.url`. A file can inspect its domain, role, lifecycle, input/output contracts and declared relationships.
 
-Runtime participants use separate identity namespaces: registered agents retain \`agent:<key>\`; Master instances use \`om-master:<master-profile-id>\` and point back to their implementation file ID. Documentation, source snapshots, tests, prompts and configuration files remain addressable resources but are not automatically started as agents.
+Runtime participants use separate identity namespaces: registered agents retain `agent:<key>`; Master instances use `om-master:<master-profile-id>` and point back to their implementation file identity. The current network registers six canonical executable Agents. Nine task-bot profiles remain governed by their separate registry/runtime boundary and are not all message-bus participants. Documentation, source snapshots, tests, prompts and configuration files remain addressable resources but are not automatically started as agents.
 
-\`IdentityMessageBus\` reuses the existing \`RequestResponseBus\` over a bounded in-process transport. It validates registration, message types, payload size and timeouts. It is process-local coordination, not a distributed network or durable queue.
-
-The Master Council has one primary conductor plus domain-specific secondary Masters: Knowledge, Workflow, Quality, Language, Engineering, Models and Multimodal. The conductor can request plans from several matching domains concurrently (default maximum: three), preserve partial failures, exchange typed messages and dispatch independent tasks. Each secondary keeps a child Core and a domain-specific capability filter. Parallel planning produces proposals only; execution still passes each Master's approval verifier, capability policy, authorization checks and HostAgent.
+`IdentityMessageBus` reuses the existing `RequestResponseBus` over a bounded in-process transport. It validates registration, message types, payload size and timeouts. `FederatedHttpTransportHub` adds signed peer authentication and replay-bounded best-effort delivery, but there is no durable message outbox/inbox or production ingress lifecycle in this integration.
 
 ## Per-file contract
 
