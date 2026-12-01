@@ -10,7 +10,7 @@ This program applies to enabled, registered components with `type: "agent"` in `
 - `network-policy`
 - `prompt-linter`
 
-It does not train bots, models, providers, generative runtimes, master profiles, or proposed future roles.
+It explicitly excludes `native-bot-capabilities`, task bots, models, providers, adapters, generative runtimes, master profiles, and proposed future roles. Scope is derived from enabled `type: "agent"` catalog entries; explicit excluded keys, component IDs, and tags are honored. A newly eligible Agent without a curriculum profile or stable key is reported as a coverage gap rather than silently omitted.
 
 ## Shared competencies
 
@@ -27,14 +27,17 @@ Each Agent also has specialty modules, an operational workflow, practice tasks, 
 - `getCompetencyTrainingPlan(agentKey)`
 - `buildCompetencyInstructions(agentKey, options)`
 - `evaluateCompetencyCheckpoint(agentKey, report)`
+- `getCompetencyContract(agentKey, options)`
+- `getCompetencyCoverageReport()`
+- `listCompetencyContracts()`
 
-The underlying `AgentCompetencyTrainingSystem` is provider-independent and does not invoke model APIs. It produces operational guidance and evaluates submitted checkpoint evidence; it does not update model weights or automatically modify agent behavior.
+The underlying `AgentCompetencyTrainingSystem` is provider-independent and does not invoke model APIs. The registry exposes each Agent's competency contract to its host/orchestrator and can audit live registry coverage. This provides operational guidance and evidence-gated evaluation; it does not update model weights or silently change deterministic Agent algorithms.
 
 ## Checkpoint contract
 
 A report contains `checkpointId`, `evaluator`, and one assessment for every shared competency and specialty module. Each assessment must contain `competencyId`, boolean `passed`, and a non-empty evidence statement of at least 12 characters. Missing evidence is not a pass. Duplicate or unknown competency identifiers are rejected.
 
-A passing rubric checkpoint is marked `CHECKPOINT_PASSED_PENDING_HUMAN_REVIEW`; this is not proof of model-weight training or production readiness.
+A passing rubric checkpoint is marked `CHECKPOINT_PASSED_PENDING_HUMAN_REVIEW`; submitted evidence is caller-asserted unless independently checked by a trusted test runner. This is not proof of model-weight training or production readiness. These changes do not claim neural-network fine-tuning, production deployment, or live external security testing.
 
 ## Validation
 
