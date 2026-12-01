@@ -54,6 +54,9 @@ export async function createHostAdapter({env = process.env} = {}) {
     runtimeOptions.mediaRouter = mediaRouter;
   }
 
+  if (typeof env.DATABASE_URL !== "string" || !env.DATABASE_URL.trim()) {
+    throw new Error("DATABASE_URL is required for the shared audit ledger");
+  }
   const pool = new pg.Pool({
     connectionString: env.DATABASE_URL,
     max: Number(env.OPENMIND_AUDIT_POOL_SIZE || 10),
