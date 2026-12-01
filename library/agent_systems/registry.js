@@ -15,6 +15,8 @@ export const AgentMap = Object.create(null);
 export const AgentRegistry = {
   agents:Object.create(null),
   identities:Object.create(null),
+  componentIds:Object.create(null),
+  messageBusBinding:null,
   loadReport:null,
 
   register(agent,{componentId=null}={}) {
@@ -26,24 +28,101 @@ export const AgentRegistry = {
     for (const [capability,methodName] of Object.entries(info.capabilities)) {
       if (typeof methodName !== "string" || typeof agent[methodName] !== "function") throw new TypeError("Missing method " + methodName + " for capability " + capability);
     }
-    if (componentId) {
-      const component = componentRegistry.get(componentId);
-      if (!component || component.type !== "agent" || component.manifest.agent_key !== info.key) throw new Error("Agent key does not match component manifest: " + componentId);
+    const component = componentId ? componentRegistry.get(componentId) : null;
+    if (componentId && (!component || component.type !== "agent" || component.manifest.agent_key !== info.key)) {
+      throw new Error("Agent key does not match component manifest: " + componentId);
     }
     AgentMap[info.key] = agent;
     this.agents[info.key] = info;
-    this.identities[info.key] = Object.freeze({id:"agent:" + info.key,entityType:"agent",key:info.key});
+    this.componentIds[info.key] = componentId;
+    this.identities[info.key] = Object.freeze({
+      id:"agent:" + info.key,entityType:"agent",key:info.key,componentId,
+      fileId:component?.fileIdentity?.fileId||null,
+      stableFileId:component?.fileIdentity?.stableId||null,
+      path:component?.fileIdentity?.path||null
+    });
+    if (this.messageBusBinding) this._registerAgentParticipant(info.key);
     return info.key;
   },
 
-  async load({rootDirectory=null,catalogIndexPath:catalogPath=catalogIndexPath,repositoryRoot:root=repositoryRoot}={}) {
+  _clearMessageBusParticipants() {
+    const binding=this.messageBusBinding;
+    if(!binding)return;
+    for(const id of binding.participantIds){
+      try{binding.messageBus.unregister?.(id);}catch{/* isolate stale participant cleanup */}
+    }
+    binding.participantIds.clear();
+  },
+
+  _registerAgentParticipant(agentKey) {
+    const binding=this.messageBusBinding;
+    if(!binding)return {status:"unbound"};
+    const agent=AgentMap[agentKey],info=this.agents[agentKey],component=componentRegistry.get(this.componentIds[agentKey]);
+    if(!agent||!info||!component)return {status:"skipped",reason:"agent component unavailable",agentKey};
+    const identity=component.fileIdentity;
+    const fileId=identity?.fileId||binding.identityRegistry?.fileIdForPath?.(component.entrypointPath)||null;
+    if(!fileId)return {status:"skipped",reason:"agent entrypoint has no file identity",agentKey,componentId:component.id};
+    const participantId="agent:"+agentKey;
+    const existing=binding.messageBus.listParticipants?.().find(item=>item.id===participantId);
+    if(existing){binding.participantIds.add(participantId);return {status:"already-registered",agentId:participantId,fileId};}
+    const domain=component.category||info.domain||"general";
+    binding.messageBus.register({
+      id:participantId,fileId,role:"specialist-agent",domain,
+      allowedTypes:["agent.describe","agent.message"],eventTypes:["agent.broadcast"],
+      handler:async envelope=>{
+        if(envelope.type==="agent.describe")return {id:participantId,fileId,role:"specialist-agent",domain,
+          name:info.name||agentKey,description:info.description||"",capabilities:Object.keys(info.capabilities||{}).sort()};
+        if(typeof agent.receiveMessage==="function")return agent.receiveMessage(envelope.payload,{from:envelope.from,traceId:envelope.traceId});
+        return {ok:true,status:"received",agentId:participantId,traceId:envelope.traceId};
+      }
+    });
+    binding.participantIds.add(participantId);
+    return {status:"registered",agentId:participantId,fileId,componentId:component.id};
+  },
+
+  bindMessageBus({messageBus,identityRegistry=null}={}) {
+    if(!messageBus||typeof messageBus.register!=="function"||typeof messageBus.listParticipants!=="function") {
+      throw new TypeError("messageBus must implement register() and listParticipants()");
+    }
+    const previous=this.messageBusBinding;
+    if(previous&&previous.messageBus!==messageBus)this._clearMessageBusParticipants();
+    this.messageBusBinding={
+      messageBus,
+      identityRegistry:identityRegistry||previous?.identityRegistry||null,
+      participantIds:previous?.messageBus===messageBus?previous.participantIds:new Set()
+    };
+    const report={registered:[],skipped:[],errors:[]};
+    for(const key of Object.keys(this.agents)){
+      try{
+        const result=this._registerAgentParticipant(key);
+        if(result.status==="registered")report.registered.push(result);
+        else if(result.status==="already-registered")report.skipped.push({...result,reason:"already registered"});
+        else report.skipped.push(result);
+      }catch(error){report.errors.push({agentId:"agent:"+key,error:error instanceof Error?error.message:String(error)});}
+    }
+    return report;
+  },
+
+  async load({rootDirectory=null,catalogIndexPath:catalogPath=catalogIndexPath,repositoryRoot:root=repositoryRoot,identityRegistry:providedIdentityRegistry=null}={}) {
+    if (rootDirectory) throw new Error("AgentRegistry runtime discovery is index-only; use CATALOG/index.json.");
+    this._clearMessageBusParticipants();
+    const canLoadDefaultIdentity=root===repositoryRoot;
+    let identityRegistry=providedIdentityRegistry||this.messageBusBinding?.identityRegistry||openMindCore.getService("fileIdentityRegistry");
+    if(!identityRegistry&&canLoadDefaultIdentity)identityRegistry=new FileIdentityRegistry({repositoryRoot:root});
+    if(identityRegistry&&identityRegistry.loaded!==true)await identityRegistry.load();
+    if(identityRegistry){
+      componentRegistry.setIdentityRegistry(identityRegistry);
+      const existingIdentityRegistry=openMindCore.getService("fileIdentityRegistry");
+      if(existingIdentityRegistry!==identityRegistry)openMindCore.registerService("fileIdentityRegistry",identityRegistry,{replace:Boolean(existingIdentityRegistry)});
+      if(this.messageBusBinding)this.messageBusBinding.identityRegistry=identityRegistry;
+    }
     componentRegistry.clear();
     for (const key of Object.keys(AgentMap)) delete AgentMap[key];
     for (const key of Object.keys(this.agents)) delete this.agents[key];
     for (const key of Object.keys(this.identities)) delete this.identities[key];
+    for (const key of Object.keys(this.componentIds)) delete this.componentIds[key];
 
-    if (rootDirectory) throw new Error("AgentRegistry runtime discovery is index-only; use CATALOG/index.json.");
-    const report = await componentRegistry.loadFromCatalog({catalogIndexPath:catalogPath,repositoryRoot:root});
+    const report = await componentRegistry.loadFromCatalog({catalogIndexPath:catalogPath,repositoryRoot:root,identityRegistry});
     report.agentErrors = [];
     for (const component of componentRegistry.list({type:"agent",enabledOnly:true})) {
       if (AgentMap[component.manifest.agent_key]) continue;
@@ -252,6 +331,7 @@ export async function createOpenMindMasterNetwork(options = {}) {
   if(!identityRegistry)identityRegistry=new FileIdentityRegistry({repositoryRoot});
   if(typeof identityRegistry.get!=="function"||typeof identityRegistry.load!=="function")throw new TypeError("identityRegistry must implement get() and load()");
   if(identityRegistry.loaded!==true)await identityRegistry.load();
+  componentRegistry.setIdentityRegistry(identityRegistry);
   const registeredIdentityRegistry=core.getService("fileIdentityRegistry");
   if(registeredIdentityRegistry!==identityRegistry)core.registerService("fileIdentityRegistry",identityRegistry,{replace:Boolean(registeredIdentityRegistry)});
   const existingMessageBus=core.getService("identityMessageBus");
@@ -276,43 +356,9 @@ export async function createOpenMindMasterNetwork(options = {}) {
    council.register(master,{id:profile.id,role:"secondary",priority:profile.priority??0,keywords:profile.keywords||[],domain:profile.domain||profile.id.replace(/-master$/,""),
     fileId:"om-file:library/agent_systems/agent_pipeline_orchestrator/index.js"});
   }
-  // Automatically attach every enabled, executable Agent manifest to the identity bus.
-  // This creates a communication identity, not an execution grant: capability work
-  // remains behind the Master -> plan verification -> governance -> HostAgent path.
-  const participantReport={registered:[],skipped:[],errors:[]};
-  const descriptors=(index.runtime_components||[]).filter(item=>item?.type==="agent"&&item.enabled===true);
-  for(const descriptor of descriptors){
-   try{
-    const component=componentRegistry.get(descriptor.id);
-    const agent=component?.instance;
-    const info=agent?.agentInfo;
-    if(!info?.key){participantReport.skipped.push({componentId:descriptor.id,reason:"agent instance unavailable"});continue;}
-    // Only publish Agents that the canonical AgentRegistry has actually loaded.
-    // The wider runtime catalog also contains enabled agent-like adapters and
-    // compatibility entries; registering those here creates duplicate identities
-    // and makes the communication network disagree with the live Agent records.
-    if(AgentRegistry.getAgent(info.key)!==agent){
-     participantReport.skipped.push({componentId:descriptor.id,agentId:"agent:"+info.key,reason:"not present in the canonical live AgentRegistry"});
-     continue;
-    }
-    const fileId=identityRegistry.fileIdForPath(descriptor.entrypoint_path);
-    if(!fileId){participantReport.errors.push({agentId:"agent:"+info.key,code:"AGENT_FILE_IDENTITY_MISSING",entrypoint:descriptor.entrypoint_path});continue;}
-    const participantId="agent:"+info.key;
-    const alreadyRegistered=typeof messageBus.listParticipants==="function"&&messageBus.listParticipants().some(item=>item.id===participantId);
-    if(alreadyRegistered){participantReport.skipped.push({agentId:participantId,reason:"already registered"});continue;}
-    messageBus.register({
-     id:participantId,fileId,role:"specialist-agent",domain:descriptor.category||info.domain||"general",
-     allowedTypes:["agent.describe","agent.message"],eventTypes:["agent.broadcast"],
-     handler:async envelope=>{
-      if(envelope.type==="agent.describe")return {id:participantId,fileId,role:"specialist-agent",domain:descriptor.category||info.domain||"general",
-       name:info.name||info.key,description:info.description||"",capabilities:Object.keys(info.capabilities||{}).sort()};
-      if(typeof agent.receiveMessage==="function")return agent.receiveMessage(envelope.payload,{from:envelope.from,traceId:envelope.traceId});
-      return {ok:true,status:"received",agentId:participantId,traceId:envelope.traceId};
-     }
-    });
-    participantReport.registered.push({agentId:participantId,fileId,componentId:descriptor.id});
-   }catch(error){participantReport.errors.push({componentId:descriptor.id,error:error instanceof Error?error.message:String(error)});}
-  }
+  // Bind every currently registered Agent to the bus. Future AgentRegistry.register()
+  // calls automatically join this same bus after passing the manifest and identity checks.
+  const participantReport=AgentRegistry.bindMessageBus({messageBus,identityRegistry});
   council.agentRegistrationReport=participantReport;
   return council;
 }
