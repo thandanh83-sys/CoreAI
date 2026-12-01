@@ -1,7 +1,7 @@
 import pg from "pg";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
-import {PostgresAuditLedger} from "../../library/governance/audit_logger/postgres-ledger.js";
+import {PostgresAuditLedger} from "/opt/openmind/library/governance/audit_logger/postgres-ledger.js";
 
 async function loadRequiredModule(path, label) {
   if (!path) throw new Error(label + " is required; no permissive fallback is provided");
@@ -30,7 +30,8 @@ export async function createHostAdapter({env = process.env} = {}) {
     application_name: "openmind-generative-runtime"
   });
   const auditLogger = new PostgresAuditLedger({pool});
-  await auditLogger.initialize();
+  // Apply postgres-schema.sql separately with a migration role. The runtime role
+  // must not have CREATE, UPDATE or DELETE privileges on the audit event table.
 
   return {
     async authenticate(request) {
@@ -51,8 +52,9 @@ export async function createHostAdapter({env = process.env} = {}) {
     async checkReady({runtime}) {
       try {
         await pool.query("SELECT 1");
+        const ledgerReady = await auditLogger.verify({scopeId: "system"});
         const runtimeReady = await runtime.checkReadiness({probeProviders: true});
-        return {ready: runtimeReady.ok === true};
+        return {ready: ledgerReady.valid === true && runtimeReady.ok === true};
       } catch {
         return {ready: false};
       }
