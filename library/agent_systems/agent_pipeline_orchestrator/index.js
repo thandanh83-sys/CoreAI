@@ -486,6 +486,21 @@ export class OpenMindMasterCouncil {
   if(routes.length>1)return this.planTogether(goal,options);
   return this._delegate("plan",goal,options);
  }
- async run(goal={},options={}){return this._delegate("run",goal,options);}
+ async run(goal={},options={}){
+  if(Array.isArray(options.tasks)){
+   return this.runIndependent(options.tasks,{
+    ...(options.maxConcurrency!==undefined?{maxConcurrency:options.maxConcurrency}:{}),
+    ...(options.timeoutMs!==undefined?{timeoutMs:options.timeoutMs}:{})
+   });
+  }
+  const routes=this.resolveAll(goal,{maxMasters:options.maxMasters??this.maxParallelMasters});
+  const specialists=routes.filter(route=>route.role==="specialist");
+  if(specialists.length>1){
+   return {ok:false,status:"decomposition_required",code:"MULTI_DOMAIN_TASKS_REQUIRED",
+    coordinator:this.primaryId,routes,
+    message:"This request matches multiple domains. Create and approve one task per domain, then pass those tasks to runIndependent() or run({tasks})."};
+  }
+  return this._delegate("run",goal,options);
+ }
 }
 export default AgentPipelineOrchestrator;
