@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive tree API; main snapshot a80a5f698f6da235d5f532e23d0e68b8cc909f74; complete, non-truncated tree.",
+  "generated_from": "GitHub recursive tree API; main snapshot 34409f09b3bdecb636076d1be2d7e74cde6a05f0; complete, non-truncated tree. Inventory reconciled with all 1,046 parent blobs and 64 submodule gitlinks.",
   "branch": "main",
-  "snapshot_commit": "a80a5f698f6da235d5f532e23d0e68b8cc909f74",
+  "snapshot_commit": "34409f09b3bdecb636076d1be2d7e74cde6a05f0",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1497,
-    "tracked_blobs": 1045,
+    "tree_entries": 1498,
+    "tracked_blobs": 1046,
     "submodule_gitlinks": 64,
-    "tracked_entries": 1109
+    "tracked_entries": 1110
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -19,7 +19,7 @@
     "agents": 4,
     "ai": 2,
     "assets": 32,
-    "CATALOG": 44,
+    "CATALOG": 45,
     "configs": 11,
     "css": 1,
     "deploy": 26,
@@ -347,7 +347,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 421583,
+      "size": 421823,
       "mode": "100644"
     },
     {
@@ -416,6 +416,11 @@
       "mode": "100644"
     },
     {
+      "path": "CATALOG/file-architecture-map/files/part-014.json",
+      "size": 6896,
+      "mode": "100644"
+    },
+    {
       "path": "CATALOG/future-agent-roles.json",
       "size": 106469,
       "mode": "100644"
@@ -477,7 +482,7 @@
     },
     {
       "path": "CATALOG/repository-file-inventory.json",
-      "size": 146627,
+      "size": null,
       "mode": "100644"
     },
     {
