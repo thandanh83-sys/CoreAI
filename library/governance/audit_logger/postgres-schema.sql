@@ -25,7 +25,8 @@ CREATE TABLE IF NOT EXISTS openmind_audit_events (
 );
 
 ALTER TABLE openmind_audit_events ADD COLUMN IF NOT EXISTS plan_digest VARCHAR(64);
-ALTER TABLE openmind_audit_events ADD COLUMN IF NOT EXISTS approval_id VARCHAR(128);\nALTER TABLE openmind_audit_events ADD COLUMN IF NOT EXISTS request_id VARCHAR(128);
+ALTER TABLE openmind_audit_events ADD COLUMN IF NOT EXISTS approval_id VARCHAR(128);
+ALTER TABLE openmind_audit_events ADD COLUMN IF NOT EXISTS request_id VARCHAR(128);
 
 CREATE INDEX IF NOT EXISTS openmind_audit_events_scope_recorded_idx
   ON openmind_audit_events(scope_id, recorded_at DESC);
@@ -49,3 +50,10 @@ CREATE TABLE IF NOT EXISTS openmind_media_assets (
 
 CREATE INDEX IF NOT EXISTS openmind_media_assets_owner_idx
   ON openmind_media_assets(scope_id, owner_id, created_at DESC);
+
+-- Apply least-privilege grants after all tables exist. The bootstrap role is
+-- created by deploy/postgres-init/001-create-runtime-role.sql.
+GRANT USAGE ON SCHEMA public TO openmind_runtime;
+GRANT SELECT, INSERT ON openmind_audit_events TO openmind_runtime;
+GRANT SELECT, INSERT, UPDATE ON openmind_audit_heads TO openmind_runtime;
+GRANT SELECT, INSERT ON openmind_media_assets TO openmind_runtime;
