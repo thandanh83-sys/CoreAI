@@ -28,7 +28,7 @@ export class FileIdentityRegistry {
   if(typeof mapPath!=="string"||!mapPath.trim()||isAbsolute(mapPath))throw new TypeError("mapPath must be a repository-relative path");
   if(typeof readFileImpl!=="function")throw new TypeError("readFileImpl must be a function");
   this.repositoryRoot=resolve(repositoryRoot);this.mapPath=mapPath;this.readFileImpl=readFileImpl;this.manifest=null;
-  this.recordsById=new Map();this.recordsByPath=new Map();this.submodulesById=new Map();this.submodulesByPath=new Map();this.submoduleLoadError=null;this.loaded=false;
+  this.recordsById=new Map();this.recordsByPath=new Map();this.recordsByStableId=new Map();this.submodulesById=new Map();this.submodulesByPath=new Map();this.submoduleLoadError=null;this.loaded=false;
  }
  async load() {
   const parsed=JSON.parse(await this.readFileImpl(resolve(this.repositoryRoot,this.mapPath),"utf8"));
@@ -43,11 +43,25 @@ export class FileIdentityRegistry {
   }));
   const all=shardArrays.flat();
   if(all.length!==parsed.file_shards.count||all.length!==parsed.coverage?.architecture_records||all.length!==parsed.coverage?.tracked_file_paths||all.length!==parsed.summary?.file_count)throw new Error("File architecture map total does not match its coverage summary");
-  const byId=new Map(),byPath=new Map();
+  const ledger=parsed.stable_identity_ledger;
+  if(!ledger||ledger.schema_version!==1||!Array.isArray(ledger.records)||ledger.count!==all.length||ledger.records.length!==all.length)throw new Error("Stable file identity ledger is missing or incomplete");
+  const ledgerByPath=new Map(),stableIds=new Set();
+  for(const entry of ledger.records){
+   if(!entry||typeof entry.path!=="string"||entry.file_id!==FILE_ID_PREFIX+entry.path||!/^OM-FILE-[0-9]{6}$/.test(entry.stable_id||""))throw new Error("Invalid stable file identity ledger record: "+String(entry?.path));
+   if(normalizeRepositoryPath(this.repositoryRoot,entry.path)!==entry.path)throw new Error("Non-canonical stable identity path: "+entry.path);
+   if(ledgerByPath.has(entry.path)||stableIds.has(entry.stable_id))throw new Error("Duplicate stable file identity: "+entry.stable_id);
+   ledgerByPath.set(entry.path,entry);stableIds.add(entry.stable_id);
+  }
+  const byId=new Map(),byPath=new Map(),byStableId=new Map();
   for(const item of all){if(normalizeRepositoryPath(this.repositoryRoot,item.path)!==item.path)throw new Error("Non-canonical file path: "+item.path);
    if(byId.has(item.file_id))throw new Error("Duplicate file identity: "+item.file_id);if(byPath.has(item.path))throw new Error("Duplicate file path: "+item.path);
-   byId.set(item.file_id,Object.freeze({...item}));byPath.set(item.path,item.file_id);}
-  this.manifest=Object.freeze(parsed);this.recordsById=byId;this.recordsByPath=byPath;this.loaded=true;
+   const stable=ledgerByPath.get(item.path);
+   if(!stable||stable.file_id!==item.file_id)throw new Error("Stable identity ledger does not cover architecture record: "+item.path);
+   const record=Object.freeze({...item,stable_id:stable.stable_id});
+   byId.set(item.file_id,record);byPath.set(item.path,item.file_id);byStableId.set(stable.stable_id,record);
+  }
+  if(ledgerByPath.size!==all.length)throw new Error("Stable identity ledger contains paths absent from the file architecture map");
+  this.manifest=Object.freeze(parsed);this.recordsById=byId;this.recordsByPath=byPath;this.recordsByStableId=byStableId;this.loaded=true;
   await this.loadSubmodules();return this.getSummary();
  }
  async loadSubmodules(){
@@ -83,8 +97,11 @@ export class FileIdentityRegistry {
   return {loaded:true,branch:this.manifest.branch||null,snapshotCommit:this.manifest.source_snapshot_commit||null,
    fileCount:this.recordsById.size,shardCount:this.manifest.file_shards.shards.length,reviewRequired:this.manifest.summary.files_needing_content_review||0};}
  get(reference){if(!this.loaded)throw new Error("FileIdentityRegistry.load() must be called before lookup");
+  if(typeof reference==="string"&&/^OM-FILE-[0-9]{6}$/.test(reference))return this.recordsByStableId.get(reference)||null;
   let path;try{path=normalizeRepositoryPath(this.repositoryRoot,reference);}catch{return null;}
   const id=this.recordsByPath.get(path);return id?this.recordsById.get(id)||null:null;}
+ getByStableId(stableId){if(!this.loaded)throw new Error("FileIdentityRegistry.load() must be called before lookup");return typeof stableId==="string"?this.recordsByStableId.get(stableId)||null:null;}
+ stableIdForPath(reference){return this.get(reference)?.stable_id||null;}
  identifySelf(moduleUrl){const record=this.get(moduleUrl);if(!record)throw new Error("Current module is not present in the canonical file identity map: "+String(moduleUrl));return record;}
  fileIdForPath(reference){return this.get(reference)?.file_id||null;}
  getRelationships(reference){const item=this.get(reference);if(!item)return null;
