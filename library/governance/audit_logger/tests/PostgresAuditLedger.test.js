@@ -65,8 +65,8 @@ test("initializes shared tables and appends verifiable per-scope hash-chain even
   const pool = fakePool();
   const ledger = new PostgresAuditLedger({pool});
   assert.equal((await ledger.initialize()).ok, true);
-  await ledger.record(event("event-1"));
-  await ledger.record(event("event-2", {decision: "denied", reasonCode: "policy-denied", planDigest: "a".repeat(64), approvalId: "approval-2"}));
+  await ledger.record(event("event-1", {requestId: "request-0001"}));
+  await ledger.record(event("event-2", {requestId: "request-0002", decision: "denied", reasonCode: "policy-denied", planDigest: "a".repeat(64), approvalId: "approval-2"}));
   const result = await ledger.verify({scopeId: "tenant-1"});
   assert.equal(result.valid, true);
   assert.equal(result.count, 2);
@@ -75,7 +75,8 @@ test("initializes shared tables and appends verifiable per-scope hash-chain even
   assert.equal(listed.length, 2);
   const approved = listed.find(item => item.eventId === "event-2");
   assert.equal(approved.planDigest, "a".repeat(64));
-  assert.equal(approved.approvalId, "approval-2");\n  assert.equal(approved.requestId, "request-0002");
+  assert.equal(approved.approvalId, "approval-2");
+  assert.equal(approved.requestId, "request-0002");
 });
 
 test("rejects payload fields that could persist prompts or secrets", async () => {
