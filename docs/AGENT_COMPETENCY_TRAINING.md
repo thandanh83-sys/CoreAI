@@ -14,7 +14,19 @@ This separate training system covers the nine task bots registered in `agents/bo
 - Project Coordinator
 - Robotics Researcher
 
-Every bot receives five shared competency domains: synthesis, multi-agent collaboration, information management, psychological safety, and evidence/calibration. Each bot also has specialist modules, practice tasks, workflows, assessment criteria and explicit boundaries in `library/agent_systems/agent_competency_framework/competency-curriculum.json`.
+Every bot receives ten shared competency domains: domain expertise, synthesis, collaboration, information management, psychologically safe communication, question answering, reading comprehension, presentation, language, and evidence/calibration. Each bot also has specialist modules, practice tasks, workflows, assessment criteria and explicit boundaries in `library/agent_systems/agent_competency_framework/competency-curriculum.json`.
+
+## Shared non-generative training registry
+
+The task-bot curriculum is part of the wider non-generative training scope, alongside six registered Agent profiles, seven classical ML algorithms, two deterministic specialized-AI modules, and the conditionally available Vietnamese-literature Expert network. The unified service is implemented in `library/ai_systems/index.js` as `NonGenerativeAICompetencyTrainingSystem`.
+
+When the Master network is constructed, the service is registered on the shared Core as `openmind.nonGenerativeAICompetencyTraining`. Its read/evaluation API includes:
+
+- `listTargets()` and `getCoverageReport()` — enumerate the explicit non-generative scope and report curriculum gaps.
+- `getTrainingPlan(targetId)` and `buildTrainingGuide(targetId)` — retrieve the separate plan for an Agent, Bot, classical AI or Expert network.
+- `evaluateCheckpoint(targetId, report)` — validate evidence and held-out evaluation before human review.
+
+The scope explicitly excludes the primary general-purpose Generative AI profile, Generative Runtime, foundation-model weights, model-provider routing, provider adapters and the teacher-model pipeline. A task bot may still call a host-configured generative conversation provider; this curriculum trains/evaluates the bot role, not the provider's model weights.
 
 ## Runtime integration
 
