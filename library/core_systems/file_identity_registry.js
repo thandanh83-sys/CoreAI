@@ -93,9 +93,16 @@ export class FileIdentityRegistry {
   if(limit!==null){if(!Number.isSafeInteger(limit)||limit<0)throw new RangeError("limit must be a non-negative safe integer");items=items.slice(0,limit);}
   return items;
  }
- getSummary(){if(!this.loaded)return {loaded:false,fileCount:0,shardCount:0};
+ getSummary(){if(!this.loaded)return {loaded:false,fileCount:0,shardCount:0,submoduleCount:0,submoduleTreesMapped:0,submoduleInternalFilesCatalogued:0};
+  const submodules=[...this.submodulesById.values()];
   return {loaded:true,branch:this.manifest.branch||null,snapshotCommit:this.manifest.source_snapshot_commit||null,
-   fileCount:this.recordsById.size,shardCount:this.manifest.file_shards.shards.length,reviewRequired:this.manifest.summary.files_needing_content_review||0};}
+   fileCount:this.recordsById.size,shardCount:this.manifest.file_shards.shards.length,
+   reviewRequired:this.manifest.summary.files_needing_content_review||0,
+   submoduleCount:submodules.length,
+   submoduleTreesMapped:submodules.filter(item=>typeof item.tree_inventory?.tree_sha==="string").length,
+   submoduleInternalFilesCatalogued:submodules.reduce((sum,item)=>sum+(Number.isSafeInteger(item.tree_inventory?.file_count)?item.tree_inventory.file_count:0),0),
+   submoduleInternalDirectoriesCatalogued:submodules.reduce((sum,item)=>sum+(Number.isSafeInteger(item.tree_inventory?.directory_count)?item.tree_inventory.directory_count:0),0),
+   submoduleContentReviewed:submodules.filter(item=>item.content_review_status==="CONTENT_REVIEWED").length};}
  get(reference){if(!this.loaded)throw new Error("FileIdentityRegistry.load() must be called before lookup");
   if(typeof reference==="string"&&/^OM-FILE-[0-9]{6}$/.test(reference))return this.recordsByStableId.get(reference)||null;
   let path;try{path=normalizeRepositoryPath(this.repositoryRoot,reference);}catch{return null;}
