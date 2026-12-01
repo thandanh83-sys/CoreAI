@@ -602,8 +602,8 @@ export class OpenMindGenerativeRuntime {
           if (!isRecord(approvedPlan) || !isRecord(approvedPlan.plan) || !Array.isArray(approvedPlan.plan.nodes)) {
             return {ok: false, code: "APPROVED_PLAN_REQUIRED"};
           }
-          if (typeof approvedPlan.planRequestId !== "string" ||
-              !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(approvedPlan.planRequestId) ||
+          if (typeof approvedPlan.planRequestId !== "string" || approvedPlan.planRequestId.length < 8 ||
+              !/^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/.test(approvedPlan.planRequestId) ||
               typeof approvedPlan.planDigest !== "string" || !/^[a-f0-9]{64}$/.test(approvedPlan.planDigest) ||
               typeof approvedPlan.goalDigest !== "string" || !/^[a-f0-9]{64}$/.test(approvedPlan.goalDigest)) {
             return {ok: false, code: "INVALID_APPROVED_PLAN_REFERENCE"};
