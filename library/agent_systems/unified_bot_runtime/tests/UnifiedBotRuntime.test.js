@@ -23,6 +23,16 @@ const componentRegistry={
   get(id){return id==="local-knowledge-agent"?{id,type:"agent",enabled:true,manifest:{agent_key:"local-knowledge"}}:null;}
 };
 
+test("task bots receive and retain messages from trusted external runtime participants",()=>{
+  const runtime=new UnifiedBotRuntime({bots});
+  const message=runtime.receiveMessage({from:"om-master:openmind-primary",to:"study-tutor",taskId:"task-42",content:"Explain the algebra step."});
+  assert.equal(message.from,"om-master:openmind-primary");
+  assert.equal(message.to,"study-tutor");
+  assert.equal(runtime.getMessages({botId:"study-tutor"}).length,1);
+  assert.throws(()=>runtime.receiveMessage({from:"study-tutor",to:"research-analyst",content:"use sendMessage"}),/sendMessage/);
+  assert.throws(()=>runtime.receiveMessage({from:"om-master:openmind-primary",to:"missing-bot",content:"unknown"}),/recipient/);
+});
+
 test("all nine registered bots load without being falsely marked READY",()=>{
   const runtime=new UnifiedBotRuntime({bots});
   const status=runtime.getStatus();
