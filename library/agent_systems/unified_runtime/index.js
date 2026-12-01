@@ -5,6 +5,11 @@ const requiredMethod = (value, method, name) => {
   if (!value || typeof value[method] !== "function") throw new TypeError(name + " must implement " + method + "()");
 };
 const normalizeResult = value => isRecord(value) ? value : {value};
+const auditId = (value, fallback) => {
+  const normalized = String(value ?? fallback).toLocaleLowerCase()
+    .replace(/[^a-z0-9._:-]+/g, "-").replace(/^[^a-z0-9]+/, "").slice(0, 128);
+  return normalized || fallback;
+};
 
 export class UnifiedRuntime {
   constructor({
@@ -49,13 +54,13 @@ export class UnifiedRuntime {
   async _audit({principal, requestId, decision, reasonCode, capability = "runtime.request", actionId = "request"}) {
     if (!this.auditLogger) return;
     await this.auditLogger.record({
-      scopeId: principal.scopeId || principal.tenantId || principal.id,
-      actorId: principal.id,
+      scopeId: auditId(principal.scopeId || principal.tenantId || principal.id, "default-scope"),
+      actorId: auditId(principal.id, "unknown-actor"),
       eventType: "runtime-governance",
-      actionId,
-      capability,
+      actionId: auditId(actionId, "request"),
+      capability: auditId(capability, "runtime.request"),
       decision,
-      reasonCode,
+      reasonCode: auditId(reasonCode, "unspecified"),
       eventId: randomUUID().toLowerCase()
     });
   }
