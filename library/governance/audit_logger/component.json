@@ -5,7 +5,7 @@
   "name": "Append-Only Audit Logger",
   "version": "0.1.0",
   "category": "governance",
-  "description": "Persists allowlisted audit metadata in a versioned local JSON journal with a SHA-256 hash chain; rejects free-form payloads and fails closed on unrecoverable integrity errors.",
+  "description": "Metadata-only append-only audit interfaces: a local single-host JSON hash-chain logger and a shared PostgreSQL ledger with transactional per-scope chain heads. Neither stores prompts, model output, credentials or raw payloads.",
   "enabled": true,
   "entrypoint": "index.js",
   "export": "AuditLogger",
@@ -13,7 +13,9 @@
     "append-structured-audit-events",
     "verify-audit-hash-chain",
     "query-audit-events-by-scope",
-    "reject-unstructured-audit-payloads"
+    "reject-unstructured-audit-payloads",
+    "append-shared-postgres-audit-events",
+    "verify-transactional-per-scope-audit-chain"
   ],
   "keywords": [
     "audit log",
@@ -27,7 +29,11 @@
     "append-only-api",
     "metadata-only",
     "hash-chain-not-signature",
-    "local-json"
+    "local-json",
+    "postgres-adapter-available",
+    "distributed-transactional-ledger",
+    "requires-shared-database",
+    "no-prompt-payloads"
   ],
   "dependencies": [
     "versioned-state-store",
