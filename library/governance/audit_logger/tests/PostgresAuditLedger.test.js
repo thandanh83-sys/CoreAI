@@ -87,3 +87,56 @@ test("requires a shared transactional pool and safe table prefix", () => {
   assert.throws(() => new PostgresAuditLedger({pool: {query() {}}}), /connect/);
   assert.throws(() => new PostgresAuditLedger({pool: fakePool(), tablePrefix: "bad-prefix;drop"}), /tablePrefix/);
 });
+
+test("health check requires shared tables and append-only least-privilege runtime grants", async () => {
+  const base = fakePool();
+  const pool = {
+    ...base,
+    async query(sql) {
+      if (sql.includes("to_regclass")) {
+        return {rows: [{events_table: "openmind_audit_events", heads_table: "openmind_audit_heads"}]};
+      }
+      if (sql.includes("has_table_privilege")) {
+        return {rows: [{
+          events_select: true, events_insert: true, events_update: false, events_delete: false,
+          heads_select: true, heads_insert: true, heads_update: true, heads_delete: false,
+          role_restricted: true, schema_create_denied: true
+        }]};
+      }
+      throw new Error("unexpected health query");
+    }
+  };
+  const ledger = new PostgresAuditLedger({pool});
+  const ready = await ledger.healthCheck();
+  assert.equal(ready.ok, true);
+  assert.equal(ready.status, "ready");
+
+  pool.query = async sql => {
+    if (sql.includes("to_regclass")) {
+      return {rows: [{events_table: "openmind_audit_events", heads_table: "openmind_audit_heads"}]};
+    }
+    if (sql.includes("has_table_privilege")) {
+      return {rows: [{
+        events_select: true, events_insert: true, events_update: true, events_delete: false,
+        heads_select: true, heads_insert: true, heads_update: true, heads_delete: false,
+        role_restricted: false, schema_create_denied: false
+      }]};
+    }
+    throw new Error("unexpected health query");
+  };
+  const unsafe = await ledger.healthCheck();
+  assert.equal(unsafe.ok, false);
+  assert.equal(unsafe.code, "AUDIT_LEDGER_PRIVILEGE_MISMATCH");
+  assert.equal(unsafe.checks.eventsAppendOnly, false);
+  assert.equal(unsafe.checks.roleRestricted, false);
+});
+
+test("health check reports a missing shared ledger schema without throwing", async () => {
+  const pool = {
+    ...fakePool(),
+    async query() { return {rows: [{events_table: null, heads_table: null}]}; }
+  };
+  const result = await new PostgresAuditLedger({pool}).healthCheck();
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "AUDIT_LEDGER_SCHEMA_MISSING");
+});
