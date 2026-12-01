@@ -242,7 +242,7 @@ async function main() {
   if (typeof hostAdapter?.initialize === "function") await hostAdapter.initialize();
   const runtimeOptions = hostAdapter.runtimeOptions || {};
   const runtime = await createOpenMindGenerativeRuntime(runtimeOptions);
-  const server = createGenerativeApiServer({runtime, hostAdapter});
+  const server = createGenerativeApiServer({runtime, hostAdapter, maxAssetBytes: Number(process.env.OPENMIND_MEDIA_MAX_ASSET_BYTES || DEFAULT_MAX_ASSET_BYTES)});
   const port = Number(process.env.PORT || 8080);
   const host = process.env.HOST || "127.0.0.1";
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT is invalid");
