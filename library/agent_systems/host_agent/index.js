@@ -165,9 +165,11 @@ export class HostAgent {
     const digest = approved.planDigest;
     const principal = options.principal;
     if (!isRecord(plan) || !Array.isArray(plan.nodes) || plan.nodes.length < 1 ||
-        typeof digest !== "string" || !digest.trim() ||
+        typeof digest !== "string" || !/^[a-f0-9]{64}$/.test(digest) ||
+        typeof approved.planRequestId !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(approved.planRequestId) ||
         typeof approved.intent !== "string" || !approved.intent.trim() ||
         !isRecord(approved.governanceDecision) || approved.governanceDecision.decision !== "allow" ||
+        approved.governanceDecision.planRequestId !== approved.planRequestId ||
         typeof approved.governanceDecision.approvalId !== "string" ||
         !/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(approved.governanceDecision.approvalId)) {
       return {ok: false, status: "rejected", code: "INVALID_APPROVED_PLAN"};
@@ -181,6 +183,7 @@ export class HostAgent {
         principal,
         plan,
         planDigest: digest,
+        planRequestId: approved.planRequestId,
         governanceDecision: approved.governanceDecision,
         requestId: approved.requestId ?? null
       }) === true;
