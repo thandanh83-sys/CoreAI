@@ -1,50 +1,68 @@
 # OpenMind — Repository File Inventory
 
-This page explains the repository layout. The complete machine-readable path list is maintained in [CATALOG/repository-file-inventory.json](../CATALOG/repository-file-inventory.json), while per-file roles are maintained in [CATALOG/file-architecture-map.json](../CATALOG/file-architecture-map.json).
+This page explains the top-level repository layout. The complete machine-readable path list and UTF-8 blob sizes live in [CATALOG/repository-file-inventory.json](../CATALOG/repository-file-inventory.json). Per-file roles and interfaces live in [CATALOG/file-architecture-map.json](../CATALOG/file-architecture-map.json).
 
-## Verified source snapshot
+## Verified parent-repository snapshot
 
 | Metric | Count |
 |---|---:|
-| Tracked file blobs in the parent snapshot | 829 |
-| Subject-separated OM-0 starter corpus files | 9 |
-| Generative runtime component, entrypoint and test | 3 |
-| Generative unification architecture guide | 1 |
-| Pinned submodule pointers | 64 |
-| Files plus submodule pointers | 893 |
-| Recursive Git tree entries | 1195 |
-| Original tree truncated | No |
+| Tracked file blobs | 1,002 |
+| Pinned submodule references | 64 |
+| Files plus submodule references | 1,066 |
+| Recursive Git tree entries | 1,430 |
+| Per-file architecture shards | 11 |
+| Git tree truncated | No |
 
-**Verified parent snapshot:** e3d04efda2734c707b18f4e9f70fecc31a820341. The inventory covers the parent repository only. Each submodule is represented by a pinned Git reference; files inside its upstream repository are not expanded into the parent file list.
+**Snapshot base:** `bdbd6ad8153dca9ee3597484b02488c67d95585b` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
 
 ## Repository layout
 
 | Directory | Responsibility |
 |---|---|
-| .github/ | CI workflows and repository automation |
-| agents/ | Declarative bot blueprints and agent registries |
-| assets/, css/, js/, pages/ | Website and static presentation resources |
-| CATALOG/ | Machine-readable registries, inventories and architecture metadata |
-| configs/, schemas/ | Configuration profiles and data contracts |
-| docs/ | Architecture, operations, audits, source reviews and learning guides |
-| experiments/ | Reproducible experiments and capability-composition tests |
-| library/ | Native OpenMind components, runtimes, adapters and tests |
-| training-data/ | Small subject-separated OM-0 starter corpus; expand only after domain review |
-| knowledge/, playbooks/, prompts/ | Curated knowledge and declarative task resources |
-| sources/ | Upstream source archives, pinned submodules and research snapshots |
-| scripts/, tools/ | Repository validation, build and benchmark utilities |
+| `.github/` | CI workflows and repository automation |
+| `agents/` | Agent-facing metadata and bot blueprints |
+| `assets/`, `css/`, `js/`, `pages/` | Static website presentation |
+| `CATALOG/` | Registry, discovery snapshots, schema references, inventory and architecture map |
+| `configs/`, `schemas/` | Configuration examples and typed contracts |
+| `deploy/` | Docker/Compose, Caddy, PostgreSQL, systemd, deployment scripts and adapter templates |
+| `docs/` | Architecture, audit, acceptance, security and usage documentation |
+| `experiments/`, `tools/` | Capability research, test fixtures and benchmarks |
+| `library/` | Native OpenMind runtime, agents, adapters, knowledge, memory, governance, models and tests |
+| `skills/`, `prompts/`, `playbooks/`, `knowledge/` | Declarative agent guidance, prompts, procedures and curated data |
+| `sources/` | Upstream research snapshots and pinned submodules |
+| `scripts/` | Build, validation and audit tooling |
+| `training-data/` | Subject-separated OM-0 starter corpus |
 
-## How to inspect the inventories
+## Largest top-level areas
 
-- Use CATALOG/repository-file-inventory.json for the complete tracked path list, blob sizes, file modes, top-level totals and submodule pins.
-- Use CATALOG/file-architecture-map.json for global architecture metadata and the ordered file_shards.shards manifest.
-- Read the JSON arrays under CATALOG/file-architecture-map/files/ for detailed per-file roles, I/O and composability records.
-- Use docs/README.md to navigate technical documentation by topic.
+| Root path | Files |
+| `library/` | 372 |
+| `sources/` | 351 |
+| `docs/` | 61 |
+| `CATALOG/` | 33 |
+| `assets/` | 32 |
+| `deploy/` | 26 |
+| `prompts/` | 22 |
+| `skills/` | 21 |
+| `scripts/` | 17 |
+| `experiments/` | 13 |
+| `schemas/` | 12 |
+| `configs/` | 11 |
+| `training-data/` | 9 |
+| `pages/` | 5 |
+
+## How to inspect
+
+- Use `CATALOG/repository-file-inventory.json` for paths, sizes, modes, top-level totals and submodule pins.
+- Use `CATALOG/file-architecture-map.json` for global policies, entity registries, I/O profiles and the shard index.
+- Read the JSON arrays in `CATALOG/file-architecture-map/files/` for per-file role, I/O and composability.
+- Use [OPENMIND_REPOSITORY_MAP.md](OPENMIND_REPOSITORY_MAP.md) for the high-level system and request flow.
+- Use [docs/README.md](README.md) to navigate technical documentation by topic.
 
 ## Maintenance rules
 
-1. Keep executable OpenMind components in library/; keep upstream research material in sources/.
-2. Keep generated catalogs and inventories in CATALOG/; keep data contracts in schemas/.
-3. Do not merge files only because names or bytes match when active adaptations and source/provenance copies have different roles.
-4. Before moving files, validate imports, Markdown links, manifests, workflow paths, scripts and submodule declarations.
-5. Preserve upstream snapshots and pinned commit provenance.
+1. Regenerate from a non-truncated recursive Git tree after file changes.
+2. Count parent-repository blobs and submodule gitlinks separately.
+3. Do not describe source archives, catalog entries, blueprints or draft guidance as runtime integrations.
+4. Before moving files, validate imports, Markdown links, manifests, workflows, scripts and submodule declarations.
+5. Preserve source provenance and pinned upstream revisions.

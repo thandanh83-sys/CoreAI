@@ -1,71 +1,73 @@
-# OpenMind — File Architecture Map
+# OpenMind — Per-file Architecture Map
 
-**Base snapshot:** `1113d39185fcd4d6553d233ac51e725b93ceb055` · **Post-refactor commit:** `9dab1d9614cd3543d3e1c0971a625b143ead1e02`  
-**Coverage:** 829 tracked file records and 64 separately pinned submodule references. The source Git tree was complete and not truncated.
+**Branch:** `main` · **Snapshot base:** `bdbd6ad8153dca9ee3597484b02488c67d95585b` · **Verified:** 2026-12-01  
+**Coverage:** **1,002 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
 
-This catalog assigns each tracked file a stable ID, entity class, architectural role, input/output declaration and composability boundary. It separates native components from bot blueprints, reference catalogs, upstream source archives, tests, documentation and presentation resources.
+This catalog assigns every tracked parent-repository file a stable ID, entity class, domain, role, lifecycle, I/O contract, composability boundary and review status. It distinguishes native implementation from source archives, bot blueprints, schemas, tests, configuration templates and draft guidance.
 
-- Manifest and global metadata: [`CATALOG/file-architecture-map.json`](../CATALOG/file-architecture-map.json)
-- Detailed per-file records: [`CATALOG/file-architecture-map/files/`](../CATALOG/file-architecture-map/files/)
-- Complete path inventory: [`CATALOG/repository-file-inventory.json`](../CATALOG/repository-file-inventory.json)
-- CI validator: [`scripts/validate-file-architecture-map.mjs`](../scripts/validate-file-architecture-map.mjs)
+- [Global architecture manifest](../CATALOG/file-architecture-map.json)
+- [Detailed file records](../CATALOG/file-architecture-map/files/)
+- [Complete tracked path inventory](../CATALOG/repository-file-inventory.json)
+- [Human-readable repository map](OPENMIND_REPOSITORY_MAP.md)
+- CI validator: [validate-file-architecture-map.mjs](../scripts/validate-file-architecture-map.mjs)
 
 ## Storage layout
 
-The manifest keeps global policy, summaries, entity registries, I/O profiles, composability profiles and an ordered shard index. The five original sorted shards and supplemental part-006/part-007 are preserved. The latest part-008 adds the unified generative runtime, capability-fusion helpers and OM-0 subject corpora, bringing verified coverage to 829 files.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–010 are preserved. **Part-011 adds the 108 paths missing from the previous inventory plus this repository-map document and the shard itself.** The result is 1,002 records across 11 shards.
 
-The validator loads all eight shards, verifies their record counts and path ranges, then checks every record contract and compares the combined path list with the repository inventory.
+The validator loads all shards and checks record count, stable IDs, unique paths, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
-## File classification
+## Entity classification
 
 | Entity class | Files |
-|---|---:|
 | `SourceReference` | 352 |
-| `Documentation` | 87 |
-| `SchemaRule` | 79 |
-| `TestBenchmark` | 72 |
-| `Module` | 54 |
+| `Documentation` | 105 |
+| `TestBenchmark` | 98 |
+| `SchemaRule` | 81 |
+| `Module` | 69 |
+| `Unknown` | 33 |
 | `Asset` | 31 |
-| `Unknown` | 30 |
-| `MetadataCatalog` | 21 |
-| `Tooling` | 22 |
-| `Core` | 14 |
-| `AI` | 15 |
-| `Configuration` | 11 |
-| `Agent` | 10 |
-| `KnowledgeData` | 9 |
+| `Core` | 30 |
+| `MetadataCatalog` | 29 |
+| `Tooling` | 29 |
+| `Configuration` | 21 |
+| `KnowledgeData` | 21 |
+| `AI` | 20 |
+| `Playbook` | 20 |
+| `PromptTemplate` | 19 |
+| `Agent` | 12 |
+| `PlatformAdapter` | 12 |
+| `ArchitectureMetadata` | 8 |
 | `UI` | 8 |
-| `ArchitectureMetadata` | 6 |
-| `PlatformAdapter` | 3 |
 | `Proxy` | 2 |
 | `Platform` | 1 |
 | `Bot` | 1 |
-| `Playbook` | 1 |
-| **Total** | **829** |
+| **Total** | **1002** |
 
-## Registry and review counts
+## Registry snapshot
 
 | Registry | Count | Meaning |
 |---|---:|---|
-| Runtime component descriptors | 66 | 65 enabled and 1 disabled; declarations, not runtime proof |
-| Registered agent manifests | 5 | Agent definitions, not separate foundation models |
-| Bot blueprints | 9 | Declarative compositions, not running bots |
-| Platform entries | 200 | Reference taxonomy, not integrated adapters |
-| Proxy entries | 200 | Capability/review taxonomy, not live gateways |
-| Submodule pointers | 64 | Pinned repositories; their internal trees are separate |
+| Discovered component manifests | 69 | 68 enabled, 1 disabled; declarations, not process counts |
+| Registered Agent manifests | 6 | The competency program applies to 5 non-bot Agents |
+| Bot blueprints | 9 | Declarative compositions, not deployed bots |
+| Platform references | 200 | Reference catalog, not 200 live adapters |
+| Proxy references | 200 | Reference taxonomy, not 200 live gateways |
+| Submodule pointers | 64 | Pinned repositories; inner trees are outside the parent inventory |
 
-The library has 54 file records explicitly flagged for content review. Responsibilities must be verified from source code, tests and consumers rather than inferred from filenames.
+**Review state:** 213 file records are flagged for content review. New entries in part-011 use conservative path-only evidence unless the resource is the map document or generated shard itself. Read source, tests and actual consumers before promoting runtime/composability claims.
 
 ## Per-file contract
 
-Each record preserves its stable `file_id`, exact path, entity class, owner/component association, domain, role, lifecycle state, input/output contract, composability declaration and evidence/review level. A component manifest declares capabilities and dependencies; it does not automatically describe every runtime function signature.
+Each record contains `file_id`, exact `path`, `entity_class`, `owner_entity_class`, optional `component_id`, `domain`, `role`, `lifecycle_state`, `input_contract`, `output_contract`, `composability`, `evidence_level`, `io_evidence`, `content_review` and `review_required`. Manifest capabilities do not automatically describe function signatures.
 
 ## Maintenance rules
 
-1. Keep adapted OpenMind components in `library/` and upstream snapshots/provenance in `sources/`.
-2. Do not merge active implementations with source/archive copies merely because their bytes match.
-3. Require explicit contracts, bounded execution and tests before composing components.
-4. Keep platform and proxy records reference-only until adapters and host authorization exist.
-5. Preserve provenance and rollback paths; remove components only when code-level evidence proves duplication or a dead flow.
+1. Regenerate inventory and architecture records from the exact recursive Git tree; never edit counts in isolation.
+2. Keep native OpenMind adaptations in `library/` and upstream snapshots/provenance in `sources/`.
+3. Keep task bots as blueprints until registered handlers, permissions, persistence and tests establish runtime behavior.
+4. Keep platform/proxy metadata reference-only until adapters and host authorization exist.
+5. Require explicit contracts, bounded execution and tests before composition.
+6. Keep draft Skills/Prompts and proposed roles distinct from verified capabilities.

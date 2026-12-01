@@ -1,54 +1,60 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive Git tree at parent commit 29e6f491804ffabc2a3a37868359ec47164ed8fe; added 42 individually identified Agent Skill/Prompt and architecture-map files.",
+  "generated_from": "GitHub recursive Git tree at parent commit bdbd6ad8153dca9ee3597484b02488c67d95585b; refreshed with all current tracked blobs plus docs/OPENMIND_REPOSITORY_MAP.md and part-011 architecture shard.",
   "branch": "main",
-  "snapshot_commit": "29e6f491804ffabc2a3a37868359ec47164ed8fe",
+  "snapshot_commit": "bdbd6ad8153dca9ee3597484b02488c67d95585b",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1263,
-    "tracked_blobs": 892,
+    "tree_entries": 1430,
+    "tracked_blobs": 1002,
     "submodule_gitlinks": 64,
-    "tracked_entries": 956
+    "tracked_entries": 1066
   },
   "top_level_file_counts": {
     ".github": 1,
     ".gitignore": 1,
     ".gitmodules": 1,
     ".nojekyll": 1,
+    "CATALOG": 33,
+    "README.md": 1,
     "agents": 2,
     "assets": 32,
-    "CATALOG": 32,
     "configs": 11,
     "css": 1,
-    "docs": 50,
+    "deploy": 26,
+    "docs": 61,
     "experiments": 13,
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 306,
+    "library": 372,
     "pages": 5,
     "playbooks": 2,
-    "prompts": 21,
-    "README.md": 1,
+    "prompts": 22,
     "schemas": 12,
-    "scripts": 15,
+    "scripts": 17,
+    "skills": 21,
     "sources": 351,
-    "tools": 2,
-    "training-data": 9,
-    "skills": 20
+    "tools": 4,
+    "training-data": 9
   },
   "library_file_counts_by_domain": {
     "(root)": 3,
-    "adapters": 4,
-    "agent_systems": 45,
+    "adapters": 15,
+    "agent_systems": 64,
+    "ai_systems": 2,
+    "capabilities": 11,
     "conversation_systems": 8,
     "core_systems": 29,
-    "data_and_model_adapters": 15,
+    "data_and_model_adapters": 26,
     "evolution": 7,
     "experimental": 1,
-    "governance": 10,
+    "expert_systems": 3,
+    "foundation_models": 10,
+    "governance": 15,
     "input_processing": 13,
+    "intelligence_architecture": 2,
     "knowledge_systems": 33,
     "machine_learning": 24,
     "memory_systems": 22,
@@ -61,8 +67,7 @@
     "templates": 5,
     "tools_and_automation": 5,
     "unclassified": 1,
-    "validation_and_safety": 16,
-    "foundation_models": 8
+    "validation_and_safety": 16
   },
   "source_snapshot_file_counts_by_domain": {
     "(root)": 1,
@@ -85,16 +90,16 @@
     "speech-generation-interface": 5,
     "vietnamese-knowledge-and-retrieval": 44
   },
-  "size_note": "Blob sizes are UTF-8 byte counts from Git; modified files and new architecture shards are measured from their exact contents. The inventory file itself keeps a null size to avoid a self-referential count.",
+  "size_note": "Blob sizes are UTF-8 byte counts from Git or exact generated contents. The inventory file itself keeps a null size to avoid a self-referential count. Submodule internals are outside the parent inventory.",
   "tracked_files": [
     {
       "path": ".github/workflows/openmind-checks.yml",
-      "size": 4082,
+      "size": 10937,
       "mode": "100644"
     },
     {
       "path": ".gitignore",
-      "size": 514,
+      "size": 692,
       "mode": "100644"
     },
     {
@@ -109,7 +114,7 @@
     },
     {
       "path": "CATALOG/agents.json",
-      "size": 5613,
+      "size": 7151,
       "mode": "100644"
     },
     {
@@ -129,12 +134,12 @@
     },
     {
       "path": "CATALOG/discovered-agents.json",
-      "size": 8051,
+      "size": 10437,
       "mode": "100644"
     },
     {
       "path": "CATALOG/discovered-components.json",
-      "size": 99424,
+      "size": 104929,
       "mode": "100644"
     },
     {
@@ -149,7 +154,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 179989,
+      "size": 192309,
       "mode": "100644"
     },
     {
@@ -189,7 +194,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-008.json",
-      "size": 21317,
+      "size": 37766,
       "mode": "100644"
     },
     {
@@ -200,6 +205,11 @@
     {
       "path": "CATALOG/file-architecture-map/files/part-010.json",
       "size": 55833,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-011.json",
+      "size": 113876,
       "mode": "100644"
     },
     {
@@ -219,7 +229,7 @@
     },
     {
       "path": "CATALOG/index.json",
-      "size": 156008,
+      "size": 164460,
       "mode": "100644"
     },
     {
@@ -269,17 +279,17 @@
     },
     {
       "path": "README.md",
-      "size": 12274,
+      "size": 13745,
       "mode": "100644"
     },
     {
       "path": "agents/README.md",
-      "size": 685,
+      "size": 1067,
       "mode": "100644"
     },
     {
       "path": "agents/bots/registry.json",
-      "size": 25091,
+      "size": 31591,
       "mode": "100644"
     },
     {
@@ -454,12 +464,12 @@
     },
     {
       "path": "configs/platform/agent-runtime.example.ini",
-      "size": 966,
+      "size": 959,
       "mode": "100644"
     },
     {
       "path": "configs/platform/ai-platform.example.ini",
-      "size": 2855,
+      "size": 2849,
       "mode": "100644"
     },
     {
@@ -503,18 +513,153 @@
       "mode": "100644"
     },
     {
+      "path": "deploy/.env.production.example",
+      "size": 1803,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/Caddyfile.example",
+      "size": 609,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/Dockerfile",
+      "size": 557,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/README.md",
+      "size": 14621,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/capability-extension-template/README.md",
+      "size": 1963,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/capability-extension-template/index.mjs",
+      "size": 3178,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/capability-extension-template/index.test.mjs",
+      "size": 3091,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/compose.ci.yaml",
+      "size": 290,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/compose.yaml",
+      "size": 3875,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/host-adapter-template/execution-extension-contract.mjs",
+      "size": 5527,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/host-adapter-template/index.mjs",
+      "size": 7900,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/host-adapter-template/package.json",
+      "size": 121,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/oidc-auth-adapter-template/README.md",
+      "size": 1236,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/oidc-auth-adapter-template/index.mjs",
+      "size": 5320,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/oidc-auth-adapter-template/index.test.mjs",
+      "size": 1759,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/oidc-auth-adapter-template/package.json",
+      "size": 128,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/postgres-init/001-create-runtime-role.sql",
+      "size": 516,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/postgres-init/003-audit-grants.sql",
+      "size": 353,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/scripts/backup-postgres.sh",
+      "size": 1743,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/scripts/deploy-production.sh",
+      "size": 1284,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/scripts/migrate-postgres.sh",
+      "size": 1211,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/scripts/preflight-production.sh",
+      "size": 3862,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/scripts/restore-postgres.sh",
+      "size": 1819,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/systemd/backup.env.example",
+      "size": 305,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/systemd/openmind-backup.service",
+      "size": 448,
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/systemd/openmind-backup.timer",
+      "size": 212,
+      "mode": "100644"
+    },
+    {
       "path": "docs/ADDING_COMPONENTS.md",
       "size": 5584,
       "mode": "100644"
     },
     {
       "path": "docs/AGENT_BOT_SYSTEM.md",
-      "size": 5207,
+      "size": 2052,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/AGENT_COMPETENCY_TRAINING.md",
+      "size": 3823,
       "mode": "100644"
     },
     {
       "path": "docs/AI_AGENT_INTEGRATION.md",
-      "size": 3403,
+      "size": 7133,
       "mode": "100644"
     },
     {
@@ -593,6 +738,11 @@
       "mode": "100644"
     },
     {
+      "path": "docs/GENERAL_AGENT_COMPETENCY_TRAINING.md",
+      "size": 2714,
+      "mode": "100644"
+    },
+    {
       "path": "docs/GOOGLE_ADK_JS_SOURCE_REVIEW.md",
       "size": 3724,
       "mode": "100644"
@@ -615,6 +765,16 @@
     {
       "path": "docs/IMPORT_STATUS.md",
       "size": 19364,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/INTELLIGENCE_ARCHITECTURE.md",
+      "size": 3387,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/INTELLIGENCE_NETWORK.md",
+      "size": 3688,
       "mode": "100644"
     },
     {
@@ -659,27 +819,32 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 3708,
+      "size": 4018,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
-      "size": 2982,
+      "size": 3343,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md",
+      "size": 12798,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_GENERATIVE_UNIFICATION.md",
-      "size": 8269,
+      "size": 15329,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_IMPLEMENTATION_ROADMAP.md",
-      "size": 18447,
+      "size": 21416,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_LEARNING_PATH.md",
-      "size": 16092,
+      "size": 16346,
       "mode": "100644"
     },
     {
@@ -688,13 +853,33 @@
       "mode": "100644"
     },
     {
+      "path": "docs/OPENMIND_PRODUCTION_ACCEPTANCE.md",
+      "size": 6474,
+      "mode": "100644"
+    },
+    {
       "path": "docs/OPENMIND_REPOSITORY_AUDIT.md",
-      "size": 7389,
+      "size": 11899,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_REPOSITORY_MAP.md",
+      "size": 13717,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_RUNTIME_ARCHITECTURE.md",
+      "size": 27516,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_SELF_DEVELOPMENT_MASTER_PLAN.md",
       "size": 21046,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_UNIFIED_RUNTIME_HLD.md",
+      "size": 25558,
       "mode": "100644"
     },
     {
@@ -713,18 +898,28 @@
       "mode": "100644"
     },
     {
+      "path": "docs/PRODUCTION_SECURITY_ACCEPTANCE.md",
+      "size": 4121,
+      "mode": "100644"
+    },
+    {
       "path": "docs/PROMPT_QUALITY_SOURCE_REVIEW.md",
       "size": 3856,
       "mode": "100644"
     },
     {
       "path": "docs/PROXY_ARCHITECTURE.md",
-      "size": 5303,
+      "size": 6622,
       "mode": "100644"
     },
     {
       "path": "docs/README.md",
-      "size": 4726,
+      "size": 5901,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/REGISTERED_AGENT_COMPETENCY_TRAINING.md",
+      "size": 2780,
       "mode": "100644"
     },
     {
@@ -739,12 +934,12 @@
     },
     {
       "path": "docs/UNIFIED_AI_PLATFORM_ARCHITECTURE.md",
-      "size": 8606,
+      "size": 9072,
       "mode": "100644"
     },
     {
       "path": "docs/UNIFIED_INTELLIGENCE_RUNTIME.md",
-      "size": 4120,
+      "size": 5036,
       "mode": "100644"
     },
     {
@@ -834,12 +1029,12 @@
     },
     {
       "path": "library/README.md",
-      "size": 4983,
+      "size": 5313,
       "mode": "100644"
     },
     {
       "path": "library/adapters/README.md",
-      "size": 1019,
+      "size": 2065,
       "mode": "100644"
     },
     {
@@ -858,8 +1053,78 @@
       "mode": "100644"
     },
     {
+      "path": "library/adapters/generative_runtime/server.js",
+      "size": 10966,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/generative_runtime/tests/server.test.js",
+      "size": 6910,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/model_gateway/component.json",
+      "size": 898,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/model_gateway/index.js",
+      "size": 10093,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/model_gateway/server.js",
+      "size": 1759,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/model_gateway/tests/ModelGateway.test.js",
+      "size": 5777,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/platform_request_adapter/component.json",
+      "size": 730,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/platform_request_adapter/index.js",
+      "size": 2421,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/platform_request_adapter/standard_platform_adapters.js",
+      "size": 895,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/platform_request_adapter/tests/PlatformAdapterRegistry.test.js",
+      "size": 3390,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/platform_request_adapter/tests/StandardPlatformAdapters.test.js",
+      "size": 955,
+      "mode": "100644"
+    },
+    {
       "path": "library/agent_systems/README.md",
       "size": 2247,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/agent_competency_framework/competency-curriculum.json",
+      "size": 20922,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/agent_competency_framework/index.js",
+      "size": 4879,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/agent_competency_framework/tests/AgentCompetencyFramework.test.js",
+      "size": 2962,
       "mode": "100644"
     },
     {
@@ -874,7 +1139,7 @@
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js",
-      "size": 12386,
+      "size": 12574,
       "mode": "100644"
     },
     {
@@ -889,7 +1154,7 @@
     },
     {
       "path": "library/agent_systems/game_content_qa_agent/index.js",
-      "size": 2279,
+      "size": 2311,
       "mode": "100644"
     },
     {
@@ -898,18 +1163,38 @@
       "mode": "100644"
     },
     {
+      "path": "library/agent_systems/general_agent_competency_framework/curriculum.json",
+      "size": 10517,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/general_agent_competency_framework/index.js",
+      "size": 3908,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/general_agent_competency_framework/tests/GeneralAgentCompetencyFramework.test.js",
+      "size": 1775,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/generative_runtime/README.md",
+      "size": 5067,
+      "mode": "100644"
+    },
+    {
       "path": "library/agent_systems/generative_runtime/component.json",
-      "size": 1420,
+      "size": 2100,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/generative_runtime/index.js",
-      "size": 31146,
+      "size": 68735,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js",
-      "size": 9592,
+      "size": 37051,
       "mode": "100644"
     },
     {
@@ -919,12 +1204,12 @@
     },
     {
       "path": "library/agent_systems/host_agent/index.js",
-      "size": 16599,
+      "size": 21783,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/host_agent/tests/HostAgent.test.js",
-      "size": 12530,
+      "size": 15281,
       "mode": "100644"
     },
     {
@@ -934,7 +1219,7 @@
     },
     {
       "path": "library/agent_systems/local_knowledge_agent/index.js",
-      "size": 13240,
+      "size": 13267,
       "mode": "100644"
     },
     {
@@ -949,7 +1234,7 @@
     },
     {
       "path": "library/agent_systems/native_bot_capability_agent/index.js",
-      "size": 15827,
+      "size": 15867,
       "mode": "100644"
     },
     {
@@ -969,7 +1254,7 @@
     },
     {
       "path": "library/agent_systems/needs_driven_utility_agent/index.js",
-      "size": 4010,
+      "size": 4047,
       "mode": "100644"
     },
     {
@@ -999,7 +1284,7 @@
     },
     {
       "path": "library/agent_systems/network_policy_agent/index.js",
-      "size": 10008,
+      "size": 10037,
       "mode": "100644"
     },
     {
@@ -1013,13 +1298,33 @@
       "mode": "100644"
     },
     {
+      "path": "library/agent_systems/registered_agent_competency_training/component.json",
+      "size": 1025,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/registered_agent_competency_training/curriculum.json",
+      "size": 18142,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/registered_agent_competency_training/index.js",
+      "size": 15542,
+      "mode": "100644"
+    },
+    {
       "path": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
-      "size": 10481,
+      "size": 11061,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/registered_agent_competency_training/tests/AgentCompetencyTrainingSystem.test.js",
+      "size": 9555,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/registry.js",
-      "size": 11897,
+      "size": 14049,
       "mode": "100644"
     },
     {
@@ -1038,13 +1343,53 @@
       "mode": "100644"
     },
     {
+      "path": "library/agent_systems/unified_bot_runtime/component.json",
+      "size": 1275,
+      "mode": "100644"
+    },
+    {
       "path": "library/agent_systems/unified_bot_runtime/index.js",
-      "size": 31849,
+      "size": 32446,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/unified_bot_runtime/tests/UnifiedBotRuntime.test.js",
       "size": 13196,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_runtime/README.md",
+      "size": 6706,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_runtime/index.js",
+      "size": 14438,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_runtime/ingress-security-proxy.js",
+      "size": 3785,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_runtime/platform-profiler.js",
+      "size": 7676,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_runtime/tests/IngressSecurityProxy.test.js",
+      "size": 2270,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_runtime/tests/PlatformProfiler.test.js",
+      "size": 3584,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/unified_runtime/tests/UnifiedRuntime.test.js",
+      "size": 9637,
       "mode": "100644"
     },
     {
@@ -1080,6 +1425,71 @@
     {
       "path": "library/agent_systems/workflow_graph_engine/tests/WorkflowGraphEngine.test.js",
       "size": 5816,
+      "mode": "100644"
+    },
+    {
+      "path": "library/ai_systems/README.md",
+      "size": 613,
+      "mode": "100644"
+    },
+    {
+      "path": "library/ai_systems/index.js",
+      "size": 3991,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/README.md",
+      "size": 1020,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/coordination/index.js",
+      "size": 1970,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/domain_expertise/index.js",
+      "size": 1211,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/index.js",
+      "size": 2440,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/information_management/index.js",
+      "size": 2121,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/presentation/index.js",
+      "size": 883,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/psychological_understanding/index.js",
+      "size": 1711,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/question_answering/index.js",
+      "size": 1626,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/reading_comprehension/index.js",
+      "size": 1298,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/synthesis/index.js",
+      "size": 1592,
+      "mode": "100644"
+    },
+    {
+      "path": "library/capabilities/tests/capabilities.test.js",
+      "size": 10629,
       "mode": "100644"
     },
     {
@@ -1274,12 +1684,47 @@
     },
     {
       "path": "library/data_and_model_adapters/README.md",
-      "size": 835,
+      "size": 2179,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/media_capability_router/index.js",
+      "size": 10135,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/media_capability_router/openai-compatible-media-adapters.js",
+      "size": 8547,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/media_capability_router/postgres-asset-store.js",
+      "size": 8063,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/media_capability_router/tests/MediaCapabilityRouter.test.js",
+      "size": 6160,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/media_capability_router/tests/OpenAICompatibleMediaAdapters.test.js",
+      "size": 3990,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/media_capability_router/tests/PostgresMediaAssetStore.integration.test.js",
+      "size": 1916,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/media_capability_router/tests/PostgresMediaAssetStore.test.js",
+      "size": 3721,
       "mode": "100644"
     },
     {
       "path": "library/data_and_model_adapters/model_provider_router/cli.js",
-      "size": 3148,
+      "size": 3793,
       "mode": "100644"
     },
     {
@@ -1304,12 +1749,12 @@
     },
     {
       "path": "library/data_and_model_adapters/model_provider_router/openai-compatible-provider.js",
-      "size": 8693,
+      "size": 11611,
       "mode": "100644"
     },
     {
       "path": "library/data_and_model_adapters/model_provider_router/router.js",
-      "size": 5924,
+      "size": 7062,
       "mode": "100644"
     },
     {
@@ -1319,12 +1764,32 @@
     },
     {
       "path": "library/data_and_model_adapters/model_provider_router/tests/ModelProviderRouter.test.js",
-      "size": 11618,
+      "size": 15146,
       "mode": "100644"
     },
     {
       "path": "library/data_and_model_adapters/model_provider_router/utils.js",
       "size": 915,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/multimodal_adapter_registry/README.md",
+      "size": 1658,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/multimodal_adapter_registry/component.json",
+      "size": 939,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/multimodal_adapter_registry/index.js",
+      "size": 10555,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/multimodal_adapter_registry/tests/MultimodalAdapterRegistry.test.js",
+      "size": 4573,
       "mode": "100644"
     },
     {
@@ -1334,7 +1799,7 @@
     },
     {
       "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/component.json",
-      "size": 1482,
+      "size": 1583,
       "mode": "100644"
     },
     {
@@ -1388,28 +1853,53 @@
       "mode": "100644"
     },
     {
+      "path": "library/expert_systems/README.md",
+      "size": 860,
+      "mode": "100644"
+    },
+    {
+      "path": "library/expert_systems/index.js",
+      "size": 2196,
+      "mode": "100644"
+    },
+    {
+      "path": "library/expert_systems/vietnamese_literature.js",
+      "size": 1646,
+      "mode": "100644"
+    },
+    {
       "path": "library/foundation_models/README.md",
-      "size": 4349,
+      "size": 6448,
+      "mode": "100644"
+    },
+    {
+      "path": "library/foundation_models/agent_competency_prompts.jsonl",
+      "size": 5501,
+      "mode": "100644"
+    },
+    {
+      "path": "library/foundation_models/general_agent_competency_prompts.jsonl",
+      "size": 5468,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/om0_model.py",
-      "size": 13345,
+      "size": 17172,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/om0_server.py",
-      "size": 5144,
+      "size": 6539,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/om0_training.py",
-      "size": 14662,
+      "size": 16096,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/openmind_lm.py",
-      "size": 4534,
+      "size": 5171,
       "mode": "100644"
     },
     {
@@ -1424,7 +1914,7 @@
     },
     {
       "path": "library/foundation_models/test_openmind_lm.py",
-      "size": 9342,
+      "size": 13601,
       "mode": "100644"
     },
     {
@@ -1434,17 +1924,42 @@
     },
     {
       "path": "library/governance/audit_logger/component.json",
-      "size": 956,
+      "size": 1232,
       "mode": "100644"
     },
     {
       "path": "library/governance/audit_logger/index.js",
-      "size": 4808,
+      "size": 5964,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/audit_logger/postgres-ledger.js",
+      "size": 12541,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/audit_logger/postgres-schema.sql",
+      "size": 2493,
       "mode": "100644"
     },
     {
       "path": "library/governance/audit_logger/tests/AuditLogger.test.js",
-      "size": 2581,
+      "size": 3638,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/audit_logger/tests/PostgresAuditLedger.integration.test.js",
+      "size": 2505,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/audit_logger/tests/PostgresAuditLedger.runtime-role.integration.test.js",
+      "size": 1873,
+      "mode": "100644"
+    },
+    {
+      "path": "library/governance/audit_logger/tests/PostgresAuditLedger.test.js",
+      "size": 6746,
       "mode": "100644"
     },
     {
@@ -1534,12 +2049,22 @@
     },
     {
       "path": "library/input_processing/text_preprocessor/index.js",
-      "size": 4437,
+      "size": 9259,
       "mode": "100644"
     },
     {
       "path": "library/input_processing/text_preprocessor/tests/TextPreprocessor.test.js",
-      "size": 1094,
+      "size": 2499,
+      "mode": "100644"
+    },
+    {
+      "path": "library/intelligence_architecture/index.js",
+      "size": 3025,
+      "mode": "100644"
+    },
+    {
+      "path": "library/intelligence_architecture/network.js",
+      "size": 15756,
       "mode": "100644"
     },
     {
@@ -1639,7 +2164,7 @@
     },
     {
       "path": "library/knowledge_systems/vietnamese_literature/README.md",
-      "size": 429,
+      "size": 521,
       "mode": "100644"
     },
     {
@@ -1694,17 +2219,17 @@
     },
     {
       "path": "library/knowledge_systems/vietnamese_literature/index.js",
-      "size": 6324,
+      "size": 6401,
       "mode": "100644"
     },
     {
       "path": "library/knowledge_systems/vietnamese_literature/specialists.js",
-      "size": 6100,
+      "size": 6091,
       "mode": "100644"
     },
     {
       "path": "library/knowledge_systems/vietnamese_literature/tests/Specialists.test.js",
-      "size": 1412,
+      "size": 1552,
       "mode": "100644"
     },
     {
@@ -1964,17 +2489,17 @@
     },
     {
       "path": "library/output_processing/response_normalizer/index.js",
-      "size": 1102,
+      "size": 1909,
       "mode": "100644"
     },
     {
       "path": "library/output_processing/response_normalizer/tests/ResponseNormalizer.test.js",
-      "size": 1443,
+      "size": 2021,
       "mode": "100644"
     },
     {
       "path": "library/package.json",
-      "size": 543,
+      "size": 751,
       "mode": "100644"
     },
     {
@@ -2019,7 +2544,7 @@
     },
     {
       "path": "library/prompt_engineering/prompt_linter/agent/index.js",
-      "size": 1877,
+      "size": 1907,
       "mode": "100644"
     },
     {
@@ -2069,7 +2594,7 @@
     },
     {
       "path": "library/prompt_engineering/prompt_linter/rules_v38.py",
-      "size": 9864,
+      "size": 9870,
       "mode": "100644"
     },
     {
@@ -2339,7 +2864,7 @@
     },
     {
       "path": "library/validation_and_safety/platform_request_validator/index.js",
-      "size": 11753,
+      "size": 11762,
       "mode": "100644"
     },
     {
@@ -2404,7 +2929,7 @@
     },
     {
       "path": "prompts/agent-competencies/README.md",
-      "size": 444,
+      "size": 620,
       "mode": "100644"
     },
     {
@@ -2445,6 +2970,11 @@
     {
       "path": "prompts/agent-competencies/shared/reading-comprehension.md",
       "size": 2293,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/skill-prompt-authoring.md",
+      "size": 2723,
       "mode": "100644"
     },
     {
@@ -2549,7 +3079,7 @@
     },
     {
       "path": "schemas/platform-request-envelope.schema.json",
-      "size": 6806,
+      "size": 7894,
       "mode": "100644"
     },
     {
@@ -2560,6 +3090,11 @@
     {
       "path": "schemas/skill-manifest.schema.json",
       "size": 3458,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/validate-agent-competency-training.py",
+      "size": 3094,
       "mode": "100644"
     },
     {
@@ -2579,7 +3114,7 @@
     },
     {
       "path": "scripts/validate-config-bundle.py",
-      "size": 8775,
+      "size": 8787,
       "mode": "100644"
     },
     {
@@ -2618,6 +3153,11 @@
       "mode": "100644"
     },
     {
+      "path": "scripts/validate-general-agent-training.py",
+      "size": 3537,
+      "mode": "100644"
+    },
+    {
       "path": "scripts/validate-platform-config.py",
       "size": 5589,
       "mode": "100755"
@@ -2639,7 +3179,7 @@
     },
     {
       "path": "skills/README.md",
-      "size": 528,
+      "size": 529,
       "mode": "100644"
     },
     {
@@ -2680,6 +3220,11 @@
     {
       "path": "skills/agent-competencies/shared/reading-comprehension.md",
       "size": 1600,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/skill-prompt-authoring.md",
+      "size": 2659,
       "mode": "100644"
     },
     {
@@ -4498,8 +5043,18 @@
       "mode": "100644"
     },
     {
+      "path": "tools/benchmarks/agent-competency-regression-suite.json",
+      "size": 3459,
+      "mode": "100644"
+    },
+    {
       "path": "tools/benchmarks/foundation-regression-suite.json",
       "size": 1584,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/benchmarks/general-agent-competency-regression-suite.json",
+      "size": 2929,
       "mode": "100644"
     },
     {
@@ -4519,7 +5074,7 @@
     },
     {
       "path": "training-data/om0/general_knowledge.txt",
-      "size": 3862,
+      "size": 6975,
       "mode": "100644"
     },
     {
@@ -4808,6 +5363,6 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
-  "verification_note": "Updated with UTF-8 sizes; architecture shard includes each new tracked file including itself.",
-  "count": 892
+  "verification_note": "Verified against the complete main tree at bdbd6ad8153dca9ee3597484b02488c67d95585b; 1002 parent-repository blobs and 64 pinned submodule gitlinks. Generated inventory, map and repository map are included in this snapshot.",
+  "count": 1002
 }

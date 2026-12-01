@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "29e6f491804ffabc2a3a37868359ec47164ed8fe",
-  "generated_from": "Main parent commit 29e6f491804ffabc2a3a37868359ec47164ed8fe; added architecture records for 19 Agent Skills, 19 one-to-one Prompts, registry, guides and part-010.",
+  "source_snapshot_commit": "bdbd6ad8153dca9ee3597484b02488c67d95585b",
+  "generated_from": "Refreshed from the complete GitHub recursive tree at bdbd6ad8153dca9ee3597484b02488c67d95585b; added all 108 paths missing from the previous inventory, the human-readable repository map and architecture shard part-011.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 892,
-    "architecture_records": 892,
+    "tracked_file_paths": 1002,
+    "architecture_records": 1002,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,29 +18,29 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 892,
+    "file_count": 1002,
     "files_by_entity_class": {
-      "TestBenchmark": 75,
-      "Configuration": 11,
+      "TestBenchmark": 98,
+      "Configuration": 21,
       "SourceReference": 352,
-      "MetadataCatalog": 24,
+      "MetadataCatalog": 29,
       "Agent": 12,
-      "ArchitectureMetadata": 6,
+      "ArchitectureMetadata": 8,
       "Platform": 1,
       "Proxy": 2,
-      "Documentation": 91,
+      "Documentation": 105,
       "Bot": 1,
       "Asset": 31,
       "UI": 8,
-      "Module": 57,
-      "AI": 15,
-      "Unknown": 30,
-      "SchemaRule": 79,
-      "PlatformAdapter": 3,
-      "Core": 14,
-      "Tooling": 22,
+      "Module": 69,
+      "AI": 20,
+      "Unknown": 33,
+      "SchemaRule": 81,
+      "PlatformAdapter": 12,
+      "Core": 30,
+      "Tooling": 29,
       "Playbook": 20,
-      "KnowledgeData": 19,
+      "KnowledgeData": 21,
       "PromptTemplate": 19
     },
     "components": 69,
@@ -51,7 +51,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 105,
+    "files_needing_content_review": 213,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
@@ -4936,10 +4936,10 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 892,
-    "shard_count": 10,
+    "count": 1002,
+    "shard_count": 11,
     "records_per_shard": 160,
-    "strategy": "Preserve original sorted shards and supplemental parts 006-009; part-009 contains native bot capability agent source, manifest and tests.; part-010 adds separately identified Agent Skills and one-to-one Prompt files.",
+    "strategy": "Preserve original sorted shards and supplemental parts 006-010; part-011 adds all paths missing from the prior snapshot plus the repository map and its own shard record. Keep generated/source-only artifacts distinct from native runtime.",
     "shards": [
       {
         "path": "CATALOG/file-architecture-map/files/part-001.json",
@@ -5000,6 +5000,12 @@
         "count": 42,
         "first_path": "CATALOG/file-architecture-map/files/part-010.json",
         "last_path": "skills/agent-competencies/specialists/prompt-linter/rubric-report-validation.md"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-011.json",
+        "count": 110,
+        "first_path": "CATALOG/file-architecture-map/files/part-011.json",
+        "last_path": "tools/benchmarks/general-agent-competency-regression-suite.json"
       }
     ]
   }
