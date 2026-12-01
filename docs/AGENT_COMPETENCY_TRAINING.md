@@ -1,8 +1,8 @@
-# OpenMind Agent Competency Training
+# Task Bot Competency Training (Separate Scope)
 
 ## Scope
 
-This training system covers the nine task bots registered in `agents/bots/registry.json`:
+This separate training system covers the nine task bots registered in `agents/bots/registry.json`:
 
 - Research Analyst
 - Study Tutor
@@ -55,3 +55,6 @@ Psychology-related competency means respectful communication, active listening, 
 ## Completion criteria
 
 A bot is considered curriculum-enabled when the runtime injects its specialist and shared competencies. It is considered dataset-ready only after reviewed, provenance-valid training examples exist. It is considered model-trained only after a new checkpoint is produced and evaluated. It is considered production-ready only after its real provider, tools, policies and adapters pass deployment acceptance.
+
+
+> This document concerns task bots only. It is not the training scope requested for registered Agent components. See `REGISTERED_AGENT_COMPETENCY_TRAINING.md` for the separate non-bot Agent program.
