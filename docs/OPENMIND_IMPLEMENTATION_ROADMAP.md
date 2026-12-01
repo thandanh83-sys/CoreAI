@@ -39,6 +39,23 @@ Read this roadmap together with:
 | Governance | ScopeRouter, SafetyInvariantChecker, AuditLogger, signed goal-contract schema, HostAgent authorization preflight | Trusted signature verifier, approval service, DLP/redaction lifecycle, external oversight and remote immutable audit |
 | Operations | Diagnostic runner, six benchmark contracts and EvolutionEngine baseline/candidate evaluator | Sandboxed runner, production telemetry, metrics/tracing, alerting, SLOs and deployment automation |
 
+## Strategic delivery sequence P0–P7
+
+The canonical five-layer design and stage numbering are defined in [Unified Runtime Architecture HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md). The strategic phases below express its delivery order. The detailed Phase 0–6 work packages that follow are retained as implementation detail; the mapping is intentionally not one-to-one.
+
+| Strategic phase | Focus | Existing detailed work packages | Exit evidence |
+|---|---|---|---|
+| **P0 — Foundation** | Six contract families, schema versioning, identity/trust boundary, capability manifest and compatibility tests | Phase 0 | Contract fixtures and consumer/producer tests pass; principal binding is host-controlled |
+| **P1 — Core Runtime** | Local vertical slice: request → route → candidate → synthesis → validated output; minimum default-deny, timeout and audit controls | Phases 1–2 | One request is traceable end-to-end; no side effect can bypass HostAgent |
+| **P2 — Trust & Governance** | Policy, RBAC/AuthZ, approval binding, HostAgent mediation, redaction and adversarial tests | Phase 5 plus required P1 safeguards | Negative tests prove unauthorized/unapproved actions never invoke handlers |
+| **P3 — Knowledge & Memory** | Ingestion, retrieval, source provenance, memory scope/lifecycle, retention and deletion | Phase 3 | Evidence resolves to versioned sources; scope and lifecycle tests pass |
+| **P4 — Provider & Client** | Concrete provider adapters, eligible fallback, thin Web/CLI clients and host-side credentials | Phase 4 | Success, unavailable, timeout, cancellation and malformed-response paths are tested |
+| **P5 — Operations & Durability** | Metrics, traces, health, backup/recovery, persistence and load testing | Phase 6 | Recovery and operational procedures are repeatable and documented |
+| **P6 — Multi-platform & Collaboration** | Mobile/client adapters, tenant isolation and bounded multi-agent collaboration | Extend Phases 1–2 after local runtime is stable | Shared contracts work across clients within hop/time/concurrency/permission budgets |
+| **P7 — Controlled Evolution** | Benchmarks, evaluator, SkillForge review lifecycle and capability promotion | Phase 6 follow-up | No capability is activated without evidence, regression/security tests and explicit approval |
+
+**Safety sequencing:** P1 must already include minimum default-deny, trusted principal binding, permission checks, bounded timeout/cancellation and mandatory audit hooks. P2 strengthens and proves Governance; it is not permission to postpone safety until after side-effect code exists.
+
 ## Phase 0 — Freeze the contracts
 
 **Goal:** agree on the data and policy boundary before creating network services.
