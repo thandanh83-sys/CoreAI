@@ -518,6 +518,7 @@ export class OpenMindGenerativeRuntime {
     this.eventBus = eventBus;
     this.auditLogger = auditLogger || core?.getService?.("auditLogger") || null;
     this.verifyPlanApproval = verifyPlanApproval;
+    this.hostAgent = hostAgent || core?.getService?.("hostAgent") || null;
     this.knowledge = knowledge;
     this.literarySpecialists = knowledge ? new VietnameseLiteratureSpecialistNetwork({
       knowledge,
@@ -530,7 +531,7 @@ export class OpenMindGenerativeRuntime {
       registry,
       componentRegistry,
       core,
-      hostAgent: hostAgent || core?.getService?.("hostAgent") || null,
+      hostAgent: this.hostAgent,
       principalResolver,
       tools: botTools,
       policy: botPolicy,
