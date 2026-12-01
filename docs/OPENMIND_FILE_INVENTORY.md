@@ -6,10 +6,10 @@ This page explains the top-level repository layout. The complete machine-readabl
 
 | Metric | Count |
 |---|---:|
-| Tracked file blobs | 1,029 |
+| Tracked file blobs | 1,030 |
 | Pinned submodule references | 64 |
-| Files plus submodule references | 1,093 |
-| Recursive Git tree entries | 1,479 |
+| Files plus submodule references | 1,094 |
+| Recursive Git tree entries | 1,480 |
 | Per-file architecture shards | 13 |
 | Git tree truncated | No |
 

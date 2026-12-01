@@ -1,7 +1,7 @@
 # OpenMind — Per-file Architecture Map
 
 **Branch:** `main` · **Snapshot base:** `311166ee570e996f0e9a0aff9123ae551aab6049` · **Verified:** 2026-12-01  
-**Coverage:** **1,029 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
+**Coverage:** **1,030 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ This catalog assigns every tracked parent-repository file a stable ID, entity cl
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains this cleanup audit.** The result is 1,029 unique records across 13 shards.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains this cleanup audit and its own shard record.** The result is 1,030 unique records across 13 shards.
 
 The validator loads all shards and checks record count, stable IDs, unique paths, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -45,7 +45,7 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | `Proxy` | 2 |
 | `Platform` | 1 |
 | `Bot` | 1 |
-| **Total** | **1029** |
+| **Total** | **1030** |
 
 ## Registry snapshot
 

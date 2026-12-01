@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "a0d74a08aa7a72ff369b6f7891659cf44075b555",
-  "generated_from": "Complete recursive main tree a0d74a08aa7a72ff369b6f7891659cf44075b555; removed two audited orphan files and added cleanup audit.",
+  "source_snapshot_commit": "d4e5d8532410ec7f6bd9876cf379937969566197",
+  "generated_from": "Complete recursive main tree d4e5d8532410ec7f6bd9876cf379937969566197; two audited orphan files removed, cleanup audit added and its architecture shard record included.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1029,
-    "architecture_records": 1029,
+    "tracked_file_paths": 1030,
+    "architecture_records": 1030,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,12 +18,12 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 1029,
+    "file_count": 1030,
     "files_by_entity_class": {
       "TestBenchmark": 100,
       "Configuration": 21,
       "SourceReference": 351,
-      "MetadataCatalog": 33,
+      "MetadataCatalog": 34,
       "Agent": 12,
       "ArchitectureMetadata": 9,
       "Platform": 1,
@@ -4937,7 +4937,7 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1029,
+    "count": 1030,
     "shard_count": 13,
     "records_per_shard": 160,
     "strategy": "Unique per-file records. Existing task-bot Skill/Prompt records and pairing registry are preserved; part-013 adds the cleanup audit. Two orphan files removed.",
@@ -5016,8 +5016,8 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-013.json",
-        "count": 1,
-        "first_path": "docs/REPOSITORY_CLEANUP_AUDIT.md",
+        "count": 2,
+        "first_path": "CATALOG/file-architecture-map/files/part-013.json",
         "last_path": "docs/REPOSITORY_CLEANUP_AUDIT.md"
       }
     ]

@@ -185,10 +185,10 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 
 | Metric | Giá trị |
 |---|---:|
-| Parent-repository file blobs | 1,029 |
+| Parent-repository file blobs | 1,030 |
 | Submodule gitlinks | 64 |
-| Tracked files + submodule gitlinks | 1,093 |
-| Recursive tree entries | 1,479 |
+| Tracked files + submodule gitlinks | 1,094 |
+| Recursive tree entries | 1,480 |
 | Per-file architecture shards | 12 |
 
 - **Đường dẫn/kích thước:** `CATALOG/repository-file-inventory.json`.

@@ -17,7 +17,7 @@ OpenMind hiện là **nền tảng nghiên cứu và thư viện component Node.
 | `sources/` | Source snapshots, submodule và tree index có provenance | Dependency được tự động nạp/chạy hoặc nội dung đã được audit từng dòng |
 | `docs/` | Kiến trúc hiện tại, quyết định, lộ trình và giới hạn | Cam kết rằng các giai đoạn tương lai đã được xây xong |
 
-Ở baseline đã rà soát, Git tree có 1,029 file blobs, 64 submodule gitlinks và 1,479 recursive tree entries trỏ tới source submodules. Các submodule là kho tham khảo tách biệt. Catalog phát hiện báo cáo 69 component descriptors (68 enabled, 1 disabled) và 6 Agent manifests.
+Ở baseline đã rà soát, Git tree có 1,030 file blobs, 64 submodule gitlinks và 1,480 recursive tree entries trỏ tới source submodules. Các submodule là kho tham khảo tách biệt. Catalog phát hiện báo cáo 69 component descriptors (68 enabled, 1 disabled) và 6 Agent manifests.
 
 **Điểm kỹ thuật cần nhớ:** phần lớn logic hiện có là component deterministic/provider-independent. Chưa xác minh có API Gateway production, dịch vụ authentication, durable distributed workflow supervisor, shared database, live model-provider adapter, vector database, multimodal ingestion service hoặc mobile client adapter đang hoạt động. ModelProviderRouter chọn adapter do host inject; nó không tự gọi API mô hình.
 

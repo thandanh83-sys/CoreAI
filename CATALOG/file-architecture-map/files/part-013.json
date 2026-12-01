@@ -1,5 +1,29 @@
 [
   {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-013.json",
+    "path": "CATALOG/file-architecture-map/files/part-013.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture-metadata",
+    "role": "supplemental-per-file-architecture-map-shard",
+    "lifecycle_state": "DOCUMENTED_RESOURCE",
+    "input_contract": [
+      "Per-file architecture records for the cleanup audit and this shard."
+    ],
+    "output_contract": [
+      "Supplemental shard referenced by architecture-map manifest."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Reference metadata only; does not execute or register runtime components."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "DOCUMENTATION_RECORD",
+    "review_required": false
+  },
+  {
     "file_id": "om-file:docs/REPOSITORY_CLEANUP_AUDIT.md",
     "path": "docs/REPOSITORY_CLEANUP_AUDIT.md",
     "entity_class": "Documentation",

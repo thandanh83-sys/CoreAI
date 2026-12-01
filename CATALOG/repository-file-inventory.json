@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "generated_from": "Complete recursive main tree a0d74a08aa7a72ff369b6f7891659cf44075b555; two orphan files removed, architecture map reconciled and cleanup audit added.",
+  "generated_from": "Complete recursive main tree d4e5d8532410ec7f6bd9876cf379937969566197; two orphan files removed, duplicate map entries reconciled, cleanup audit and part-013 self-record indexed.",
   "branch": "main",
-  "snapshot_commit": "a0d74a08aa7a72ff369b6f7891659cf44075b555",
+  "snapshot_commit": "d4e5d8532410ec7f6bd9876cf379937969566197",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1479,
-    "tracked_blobs": 1029,
+    "tree_entries": 1480,
+    "tracked_blobs": 1030,
     "submodule_gitlinks": 64,
-    "tracked_entries": 1093
+    "tracked_entries": 1094
   },
   "top_level_file_counts": {
     ".github": 1,
     ".gitignore": 1,
     ".gitmodules": 1,
     ".nojekyll": 1,
-    "CATALOG": 34,
+    "CATALOG": 35,
     "README.md": 1,
     "agents": 4,
     "ai": 2,
@@ -156,7 +156,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 192641,
+      "size": null,
       "mode": "100644"
     },
     {
@@ -217,6 +217,11 @@
     {
       "path": "CATALOG/file-architecture-map/files/part-012.json",
       "size": 30093,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-013.json",
+      "size": 1822,
       "mode": "100644"
     },
     {
@@ -846,7 +851,7 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 4316,
+      "size": 4341,
       "mode": "100644"
     },
     {
@@ -951,7 +956,7 @@
     },
     {
       "path": "docs/REPOSITORY_CLEANUP_AUDIT.md",
-      "size": null,
+      "size": 4074,
       "mode": "100644"
     },
     {
@@ -5500,6 +5505,6 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
-  "verification_note": "Derived from complete non-truncated main tree a0d74a08aa7a72ff369b6f7891659cf44075b555; after cleanup target contains 1,029 parent blobs and 64 submodule gitlinks. Submodule internals are excluded.",
-  "count": 1029
+  "verification_note": "Derived from complete non-truncated main tree d4e5d8532410ec7f6bd9876cf379937969566197; 1,030 parent blobs and 64 submodule gitlinks. Includes the architecture shard file itself.",
+  "count": 1030
 }
