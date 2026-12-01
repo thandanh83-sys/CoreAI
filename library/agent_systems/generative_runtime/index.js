@@ -556,6 +556,82 @@ export class OpenMindGenerativeRuntime {
       const existingNetwork = this.core.getService?.("openmind.intelligenceNetwork");
       this.core.registerService("openmind.intelligenceNetwork",this.intelligenceNetwork,{replace:Boolean(existingNetwork)});
     }
+    this.botMessageRegistrationReport = this._registerBotMessageParticipants();
+  }
+
+  _registerBotMessageParticipants() {
+    const report = {status:"not_configured",registered:[],skipped:[],errors:[]};
+    const bus = this.core?.getService?.("identityMessageBus");
+    const identities = this.core?.getService?.("fileIdentityRegistry");
+    if (!bus || typeof bus.register !== "function" || !identities?.loaded ||
+        typeof identities.fileIdForPath !== "function" || typeof this.botRuntime?.listBots !== "function") {
+      return report;
+    }
+    const fileId = identities.fileIdForPath("library/agent_systems/unified_bot_runtime/index.js");
+    if (!fileId) {
+      report.status = "degraded";
+      report.errors.push({code:"BOT_RUNTIME_FILE_IDENTITY_MISSING"});
+      return report;
+    }
+    const registered = new Set((typeof bus.listParticipants === "function" ? bus.listParticipants() : []).map(item => item.id));
+    for (const profile of this.botRuntime.listBots()) {
+      const botId = profile?.id;
+      if (typeof botId !== "string" || !botId.trim()) {
+        report.skipped.push({reason:"bot runtime returned an invalid profile"});
+        continue;
+      }
+      const participantId = "bot:" + botId;
+      if (registered.has(participantId)) {
+        report.skipped.push({botId:participantId,reason:"already registered"});
+        continue;
+      }
+      try {
+        bus.register({
+          id:participantId,fileId,role:"task-bot",domain:profile.domain || "general",
+          allowedTypes:["bot.describe","bot.message","bot.run"],eventTypes:["bot.broadcast"],
+          handler:async envelope => {
+            const payload = envelope.payload && typeof envelope.payload === "object" && !Array.isArray(envelope.payload)
+              ? envelope.payload : {};
+            if (envelope.type === "bot.describe") return this.botRuntime.getBotStatus(botId);
+            if (envelope.type === "bot.message" || envelope.type === "bot.broadcast") {
+              if (!["master-","specialist-agent","task-bot"].some(prefix => String(envelope.fromRole || "").startsWith(prefix))) {
+                return {ok:false,status:"rejected",code:"BOT_MESSAGE_SENDER_NOT_ALLOWED"};
+              }
+              if (typeof this.botRuntime.receiveMessage !== "function") {
+                return {ok:false,status:"unavailable",code:"BOT_INBOX_UNAVAILABLE"};
+              }
+              return this.botRuntime.receiveMessage({
+                from:envelope.from,to:botId,taskId:payload.taskId || envelope.traceId,
+                content:payload.content ?? payload.text ?? ""
+              });
+            }
+            if (envelope.type === "bot.run") {
+              if (!String(envelope.fromRole || "").startsWith("master-")) {
+                return {ok:false,status:"rejected",code:"BOT_RUN_REQUIRES_MASTER"};
+              }
+              const input = typeof payload.input === "string"
+                ? {text:payload.input}
+                : (payload.input && typeof payload.input === "object" && !Array.isArray(payload.input) ? {...payload.input} : null);
+              if (!input) return {ok:false,status:"rejected",code:"BOT_RUN_INPUT_REQUIRED"};
+              input.messages = this.botRuntime.getMessages?.({botId,limit:20}) || [];
+              return this.botRuntime.run({
+                botId,input,sessionId:payload.sessionId || null,
+                parentTaskId:payload.parentTaskId || envelope.traceId,
+                delegationDepth:Number.isInteger(payload.delegationDepth) ? payload.delegationDepth : 0,
+                timeoutMs:payload.timeoutMs
+              });
+            }
+            return {ok:false,status:"rejected",code:"BOT_MESSAGE_TYPE_UNSUPPORTED"};
+          }
+        });
+        registered.add(participantId);
+        report.registered.push({botId:participantId,fileId});
+      } catch (error) {
+        report.errors.push({botId:participantId,error:error instanceof Error ? error.message : String(error)});
+      }
+    }
+    report.status = report.errors.length ? (report.registered.length ? "partial" : "failed") : "registered";
+    return report;
   }
 
   _createUnifiedRuntime() {
