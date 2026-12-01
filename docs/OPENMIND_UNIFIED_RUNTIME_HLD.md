@@ -309,3 +309,26 @@ digest-bound HostAgent execution boundary. This is an integration layer, not
 proof of production deployment: real platform/security adapters, durable
 ledger infrastructure, provider credentials, deployment isolation, and
 operational policies remain environment-specific.
+
+
+## Proxy, platform and multimodal implementation status
+
+### Model API gateway
+
+The canonical gateway is `library/adapters/model_gateway/`. It is a loopback-only authenticated OpenAI-compatible API gateway backed by `ModelProviderRouter`; the configured `openai-compatible-provider.js` performs the upstream HTTP(S) call. It is not a general-purpose forward proxy. It now applies bounded body size, selected-model authorization, per-IP rate limits, concurrent-request limits and request cancellation. Streaming, arbitrary upstream destinations and remote bind addresses remain disabled.
+
+Start from `library/` with `npm run gateway:start`. The host must supply `OPENMIND_GATEWAY_TOKEN`, configure model-server credentials and supervise the process.
+
+### Platform ingress
+
+`PlatformAdapterRegistry` and `createStandardPlatformAdapterRegistry()` provide standard ingress slots for Web, iOS, Android, CLI and Automation. Each source requires its own host-injected authenticator. `UnifiedRuntime.handlePlatformRequest()` is the direct adapter contract. The registry does not implement platform identity providers, mobile SDKs or token issuance; those remain host integrations.
+
+### Voice and multimodal assets
+
+`MultimodalAdapterRegistry` routes scoped asset references to explicitly injected image, audio, video, PDF and document handlers. It checks principal scope, asset ID, media type, byte limits and any supplied SHA-256 against actual bytes. Per-modality authorization is required. `UnifiedRuntime` processes asset references before planning and returns safe failure when a handler is missing or unavailable.
+
+`TransformersJSPipelineAdapter` can supply image-classification, automatic-speech-recognition and text-to-audio pipelines when the host installs Transformers.js and supplies approved model factories. This is an adapter seam, not a bundled model runtime. Video, PDF and general document extraction still require separately installed handlers. Speech output additionally requires a host-scoped asset writer.
+
+### Verification boundary
+
+Unit and integration tests cover the in-repository contracts. They do not prove that production credentials, platform identity systems, asset stores, speech/vision models, video/document parsers, network isolation or deployment monitoring have been provisioned. Catalog entries remain disabled where host configuration is mandatory.
