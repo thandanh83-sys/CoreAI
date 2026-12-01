@@ -40,7 +40,8 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`library/foundation_models/om0_server.py`](library/foundation_models/om0_server.py) | API suy luận cục bộ chỉ bind loopback |
 | [`ai/registry.json`](ai/registry.json) | Bản đồ điều hướng trung tâm cho Agent, Bot, Skill, Prompt, Expert và các lớp AI dùng chung |
 | [`agents/registry.json`](agents/registry.json) | Chỉ mục Agent trỏ đến catalog có thẩm quyền, không sao chép định nghĩa |
-| [`agents/bots/registry.json`](agents/bots/registry.json) | 9 bot blueprint được ánh xạ sang component nội bộ; chưa phải runtime |
+| [`agents/bots/registry.json`](agents/bots/registry.json) | Registry của 9 task bot được UnifiedBotRuntime nạp; capability vẫn chịu readiness gate |
+| [`agents/bots/skill-prompt-registry.json`](agents/bots/skill-prompt-registry.json) | Chỉ mục liên kết Skill và Prompt riêng của từng task bot |
 | [`experts/registry.json`](experts/registry.json) | Chỉ mục chuyên gia dùng chung và capability nền |
 | [`experiments/capability-fusion-lab/`](experiments/capability-fusion-lab/README.md) | Ma trận giả thuyết và phòng thí nghiệm va chạm |
 | [`docs/OPENMIND_REPOSITORY_MAP.md`](docs/OPENMIND_REPOSITORY_MAP.md) | Bản đồ tổng thể repository, các miền hệ thống và luồng request |
@@ -69,7 +70,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 - **Thư viện thành phần:** các component được phân loại theo trách nhiệm và trạng thái manifest.
 - **Kiểm định và an toàn:** schema, validator, policy và audit hỗ trợ kiểm tra trước khi tích hợp.
 
-Catalog hiện ghi nhận **69 component descriptor (68 enabled, 1 disabled)**, **06 Agent manifest** (trong đó 05 Agent thuộc chương trình competency training) và **09 bot blueprint**. Các component.json cũ chỉ còn vai trò metadata tương thích, không phải nguồn runtime. Các bot đã được ánh xạ sang component nội bộ nhưng chưa được kích hoạt thành runtime. Đây là chỉ số catalog/manifest, không phải số dịch vụ production đang chạy.
+Catalog hiện ghi nhận **69 component descriptor (68 enabled, 1 disabled)**, **06 Agent manifest** (trong đó 05 Agent thuộc chương trình competency training) và **09 task bot được đăng ký với UnifiedBotRuntime**. Handler được đăng ký không đồng nghĩa mọi provider, tool, modality adapter hoặc dịch vụ production đã sẵn sàng. Đây là chỉ số catalog/manifest và trạng thái đăng ký, không phải số dịch vụ production đang chạy.
 
 OpenMind chuyển sang chiến lược **native-first**: không thêm nguồn bên ngoài theo mặc định; giữ `sources/` làm kho tham khảo; ưu tiên kết hợp component hiện có, kiểm thử va chạm, đo bằng baseline và chỉ giữ tổ hợp có bằng chứng. Bộ sinh tạo 7.402 bản ghi quan hệ, tách thành 1.833 giả thuyết cần đánh giá, 5.465 quan hệ tham chiếu platform/proxy, 95 quan hệ đã nằm trong blueprint và 9 quan hệ bị chặn do component tắt. Tổ hợp AI×AI KNN + Decision Tree đã thành component chính thức `probability-averaging-ensemble`; benchmark 40 holdout synthetic đạt 3.225/3.600 so với 3.213/3.600 của KNN và 3.176/3.600 của Decision Tree.
 

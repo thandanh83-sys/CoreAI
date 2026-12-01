@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "openmind-ai-resource-map-v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "DISCOVERY_INDEX_ONLY",
   "purpose": "Single navigation manifest for AI resources. It points to authoritative registries and independent implementation files; it does not duplicate runtime definitions or auto-load components.",
   "authoritative_registries": {
@@ -9,7 +9,8 @@
     "bots": "agents/bots/registry.json",
     "skill_prompt_pairs": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
     "components": "CATALOG/index.json",
-    "dependencies": "CATALOG/dependencies.json"
+    "dependencies": "CATALOG/dependencies.json",
+    "task_bot_skill_prompt_pairs": "agents/bots/skill-prompt-registry.json"
   },
   "groups": {
     "agents": {
@@ -24,22 +25,29 @@
       "root": "agents/bots/",
       "registry": "agents/bots/registry.json",
       "runtime": "library/agent_systems/unified_bot_runtime/index.js",
-      "skills_root": "skills/bot-competencies/",
+      "skills_root": "skills/task-bots/",
       "count": 9,
-      "lifecycle": "BLUEPRINT_REGISTRY_NOT_DEPLOYMENT_PROOF"
+      "lifecycle": "REGISTERED_WITH_LIVE_CAPABILITY_GATES_NOT_PRODUCTION_READINESS",
+      "prompts_root": "prompts/task-bots/"
     },
     "skills": {
       "root": "skills/",
       "agent_competencies": "skills/agent-competencies/",
-      "bot_competencies": "skills/bot-competencies/",
+      "bot_competencies": "skills/task-bots/",
       "paired_registry": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
-      "storage_rule": "One Skill per file with a globally unique Skill ID."
+      "storage_rule": "One Skill per file with a globally unique Skill ID.",
+      "task_bot_skills": "skills/task-bots/",
+      "task_bot_registry": "agents/bots/skill-prompt-registry.json"
     },
     "prompts": {
       "root": "prompts/",
       "agent_competencies": "prompts/agent-competencies/",
       "paired_registry": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
-      "storage_rule": "One Prompt per file with a globally unique Prompt ID; one-to-one pairing is declared in the paired registry."
+      "storage_rule": "One Prompt per file with a globally unique Prompt ID; one-to-one pairing is declared in the paired registry.",
+      "task_bot_prompts": "prompts/task-bots/",
+      "task_bot_registry": "agents/bots/skill-prompt-registry.json",
+      "bot_competencies": "prompts/task-bots/",
+      "task_bot_pairing_rule": "One independent Prompt file per Skill, linked by unique IDs."
     },
     "shared_experts": {
       "root": "experts/",
@@ -77,6 +85,7 @@
     "Shared experts and capabilities are registered once and referenced by Agents; do not copy shared implementations into each Agent.",
     "Keep authoritative runtime manifests separate from navigation maps and generated catalogs.",
     "Do not move existing library implementation paths until imports, component manifests, tests and deployment references have compatibility coverage.",
-    "Mark blueprints, drafts, reference snapshots and production-ready implementations with distinct lifecycle states."
+    "Mark blueprints, drafts, reference snapshots and production-ready implementations with distinct lifecycle states.",
+    "Keep task-bot Skills and Prompts in separate files under skills/task-bots/<bot-id>/ and prompts/task-bots/<bot-id>/; pair them through agents/bots/skill-prompt-registry.json."
   ]
 }
