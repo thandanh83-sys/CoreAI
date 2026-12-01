@@ -343,6 +343,14 @@ export class OpenMindMasterCouncil {
   }
   return {ok:false,status:"unavailable",code:"NO_HEALTHY_MASTER_CANDIDATE",checked:candidates.map(item=>item.id)};
  }
+ getStatus(){
+  const masters=this.listMasters();
+  return {ok:true,status:this.messageBus.closed?"degraded":"registered",primaryId:this.primaryId,
+   totalMasters:masters.length,primaryCount:masters.filter(item=>item.role==="primary").length,
+   secondaryCount:masters.filter(item=>item.role==="specialist").length,
+   maxParallelMasters:this.maxParallelMasters,messageBus:this.messageBus.getStatus?.()||{status:"unknown"},
+   masters};
+ }
  listMasters(){return [...this.masters.values()].map(({id,role,tier,parentId,priority,keywords,domain,fileId,stableFileId,master})=>({id,role,tier,parentId,priority,keywords:[...keywords],domain,fileId,stableFileId,coreId:master.core?.id||null}));}
  async sendMessage(masterId,{fromMasterId=this.primaryId,type="master.message",payload={},timeoutMs=this.messageTimeoutMs}={}){
   if(!this.masters.has(masterId))return {ok:false,status:"rejected",code:"UNKNOWN_MASTER"};if(!this.masters.has(fromMasterId))return {ok:false,status:"rejected",code:"UNKNOWN_SENDER_MASTER"};
