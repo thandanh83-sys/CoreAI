@@ -705,7 +705,7 @@ test("unified execute denies invalid approval before HostAgent", async () => {
   let executed = false;
   const runtime = makeRuntime({
     masterCouncil,
-    hostAgent: {async runApprovedPlan() {executed = true; return {ok: true};}},
+    hostAgent: {async run() {return {ok: false};}, async runApprovedPlan() {executed = true; return {ok: true};}},
     auditLogger: {async record() {}},
     verifyPlanApproval: async () => false
   });
