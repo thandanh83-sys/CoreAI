@@ -67,7 +67,7 @@ Every tracked parent-repository file has a persistent identity such as `OM-FILE-
 
 Runtime participants use separate identity namespaces: registered agents retain `agent:<key>`; Master instances use `om-master:<master-profile-id>`; task bots use `bot:<bot-id>`. The Master network registers six canonical executable Agents. `OpenMindGenerativeRuntime` registers its loaded task-bot profiles when the shared Core has an active identity registry and message bus. Bot execution messages are accepted only from Master participants; Master/Agent/Bot messages are stored in the bounded bot inbox. Documentation, source snapshots, tests, prompts and configuration files remain addressable resources but are not automatically started as agents.
 
-`IdentityMessageBus` reuses the existing `RequestResponseBus` over a bounded in-process transport. It validates registration, message types, payload size and timeouts. `FederatedHttpTransportHub` adds signed peer authentication and replay-bounded best-effort delivery, but there is no durable message outbox/inbox or production ingress lifecycle in this integration.
+`IdentityMessageBus` reuses the existing `RequestResponseBus` over a bounded in-process transport. It validates registration, message types, payload size and timeouts. `FederatedHttpTransportHub` adds signed peer authentication, replay-bounded best-effort delivery and a Fetch-compatible `handleHttpRequest()` ingress handler. The production host must mount that handler on trusted HTTPS and inject peer secrets/allowlists; there is still no durable message outbox/inbox or delivery retry guarantee.
 
 ## Per-file contract
 
