@@ -72,7 +72,7 @@ export async function createAuthenticator({env = process.env} = {}) {
       if (typeof header !== "string" || !/^Bearer [A-Za-z0-9._~-]+$/.test(header)) return null;
       const token = header.slice(7);
       const verified = await jwtVerify(token, jwks, {
-        issuer: issuerUrl.href.replace(/\/$/, ""),
+        issuer: issuerUrl.href,
         audience,
         algorithms: ["RS256", "ES256"],
         clockTolerance: 5,
@@ -87,7 +87,7 @@ export async function createAuthenticator({env = process.env} = {}) {
         (typeof claims.client_id === "string" ? claims.client_id : null);
       return {
         type: clientId && serviceClients.has(clientId) ? "service" : "user",
-        id: issuerUrl.href.replace(/\/$/, "") + "|" + claims.sub,
+        id: issuerUrl.href + "|" + claims.sub,
         ...(tenantId ? {tenantId} : {})
       };
     },
@@ -96,6 +96,24 @@ export async function createAuthenticator({env = process.env} = {}) {
       return approval && typeof approval === "object" && !Array.isArray(approval) ? approval : null;
     },
     verifyPlanApproval,
+    async checkReady() {
+      try {
+        const response = await fetch(jwksUrl, {
+          headers: {accept: "application/json"},
+          signal: AbortSignal.timeout(3000),
+          redirect: "error"
+        });
+        if (!response.ok || !String(response.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+          return {ok: false, code: "OIDC_JWKS_UNAVAILABLE"};
+        }
+        const document = await response.json();
+        return Array.isArray(document?.keys) && document.keys.length > 0
+          ? {ok: true, keyCount: document.keys.length}
+          : {ok: false, code: "OIDC_JWKS_INVALID"};
+      } catch {
+        return {ok: false, code: "OIDC_JWKS_UNAVAILABLE"};
+      }
+    },
     async close() {}
   };
 }
