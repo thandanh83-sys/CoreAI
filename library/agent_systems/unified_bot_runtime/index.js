@@ -276,7 +276,8 @@ export class UnifiedBotRuntime {
       return {ok:false,status:"blocked",code:"POLICY_DENIED"};
     }
     const systemPrompt=[
-      override,"Bạn là "+(bot.name||bot.id)+" trong hệ sinh thái OpenMind.",bot.mission||"",bot.prompt||"",\n      this.competencyFramework.buildSystemInstructions(bot.id),
+      override,"Bạn là "+(bot.name||bot.id)+" trong hệ sinh thái OpenMind.",bot.mission||"",bot.prompt||"",
+      this.competencyFramework.buildSystemInstructions(bot.id),
       "Vai trò: "+(bot.roles||[]).join(", "),"Quy trình: "+(bot.workflow||[]).join(" -> "),
       "Tri thức nội bộ: "+JSON.stringify(context),
       "Không bịa nguồn, kết quả kiểm thử hoặc hành động; nêu rõ giới hạn.",
