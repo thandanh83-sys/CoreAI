@@ -98,6 +98,6 @@ test("fails closed when audit append fails before execution", async () => {
     hostAgent: {runApprovedPlan: async () => {executed = true; return {ok: true};}}
   });
   const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
-  assert.equal(result.code, "HOST_EXECUTION_FAILED");
+  assert.equal(result.code, "AUDIT_UNAVAILABLE");
   assert.equal(executed, false);
 });
