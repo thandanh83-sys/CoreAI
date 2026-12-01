@@ -332,3 +332,16 @@ Start from `library/` with `npm run gateway:start`. The host must supply `OPENMI
 ### Verification boundary
 
 Unit and integration tests cover the in-repository contracts. They do not prove that production credentials, platform identity systems, asset stores, speech/vision models, video/document parsers, network isolation or deployment monitoring have been provisioned. Catalog entries remain disabled where host configuration is mandatory.
+
+
+## Unified Generative Runtime integration update (2026-12)
+
+The earlier statement that UnifiedRuntime was separate is superseded: `OpenMindGenerativeRuntime` now constructs `UnifiedRuntime` by default and routes public `handle()` / `handlePlatformRequest()` requests through it. The pipeline classifies tasks as `respond`, `plan` or `execute`; only execute can reach HostAgent. Execution requires both the host approval verifier and HostAgent's exact-plan verifier, followed by the existing per-capability authorization and write-approval checks.
+
+Concrete `PlatformProfiler` and `IngressSecurityProxy` modules now enforce allowlisted source/intent, synchronous mode, tenant-scope policy (required by the deployment template), bounded request sizes and opaque asset references. These are application ingress controls, not a network firewall or WAF.
+
+`PostgresAuditLedger` provides a shared per-scope chain head with transactional row locking, append-only event rows and verification. A PostgreSQL service test now exercises concurrent writers and tamper detection. The deployment initializes separate database administrator/runtime roles; the runtime role cannot update or delete audit events.
+
+Provider-backed media adapters are available for image description, audio transcription/synthesis and text-based documents. PDF parsing and video frame extraction remain explicit host adapters. The deployment baseline includes a hardened Node container, loopback-only HTTP binding, Docker Compose, a required host-authentication extension, a required HostAgent extension, PostgreSQL and provider readiness checks.
+
+Repository CI now validates the application tests, real PostgreSQL ledger integration, Docker Compose configuration and container image build. It does not deploy the service or verify external identity/execution extensions, provider credentials, TLS/WAF, live tenant isolation, backup recovery, load behavior or penetration-test results. Those remain release gates, not claims of completed production certification.
