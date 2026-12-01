@@ -689,7 +689,7 @@ test("unified execute requires verified approval, audit and exact-plan HostAgent
     createdAt: new Date().toISOString(),
     actor: {type: "user", id: "user-1"},
     task: {mode: "sync", description: "Thực thi kế hoạch đã phê duyệt", intent: "generative.execute"},
-    context: {approvedPlan: {plan: proposedPlan, planDigest, planRequestId, goalDigest}},
+    context: {hints: {approvedPlan: {plan: proposedPlan, planDigest, planRequestId, goalDigest}}},
     input: {parts: [{type: "text", text: "Thực thi kế hoạch đã phê duyệt"}]}
   };
   assert.equal(typeof runtime.verifyPlanApproval, "function");
@@ -731,12 +731,12 @@ test("unified execute denies invalid approval before HostAgent", async () => {
     createdAt: new Date().toISOString(),
     actor: {type: "user", id: "user-1"},
     task: {mode: "sync", description: "Thực thi", intent: "generative.execute"},
-    context: {approvedPlan: {
+    context: {hints: {approvedPlan: {
       plan: {nodes: [{id: "read-source", capability: "read-source"}]},
       planDigest: createHash("sha256").update(JSON.stringify({nodes: [{id: "read-source", capability: "read-source"}]})).digest("hex"),
       planRequestId: "prior-plan-denied",
       goalDigest: "c".repeat(64)
-    }},
+    }}},
     input: {parts: [{type: "text", text: "Thực hiện thao tác"}]}
   };
   const result = await runtime.handle(envelope, {principal: {type: "user", id: "user-1"}, planApproval: {bad: true}});
