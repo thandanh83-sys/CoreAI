@@ -285,3 +285,27 @@ P1 includes the minimum safety baseline; P2 strengthens and independently verifi
 - [Request envelope schema](../schemas/platform-request-envelope.schema.json)
 - [Unified Memory](UNIFIED_MEMORY.md)
 - [Documentation index](README.md)
+
+
+## Runtime integration implementation
+
+The repository now includes an executable orchestration boundary at
+`library/agent_systems/unified_runtime/index.js`. It composes request
+authentication binding, platform profiling, ingress checks, plan generation,
+specialist and bot proposal collection, context synthesis, bounded governance
+revision, HostAgent execution, and output egress through injected adapters.
+
+The HostAgent exposes `runApprovedPlan()` for exact-plan execution. A trusted
+`verifyApprovedPlan` callback is mandatory; it must bind the authenticated
+principal, request ID, governance allow decision, and immutable plan digest.
+After that verification, HostAgent reuses its existing per-capability
+authorization, explicit read/write policy, write-approval, safety-invariant,
+audit, and DAG execution checks. The unified runtime does not fall back to a
+fresh HostAgent re-plan.
+
+Deterministic adapter tests cover authenticated-principal mismatch, ingress
+denial, governance denial, bounded revision, audit outage, and the
+digest-bound HostAgent execution boundary. This is an integration layer, not
+proof of production deployment: real platform/security adapters, durable
+ledger infrastructure, provider credentials, deployment isolation, and
+operational policies remain environment-specific.
