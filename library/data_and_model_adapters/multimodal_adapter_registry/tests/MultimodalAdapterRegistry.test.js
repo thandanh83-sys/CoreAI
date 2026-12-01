@@ -38,7 +38,7 @@ test("rejects cross-scope assets, media-type mismatches and digest mismatches",a
 test("synthesizes speech only with authorization and a scoped asset writer",async()=>{
  const registry=setup({speechSynthesis:async()=>({bytes:Buffer.from("audio"),mimeType:"audio/wav"}),assetWriter:async({scopeId})=>({assetId:"stored-audio",scopeId})});
  const result=await registry.synthesizeSpeech({requestId:"r",scopeId:"tenant-1",principal,text:"Hello"});
- assert.equal(result.ok,true);assert.equal(result.asset.assetId,"stored-audio");
+ assert.equal(result.ok,true);assert.equal(result.asset.assetId,"stored-audio");assert.equal(result.mimeType,"audio/wav");assert.equal("mimeType" in result.asset,false);
 });
 test("wraps host-provided Transformers.js tasks without downloading models",async()=>{
  const handler=createTransformersModalityHandler({run:async input=>({transcript:input.length})},{inputMapper:ctx=>ctx.bytes,outputMapper:x=>x});
