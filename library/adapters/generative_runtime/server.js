@@ -151,6 +151,12 @@ export function createGenerativeApiServer({
         bucket.count += 1;
         if (bucket.count > rateLimit) return json(response, 429, {ok: false, code: "FEDERATION_RATE_LIMITED"});
       }
+      if (buckets.size > 10000) {
+        for (const [key, value] of buckets) {
+          if (now - value.startedAt >= WINDOW_MS) buckets.delete(key);
+        }
+        if (buckets.size > 10000) return json(response, 429, {ok: false, code: "FEDERATION_RATE_LIMITED"});
+      }
       const federationHub = runtime.core?.getService?.("federatedHttpTransportHub") ||
         runtime.masterCouncil?.messageBus?.transportHub || null;
       if (!federationHub || typeof federationHub.handleHttpRequest !== "function") {
