@@ -32,7 +32,7 @@ export function createCapabilityRegistry({ expertRegistry = new ExpertRegistry()
   ]);
   handlers.set("domain-expertise", createDomainExpertiseCapability({expertRegistry}).execute);
   return Object.freeze({
-    list:() => CAPABILITY_IDS.map(id => ({id, available:id !== "domain-expertise" || handlers.has(id)})),
+    list:() => CAPABILITY_IDS.map(id => ({id,entityId:"capability:"+id,entityType:"capability",available:handlers.has(id)})),
     has:id => handlers.has(id),
     async execute(id, input = {}, context = {}) {
       const handler = handlers.get(id);
