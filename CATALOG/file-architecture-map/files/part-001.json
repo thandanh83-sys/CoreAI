@@ -4045,26 +4045,26 @@
   {
     "file_id": "om-file:library/adapters/README.md",
     "path": "library/adapters/README.md",
-    "entity_class": "Unknown",
+    "entity_class": "Documentation",
     "owner_entity_class": null,
     "component_id": null,
-    "domain": "library",
-    "role": "unmatched-library-file",
-    "lifecycle_state": "REQUIRES_CONTENT_REVIEW",
+    "domain": "adapters",
+    "role": "adapter-boundary-and-host-ownership-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
     "input_contract": [
-      "UNVERIFIED: inspect file content before asserting inputs."
+      "Human-readable category documentation describing component responsibilities, integration boundaries and limitations."
     ],
     "output_contract": [
-      "UNVERIFIED: inspect exports/consumers/tests before asserting outputs."
+      "Repository navigation and responsibility guidance. The document is not an executable component or authorization grant."
     ],
     "composability": {
       "composable_with": [],
-      "rule": "No runtime composition is inferred from a path; add a contract and tests before use."
+      "rule": "Documentation reference only; it does not register, execute or authorize components."
     },
-    "evidence_level": "PATH_ONLY",
-    "io_evidence": "ARTIFACT_PROFILE",
-    "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": true
+    "evidence_level": "CONTENT_REVIEWED",
+    "io_evidence": "DOCUMENTATION_PROFILE",
+    "content_review": "CONTENT_REVIEWED",
+    "review_required": false
   },
   {
     "file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/component.json",
