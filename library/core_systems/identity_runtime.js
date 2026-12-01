@@ -104,6 +104,9 @@ export class OpenMindIdentityRuntime {
         relationships: {
           implementationFileId: participant.fileId,
           parentMasterId: master?.parentId || null,
+          domainMasterId: !master && participant.domain
+            ? ("om-master:" + (this.masterCouncil?.listMasters().find(item => item.tier === "secondary" && item.domain === participant.domain)?.id || "")) || null
+            : null,
           domain: participant.domain || master?.domain || null,
           messageTypes: {
             receives: [...(participant.allowedTypes || [])],
@@ -162,6 +165,9 @@ export class OpenMindIdentityRuntime {
       });
       if (permissions === null || permissions === undefined) {
         return { ok: false, status: "unavailable", code: "IDENTITY_PERMISSION_DATA_UNAVAILABLE", resource: resolved };
+      }
+      if (permissions && typeof permissions === "object" && permissions.ok === false) {
+        return { ...permissions, resource: resolved };
       }
       return {
         ok: true,
@@ -277,7 +283,7 @@ export class OpenMindIdentityRuntime {
             receiver: { id, role, fileId },
             type: envelope.type
           },
-          context: { traceId: envelope.traceId, ...(payload.context || {}) }
+          context: { traceId: envelope.traceId }
         });
         if (!allowed) return { ok: false, status: "denied", code: "IDENTITY_TASK_RECEIVE_DENIED" };
         return handler({
