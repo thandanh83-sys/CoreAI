@@ -593,7 +593,7 @@ test("handle() is the single request API and preserves trusted-principal validat
   const envelope = {
     schemaVersion: "1.0",
     requestId: "unified-entry-0001",
-    source: "test",
+    source: "cli",
     createdAt: new Date().toISOString(),
     actor: {type: "user", id: "user-1"},
     task: {mode: "sync", description: "Chào hỏi", intent: "generative.reply"},
