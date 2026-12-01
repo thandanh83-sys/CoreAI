@@ -142,8 +142,9 @@
         "provider-adapters",
         "generative-teacher-pipeline"
       ],
-      "status": "CURRICULUM_AND_EVALUATION_CONTRACTS_READY_HELD_OUT_RUNS_AND_HUMAN_REVIEW_PENDING",
-      "note": "Curricula and checkpoint evaluators do not themselves execute model training or update weights. Classical ML training requires approved host-provided data and the algorithm's fit/update API. Task bots may have optional generative conversation dependencies; base Generative AI weights are excluded."
+      "status": "CURRICULUM_AND_EXECUTION_RUNNER_READY_REAL_DATA_RUNS_AND_HUMAN_REVIEW_PENDING",
+      "note": "The execution runner now calls real local fit/update APIs and performs held-out evaluation for the nine registered algorithmic modules. Agent/Bot/Expert behavior checkpoints remain separate. The runner requires caller-approved, provenance-recorded data and does not persist artifacts or promote candidates. Generative AI weights remain excluded.",
+      "execution_runtime": "library/ai_systems/training-execution.js#NonGenerativeTrainingExecutionSystem"
     }
   },
   "organization_rules": [
