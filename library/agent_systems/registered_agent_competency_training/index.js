@@ -6,7 +6,7 @@ const textValue = (value, field) => {
 };
 
 export class AgentCompetencyTrainingSystem {
-  constructor({ curriculum = DEFAULT_CURRICULUM, passingScore = 85 } = {}) {
+  constructor({ curriculum = DEFAULT_CURRICULUM, skillPromptRegistry = DEFAULT_SKILL_PROMPT_REGISTRY, passingScore = 85 } = {}) {
     if (!isRecord(curriculum) || curriculum.schemaVersion !== 1 ||
         !Array.isArray(curriculum.sharedCompetencies) || !isRecord(curriculum.agents) ||
         !isRecord(curriculum.qualityGate)) throw new TypeError("Invalid registered-agent competency curriculum");
@@ -33,8 +33,29 @@ export class AgentCompetencyTrainingSystem {
         moduleIds.add(module.id);
       }
     }
-    this.curriculum = curriculum;
-    this.passingScore = passingScore;
+    if (!isRecord(skillPromptRegistry) || skillPromptRegistry.schemaVersion !== 1 || !Array.isArray(skillPromptRegistry.entries)) throw new TypeError("Invalid agent skill/prompt registry");
+    const allIds=new Set(), skillPaths=new Set(), promptPaths=new Set();
+    for (const entry of skillPromptRegistry.entries) {
+      if (!isRecord(entry) || !["shared","specialty"].includes(entry.scope) || !Array.isArray(entry.agentKeys) || !entry.agentKeys.length ||
+          typeof entry.skillId!=="string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.skillId) ||
+          typeof entry.promptId!=="string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.promptId) ||
+          typeof entry.skillPath!=="string" || !entry.skillPath.startsWith("skills/") || entry.skillPath.includes("..") ||
+          typeof entry.promptPath!=="string" || !entry.promptPath.startsWith("prompts/") || entry.promptPath.includes("..") ||
+          typeof entry.competencyId!=="string") throw new TypeError("Invalid skill/prompt registry entry");
+      for (const id of [entry.skillId,entry.promptId]) { if(allIds.has(id))throw new TypeError("Duplicate skill/prompt ID: "+id); allIds.add(id); }
+      if(skillPaths.has(entry.skillPath)||promptPaths.has(entry.promptPath))throw new TypeError("Duplicate skill/prompt file path");
+      skillPaths.add(entry.skillPath); promptPaths.add(entry.promptPath);
+      for (const key of entry.agentKeys) {
+        const profile=curriculum.agents[key];
+        if(!profile)throw new TypeError("Skill/prompt references Agent outside training scope: "+key);
+        if(entry.scope==="specialty"&&(!entry.moduleId||!profile.modules.some(module=>module.id===entry.moduleId)))throw new TypeError("Unknown specialty module for "+key);
+        if(entry.scope==="shared"&&!curriculum.sharedCompetencies.some(item=>item.id===entry.competencyId))throw new TypeError("Unknown shared competency: "+entry.competencyId);
+      }
+      if(entry.scope==="specialty"&&entry.agentKeys.length!==1)throw new TypeError("Specialty resources must target exactly one Agent");
+    }
+    this.curriculum=curriculum;
+    this.skillPromptRegistry=skillPromptRegistry;
+    this.passingScore=passingScore;
   }
 
   listAgentKeys() { return Object.keys(this.curriculum.agents).sort(); }
@@ -42,6 +63,25 @@ export class AgentCompetencyTrainingSystem {
   getProfile(agentKey) {
     const key = textValue(agentKey, "agentKey");
     return this.curriculum.agents[key] ? clone({ agentKey: key, ...this.curriculum.agents[key] }) : null;
+  }
+
+  listSkillPromptPairs(agentKey) {
+    const key=textValue(agentKey,"agentKey");
+    if(!this.curriculum.agents[key])return [];
+    return this.skillPromptRegistry.entries.filter(entry=>entry.agentKeys.includes(key)).map(entry=>clone(entry));
+  }
+  listSkills(agentKey) { return this.listSkillPromptPairs(agentKey).map(({skillId,skillPath,promptId,scope,competencyId,moduleId})=>({id:skillId,path:skillPath,promptId,scope,competencyId,moduleId})); }
+  listPrompts(agentKey) { return this.listSkillPromptPairs(agentKey).map(({promptId,promptPath,skillId,scope,competencyId,moduleId})=>({id:promptId,path:promptPath,skillId,scope,competencyId,moduleId})); }
+  _readTrainingResource(path,prefix) {
+    if(typeof path!=="string"||!path.startsWith(prefix+"/")||path.includes("..")||path.startsWith("/"))throw new TypeError("Invalid training resource path");
+    return readFileSync(new URL("../../../"+path,import.meta.url),"utf8");
+  }
+  getSkill(skillId) { const entry=this.skillPromptRegistry.entries.find(item=>item.skillId===skillId); return entry?{...clone(entry),id:entry.skillId,content:this._readTrainingResource(entry.skillPath,"skills")}:null; }
+  getPrompt(promptId) { const entry=this.skillPromptRegistry.entries.find(item=>item.promptId===promptId); return entry?{...clone(entry),id:entry.promptId,content:this._readTrainingResource(entry.promptPath,"prompts")}:null; }
+  getTrainingBundle(agentKey) {
+    const pairs=this.listSkillPromptPairs(agentKey);
+    if(!pairs.length)return null;
+    return {agentKey,status:"DRAFT_REVIEW_REQUIRED",skills:pairs.map(item=>this.getSkill(item.skillId)),prompts:pairs.map(item=>this.getPrompt(item.promptId)),note:"Draft guidance and prompts only; not evidence of model-weight training or verified agent mastery."};
   }
 
   getProfileByComponentId(componentId) {
@@ -59,6 +99,8 @@ export class AgentCompetencyTrainingSystem {
       curriculumAvailable: true,
       sharedCompetencyCount: this.curriculum.sharedCompetencies.length,
       specialtyModuleCount: profile.modules.length,
+      skillCount: this.listSkills(agentKey).length,
+      promptCount: this.listPrompts(agentKey).length,
       status: "CURRICULUM_READY_ASSESSMENT_EVIDENCE_PENDING",
       modelWeightTraining: "NOT_PERFORMED_OR_VERIFIED"
     };
@@ -74,6 +116,8 @@ export class AgentCompetencyTrainingSystem {
       status: status.status,
       sharedCompetencyIds: this.curriculum.sharedCompetencies.map(item => item.id),
       specialtyModuleIds: profile.modules.map(item => item.id),
+      skillIds: this.listSkills(agentKey).map(item => item.id),
+      promptIds: this.listPrompts(agentKey).map(item => item.id),
       instructions: this.buildInstructions(agentKey, { maxChars }),
       boundaries: [...profile.boundaries],
       modelWeightTraining: "NOT_PERFORMED_OR_VERIFIED"
@@ -130,6 +174,8 @@ export class AgentCompetencyTrainingSystem {
       componentId: profile.componentId,
       sharedCompetencies: clone(this.curriculum.sharedCompetencies),
       qualityGate: clone(this.curriculum.qualityGate),
+      skills: this.listSkills(agentKey),
+      prompts: this.listPrompts(agentKey),
       specialtyModules: clone(profile.modules),
       workflow: [...profile.workflow],
       boundaries: [...profile.boundaries],
@@ -149,6 +195,8 @@ export class AgentCompetencyTrainingSystem {
       ...this.curriculum.sharedCompetencies.flatMap(item => [item.name + ":", ...item.objectives.map(x => "- " + x), "Acceptance: " + item.assessment.join(" ")]),
       "Specialty modules:",
       ...profile.modules.flatMap(item => [item.id + ":", ...item.objectives.map(x => "- " + x), "Practice: " + item.practice.join(" "), "Acceptance: " + item.assessment.join(" ")]),
+      "Skill IDs: " + this.listSkills(agentKey).map(item=>item.id).join(", "),
+      "Prompt IDs: " + this.listPrompts(agentKey).map(item=>item.id).join(", "),
       "Workflow: " + profile.workflow.join(" -> "),
       "Boundaries: " + profile.boundaries.join(" "),
       "Psychological safety: " + this.curriculum.psychologicalSafetyPolicy.scope,
@@ -204,4 +252,5 @@ export class AgentCompetencyTrainingSystem {
 
 import { readFileSync } from "node:fs";
 const DEFAULT_CURRICULUM = JSON.parse(readFileSync(new URL("./curriculum.json", import.meta.url), "utf8"));
+const DEFAULT_SKILL_PROMPT_REGISTRY = JSON.parse(readFileSync(new URL("./skill-prompt-registry.json", import.meta.url), "utf8"));
 export const defaultAgentCompetencyTraining = new AgentCompetencyTrainingSystem();

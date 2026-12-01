@@ -118,3 +118,39 @@ test("reports enabled agent registrations without stable agent keys", () => {
   assert.equal(report.status, "COVERAGE_GAPS");
   assert.deepEqual(report.invalidAgentComponentIds, ["malformed-agent"]);
 });
+
+
+test("registers 19 one-file Skills and 19 one-file Prompts with unique IDs", () => {
+  const entries=defaultAgentCompetencyTraining.skillPromptRegistry.entries;
+  assert.equal(entries.length,19);
+  const ids=entries.flatMap(item=>[item.skillId,item.promptId]);
+  assert.equal(new Set(ids).size,ids.length);
+  assert.equal(new Set(entries.map(item=>item.skillPath)).size,entries.length);
+  assert.equal(new Set(entries.map(item=>item.promptPath)).size,entries.length);
+  for(const entry of entries){
+    const skill=defaultAgentCompetencyTraining.getSkill(entry.skillId);
+    const prompt=defaultAgentCompetencyTraining.getPrompt(entry.promptId);
+    assert.ok(skill.content.includes('id: "'+entry.skillId+'"'));
+    assert.ok(prompt.content.includes('id: "'+entry.promptId+'"'));
+    assert.ok(prompt.content.includes('skill_id: "'+entry.skillId+'"'));
+    assert.ok(skill.content.includes(entry.promptId));
+  }
+});
+
+test("every in-scope Agent receives nine shared and two specialty Skill/Prompt pairs", () => {
+  for(const key of defaultAgentCompetencyTraining.listAgentKeys()){
+    const pairs=defaultAgentCompetencyTraining.listSkillPromptPairs(key);
+    assert.equal(pairs.length,11);
+    assert.equal(pairs.filter(x=>x.scope==="shared").length,9);
+    assert.equal(pairs.filter(x=>x.scope==="specialty").length,2);
+    const bundle=defaultAgentCompetencyTraining.getTrainingBundle(key);
+    assert.equal(bundle.skills.length,11);
+    assert.equal(bundle.prompts.length,11);
+  }
+});
+
+test("skill and prompt lookup rejects unknown IDs and excludes bot capability agent", () => {
+  assert.equal(defaultAgentCompetencyTraining.getSkill("unknown-skill"),null);
+  assert.equal(defaultAgentCompetencyTraining.getPrompt("unknown-prompt"),null);
+  assert.equal(defaultAgentCompetencyTraining.getTrainingBundle("native-bot-capabilities"),null);
+});

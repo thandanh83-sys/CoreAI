@@ -71,6 +71,11 @@ export const AgentRegistry = {
   getCompetencyCoverageReport() {
     return defaultAgentCompetencyTraining.auditRegistryComponents(componentRegistry.list({type:"agent"}));
   },
+  listAgentSkills(agentKey) { return defaultAgentCompetencyTraining.listSkills(agentKey); },
+  listAgentPrompts(agentKey) { return defaultAgentCompetencyTraining.listPrompts(agentKey); },
+  getAgentSkill(skillId) { return defaultAgentCompetencyTraining.getSkill(skillId); },
+  getAgentPrompt(promptId) { return defaultAgentCompetencyTraining.getPrompt(promptId); },
+  getAgentTrainingBundle(agentKey) { return defaultAgentCompetencyTraining.getTrainingBundle(agentKey); },
   listCompetencyContracts() {
     return defaultAgentCompetencyTraining.listAgentKeys().map(agentKey =>
       defaultAgentCompetencyTraining.getCompetencyContract(agentKey)

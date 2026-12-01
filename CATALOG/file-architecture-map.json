@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "e3d04efda2734c707b18f4e9f70fecc31a820341",
-  "generated_from": "Verified parent main snapshot e3d04efda2734c707b18f4e9f70fecc31a820341; reconciled the nine already-tracked OM-0 subject corpus files into part-008.",
+  "source_snapshot_commit": "29e6f491804ffabc2a3a37868359ec47164ed8fe",
+  "generated_from": "Main parent commit 29e6f491804ffabc2a3a37868359ec47164ed8fe; added architecture records for 19 Agent Skills, 19 one-to-one Prompts, registry, guides and part-010.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 850,
-    "architecture_records": 850,
+    "tracked_file_paths": 892,
+    "architecture_records": 892,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,17 +18,17 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 850,
+    "file_count": 892,
     "files_by_entity_class": {
       "TestBenchmark": 75,
       "Configuration": 11,
       "SourceReference": 352,
-      "MetadataCatalog": 22,
+      "MetadataCatalog": 24,
       "Agent": 12,
       "ArchitectureMetadata": 6,
       "Platform": 1,
       "Proxy": 2,
-      "Documentation": 89,
+      "Documentation": 91,
       "Bot": 1,
       "Asset": 31,
       "UI": 8,
@@ -39,8 +39,9 @@
       "PlatformAdapter": 3,
       "Core": 14,
       "Tooling": 22,
-      "Playbook": 1,
-      "KnowledgeData": 19
+      "Playbook": 20,
+      "KnowledgeData": 19,
+      "PromptTemplate": 19
     },
     "components": 69,
     "enabled_components": 68,
@@ -50,7 +51,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 67,
+    "files_needing_content_review": 105,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
@@ -4935,10 +4936,10 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 850,
-    "shard_count": 9,
+    "count": 892,
+    "shard_count": 10,
     "records_per_shard": 160,
-    "strategy": "Preserve original sorted shards and supplemental parts 006-009; part-009 contains native bot capability agent source, manifest and tests.",
+    "strategy": "Preserve original sorted shards and supplemental parts 006-009; part-009 contains native bot capability agent source, manifest and tests.; part-010 adds separately identified Agent Skills and one-to-one Prompt files.",
     "shards": [
       {
         "path": "CATALOG/file-architecture-map/files/part-001.json",
@@ -4993,6 +4994,12 @@
         "count": 4,
         "first_path": "CATALOG/file-architecture-map/files/part-009.json",
         "last_path": "library/agent_systems/native_bot_capability_agent/tests/NativeBotCapabilityAgent.test.js"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-010.json",
+        "count": 42,
+        "first_path": "CATALOG/file-architecture-map/files/part-010.json",
+        "last_path": "skills/agent-competencies/specialists/prompt-linter/rubric-report-validation.md"
       }
     ]
   }

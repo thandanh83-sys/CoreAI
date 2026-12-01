@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive Git tree at parent commit e3d04efda2734c707b18f4e9f70fecc31a820341; reconciled all tracked blobs and 64 submodule gitlinks.",
+  "generated_from": "GitHub recursive Git tree at parent commit 29e6f491804ffabc2a3a37868359ec47164ed8fe; added 42 individually identified Agent Skill/Prompt and architecture-map files.",
   "branch": "main",
-  "snapshot_commit": "e3d04efda2734c707b18f4e9f70fecc31a820341",
+  "snapshot_commit": "29e6f491804ffabc2a3a37868359ec47164ed8fe",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1221,
-    "tracked_blobs": 850,
+    "tree_entries": 1263,
+    "tracked_blobs": 892,
     "submodule_gitlinks": 64,
-    "tracked_entries": 914
+    "tracked_entries": 956
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -18,7 +18,7 @@
     ".nojekyll": 1,
     "agents": 2,
     "assets": 32,
-    "CATALOG": 31,
+    "CATALOG": 32,
     "configs": 11,
     "css": 1,
     "docs": 50,
@@ -26,21 +26,22 @@
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 305,
+    "library": 306,
     "pages": 5,
     "playbooks": 2,
-    "prompts": 1,
+    "prompts": 21,
     "README.md": 1,
     "schemas": 12,
     "scripts": 15,
     "sources": 351,
     "tools": 2,
-    "training-data": 9
+    "training-data": 9,
+    "skills": 20
   },
   "library_file_counts_by_domain": {
     "(root)": 3,
     "adapters": 4,
-    "agent_systems": 44,
+    "agent_systems": 45,
     "conversation_systems": 8,
     "core_systems": 29,
     "data_and_model_adapters": 15,
@@ -107,13 +108,183 @@
       "mode": "100644"
     },
     {
-      "path": "agents/bots/registry.json",
-      "size": 25091,
+      "path": "CATALOG/agents.json",
+      "size": 5613,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/ai-metadata-fields.json",
+      "size": 46677,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/categories.json",
+      "size": 6540,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/dependencies.json",
+      "size": 6428,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/discovered-agents.json",
+      "size": 8051,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/discovered-components.json",
+      "size": 99424,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/duplicates.json",
+      "size": 8615,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/expanded-capabilities.json",
+      "size": 113691,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map.json",
+      "size": 179989,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-001.json",
+      "size": 163114,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-002.json",
+      "size": 171636,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-003.json",
+      "size": 156044,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-004.json",
+      "size": 148487,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-005.json",
+      "size": 143532,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-006.json",
+      "size": 4763,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-007.json",
+      "size": 8920,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-008.json",
+      "size": 21317,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-009.json",
+      "size": 3990,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/file-architecture-map/files/part-010.json",
+      "size": 55833,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/future-agent-roles.json",
+      "size": 106469,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/gdscript-support-modules.json",
+      "size": 108625,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/html-meta-reference.json",
+      "size": 4562,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/index.json",
+      "size": 156008,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/integrated-ecosystem-registry.json",
+      "size": 4085,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/modules.json",
+      "size": 67437,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/network-profiles.json",
+      "size": 2075,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/platform-agent-groups.json",
+      "size": 7683,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/platform-registry.json",
+      "size": 273456,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/proxy-types.json",
+      "size": 139596,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/repositories.json",
+      "size": 80239,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/repository-file-inventory.json",
+      "size": null,
+      "mode": "100644"
+    },
+    {
+      "path": "CATALOG/resource-taxonomy.json",
+      "size": 13855,
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "size": 12274,
       "mode": "100644"
     },
     {
       "path": "agents/README.md",
       "size": 685,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/bots/registry.json",
+      "size": 25091,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/effects/README.md",
+      "size": 5666,
       "mode": "100644"
     },
     {
@@ -232,13 +403,13 @@
       "mode": "100644"
     },
     {
-      "path": "assets/effects/README.md",
-      "size": 5666,
+      "path": "assets/effects/registry.json",
+      "size": 13828,
       "mode": "100644"
     },
     {
-      "path": "assets/effects/registry.json",
-      "size": 13828,
+      "path": "assets/svg-library/README.md",
+      "size": 2720,
       "mode": "100644"
     },
     {
@@ -267,168 +438,18 @@
       "mode": "100644"
     },
     {
-      "path": "assets/svg-library/README.md",
-      "size": 2720,
-      "mode": "100644"
-    },
-    {
       "path": "assets/svg-library/registry.json",
       "size": 2601,
       "mode": "100644"
     },
     {
-      "path": "CATALOG/agents.json",
-      "size": 5613,
+      "path": "configs/README.md",
+      "size": 3176,
       "mode": "100644"
     },
     {
-      "path": "CATALOG/ai-metadata-fields.json",
-      "size": 46677,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/categories.json",
-      "size": 6540,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/dependencies.json",
-      "size": 6428,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/discovered-agents.json",
-      "size": 8051,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/discovered-components.json",
-      "size": 99424,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/duplicates.json",
-      "size": 8615,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/expanded-capabilities.json",
-      "size": 113691,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map.json",
-      "size": 179989,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map/files/part-001.json",
-      "size": 163114,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map/files/part-002.json",
-      "size": 171636,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map/files/part-003.json",
-      "size": 156044,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map/files/part-004.json",
-      "size": 148487,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map/files/part-005.json",
-      "size": 143532,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map/files/part-006.json",
-      "size": 4763,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map/files/part-007.json",
-      "size": 8920,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map/files/part-008.json",
-      "size": 21317,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/file-architecture-map/files/part-009.json",
-      "size": 3990,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/future-agent-roles.json",
-      "size": 106469,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/gdscript-support-modules.json",
-      "size": 108625,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/html-meta-reference.json",
-      "size": 4562,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/index.json",
-      "size": 156008,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/integrated-ecosystem-registry.json",
-      "size": 4085,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/modules.json",
-      "size": 67437,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/network-profiles.json",
-      "size": 2075,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/platform-agent-groups.json",
-      "size": 7683,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/platform-registry.json",
-      "size": 273456,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/proxy-types.json",
-      "size": 139596,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/repositories.json",
-      "size": 80239,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/repository-file-inventory.json",
-      "size": null,
-      "mode": "100644"
-    },
-    {
-      "path": "CATALOG/resource-taxonomy.json",
-      "size": 13855,
+      "path": "configs/platform/README.md",
+      "size": 2467,
       "mode": "100644"
     },
     {
@@ -449,11 +470,6 @@
     {
       "path": "configs/platform/providers.example.ini",
       "size": 1124,
-      "mode": "100644"
-    },
-    {
-      "path": "configs/platform/README.md",
-      "size": 2467,
       "mode": "100644"
     },
     {
@@ -479,11 +495,6 @@
     {
       "path": "configs/proxy/vietnam-protection-suite.conf",
       "size": 6382,
-      "mode": "100644"
-    },
-    {
-      "path": "configs/README.md",
-      "size": 3176,
       "mode": "100644"
     },
     {
@@ -742,6 +753,16 @@
       "mode": "100644"
     },
     {
+      "path": "experiments/README.md",
+      "size": 1580,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/capability-fusion-lab/README.md",
+      "size": 7046,
+      "mode": "100644"
+    },
+    {
       "path": "experiments/capability-fusion-lab/analyze.mjs",
       "size": 4594,
       "mode": "100644"
@@ -782,11 +803,6 @@
       "mode": "100644"
     },
     {
-      "path": "experiments/capability-fusion-lab/README.md",
-      "size": 7046,
-      "mode": "100644"
-    },
-    {
       "path": "experiments/capability-fusion-lab/tests/analyze.test.mjs",
       "size": 6138,
       "mode": "100644"
@@ -799,11 +815,6 @@
     {
       "path": "experiments/capability-fusion-lab/tests/composition.integration.test.mjs",
       "size": 12332,
-      "mode": "100644"
-    },
-    {
-      "path": "experiments/README.md",
-      "size": 1580,
       "mode": "100644"
     },
     {
@@ -822,6 +833,16 @@
       "mode": "100644"
     },
     {
+      "path": "library/README.md",
+      "size": 4983,
+      "mode": "100644"
+    },
+    {
+      "path": "library/adapters/README.md",
+      "size": 1019,
+      "mode": "100644"
+    },
+    {
       "path": "library/adapters/external_agent_adapter/component.json",
       "size": 1104,
       "mode": "100644"
@@ -837,8 +858,8 @@
       "mode": "100644"
     },
     {
-      "path": "library/adapters/README.md",
-      "size": 1019,
+      "path": "library/agent_systems/README.md",
+      "size": 2247,
       "mode": "100644"
     },
     {
@@ -857,6 +878,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/agent_systems/game_content_qa_agent/README.md",
+      "size": 1038,
+      "mode": "100644"
+    },
+    {
       "path": "library/agent_systems/game_content_qa_agent/component.json",
       "size": 1199,
       "mode": "100644"
@@ -864,11 +890,6 @@
     {
       "path": "library/agent_systems/game_content_qa_agent/index.js",
       "size": 2279,
-      "mode": "100644"
-    },
-    {
-      "path": "library/agent_systems/game_content_qa_agent/README.md",
-      "size": 1038,
       "mode": "100644"
     },
     {
@@ -937,6 +958,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/agent_systems/needs_driven_utility_agent/README.md",
+      "size": 1357,
+      "mode": "100644"
+    },
+    {
       "path": "library/agent_systems/needs_driven_utility_agent/component.json",
       "size": 1082,
       "mode": "100644"
@@ -947,13 +973,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/agent_systems/needs_driven_utility_agent/README.md",
-      "size": 1357,
+      "path": "library/agent_systems/needs_driven_utility_agent/tests/NeedsDrivenUtilityAgent.test.js",
+      "size": 2875,
       "mode": "100644"
     },
     {
-      "path": "library/agent_systems/needs_driven_utility_agent/tests/NeedsDrivenUtilityAgent.test.js",
-      "size": 2875,
+      "path": "library/agent_systems/network_policy_agent/README.md",
+      "size": 1066,
       "mode": "100644"
     },
     {
@@ -977,11 +1003,6 @@
       "mode": "100644"
     },
     {
-      "path": "library/agent_systems/network_policy_agent/README.md",
-      "size": 1066,
-      "mode": "100644"
-    },
-    {
       "path": "library/agent_systems/network_policy_agent/tests/NetworkPolicyAgent.test.js",
       "size": 2875,
       "mode": "100644"
@@ -992,8 +1013,8 @@
       "mode": "100644"
     },
     {
-      "path": "library/agent_systems/README.md",
-      "size": 2247,
+      "path": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
+      "size": 10481,
       "mode": "100644"
     },
     {
@@ -1027,6 +1048,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/agent_systems/work_item_dispatch_planner/README.md",
+      "size": 1271,
+      "mode": "100644"
+    },
+    {
       "path": "library/agent_systems/work_item_dispatch_planner/component.json",
       "size": 1339,
       "mode": "100644"
@@ -1034,11 +1060,6 @@
     {
       "path": "library/agent_systems/work_item_dispatch_planner/index.js",
       "size": 5978,
-      "mode": "100644"
-    },
-    {
-      "path": "library/agent_systems/work_item_dispatch_planner/README.md",
-      "size": 1271,
       "mode": "100644"
     },
     {
@@ -1067,6 +1088,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/conversation_systems/README.md",
+      "size": 1042,
+      "mode": "100644"
+    },
+    {
       "path": "library/conversation_systems/contemplative_question_engine/component.json",
       "size": 1113,
       "mode": "100644"
@@ -1082,6 +1108,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/conversation_systems/dialogue_rule_engine/README.md",
+      "size": 1077,
+      "mode": "100644"
+    },
+    {
       "path": "library/conversation_systems/dialogue_rule_engine/component.json",
       "size": 875,
       "mode": "100644"
@@ -1092,23 +1123,23 @@
       "mode": "100644"
     },
     {
-      "path": "library/conversation_systems/dialogue_rule_engine/README.md",
-      "size": 1077,
-      "mode": "100644"
-    },
-    {
       "path": "library/conversation_systems/dialogue_rule_engine/tests/DialogueRuleEngine.test.js",
       "size": 1625,
       "mode": "100644"
     },
     {
-      "path": "library/conversation_systems/README.md",
-      "size": 1042,
+      "path": "library/core_systems/README.md",
+      "size": 1264,
       "mode": "100644"
     },
     {
       "path": "library/core_systems/component_registry.js",
       "size": 14025,
+      "mode": "100644"
+    },
+    {
+      "path": "library/core_systems/condition_engine/README.md",
+      "size": 1065,
       "mode": "100644"
     },
     {
@@ -1119,11 +1150,6 @@
     {
       "path": "library/core_systems/condition_engine/index.js",
       "size": 4646,
-      "mode": "100644"
-    },
-    {
-      "path": "library/core_systems/condition_engine/README.md",
-      "size": 1065,
       "mode": "100644"
     },
     {
@@ -1147,6 +1173,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/core_systems/event_bus/README.md",
+      "size": 921,
+      "mode": "100644"
+    },
+    {
       "path": "library/core_systems/event_bus/component.json",
       "size": 816,
       "mode": "100644"
@@ -1157,13 +1188,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/core_systems/event_bus/README.md",
-      "size": 921,
+      "path": "library/core_systems/event_bus/tests/EventBus.test.js",
+      "size": 1146,
       "mode": "100644"
     },
     {
-      "path": "library/core_systems/event_bus/tests/EventBus.test.js",
-      "size": 1146,
+      "path": "library/core_systems/lifecycle_state_machine/README.md",
+      "size": 923,
       "mode": "100644"
     },
     {
@@ -1177,13 +1208,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/core_systems/lifecycle_state_machine/README.md",
-      "size": 923,
+      "path": "library/core_systems/lifecycle_state_machine/tests/LifecycleStateMachine.test.js",
+      "size": 1326,
       "mode": "100644"
     },
     {
-      "path": "library/core_systems/lifecycle_state_machine/tests/LifecycleStateMachine.test.js",
-      "size": 1326,
+      "path": "library/core_systems/local_agent_runtime/README.md",
+      "size": 1200,
       "mode": "100644"
     },
     {
@@ -1197,13 +1228,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/core_systems/local_agent_runtime/README.md",
-      "size": 1200,
+      "path": "library/core_systems/local_agent_runtime/tests/LocalAgentRuntime.test.js",
+      "size": 2719,
       "mode": "100644"
     },
     {
-      "path": "library/core_systems/local_agent_runtime/tests/LocalAgentRuntime.test.js",
-      "size": 2719,
+      "path": "library/core_systems/python_runtime_adapter/README.md",
+      "size": 1230,
       "mode": "100644"
     },
     {
@@ -1217,18 +1248,8 @@
       "mode": "100644"
     },
     {
-      "path": "library/core_systems/python_runtime_adapter/README.md",
-      "size": 1230,
-      "mode": "100644"
-    },
-    {
       "path": "library/core_systems/python_runtime_adapter/tests/PythonRuntimeAdapter.test.js",
       "size": 821,
-      "mode": "100644"
-    },
-    {
-      "path": "library/core_systems/README.md",
-      "size": 1264,
       "mode": "100644"
     },
     {
@@ -1249,6 +1270,11 @@
     {
       "path": "library/core_systems/tests/ComponentRegistry.test.js",
       "size": 8301,
+      "mode": "100644"
+    },
+    {
+      "path": "library/data_and_model_adapters/README.md",
+      "size": 835,
       "mode": "100644"
     },
     {
@@ -1302,8 +1328,8 @@
       "mode": "100644"
     },
     {
-      "path": "library/data_and_model_adapters/README.md",
-      "size": 835,
+      "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/README.md",
+      "size": 1117,
       "mode": "100644"
     },
     {
@@ -1317,13 +1343,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/README.md",
-      "size": 1117,
+      "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/tests/TransformersJSPipelineAdapter.test.js",
+      "size": 4374,
       "mode": "100644"
     },
     {
-      "path": "library/data_and_model_adapters/transformers_js_pipeline_adapter/tests/TransformersJSPipelineAdapter.test.js",
-      "size": 4374,
+      "path": "library/evolution/README.md",
+      "size": 1107,
       "mode": "100644"
     },
     {
@@ -1339,11 +1365,6 @@
     {
       "path": "library/evolution/evolution_engine/tests/EvolutionEngine.test.js",
       "size": 2558,
-      "mode": "100644"
-    },
-    {
-      "path": "library/evolution/README.md",
-      "size": 1107,
       "mode": "100644"
     },
     {
@@ -1367,6 +1388,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/foundation_models/README.md",
+      "size": 4349,
+      "mode": "100644"
+    },
+    {
       "path": "library/foundation_models/om0_model.py",
       "size": 13345,
       "mode": "100644"
@@ -1387,11 +1413,6 @@
       "mode": "100644"
     },
     {
-      "path": "library/foundation_models/README.md",
-      "size": 4349,
-      "mode": "100644"
-    },
-    {
       "path": "library/foundation_models/teacher_data_pipeline.py",
       "size": 17291,
       "mode": "100644"
@@ -1407,6 +1428,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/governance/README.md",
+      "size": 1057,
+      "mode": "100644"
+    },
+    {
       "path": "library/governance/audit_logger/component.json",
       "size": 956,
       "mode": "100644"
@@ -1419,11 +1445,6 @@
     {
       "path": "library/governance/audit_logger/tests/AuditLogger.test.js",
       "size": 2581,
-      "mode": "100644"
-    },
-    {
-      "path": "library/governance/README.md",
-      "size": 1057,
       "mode": "100644"
     },
     {
@@ -1454,6 +1475,11 @@
     {
       "path": "library/governance/scope_router/tests/ScopeRouter.test.js",
       "size": 2392,
+      "mode": "100644"
+    },
+    {
+      "path": "library/input_processing/README.md",
+      "size": 999,
       "mode": "100644"
     },
     {
@@ -1502,11 +1528,6 @@
       "mode": "100644"
     },
     {
-      "path": "library/input_processing/README.md",
-      "size": 999,
-      "mode": "100644"
-    },
-    {
       "path": "library/input_processing/text_preprocessor/component.json",
       "size": 973,
       "mode": "100644"
@@ -1522,6 +1543,16 @@
       "mode": "100644"
     },
     {
+      "path": "library/knowledge_systems/README.md",
+      "size": 1243,
+      "mode": "100644"
+    },
+    {
+      "path": "library/knowledge_systems/cached_json_data_hub/README.md",
+      "size": 912,
+      "mode": "100644"
+    },
+    {
       "path": "library/knowledge_systems/cached_json_data_hub/component.json",
       "size": 945,
       "mode": "100644"
@@ -1532,13 +1563,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/knowledge_systems/cached_json_data_hub/README.md",
-      "size": 912,
+      "path": "library/knowledge_systems/cached_json_data_hub/tests/CachedJsonDataHub.test.js",
+      "size": 2082,
       "mode": "100644"
     },
     {
-      "path": "library/knowledge_systems/cached_json_data_hub/tests/CachedJsonDataHub.test.js",
-      "size": 2082,
+      "path": "library/knowledge_systems/json_content_registry/README.md",
+      "size": 960,
       "mode": "100644"
     },
     {
@@ -1549,11 +1580,6 @@
     {
       "path": "library/knowledge_systems/json_content_registry/index.js",
       "size": 3924,
-      "mode": "100644"
-    },
-    {
-      "path": "library/knowledge_systems/json_content_registry/README.md",
-      "size": 960,
       "mode": "100644"
     },
     {
@@ -1592,8 +1618,8 @@
       "mode": "100644"
     },
     {
-      "path": "library/knowledge_systems/README.md",
-      "size": 1243,
+      "path": "library/knowledge_systems/vector_similarity_index/README.md",
+      "size": 802,
       "mode": "100644"
     },
     {
@@ -1607,13 +1633,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/knowledge_systems/vector_similarity_index/README.md",
-      "size": 802,
+      "path": "library/knowledge_systems/vector_similarity_index/tests/VectorSimilarityIndex.test.js",
+      "size": 2189,
       "mode": "100644"
     },
     {
-      "path": "library/knowledge_systems/vector_similarity_index/tests/VectorSimilarityIndex.test.js",
-      "size": 2189,
+      "path": "library/knowledge_systems/vietnamese_literature/README.md",
+      "size": 429,
       "mode": "100644"
     },
     {
@@ -1672,11 +1698,6 @@
       "mode": "100644"
     },
     {
-      "path": "library/knowledge_systems/vietnamese_literature/README.md",
-      "size": 429,
-      "mode": "100644"
-    },
-    {
       "path": "library/knowledge_systems/vietnamese_literature/specialists.js",
       "size": 6100,
       "mode": "100644"
@@ -1684,6 +1705,11 @@
     {
       "path": "library/knowledge_systems/vietnamese_literature/tests/Specialists.test.js",
       "size": 1412,
+      "mode": "100644"
+    },
+    {
+      "path": "library/machine_learning/README.md",
+      "size": 3666,
       "mode": "100644"
     },
     {
@@ -1792,11 +1818,6 @@
       "mode": "100644"
     },
     {
-      "path": "library/machine_learning/README.md",
-      "size": 3666,
-      "mode": "100644"
-    },
-    {
       "path": "library/machine_learning/registry.json",
       "size": 689,
       "mode": "100644"
@@ -1807,6 +1828,16 @@
       "mode": "100644"
     },
     {
+      "path": "library/memory_systems/README.md",
+      "size": 1210,
+      "mode": "100644"
+    },
+    {
+      "path": "library/memory_systems/bounded_task_memory/README.md",
+      "size": 981,
+      "mode": "100644"
+    },
+    {
       "path": "library/memory_systems/bounded_task_memory/component.json",
       "size": 976,
       "mode": "100644"
@@ -1814,11 +1845,6 @@
     {
       "path": "library/memory_systems/bounded_task_memory/index.js",
       "size": 2630,
-      "mode": "100644"
-    },
-    {
-      "path": "library/memory_systems/bounded_task_memory/README.md",
-      "size": 981,
       "mode": "100644"
     },
     {
@@ -1857,6 +1883,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/memory_systems/grid_memory/README.md",
+      "size": 1043,
+      "mode": "100644"
+    },
+    {
       "path": "library/memory_systems/grid_memory/component.json",
       "size": 1040,
       "mode": "100644"
@@ -1867,18 +1898,8 @@
       "mode": "100644"
     },
     {
-      "path": "library/memory_systems/grid_memory/README.md",
-      "size": 1043,
-      "mode": "100644"
-    },
-    {
       "path": "library/memory_systems/grid_memory/tests/GridMemory.test.js",
       "size": 2058,
-      "mode": "100644"
-    },
-    {
-      "path": "library/memory_systems/README.md",
-      "size": 1210,
       "mode": "100644"
     },
     {
@@ -1897,6 +1918,11 @@
       "mode": "100644"
     },
     {
+      "path": "library/memory_systems/versioned_state_store/README.md",
+      "size": 1017,
+      "mode": "100644"
+    },
+    {
       "path": "library/memory_systems/versioned_state_store/component.json",
       "size": 820,
       "mode": "100644"
@@ -1907,13 +1933,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/memory_systems/versioned_state_store/README.md",
-      "size": 1017,
+      "path": "library/memory_systems/versioned_state_store/tests/VersionedStateStore.test.js",
+      "size": 2547,
       "mode": "100644"
     },
     {
-      "path": "library/memory_systems/versioned_state_store/tests/VersionedStateStore.test.js",
-      "size": 2547,
+      "path": "library/output_processing/README.md",
+      "size": 964,
       "mode": "100644"
     },
     {
@@ -1929,11 +1955,6 @@
     {
       "path": "library/output_processing/extraction_pass_merger/tests/ExtractionPassMerger.test.js",
       "size": 1465,
-      "mode": "100644"
-    },
-    {
-      "path": "library/output_processing/README.md",
-      "size": 964,
       "mode": "100644"
     },
     {
@@ -1957,6 +1978,16 @@
       "mode": "100644"
     },
     {
+      "path": "library/prompt_engineering/README.md",
+      "size": 1101,
+      "mode": "100644"
+    },
+    {
+      "path": "library/prompt_engineering/agent_contract_builder/README.md",
+      "size": 1001,
+      "mode": "100644"
+    },
+    {
       "path": "library/prompt_engineering/agent_contract_builder/component.json",
       "size": 865,
       "mode": "100644"
@@ -1967,13 +1998,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/prompt_engineering/agent_contract_builder/README.md",
-      "size": 1001,
+      "path": "library/prompt_engineering/agent_contract_builder/tests/AgentContractBuilder.test.js",
+      "size": 1911,
       "mode": "100644"
     },
     {
-      "path": "library/prompt_engineering/agent_contract_builder/tests/AgentContractBuilder.test.js",
-      "size": 1911,
+      "path": "library/prompt_engineering/prompt_linter/README.md",
+      "size": 1895,
       "mode": "100644"
     },
     {
@@ -2037,11 +2068,6 @@
       "mode": "100644"
     },
     {
-      "path": "library/prompt_engineering/prompt_linter/README.md",
-      "size": 1895,
-      "mode": "100644"
-    },
-    {
       "path": "library/prompt_engineering/prompt_linter/rules_v38.py",
       "size": 9864,
       "mode": "100644"
@@ -2057,13 +2083,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/prompt_engineering/README.md",
-      "size": 1101,
+      "path": "library/reasoning_and_decision/README.md",
+      "size": 974,
       "mode": "100644"
     },
     {
-      "path": "library/README.md",
-      "size": 4983,
+      "path": "library/reasoning_and_decision/objective_evaluator/README.md",
+      "size": 1034,
       "mode": "100644"
     },
     {
@@ -2082,18 +2108,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/reasoning_and_decision/objective_evaluator/README.md",
-      "size": 1034,
-      "mode": "100644"
-    },
-    {
       "path": "library/reasoning_and_decision/objective_evaluator/tests/ObjectiveEvaluator.test.js",
       "size": 2704,
       "mode": "100644"
     },
     {
-      "path": "library/reasoning_and_decision/README.md",
-      "size": 974,
+      "path": "library/reasoning_and_decision/state_assessment_engine/README.md",
+      "size": 1066,
       "mode": "100644"
     },
     {
@@ -2107,13 +2128,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/reasoning_and_decision/state_assessment_engine/README.md",
-      "size": 1066,
+      "path": "library/reasoning_and_decision/state_assessment_engine/tests/state_assessment_engine.test.js",
+      "size": 3279,
       "mode": "100644"
     },
     {
-      "path": "library/reasoning_and_decision/state_assessment_engine/tests/state_assessment_engine.test.js",
-      "size": 3279,
+      "path": "library/reasoning_and_decision/utility_engine/README.md",
+      "size": 1243,
       "mode": "100644"
     },
     {
@@ -2124,11 +2145,6 @@
     {
       "path": "library/reasoning_and_decision/utility_engine/index.js",
       "size": 4413,
-      "mode": "100644"
-    },
-    {
-      "path": "library/reasoning_and_decision/utility_engine/README.md",
-      "size": 1243,
       "mode": "100644"
     },
     {
@@ -2152,6 +2168,16 @@
       "mode": "100644"
     },
     {
+      "path": "library/specialized_ai/README.md",
+      "size": 947,
+      "mode": "100644"
+    },
+    {
+      "path": "library/specialized_ai/game_content_role_catalog/README.md",
+      "size": 895,
+      "mode": "100644"
+    },
+    {
       "path": "library/specialized_ai/game_content_role_catalog/component.json",
       "size": 912,
       "mode": "100644"
@@ -2162,13 +2188,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/specialized_ai/game_content_role_catalog/README.md",
-      "size": 895,
+      "path": "library/specialized_ai/game_content_role_catalog/tests/GameContentRoleCatalog.test.js",
+      "size": 515,
       "mode": "100644"
     },
     {
-      "path": "library/specialized_ai/game_content_role_catalog/tests/GameContentRoleCatalog.test.js",
-      "size": 515,
+      "path": "library/specialized_ai/game_content_validator/README.md",
+      "size": 996,
       "mode": "100644"
     },
     {
@@ -2182,18 +2208,8 @@
       "mode": "100644"
     },
     {
-      "path": "library/specialized_ai/game_content_validator/README.md",
-      "size": 996,
-      "mode": "100644"
-    },
-    {
       "path": "library/specialized_ai/game_content_validator/tests/GameContentValidator.test.js",
       "size": 2056,
-      "mode": "100644"
-    },
-    {
-      "path": "library/specialized_ai/README.md",
-      "size": 947,
       "mode": "100644"
     },
     {
@@ -2209,6 +2225,11 @@
     {
       "path": "library/specialized_ai/vietnamese_poetry_surface_analyzer/tests/VietnamesePoetrySurfaceAnalyzer.test.js",
       "size": 1473,
+      "mode": "100644"
+    },
+    {
+      "path": "library/templates/README.md",
+      "size": 1101,
       "mode": "100644"
     },
     {
@@ -2232,13 +2253,13 @@
       "mode": "100644"
     },
     {
-      "path": "library/templates/README.md",
-      "size": 1101,
+      "path": "library/tools_and_automation/README.md",
+      "size": 795,
       "mode": "100644"
     },
     {
-      "path": "library/tools_and_automation/README.md",
-      "size": 795,
+      "path": "library/tools_and_automation/sequence_scheduler/README.md",
+      "size": 1027,
       "mode": "100644"
     },
     {
@@ -2252,11 +2273,6 @@
       "mode": "100644"
     },
     {
-      "path": "library/tools_and_automation/sequence_scheduler/README.md",
-      "size": 1027,
-      "mode": "100644"
-    },
-    {
       "path": "library/tools_and_automation/sequence_scheduler/tests/SequenceScheduler.test.js",
       "size": 1540,
       "mode": "100644"
@@ -2264,6 +2280,11 @@
     {
       "path": "library/unclassified/README.md",
       "size": 738,
+      "mode": "100644"
+    },
+    {
+      "path": "library/validation_and_safety/README.md",
+      "size": 1225,
       "mode": "100644"
     },
     {
@@ -2327,11 +2348,6 @@
       "mode": "100644"
     },
     {
-      "path": "library/validation_and_safety/README.md",
-      "size": 1225,
-      "mode": "100644"
-    },
-    {
       "path": "library/validation_and_safety/source_span_aligner/component.json",
       "size": 1212,
       "mode": "100644"
@@ -2372,13 +2388,13 @@
       "mode": "100644"
     },
     {
-      "path": "playbooks/grounded-document-review.json",
-      "size": 807,
+      "path": "playbooks/README.md",
+      "size": 1230,
       "mode": "100644"
     },
     {
-      "path": "playbooks/README.md",
-      "size": 1230,
+      "path": "playbooks/grounded-document-review.json",
+      "size": 807,
       "mode": "100644"
     },
     {
@@ -2387,8 +2403,103 @@
       "mode": "100644"
     },
     {
-      "path": "README.md",
-      "size": 12274,
+      "path": "prompts/agent-competencies/README.md",
+      "size": 444,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/collaboration.md",
+      "size": 2281,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/domain-expertise.md",
+      "size": 2412,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/information-management.md",
+      "size": 2296,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/language.md",
+      "size": 2161,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/presentation.md",
+      "size": 2210,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/psychological-communication.md",
+      "size": 2516,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/question-answering.md",
+      "size": 2278,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/reading-comprehension.md",
+      "size": 2293,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/shared/synthesis.md",
+      "size": 2339,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/game-content-qa/game-schema-validation.md",
+      "size": 2160,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/game-content-qa/qa-reporting.md",
+      "size": 2080,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/local-knowledge/grounded-qa.md",
+      "size": 2144,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/local-knowledge/retrieval-relevance.md",
+      "size": 2053,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/needs-driven-utility/state-transition.md",
+      "size": 2194,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/needs-driven-utility/utility-modeling.md",
+      "size": 2170,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/network-policy/network-configuration-analysis.md",
+      "size": 2236,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/network-policy/security-explanation.md",
+      "size": 2163,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/prompt-linter/prompt-intent-risk.md",
+      "size": 2288,
+      "mode": "100644"
+    },
+    {
+      "path": "prompts/agent-competencies/specialists/prompt-linter/rubric-report-validation.md",
+      "size": 2201,
       "mode": "100644"
     },
     {
@@ -2527,6 +2638,111 @@
       "mode": "100644"
     },
     {
+      "path": "skills/README.md",
+      "size": 528,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/collaboration.md",
+      "size": 1528,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/domain-expertise.md",
+      "size": 1680,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/information-management.md",
+      "size": 1558,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/language.md",
+      "size": 1461,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/presentation.md",
+      "size": 1487,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/psychological-communication.md",
+      "size": 1784,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/question-answering.md",
+      "size": 1565,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/reading-comprehension.md",
+      "size": 1600,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/shared/synthesis.md",
+      "size": 1598,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/game-content-qa/game-schema-validation.md",
+      "size": 1416,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/game-content-qa/qa-reporting.md",
+      "size": 1373,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/local-knowledge/grounded-qa.md",
+      "size": 1433,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/local-knowledge/retrieval-relevance.md",
+      "size": 1322,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/needs-driven-utility/state-transition.md",
+      "size": 1469,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/needs-driven-utility/utility-modeling.md",
+      "size": 1437,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/network-policy/network-configuration-analysis.md",
+      "size": 1511,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/network-policy/security-explanation.md",
+      "size": 1419,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/prompt-linter/prompt-intent-risk.md",
+      "size": 1541,
+      "mode": "100644"
+    },
+    {
+      "path": "skills/agent-competencies/specialists/prompt-linter/rubric-report-validation.md",
+      "size": 1486,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/README.md",
+      "size": 5850,
+      "mode": "100644"
+    },
+    {
       "path": "sources/agent-runtime-framework/LICENSE",
       "size": 1063,
       "mode": "100644"
@@ -2582,6 +2798,16 @@
       "mode": "100644"
     },
     {
+      "path": "sources/ai-workflow-reference-library/LICENSE",
+      "size": 1063,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/ai-workflow-reference-library/README.md",
+      "size": 1176,
+      "mode": "100644"
+    },
+    {
       "path": "sources/ai-workflow-reference-library/examples/agents_sdk/deployment_manager/app/trace_store.py",
       "size": 16721,
       "mode": "100644"
@@ -2597,13 +2823,8 @@
       "mode": "100644"
     },
     {
-      "path": "sources/ai-workflow-reference-library/LICENSE",
-      "size": 1063,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/ai-workflow-reference-library/README.md",
-      "size": 1176,
+      "path": "sources/android-platforms/SOURCE_IMPORT.json",
+      "size": 3537,
       "mode": "100644"
     },
     {
@@ -2627,8 +2848,8 @@
       "mode": "100644"
     },
     {
-      "path": "sources/android-platforms/SOURCE_IMPORT.json",
-      "size": 3537,
+      "path": "sources/apple-platforms/SOURCE_IMPORT.json",
+      "size": 2805,
       "mode": "100644"
     },
     {
@@ -2677,8 +2898,8 @@
       "mode": "100644"
     },
     {
-      "path": "sources/apple-platforms/SOURCE_IMPORT.json",
-      "size": 2805,
+      "path": "sources/claude-code/SOURCE_IMPORT.json",
+      "size": 5704,
       "mode": "100644"
     },
     {
@@ -2702,31 +2923,6 @@
       "mode": "100644"
     },
     {
-      "path": "sources/claude-code/SOURCE_IMPORT.json",
-      "size": 5704,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/continuous-work-orchestration/elixir/lib/symphony_elixir/orchestrator.ex",
-      "size": 65267,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/continuous-work-orchestration/elixir/lib/symphony_elixir/workspace.ex",
-      "size": 18395,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/continuous-work-orchestration/elixir/README.md",
-      "size": 19190,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/continuous-work-orchestration/elixir/WORKFLOW.md",
-      "size": 19202,
-      "mode": "100644"
-    },
-    {
       "path": "sources/continuous-work-orchestration/LICENSE",
       "size": 11357,
       "mode": "100644"
@@ -2744,6 +2940,41 @@
     {
       "path": "sources/continuous-work-orchestration/SPEC.md",
       "size": 92077,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/elixir/README.md",
+      "size": 19190,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/elixir/WORKFLOW.md",
+      "size": 19202,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/elixir/lib/symphony_elixir/orchestrator.ex",
+      "size": 65267,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/continuous-work-orchestration/elixir/lib/symphony_elixir/workspace.ex",
+      "size": 18395,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/README.md",
+      "size": 2825,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/SOURCE_IMPORT.json",
+      "size": 10232,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/deepseek/inventory/INDEX.md",
+      "size": 3901,
       "mode": "100644"
     },
     {
@@ -2809,21 +3040,6 @@
     {
       "path": "sources/deepseek/inventory/deepseek-vl2.txt",
       "size": 1704,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/deepseek/inventory/INDEX.md",
-      "size": 3901,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/deepseek/README.md",
-      "size": 2825,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/deepseek/SOURCE_IMPORT.json",
-      "size": 10232,
       "mode": "100644"
     },
     {
@@ -2922,13 +3138,13 @@
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/.github/workflows/validate_pr_template.yaml",
-      "size": 5490,
+      "path": "sources/document-extraction-grounding/.github/workflows/validate-community-providers.yaml",
+      "size": 1372,
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/.github/workflows/validate-community-providers.yaml",
-      "size": 1372,
+      "path": "sources/document-extraction-grounding/.github/workflows/validate_pr_template.yaml",
+      "size": 5490,
       "mode": "100644"
     },
     {
@@ -2962,6 +3178,41 @@
       "mode": "100644"
     },
     {
+      "path": "sources/document-extraction-grounding/BINARY_ASSETS_NOT_INCLUDED.json",
+      "size": 2607,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/CITATION.cff",
+      "size": 1589,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/COMMUNITY_PROVIDERS.md",
+      "size": 4335,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/CONTRIBUTING.md",
+      "size": 8606,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/Dockerfile",
+      "size": 214,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/LICENSE",
+      "size": 11358,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/README.md",
+      "size": 21964,
+      "mode": "100644"
+    },
+    {
       "path": "sources/document-extraction-grounding/autoformat.sh",
       "size": 3437,
       "mode": "100644"
@@ -2989,31 +3240,6 @@
     {
       "path": "sources/document-extraction-grounding/benchmarks/utils.py",
       "size": 5279,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/document-extraction-grounding/BINARY_ASSETS_NOT_INCLUDED.json",
-      "size": 2607,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/document-extraction-grounding/CITATION.cff",
-      "size": 1589,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/document-extraction-grounding/COMMUNITY_PROVIDERS.md",
-      "size": 4335,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/document-extraction-grounding/CONTRIBUTING.md",
-      "size": 8606,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/document-extraction-grounding/Dockerfile",
-      "size": 214,
       "mode": "100644"
     },
     {
@@ -3052,6 +3278,11 @@
       "mode": "100644"
     },
     {
+      "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/README.md",
+      "size": 7115,
+      "mode": "100644"
+    },
+    {
       "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/langextract_provider_example/__init__.py",
       "size": 760,
       "mode": "100644"
@@ -3072,11 +3303,6 @@
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/README.md",
-      "size": 7115,
-      "mode": "100644"
-    },
-    {
       "path": "sources/document-extraction-grounding/examples/custom_provider_plugin/test_example_provider.py",
       "size": 1758,
       "mode": "100644"
@@ -3092,16 +3318,6 @@
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/examples/ollama/demo_ollama.py",
-      "size": 17566,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/document-extraction-grounding/examples/ollama/docker-compose.yml",
-      "size": 1173,
-      "mode": "100644"
-    },
-    {
       "path": "sources/document-extraction-grounding/examples/ollama/Dockerfile",
       "size": 707,
       "mode": "100644"
@@ -3112,8 +3328,23 @@
       "mode": "100644"
     },
     {
+      "path": "sources/document-extraction-grounding/examples/ollama/demo_ollama.py",
+      "size": 17566,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/examples/ollama/docker-compose.yml",
+      "size": 1173,
+      "mode": "100644"
+    },
+    {
       "path": "sources/document-extraction-grounding/langextract/__init__.py",
       "size": 2977,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/langextract/_compat/README.md",
+      "size": 2050,
       "mode": "100644"
     },
     {
@@ -3129,11 +3360,6 @@
     {
       "path": "sources/document-extraction-grounding/langextract/_compat/inference.py",
       "size": 1870,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/document-extraction-grounding/langextract/_compat/README.md",
-      "size": 2050,
       "mode": "100644"
     },
     {
@@ -3207,13 +3433,13 @@
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/langextract/data_lib.py",
-      "size": 4267,
+      "path": "sources/document-extraction-grounding/langextract/data.py",
+      "size": 955,
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/langextract/data.py",
-      "size": 955,
+      "path": "sources/document-extraction-grounding/langextract/data_lib.py",
+      "size": 4267,
       "mode": "100644"
     },
     {
@@ -3262,6 +3488,11 @@
       "mode": "100644"
     },
     {
+      "path": "sources/document-extraction-grounding/langextract/providers/README.md",
+      "size": 22520,
+      "mode": "100644"
+    },
+    {
       "path": "sources/document-extraction-grounding/langextract/providers/__init__.py",
       "size": 4830,
       "mode": "100644"
@@ -3272,13 +3503,13 @@
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/langextract/providers/gemini_batch.py",
-      "size": 37481,
+      "path": "sources/document-extraction-grounding/langextract/providers/gemini.py",
+      "size": 23135,
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/langextract/providers/gemini.py",
-      "size": 23135,
+      "path": "sources/document-extraction-grounding/langextract/providers/gemini_batch.py",
+      "size": 37481,
       "mode": "100644"
     },
     {
@@ -3287,23 +3518,18 @@
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/langextract/providers/openai_batch.py",
-      "size": 18298,
-      "mode": "100644"
-    },
-    {
       "path": "sources/document-extraction-grounding/langextract/providers/openai.py",
       "size": 16160,
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/langextract/providers/patterns.py",
-      "size": 2150,
+      "path": "sources/document-extraction-grounding/langextract/providers/openai_batch.py",
+      "size": 18298,
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/langextract/providers/README.md",
-      "size": 22520,
+      "path": "sources/document-extraction-grounding/langextract/providers/patterns.py",
+      "size": 2150,
       "mode": "100644"
     },
     {
@@ -3357,18 +3583,8 @@
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/LICENSE",
-      "size": 11358,
-      "mode": "100644"
-    },
-    {
       "path": "sources/document-extraction-grounding/pyproject.toml",
       "size": 4429,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/document-extraction-grounding/README.md",
-      "size": 21964,
       "mode": "100644"
     },
     {
@@ -3387,6 +3603,16 @@
       "mode": "100644"
     },
     {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/README.md",
+      "size": 3633,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/document-extraction-grounding/skills/langextract-usage/SKILL.md",
+      "size": 7042,
+      "mode": "100644"
+    },
+    {
       "path": "sources/document-extraction-grounding/skills/langextract-usage/examples/basic_extraction.py",
       "size": 1664,
       "mode": "100644"
@@ -3402,11 +3628,6 @@
       "mode": "100644"
     },
     {
-      "path": "sources/document-extraction-grounding/skills/langextract-usage/README.md",
-      "size": 3633,
-      "mode": "100644"
-    },
-    {
       "path": "sources/document-extraction-grounding/skills/langextract-usage/references/prompt-validation.md",
       "size": 1847,
       "mode": "100644"
@@ -3419,11 +3640,6 @@
     {
       "path": "sources/document-extraction-grounding/skills/langextract-usage/references/resolver-params.md",
       "size": 2866,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/document-extraction-grounding/skills/langextract-usage/SKILL.md",
-      "size": 7042,
       "mode": "100644"
     },
     {
@@ -3602,6 +3818,11 @@
       "mode": "100644"
     },
     {
+      "path": "sources/game-content-validation/README.md",
+      "size": 10594,
+      "mode": "100644"
+    },
+    {
       "path": "sources/game-content-validation/behaviors/EffectBehavior.gd",
       "size": 789,
       "mode": "100644"
@@ -3732,11 +3953,6 @@
       "mode": "100644"
     },
     {
-      "path": "sources/game-content-validation/README.md",
-      "size": 10594,
-      "mode": "100644"
-    },
-    {
       "path": "sources/game-content-validation/scenes/Main.gd",
       "size": 41745,
       "mode": "100644"
@@ -3792,21 +4008,6 @@
       "mode": "100644"
     },
     {
-      "path": "sources/open-weight-model-runtime/gpt_oss/chat.py",
-      "size": 14116,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/open-weight-model-runtime/gpt_oss/responses_api/serve.py",
-      "size": 1850,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/open-weight-model-runtime/gpt_oss/torch/model.py",
-      "size": 16251,
-      "mode": "100644"
-    },
-    {
       "path": "sources/open-weight-model-runtime/LICENSE",
       "size": 11358,
       "mode": "100644"
@@ -3822,6 +4023,26 @@
       "mode": "100644"
     },
     {
+      "path": "sources/open-weight-model-runtime/gpt_oss/chat.py",
+      "size": 14116,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/open-weight-model-runtime/gpt_oss/responses_api/serve.py",
+      "size": 1850,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/open-weight-model-runtime/gpt_oss/torch/model.py",
+      "size": 16251,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/prompt-quality-evaluation/README.md",
+      "size": 1827,
+      "mode": "100644"
+    },
+    {
       "path": "sources/prompt-quality-evaluation/error_rules.py",
       "size": 11206,
       "mode": "100644"
@@ -3829,11 +4050,6 @@
     {
       "path": "sources/prompt-quality-evaluation/main.py",
       "size": 18954,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/prompt-quality-evaluation/README.md",
-      "size": 1827,
       "mode": "100644"
     },
     {
@@ -3854,11 +4070,6 @@
     {
       "path": "sources/prompt-quality-evaluation/validator.py",
       "size": 8956,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/README.md",
-      "size": 5850,
       "mode": "100644"
     },
     {
@@ -3924,6 +4135,16 @@
     {
       "path": "sources/research-source-indexes/OPENAI_REPOSITORIES_TREE_INDEX.json",
       "size": 903585,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/README.md",
+      "size": 2009,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/simulation-agent-behavior/SOURCE_REVIEW.md",
+      "size": 976,
       "mode": "100644"
     },
     {
@@ -4017,16 +4238,6 @@
       "mode": "100644"
     },
     {
-      "path": "sources/simulation-agent-behavior/README.md",
-      "size": 2009,
-      "mode": "100644"
-    },
-    {
-      "path": "sources/simulation-agent-behavior/SOURCE_REVIEW.md",
-      "size": 976,
-      "mode": "100644"
-    },
-    {
       "path": "sources/simulation-agent-behavior/tests/test_pet_foundation.py",
       "size": 2455,
       "mode": "100644"
@@ -4064,6 +4275,11 @@
     {
       "path": "sources/vietnamese-knowledge-and-retrieval/.github/workflows/validate-data.yml",
       "size": 609,
+      "mode": "100644"
+    },
+    {
+      "path": "sources/vietnamese-knowledge-and-retrieval/README.md",
+      "size": 9473,
       "mode": "100644"
     },
     {
@@ -4262,11 +4478,6 @@
       "mode": "100644"
     },
     {
-      "path": "sources/vietnamese-knowledge-and-retrieval/README.md",
-      "size": 9473,
-      "mode": "100644"
-    },
-    {
       "path": "sources/vietnamese-knowledge-and-retrieval/sw.js",
       "size": 22430,
       "mode": "100644"
@@ -4282,13 +4493,13 @@
       "mode": "100644"
     },
     {
-      "path": "tools/benchmarks/foundation-regression-suite.json",
-      "size": 1584,
+      "path": "tools/benchmarks/README.md",
+      "size": 1616,
       "mode": "100644"
     },
     {
-      "path": "tools/benchmarks/README.md",
-      "size": 1616,
+      "path": "tools/benchmarks/foundation-regression-suite.json",
+      "size": 1584,
       "mode": "100644"
     },
     {
@@ -4596,7 +4807,7 @@
     }
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
-  "verified_at": "2026-11-30",
-  "verification_note": "The current parent tree is non-truncated. The nine tracked files under training-data/om0 are included as KnowledgeData records. Four new generative-runtime/documentation paths were added in the parent commit. The 64 pinned submodule pointers are unchanged; submodule contents are outside the parent inventory.",
-  "count": 850
+  "verified_at": "2026-12-01",
+  "verification_note": "Updated with UTF-8 sizes; architecture shard includes each new tracked file including itself.",
+  "count": 892
 }
