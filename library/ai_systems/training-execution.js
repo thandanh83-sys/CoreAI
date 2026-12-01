@@ -543,6 +543,7 @@ export class NonGenerativeTrainingExecutionSystem {
       config:canonicalize(config),
       trainCases:result.trainCases,
       heldOutCases:result.heldOutCases,
+      ...(Number.isSafeInteger(result.relevantUsers) ? {relevantUsers:result.relevantUsers} : {}),
       metric:result.metric,
       artifactFingerprint,
       artifactKind:normalizedId==="q-learning-agent"?"q_table_state":
