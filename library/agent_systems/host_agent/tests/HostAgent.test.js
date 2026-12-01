@@ -339,9 +339,10 @@ test("fails closed when the configured audit journal cannot append", async () =>
 test("executes only the exact plan accepted by the trusted governance verifier", async () => {
   let calls = 0;
   const agent = makeAgent({
-    verifyApprovedPlan: async ({plan, planDigest, governanceDecision}) =>
+    verifyApprovedPlan: async ({plan, planDigest, planRequestId, governanceDecision}) =>
       plan.nodes[0].id === "approved-step" &&
       planDigest === "a".repeat(64) &&
+      planRequestId === "plan-request-123" &&
       governanceDecision.decision === "allow" &&
       governanceDecision.approvalId === "approval-123" &&
       governanceDecision.planRequestId === "plan-request-123"
