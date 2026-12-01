@@ -6,22 +6,25 @@
     "file_identity_map": "CATALOG/file-architecture-map.json",
     "master_profiles": "CATALOG/index.json#master_profiles",
     "agent_registry": "agents/registry.json",
-    "bot_registry": "agents/bots/registry.json"
+    "bot_registry": "agents/bots/registry.json",
+    "stable_file_identity_ledger": "CATALOG/file-architecture-map.json#stable_identity_ledger"
   },
   "identity_namespaces": {
     "file": "om-file:<canonical-repository-relative-path>",
     "agent": "agent:<registered-agent-key>",
     "master": "om-master:<master-profile-id>",
     "bot": "bot:<bot-blueprint-id>",
-    "submodule": "om-submodule:<canonical-submodule-path>"
+    "submodule": "om-submodule:<canonical-submodule-path>",
+    "stable_file": "OM-FILE-<six-digit-persistent-sequence>"
   },
   "identity_rules": [
-    "Every tracked parent-repository file has exactly one canonical om-file ID in the file architecture map.",
+    "Every tracked parent-repository file has exactly one persistent OM-FILE stable ID in stable_identity_ledger and one canonical om-file path locator.",
+    "Stable file IDs are persistent across renames and moves; migrations update the path and legacy locator while retaining the existing stable ID.",
+    "A legacy om-file path locator identifies the current path and may change during a rename; it is not the persistent identity.",
     "A file ID identifies metadata and provenance; it is not an execution capability, permission, or proof that the file is loaded.",
-    "Runtime participants register an actor ID, implementation file ID, role, domain, message allowlist, event allowlist, and handler.",
+    "Runtime participants register an actor ID, implementation stable file ID, role, domain, message allowlist, event allowlist, and handler.",
     "A source file is not automatically an autonomous agent. Only executable components with explicit contracts may become runtime participants.",
-    "Submodule IDs identify pinned external repository boundaries; their internal files are not included in the parent repository map.",
-    "Path-based om-file IDs are canonical within the current tree. A file rename changes its path ID and must be handled as an explicit identity migration."
+    "Submodule IDs identify pinned external repository boundaries; their internal files are not included in the parent repository map."
   ],
   "masters": [
     {
