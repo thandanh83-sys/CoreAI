@@ -1,3 +1,5 @@
+import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
 import {HostAgent} from "/opt/openmind/library/agent_systems/host_agent/index.js";
 
 function isRecord(value) {
@@ -21,7 +23,7 @@ function httpsEndpoint(env) {
 export async function createExecutionHost({env = process.env} = {}) {
   const modulePath = env.OPENMIND_CAPABILITY_MODULE;
   if (!modulePath) throw new Error("OPENMIND_CAPABILITY_MODULE must point to a separately reviewed capability module");
-  const namespace = await import(modulePath.startsWith("file:") ? modulePath : new URL("file://" + modulePath).href);
+  const namespace = await import(pathToFileURL(resolve(modulePath)).href);
   if (typeof namespace.createCapabilities !== "function") throw new Error("Capability module must export createCapabilities()");
   const capabilities = await namespace.createCapabilities({env});
   if (!isRecord(capabilities)) throw new TypeError("createCapabilities() must return an object");
