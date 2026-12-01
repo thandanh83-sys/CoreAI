@@ -12,7 +12,8 @@
       "Trusted principal, participant IDs, task envelopes and host authorization callback."
     ],
     "output_contract": [
-      "Resolved file identity and relationships; permission-gated identity messages; authorized parallel Master planning and independent task delegation."
+      "Resolve file, participant and Master identities; expose metadata and declared relationships.",
+      "Evaluate host-supplied permissions; register participants; deliver identity messages; plan across matched Master domains and delegate independent tasks."
     ],
     "composability": {
       "composable_with": [
