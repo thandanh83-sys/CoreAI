@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS openmind_audit_events (
   recorded_at TIMESTAMPTZ NOT NULL,
   previous_hash VARCHAR(64) NOT NULL,
   hash CHAR(64) NOT NULL,
+  plan_digest VARCHAR(64),
+  approval_id VARCHAR(128),
   PRIMARY KEY(scope_id, sequence)
 );
 
