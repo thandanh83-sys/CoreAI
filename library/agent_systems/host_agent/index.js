@@ -166,7 +166,7 @@ export class HostAgent {
     const principal = options.principal;
     if (!isRecord(plan) || !Array.isArray(plan.nodes) || plan.nodes.length < 1 ||
         typeof digest !== "string" || !/^[a-f0-9]{64}$/.test(digest) ||
-        typeof approved.planRequestId !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(approved.planRequestId) ||
+        typeof approved.planRequestId !== "string" || approved.planRequestId.length < 8 || !/^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/.test(approved.planRequestId) ||
         typeof approved.intent !== "string" || !approved.intent.trim() ||
         !isRecord(approved.governanceDecision) || approved.governanceDecision.decision !== "allow" ||
         approved.governanceDecision.planRequestId !== approved.planRequestId ||
