@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { AgentCompetencyTrainingSystem, defaultAgentCompetencyTraining } from "../index.js";
+import { AgentRegistry, AgentMap } from "../../registry.js";
 import {
   defaultNonGenerativeAICompetencyTraining,
   NON_GENERATIVE_USER_COMPETENCIES,
@@ -324,4 +325,50 @@ test("unified training target identifiers never include Generative AI, providers
   assert.ok(ids.every(id=>!/(generative|provider|foundation-model|openmind-primary)/i.test(id)));
   assert.ok(ids.includes("agent:native-bot-capabilities"));
   assert.ok(ids.includes("ai_system:game-content-validator"));
+});
+
+
+test("AgentRegistry dispatch injects the selected Agent's competency plan into its runtime payload", async () => {
+  const agentKey="local-knowledge";
+  const info=AgentRegistry.agents[agentKey];
+  assert.ok(info,"registered Agent must exist");
+  const [capability,methodName]=Object.entries(info.capabilities)[0]||[];
+  assert.ok(capability);
+  assert.ok(methodName);
+  const original=AgentMap[agentKey][methodName];
+  assert.equal(typeof original,"function");
+  AgentMap[agentKey][methodName]=payload=>payload;
+  try {
+    const payload=await AgentRegistry.dispatch(capability,{probe:"runtime-contract"},{agentKey});
+    assert.equal(payload.probe,"runtime-contract");
+    assert.equal(payload.competencyTraining.targetId,"agent:"+agentKey);
+    assert.equal(payload.competencyTraining.status,"CURRICULUM_READY_EVIDENCE_PENDING");
+    assert.equal(payload.competencyTraining.plan.agentKey,agentKey);
+    assert.ok(payload.competencyTraining.instructions.length>100);
+  } finally {
+    AgentMap[agentKey][methodName]=original;
+  }
+});
+
+test("classical AI training plans name only real implementation APIs and distinguish Q-table updates from weight fitting", () => {
+  const plans=[
+    ["ai_system:naive-bayes-text-classifier",["fit(texts, labels)","predictProba(text)","classify(text)"]],
+    ["ai_system:knn-classifier",["fit(features, labels)","kneighbors(query, options)","predictProba(query)"]],
+    ["ai_system:decision-tree-classifier",["fit(features, labels)","predictProba(input)","exportTree()"]],
+    ["ai_system:kmeans-clustering",["fit(features)","fitPredict(features)","stats() (includes inertia and convergence)"]],
+    ["ai_system:collaborative-filtering-recommender",["fit(ratings)","predictRating(userId, itemId)","recommend(userId, options)"]],
+    ["ai_system:probability-averaging-ensemble",["fit(features, labels)","predictProba(row)","createNativeKnnDecisionTreeEnsemble(options)"]],
+    ["ai_system:game-content-validator",["validateGameContent(kind, entityId, value, options)"]],
+    ["ai_system:vietnamese-poetry-surface-analyzer",["VietnamesePoetrySurfaceAnalyzer.analyze(text, options)"]]
+  ];
+  for(const [targetId,requiredApis] of plans) {
+    const plan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan(targetId);
+    for(const api of requiredApis)assert.ok(plan.trainingApi.includes(api),targetId+" missing "+api);
+  }
+  const qLearning=defaultNonGenerativeAICompetencyTraining.getTrainingPlan("ai_system:q-learning-agent");
+  assert.ok(qLearning.trainingApi.some(api=>api.startsWith("chooseAction(")));
+  assert.ok(qLearning.trainingApi.some(api=>api.startsWith("update(")));
+  assert.equal(qLearning.evaluation.artifactKind,"q_table_state");
+  assert.equal(qLearning.evaluation.requireArtifactFingerprint,true);
+  assert.equal(qLearning.modelWeightTraining,"NOT_PERFORMED_BY_CURRICULUM_OR_EVALUATOR");
 });
