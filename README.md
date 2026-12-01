@@ -41,11 +41,11 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`agents/bots/registry.json`](agents/bots/registry.json) | 9 bot blueprint được ánh xạ sang component nội bộ; chưa phải runtime |
 | [`experiments/capability-fusion-lab/`](experiments/capability-fusion-lab/README.md) | Ma trận giả thuyết và phòng thí nghiệm va chạm |
 | [`docs/OPENMIND_FILE_ARCHITECTURE.md`](docs/OPENMIND_FILE_ARCHITECTURE.md) | Bản đồ thực thể và vai trò của từng file |
-
 | [`library/machine_learning/`](library/machine_learning/README.md) | Bayesian, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Q-Learning và recommender |
 | [`sources/`](sources/README.md) | Snapshot, submodule và tư liệu upstream để nghiên cứu |
 | [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
-| [`docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md`](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc tổng thể AI tạo sinh OpenMind: một entrypoint, 5 lớp, model, agent, bot, tri thức, governance và execution |\n| [`docs/OPENMIND_UNIFIED_RUNTIME_HLD.md`](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | HLD chi tiết cho Unified Runtime: stage 0–7, control/data/feedback flow, contracts và roadmap P0–P7 |
+| [`docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md`](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc tổng thể AI tạo sinh OpenMind: một entrypoint, 5 lớp, model, agent, bot, tri thức, governance và execution |
+| [`docs/OPENMIND_UNIFIED_RUNTIME_HLD.md`](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | HLD chi tiết cho Unified Runtime: stage 0–7, control/data/feedback flow, contracts và roadmap P0–P7 |
 | [`docs/`](docs/README.md) | Mục lục tài liệu: kiến trúc, audit, governance, review nguồn và lộ trình |
 | [`configs/`](configs/README.md) | Profile cấu hình mẫu và ranh giới vận hành |
 | [`schemas/`](schemas/) | Schema và hợp đồng dữ liệu |
