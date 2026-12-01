@@ -190,74 +190,6 @@
       ]
     }
   },
-  "skillPromptRegistry": {
-    "id": "task-bot-skill-prompt-registry",
-    "entries": [
-      {
-        "botId": "research-analyst",
-        "skillId": "task-bot-skill-research-analyst",
-        "promptId": "task-bot-prompt-research-analyst",
-        "skillPath": "skills/bot-competencies/research-analyst.md",
-        "promptPath": "skills/bot-competencies/research-analyst.md#prompt"
-      },
-      {
-        "botId": "study-tutor",
-        "skillId": "task-bot-skill-study-tutor",
-        "promptId": "task-bot-prompt-study-tutor",
-        "skillPath": "skills/bot-competencies/study-tutor.md",
-        "promptPath": "skills/bot-competencies/study-tutor.md#prompt"
-      },
-      {
-        "botId": "software-engineer",
-        "skillId": "task-bot-skill-software-engineer",
-        "promptId": "task-bot-prompt-software-engineer",
-        "skillPath": "skills/bot-competencies/software-engineer.md",
-        "promptPath": "skills/bot-competencies/software-engineer.md#prompt"
-      },
-      {
-        "botId": "document-analyst",
-        "skillId": "task-bot-skill-document-analyst",
-        "promptId": "task-bot-prompt-document-analyst",
-        "skillPath": "skills/bot-competencies/document-analyst.md",
-        "promptPath": "skills/bot-competencies/document-analyst.md#prompt"
-      },
-      {
-        "botId": "content-studio",
-        "skillId": "task-bot-skill-content-studio",
-        "promptId": "task-bot-prompt-content-studio",
-        "skillPath": "skills/bot-competencies/content-studio.md",
-        "promptPath": "skills/bot-competencies/content-studio.md#prompt"
-      },
-      {
-        "botId": "voice-assistant",
-        "skillId": "task-bot-skill-voice-assistant",
-        "promptId": "task-bot-prompt-voice-assistant",
-        "skillPath": "skills/bot-competencies/voice-assistant.md",
-        "promptPath": "skills/bot-competencies/voice-assistant.md#prompt"
-      },
-      {
-        "botId": "multimodal-observer",
-        "skillId": "task-bot-skill-multimodal-observer",
-        "promptId": "task-bot-prompt-multimodal-observer",
-        "skillPath": "skills/bot-competencies/multimodal-observer.md",
-        "promptPath": "skills/bot-competencies/multimodal-observer.md#prompt"
-      },
-      {
-        "botId": "project-coordinator",
-        "skillId": "task-bot-skill-project-coordinator",
-        "promptId": "task-bot-prompt-project-coordinator",
-        "skillPath": "skills/bot-competencies/project-coordinator.md",
-        "promptPath": "skills/bot-competencies/project-coordinator.md#prompt"
-      },
-      {
-        "botId": "robotics-researcher",
-        "skillId": "task-bot-skill-robotics-researcher",
-        "promptId": "task-bot-prompt-robotics-researcher",
-        "skillPath": "skills/bot-competencies/robotics-researcher.md",
-        "promptPath": "skills/bot-competencies/robotics-researcher.md#prompt"
-      }
-    ]
-  },
   "evaluation": {
     "benchmarkCount": 108,
     "minimumCasesPerCompetency": 5,
@@ -290,5 +222,7 @@
       "sensitive-attribute inference"
     ]
   },
-  "status": "CURRICULUM_READY_EXECUTION_PENDING"
+  "status": "CURRICULUM_READY_EXECUTION_PENDING",
+  "skillPromptRegistryPath": "agents/bots/skill-prompt-registry.json",
+  "skillPromptRegistryVersion": "1.1.0"
 }

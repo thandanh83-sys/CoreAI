@@ -1,9 +1,13 @@
-# OpenMind Agent Skills
+# OpenMind Skills
 
-Mỗi Skill là một file Markdown riêng có `id` duy nhất. `shared/` chứa 10 năng lực chung; `specialists/<agent-key>/` chứa 2 Skill chuyên môn cho mỗi Agent. Skill khai báo `prompt_id` liên kết một-một với Prompt riêng. Registry: `library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json`.
+Skills are independent, versioned Markdown resources. Each file has its own stable `id`, scope, status and (when paired) a `prompt_id`.
 
-Tất cả tài nguyên mới ở trạng thái `draft-review-required`, chưa phải Skill production và không tự cấp capability/quyền thực thi.
+## Layout
 
-## Bot Skills
+- `agent-competencies/`: shared and specialist Skills for registered non-bot Agent components.
+- `task-bots/<bot-id>/`: Skills dedicated to one of the nine registered task bots.
+- `task-bots/<bot-id>/<skill-id>.md`: one Skill per file; never embed its Prompt in the same file.
 
-The `bot-competencies/` directory contains independent Skill files for the nine registered Bot blueprints. These are distinct from the Agent competency Skill/Prompt pairs. Each Bot Skill remains a separate file; the Bot registry and AI resource map provide discovery.
+Task-bot pairings are indexed by `agents/bots/skill-prompt-registry.json`. Non-bot Agent pairings remain indexed by `library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json`.
+
+All training resources remain draft/review-required until reviewed and evaluated. A Skill does not grant capabilities or execution permissions.

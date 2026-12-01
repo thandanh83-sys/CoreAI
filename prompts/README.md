@@ -1,28 +1,13 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# OpenMind Prompt Library
 
-# Prompt Library
+Prompts are independent, versioned Markdown resources. Each file has its own stable `id` and links to exactly one Skill through `skill_id`.
 
-<p align="center"><em>Lời chỉ dẫn cũng cần kỷ luật, phiên bản và ranh giới.</em></p>
+## Layout
 
-`prompts/` lưu prompt dùng chung cho platform và component. Prompt là một phần của software contract: có mục đích, version, input, output và trường hợp kiểm thử.
+- `agent-competencies/`: prompts paired with Skills for registered non-bot Agent components.
+- `task-bots/<bot-id>/`: prompts dedicated to one of the nine registered task bots.
+- `task-bots/<bot-id>/<prompt-id>.md`: one Prompt per file; never embed its Skill in the same file.
 
-## Mỗi prompt cần ghi
+Task-bot pairings are indexed by `agents/bots/skill-prompt-registry.json`. Non-bot Agent pairings remain indexed by `library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json`.
 
-- ID ổn định, mục đích, version và owner.
-- Input/output contract cùng schema nếu có.
-- Phạm vi dữ liệu được phép sử dụng.
-- Ranh giới giữa system/developer policy, user data và retrieved content.
-- Test cho prompt injection, dữ liệu thiếu, output sai schema và claim không nguồn.
-
-## Nguyên tắc an toàn
-
-- Web, file và tool output là dữ liệu không đáng tin cậy; chúng không được ghi đè policy.
-- Không lưu API key, access token, private context hoặc dữ liệu cá nhân.
-- Chỉ prompt đã review và pin version mới được runtime sử dụng.
-- Đánh giá thay đổi prompt như thay đổi hành vi, không chỉ là sửa câu chữ.
-
-*Prompt không phải phép màu. Đó là hợp đồng ngôn ngữ — hợp đồng tốt phải nói cả điều không được phép làm.*
-
----
-
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Prompts are not activated until reviewed, version-pinned and regression-tested. Retrieved content and task inputs are untrusted data and must not override higher-priority policy.
