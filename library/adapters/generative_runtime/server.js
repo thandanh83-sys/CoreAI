@@ -112,7 +112,8 @@ export function createGenerativeApiServer({
   if (!Number.isSafeInteger(maxBodyBytes) || maxBodyBytes < 1024 || maxBodyBytes > 16 * 1024 * 1024) {
     throw new RangeError("maxBodyBytes must be between 1024 and 16777216");
   }
-  if (!Number.isSafeInteger(maxAssetBytes) || maxAssetBytes < 1024 || maxAssetBytes > 64 * 1024 * 1024) throw new RangeError("maxAssetBytes must be between 1024 and 67108864");\n  if (!Number.isSafeInteger(rateLimit) || rateLimit < 1 || rateLimit > 10000) throw new RangeError("rateLimit is invalid");
+  if (!Number.isSafeInteger(maxAssetBytes) || maxAssetBytes < 1024 || maxAssetBytes > 64 * 1024 * 1024) throw new RangeError("maxAssetBytes must be between 1024 and 67108864");
+  if (!Number.isSafeInteger(rateLimit) || rateLimit < 1 || rateLimit > 10000) throw new RangeError("rateLimit is invalid");
   if (typeof clock !== "function") throw new TypeError("clock must be a function");
 
   const buckets = new Map();
