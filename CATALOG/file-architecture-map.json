@@ -5,12 +5,12 @@
   "generated_from": "GitHub recursive tree API; main snapshot a80a5f698f6da235d5f532e23d0e68b8cc909f74; 1,043 parent blobs, 64 submodule gitlinks, 13 architecture shards. Ownership and provenance are derived from registries/manifests or explicit path classifications. Direct imports have not been statically scanned.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1043,
-    "architecture_records": 1043,
+    "tracked_file_paths": 1045,
+    "architecture_records": 1045,
     "submodule_gitlinks": 64,
-    "owner_records": 1043,
-    "provenance_records": 1043,
-    "dependency_assessment_records": 1043,
+    "owner_records": 1045,
+    "provenance_records": 1045,
+    "dependency_assessment_records": 1045,
     "manifest_dependency_records": 237,
     "static_import_scan_required": 324,
     "static_imports_verified": 0
@@ -27,9 +27,9 @@
     "dependencies": "Manifest-declared dependencies and composability relations are separately recorded. Direct source imports are not verified until a static import scan is completed."
   },
   "summary": {
-    "file_count": 1043,
+    "file_count": 1045,
     "files_by_entity_class": {
-      "TestBenchmark": 101,
+      "TestBenchmark": 102,
       "Configuration": 24,
       "SourceReference": 351,
       "MetadataCatalog": 44,
@@ -46,7 +46,7 @@
       "Unknown": 1,
       "SchemaRule": 82,
       "PlatformAdapter": 12,
-      "Core": 33,
+      "Core": 34,
       "Tooling": 30,
       "Playbook": 20,
       "KnowledgeData": 21,
@@ -61,7 +61,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 204,
+    "files_needing_content_review": 206,
     "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
@@ -4975,8 +4975,8 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1043,
-    "shard_count": 13,
+    "count": 1045,
+    "shard_count": 14,
     "records_per_shard": 160,
     "strategy": "Unique per-file records. Existing task-bot Skill/Prompt records, cleanup audit, identity runtime files, and universal identity network catalog are preserved.",
     "shards": [
@@ -5057,13 +5057,19 @@
         "count": 15,
         "first_path": "CATALOG/file-architecture-map/files/part-013.json",
         "last_path": "CATALOG/submodules/inventory/part-008.json"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-014.json",
+        "count": 2,
+        "first_path": "library/core_systems/identity_runtime.js",
+        "last_path": "library/core_systems/tests/IdentityRuntime.test.js"
       }
     ]
   },
   "stable_identity_ledger": {
     "schema_version": 1,
     "policy": "Stable IDs are assigned once and retained across file renames/moves. For a rename, update the record path and legacy file_id but preserve stable_id.",
-    "count": 1043,
+    "count": 1045,
     "records": [
       {
         "path": ".github/workflows/openmind-checks.yml",
@@ -10279,6 +10285,16 @@
         "path": "CATALOG/submodules/inventory/part-008.json",
         "file_id": "om-file:CATALOG/submodules/inventory/part-008.json",
         "stable_id": "OM-FILE-001043"
+      },
+      {
+        "path": "library/core_systems/identity_runtime.js",
+        "file_id": "om-file:library/core_systems/identity_runtime.js",
+        "stable_id": "OM-FILE-001044"
+      },
+      {
+        "path": "library/core_systems/tests/IdentityRuntime.test.js",
+        "file_id": "om-file:library/core_systems/tests/IdentityRuntime.test.js",
+        "stable_id": "OM-FILE-001045"
       }
     ]
   }
