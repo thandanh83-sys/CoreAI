@@ -179,6 +179,7 @@ jobs:
           done
           docker compose -f deploy/compose.yaml exec -T postgres psql -U openmind_runtime -d openmind -v ON_ERROR_STOP=1 -c "SELECT COUNT(*) FROM openmind_audit_events"
           docker compose -f deploy/compose.yaml exec -T postgres psql -U openmind_runtime -d openmind -v ON_ERROR_STOP=1 -c "INSERT INTO openmind_audit_heads(scope_id,head_hash,event_count) VALUES('ci-scope','GENESIS',0); UPDATE openmind_audit_heads SET head_hash=repeat('a',64),event_count=1 WHERE scope_id='ci-scope'"
+          docker compose -f deploy/compose.yaml exec -T postgres psql -U openmind_runtime -d openmind -v ON_ERROR_STOP=1 -c "INSERT INTO openmind_audit_events(scope_id,sequence,event_id,actor_id,event_type,action_id,capability,decision,reason_code,recorded_at,previous_hash,hash) VALUES('ci-scope',1,'ci-event','ci-actor','runtime-test','request','runtime.request','allowed','policy-test',NOW(),'GENESIS',repeat('b',64))"
           if docker compose -f deploy/compose.yaml exec -T postgres psql -U openmind_runtime -d openmind -v ON_ERROR_STOP=1 -c "UPDATE openmind_audit_events SET reason_code='tampered'"; then
             echo "Runtime database role unexpectedly modified audit history"
             exit 1
