@@ -60,7 +60,7 @@ test("resolves participant IDs and exposes fail-closed permission checks", async
   const allowedRuntime = fixture({ authorize: async () => true }).runtime;
   assert.equal((await allowedRuntime.checkPermission({
     principal: { id: "user-1" }, action: "identity.message.send", reference: "OM-FILE-000001"
-  })).effect, "allow");
+  })).status, "allowed");
 });
 
 test("denies messages by default when host authorization is absent", async () => {
