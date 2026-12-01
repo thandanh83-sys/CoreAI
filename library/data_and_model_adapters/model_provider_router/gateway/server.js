@@ -86,6 +86,9 @@ export function createOpenMindGatewayServer({
       if(body.stream===true)return send(400,{error:{code:"STREAMING_NOT_SUPPORTED",message:"Streaming is not enabled on this gateway route."}});
       if(body.model!==undefined&&body.model!==upstreamModel)return send(400,{error:{code:"MODEL_NOT_ALLOWLISTED",message:"Requested model is not allowlisted."}});
       if(!Array.isArray(body.messages)||!body.messages.length)return send(400,{error:{code:"MESSAGES_REQUIRED",message:"A non-empty messages array is required."}});
+      const validMessages=body.messages.every(message=>isRecord(message)&&
+        ["system","user","assistant"].includes(message.role)&&typeof message.content==="string");
+      if(!validMessages)return send(400,{error:{code:"INVALID_MESSAGES",message:"This text gateway accepts string message content only; route media through the multimodal adapter registry."}});
       const result=await modelProvider.invoke({
         request:{messages:body.messages},
         model:upstreamModel
