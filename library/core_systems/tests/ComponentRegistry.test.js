@@ -19,6 +19,23 @@ const baseManifest = {
   entrypoint: "index.mjs", export: "default", keywords: ["sample", "discovery"]
 };
 
+test("attaches stable file identities to components loaded before the identity registry",()=>{
+  const registry=new ComponentRegistry();
+  const entrypointPath="/repo/library/sample-module/index.mjs";
+  registry.register({manifest:{...baseManifest},instance:{ping:()=>"pong"},manifestPath:"/repo/library/sample-module/component.json",entrypointPath});
+  assert.equal(registry.get("sample-module").fileIdentity,null);
+  registry.setIdentityRegistry({
+    get:path=>path===entrypointPath?{
+      file_id:"om-file:library/sample-module/index.mjs",stable_id:"OM-FILE-000123",
+      path:"library/sample-module/index.mjs",entity_class:"Module",domain:"core_systems"
+    }:null
+  });
+  const component=registry.get("sample-module");
+  assert.equal(component.fileIdentity.fileId,"om-file:library/sample-module/index.mjs");
+  assert.equal(component.fileIdentity.stableId,"OM-FILE-000123");
+  assert.equal(component.fileIdentity.domain,"core_systems");
+});
+
 test("discovers and loads enabled components without a central import list", async () => {
   const root = await mkdtemp(resolve(tmpdir(), "coreai-registry-XXXXXX"));
   try {
