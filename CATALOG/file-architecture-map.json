@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "bd7b40c96a30a4e044016a3a171b6f0359dbb119",
-  "generated_from": "GitHub recursive tree API; base main revision bd7b40c96a30a4e044016a3a171b6f0359dbb119 and three new records added for identity runtime and AI resource registry validation.",
+  "source_snapshot_commit": "0901362468a343d1f4dbe8db67d1cf29f0cf7213",
+  "generated_from": "GitHub recursive tree API; main snapshot 0901362468a343d1f4dbe8db67d1cf29f0cf7213; includes universal identity network catalog.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1034,
-    "architecture_records": 1034,
+    "tracked_file_paths": 1035,
+    "architecture_records": 1035,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,12 +18,12 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 1034,
+    "file_count": 1035,
     "files_by_entity_class": {
       "TestBenchmark": 100,
       "Configuration": 21,
       "SourceReference": 351,
-      "MetadataCatalog": 34,
+      "MetadataCatalog": 35,
       "Agent": 12,
       "ArchitectureMetadata": 9,
       "Platform": 1,
@@ -4966,10 +4966,10 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1034,
+    "count": 1035,
     "shard_count": 13,
     "records_per_shard": 160,
-    "strategy": "Unique per-file records. Existing task-bot Skill/Prompt records and pairing registry are preserved; part-013 adds the cleanup audit. Two orphan files removed.",
+    "strategy": "Unique per-file records. Existing task-bot Skill/Prompt records, cleanup audit, identity runtime files, and universal identity network catalog are preserved.",
     "shards": [
       {
         "path": "CATALOG/file-architecture-map/files/part-001.json",
@@ -5045,7 +5045,7 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-013.json",
-        "count": 6,
+        "count": 7,
         "first_path": "CATALOG/file-architecture-map/files/part-013.json",
         "last_path": "REPOSITORY_STRUCTURE.md"
       }
