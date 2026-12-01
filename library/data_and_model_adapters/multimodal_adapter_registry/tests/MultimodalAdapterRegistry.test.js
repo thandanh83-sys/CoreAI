@@ -26,6 +26,9 @@ test("fails closed when a modality adapter is absent or authorization is denied"
  assert.equal((await denied.processParts({requestId:"r",scopeId:"tenant-1",principal,parts:[{type:"asset_ref",assetId:"image-1",mediaType:"image"}]})).code,"MODALITY_NOT_AUTHORIZED");
 });
 test("rejects cross-scope assets, media-type mismatches and digest mismatches",async()=>{
+ const crossScope=setup({assetResolver:async({assetId})=>asset(assetId,"other-tenant","image")});
+ const scopeResult=await crossScope.processParts({requestId:"r",scopeId:"tenant-1",principal,parts:[{type:"asset_ref",assetId:"image-1",mediaType:"image"}]});
+ assert.equal(scopeResult.code,"INVALID_OR_OVERSIZED_ASSET");
  const registry=setup({assetResolver:async({assetId,scopeId})=>asset(assetId,scopeId,"audio")});
  const result=await registry.processParts({requestId:"r",scopeId:"tenant-1",principal,parts:[{type:"asset_ref",assetId:"image-1",mediaType:"image"}]});
  assert.equal(result.code,"INVALID_OR_OVERSIZED_ASSET");
