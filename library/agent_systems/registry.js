@@ -233,8 +233,18 @@ export const AgentRegistry = {
         const selectedCore = core || values.core || coreContext?.core || openMindCore;
         const sharedContext = coreContext || values.coreContext ||
           selectedCore.createRunContext({principal:values.principal ?? null});
+        const trainingTargetId="agent:"+key;
+        const trainingPlan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan(trainingTargetId);
+        const trainingGuide=defaultNonGenerativeAICompetencyTraining.buildTrainingGuide(trainingTargetId);
+        const competencyTraining=Object.freeze({
+          targetId:trainingTargetId,
+          status:trainingPlan?.status||"CURRICULUM_NOT_AVAILABLE",
+          plan:trainingPlan,
+          instructions:trainingGuide
+        });
         return AgentMap[key][methodName]({
           ...values,
+          competencyTraining,
           core:selectedCore,
           coreContext:sharedContext
         });
