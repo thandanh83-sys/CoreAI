@@ -40,7 +40,7 @@ OpenMind/
 
 ## Stable identities and collaboration
 
-- Every tracked parent-repository file has a canonical `om-file:<repository-relative-path>` locator plus a persistent `OM-FILE-000001`-style stable identity in `CATALOG/file-architecture-map.json#stable_identity_ledger`. The ledger covers 1,035 parent-repository files; 64 submodules remain separate pinned references.
+- Every tracked parent-repository file has a canonical `om-file:<repository-relative-path>` locator plus a persistent `OM-FILE-000001`-style stable identity in `CATALOG/file-architecture-map.json#stable_identity_ledger`. The ledger covers 1,043 parent-repository files; 64 submodules remain separate pinned references.
 - `library/core_systems/file_identity_registry.js` loads both the architecture map and stable identity ledger. It resolves files by legacy path ID, stable ID, repository path or module URL. Stable IDs survive a rename only when the migration updates the ledger path while preserving the existing stable ID. An identity does not grant execution permission.
 - Runtime entities keep separate namespaces: `agent:<key>`, `bot:<id>`, `expert:<id>`, `component:<id>` and `om-master:<profile-id>`. Each runtime participant points to its implementation file identity.
 - `OpenMindMasterCouncil` currently defines one primary conductor and seven domain Masters (Knowledge, Workflow, Quality, Language, Engineering, Models and Multimodal). It supports bounded parallel planning, independent task execution, direct Master messages, broadcasts and host-supervised promotion through `promoteBestAvailable()`; automatic health probing must be supplied by the host.
