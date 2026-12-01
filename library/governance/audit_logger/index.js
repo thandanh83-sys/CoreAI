@@ -17,7 +17,7 @@ function validateState(data){
  for(const event of data.events){
   if(!event||typeof event!=="object"||Array.isArray(event)||
    !validId(event.eventId)||!validId(event.scopeId)||!validId(event.actorId)||
-   !validId(event.eventType)||!validId(event.actionId)||!validId(event.capability)||
+   !validId(event.eventType)||!validId(event.actionId)||(event.requestId!=null&&!validId(event.requestId))||!validId(event.capability)||
    !validId(event.reasonCode)||!DECISIONS.has(event.decision)||
    (event.planDigest!=null&&!/^[a-f0-9]{64}$/.test(event.planDigest))||
    (event.approvalId!=null&&!validId(event.approvalId))||
@@ -51,12 +51,12 @@ export class AuditLogger{
  record(input={}){
   const operation=async()=>{
    if(!input||typeof input!=="object"||Array.isArray(input))throw new TypeError("event must be an object");
-   const allowed=new Set(["eventId","scopeId","actorId","eventType","actionId","capability","decision","reasonCode","recordedAt","planDigest","approvalId"]);
+   const allowed=new Set(["eventId","scopeId","actorId","eventType","actionId","requestId","capability","decision","reasonCode","recordedAt","planDigest","approvalId"]);
    for(const key of Object.keys(input))if(!allowed.has(key))throw new TypeError("unsupported audit field: "+key);
    const event={
     eventId:input.eventId??randomUUID().toLowerCase(),
     scopeId:input.scopeId,actorId:input.actorId,eventType:input.eventType,
-    actionId:input.actionId,capability:input.capability,decision:input.decision,
+    actionId:input.actionId,...(input.requestId===undefined?{}:{requestId:input.requestId}),capability:input.capability,decision:input.decision,
     reasonCode:input.reasonCode,recordedAt:input.recordedAt??this.clock().toISOString(),
     planDigest:input.planDigest??null,approvalId:input.approvalId??null
    };
