@@ -86,46 +86,22 @@ for (const entry of botResourceEntries) {
     readFile(resolve(root, entry.skillPath), "utf8"),
     readFile(resolve(root, entry.promptPath), "utf8")
   ]);
-  const hasField = (source, field, value) => new RegExp("^" + field + ': "' + value.replace(/[.*+?^${}()|[\]\\]/g, "\\const botIds = new Set(bots.bots.map(item => item.id));") + '"
-
-for (const file of files) {
-  if (file.file_id !== "om-file:" + file.path) fail("unstable file_id for " + file.path);
-  if (!allowedClasses.has(file.entity_class)) fail("unknown entity class for " + file.path);
-  if (typeof file.role !== "string" || !file.role.trim()) fail("missing role for " + file.path);
-  if (typeof file.domain !== "string" || !file.domain.trim()) fail("missing domain for " + file.path);
-  if (!Array.isArray(file.input_contract) || file.input_contract.length === 0) fail("missing input contract for " + file.path);
-  if (!Array.isArray(file.output_contract) || file.output_contract.length === 0) fail("missing output contract for " + file.path);
-  if (!file.composability || !Array.isArray(file.composability.composable_with)) fail("missing composability declaration for " + file.path);
-  if (file.component_id && !componentIds.has(file.component_id)) fail("unknown component_id " + file.component_id + " on " + file.path);
-  for (const relation of file.composability.composable_with) {
-    if (relation.target_type === "component" && !componentIds.has(relation.target_id)) fail("unknown component target " + relation.target_id + " on " + file.path);
-    if (relation.target_type === "agent" && !agentIds.has(relation.target_id)) fail("unknown agent target " + relation.target_id + " on " + file.path);
-    if (relation.target_type === "bot" && !botIds.has(relation.target_id)) fail("unknown bot target " + relation.target_id + " on " + file.path);
+  const getFrontmatterField = (source, field) => {
+    const match = source.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/);
+    if (!match) return null;
+    const line = match[1].split(/\\r?\\n/).find(item => item.startsWith(field + ":"));
+    return line ? line.slice(field.length + 1).trim().replace(/^["']|["']$/g, "") : null;
+  };
+  if (getFrontmatterField(skillText, "id") !== entry.skillId ||
+      getFrontmatterField(skillText, "bot_id") !== entry.botId ||
+      getFrontmatterField(skillText, "prompt_id") !== entry.promptId) {
+    fail("Skill frontmatter mismatch for " + entry.botId);
   }
-}
-const inventorySubmodules = inventory.submodules.map(item => ({path: item.path, sha: item.sha})).sort((a,b) => a.path.localeCompare(b.path));
-const mapSubmodules = map.submodules.map(item => ({path: item.path, sha: item.pinned_commit})).sort((a,b) => a.path.localeCompare(b.path));
-if (JSON.stringify(inventorySubmodules) !== JSON.stringify(mapSubmodules)) fail("submodule pins do not match inventory");
-
-if (map.summary.file_count !== files.length) fail("summary.file_count mismatch");
-if (map.coverage.architecture_records !== files.length) fail("coverage.architecture_records mismatch");
-if (map.coverage.tracked_file_paths !== files.length) fail("coverage.tracked_file_paths mismatch");
-if (map.entity_registries.components.length !== components.components.length) fail("component entity registry count mismatch");
-if (map.entity_registries.agents.length !== agents.agents.length) fail("agent entity registry count mismatch");
-if (map.entity_registries.bots.length !== bots.bots.length) fail("bot blueprint registry count mismatch");
-
-const needsReview = files.filter(item => item.review_required).length;
-if (needsReview !== map.summary.files_needing_content_review) fail("review_required summary mismatch");
-
-process.stdout.write(
-  "OpenMind file architecture map: " + files.length + " files across " + map.file_shards.shards.length + " shards, " +
-  map.submodules.length + " submodules, " + needsReview + " files flagged for content review.\n"
-);
-, "m").test(source);
-  if (!hasField(skillText, "id", entry.skillId) || !hasField(skillText, "bot_id", entry.botId) ||
-      !hasField(skillText, "prompt_id", entry.promptId)) fail("Skill frontmatter mismatch for " + entry.botId);
-  if (!hasField(promptText, "id", entry.promptId) || !hasField(promptText, "bot_id", entry.botId) ||
-      !hasField(promptText, "skill_id", entry.skillId)) fail("Prompt frontmatter mismatch for " + entry.botId);
+  if (getFrontmatterField(promptText, "id") !== entry.promptId ||
+      getFrontmatterField(promptText, "bot_id") !== entry.botId ||
+      getFrontmatterField(promptText, "skill_id") !== entry.skillId) {
+    fail("Prompt frontmatter mismatch for " + entry.botId);
+  }
 }
 
 for (const file of files) {

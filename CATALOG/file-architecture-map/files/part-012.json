@@ -24,30 +24,6 @@
     "review_required": false
   },
   {
-    "file_id": "om-file:agents/bots/skill-prompt-registry.json",
-    "path": "agents/bots/skill-prompt-registry.json",
-    "entity_class": "MetadataCatalog",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-prompt-pairing-registry",
-    "lifecycle_state": "DISCOVERY_METADATA",
-    "input_contract": [
-      "Registered task-bot IDs and resource paths."
-    ],
-    "output_contract": [
-      "One-to-one mapping from each task bot to an independent Skill file and Prompt file; no runtime execution."
-    ],
-    "composability": {
-      "composable_with": [],
-      "rule": "Discovery metadata only; consumers must validate resource IDs, status and capability gates."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "REGISTRY_AND_REFERENCED_PATHS_VERIFIED",
-    "content_review": "MAP_CONTENT_REVIEWED",
-    "review_required": false
-  },
-  {
     "file_id": "om-file:agents/registry.json",
     "path": "agents/registry.json",
     "entity_class": "MetadataCatalog",
@@ -264,35 +240,6 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:prompts/task-bots/content-studio/task-bot-prompt-content-studio.md",
-    "path": "prompts/task-bots/content-studio/task-bot-prompt-content-studio.md",
-    "entity_class": "PromptTemplate",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-prompt-template",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task, validated input, constraints, and the paired Skill identified by skill_id."
-    ],
-    "output_contract": [
-      "Versioned model instruction for the paired task-bot Skill; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "content-studio"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
-    "review_required": true
-  },
-  {
     "file_id": "om-file:prompts/task-bots/document-analyst/task-bot-prompt-document-analyst.md",
     "path": "prompts/task-bots/document-analyst/task-bot-prompt-document-analyst.md",
     "entity_class": "PromptTemplate",
@@ -314,35 +261,6 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "REVIEW_REQUIRED",
-    "review_required": true
-  },
-  {
-    "file_id": "om-file:prompts/task-bots/document-analyst/task-bot-prompt-document-analyst.md",
-    "path": "prompts/task-bots/document-analyst/task-bot-prompt-document-analyst.md",
-    "entity_class": "PromptTemplate",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-prompt-template",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task, validated input, constraints, and the paired Skill identified by skill_id."
-    ],
-    "output_contract": [
-      "Versioned model instruction for the paired task-bot Skill; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "document-analyst"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
     "review_required": true
   },
   {
@@ -370,35 +288,6 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:prompts/task-bots/multimodal-observer/task-bot-prompt-multimodal-observer.md",
-    "path": "prompts/task-bots/multimodal-observer/task-bot-prompt-multimodal-observer.md",
-    "entity_class": "PromptTemplate",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-prompt-template",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task, validated input, constraints, and the paired Skill identified by skill_id."
-    ],
-    "output_contract": [
-      "Versioned model instruction for the paired task-bot Skill; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "multimodal-observer"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
-    "review_required": true
-  },
-  {
     "file_id": "om-file:prompts/task-bots/project-coordinator/task-bot-prompt-project-coordinator.md",
     "path": "prompts/task-bots/project-coordinator/task-bot-prompt-project-coordinator.md",
     "entity_class": "PromptTemplate",
@@ -420,35 +309,6 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "REVIEW_REQUIRED",
-    "review_required": true
-  },
-  {
-    "file_id": "om-file:prompts/task-bots/project-coordinator/task-bot-prompt-project-coordinator.md",
-    "path": "prompts/task-bots/project-coordinator/task-bot-prompt-project-coordinator.md",
-    "entity_class": "PromptTemplate",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-prompt-template",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task, validated input, constraints, and the paired Skill identified by skill_id."
-    ],
-    "output_contract": [
-      "Versioned model instruction for the paired task-bot Skill; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "project-coordinator"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
     "review_required": true
   },
   {
@@ -476,35 +336,6 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:prompts/task-bots/research-analyst/task-bot-prompt-research-analyst.md",
-    "path": "prompts/task-bots/research-analyst/task-bot-prompt-research-analyst.md",
-    "entity_class": "PromptTemplate",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-prompt-template",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task, validated input, constraints, and the paired Skill identified by skill_id."
-    ],
-    "output_contract": [
-      "Versioned model instruction for the paired task-bot Skill; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "research-analyst"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
-    "review_required": true
-  },
-  {
     "file_id": "om-file:prompts/task-bots/robotics-researcher/task-bot-prompt-robotics-researcher.md",
     "path": "prompts/task-bots/robotics-researcher/task-bot-prompt-robotics-researcher.md",
     "entity_class": "PromptTemplate",
@@ -526,35 +357,6 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "REVIEW_REQUIRED",
-    "review_required": true
-  },
-  {
-    "file_id": "om-file:prompts/task-bots/robotics-researcher/task-bot-prompt-robotics-researcher.md",
-    "path": "prompts/task-bots/robotics-researcher/task-bot-prompt-robotics-researcher.md",
-    "entity_class": "PromptTemplate",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-prompt-template",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task, validated input, constraints, and the paired Skill identified by skill_id."
-    ],
-    "output_contract": [
-      "Versioned model instruction for the paired task-bot Skill; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "robotics-researcher"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
     "review_required": true
   },
   {
@@ -582,35 +384,6 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:prompts/task-bots/software-engineer/task-bot-prompt-software-engineer.md",
-    "path": "prompts/task-bots/software-engineer/task-bot-prompt-software-engineer.md",
-    "entity_class": "PromptTemplate",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-prompt-template",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task, validated input, constraints, and the paired Skill identified by skill_id."
-    ],
-    "output_contract": [
-      "Versioned model instruction for the paired task-bot Skill; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "software-engineer"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
-    "review_required": true
-  },
-  {
     "file_id": "om-file:prompts/task-bots/study-tutor/task-bot-prompt-study-tutor.md",
     "path": "prompts/task-bots/study-tutor/task-bot-prompt-study-tutor.md",
     "entity_class": "PromptTemplate",
@@ -632,35 +405,6 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "REVIEW_REQUIRED",
-    "review_required": true
-  },
-  {
-    "file_id": "om-file:prompts/task-bots/study-tutor/task-bot-prompt-study-tutor.md",
-    "path": "prompts/task-bots/study-tutor/task-bot-prompt-study-tutor.md",
-    "entity_class": "PromptTemplate",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-prompt-template",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task, validated input, constraints, and the paired Skill identified by skill_id."
-    ],
-    "output_contract": [
-      "Versioned model instruction for the paired task-bot Skill; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "study-tutor"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
     "review_required": true
   },
   {
@@ -688,35 +432,6 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:prompts/task-bots/voice-assistant/task-bot-prompt-voice-assistant.md",
-    "path": "prompts/task-bots/voice-assistant/task-bot-prompt-voice-assistant.md",
-    "entity_class": "PromptTemplate",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-prompt-template",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task, validated input, constraints, and the paired Skill identified by skill_id."
-    ],
-    "output_contract": [
-      "Versioned model instruction for the paired task-bot Skill; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "voice-assistant"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
-    "review_required": true
-  },
-  {
     "file_id": "om-file:skills/task-bots/content-studio/task-bot-skill-content-studio.md",
     "path": "skills/task-bots/content-studio/task-bot-skill-content-studio.md",
     "entity_class": "PromptTemplate",
@@ -738,35 +453,6 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "REVIEW_REQUIRED",
-    "review_required": true
-  },
-  {
-    "file_id": "om-file:skills/task-bots/content-studio/task-bot-skill-content-studio.md",
-    "path": "skills/task-bots/content-studio/task-bot-skill-content-studio.md",
-    "entity_class": "Skill",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-definition",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task context, declared bot capabilities, competency requirements and constraints."
-    ],
-    "output_contract": [
-      "Reusable task procedure, quality criteria and bounded capability guidance; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "content-studio"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
     "review_required": true
   },
   {
@@ -794,35 +480,6 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/task-bots/document-analyst/task-bot-skill-document-analyst.md",
-    "path": "skills/task-bots/document-analyst/task-bot-skill-document-analyst.md",
-    "entity_class": "Skill",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-definition",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task context, declared bot capabilities, competency requirements and constraints."
-    ],
-    "output_contract": [
-      "Reusable task procedure, quality criteria and bounded capability guidance; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "document-analyst"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
-    "review_required": true
-  },
-  {
     "file_id": "om-file:skills/task-bots/multimodal-observer/task-bot-skill-multimodal-observer.md",
     "path": "skills/task-bots/multimodal-observer/task-bot-skill-multimodal-observer.md",
     "entity_class": "PromptTemplate",
@@ -844,35 +501,6 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "REVIEW_REQUIRED",
-    "review_required": true
-  },
-  {
-    "file_id": "om-file:skills/task-bots/multimodal-observer/task-bot-skill-multimodal-observer.md",
-    "path": "skills/task-bots/multimodal-observer/task-bot-skill-multimodal-observer.md",
-    "entity_class": "Skill",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-definition",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task context, declared bot capabilities, competency requirements and constraints."
-    ],
-    "output_contract": [
-      "Reusable task procedure, quality criteria and bounded capability guidance; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "multimodal-observer"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
     "review_required": true
   },
   {
@@ -900,35 +528,6 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/task-bots/project-coordinator/task-bot-skill-project-coordinator.md",
-    "path": "skills/task-bots/project-coordinator/task-bot-skill-project-coordinator.md",
-    "entity_class": "Skill",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-definition",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task context, declared bot capabilities, competency requirements and constraints."
-    ],
-    "output_contract": [
-      "Reusable task procedure, quality criteria and bounded capability guidance; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "project-coordinator"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
-    "review_required": true
-  },
-  {
     "file_id": "om-file:skills/task-bots/research-analyst/task-bot-skill-research-analyst.md",
     "path": "skills/task-bots/research-analyst/task-bot-skill-research-analyst.md",
     "entity_class": "PromptTemplate",
@@ -950,35 +549,6 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "REVIEW_REQUIRED",
-    "review_required": true
-  },
-  {
-    "file_id": "om-file:skills/task-bots/research-analyst/task-bot-skill-research-analyst.md",
-    "path": "skills/task-bots/research-analyst/task-bot-skill-research-analyst.md",
-    "entity_class": "Skill",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-definition",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task context, declared bot capabilities, competency requirements and constraints."
-    ],
-    "output_contract": [
-      "Reusable task procedure, quality criteria and bounded capability guidance; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "research-analyst"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
     "review_required": true
   },
   {
@@ -1006,35 +576,6 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/task-bots/robotics-researcher/task-bot-skill-robotics-researcher.md",
-    "path": "skills/task-bots/robotics-researcher/task-bot-skill-robotics-researcher.md",
-    "entity_class": "Skill",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-definition",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task context, declared bot capabilities, competency requirements and constraints."
-    ],
-    "output_contract": [
-      "Reusable task procedure, quality criteria and bounded capability guidance; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "robotics-researcher"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
-    "review_required": true
-  },
-  {
     "file_id": "om-file:skills/task-bots/software-engineer/task-bot-skill-software-engineer.md",
     "path": "skills/task-bots/software-engineer/task-bot-skill-software-engineer.md",
     "entity_class": "PromptTemplate",
@@ -1056,35 +597,6 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "REVIEW_REQUIRED",
-    "review_required": true
-  },
-  {
-    "file_id": "om-file:skills/task-bots/software-engineer/task-bot-skill-software-engineer.md",
-    "path": "skills/task-bots/software-engineer/task-bot-skill-software-engineer.md",
-    "entity_class": "Skill",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-definition",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task context, declared bot capabilities, competency requirements and constraints."
-    ],
-    "output_contract": [
-      "Reusable task procedure, quality criteria and bounded capability guidance; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "software-engineer"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
     "review_required": true
   },
   {
@@ -1112,35 +624,6 @@
     "review_required": true
   },
   {
-    "file_id": "om-file:skills/task-bots/study-tutor/task-bot-skill-study-tutor.md",
-    "path": "skills/task-bots/study-tutor/task-bot-skill-study-tutor.md",
-    "entity_class": "Skill",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-definition",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task context, declared bot capabilities, competency requirements and constraints."
-    ],
-    "output_contract": [
-      "Reusable task procedure, quality criteria and bounded capability guidance; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "study-tutor"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
-    "review_required": true
-  },
-  {
     "file_id": "om-file:skills/task-bots/voice-assistant/task-bot-skill-voice-assistant.md",
     "path": "skills/task-bots/voice-assistant/task-bot-skill-voice-assistant.md",
     "entity_class": "PromptTemplate",
@@ -1162,35 +645,6 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "REVIEW_REQUIRED",
-    "review_required": true
-  },
-  {
-    "file_id": "om-file:skills/task-bots/voice-assistant/task-bot-skill-voice-assistant.md",
-    "path": "skills/task-bots/voice-assistant/task-bot-skill-voice-assistant.md",
-    "entity_class": "Skill",
-    "owner_entity_class": "Bot",
-    "component_id": null,
-    "domain": "task-bots",
-    "role": "task-bot-skill-definition",
-    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
-    "input_contract": [
-      "Task context, declared bot capabilities, competency requirements and constraints."
-    ],
-    "output_contract": [
-      "Reusable task procedure, quality criteria and bounded capability guidance; does not grant execution permission."
-    ],
-    "composability": {
-      "composable_with": [
-        {
-          "target_type": "bot",
-          "target_id": "voice-assistant"
-        }
-      ],
-      "rule": "May be selected only by the named task bot through an explicit, reviewed consumer; never grants runtime capability or permission by itself."
-    },
-    "evidence_level": "REPOSITORY_INSPECTED",
-    "io_evidence": "RESOURCE_FRONTMATTER_AND_CONTENT_INSPECTED",
-    "content_review": "REVIEW_REQUIRED_BEFORE_RUNTIME_ACTIVATION",
     "review_required": true
   },
   {

@@ -36,7 +36,8 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | `KnowledgeData` | 21 |
 | `AI` | 20 |
 | `Playbook` | 20 |
-| `PromptTemplate` | 37 |
+| `PromptTemplate` | 28 |
+| `Skill` | 9 |
 | `Agent` | 12 |
 | `PlatformAdapter` | 12 |
 | `ArchitectureMetadata` | 9 |
