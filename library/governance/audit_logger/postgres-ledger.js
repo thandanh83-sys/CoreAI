@@ -84,7 +84,7 @@ export class PostgresAuditLedger {
       event.hash = hashEntry(event);
       await client.query(
         `INSERT INTO ${this.eventsTable}(scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash, plan_digest, approval_id, request_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
-        [event.scopeId, event.sequence, event.eventId, event.actorId, event.eventType, event.actionId, event.capability, event.decision, event.reasonCode, event.recordedAt, event.previousHash, event.hash, event.planDigest, event.approvalId, event.requestId ?? null]
+        [event.scopeId, event.sequence, event.eventId, event.actorId, event.eventType, event.actionId, ...(event.requestId ? [event.requestId] : []), event.capability, event.decision, event.reasonCode, event.recordedAt, event.previousHash, event.hash, event.planDigest, event.approvalId, event.requestId ?? null]
       );
       const update = await client.query(
         `UPDATE ${this.headsTable} SET head_hash=$2, event_count=$3 WHERE scope_id=$1 AND head_hash=$4 RETURNING event_count`,
