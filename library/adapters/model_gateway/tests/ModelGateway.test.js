@@ -94,9 +94,10 @@ test("rejects streaming and unknown request properties", async () => {
 
 test("enforces per-IP rate limits on authenticated model API requests", async () => {
   await withGateway(async base => {
-    const headers = { authorization: "Bearer " + token };
-    const first = await fetch(base + "/v1/models", { headers });
-    const second = await fetch(base + "/v1/models", { headers });
+    const headers = { authorization: "Bearer " + token, "content-type": "application/json" };
+    const body = JSON.stringify({model:"om0-test",messages:[{role:"user",content:"rate test"}]});
+    const first = await fetch(base + "/v1/chat/completions", {method:"POST",headers,body});
+    const second = await fetch(base + "/v1/chat/completions", {method:"POST",headers,body});
     assert.equal(first.status, 200);
     assert.equal(second.status, 429);
     assert.equal((await second.json()).error.code, "RATE_LIMITED");
