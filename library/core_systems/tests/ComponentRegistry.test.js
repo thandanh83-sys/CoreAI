@@ -205,7 +205,13 @@ test("child cores inherit shared services and keep scoped overrides", () => {
 
 
 test("loads canonical submodule IDs alongside file identities",async()=>{
- const record={path:"library/example.js",file_id:"om-file:library/example.js",entity_class:"Core",domain:"core_systems",role:"runtime",lifecycle_state:"active",input_contract:[],output_contract:[]};
+ const record={
+  path:"library/example.js",file_id:"om-file:library/example.js",entity_class:"Core",domain:"core_systems",role:"runtime",
+  lifecycle_state:"active",input_contract:[],output_contract:[],
+  owner:{owner_id:"directory:library/core_systems",owner_ids:["directory:library/core_systems"],owner_type:"library-domain",owner_path:"library/core_systems/",basis:"TEST_FIXTURE",accountable_human_owner:"NOT_DECLARED"},
+  provenance:{origin_kind:"NATIVE_LIBRARY_OR_SUPPORTING_CODE",evidence:"TEST_FIXTURE",source_paths:[],source_verification:"PATH_OR_REGISTRY_CLASSIFICATION_ONLY"},
+  dependency_assessment:{status:"STATIC_IMPORT_SCAN_REQUIRED",manifest_dependencies:[],resolved_component_dependency_ids:[],other_dependency_labels:[],composability_relation_refs:[],static_import_scan:"NOT_PERFORMED"}
+ };
  const map={schema_version:1,file_shards:{count:1,shards:[{path:"shard.json",count:1,first_path:record.path,last_path:record.path}]},
   coverage:{architecture_records:1,tracked_file_paths:1},summary:{file_count:1},
   stable_identity_ledger:{schema_version:1,count:1,records:[{path:record.path,file_id:record.file_id,stable_id:"OM-FILE-000001"}]}};
