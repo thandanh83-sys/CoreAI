@@ -28,7 +28,7 @@ export class FileIdentityRegistry {
   if(typeof mapPath!=="string"||!mapPath.trim()||isAbsolute(mapPath))throw new TypeError("mapPath must be a repository-relative path");
   if(typeof readFileImpl!=="function")throw new TypeError("readFileImpl must be a function");
   this.repositoryRoot=resolve(repositoryRoot);this.mapPath=mapPath;this.readFileImpl=readFileImpl;this.manifest=null;
-  this.recordsById=new Map();this.recordsByPath=new Map();this.loaded=false;
+  this.recordsById=new Map();this.recordsByPath=new Map();this.submodulesById=new Map();this.submodulesByPath=new Map();this.submoduleLoadError=null;this.loaded=false;
  }
  async load() {
   const parsed=JSON.parse(await this.readFileImpl(resolve(this.repositoryRoot,this.mapPath),"utf8"));
@@ -47,7 +47,37 @@ export class FileIdentityRegistry {
   for(const item of all){if(normalizeRepositoryPath(this.repositoryRoot,item.path)!==item.path)throw new Error("Non-canonical file path: "+item.path);
    if(byId.has(item.file_id))throw new Error("Duplicate file identity: "+item.file_id);if(byPath.has(item.path))throw new Error("Duplicate file path: "+item.path);
    byId.set(item.file_id,Object.freeze({...item}));byPath.set(item.path,item.file_id);}
-  this.manifest=Object.freeze(parsed);this.recordsById=byId;this.recordsByPath=byPath;this.loaded=true;return this.getSummary();
+  this.manifest=Object.freeze(parsed);this.recordsById=byId;this.recordsByPath=byPath;this.loaded=true;
+  await this.loadSubmodules();return this.getSummary();
+ }
+ async loadSubmodules(){
+  const path=resolve(this.repositoryRoot,"CATALOG/identity-network.json");
+  let network;
+  try{network=JSON.parse(await this.readFileImpl(path,"utf8"));}
+  catch(error){if(error?.code==="ENOENT"){this.submodulesById.clear();this.submodulesByPath.clear();return 0;}throw error;}
+  if(!Array.isArray(network.submodules))throw new Error("Identity network catalog must define a submodules array");
+  const byId=new Map(),byPath=new Map();
+  for(const record of network.submodules){
+   if(!record||typeof record.path!=="string"||!record.path.startsWith("sources/")||
+    record.id!=="om-submodule:"+record.path||typeof record.pinned_commit!=="string"||!record.pinned_commit.trim()){
+    throw new Error("Invalid submodule identity record: "+String(record?.path));
+   }
+   if(byId.has(record.id)||byPath.has(record.path))throw new Error("Duplicate submodule identity: "+record.path);
+   byId.set(record.id,Object.freeze({...record}));byPath.set(record.path,record.id);
+  }
+  this.submodulesById=byId;this.submodulesByPath=byPath;this.submoduleLoadError=null;return byId.size;
+ }
+ getSubmodule(reference){
+  if(typeof reference!=="string"||!reference.trim())return null;
+  const value=reference.startsWith("om-submodule:")?reference:"om-submodule:"+reference.replace(/^\\//,"");
+  const record=this.submodulesById.get(value);return record||null;
+ }
+ listSubmodules({contentReviewStatus=null,limit=null}={}){
+  let items=[...this.submodulesById.values()];
+  if(contentReviewStatus)items=items.filter(item=>item.content_review_status===contentReviewStatus);
+  items.sort((a,b)=>a.path.localeCompare(b.path));
+  if(limit!==null){if(!Number.isSafeInteger(limit)||limit<0)throw new RangeError("limit must be a non-negative safe integer");items=items.slice(0,limit);}
+  return items;
  }
  getSummary(){if(!this.loaded)return {loaded:false,fileCount:0,shardCount:0};
   return {loaded:true,branch:this.manifest.branch||null,snapshotCommit:this.manifest.source_snapshot_commit||null,
