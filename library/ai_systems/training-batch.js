@@ -161,7 +161,7 @@ export class NonGenerativeTrainingBatchSystem {
             dataset,
             config: getScopedValue(configs, target.id, {}),
             environmentFactory: getScopedValue(environmentFactories, target.id, null),
-            includeArtifactSnapshot
+            includeArtifactSnapshot: includeArtifactSnapshots
           });
           results.push({
             targetId: target.id,
