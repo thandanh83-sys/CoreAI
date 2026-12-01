@@ -98,3 +98,18 @@ test("separated architecture can be attached once to the shared core", () => {
   assert.equal(core.getService("openmind.intelligenceArchitecture"),architecture);
   assert.throws(() => attachIntelligenceArchitecture(core),/already attached/);
 });
+
+test("domain expertise delegates only to an explicitly registered specialist", async () => {
+  const experts = new ExpertRegistry();
+  experts.register({
+    expertInfo:{id:"physics-basics",domain:"Physics",keywords:["physics"]},
+    execute:async ({task,input}) => ({task,input})
+  });
+  const capabilities = createCapabilityRegistry({expertRegistry:experts});
+  const result = await capabilities.execute("domain-expertise",{
+    domain:"physics",task:"explain",input:{topic:"motion"}
+  });
+  assert.equal(result.ok,true);
+  assert.equal(result.expertId,"physics-basics");
+  assert.equal(result.result.input.topic,"motion");
+});
