@@ -336,7 +336,7 @@ Unit and integration tests cover the in-repository contracts. They do not prove 
 
 ## Unified Generative Runtime integration update (2026-12)
 
-The earlier statement that UnifiedRuntime was separate is superseded: `OpenMindGenerativeRuntime` now constructs `UnifiedRuntime` by default and routes public `handle()` / `handlePlatformRequest()` requests through it. The pipeline classifies tasks as `respond`, `plan` or `execute`; only execute can reach HostAgent. Execution requires both the host approval verifier and HostAgent's exact-plan verifier, followed by the existing per-capability authorization and write-approval checks.
+The earlier statement that UnifiedRuntime was separate is superseded: `OpenMindGenerativeRuntime` now constructs `UnifiedRuntime` by default and routes public `handle()` / `handlePlatformRequest()` requests through it. The pipeline classifies tasks as `respond`, `plan` or `execute`; only execute can reach HostAgent. Execution is a two-phase handoff: planning returns `planDigest`, `planRequestId` and `goalDigest`; the execute request must carry the unchanged plan reference in `context.approvedPlan`. Execution requires both the host approval verifier and HostAgent's exact-plan verifier, followed by the existing per-capability authorization and write-approval checks.
 
 Concrete `PlatformProfiler` and `IngressSecurityProxy` modules now enforce allowlisted source/intent, synchronous mode, tenant-scope policy (required by the deployment template), bounded request sizes and opaque asset references. These are application ingress controls, not a network firewall or WAF.
 
