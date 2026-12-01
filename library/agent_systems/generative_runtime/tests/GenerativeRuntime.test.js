@@ -548,7 +548,7 @@ test("factory composes the real catalog with injected generation and governance 
   });
   const status = runtime.getStatus();
 
-  assert.equal(status.runtime, "openmind-generative-runtime");
+  assert.equal(status.runtime, "openmind-generative-ai");
   assert.equal(status.generationConfigured, true);
   assert.equal(status.masterCouncilAvailable, true);
   assert.equal(status.catalog.runtimeComponents, 68);
