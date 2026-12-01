@@ -42,6 +42,8 @@ test("loads agent capabilities from the catalog index without a code-side agent 
  assert.equal(componentLoadReport.errors.length,0);
  assert.equal(componentLoadReport.agentErrors.length,0);
  assert.ok(AgentRegistry.getAllAgentKeys().length>0);
+ assert.equal(AgentRegistry.listAgentIdentities().length,AgentRegistry.getAllAgentKeys().length);
+ assert.ok(AgentRegistry.listAgentIdentities().every(item=>item.id==="agent:"+item.key));
  assert.ok(AgentRegistry.listCapabilities().some(item=>item.capability==="answer-extractive-grounded-qa"));
 });
 
