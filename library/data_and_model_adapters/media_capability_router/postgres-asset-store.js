@@ -24,7 +24,7 @@ function principalScope(principal, tenantId = null) {
 
 function safeFileName(value) {
   if (typeof value !== "string" || !value.trim()) return null;
-  return value.trim().replace(/[\\/\\0-\\x1f\\x7f]/g, "_").slice(0, 120) || null;
+  return value.trim().replace(/[\/\\\u0000-\u001f\u007f]/g, "_").slice(0, 120) || null;
 }
 
 function validateContent(content, mediaType, contentType, maxBytes) {
