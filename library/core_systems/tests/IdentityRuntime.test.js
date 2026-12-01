@@ -28,7 +28,8 @@ function fixture({ authorize = async () => false } = {}) {
   const messageBus = {
     listParticipants: () => participants,
     getStatus: () => ({ status: "registered" }),
-    request: async args => ({ ok: true, status: "delivered", payload: args.payload })
+    request: async args => ({ ok: true, status: "delivered", payload: args.payload }),
+    register: participant => participant
   };
   const masterCouncil = {
     resolveAll: () => [{ id: "master:knowledge", domain: "knowledge" }, { id: "master:quality", domain: "quality" }],
@@ -51,14 +52,14 @@ test("resolves stable file identity and its declared relationships", () => {
 
 test("resolves participant IDs and exposes fail-closed permission checks", async () => {
   const { runtime } = fixture();
-  assert.equal(runtime.resolve("agent:a").kind, "participant");
+  assert.equal(runtime.resolveIdentity("agent:a").kind, "runtime_participant");
   const denied = await runtime.checkPermission({
-    principal: { id: "user-1" }, action: "identity.message.send", resource: { to: "agent:b" }
+    principal: { id: "user-1" }, action: "identity.message.send", reference: "OM-FILE-000001"
   });
   assert.equal(denied.allowed, false);
   const allowedRuntime = fixture({ authorize: async () => true }).runtime;
   assert.equal((await allowedRuntime.checkPermission({
-    principal: { id: "user-1" }, action: "identity.message.send", resource: {}
+    principal: { id: "user-1" }, action: "identity.message.send", reference: "OM-FILE-000001"
   })).effect, "allow");
 });
 
