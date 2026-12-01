@@ -60,3 +60,11 @@ npm --prefix library/agent_systems test
 ```
 
 Use `runtime.probeProviders()` to check configured model endpoints and `runtime.checkReadiness({probeProviders:true})` for readiness diagnostics. See [deployment instructions](../../../deploy/README.md). CI tests cover the HTTP boundary, adapter contracts and PostgreSQL ledger transactions; they do not establish the security of your external identity/execution extensions or prove a live production deployment.
+
+## Readiness and canonical ingress
+
+`handle()` is the canonical request entrypoint and delegates to the default `UnifiedRuntime` instance created by the Generative Runtime composition root. The HTTP API calls this same method. `handlePlatformRequest()` is a compatibility alias. The older private request implementation is not the public ingress path.
+
+`checkReadiness({probeProviders:true})` verifies provider reachability when requested. Production hosts should also require the shared audit ledger and execution host. When media is enabled, pass `requireMultimodal:true`; readiness then requires tenant-aware asset resolution, generated-asset storage, image description, audio transcription, audio synthesis and document extraction adapters. Optional, unconfigured modalities are reported as not configured rather than ready.
+
+`PostgresAuditLedger.healthCheck()` checks that both shared tables exist and that the current database role can read/append events, update the per-scope chain head, cannot update/delete audit events, cannot delete chain heads, and is not a privileged database role or schema creator.
