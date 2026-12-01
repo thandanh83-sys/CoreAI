@@ -134,6 +134,8 @@ Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`
 ## Đọc sâu hơn
 
 - [Unified Runtime Architecture HLD — bản thiết kế chuẩn](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md)
+- [Proxy và Model Gateway](docs/PROXY_ARCHITECTURE.md)
+- [Multimodal Adapter Registry](library/data_and_model_adapters/multimodal_adapter_registry/README.md)
 - [Sơ đồ runtime và cộng tác Agent](docs/OPENMIND_RUNTIME_ARCHITECTURE.md)
 - [Tổng quan kiến trúc](docs/OPENMIND_OVERVIEW.md)
 - [Kiến trúc thư viện](docs/LIBRARY_ARCHITECTURE.md)
