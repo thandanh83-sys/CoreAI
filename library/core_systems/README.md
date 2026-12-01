@@ -13,6 +13,8 @@
 - `local-agent-runtime` — kết nối quyết định cục bộ, persistence đã validate và tick do caller điều khiển.
 - `python-runtime-adapter` — gọi local Python bridge đã review qua JSON I/O có giới hạn.
 - `request-response-bus` — request/reply có correlation ID qua transport cục bộ được cung cấp.
+- `file_identity_registry` + `identity_message_bus` — tra cứu ID tệp/participant, giao tiếp typed theo ID và optional durable outbox.
+- `identity_runtime` — API hợp nhất `identify`, `getPermissions`, `checkPermission`, `sendMessage`, `sendTask`, `registerTaskHandler` và điều phối Master đa miền; quyền luôn do host cung cấp, mặc định từ chối khi thiếu quyết định.
 
 Đây là primitive, **không phải distributed control plane**. Side effect phải được khai báo rõ và failure behavior phải có test.
 
