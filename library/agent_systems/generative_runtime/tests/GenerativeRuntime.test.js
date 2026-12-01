@@ -105,7 +105,7 @@ function makeCatalogs() {
   };
 }
 
-function makeRuntime({ conversation = null, masterCouncil = null, eventBus = null, mediaRouter = null, hostAgent = null, auditLogger = null, verifyPlanApproval = null, platformProfiler = null, ingressSecurityProxy = null } = {}) {
+function makeRuntime({ conversation = null, masterCouncil = null, eventBus = null, mediaRouter = null, hostAgent = null, auditLogger = null, verifyPlanApproval = null, platformProfiler = null, ingressSecurityProxy = null, core = null, botRuntime = null } = {}) {
   const component = {
     id: "local-knowledge-agent",
     type: "agent",
@@ -136,6 +136,8 @@ function makeRuntime({ conversation = null, masterCouncil = null, eventBus = nul
     catalogs: makeCatalogs(),
     registry,
     componentRegistry,
+    core,
+    botRuntime,
     conversation,
     masterCouncil,
     eventBus,
@@ -292,6 +294,39 @@ test("explicit bot requests do not report a successful answer without a model or
   assert.equal(result.ok, false);
   assert.equal(result.code, "BOT_CAPABILITY_UNAVAILABLE");
   assert.equal(result.bot.id, "study-tutor");
+});
+
+test("registers task bots on the shared identity bus and gates execution to Masters",async()=>{
+  const participants=new Map();
+  const bus={
+    listParticipants:()=>[...participants.values()].map(item=>({id:item.id})),
+    register:record=>{participants.set(record.id,record);return {id:record.id};}
+  };
+  const identities={loaded:true,fileIdForPath:path=>path==="library/agent_systems/unified_bot_runtime/index.js"?"om-file:"+path:null};
+  const calls=[];
+  const botRuntime={
+    listBots:()=>[{id:"study-tutor",domain:"education"}],
+    getBotStatus:id=>({id,status:"PARTIALLY_AVAILABLE"}),
+    receiveMessage:message=>{calls.push({kind:"message",message});return {ok:true,...message};},
+    getMessages:()=>[{from:"om-master:openmind-primary",content:"prior instruction"}],
+    run:async options=>{calls.push({kind:"run",options});return {ok:true,botId:options.botId};}
+  };
+  const services=new Map([["identityMessageBus",bus],["fileIdentityRegistry",identities]]);
+  const core={getService:id=>services.get(id)||null,registerService:(id,value)=>services.set(id,value)};
+  const runtime=makeRuntime({core,botRuntime});
+  assert.equal(runtime.botMessageRegistrationReport.status,"registered");
+  assert.deepEqual(runtime.botMessageRegistrationReport.registered.map(item=>item.botId),["bot:study-tutor"]);
+  const participant=participants.get("bot:study-tutor");
+  const described=await participant.handler({type:"bot.describe",from:"om-master:openmind-primary",fromRole:"master-primary",traceId:"describe-1",payload:{}});
+  assert.equal(described.id,"study-tutor");
+  const denied=await participant.handler({type:"bot.run",from:"agent:local-knowledge",fromRole:"specialist-agent",traceId:"run-denied",payload:{input:{question:"test"}}});
+  assert.equal(denied.code,"BOT_RUN_REQUIRES_MASTER");
+  const message=await participant.handler({type:"bot.message",from:"om-master:openmind-primary",fromRole:"master-primary",traceId:"message-1",payload:{content:"Solve this task"}});
+  assert.equal(message.ok,true);
+  const result=await participant.handler({type:"bot.run",from:"om-master:openmind-primary",fromRole:"master-primary",traceId:"run-1",payload:{input:{question:"Explain"}}});
+  assert.equal(result.ok,true);
+  assert.equal(calls[0].kind,"message");
+  assert.equal(calls[1].options.input.messages.length,1);
 });
 
 test("runtime exposes independent bot dispatch and collaboration APIs", async () => {
