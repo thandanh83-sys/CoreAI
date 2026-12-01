@@ -598,7 +598,7 @@ export class OpenMindGenerativeRuntime {
           };
         }
         if (intent === "generative.execute") {
-          const approvedPlan = request.context?.approvedPlan;
+          const approvedPlan = request.context?.hints?.approvedPlan;
           if (!isRecord(approvedPlan) || !isRecord(approvedPlan.plan) || !Array.isArray(approvedPlan.plan.nodes)) {
             return {ok: false, code: "APPROVED_PLAN_REQUIRED"};
           }
