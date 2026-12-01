@@ -120,10 +120,12 @@ Every file identity is discoverable through \`FileIdentityRegistry\`; only runti
 
 - `runtime.handle(envelope, { principal, signal, planApproval })` — canonical application request entrypoint.
 - `runtime.generate({ sessionId, message, ... })` — trusted direct text-generation API.
-- `runtime.plan(goal, options)` — produce a plan proposal; does not execute it.
-- `runtime.run(goal, options)` — ask the Master Council to verify and execute an approved plan through HostAgent.
+- `runtime.plan(goal, options)` — produce a plan proposal; when multiple domain Masters match, the Council automatically collects bounded parallel proposals and asks the primary Master to reconcile a non-executable draft.
+- `runtime.run(goal, options)` — verify and execute an approved single-domain plan through HostAgent. A multi-domain goal returns `MULTI_DOMAIN_TASKS_REQUIRED` unless explicit per-domain tasks are supplied in `options.tasks`; those tasks run with bounded concurrency and isolated outcomes.
 - `runtime.runBot(input, options)`, `runtime.collaborateBots(options)`, `runtime.runProject(options)` — bounded bot operations.
 - `runtime.runLiterarySpecialist(options)` — invoke the available domain specialist network.
+- `runtime.planCollaboratively(goal, options)`, `runtime.runIndependent(tasks, options)`, `runtime.getIdentitySnapshot()` — explicit collaboration and runtime identity diagnostics.
+- `core.getService("identityRuntime")` — resolve file/participant IDs and relationships, query host-resolved permissions, check authorization, send typed tasks, and register task handlers. The host injects `resolveIdentityPermissions` and `authorizeIdentityAction`; no resolver or positive decision means no permission is granted.
 - `runtime.search(query, options)`, `runtime.getStatus()`, `runtime.getArchitecture()` — read-only discovery and diagnostics.
 
 ## 7. Multimodal asset ingress
