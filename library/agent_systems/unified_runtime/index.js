@@ -35,9 +35,7 @@ export class UnifiedRuntime {
     requiredMethod(agentBotDispatcher, "evaluate", "agentBotDispatcher");
     requiredMethod(contextRanker, "synthesize", "contextRanker");
     requiredMethod(governanceGate, "evaluate", "governanceGate");
-    if (!hostAgent || (typeof hostAgent.run !== "function" && typeof hostAgent.runApprovedPlan !== "function")) {
-      throw new TypeError("hostAgent must implement run() or runApprovedPlan()");
-    }
+    requiredMethod(hostAgent, "runApprovedPlan", "hostAgent");
     requiredMethod(outputEgress, "process", "outputEgress");
     if (auditLogger !== null) requiredMethod(auditLogger, "record", "auditLogger");
     if (typeof clock !== "function") throw new TypeError("clock must be a function");
@@ -193,12 +191,9 @@ export class UnifiedRuntime {
         synthesis,
         requestId
       };
-      execution = typeof this.hostAgent.runApprovedPlan === "function"
-        ? await this.hostAgent.runApprovedPlan(approved, {principal, input: envelope.input, context: envelope.context || {}, signal})
-        : await this.hostAgent.run(
-            {intent: request.goal.intent, requestedCapabilities: request.requestedCapabilities},
-            {principal, input: envelope.input, context: envelope.context || {}, signal, planApproval: governance.approval || null, approvedPlan: approved}
-          );
+      execution = await this.hostAgent.runApprovedPlan(approved, {
+        principal, input: envelope.input, context: envelope.context || {}, signal
+      });
     } catch {
       await this._audit({principal, requestId, decision: "failed", reasonCode: "host-execution-failed"});
       return this._safeFailure("HOST_EXECUTION_FAILED", "host-execution", requestId);
