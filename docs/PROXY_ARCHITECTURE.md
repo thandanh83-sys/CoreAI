@@ -39,16 +39,16 @@ This is an architecture and gap-analysis catalog, **not a claim that OpenMind cu
 
 ## Recommended implementation sequence
 
-1. The narrow model gateway is implemented at `library/adapters/model_gateway/`; it binds only to `127.0.0.1` or `::1`, requires a 32-character bearer token and a host authorization callback, limits request size and model selection, and rejects streaming and unknown routes.
-2. The gateway forwards only `POST /v1/chat/completions` to an injected provider router. It does not accept upstream URLs from callers and does not implement CONNECT, SOCKS, TLS interception or arbitrary egress.
-3. The host must manage `OPENMIND_GATEWAY_TOKEN`, provider credentials, process supervision, network namespace and operational monitoring.
+1. The narrow model gateway is implemented at `library/adapters/model_gateway/`; it binds only to `127.0.0.1` or `::1`, requires a 32-character bearer token and a host authorization callback, limits request size, selected model, concurrent requests and per-IP request rate, and rejects streaming and unknown routes.
+2. The gateway forwards only `POST /v1/chat/completions` to `ModelProviderRouter`; the configured `openai-compatible-provider.js` performs the upstream HTTP(S) request. It does not accept upstream URLs from callers and does not implement CONNECT, SOCKS, TLS interception or arbitrary egress.
+3. The host must manage `OPENMIND_GATEWAY_TOKEN`, provider credentials, process supervision, network namespace and operational monitoring. Start it from `library/` with `npm run gateway:start`.
 4. Streaming protocols and remote gateway binding remain disabled until a separate threat model, TLS/identity deployment and cancellation/backpressure tests exist.
 5. Treat database/vector, crawl, mobile OS, VPN, packet-level and service-mesh integrations as independent adapters with their own platform-specific tests.
 6. Keep privileged and restricted categories disabled until an owner, threat model, rollback plan and security review are recorded.
 
 ## Validation
 
-`scripts/validate-proxy-catalog.py` checks the 200-item inventory, unique IDs, seven group counts, status/risk totals and repository path references. Gateway integration tests are in `library/adapters/model_gateway/tests/ModelGateway.test.js`; provider probe tests are in `library/data_and_model_adapters/model_provider_router/tests/ModelProviderRouter.test.js`. These tests validate the loopback model gateway, not arbitrary network proxy behavior or production deployment.
+`scripts/validate-proxy-catalog.py` checks the 200-item inventory, unique IDs, seven group counts, status/risk totals and repository path references. Gateway integration tests are in `library/adapters/model_gateway/tests/ModelGateway.test.js`; they cover authentication, model authorization, rate/concurrency limits and safe routing. Provider probe tests are in `library/data_and_model_adapters/model_provider_router/tests/ModelProviderRouter.test.js`. These tests validate the loopback model gateway, not arbitrary network proxy behavior or production deployment.
 
 ## Mapping precision correction
 
