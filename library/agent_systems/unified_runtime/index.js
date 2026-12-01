@@ -26,6 +26,7 @@ export class UnifiedRuntime {
     multimodalProcessor = null,
     outputEgress,
     auditLogger = null,
+    requireDistributedAudit = false,
     clock = () => new Date(),
     maxFeedbackRounds = 2
   } = {}) {
@@ -41,6 +42,7 @@ export class UnifiedRuntime {
     if (multimodalProcessor !== null) requiredMethod(multimodalProcessor, "processParts", "multimodalProcessor");
     requiredMethod(outputEgress, "process", "outputEgress");
     if (auditLogger !== null) requiredMethod(auditLogger, "record", "auditLogger");
+    if (typeof requireDistributedAudit !== "boolean") throw new TypeError("requireDistributedAudit must be boolean");
     if (typeof clock !== "function") throw new TypeError("clock must be a function");
     if (!Number.isInteger(maxFeedbackRounds) || maxFeedbackRounds < 0 || maxFeedbackRounds > 5) {
       throw new RangeError("maxFeedbackRounds must be between 0 and 5");
@@ -48,7 +50,7 @@ export class UnifiedRuntime {
     Object.assign(this, {
       requestValidator, platformProfiler, ingressSecurityProxy, metaOrchestrator,
       specialistAI, agentBotDispatcher, contextRanker, governanceGate, hostAgent,
-      multimodalProcessor, outputEgress, auditLogger, clock, maxFeedbackRounds
+      multimodalProcessor, outputEgress, auditLogger, requireDistributedAudit, clock, maxFeedbackRounds
     });
   }
 
