@@ -193,7 +193,9 @@
           "event_reporting",
           "policy_gates"
         ]
-      }
+      },
+      "entity_id": "bot:research-analyst",
+      "entity_type": "bot"
     },
     {
       "id": "study-tutor",
@@ -287,7 +289,9 @@
           "event_reporting",
           "policy_gates"
         ]
-      }
+      },
+      "entity_id": "bot:study-tutor",
+      "entity_type": "bot"
     },
     {
       "id": "software-engineer",
@@ -387,7 +391,9 @@
           "event_reporting",
           "policy_gates"
         ]
-      }
+      },
+      "entity_id": "bot:software-engineer",
+      "entity_type": "bot"
     },
     {
       "id": "document-analyst",
@@ -481,7 +487,9 @@
           "event_reporting",
           "policy_gates"
         ]
-      }
+      },
+      "entity_id": "bot:document-analyst",
+      "entity_type": "bot"
     },
     {
       "id": "content-studio",
@@ -573,7 +581,9 @@
           "event_reporting",
           "policy_gates"
         ]
-      }
+      },
+      "entity_id": "bot:content-studio",
+      "entity_type": "bot"
     },
     {
       "id": "voice-assistant",
@@ -663,7 +673,9 @@
           "event_reporting",
           "policy_gates"
         ]
-      }
+      },
+      "entity_id": "bot:voice-assistant",
+      "entity_type": "bot"
     },
     {
       "id": "multimodal-observer",
@@ -752,7 +764,9 @@
           "event_reporting",
           "policy_gates"
         ]
-      }
+      },
+      "entity_id": "bot:multimodal-observer",
+      "entity_type": "bot"
     },
     {
       "id": "project-coordinator",
@@ -850,7 +864,9 @@
           "event_reporting",
           "policy_gates"
         ]
-      }
+      },
+      "entity_id": "bot:project-coordinator",
+      "entity_type": "bot"
     },
     {
       "id": "robotics-researcher",
@@ -937,7 +953,9 @@
           "event_reporting",
           "policy_gates"
         ]
-      }
+      },
+      "entity_id": "bot:robotics-researcher",
+      "entity_type": "bot"
     }
   ],
   "source_policy": {
