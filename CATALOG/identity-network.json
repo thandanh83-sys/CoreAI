@@ -24,8 +24,39 @@
     "A file ID identifies metadata and provenance; it is not an execution capability, permission, or proof that the file is loaded.",
     "Runtime participants register an actor ID, implementation stable file ID, role, domain, message allowlist, event allowlist, and handler.",
     "A source file is not automatically an autonomous agent. Only executable components with explicit contracts may become runtime participants.",
-    "Submodule IDs identify pinned external repository boundaries; their internal files are not included in the parent repository map."
+    "Submodule IDs identify pinned external repository boundaries; their internal files are not included in the parent repository map.",
+    "OpenMindIdentityRuntime resolves file and active participant namespaces, but identity metadata never grants permissions.",
+    "Permission lookup and authorization are host-owned callbacks; missing permission data or a non-positive authorization decision fails closed."
   ],
+  "runtime_api": {
+    "service_id": "identityRuntime",
+    "implementation_file_id": "om-file:library/core_systems/identity_runtime.js",
+    "class": "OpenMindIdentityRuntime",
+    "registered_by": "createOpenMindMasterNetwork() on OpenMindCore",
+    "identity_lookup": [
+      "identify(reference)",
+      "resolveIdentity(reference)",
+      "describeNetwork()"
+    ],
+    "permission_api": {
+      "lookup": "getPermissions({principal,reference,context})",
+      "decision": "checkPermission({principal,action,reference,context})",
+      "host_callbacks": [
+        "resolveIdentityPermissions",
+        "authorizeIdentityAction"
+      ],
+      "default": "FAIL_CLOSED; identity IDs and role metadata never imply permissions"
+    },
+    "task_api": {
+      "send": "sendTask({principal,from,to,taskId,type,task,options})",
+      "receive": "registerTaskHandler({id,fileId,role,domain,allowedTypes,handler})",
+      "authorization": "SENDER_AND_RECEIVER_POLICY_CHECKS; recipient message-type allowlist still applies"
+    },
+    "master_api": {
+      "parallel_planning": "planAcrossDomains({principal,goal,maxMasters,context})",
+      "independent_execution": "runIndependentTasks({principal,tasks,maxConcurrency,context})"
+    }
+  },
   "masters": [
     {
       "id": "om-master:openmind-primary",
@@ -283,7 +314,8 @@
       "agent.message",
       "bot.describe",
       "bot.message",
-      "bot.run"
+      "bot.run",
+      "identity.task"
     ],
     "event_types": [
       "master.broadcast",
@@ -311,7 +343,8 @@
       "automatic durable delivery unless callers use enqueueDurable() and a worker calls processDurableQueue()",
       "durable consumer-side inbox acknowledgement for federated broadcasts",
       "exactly-once delivery or automatic semantic deduplication",
-      "production database credentials, queue worker supervision and operational monitoring"
+      "production database credentials, queue worker supervision and operational monitoring",
+      "built-in persistent permission store; permission resolution and authorization remain host-injected"
     ],
     "runtime_registration": {
       "masters": "REGISTERED_AS_IDENTITY_MESSAGE_BUS_PARTICIPANTS",
@@ -363,8 +396,8 @@
   "orchestration": {
     "strategy": "PRIMARY_CONDUCTOR_WITH_DOMAIN_SECONDARIES",
     "max_parallel_masters": 3,
-    "planning": "PARALLEL_SECONDARY_PROPOSALS_THEN_PRIMARY_PLAN_RECONCILIATION",
-    "execution": "INDEPENDENT_APPROVED_TASKS",
+    "planning": "COUNCIL_PLAN_AUTO_FANS_OUT_TO_MATCHED_DOMAINS_THEN_PRIMARY_RECONCILIATION; BOUNDED_BY_MAX_PARALLEL_MASTERS",
+    "execution": "SINGLE_DOMAIN_RUN_OR_EXPLICIT_INDEPENDENT_APPROVED_TASKS; MULTI_DOMAIN_RUN_REQUIRES_TASK_DECOMPOSITION",
     "failure_policy": "PRESERVE_PARTIAL_RESULTS_AND_ISOLATE_FAILURES",
     "authority_boundary": "Every Master must pass plan verification, capability policy, authorization and HostAgent. Identity and message delivery never grant execution permission.",
     "primary_reconciliation": "ENABLED_AFTER_SUCCESSFUL_SECONDARY_PROPOSALS; RETURNS_A_PLAN_DRAFT_ONLY",
