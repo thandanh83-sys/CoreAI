@@ -10,7 +10,7 @@ import { presentContent } from "../presentation/index.js";
 import { ExpertRegistry } from "../../expert_systems/index.js";
 import { createCapabilityRegistry } from "../index.js";
 import { NonGenerativeAIRegistry } from "../../ai_systems/index.js";
-import { classifyIntelligenceEntity } from "../../intelligence_architecture/index.js";
+import { attachIntelligenceArchitecture, classifyIntelligenceEntity } from "../../intelligence_architecture/index.js";
 
 test("synthesis groups matching claims and exposes conflicting values", () => {
   const result = synthesizeEvidence({sources:[
@@ -86,4 +86,15 @@ test("existing Vietnamese literature specialist network can register as domain e
   const result = registerVietnameseLiteratureExperts({registry,knowledge:{}});
   assert.equal(result.registered.length,10);
   assert.ok(registry.resolve("Poetics and Literary Dictionary"));
+});
+
+test("separated architecture can be attached once to the shared core", () => {
+  const services = new Map();
+  const core = {
+    getService:name => services.get(name) ?? null,
+    registerService:(name,value) => services.set(name,value)
+  };
+  const architecture = attachIntelligenceArchitecture(core);
+  assert.equal(core.getService("openmind.intelligenceArchitecture"),architecture);
+  assert.throws(() => attachIntelligenceArchitecture(core),/already attached/);
 });
