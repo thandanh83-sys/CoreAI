@@ -135,6 +135,7 @@ Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`
 
 - [Kiến trúc AI tạo sinh hợp nhất](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md)
 - [Hướng dẫn triển khai API và PostgreSQL](deploy/README.md)
+- [Production acceptance và security gates](docs/OPENMIND_PRODUCTION_ACCEPTANCE.md)
 - [Unified Runtime Architecture HLD — bản thiết kế chuẩn](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md)
 - [Proxy và Model Gateway](docs/PROXY_ARCHITECTURE.md)
 - [Multimodal Adapter Registry](library/data_and_model_adapters/multimodal_adapter_registry/README.md)
