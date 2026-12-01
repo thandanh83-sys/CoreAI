@@ -1,0 +1,155 @@
+# OpenMind Generative AI — Unified System Architecture
+
+**Canonical application entrypoint:** `library/agent_systems/generative_runtime/index.js`  
+**Export:** `OpenMindGenerativeRuntime`  
+**Architecture status:** unified application composition with explicit implementation limits  
+**Branch:** `main`
+
+## 1. Architecture decision
+
+OpenMind is organized as one governed generative-AI application with one canonical request entrypoint and multiple replaceable specialist capabilities.
+
+The public application entrypoint is `OpenMindGenerativeRuntime`. Clients and host adapters should enter through `handle(envelope, options)` (or the compatibility method `handlePlatformRequest`). Direct methods such as `reply`, `plan`, `run`, `runBot` and `collaborateBots` are internal/application APIs for trusted callers and tests; they are not substitutes for host authentication.
+
+The system is not a free-running collection of agents. Registry, Master Council, specialist handlers, bots, knowledge, model providers, memory and tools are composed behind the generative runtime. Each keeps its own contract and trust boundary.
+
+## 2. Unified five-layer architecture
+
+```mermaid
+flowchart TB
+  CLIENT["Web / CLI / Platform Adapter"]
+  subgraph L1["1 · REQUEST & SECURITY"]
+    PREFLIGHT["Request preflight"]
+    AUTH["Host-authenticated principal binding"]
+    MEDIA["Authorized media ingress"]
+  end
+  subgraph L2["2 · ORCHESTRATION"]
+    PROFILE["Host/runtime profile"]
+    ROUTER["OpenMindGenerativeRuntime"]
+    MASTER["Master Council / intent routing"]
+    REGISTRY["AgentRegistry + Component Registry + Catalog"]
+  end
+  subgraph L3["3 · INTELLIGENCE & COLLABORATION"]
+    CONV["GenerativeConversation / GenerativeAI"]
+    PROVIDER["ModelProviderRouter / configured model"]
+    SPECIALIST["Specialist & Knowledge Network"]
+    BOTS["UnifiedBotRuntime / bounded bot collaboration"]
+    RANK["Catalog grounding + context synthesis + ResponseNormalizer"]
+  end
+  subgraph L4["4 · GOVERNANCE & EXECUTION"]
+    PLAN["Plan creation and validation"]
+    APPROVAL["Trusted plan approval + capability policy"]
+    HOST["HostAgent"]
+    HANDLERS["Host-injected capability handlers"]
+  end
+  subgraph L5["5 · OUTPUT & AUDIT"]
+    OUTPUT["Normalized answer / plan / execution result"]
+    EVENTS["Request lifecycle events"]
+    AUDIT["Metadata-only HostAgent audit hooks"]
+  end
+  CLIENT --> PREFLIGHT --> AUTH --> MEDIA --> PROFILE --> ROUTER
+  ROUTER <--> REGISTRY
+  ROUTER --> MASTER
+  MASTER --> CONV
+  CONV <--> PROVIDER
+  MASTER --> SPECIALIST
+  MASTER --> BOTS
+  SPECIALIST --> RANK
+  BOTS --> RANK
+  CONV --> RANK
+  RANK --> PLAN --> APPROVAL --> HOST --> HANDLERS
+  RANK --> OUTPUT
+  HANDLERS --> OUTPUT
+  OUTPUT --> EVENTS
+  HOST --> AUDIT
+  EVENTS -.-> ROUTER
+```
+
+### Layer responsibilities and repository mapping
+
+| Layer | Main responsibility | Current implementation |
+|---|---|---|
+| 1. Request & Security | Validate envelope, bind trusted identity, process authorized media references | `PlatformRequestValidator`, host platform adapters, `MediaCapabilityRouter` |
+| 2. Orchestration | Select task path, retrieve catalog context, route to Master/specialist/bot capabilities | `OpenMindGenerativeRuntime`, `OpenMindMasterCouncil`, `AgentRegistry`, component registry |
+| 3. Intelligence & Collaboration | Generate text, retrieve knowledge, run specialist handlers and bounded bot collaboration | `GenerativeConversation`, `GenerativeAI`, `ModelProviderRouter`, `UnifiedBotRuntime`, Vietnamese literature knowledge/specialists |
+| 4. Governance & Execution | Validate generated plans, verify approval and authorize each capability before side effects | Master plan verifier, `HostAgent`, `ScopeRouter`, `SafetyInvariantChecker`, `AuditLogger` |
+| 5. Output & Audit | Normalize responses, report status and publish privacy-conscious lifecycle metadata | `ResponseNormalizer`, Core EventBus, HostAgent audit hooks |
+
+## 3. Canonical request flow
+
+1. A platform host authenticates the caller and supplies a trusted principal separately from the client envelope.
+2. `handle()` delegates to `handlePlatformRequest()`; the request validator checks schema, size, actor and tenant binding.
+3. Media references are resolved only by the host-owned media router and authorized modality handlers. Unsupported media and async requests fail explicitly.
+4. The runtime preprocesses text, retrieves read-only catalog/knowledge context and resolves the appropriate task path.
+5. For ordinary generation, `GenerativeConversation` calls `GenerativeAI` and the configured `ModelProviderRouter`. If no provider is configured or the provider fails, the runtime must report unavailability/failure rather than fabricate a model result.
+6. Specialist and bot paths use registered handlers. Bot-to-bot collaboration is bounded by the bot runtime's policy, delegation, concurrency and timeout limits.
+7. Planning uses the Master Council and the live AgentRegistry. Catalog entries, historical source code and bot blueprints are not executable capabilities.
+8. Execution requires a trusted approval for the exact generated plan. HostAgent then checks handler presence, capability effect policy, authorization, optional scope routing, safety invariants and write approval before invoking a host-injected handler.
+9. Results pass through response normalization. Lifecycle events contain bounded metadata rather than prompts, generated content, credentials or raw assets.
+
+## 4. Capability and trust boundaries
+
+- **Model providers generate content; they do not grant authority.**
+- **Specialists and bots return evidence, analysis and proposals.** They do not directly perform external writes.
+- **Master Council plans are drafts until a trusted verifier approves the exact plan.**
+- **HostAgent is the only side-effect execution boundary.** The host supplies authorization, approval verification, handlers and any required sandbox.
+- **Capability Registry is discovery, not permission.** A registered capability must still be enabled, have a handler and pass policy checks.
+- **Media assets use opaque, tenant-scoped references.** Request data cannot supply arbitrary filesystem paths or upstream URLs.
+- **Audit events are metadata-only.** The current local AuditLogger hash chain is not a distributed immutable ledger or a cryptographic signature service.
+
+## 5. Cross-cutting services
+
+| Service | Responsibility | Current boundary |
+|---|---|---|
+| Capability Registry | Discover live agents, components and declared capabilities | Live AgentRegistry/component registry; catalogs remain reference data |
+| Shared Context | Carry request-scoped context, evidence and run metadata | In-memory/Core context and local knowledge; not a distributed context fabric |
+| Memory & Knowledge | Retrieve scoped knowledge and maintain bounded state | Existing local knowledge and memory components; vector retrieval/distributed memory are not implied |
+| Provider Router | Select an explicitly registered model adapter | Provider configuration is host/environment-owned; connectivity must be probed separately |
+| Event & Audit | Correlate lifecycle and governed execution | EventBus is telemetry; HostAgent AuditLogger is local metadata journaling |
+| Multimodal | Process image/audio/video/document references | Requires explicit modality handler, tenant-aware asset storage and authorization |
+
+## 6. Runtime API
+
+- `runtime.handle(envelope, { principal, signal, planApproval })` — canonical application request entrypoint.
+- `runtime.generate({ sessionId, message, ... })` — trusted direct text-generation API.
+- `runtime.plan(goal, options)` — produce a plan proposal; does not execute it.
+- `runtime.run(goal, options)` — ask the Master Council to verify and execute an approved plan through HostAgent.
+- `runtime.runBot(input, options)`, `runtime.collaborateBots(options)`, `runtime.runProject(options)` — bounded bot operations.
+- `runtime.runLiterarySpecialist(options)` — invoke the available domain specialist network.
+- `runtime.search(query, options)`, `runtime.getStatus()`, `runtime.getArchitecture()` — read-only discovery and diagnostics.
+
+## 7. Implementation status — do not overstate
+
+| Capability | Status | Qualification |
+|---|---|---|
+| Canonical generative application entrypoint | Implemented | `OpenMindGenerativeRuntime` composes existing services |
+| Request envelope validation and trusted-principal binding | Implemented with limits | Host authentication remains external |
+| Master Council and live capability routing | Implemented with limits | Uses configured profiles and registered capabilities |
+| Provider-backed generation | Implemented with limits | Provider configuration and connectivity are environment-dependent |
+| Specialist and bot collaboration | Implemented with limits | Only registered handlers; bounded delegation |
+| Knowledge and catalog grounding | Implemented with limits | Existing lexical/local retrieval is not automatically vector RAG |
+| Plan approval and HostAgent execution | Implemented with limits | Trusted host verifier, policies, handlers and audit hooks must be injected |
+| Multimodal processing | Adapter-dependent | Missing modality handler returns unsupported/unavailable |
+| Platform Profiler as a separate service | Design / host metadata only | No independent universal profiler is claimed |
+| Network ingress/egress proxy | Not provided by this application runtime | Model gateway is a separate narrow loopback adapter; catalog proxy entries are not deployed proxies |
+| Distributed durable audit ledger | Not implemented | Local audit metadata journal is not a distributed immutable ledger |
+| Async distributed job execution | Not implemented | Requires a queue/worker adapter |
+| Production deployment and isolation | Environment-dependent | CI does not prove production readiness |
+
+`library/agent_systems/unified_runtime/` remains a separately testable orchestration engine with stricter stage adapters. It is not silently substituted for the existing Generative Runtime request path. Any future composition must preserve the same trusted-principal, exact-plan approval and HostAgent execution boundaries; there must not be two competing public ingress paths.
+
+## 8. Validation
+
+Run the agent-system tests:
+
+```bash
+npm --prefix library/agent_systems test
+```
+
+Run the broader repository workflow:
+
+```bash
+# GitHub Actions: OpenMind Checks
+```
+
+A passing unit test or CI job confirms only the tested repository behavior. It does not prove that a provider endpoint is reachable, that credentials are valid, that optional host hooks are configured, or that the system has been deployed securely.
