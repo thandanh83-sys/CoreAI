@@ -137,3 +137,11 @@ test("processes scoped media before planning and passes extracted results to Hos
   assert.equal(plannedInput.parts[0].output.transcript, "hello");
   assert.equal(executedInput.parts[0].output.transcript, "hello");
 });
+
+
+test("exposes the platform adapter contract using the host-authenticated principal", async () => {
+  const {runtime} = setup();
+  const result = await runtime.handlePlatformRequest(envelope(), {principal});
+  assert.equal(result.ok, true);
+  assert.equal(result.status, "completed");
+});
