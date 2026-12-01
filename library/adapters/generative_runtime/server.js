@@ -102,6 +102,7 @@ export function createGenerativeApiServer({
   runtime,
   hostAdapter,
   maxBodyBytes = DEFAULT_MAX_BODY_BYTES,
+  maxAssetBytes = DEFAULT_MAX_ASSET_BYTES,
   rateLimit = DEFAULT_RATE_LIMIT,
   clock = () => Date.now()
 } = {}) {
