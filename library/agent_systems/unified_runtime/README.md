@@ -21,6 +21,8 @@ The feedback loop is bounded by `maxFeedbackRounds` (0–5). A revise decision r
 Each dependency is injected so the runtime can be tested without network providers or real side effects.
 
 - `requestValidator.assertAuthenticatedPrincipal(envelope, trustedPrincipal)` returns the trusted principal or throws.
+- `handlePlatformRequest(envelope, {principal, signal})` is the entry point used by `PlatformAdapterRegistry`; it delegates to the same authenticated request path.
+- Optional `multimodalProcessor.processParts({requestId, scopeId, principal, parts, signal})` processes asset references before planning. It must return `{ok: true, results: [...]}`; missing handlers or authorization fail closed. Text-only requests do not require this adapter.
 - `platformProfiler.profile({envelope, principal, signal})`
 - `ingressSecurityProxy.inspect({envelope, principal, profile, signal})` returns `{allowed: true}` to continue.
 - `metaOrchestrator.plan(request)` returns `{ok: true, plan, digest?}`; optional `revise({request fields, plan, synthesis, decision})` returns a replacement plan.
@@ -42,4 +44,4 @@ Each dependency is injected so the runtime can be tested without network provide
 
 ## Status
 
-The module and deterministic adapter tests are in the repository. Production readiness still depends on wiring real trusted adapters, configuring provider credentials and policies outside source control, running the repository CI, and deploying the host security boundary. Do not interpret a passing unit test as proof of production isolation.
+The module, platform ingress adapter contract, multimodal pre-planning hook, and deterministic adapter tests are in the repository. Production readiness still depends on wiring real trusted adapters, configuring provider credentials and policies outside source control, running the repository CI, and deploying the host security boundary. Do not interpret a passing unit test as proof of production isolation.
