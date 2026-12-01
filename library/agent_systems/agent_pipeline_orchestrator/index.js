@@ -309,6 +309,39 @@ export class OpenMindMasterCouncil {
   return matches.slice(0,boundedMaxMasters).map(({record,score})=>({id:record.id,role:record.role,tier:record.tier,parentId:record.parentId,domain:record.domain,priority:record.priority,matchedKeyword:record.keywords.find(k=>text.includes(this._normalizeText(k)))||null,specificity:score,fileId:record.fileId}));
  }
  resolve(goal){return this.resolveAll(goal,{maxMasters:1})[0];}
+ promoteMaster(masterId,{expectedPrimaryId=this.primaryId,reason="manual-failover"}={}){
+  if(typeof masterId!=="string"||!masterId.trim())throw new TypeError("masterId is required");
+  if(typeof reason!=="string"||!reason.trim())throw new TypeError("promotion reason is required");
+  if(expectedPrimaryId!==this.primaryId)return {ok:false,status:"conflict",code:"PRIMARY_CHANGED",expectedPrimaryId,actualPrimaryId:this.primaryId};
+  const candidate=this.masters.get(masterId);
+  if(!candidate)return {ok:false,status:"rejected",code:"UNKNOWN_MASTER",masterId};
+  if(candidate.role==="primary")return {ok:true,status:"already_primary",primaryId:this.primaryId};
+  const previousPrimaryId=this.primaryId;
+  const previous=[...this.masters.values()];
+  for(const record of previous)this.messageBus.unregister?.("om-master:"+record.id);
+  this.masters.clear();
+  this.primaryId=masterId;
+  this.primary=candidate.master;
+  this.register(candidate.master,{id:candidate.id,role:"primary",priority:candidate.priority,keywords:candidate.keywords,domain:"global",fileId:candidate.fileId});
+  for(const record of previous){
+   if(record.id===masterId)continue;
+   this.register(record.master,{id:record.id,role:"specialist",priority:record.priority,keywords:record.keywords,
+    domain:record.domain,fileId:record.fileId});
+  }
+  return {ok:true,status:"promoted",previousPrimaryId,primaryId:masterId,reason,masters:this.listMasters()};
+ }
+ async promoteBestAvailable({isHealthy,exclude=[],reason="primary-health-failover"}={}){
+  if(typeof isHealthy!=="function")throw new TypeError("isHealthy must be a host-supplied function");
+  if(!Array.isArray(exclude)||!exclude.every(id=>typeof id==="string"))throw new TypeError("exclude must be an array of Master IDs");
+  const candidates=[...this.masters.values()].filter(record=>record.role==="specialist"&&!exclude.includes(record.id))
+   .sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id));
+  for(const candidate of candidates){
+   let healthy=false;
+   try{healthy=await isHealthy({id:candidate.id,domain:candidate.domain,master:candidate.master})===true;}catch{healthy=false;}
+   if(healthy)return this.promoteMaster(candidate.id,{expectedPrimaryId:this.primaryId,reason});
+  }
+  return {ok:false,status:"unavailable",code:"NO_HEALTHY_MASTER_CANDIDATE",checked:candidates.map(item=>item.id)};
+ }
  listMasters(){return [...this.masters.values()].map(({id,role,tier,parentId,priority,keywords,domain,fileId,stableFileId,master})=>({id,role,tier,parentId,priority,keywords:[...keywords],domain,fileId,stableFileId,coreId:master.core?.id||null}));}
  async sendMessage(masterId,{fromMasterId=this.primaryId,type="master.message",payload={},timeoutMs=this.messageTimeoutMs}={}){
   if(!this.masters.has(masterId))return {ok:false,status:"rejected",code:"UNKNOWN_MASTER"};if(!this.masters.has(fromMasterId))return {ok:false,status:"rejected",code:"UNKNOWN_SENDER_MASTER"};
