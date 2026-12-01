@@ -1046,7 +1046,7 @@ export class OpenMindGenerativeRuntime {
         ? requiredMediaOperations.filter(operation => !mediaOperations.has(operation))
         : [],
       auditConfigured: Boolean(this.auditLogger),
-      auditIntegrity: auditHealth ? auditHealth.ok === true : null,
+      auditIntegrity: auditHealth ? auditHealth.ok === true : null,\n      auditDistributed: status.audit.distributed,
       executionHost: Boolean(this.hostAgent && typeof this.hostAgent.runApprovedPlan === "function" && typeof this.hostAgent.verifyApprovedPlan === "function"),
       executionAudit: Boolean(this.auditLogger)
     };
