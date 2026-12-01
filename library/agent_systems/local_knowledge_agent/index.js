@@ -8,7 +8,7 @@ import {KnowledgeGraph} from "../../knowledge_systems/knowledge_graph/index.js";
 function canonical(value){return JSON.stringify(value===undefined?null:value);}
 export const LocalKnowledgeAgent={
  agentInfo:{
-  key:"local-knowledge",name:"Local Knowledge Retrieval Agent",
+  id:"agent:local-knowledge",key:"local-knowledge",name:"Local Knowledge Retrieval Agent",
   description:"Read-only retrieval, graph lookup, metadata comparison and extractive QA over caller-supplied documents; no model inference.",
   capabilities:{"search-local-knowledge":"search","find-related-entities":"findRelated","compare-record-metadata":"compareMetadata","answer-extractive-grounded-qa":"answerExtractive"},
   canRead:["caller-provided-records","caller-provided-relationship-edges","caller-provided-documents"],canDelegate:[],
