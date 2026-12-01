@@ -2,6 +2,7 @@ import pg from "pg";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {PostgresAuditLedger} from "/opt/openmind/library/governance/audit_logger/postgres-ledger.js";
+import {createOpenAICompatibleMediaAdapters} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/openai-compatible-media-adapters.js";
 
 async function loadRequiredModule(path, label) {
   if (!path) throw new Error(label + " is required; no permissive fallback is provided");
@@ -20,6 +21,26 @@ export async function createHostAdapter({env = process.env} = {}) {
   if (typeof authenticator?.verifyPlanApproval !== "function") throw new Error("authenticator must implement verifyPlanApproval()");
   if (!executionHost?.hostAgent || typeof executionHost.hostAgent.runApprovedPlan !== "function") {
     throw new Error("execution extension must supply a configured HostAgent");
+  }
+
+  const runtimeOptions = {...(executionHost.runtimeOptions || {})};
+  const mediaRouter = executionHost.mediaRouter || runtimeOptions.mediaRouter || null;
+  if (env.OPENMIND_MEDIA_ENABLED === "true") {
+    if (!mediaRouter || typeof mediaRouter.register !== "function") {
+      throw new Error("media adapters enabled but execution extension did not provide a configured MediaCapabilityRouter");
+    }
+    const mediaAdapters = createOpenAICompatibleMediaAdapters({
+      baseURL: env.OPENMIND_BASE_URL,
+      apiKey: env.OPENMIND_API_KEY || null,
+      visionModel: env.OPENMIND_VISION_MODEL || "gpt-4o-mini",
+      transcriptionModel: env.OPENMIND_TRANSCRIPTION_MODEL || "whisper-1",
+      speechModel: env.OPENMIND_SPEECH_MODEL || "gpt-4o-mini-tts",
+      speechVoice: env.OPENMIND_SPEECH_VOICE || "alloy"
+    });
+    for (const adapter of Object.values(mediaAdapters)) {
+      if (!mediaRouter.list().some(item => item.id === adapter.id)) mediaRouter.register(adapter);
+    }
+    runtimeOptions.mediaRouter = mediaRouter;
   }
 
   const pool = new pg.Pool({
@@ -44,7 +65,7 @@ export async function createHostAdapter({env = process.env} = {}) {
       return authenticator.getPlanApproval(request, envelope, principal);
     },
     runtimeOptions: {
-      ...(executionHost.runtimeOptions || {}),
+      ...runtimeOptions,
       auditLogger,
       hostAgent: executionHost.hostAgent,
       verifyPlanApproval: input => authenticator.verifyPlanApproval(input)
