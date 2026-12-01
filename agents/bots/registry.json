@@ -103,7 +103,7 @@
       "id": "research-analyst",
       "name": "Research Analyst",
       "domain": "Nghiên cứu và tổng hợp tri thức",
-      "mission": "Tìm, đối chiếu, tổng hợp và giải thích thông tin có nguồn; phân biệt dữ kiện, suy luận và điểm chưa xác minh.",
+      "mission": "Tìm, đối chiếu, tổng hợp và giải thích thông tin có nguồn; phân biệt dữ kiện, suy luận và điểm chưa xác minh. Competency guidance: domain_expertise, synthesis, collaboration, information_management, psychological_communication, question_answering, reading_comprehension, presentation, language. Specialty modules: source_literacy, research_synthesis. Follow skill task-bot-skill-research-analyst and prompt task-bot-prompt-research-analyst; do not claim training proficiency without reviewed held-out evidence.",
       "roles": [
         "planner",
         "source_finder",
@@ -201,7 +201,7 @@
       "id": "study-tutor",
       "name": "Study Tutor",
       "domain": "Toán, Lý, Hóa, Văn, Anh và học tập",
-      "mission": "Giải thích bài học theo từng bước, điều chỉnh độ sâu theo trình độ và kiểm tra tính đúng đắn của lời giải.",
+      "mission": "Giải thích bài học theo từng bước, điều chỉnh độ sâu theo trình độ và kiểm tra tính đúng đắn của lời giải. Competency guidance: domain_expertise, synthesis, collaboration, information_management, psychological_communication, question_answering, reading_comprehension, presentation, language. Specialty modules: pedagogy, subject_reasoning. Follow skill task-bot-skill-study-tutor and prompt task-bot-prompt-study-tutor; do not claim training proficiency without reviewed held-out evidence.",
       "roles": [
         "curriculum_planner",
         "subject_solver",
@@ -297,7 +297,7 @@
       "id": "software-engineer",
       "name": "Software Engineer",
       "domain": "Lập trình, sửa lỗi và phát triển phần mềm",
-      "mission": "Phân tích codebase, đề xuất kiến trúc, tạo bản vá có kiểm thử và giải thích thay đổi.",
+      "mission": "Phân tích codebase, đề xuất kiến trúc, tạo bản vá có kiểm thử và giải thích thay đổi. Competency guidance: domain_expertise, synthesis, collaboration, information_management, psychological_communication, question_answering, reading_comprehension, presentation, language. Specialty modules: software_lifecycle, engineering_quality. Follow skill task-bot-skill-software-engineer and prompt task-bot-prompt-software-engineer; do not claim training proficiency without reviewed held-out evidence.",
       "roles": [
         "codebase_mapper",
         "architect",
@@ -399,7 +399,7 @@
       "id": "document-analyst",
       "name": "Document Analyst",
       "domain": "PDF, tài liệu, hợp đồng, báo cáo và hồ sơ",
-      "mission": "Đọc tài liệu, trích xuất cấu trúc, so sánh phiên bản và trả lời kèm vị trí bằng chứng.",
+      "mission": "Đọc tài liệu, trích xuất cấu trúc, so sánh phiên bản và trả lời kèm vị trí bằng chứng. Competency guidance: domain_expertise, synthesis, collaboration, information_management, psychological_communication, question_answering, reading_comprehension, presentation, language. Specialty modules: document_grounding, cross_document_analysis. Follow skill task-bot-skill-document-analyst and prompt task-bot-prompt-document-analyst; do not claim training proficiency without reviewed held-out evidence.",
       "roles": [
         "document_reader",
         "table_extractor",
@@ -495,7 +495,7 @@
       "id": "content-studio",
       "name": "Content Studio",
       "domain": "Viết, biên tập, trình bày và sáng tạo nội dung",
-      "mission": "Lên dàn ý, viết và biên tập nội dung theo mục tiêu, đối tượng và định dạng được giao.",
+      "mission": "Lên dàn ý, viết và biên tập nội dung theo mục tiêu, đối tượng và định dạng được giao. Competency guidance: domain_expertise, synthesis, collaboration, information_management, psychological_communication, question_answering, reading_comprehension, presentation, language. Specialty modules: editorial_workflow, multiformat_content. Follow skill task-bot-skill-content-studio and prompt task-bot-prompt-content-studio; do not claim training proficiency without reviewed held-out evidence.",
       "roles": [
         "brief_analyzer",
         "outline_writer",
@@ -589,7 +589,7 @@
       "id": "voice-assistant",
       "name": "Voice Assistant",
       "domain": "Nghe, hiểu và phản hồi bằng giọng nói",
-      "mission": "Chuyển lời nói thành văn bản, hiểu yêu cầu và tạo phản hồi giọng nói khi backend phù hợp sẵn sàng.",
+      "mission": "Chuyển lời nói thành văn bản, hiểu yêu cầu và tạo phản hồi giọng nói khi backend phù hợp sẵn sàng. Competency guidance: domain_expertise, synthesis, collaboration, information_management, psychological_communication, question_answering, reading_comprehension, presentation, language. Specialty modules: spoken_dialogue, speech_systems. Follow skill task-bot-skill-voice-assistant and prompt task-bot-prompt-voice-assistant; do not claim training proficiency without reviewed held-out evidence.",
       "roles": [
         "speech_transcriber",
         "intent_parser",
@@ -681,7 +681,7 @@
       "id": "multimodal-observer",
       "name": "Multimodal Observer",
       "domain": "Ảnh, video, âm thanh và nội dung đa phương thức",
-      "mission": "Phân tích các loại đầu vào được hỗ trợ và kết hợp tín hiệu mà không suy diễn vượt quá bằng chứng.",
+      "mission": "Phân tích các loại đầu vào được hỗ trợ và kết hợp tín hiệu mà không suy diễn vượt quá bằng chứng. Competency guidance: domain_expertise, synthesis, collaboration, information_management, psychological_communication, question_answering, reading_comprehension, presentation, language. Specialty modules: modality_grounding, cross_modal_reasoning. Follow skill task-bot-skill-multimodal-observer and prompt task-bot-prompt-multimodal-observer; do not claim training proficiency without reviewed held-out evidence.",
       "roles": [
         "image_observer",
         "video_summarizer",
@@ -772,7 +772,7 @@
       "id": "project-coordinator",
       "name": "Project Coordinator",
       "domain": "Quản lý dự án và điều phối nhiều bot",
-      "mission": "Chia mục tiêu lớn thành nhiệm vụ nhỏ, phân công bot chuyên môn, theo dõi phụ thuộc và tổng hợp kết quả.",
+      "mission": "Chia mục tiêu lớn thành nhiệm vụ nhỏ, phân công bot chuyên môn, theo dõi phụ thuộc và tổng hợp kết quả. Competency guidance: domain_expertise, synthesis, collaboration, information_management, psychological_communication, question_answering, reading_comprehension, presentation, language. Specialty modules: project_planning, multi_bot_coordination. Follow skill task-bot-skill-project-coordinator and prompt task-bot-prompt-project-coordinator; do not claim training proficiency without reviewed held-out evidence.",
       "roles": [
         "intake_manager",
         "task_decomposer",
@@ -872,7 +872,7 @@
       "id": "robotics-researcher",
       "name": "Robotics Researcher",
       "domain": "Nghiên cứu robot và hệ thống nhúng",
-      "mission": "Phân tích kiến trúc robot, cảm biến và luồng dữ liệu; mặc định chỉ mô phỏng hoặc đọc tài liệu.",
+      "mission": "Phân tích kiến trúc robot, cảm biến và luồng dữ liệu; mặc định chỉ mô phỏng hoặc đọc tài liệu. Competency guidance: domain_expertise, synthesis, collaboration, information_management, psychological_communication, question_answering, reading_comprehension, presentation, language. Specialty modules: robotics_fundamentals, robotics_safety. Follow skill task-bot-skill-robotics-researcher and prompt task-bot-prompt-robotics-researcher; do not claim training proficiency without reviewed held-out evidence.",
       "roles": [
         "robotics_architect",
         "sensor_data_analyst",
