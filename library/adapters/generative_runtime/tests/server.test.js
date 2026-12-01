@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createGenerativeApiServer} from "../server.js";
+import {FederatedHttpTransportHub} from "../../../core_systems/identity_message_bus.js";
 
 async function withServer(options, run) {
   const server = createGenerativeApiServer(options);
@@ -166,5 +167,57 @@ test("enforces the independent multimodal upload byte limit", async () => {
     });
     assert.equal(response.status, 413);
     assert.equal(writes, 0);
+  });
+});
+
+test("mounts the authenticated federation transport behind the internal HTTP endpoint",async()=>{
+  const secret="test-federation-secret-that-is-long-enough-123456";
+  let received=null;
+  const receiver=new FederatedHttpTransportHub({
+    nodeId:"server-b",
+    peers:[{id:"server-a",url:"https://server-a.example/messages",secret,participantIds:["agent:a"]}]
+  });
+  const target=receiver.connect("agent:b");
+  target.subscribe(message=>{received=message;});
+  const runtime={handle:async()=>({ok:true}),masterCouncil:{messageBus:{transportHub:receiver}}};
+  const hostAdapter={
+    async authenticate(){return null;},
+    async checkReady(){return {ready:true};}
+  };
+  await withServer({runtime,hostAdapter},async base=>{
+    const sender=new FederatedHttpTransportHub({
+      nodeId:"server-a",
+      peers:[{id:"server-b",url:"https://server-b.example/messages",secret,participantIds:["agent:b"]}],
+      fetchImpl:async(_url,init)=>fetch(base+"/internal/federation/messages",{
+        method:"POST",headers:init.headers,body:init.body
+      })
+    });
+    const source=sender.connect("agent:a");
+    source.send({kind:"event",type:"agent.message",from:"agent:a",to:"agent:b",data:{text:"arrived through the API"},requestId:"server-ingress-1"});
+    await new Promise(resolve=>setTimeout(resolve,20));
+    assert.equal(received?.data?.text,"arrived through the API");
+    const wrongMethod=await fetch(base+"/internal/federation/messages");
+    assert.equal(wrongMethod.status,405);
+    const wrongType=await fetch(base+"/internal/federation/messages",{
+      method:"POST",headers:{"content-type":"text/plain"},body:"{}"
+    });
+    assert.equal(wrongType.status,415);
+    source.close();sender.close();
+  });
+  target.close();receiver.close();
+});
+
+test("returns unavailable when federation ingress has no configured transport hub",async()=>{
+  const runtime={async handle(){return {ok:true};}};
+  const hostAdapter={
+    async authenticate(){return null;},
+    async checkReady(){return {ready:true};}
+  };
+  await withServer({runtime,hostAdapter},async base=>{
+    const response=await fetch(base+"/internal/federation/messages",{
+      method:"POST",headers:{"content-type":"application/json"},body:"{}"
+    });
+    assert.equal(response.status,503);
+    assert.equal((await response.json()).code,"FEDERATION_TRANSPORT_UNAVAILABLE");
   });
 });
