@@ -1207,7 +1207,7 @@
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "size": 32198,
+      "size": 33094,
       "mode": "100644"
     },
     {
@@ -1407,7 +1407,7 @@
     },
     {
       "path": "library/agent_systems/registry.js",
-      "size": 21657,
+      "size": 22270,
       "mode": "100644"
     },
     {
