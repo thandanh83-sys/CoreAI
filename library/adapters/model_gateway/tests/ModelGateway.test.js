@@ -90,3 +90,42 @@ test("rejects streaming and unknown request properties", async () => {
     assert.equal((await result.json()).error.code, "STREAMING_NOT_SUPPORTED");
   });
 });
+
+
+test("enforces per-IP rate limits on authenticated model API requests", async () => {
+  await withGateway(async base => {
+    const headers = { authorization: "Bearer " + token };
+    const first = await fetch(base + "/v1/models", { headers });
+    const second = await fetch(base + "/v1/models", { headers });
+    assert.equal(first.status, 200);
+    assert.equal(second.status, 429);
+    assert.equal((await second.json()).error.code, "RATE_LIMITED");
+  }, { requestsPerMinute: 1 });
+});
+
+test("bounds concurrent upstream invocations", async () => {
+  let release;
+  let signalStarted;
+  const started = new Promise(resolve => { signalStarted = resolve; });
+  const router = {
+    list: () => [{enabled:true,models:["om0-test"]}],
+    invoke: async () => {
+      signalStarted();
+      await new Promise(resolve => { release = resolve; });
+      return {ok:true,result:{text:"completed"}};
+    }
+  };
+  await withGateway(async base => {
+    const headers = { authorization: "Bearer " + token, "content-type": "application/json" };
+    const first = fetch(base + "/v1/chat/completions", {
+      method:"POST",headers,body:JSON.stringify({model:"om0-test",messages:[{role:"user",content:"one"}]})
+    });
+    await started;
+    const second = await fetch(base + "/v1/chat/completions", {
+      method:"POST",headers,body:JSON.stringify({model:"om0-test",messages:[{role:"user",content:"two"}]})
+    });
+    assert.equal(second.status,503);
+    release();
+    assert.equal((await first).status,200);
+  }, { router, maxConcurrentRequests: 1 });
+});
