@@ -98,6 +98,10 @@ export class UnifiedRuntime {
     let profile;
     try {
       profile = await this.platformProfiler.profile({envelope, principal, signal});
+      if (!isRecord(profile) || profile.ok === false) {
+        await this._audit({principal, requestId, decision: "denied", reasonCode: profile?.code || "platform-profile-invalid"});
+        return this._safeFailure(profile?.code || "PLATFORM_PROFILE_UNAVAILABLE", "platform-profiler", requestId);
+      }
       const ingress = await this.ingressSecurityProxy.inspect({envelope, principal, profile, signal});
       if (!ingress || ingress.allowed !== true) {
         await this._audit({principal, requestId, decision: "denied", reasonCode: ingress?.code || "ingress-denied"});
