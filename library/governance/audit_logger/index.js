@@ -19,6 +19,8 @@ function validateState(data){
    !validId(event.eventId)||!validId(event.scopeId)||!validId(event.actorId)||
    !validId(event.eventType)||!validId(event.actionId)||!validId(event.capability)||
    !validId(event.reasonCode)||!DECISIONS.has(event.decision)||
+   (event.planDigest!=null&&!/^[a-f0-9]{64}$/.test(event.planDigest))||
+   (event.approvalId!=null&&!validId(event.approvalId))||
    typeof event.recordedAt!=="string"||!Number.isFinite(Date.parse(event.recordedAt))||
    event.previousHash!==previous||typeof event.hash!=="string"||
    event.hash!==hashEntry(event)||ids.has(event.eventId))return false;
