@@ -323,7 +323,8 @@ export async function dispatchDetectedIntent(text,payload={}) {
 export async function createOpenMindMasterNetwork(options = {}) {
   if(!options||typeof options!=="object"||Array.isArray(options))throw new TypeError("options must be an object");
   const {masterProfiles:providedProfiles=null,catalogIndexPath:catalogPath=catalogIndexPath,core=openMindCore,
-   identityRegistry:providedIdentityRegistry=null,messageBus:providedMessageBus=null,transportHub:providedTransportHub=null,maxParallelMasters:providedMaxParallelMasters=null,...masterOptions}=options;
+   identityRegistry:providedIdentityRegistry=null,messageBus:providedMessageBus=null,transportHub:providedTransportHub=null,
+   durableQueue:providedDurableQueue=null,maxParallelMasters:providedMaxParallelMasters=null,...masterOptions}=options;
   const index=JSON.parse(await readFile(catalogPath,"utf8")),profiles=providedProfiles||index.master_profiles;
   if(!Array.isArray(profiles)||!profiles.length)throw new Error("CATALOG/index.json must define master_profiles");
   const primaryProfiles=profiles.filter(profile=>profile?.role==="primary");
@@ -335,10 +336,18 @@ export async function createOpenMindMasterNetwork(options = {}) {
   componentRegistry.setIdentityRegistry(identityRegistry);
   const registeredIdentityRegistry=core.getService("fileIdentityRegistry");
   if(registeredIdentityRegistry!==identityRegistry)core.registerService("fileIdentityRegistry",identityRegistry,{replace:Boolean(registeredIdentityRegistry)});
+  if(providedDurableQueue&&typeof providedDurableQueue.initialize==="function"&&providedDurableQueue.initialized!==true)await providedDurableQueue.initialize();
   const existingMessageBus=core.getService("identityMessageBus");
-  const messageBus=providedMessageBus||new IdentityMessageBus({identityRegistry,transportHub:providedTransportHub||undefined});
+  const messageBus=providedMessageBus||new IdentityMessageBus({
+   identityRegistry,transportHub:providedTransportHub||undefined,durableQueue:providedDurableQueue||undefined
+  });
+  if(providedDurableQueue&&messageBus.durableQueue!==providedDurableQueue)throw new Error("Provided Message Bus is not connected to the requested durable queue");
   if(existingMessageBus!==messageBus) {
     core.registerService("identityMessageBus",messageBus,{replace:Boolean(existingMessageBus)});
+  }
+  if(providedDurableQueue){
+   const existingQueue=core.getService("durableMessageQueue");
+   if(existingQueue!==providedDurableQueue)core.registerService("durableMessageQueue",providedDurableQueue,{replace:Boolean(existingQueue)});
   }
   const activeTransportHub=messageBus.transportHub||providedTransportHub;
   if(activeTransportHub&&typeof activeTransportHub.handleHttpRequest==="function"){
