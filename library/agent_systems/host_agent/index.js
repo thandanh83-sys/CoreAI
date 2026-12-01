@@ -192,7 +192,7 @@ export class HostAgent {
       isRecord(node) &&
       typeof node.id === "string" && nodeIdPattern.test(node.id) &&
       typeof node.capability === "string" && node.capability.trim() &&
-      (node.dependsOn === undefined || (Array.isArray(node.dependsOn) && node.dependsOn.every(id => typeof id === "string"))) &&
+      (node.dependsOn === undefined || (Array.isArray(node.dependsOn) && node.dependsOn.every(id => typeof id === "string" && nodeIdPattern.test(id)) && new Set(node.dependsOn).size === node.dependsOn.length)) &&
       (node.requiresApproval === undefined || typeof node.requiresApproval === "boolean") &&
       (node.agentKey === undefined || (typeof node.agentKey === "string" && nodeIdPattern.test(node.agentKey)))
     );
@@ -214,19 +214,24 @@ export class HostAgent {
         ...(node.agentKey ? {agentKey: node.agentKey} : {})
       }))
     };
-    const executor = new HostAgent({
-      playbooks: [playbook],
-      capabilityHandlers: this.capabilityHandlers,
-      capabilityPolicies: this.capabilityPolicies,
-      authorizeCapability: this.authorizeCapability,
-      ...(this.verifyApproval ? {verifyApproval: this.verifyApproval} : {}),
-      experienceArchive: this.experienceArchive,
-      scopeRouter: this.scopeRouter,
-      safetyInvariantChecker: this.safetyInvariantChecker,
-      auditLogger: this.auditLogger,
-      maxConcurrency: this.maxConcurrency,
-      timeoutMs: this.timeoutMs
-    });
+    let executor;
+    try {
+      executor = new HostAgent({
+        playbooks: [playbook],
+        capabilityHandlers: this.capabilityHandlers,
+        capabilityPolicies: this.capabilityPolicies,
+        authorizeCapability: this.authorizeCapability,
+        ...(this.verifyApproval ? {verifyApproval: this.verifyApproval} : {}),
+        experienceArchive: this.experienceArchive,
+        scopeRouter: this.scopeRouter,
+        safetyInvariantChecker: this.safetyInvariantChecker,
+        auditLogger: this.auditLogger,
+        maxConcurrency: this.maxConcurrency,
+        timeoutMs: this.timeoutMs
+      });
+    } catch {
+      return {ok: false, status: "rejected", code: "INVALID_APPROVED_PLAN_GRAPH"};
+    }
     return executor.run(
       {intent: approved.intent.trim(), requestedCapabilities: capabilities},
       options
