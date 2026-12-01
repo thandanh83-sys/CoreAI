@@ -111,7 +111,7 @@ export class UnifiedRuntime {
           unsupportedMediaTypes: [...new Set(assetParts.map(part => part.mediaType))]
         });
       }
-      const scopeId = principal.scopeId || principal.tenantId;
+      const scopeId = principal.scopeId || principal.tenantId || principal.id;
       let multimodal;
       try {
         multimodal = await this.multimodalProcessor.processParts({
@@ -120,7 +120,7 @@ export class UnifiedRuntime {
       } catch {
         return this._safeFailure("MULTIMODAL_PROCESSING_FAILED", "multimodal", requestId);
       }
-      if (!isRecord(multimodal) || multimodal.ok !== true) {
+      if (!isRecord(multimodal) || multimodal.ok !== true || !Array.isArray(multimodal.results)) {
         return this._safeFailure(multimodal?.code || "MULTIMODAL_PROCESSING_FAILED", "multimodal", requestId, {
           modalityStatus: multimodal?.status || "failed"
         });
