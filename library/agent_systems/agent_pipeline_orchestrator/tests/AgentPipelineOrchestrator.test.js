@@ -275,6 +275,70 @@ test("identity message bus routes typed messages between registered file identit
  assert.equal(oversized.code,"MESSAGE_PAYLOAD_TOO_LARGE");bus.close();
 });
 
+test("identity runtime resolves file and participant IDs, queries host permissions and gates task delivery", async () => {
+ const {OpenMindIdentityRuntime}=await import("../../../core_systems/identity_runtime.js");
+ const {FileIdentityRegistry}=await import("../../../core_systems/file_identity_registry.js");
+ const files=new Map([
+  ["om-file:library/core_systems/file_identity_registry.js",{
+   file_id:"om-file:library/core_systems/file_identity_registry.js",stable_id:"OM-FILE-000001",path:"library/core_systems/file_identity_registry.js"
+  }],
+  ["om-file:library/agent_systems/local_knowledge_agent/index.js",{
+   file_id:"om-file:library/agent_systems/local_knowledge_agent/index.js",stable_id:"OM-FILE-000002",path:"library/agent_systems/local_knowledge_agent/index.js"
+  }]
+ ]);
+ const identities={
+  loaded:true,
+  get(reference){return files.get(reference)||[...files.values()].find(item=>item.stable_id===reference)||null;},
+  getMetadata(reference){const item=this.get(reference);return item?{fileId:item.file_id,stableId:item.stable_id,path:item.path,domain:"test",role:"test-module"}:null;},
+  getRelationships(reference){const item=this.get(reference);return item?{fileId:item.file_id,relations:["test:related"]}:null;},
+  getSubmodule(){return null;},
+  getSummary(){return{loaded:true,fileCount:files.size};}
+ };
+ const bus=new IdentityMessageBus({identityRegistry:identities,timeoutMs:100});
+ bus.register({id:"agent:sender",fileId:"om-file:library/agent_systems/local_knowledge_agent/index.js",role:"specialist-agent",allowedTypes:[],handler:async()=>({ok:true})});
+ const runtime=new OpenMindIdentityRuntime({
+  identityRegistry:identities,messageBus:bus,
+  authorize:async({principal,action})=>{
+   if(action==="identity.task.send")return principal.id==="operator";
+   if(action==="identity.task.receive")return principal.type==="runtime_participant"&&principal.id==="agent:sender";
+   if(action==="identity.read")return principal.id==="operator";
+   return false;
+  },
+  resolvePermissions:async({principal,resource})=>({subject:principal.id,resourceId:resource.id,grants:["identity.read","identity.task.send"]})
+ });
+ const file=runtime.identify("OM-FILE-000001");
+ assert.equal(file.ok,true);assert.equal(file.kind,"file");
+ assert.equal(file.identity.path,"library/core_systems/file_identity_registry.js");
+ assert.deepEqual(file.relationships.relations,["test:related"]);
+ const received=[];
+ runtime.registerTaskHandler({
+  id:"module:worker",fileId:"om-file:library/core_systems/file_identity_registry.js",
+  role:"runtime-module",allowedTypes:["identity.task"],
+  handler:async envelope=>{received.push({taskId:envelope.taskId,task:envelope.task,from:envelope.from});return{accepted:true,taskId:envelope.taskId};}
+ });
+ const participant=runtime.identify("module:worker");
+ assert.equal(participant.ok,true);assert.equal(participant.kind,"runtime_participant");
+ assert.equal(participant.identity.stableFileId,"OM-FILE-000001");
+ const permissions=await runtime.getPermissions({principal:{type:"user",id:"operator"},reference:"module:worker"});
+ assert.equal(permissions.ok,true);assert.deepEqual(permissions.permissions.grants,["identity.read","identity.task.send"]);
+ const allowed=await runtime.checkPermission({principal:{type:"user",id:"operator"},action:"identity.read",reference:"module:worker"});
+ assert.equal(allowed.allowed,true);
+ const denied=await runtime.checkPermission({principal:{type:"user",id:"stranger"},action:"identity.read",reference:"module:worker"});
+ assert.equal(denied.allowed,false);
+ const reply=await runtime.sendTask({
+  principal:{type:"user",id:"operator"},from:"agent:sender",to:"module:worker",
+  taskId:"task-001",task:{operation:"retrieve",query:"OpenMind"},type:"identity.task"
+ });
+ assert.equal(reply.ok,true);assert.equal(reply.payload.accepted,true);
+ assert.deepEqual(received,[{taskId:"task-001",task:{operation:"retrieve",query:"OpenMind"},from:"agent:sender"}]);
+ const deniedSend=await runtime.sendTask({
+  principal:{type:"user",id:"stranger"},from:"agent:sender",to:"module:worker",
+  taskId:"task-002",task:{operation:"retrieve"},type:"identity.task"
+ });
+ assert.equal(deniedSend.code,"IDENTITY_TASK_PERMISSION_DENIED");
+ bus.close();
+});
+
 test("Master Council plans across secondary domains and runs tasks independently", async () => {
  const primaryPlans=[];
  const primary={id:"primary",plan:async goal=>{primaryPlans.push(goal);return{ok:true,source:"primary-reconciliation"};},run:async()=>({ok:true,source:"primary"})};
@@ -286,7 +350,7 @@ test("Master Council plans across secondary domains and runs tasks independently
  council.register(makeMaster("language-master"),{id:"language-master",role:"secondary",domain:"language",priority:30,keywords:["viết","language"]});
  const routes=council.resolveAll({text:"tìm kiếm và kiểm tra chất lượng, sau đó viết báo cáo"});
  assert.deepEqual(routes.map(x=>x.id),["knowledge-master","quality-master","language-master"]);
- const planned=await council.planTogether({text:"tìm kiếm và kiểm tra chất lượng, sau đó viết báo cáo"});
+ const planned=await council.plan({text:"tìm kiếm và kiểm tra chất lượng, sau đó viết báo cáo"});
  assert.equal(planned.mode,"parallel-domain-planning");assert.equal(planned.status,"completed");assert.equal(planned.results.length,3);
  assert.equal(planned.reconciliation.status,"completed");assert.equal(planned.reconciliation.result.source,"primary-reconciliation");
  assert.equal(primaryPlans.length,1);assert.equal(primaryPlans[0].collaboration.proposals.length,3);
@@ -296,6 +360,33 @@ test("Master Council plans across secondary domains and runs tasks independently
  ]);
  assert.equal(executed.status,"completed");assert.deepEqual(executed.results.map(x=>x.result.approval),["approved-1","approved-2"]);
  assert.equal(council.listMasters().filter(x=>x.tier==="secondary").length,3);council.messageBus.close();
+});
+
+test("Master Council refuses ambiguous multi-domain execution and accepts explicit task fan-out", async () => {
+ const started=[];
+ const primary={id:"primary",plan:async()=>({ok:true}),run:async()=>({ok:true,master:"primary"})};
+ const makeMaster=id=>({
+  id,plan:async()=>({ok:true,master:id}),
+  run:async(goal,options)=>{started.push({id,goal,options});return{ok:true,master:id,approval:options.planApproval||null};}
+ });
+ const council=new OpenMindMasterCouncil({primary,maxParallelMasters:2});
+ council.register(makeMaster("knowledge-master"),{id:"knowledge-master",role:"specialist",domain:"knowledge",keywords:["search"]});
+ council.register(makeMaster("quality-master"),{id:"quality-master",role:"specialist",domain:"quality",keywords:["quality"]});
+ const ambiguous=await council.run({text:"search and quality"});
+ assert.equal(ambiguous.status,"decomposition_required");
+ assert.equal(ambiguous.code,"MULTI_DOMAIN_TASKS_REQUIRED");
+ assert.equal(started.length,0);
+ const executed=await council.run({},{
+  tasks:[
+   {id:"knowledge-task",masterId:"knowledge-master",goal:{text:"search"},options:{planApproval:"approved-k"}},
+   {id:"quality-task",masterId:"quality-master",goal:{text:"quality"},options:{planApproval:"approved-q"}}
+  ],
+  maxConcurrency:2
+ });
+ assert.equal(executed.status,"completed");
+ assert.equal(started.length,2);
+ assert.deepEqual(started.map(item=>item.options.planApproval),["approved-k","approved-q"]);
+ council.messageBus.close();
 });
 
 test("Master Council caps requested fan-out and exposes explicit primary-secondary ownership", async () => {
