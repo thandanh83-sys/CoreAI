@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "openmind-model-gateway",
+  "type": "adapter",
+  "name": "OpenMind Model Gateway",
+  "version": "0.1.0",
+  "category": "data_and_model_adapters",
+  "description": "Standalone authenticated OpenAI-compatible text gateway reusing the OpenMind OpenAI-compatible provider adapter.",
+  "enabled": false,
+  "entrypoint": "server.js",
+  "export": "createOpenMindGatewayServer",
+  "capabilities": ["authenticated-openai-compatible-chat-gateway", "allowlisted-model-upstream", "bounded-request-and-concurrency-controls"],
+  "tags": ["loopback-by-default", "no-open-proxy", "no-streaming", "text-only", "host-configured-secrets"],
+  "dependencies": ["nodejs-standard-library", "model-provider-router"],
+  "status": "IMPLEMENTED_TESTS_REQUIRED_BEFORE_DEPLOYMENT"
+}
