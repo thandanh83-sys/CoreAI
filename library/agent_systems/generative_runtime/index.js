@@ -580,20 +580,46 @@ export class OpenMindGenerativeRuntime {
         if (intent === "generative.reply") {
           return {ok: true, action: "respond", plan: {nodes: []}, digest: digestPlan({intent, requestId: request.requestId})};
         }
-        if (intent !== "generative.plan" && intent !== "generative.execute") {
-          return {ok: false, code: "UNSUPPORTED_PLATFORM_TASK_INTENT"};
+        if (intent === "generative.plan") {
+          const proposed = await runtime.plan(message, {
+            signal: request.signal,
+            principal: request.principal,
+            requestId: request.requestId
+          });
+          if (!isRecord(proposed) || proposed.ok !== true || !isRecord(proposed.plan) || !Array.isArray(proposed.plan.nodes)) {
+            return {ok: false, code: proposed?.code || "PLAN_UNAVAILABLE"};
+          }
+          const digest = digestPlan(proposed.plan);
+          const goalDigest = digestPlan({goal: message});
+          return {
+            ok: true, action: "plan", plan: proposed.plan, digest,
+            planRequestId: request.requestId, goalDigest,
+            proposal: {...proposed, planDigest: digest, planRequestId: request.requestId, goalDigest}
+          };
         }
-        const proposed = await runtime.plan(message, {
-          signal: request.signal,
-          principal: request.principal,
-          requestId: request.requestId
-        });
-        if (!isRecord(proposed) || proposed.ok !== true || !isRecord(proposed.plan) || !Array.isArray(proposed.plan.nodes)) {
-          return {ok: false, code: proposed?.code || "PLAN_UNAVAILABLE"};
+        if (intent === "generative.execute") {
+          const approvedPlan = request.context?.approvedPlan;
+          if (!isRecord(approvedPlan) || !isRecord(approvedPlan.plan) || !Array.isArray(approvedPlan.plan.nodes)) {
+            return {ok: false, code: "APPROVED_PLAN_REQUIRED"};
+          }
+          if (typeof approvedPlan.planRequestId !== "string" ||
+              !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(approvedPlan.planRequestId) ||
+              typeof approvedPlan.planDigest !== "string" || !/^[a-f0-9]{64}$/.test(approvedPlan.planDigest) ||
+              typeof approvedPlan.goalDigest !== "string" || !/^[a-f0-9]{64}$/.test(approvedPlan.goalDigest)) {
+            return {ok: false, code: "INVALID_APPROVED_PLAN_REFERENCE"};
+          }
+          const actualDigest = digestPlan(approvedPlan.plan);
+          if (actualDigest !== approvedPlan.planDigest) return {ok: false, code: "APPROVED_PLAN_DIGEST_MISMATCH"};
+          return {
+            ok: true, action: "execute", plan: approvedPlan.plan, digest: actualDigest,
+            planRequestId: approvedPlan.planRequestId, goalDigest: approvedPlan.goalDigest,
+            proposal: {
+              ok: true, plan: approvedPlan.plan, planDigest: actualDigest,
+              planRequestId: approvedPlan.planRequestId, goalDigest: approvedPlan.goalDigest
+            }
+          };
         }
-        const action = intent === "generative.execute" ? "execute" : "plan";
-        const digest = digestPlan(proposed.plan);
-        return {ok: true, action, plan: proposed.plan, digest, proposal: proposed};
+        return {ok: false, code: "UNSUPPORTED_PLATFORM_TASK_INTENT"};
       },
       async revise({plan}) {
         return {ok: false, code: "PLAN_REVISION_NOT_CONFIGURED", plan};
@@ -658,6 +684,8 @@ export class OpenMindGenerativeRuntime {
             verification = await runtime.verifyPlanApproval({
               principal,
               requestId,
+              planRequestId: plan.planRequestId,
+              goalDigest: plan.goalDigest,
               intent: goal.intent,
               plan: plan.plan,
               planDigest: plan.digest,
@@ -673,7 +701,8 @@ export class OpenMindGenerativeRuntime {
           return {
             decision: "allow",
             reasonCode: "host-plan-approval-verified",
-            approvalId: verification.approvalId
+            approvalId: verification.approvalId,
+            planRequestId: plan.planRequestId
           };
         }
       },
@@ -707,7 +736,7 @@ export class OpenMindGenerativeRuntime {
           }
           if (plan.action === "plan") {
             if (!synthesis.proposal || synthesis.proposal.ok !== true) throw new Error("plan proposal unavailable");
-            return synthesis.proposal;
+            return {...synthesis.proposal, planDigest: plan.digest, planRequestId: plan.planRequestId, goalDigest: plan.goalDigest};
           }
           if (!execution?.ok) throw new Error("execution result unavailable");
           return execution;
