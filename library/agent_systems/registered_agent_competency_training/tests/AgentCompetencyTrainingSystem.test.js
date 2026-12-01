@@ -85,14 +85,18 @@ test("fails coverage when a newly registered eligible agent lacks a curriculum",
 });
 
 test("does not classify disabled, non-agent or explicitly bot-tagged entries as training targets", () => {
+  const catalog = JSON.parse(readFileSync(new URL("../../../../CATALOG/index.json", import.meta.url), "utf8"));
   const report = defaultAgentCompetencyTraining.auditRegistryComponents([
+    ...catalog.runtime_components,
     { type: "agent", id: "disabled-agent", agent_key: "disabled-agent", enabled: false },
     { type: "system", id: "system-component", agent_key: "system-component", enabled: true },
     { type: "agent", id: "task-bot", agent_key: "task-bot", enabled: true, tags: ["task-bot"] }
   ]);
   assert.equal(report.status, "COVERAGE_COMPLETE");
-  assert.deepEqual(report.eligibleAgentKeys, []);
-  assert.deepEqual(report.excludedAgentKeys, ["task-bot"]);
+  assert.deepEqual(report.eligibleAgentKeys, [
+    "game-content-qa", "local-knowledge", "needs-driven-utility", "network-policy", "prompt-linter"
+  ]);
+  assert.deepEqual(report.excludedAgentKeys, ["native-bot-capabilities", "task-bot"]);
 });
 
 test("exposes an operational competency contract for each in-scope agent", () => {
