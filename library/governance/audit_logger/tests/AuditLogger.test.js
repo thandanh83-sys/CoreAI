@@ -47,3 +47,14 @@ test("fails at capacity rather than silently deleting audit history",async()=>{
   await assert.rejects(f.logger.record(event("event-2")),/capacity reached/);
  }finally{await f.cleanup();}
 });
+
+test("binds approved plan digest and approval reference into the local audit hash chain",async()=>{
+ const f=await fixture();try{
+  await f.logger.record(event("event-approved",{planDigest:"a".repeat(64),approvalId:"approval-1"}));
+  const result=await f.logger.verify();assert.equal(result.valid,true);
+  const list=await f.logger.list({scopeId:"workspace-a"});
+  assert.equal(list[0].planDigest,"a".repeat(64));
+  assert.equal(list[0].approvalId,"approval-1");
+  await assert.rejects(f.logger.record(event("event-bad",{planDigest:"not-a-digest"})),/SHA-256/);
+ }finally{await f.cleanup();}
+});
