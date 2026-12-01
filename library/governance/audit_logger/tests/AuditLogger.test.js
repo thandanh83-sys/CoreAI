@@ -58,3 +58,14 @@ test("binds approved plan digest and approval reference into the local audit has
   await assert.rejects(f.logger.record(event("event-bad",{planDigest:"not-a-digest"})),/SHA-256/);
  }finally{await f.cleanup();}
 });
+
+test("hashes request correlation metadata and exposes a verified local health check",async()=>{
+ const f=await fixture();try{
+  await f.logger.record(event("event-correlated",{requestId:"request-123"}));
+  const listed=await f.logger.list({scopeId:"workspace-a"});
+  assert.equal(listed[0].requestId,"request-123");
+  const health=await f.logger.healthCheck();
+  assert.equal(health.ok,true);
+  assert.equal(health.count,1);
+ }finally{await f.cleanup();}
+});
