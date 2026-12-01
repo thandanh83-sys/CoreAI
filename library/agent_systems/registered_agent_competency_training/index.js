@@ -116,6 +116,12 @@ export class AgentCompetencyTrainingSystem {
       status: status.status,
       sharedCompetencyIds: this.curriculum.sharedCompetencies.map(item => item.id),
       specialtyModuleIds: profile.modules.map(item => item.id),
+      qualityGateCompetencyId: this.curriculum.qualityGate?.id || "evidence_calibration",
+      requiredCompetencyIds: [
+        ...this.curriculum.sharedCompetencies.map(item => item.id),
+        ...profile.modules.map(item => item.id),
+        this.curriculum.qualityGate?.id || "evidence_calibration"
+      ],
       skillIds: this.listSkills(agentKey).map(item => item.id),
       promptIds: this.listPrompts(agentKey).map(item => item.id),
       instructions: this.buildInstructions(agentKey, { maxChars }),
@@ -200,6 +206,9 @@ export class AgentCompetencyTrainingSystem {
       "Workflow: " + profile.workflow.join(" -> "),
       "Boundaries: " + profile.boundaries.join(" "),
       "Psychological safety: " + this.curriculum.psychologicalSafetyPolicy.scope,
+      "Evidence gate: " + (this.curriculum.qualityGate?.name || "evidence calibration"),
+      ...(this.curriculum.qualityGate?.objectives || []).map(x => "- " + x),
+      "Evidence acceptance: " + (this.curriculum.qualityGate?.assessment || []).join(" "),
       "Evidence: never claim a capability, test, deployment or training result without a verifiable record."
     ];
     return sections.join("\n").slice(0, maxChars);
@@ -211,7 +220,8 @@ export class AgentCompetencyTrainingSystem {
     if (!isRecord(report) || !Array.isArray(report.assessments)) throw new TypeError("report.assessments must be an array");
     const required = [
       ...this.curriculum.sharedCompetencies.map(x => x.id),
-      ...profile.modules.map(x => x.id)
+      ...profile.modules.map(x => x.id),
+      this.curriculum.qualityGate?.id || "evidence_calibration"
     ];
     const seen = new Map();
     for (const item of report.assessments) {
