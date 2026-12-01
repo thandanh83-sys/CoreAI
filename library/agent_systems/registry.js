@@ -271,6 +271,36 @@ export async function createOpenMindMasterNetwork(options = {}) {
    council.register(master,{id:profile.id,role:"secondary",priority:profile.priority??0,keywords:profile.keywords||[],domain:profile.domain||profile.id.replace(/-master$/,""),
     fileId:"om-file:library/agent_systems/agent_pipeline_orchestrator/index.js"});
   }
+  // Automatically attach every enabled, executable Agent manifest to the identity bus.
+  // This creates a communication identity, not an execution grant: capability work
+  // remains behind the Master -> plan verification -> governance -> HostAgent path.
+  const participantReport={registered:[],skipped:[],errors:[]};
+  const descriptors=(index.runtime_components||[]).filter(item=>item?.type==="agent"&&item.enabled===true);
+  for(const descriptor of descriptors){
+   try{
+    const component=componentRegistry.get(descriptor.id);
+    const agent=component?.instance;
+    const info=agent?.agentInfo;
+    if(!info?.key){participantReport.skipped.push({componentId:descriptor.id,reason:"agent instance unavailable"});continue;}
+    const fileId=identityRegistry.fileIdForPath(descriptor.entrypoint_path);
+    if(!fileId){participantReport.errors.push({agentId:"agent:"+info.key,code:"AGENT_FILE_IDENTITY_MISSING",entrypoint:descriptor.entrypoint_path});continue;}
+    const participantId="agent:"+info.key;
+    const alreadyRegistered=typeof messageBus.listParticipants==="function"&&messageBus.listParticipants().some(item=>item.id===participantId);
+    if(alreadyRegistered){participantReport.skipped.push({agentId:participantId,reason:"already registered"});continue;}
+    messageBus.register({
+     id:participantId,fileId,role:"specialist-agent",domain:descriptor.category||info.domain||"general",
+     allowedTypes:["agent.describe","agent.message"],eventTypes:["agent.broadcast"],
+     handler:async envelope=>{
+      if(envelope.type==="agent.describe")return {id:participantId,fileId,role:"specialist-agent",domain:descriptor.category||info.domain||"general",
+       name:info.name||info.key,description:info.description||"",capabilities:Object.keys(info.capabilities||{}).sort()};
+      if(typeof agent.receiveMessage==="function")return agent.receiveMessage(envelope.payload,{from:envelope.from,traceId:envelope.traceId});
+      return {ok:true,status:"received",agentId:participantId,traceId:envelope.traceId};
+     }
+    });
+    participantReport.registered.push({agentId:participantId,fileId,componentId:descriptor.id});
+   }catch(error){participantReport.errors.push({componentId:descriptor.id,error:error instanceof Error?error.message:String(error)});}
+  }
+  council.agentRegistrationReport=participantReport;
   return council;
 }
 /**
