@@ -35,4 +35,4 @@ Generative models are intentionally excluded from the non-generative AI registry
 
 ## Current integration boundary
 
-The new registries and capabilities are directly importable and tested as a separate architecture layer. The existing AgentRegistry, UnifiedBotRuntime and UnifiedRuntime are preserved. Runtime-wide automatic routing into these new capabilities is a separate integration step; no claim is made that existing nine bot handlers have already been rewritten to use every capability.
+The new registries and capabilities are directly importable and tested as a separate architecture layer. Call `attachIntelligenceArchitecture(core)` during host bootstrap to expose the combined registries through the shared OpenMindCore service `openmind.intelligenceArchitecture`. The existing AgentRegistry, UnifiedBotRuntime and UnifiedRuntime are preserved. Runtime-wide automatic routing into these new capabilities is a separate integration step; no claim is made that existing nine bot handlers have already been rewritten to use every capability.
