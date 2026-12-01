@@ -13,7 +13,7 @@ test("discovers exactly the five registered non-bot agent profiles", () => {
 test("exposes all requested shared competencies and specialty plans", () => {
   for (const key of defaultAgentCompetencyTraining.listAgentKeys()) {
     const plan = defaultAgentCompetencyTraining.getTrainingPlan(key);
-    assert.equal(plan.sharedCompetencies.length, 9);
+    assert.equal(plan.sharedCompetencies.length, 10);
     assert.ok(plan.specialtyModules.length > 0);
     assert.ok(plan.workflow.length > 0);
     assert.ok(plan.boundaries.length > 0);
@@ -153,4 +153,32 @@ test("skill and prompt lookup rejects unknown IDs and excludes bot capability ag
   assert.equal(defaultAgentCompetencyTraining.getSkill("unknown-skill"),null);
   assert.equal(defaultAgentCompetencyTraining.getPrompt("unknown-prompt"),null);
   assert.equal(defaultAgentCompetencyTraining.getTrainingBundle("native-bot-capabilities"),null);
+});
+
+test("every Skill and Prompt has its own file and unique entity ID", () => {
+  const entries = defaultAgentCompetencyTraining.skillPromptRegistry.entries;
+  assert.equal(entries.length, 20);
+  const entityIds = entries.flatMap(entry => [entry.skillId, entry.promptId]);
+  const resourcePaths = entries.flatMap(entry => [entry.skillPath, entry.promptPath]);
+  assert.equal(new Set(entityIds).size, entityIds.length);
+  assert.equal(new Set(resourcePaths).size, resourcePaths.length);
+  for (const entry of entries) {
+    const skill = defaultAgentCompetencyTraining.getSkill(entry.skillId);
+    const prompt = defaultAgentCompetencyTraining.getPrompt(entry.promptId);
+    assert.ok(skill);
+    assert.ok(prompt);
+    assert.match(skill.content, new RegExp('^id: "' + entry.skillId + '"$', "m"));
+    assert.match(prompt.content, new RegExp('^id: "' + entry.promptId + '"$', "m"));
+    assert.match(prompt.content, new RegExp('^skill_id: "' + entry.skillId + '"$', "m"));
+  }
+});
+
+test("registers the Skill/Prompt authoring pair for every in-scope Agent", () => {
+  for (const key of defaultAgentCompetencyTraining.listAgentKeys()) {
+    const pair = defaultAgentCompetencyTraining.listSkillPromptPairs(key).find(item => item.competencyId === "skill_prompt_authoring");
+    assert.ok(pair);
+    assert.equal(pair.scope, "shared");
+    assert.equal(defaultAgentCompetencyTraining.getSkill(pair.skillId).id, pair.skillId);
+    assert.equal(defaultAgentCompetencyTraining.getPrompt(pair.promptId).id, pair.promptId);
+  }
 });

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "openmind-agent-skill-prompt-registry-v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "DRAFT_REVIEW_REQUIRED",
   "scope": {
     "agentKeys": [
@@ -14,7 +14,7 @@
     "excludedAgentKeys": [
       "native-bot-capabilities"
     ],
-    "selectionRule": "Nine shared Skills and two specialty Skills per registered non-bot Agent; each Skill maps one-to-one to one Prompt file."
+    "selectionRule": "Ten shared Skills and two specialty Skills per registered non-bot Agent; each Skill maps one-to-one to one separately stored Prompt file with unique IDs."
   },
   "entries": [
     {
@@ -271,6 +271,21 @@
       ],
       "competencyId": "rubric_and_report_validation",
       "moduleId": "rubric_and_report_validation"
+    },
+    {
+      "skillId": "skill-agent-shared-skill-prompt-authoring-v1",
+      "promptId": "prompt-agent-shared-skill-prompt-authoring-v1",
+      "skillPath": "skills/agent-competencies/shared/skill-prompt-authoring.md",
+      "promptPath": "prompts/agent-competencies/shared/skill-prompt-authoring.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "skill_prompt_authoring"
     }
   ]
 }

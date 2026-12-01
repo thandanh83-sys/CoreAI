@@ -14,7 +14,7 @@ It explicitly excludes `native-bot-capabilities`, task bots, models, providers, 
 
 ## Shared competencies
 
-Every in-scope Agent receives a common curriculum for domain expertise, synthesis, collaboration, information management, psychologically safe communication, question answering, reading comprehension, presentation, and language. A separate evidence-calibration gate requires reproducible evidence for every checkpoint.
+Every in-scope Agent receives a common curriculum for domain expertise, synthesis, collaboration, information management, psychologically safe communication, question answering, reading comprehension, presentation, language, and Skill/Prompt authoring governance. A separate evidence-calibration gate requires reproducible evidence for every checkpoint.
 
 Each Agent also has specialty modules, an operational workflow, practice tasks, acceptance criteria, and explicit boundaries.
 

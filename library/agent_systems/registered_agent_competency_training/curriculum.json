@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "openmind-registered-agent-competency-curriculum",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "CURRICULUM_AND_ASSESSMENT_FRAMEWORK_READY_AGENT_EVIDENCE_PENDING",
   "scope": {
     "includedAgentKeys": [
@@ -149,6 +149,24 @@
       ],
       "assessment": [
         "Không làm sai lệch ý nghĩa, số liệu, tên riêng hoặc sắc thái quan trọng."
+      ]
+    },
+    {
+      "id": "skill_prompt_authoring",
+      "name": "Năng lực thiết kế và quản trị Skill/Prompt",
+      "objectives": [
+        "Thiết kế Skill và Prompt độc lập theo mục tiêu, phạm vi, điều kiện kích hoạt và hợp đồng đầu vào/đầu ra.",
+        "Duy trì ID riêng, liên kết một-một và registry nhất quán.",
+        "Kiểm tra trùng lặp, dữ liệu không đáng tin cậy, quyền hạn, test và trạng thái review trước khi kích hoạt."
+      ],
+      "practice": [
+        "Tạo một cặp Skill/Prompt mới và đăng ký hai ID riêng.",
+        "Rà soát registry để phát hiện ID trùng, file thiếu, liên kết sai hoặc tài nguyên trùng chức năng."
+      ],
+      "assessment": [
+        "Mỗi Skill và Prompt có một file riêng và ID duy nhất.",
+        "Prompt tham chiếu đúng Skill; mọi tham chiếu registry đều tồn tại và được kiểm tra.",
+        "Không tuyên bố đã review, test hoặc production-ready khi chưa có bằng chứng."
       ]
     }
   ],
