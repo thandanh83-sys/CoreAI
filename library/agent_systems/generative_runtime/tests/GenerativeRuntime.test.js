@@ -563,3 +563,62 @@ test("factory composes the real catalog with injected generation and governance 
   assert.equal(result.ok, true);
   assert.equal(result.output.answer, "Factory composition verified.");
 });
+
+
+test("exposes one generative AI entrypoint with the five unified responsibility layers", () => {
+  const runtime = makeRuntime();
+  const status = runtime.getStatus();
+  assert.equal(status.runtime, "openmind-generative-ai");
+  assert.equal(status.entrypoint, "OpenMindGenerativeRuntime");
+  assert.deepEqual(status.architecture.layers.map(layer => layer.id), [
+    "request-security",
+    "orchestration",
+    "intelligence-collaboration",
+    "governance-execution",
+    "output-audit"
+  ]);
+  assert.equal(status.architecture.crossCutting.executionBoundary, "HostAgent");
+});
+
+test("handle() is the single request API and preserves trusted-principal validation", async () => {
+  let calls = 0;
+  const runtime = makeRuntime({
+    conversation: {
+      async reply() {
+        calls += 1;
+        return {ok: true, status: "completed", message: "OpenMind đã sẵn sàng."};
+      }
+    }
+  });
+  const envelope = {
+    schemaVersion: "1.0",
+    requestId: "unified-entry-0001",
+    source: "test",
+    createdAt: new Date().toISOString(),
+    actor: {type: "user", id: "user-1"},
+    task: {mode: "sync", description: "Chào hỏi", intent: "generative.reply"},
+    input: {parts: [{type: "text", text: "Xin chào"}]}
+  };
+  const result = await runtime.handle(envelope, {
+    principal: {type: "user", id: "user-1", scopeId: "user-1"}
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.requestId, "unified-entry-0001");
+  assert.equal(calls, 1);
+});
+
+test("generate() delegates to the canonical conversation pipeline", async () => {
+  const runtime = makeRuntime({
+    conversation: {
+      async reply() {
+        return {ok: true, status: "completed", message: "Generated response."};
+      }
+    }
+  });
+  const result = await runtime.generate({
+    sessionId: "unified-generate-session",
+    message: "Generate a short response."
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.output.answer, "Generated response.");
+});
