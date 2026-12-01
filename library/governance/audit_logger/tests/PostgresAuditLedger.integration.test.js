@@ -1,0 +1,44 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {randomUUID} from "node:crypto";
+import {PostgresAuditLedger} from "../postgres-ledger.js";
+
+const databaseUrl = process.env.OPENMIND_TEST_DATABASE_URL;
+
+test("PostgreSQL ledger serializes concurrent writers across connections and detects tampering", {
+  skip: !databaseUrl ? "OPENMIND_TEST_DATABASE_URL is not configured" : false
+}, async () => {
+  const {default: pg} = await import("pg");
+  const pool = new pg.Pool({connectionString: databaseUrl, max: 12});
+  const prefix = "omtest" + randomUUID().replace(/-/g, "").slice(0, 12);
+  const ledger = new PostgresAuditLedger({pool, tablePrefix: prefix});
+  const scopeId = "integration-tenant";
+  try {
+    await ledger.initialize();
+    const writes = await Promise.all(Array.from({length: 24}, (_, index) => ledger.record({
+      eventId: "integration-" + index,
+      scopeId,
+      actorId: "integration-user",
+      eventType: "runtime-governance",
+      actionId: "request",
+      capability: "runtime.request",
+      decision: "allowed",
+      reasonCode: "integration-test"
+    })));
+    assert.equal(writes.length, 24);
+    assert.equal(new Set(writes.map(item => item.sequence)).size, 24);
+    assert.deepEqual(writes.map(item => item.sequence).sort((a,b) => a-b), Array.from({length: 24}, (_, i) => i + 1));
+    const verified = await ledger.verify({scopeId});
+    assert.equal(verified.valid, true);
+    assert.equal(verified.count, 24);
+
+    await pool.query(`UPDATE ${ledger.eventsTable} SET reason_code=$1 WHERE scope_id=$2 AND sequence=3`, ["tampered", scopeId]);
+    const tampered = await ledger.verify({scopeId});
+    assert.equal(tampered.valid, false);
+    assert.equal(tampered.failedSequence, 3);
+  } finally {
+    await pool.query(`DROP TABLE IF EXISTS ${ledger.eventsTable}`);
+    await pool.query(`DROP TABLE IF EXISTS ${ledger.headsTable}`);
+    await pool.end();
+  }
+});
