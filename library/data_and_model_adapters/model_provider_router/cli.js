@@ -1,11 +1,13 @@
 import { createInterface } from "node:readline/promises";
 import { createOpenMindRuntime, resolveOpenMindRuntimeConfig } from "./runtime.js";
+import { createOpenAICompatibleProvider } from "./openai-compatible-provider.js";
 
 function printOpenMindCLIHelp(output=process.stdout){
  output.write([
   "OpenMind — local generative AI","",
   "Commands:",
   "  npm --prefix library run ai:status",
+  "  npm --prefix library run ai:health",
   "  npm --prefix library run ai:chat",
   "  npm --prefix library run ai:ask -- \"Câu hỏi của bạn\"",
   "  npm --prefix library run ai:plan -- \"Mục tiêu cần lập kế hoạch\"","",
@@ -20,6 +22,19 @@ export async function runOpenMindCLI(argv=process.argv.slice(2),{
  const [command="help",...args]=argv;
  if(["help","--help","-h"].includes(command)){printOpenMindCLIHelp(output);return {ok:true,command:"help"};}
  const config=resolveOpenMindRuntimeConfig(env);
+ if(command==="health"){
+  const provider=createOpenAICompatibleProvider({
+   id:"openmind-configured-provider",baseURL:config.baseURL,model:config.model,
+   apiKey:config.apiKey,timeoutMs:config.timeoutMs,fetchImpl
+  });
+  const result=await provider.healthCheck();
+  output.write(JSON.stringify({
+   providerId:provider.id,endpoint:config.baseURL,model:config.model,
+   connectivity:result.status,modelAvailable:result.modelAvailable??null,
+   ok:result.ok,code:result.code??null
+  },null,2)+"\n");
+  return result;
+ }
  if(command==="status"){
   const [{AgentRegistry,componentLoadReport},{openMindCore}]=await Promise.all([
    import("../../agent_systems/registry.js"),import("../../core_systems/component_registry.js")
