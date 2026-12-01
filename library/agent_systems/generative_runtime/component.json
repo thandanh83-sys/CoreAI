@@ -5,7 +5,7 @@
   "name": "Unified Generative Runtime",
   "version": "0.1.0",
   "category": "agent_systems",
-  "description": "Composes provider-backed generation, the Master Council, live agent capabilities, task-bot blueprints and read-only platform/proxy/metadata catalogs into one bounded OpenMind runtime.",
+  "description": "Canonical OpenMind generative-AI application entrypoint. Composes authenticated platform ingress, Master Council orchestration, provider-backed generation, live specialist agents, bounded task bots, knowledge retrieval, catalog grounding, approval-gated HostAgent execution, response normalization and lifecycle telemetry.",
   "enabled": true,
   "entrypoint": "index.js",
   "export": "OpenMindGenerativeRuntime",
@@ -15,7 +15,14 @@
     "resolve-bot-blueprints-to-live-capabilities",
     "draft-validated-agent-plans",
     "delegate-approved-agent-plans",
-    "report-runtime-and-integration-status"
+    "report-runtime-and-integration-status",
+    "handle-authenticated-generative-requests",
+    "compose-five-layer-generative-ai-runtime",
+    "generate-provider-backed-responses",
+    "coordinate-specialist-agent-and-bot-capabilities",
+    "ground-generation-in-local-knowledge-and-catalogs",
+    "plan-and-execute-only-after-trusted-approval",
+    "report-layered-runtime-readiness-and-limitations"
   ],
   "keywords": [
     "generative ai",
@@ -35,7 +42,12 @@
     "catalog-grounded",
     "read-only-reference-index",
     "approval-gated-execution",
-    "does-not-execute-upstream-source"
+    "does-not-execute-upstream-source",
+    "single-canonical-application-entrypoint",
+    "five-layer-runtime",
+    "host-authentication-required",
+    "hostagent-side-effect-boundary",
+    "bounded-agent-collaboration"
   ],
   "dependencies": [
     "model-provider-router",
