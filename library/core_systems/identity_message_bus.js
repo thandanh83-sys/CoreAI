@@ -175,7 +175,7 @@ export class PostgresIdentityMessageQueue {
    const result=await client.query(`WITH picked AS (
     SELECT id FROM ${this.tableName}
     WHERE (status='pending' AND available_at<=NOW()) OR (status='processing' AND lease_until<=NOW())
-    ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT $1
+    ORDER BY created_at LIMIT $1 FOR UPDATE SKIP LOCKED
    ) UPDATE ${this.tableName} AS queued SET status='processing',attempts=queued.attempts+1,
     lease_owner=$2,lease_until=NOW()+($3 * INTERVAL '1 millisecond'),updated_at=NOW()
     FROM picked WHERE queued.id=picked.id RETURNING queued.*`,[limit,workerId,leaseMs]);
