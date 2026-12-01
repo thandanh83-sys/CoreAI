@@ -18,11 +18,11 @@ function fakePool() {
         const row = rows.get(assetId);
         return {rows: row && row.scope_id === scopeId && row.owner_id === ownerId ? [row] : []};
       }
-      if (sql.includes("to_regclass")) return {rows: [{asset_table: "openmind_media_assets"}]};
       if (sql.includes("has_table_privilege")) return {rows: [{
         can_select: true, can_insert: true, can_update: false, can_delete: false,
         role_restricted: true, schema_create_denied: true
       }]};
+      if (sql.includes("to_regclass")) return {rows: [{asset_table: "openmind_media_assets"}]};
       throw new Error("unexpected query: " + sql);
     }
   };
