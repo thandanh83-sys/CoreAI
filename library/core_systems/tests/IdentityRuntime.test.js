@@ -49,6 +49,19 @@ test("resolves stable file identity and its declared relationships", () => {
   assert.equal(runtime.identify("OM-FILE-999999").code, "IDENTITY_NOT_FOUND");
 });
 
+test("resolves participant IDs and exposes fail-closed permission checks", async () => {
+  const { runtime } = fixture();
+  assert.equal(runtime.resolve("agent:a").kind, "participant");
+  const denied = await runtime.checkPermission({
+    principal: { id: "user-1" }, action: "identity.message.send", resource: { to: "agent:b" }
+  });
+  assert.equal(denied.allowed, false);
+  const allowedRuntime = fixture({ authorize: async () => true }).runtime;
+  assert.equal((await allowedRuntime.checkPermission({
+    principal: { id: "user-1" }, action: "identity.message.send", resource: {}
+  })).effect, "allow");
+});
+
 test("denies messages by default when host authorization is absent", async () => {
   const { runtime } = fixture();
   const result = await runtime.sendMessage({
