@@ -297,18 +297,21 @@
       "bounded payload size",
       "timeouts",
       "trace IDs",
-      "isolated handler failures"
+      "isolated handler failures",
+      "optional PostgreSQL durable outbox with worker leases",
+      "bounded retry and dead-letter handling",
+      "at-least-once retry for explicitly queued request messages when configured"
     ],
     "not_yet_guaranteed": [
       "cross-process or cross-host delivery",
-      "durable message queue",
-      "replay after restart",
       "automatic participant discovery for every file",
       "distributed delivery guarantees",
-      "durable message queue and outbox/inbox persistence",
-      "message replay after process restart",
       "production HTTP ingress and deployment health checks",
-      "automatic registration of arbitrary new source files as autonomous workers"
+      "automatic registration of arbitrary new source files as autonomous workers",
+      "automatic durable delivery unless callers use enqueueDurable() and a worker calls processDurableQueue()",
+      "durable consumer-side inbox acknowledgement for federated broadcasts",
+      "exactly-once delivery or automatic semantic deduplication",
+      "production database credentials, queue worker supervision and operational monitoring"
     ],
     "runtime_registration": {
       "masters": "REGISTERED_AS_IDENTITY_MESSAGE_BUS_PARTICIPANTS",
@@ -333,8 +336,28 @@
         "payload byte limit",
         "sender participant allowlist when configured"
       ],
-      "delivery": "authenticated best-effort asynchronous HTTP POST; local ingress validates HMAC, timestamp, nonce replay and recipient identity; no durable broker, retry queue, or exactly-once guarantee",
+      "delivery": "signed best-effort asynchronous HTTP POST; request delivery can use the optional PostgreSQL outbox for at-least-once retries when configured; broadcasts are not exactly-once or durably acknowledged",
       "deployment_requirement": "Mount FederatedHttpTransportHub.handleHttpRequest(request) on a trusted HTTPS server route, inject peer secrets from a secret manager, configure explicit peer and participant allowlists, and operate health checks and delivery monitoring."
+    },
+    "durability": {
+      "adapter": "PostgresIdentityMessageQueue",
+      "implementation_file_id": "om-file:library/core_systems/identity_message_bus.js",
+      "activation": "OPTIONAL_HOST_INJECTED_POSTGRES_POOL",
+      "api": "IdentityMessageBus.enqueueDurable(); IdentityMessageBus.processDurableQueue()",
+      "guarantees": [
+        "persistent outbox records",
+        "transactional worker leases using FOR UPDATE SKIP LOCKED",
+        "lease expiry recovery after worker restart",
+        "bounded retries",
+        "dead-letter state",
+        "at-least-once request delivery"
+      ],
+      "constraints": [
+        "host must initialize the queue and inject it into createOpenMindMasterNetwork()",
+        "a worker must invoke processDurableQueue()",
+        "consumers must deduplicate by traceId",
+        "broadcast consumer acknowledgement is not durable"
+      ]
     }
   },
   "orchestration": {
