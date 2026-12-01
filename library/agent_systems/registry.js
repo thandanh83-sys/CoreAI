@@ -66,6 +66,15 @@ export const AgentRegistry = {
   getCompetencyProfile(agentKey) { return defaultAgentCompetencyTraining.getProfile(agentKey); },
   getCompetencyStatus(agentKey) { return defaultAgentCompetencyTraining.getStatus(agentKey); },
   getCompetencyTrainingPlan(agentKey) { return defaultAgentCompetencyTraining.getTrainingPlan(agentKey); },
+  getCompetencyContract(agentKey, options) { return defaultAgentCompetencyTraining.getCompetencyContract(agentKey, options); },
+  getCompetencyCoverageReport() {
+    return defaultAgentCompetencyTraining.auditRegistryComponents(componentRegistry.list({type:"agent"}));
+  },
+  listCompetencyContracts() {
+    return defaultAgentCompetencyTraining.listAgentKeys().map(agentKey =>
+      defaultAgentCompetencyTraining.getCompetencyContract(agentKey)
+    );
+  },
   buildCompetencyInstructions(agentKey, options) { return defaultAgentCompetencyTraining.buildInstructions(agentKey, options); },
   evaluateCompetencyCheckpoint(agentKey, report) { return defaultAgentCompetencyTraining.evaluateCheckpoint(agentKey, report); },
 
