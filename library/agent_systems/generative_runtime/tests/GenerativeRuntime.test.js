@@ -524,8 +524,14 @@ test("factory composes the real catalog with injected generation and governance 
     get() { return null; },
     list() { return []; }
   };
+  const services = new Map();
   const core = {
-    getService() { return null; },
+    getService(name) { return services.get(name) || null; },
+    registerService(name,service,{replace=false}={}) {
+      if (services.has(name) && !replace) throw new Error("Shared service already exists: " + name);
+      services.set(name,service);
+      return this;
+    },
     createRunContext(options = {}) { return { ...options, core: this }; }
   };
   const conversation = {
@@ -562,6 +568,11 @@ test("factory composes the real catalog with injected generation and governance 
   assert.equal(status.catalog.bots.total, 9);
   assert.equal(status.networkProxy.available, false);
   assert.equal(status.providerConnectivity, "NOT_PROBED");
+  assert.ok(runtime.intelligenceNetwork);
+  assert.equal(runtime.intelligenceNetwork.summary().byType.bot, 9);
+  assert.equal(runtime.intelligenceNetwork.summary().byType.generative_model, 1);
+  assert.equal(core.getService("openmind.intelligenceNetwork"), runtime.intelligenceNetwork);
+  assert.ok(runtime.intelligenceNetwork.get("bot:study-tutor"));
 
   const result = await runtime.reply({
     sessionId: "factory-test-session",
