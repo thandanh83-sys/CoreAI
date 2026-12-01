@@ -186,6 +186,7 @@ export class MediaCapabilityRouter {
     try {
       output = await adapter.handler({
         content: asset.content,
+        contentType: typeof asset.contentType === "string" ? asset.contentType : null,
         mediaType: asset.mediaType,
         fileName: typeof part.fileName === "string" ? part.fileName : null,
         principal,
