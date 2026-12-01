@@ -1,11 +1,11 @@
-import {randomUUID} from "node:crypto";
+import {createHash, randomUUID} from "node:crypto";
 
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const requiredMethod = (value, method, name) => {
   if (!value || typeof value[method] !== "function") throw new TypeError(name + " must implement " + method + "()");
 };
 const normalizeResult = value => isRecord(value) ? value : {value};
-const auditId = (value, fallback) => {
+const auditIdentity = value => createHash("sha256").update(String(value ?? "unknown")).digest("hex");\nconst auditId = (value, fallback) => {
   const normalized = String(value ?? fallback).toLocaleLowerCase()
     .replace(/[^a-z0-9._:-]+/g, "-").replace(/^[^a-z0-9]+/, "").slice(0, 128);
   return normalized || fallback;
