@@ -96,6 +96,7 @@ export async function createHostAdapter({env = process.env} = {}) {
         const runtimeReady = await runtime.checkReadiness({
           probeProviders: true,
           requireAudit: true,
+          requireDistributedAudit: true,
           requireExecutionHost: true,
           requireMultimodal: env.OPENMIND_MEDIA_ENABLED === "true"
         });
