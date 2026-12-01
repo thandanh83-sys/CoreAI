@@ -43,6 +43,28 @@ const [map, inventory, components, agents, bots, botResources] = await Promise.a
 ]);
 
 const files = await loadFileRecords(map);
+const stableLedger = map.stable_identity_ledger;
+if (!stableLedger || stableLedger.schema_version !== 1 || !Array.isArray(stableLedger.records) ||
+    stableLedger.count !== files.length || stableLedger.records.length !== files.length) {
+  fail("stable_identity_ledger must cover every tracked file exactly once");
+}
+const stablePaths = new Set();
+const stableIds = new Set();
+for (const record of stableLedger.records) {
+  if (!record || typeof record.path !== "string" || record.file_id !== "om-file:" + record.path ||
+      !/^OM-FILE-[0-9]{6}$/.test(record.stable_id || "")) {
+    fail("invalid stable identity record: " + String(record?.path));
+  }
+  if (stablePaths.has(record.path) || stableIds.has(record.stable_id)) {
+    fail("duplicate stable identity path or ID: " + record.stable_id);
+  }
+  stablePaths.add(record.path);
+  stableIds.add(record.stable_id);
+}
+for (const file of files) {
+  if (!stablePaths.has(file.path)) fail("stable identity missing for " + file.path);
+}
+if (stablePaths.size !== files.length) fail("stable identity ledger contains paths absent from architecture map");
 if (!Array.isArray(inventory.tracked_files)) fail("inventory.tracked_files must be an array");
 if (!Array.isArray(map.submodules) || !Array.isArray(inventory.submodules)) fail("submodule lists must be arrays");
 
