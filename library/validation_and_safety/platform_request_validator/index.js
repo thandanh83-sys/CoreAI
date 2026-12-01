@@ -165,7 +165,7 @@ export class PlatformRequestValidator {
     }
     if (envelope.output !== undefined) {
       validateOptionalObject(envelope.output, "$.output", ["format", "locale", "stream"], errors, {
-        format: {enum: ["text", "json", "files"]},
+        format: {enum: ["text", "json", "files", "audio"]},
         locale: {type: "string", max: 32},
         stream: {type: "boolean"}
       });
