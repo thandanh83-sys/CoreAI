@@ -377,6 +377,48 @@ test("platform ingress refuses media until a modality adapter is explicitly conn
   assert.equal(result.code, "PLATFORM_MODALITY_ADAPTER_REQUIRED");
 });
 
+test("platform ingress routes asset references through an explicitly injected media adapter", async () => {
+  let mediaCalls = 0;
+  let receivedMessage = "";
+  const runtime = makeRuntime({
+    mediaRouter: {
+      async processAssetPart({ part, principal, requestId }) {
+        mediaCalls += 1;
+        assert.equal(part.mediaType, "audio");
+        assert.equal(principal.id, "user-1");
+        assert.equal(requestId, "request-media-0001");
+        return { ok: true, status: "completed", text: "Nội dung lời nói đã được chuyển thành văn bản." };
+      }
+    },
+    conversation: {
+      async reply({ message }) {
+        receivedMessage = message;
+        return { ok: true, status: "completed", message: "Đã tiếp nhận nội dung âm thanh." };
+      }
+    }
+  });
+  const envelope = {
+    schemaVersion: "1.0",
+    requestId: "request-media-0001",
+    source: "web",
+    createdAt: new Date().toISOString(),
+    actor: { type: "user", id: "user-1" },
+    task: { mode: "sync", description: "Chuyển lời nói thành văn bản", intent: "generative.reply" },
+    input: {
+      parts: [
+        { type: "text", text: "Tóm tắt nội dung sau:" },
+        { type: "asset_ref", assetId: "audio-asset-1", mediaType: "audio" }
+      ]
+    }
+  };
+  const result = await runtime.handlePlatformRequest(envelope, {
+    principal: { type: "user", id: "user-1", scopeId: "user-1" }
+  });
+  assert.equal(result.ok, true);
+  assert.equal(mediaCalls, 1);
+  assert.match(receivedMessage, /Nội dung lời nói đã được chuyển thành văn bản/);
+});
+
 test("platform conversation sessions are isolated by authenticated principal", async () => {
   const sessionIds = [];
   const runtime = makeRuntime({
