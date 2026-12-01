@@ -2,11 +2,12 @@ import { NonGenerativeAIRegistry } from "../ai_systems/index.js";
 import { ExpertRegistry } from "../expert_systems/index.js";
 import { createCapabilityRegistry } from "../capabilities/index.js";
 
-export const INTELLIGENCE_ENTITY_TYPES = Object.freeze(["ai_system","agent","bot","expert","capability"]);
+export const INTELLIGENCE_ENTITY_TYPES = Object.freeze(["ai_system","generative_model","teacher_model","agent","bot","expert","capability","component","runtime","model_provider","master","core","platform","proxy"]);
 
 export function classifyIntelligenceEntity(entity) {
   if (!entity || typeof entity !== "object" || Array.isArray(entity)) throw new TypeError("entity must be an object");
   if (entity.type === "ai_system") {
+    if (typeof entity.id !== "string" || !entity.id.trim()) throw new TypeError("AI system requires id");
     if (entity.generative === true) throw new Error("Generative models belong to the generative runtime, not the non-generative AI layer");
     return "ai_system";
   }
@@ -25,6 +26,10 @@ export function classifyIntelligenceEntity(entity) {
   if (entity.type === "capability") {
     if (!entity.capabilityInfo || typeof entity.capabilityInfo.id !== "string") throw new TypeError("Capability requires capabilityInfo.id");
     return "capability";
+  }
+  if (["generative_model","teacher_model","component","runtime","model_provider","master","core","platform","proxy"].includes(entity.type)) {
+    if (typeof entity.id !== "string" || !entity.id.trim()) throw new TypeError(entity.type + " requires id");
+    return entity.type;
   }
   throw new TypeError("Unsupported intelligence entity type");
 }
@@ -50,3 +55,4 @@ export function attachIntelligenceArchitecture(core, options = {}) {
   core.registerService(serviceName, architecture);
   return architecture;
 }
+\nexport { IntelligenceNetworkRegistry, createOpenMindIntelligenceNetwork } from "./network.js";\n
