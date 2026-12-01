@@ -4,12 +4,12 @@ export const capabilityInfo = Object.freeze({
 
 export function comprehendText({ text = "" } = {}) {
   if (typeof text !== "string") throw new TypeError("text must be a string");
-  const normalized = text.replace(/\\r\\n?/g, "\\n").trim();
-  const lines = normalized.split("\\n");
-  const headings = lines.filter(line => /^\\s{0,3}#{1,6}\\s+/.test(line)).map(line => line.replace(/^\\s{0,3}#{1,6}\\s+/, "").trim());
-  const sentences = normalized.split(/(?<=[.!?。！？])\\s+/u).map(item => item.trim()).filter(Boolean);
-  const words = normalized.match(/[\\p{L}\\p{N}]+/gu) || [];
-  const paragraphs = normalized.split(/\\n\\s*\\n/u).map(item => item.trim()).filter(Boolean);
+  const normalized = text.replace(/\r\n?/g, "\n").trim();
+  const lines = normalized.split("\n");
+  const headings = lines.filter(line => /^\s{0,3}#{1,6}\s+/.test(line)).map(line => line.replace(/^\s{0,3}#{1,6}\s+/, "").trim());
+  const sentences = normalized.split(/(?<=[.!?。！？])\s+/u).map(item => item.trim()).filter(Boolean);
+  const words = normalized.match(/[\p{L}\p{N}]+/gu) || [];
+  const paragraphs = normalized.split(/\n\s*\n/u).map(item => item.trim()).filter(Boolean);
   return {
     ok:true, capability:capabilityInfo.id,
     structure:{lineCount:normalized ? lines.length : 0, paragraphCount:paragraphs.length, sentenceCount:sentences.length, wordCount:words.length},
