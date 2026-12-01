@@ -64,6 +64,62 @@ export class AgentCompetencyTrainingSystem {
     };
   }
 
+  getCompetencyContract(agentKey, { maxChars = 12000 } = {}) {
+    const profile = this.getProfile(agentKey);
+    if (!profile) return null;
+    const status = this.getStatus(agentKey);
+    return {
+      agentKey,
+      componentId: profile.componentId,
+      status: status.status,
+      sharedCompetencyIds: this.curriculum.sharedCompetencies.map(item => item.id),
+      specialtyModuleIds: profile.modules.map(item => item.id),
+      instructions: this.buildInstructions(agentKey, { maxChars }),
+      boundaries: [...profile.boundaries],
+      modelWeightTraining: "NOT_PERFORMED_OR_VERIFIED"
+    };
+  }
+
+  auditRegistryComponents(components) {
+    if (!Array.isArray(components)) throw new TypeError("components must be an array");
+    const scope = this.curriculum.scope || {};
+    const excludedKeys = new Set(scope.excludedAgentKeys || []);
+    const excludedIds = new Set(scope.excludedComponentIds || []);
+    const excludedTags = new Set(scope.excludedTags || []);
+    const normalized = components.map(item => {
+      const manifest = isRecord(item?.manifest) ? item.manifest : item;
+      return {
+        id: item?.id || manifest?.id || null,
+        type: item?.type || manifest?.type || null,
+        enabled: item?.enabled ?? manifest?.enabled ?? true,
+        agentKey: manifest?.agent_key || item?.agent_key || item?.agentKey || null,
+        tags: Array.isArray(manifest?.tags) ? manifest.tags : (Array.isArray(item?.tags) ? item.tags : [])
+      };
+    });
+    const registered = normalized.filter(item => item.type === "agent" && item.enabled !== false);
+    const excluded = registered.filter(item =>
+      excludedKeys.has(item.agentKey) ||
+      excludedIds.has(item.id) ||
+      item.tags.some(tag => excludedTags.has(tag))
+    );
+    const eligible = registered.filter(item => !excluded.includes(item) && typeof item.agentKey === "string" && item.agentKey.trim());
+    const eligibleAgentKeys = [...new Set(eligible.map(item => item.agentKey))].sort();
+    const coveredAgentKeys = eligibleAgentKeys.filter(key => Boolean(this.curriculum.agents[key]));
+    const uncoveredAgentKeys = eligibleAgentKeys.filter(key => !this.curriculum.agents[key]);
+    const staleProfileKeys = Object.keys(this.curriculum.agents).filter(key => !eligibleAgentKeys.includes(key)).sort();
+    return {
+      status: uncoveredAgentKeys.length || staleProfileKeys.length ? "COVERAGE_GAPS" : "COVERAGE_COMPLETE",
+      registeredEnabledAgentCount: registered.length,
+      eligibleAgentKeys,
+      coveredAgentKeys,
+      uncoveredAgentKeys,
+      staleProfileKeys,
+      excludedAgentKeys: excluded.map(item => item.agentKey).filter(Boolean).sort(),
+      excludedComponentIds: excluded.map(item => item.id).filter(Boolean).sort(),
+      nonAgentComponentsIgnored: normalized.filter(item => item.type !== "agent").length
+    };
+  }
+
   getTrainingPlan(agentKey) {
     const profile = this.getProfile(agentKey);
     if (!profile) return null;
