@@ -68,7 +68,7 @@ export class MultimodalAdapterRegistry{
   }
 
   async synthesizeSpeech({requestId,scopeId,principal,text,voice=null,signal=null}={}){
-    if(typeof text!=="string"||!text.trim()||!isRecord(principal)||(principal.scopeId||principal.tenantId||principal.id)!==scopeId){
+    if(typeof text!=="string"||!text.trim()||text.length>100000||!isRecord(principal)||(principal.scopeId||principal.tenantId||principal.id)!==scopeId|| (voice!==null&&(typeof voice!=="string"||voice.length>128))){
       return {ok:false,status:"rejected",code:"INVALID_SPEECH_REQUEST"};
     }
     if(!this.speechSynthesis||!this.assetWriter)return {ok:false,status:"unsupported",code:"SPEECH_SYNTHESIS_UNAVAILABLE"};
@@ -84,6 +84,46 @@ export class MultimodalAdapterRegistry{
       return {ok:true,status:"completed",asset:{type:"asset_ref",assetId:stored.assetId,mediaType:"audio",mimeType:audio.mimeType}};
     }catch{return {ok:false,status:"failed",code:"SPEECH_SYNTHESIS_FAILED"};}
   }
+}
+
+function encodeMonoFloat32Wav(samples,sampleRate){
+  if(!(samples instanceof Float32Array)||!Number.isInteger(sampleRate)||sampleRate<8000||sampleRate>192000){
+    throw new TypeError("text-to-audio output must contain Float32Array audio and a valid sampling rate");
+  }
+  const dataBytes=samples.length*2;
+  const wav=Buffer.alloc(44+dataBytes);
+  wav.write("RIFF",0);wav.writeUInt32LE(36+dataBytes,4);wav.write("WAVE",8);
+  wav.write("fmt ",12);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);
+  wav.writeUInt16LE(1,22);wav.writeUInt32LE(sampleRate,24);
+  wav.writeUInt32LE(sampleRate*2,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);
+  wav.write("data",36);wav.writeUInt32LE(dataBytes,40);
+  for(let i=0;i<samples.length;i+=1){
+    const sample=Math.max(-1,Math.min(1,samples[i]));
+    wav.writeInt16LE(sample<0?Math.round(sample*32768):Math.round(sample*32767),44+i*2);
+  }
+  return wav;
+}
+
+/** Convert a host-created Transformers.js text-to-audio pipeline into WAV assets. */
+export function createTransformersSpeechSynthesis(adapter,{optionsForRequest=()=>({})}={}){
+  if(!adapter||typeof adapter.run!=="function"||adapter.task!=="text-to-audio"){
+    throw new TypeError("a TransformersJSPipelineAdapter configured for text-to-audio is required");
+  }
+  if(typeof optionsForRequest!=="function")throw new TypeError("optionsForRequest must be a function");
+  return async ({text,voice=null,signal=null}={})=>{
+    if(typeof text!=="string"||!text.trim())throw new TypeError("speech text is required");
+    if(signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
+    const options=optionsForRequest({voice,signal});
+    if(!isRecord(options))throw new TypeError("speech generation options must be an object");
+    const output=await adapter.run(text,{...options,...(signal?{signal}:{})});
+    if(signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
+    if(isRecord(output)&&output.bytes instanceof Uint8Array&&typeof output.mimeType==="string"){
+      return {bytes:output.bytes,mimeType:output.mimeType};
+    }
+    const audio=output?.audio;
+    const sampleRate=output?.sampling_rate??output?.samplingRate;
+    return {bytes:encodeMonoFloat32Wav(audio,sampleRate),mimeType:"audio/wav"};
+  };
 }
 
 /** Wrap a host-created Transformers.js pipeline as an explicit modality handler. */
