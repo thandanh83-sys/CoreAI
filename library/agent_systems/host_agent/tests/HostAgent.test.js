@@ -313,7 +313,7 @@ test("writes metadata-only audit decisions before executing handlers", async () 
   assert.equal(events.filter(event => event.eventType === "host-agent-preflight").length, 2);
   assert.equal(events.filter(event => event.eventType === "host-agent-execution-result").length, 2);
   assert.ok(events.every(event => event.decision === "allowed"));
-  assert.ok(events.every(event => event.scopeId === principal.id));
+  assert.ok(events.every(event => /^[a-f0-9]{64}$/.test(event.scopeId) && /^[a-f0-9]{64}$/.test(event.actorId)));
   assert.equal(JSON.stringify(events).includes("do not write this content to audit"), false);
 });
 
