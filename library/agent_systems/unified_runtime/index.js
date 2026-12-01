@@ -22,6 +22,7 @@ export class UnifiedRuntime {
     contextRanker,
     governanceGate,
     hostAgent,
+    multimodalProcessor = null,
     outputEgress,
     auditLogger = null,
     clock = () => new Date(),
@@ -36,6 +37,7 @@ export class UnifiedRuntime {
     requiredMethod(contextRanker, "synthesize", "contextRanker");
     requiredMethod(governanceGate, "evaluate", "governanceGate");
     requiredMethod(hostAgent, "runApprovedPlan", "hostAgent");
+    if (multimodalProcessor !== null) requiredMethod(multimodalProcessor, "processParts", "multimodalProcessor");
     requiredMethod(outputEgress, "process", "outputEgress");
     if (auditLogger !== null) requiredMethod(auditLogger, "record", "auditLogger");
     if (typeof clock !== "function") throw new TypeError("clock must be a function");
@@ -45,7 +47,7 @@ export class UnifiedRuntime {
     Object.assign(this, {
       requestValidator, platformProfiler, ingressSecurityProxy, metaOrchestrator,
       specialistAI, agentBotDispatcher, contextRanker, governanceGate, hostAgent,
-      outputEgress, auditLogger, clock, maxFeedbackRounds
+      multimodalProcessor, outputEgress, auditLogger, clock, maxFeedbackRounds
     });
   }
 
@@ -99,6 +101,33 @@ export class UnifiedRuntime {
       return this._safeFailure("INGRESS_CHECK_FAILED", "ingress-security", requestId);
     }
 
+    let processedInput = envelope.input;
+    const assetParts = Array.isArray(envelope.input?.parts)
+      ? envelope.input.parts.filter(part => part?.type === "asset_ref")
+      : [];
+    if (assetParts.length) {
+      if (!this.multimodalProcessor) {
+        return this._safeFailure("MODALITY_ADAPTER_UNAVAILABLE", "multimodal", requestId, {
+          unsupportedMediaTypes: [...new Set(assetParts.map(part => part.mediaType))]
+        });
+      }
+      const scopeId = principal.scopeId || principal.tenantId;
+      let multimodal;
+      try {
+        multimodal = await this.multimodalProcessor.processParts({
+          requestId, scopeId, principal, parts: envelope.input.parts, signal
+        });
+      } catch {
+        return this._safeFailure("MULTIMODAL_PROCESSING_FAILED", "multimodal", requestId);
+      }
+      if (!isRecord(multimodal) || multimodal.ok !== true) {
+        return this._safeFailure(multimodal?.code || "MULTIMODAL_PROCESSING_FAILED", "multimodal", requestId, {
+          modalityStatus: multimodal?.status || "failed"
+        });
+      }
+      processedInput = {parts: multimodal.results};
+    }
+
     const request = {
       requestId,
       envelope,
@@ -106,7 +135,7 @@ export class UnifiedRuntime {
       profile,
       signal,
       goal: {intent: envelope.task.intent || "general-task", text: envelope.task.description},
-      input: envelope.input,
+      input: processedInput,
       context: envelope.context || {},
       requestedCapabilities: envelope.task.requestedCapabilities || []
     };
@@ -193,7 +222,7 @@ export class UnifiedRuntime {
         requestId
       };
       execution = await this.hostAgent.runApprovedPlan(approved, {
-        principal, input: envelope.input, context: envelope.context || {}, signal
+        principal, input: request.input, context: envelope.context || {}, signal
       });
     } catch {
       await this._audit({principal, requestId, decision: "failed", reasonCode: "host-execution-failed"});
