@@ -244,3 +244,48 @@ test("master network builds specialist Masters with child cores from catalog pro
  assert.equal(plan.masterRoute.id,"knowledge-network");
  assert.equal(plan.master.core,"knowledge-network-core");
 });
+
+
+test("file identity registry loads the mapped files and identifies this test module", async () => {
+ const {FileIdentityRegistry}=await import("../../../core_systems/file_identity_registry.js");
+ const identities=new FileIdentityRegistry(),summary=await identities.load();
+ assert.equal(summary.loaded,true);assert.ok(summary.fileCount>=1033);
+ const self=identities.identifySelf(import.meta.url);
+ assert.equal(self.file_id,"om-file:library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js");
+ assert.equal(identities.get(self.file_id).path,self.path);
+ assert.ok(identities.list({entityClass:"Core"}).some(x=>x.file_id==="om-file:library/core_systems/file_identity_registry.js"));
+});
+
+test("identity message bus routes typed messages between registered file identities", async () => {
+ const {FileIdentityRegistry}=await import("../../../core_systems/file_identity_registry.js");
+ const {IdentityMessageBus}=await import("../../../core_systems/identity_message_bus.js");
+ const identities=new FileIdentityRegistry();await identities.load();
+ const fileId=identities.identifySelf(import.meta.url).file_id,bus=new IdentityMessageBus({identityRegistry:identities,timeoutMs:100});
+ bus.register({id:"test:sender",fileId,role:"sender",allowedTypes:["test.request"],handler:async()=>null});
+ bus.register({id:"test:receiver",fileId,role:"receiver",allowedTypes:["test.request"],handler:async envelope=>({received:envelope.payload.value,from:envelope.from})});
+ const reply=await bus.request({from:"test:sender",to:"test:receiver",type:"test.request",payload:{value:42}});
+ assert.equal(reply.ok,true);assert.deepEqual(reply.payload,{received:42,from:"test:sender"});
+ const denied=await bus.request({from:"missing",to:"test:receiver",type:"test.request"});assert.equal(denied.code,"UNKNOWN_MESSAGE_SENDER");
+ const oversized=await bus.request({from:"test:sender",to:"test:receiver",type:"test.request",payload:{value:"x".repeat(300000)}});
+ assert.equal(oversized.code,"MESSAGE_PAYLOAD_TOO_LARGE");bus.close();
+});
+
+test("Master Council plans across secondary domains and runs tasks independently", async () => {
+ const primary={id:"primary",plan:async()=>({ok:true,source:"primary"}),run:async()=>({ok:true,source:"primary"})};
+ const makeMaster=id=>({id,plan:async goal=>({ok:true,domain:goal.domain,master:id}),run:async(goal,options)=>({ok:true,master:id,approval:options.planApproval||null})});
+ const {OpenMindMasterCouncil}=await import("../index.js");
+ const council=new OpenMindMasterCouncil({primary,maxParallelMasters:3});
+ council.register(makeMaster("knowledge-master"),{id:"knowledge-master",role:"secondary",domain:"knowledge",priority:60,keywords:["tìm kiếm","knowledge"]});
+ council.register(makeMaster("quality-master"),{id:"quality-master",role:"secondary",domain:"quality",priority:40,keywords:["kiểm tra","quality"]});
+ council.register(makeMaster("language-master"),{id:"language-master",role:"secondary",domain:"language",priority:30,keywords:["viết","language"]});
+ const routes=council.resolveAll({text:"tìm kiếm và kiểm tra chất lượng, sau đó viết báo cáo"});
+ assert.deepEqual(routes.map(x=>x.id),["knowledge-master","quality-master","language-master"]);
+ const planned=await council.planTogether({text:"tìm kiếm và kiểm tra chất lượng, sau đó viết báo cáo"});
+ assert.equal(planned.mode,"parallel-domain-planning");assert.equal(planned.status,"completed");assert.equal(planned.results.length,3);
+ const executed=await council.runIndependent([
+  {id:"knowledge-task",masterId:"knowledge-master",goal:{text:"search"},options:{planApproval:"approved-1"}},
+  {id:"quality-task",masterId:"quality-master",goal:{text:"review"},options:{planApproval:"approved-2"}}
+ ]);
+ assert.equal(executed.status,"completed");assert.deepEqual(executed.results.map(x=>x.result.approval),["approved-1","approved-2"]);
+ assert.equal(council.listMasters().filter(x=>x.tier==="secondary").length,3);council.messageBus.close();
+});

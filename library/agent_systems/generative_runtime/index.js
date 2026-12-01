@@ -1455,6 +1455,34 @@ export class OpenMindGenerativeRuntime {
     return this.botRuntime.runProject(options);
   }
 
+  async planCollaboratively(goal, options = {}) {
+    if (!this.masterCouncil || typeof this.masterCouncil.planTogether !== "function") {
+      return { ok: false, status: "unavailable", code: "MULTI_MASTER_COUNCIL_UNAVAILABLE" };
+    }
+    const prepared = this._prepareGoal(goal, { botId: options.botId || null, retrievalLimit: options.retrievalLimit || 8 });
+    const result = await this.masterCouncil.planTogether(prepared.goal, options);
+    return { ...result,
+      selectedBot: prepared.bot ? { id: prepared.bot.id, name: prepared.bot.name, status: prepared.bot.status } : null,
+      catalogReferences: prepared.references.map(item => ({id:item.id,kind:item.kind,status:item.status,sourcePath:item.sourcePath}))
+    };
+  }
+
+  async runIndependent(tasks, options = {}) {
+    if (!this.masterCouncil || typeof this.masterCouncil.runIndependent !== "function") return {ok:false,status:"unavailable",code:"MULTI_MASTER_COUNCIL_UNAVAILABLE"};
+    return this.masterCouncil.runIndependent(tasks, options);
+  }
+
+  async sendMasterMessage(masterId, payload = {}, options = {}) {
+    if (!this.masterCouncil || typeof this.masterCouncil.sendMessage !== "function") return {ok:false,status:"unavailable",code:"MASTER_COUNCIL_UNAVAILABLE"};
+    return this.masterCouncil.sendMessage(masterId,{...options,payload});
+  }
+
+  getIdentitySnapshot() {
+    const fileRegistry=this.core?.getService?.("fileIdentityRegistry")||null;
+    const messageBus=this.core?.getService?.("identityMessageBus")||this.masterCouncil?.messageBus||null;
+    return {fileRegistry:fileRegistry?.getSummary?.()||{loaded:false,fileCount:0},masters:this.masterCouncil?.listMasters?.()||[],participants:messageBus?.listParticipants?.()||[]};
+  }
+
   async plan(goal, { botId = null, retrievalLimit = 8, ...options } = {}) {
     if (!this.masterCouncil) {
       return { ok: false, status: "unavailable", code: "MASTER_COUNCIL_UNAVAILABLE" };

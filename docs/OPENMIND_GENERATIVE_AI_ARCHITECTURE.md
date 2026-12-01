@@ -87,6 +87,14 @@ flowchart TB
 8. A later `generative.execute` request must supply that same plan reference under `context.hints.approvedPlan`; the runtime recomputes and checks the digest and never silently regenerates a different plan. The host approval verifier binds the principal, plan request ID, plan digest and approval reference. HostAgent verifies the same envelope again, then checks handler presence, capability effect policy, authorization, optional scope routing, safety invariants and write approval before invoking a host-injected handler.
 9. Results pass through response normalization. Lifecycle events contain bounded metadata rather than prompts, generated content, credentials or raw assets.
 
+### Multi-Master coordination
+
+The Master Council is a conductor-and-domain model, not a single overloaded planner. The primary Master owns global routing, task coordination and final reconciliation. Secondary Masters own bounded domains: Knowledge, Workflow, Quality and Language. Each secondary uses a child Core with inherited shared services and domain-local capability filters.
+
+When a goal matches several domains, \`planTogether()\` requests independent proposals from the matching secondary Masters in parallel (bounded to three by default). \`runIndependent()\` routes separately approved tasks to selected Masters with isolated outcomes. Masters exchange typed \`master.describe\`, \`master.plan\`, \`master.run\` and \`master.message\` messages through the identity-aware bus. Existing single-route \`plan()\` and \`run()\` methods remain compatible.
+
+Every file identity is discoverable through \`FileIdentityRegistry\`; only runtime participants registered by trusted code join the message bus. Source-only archives and metadata records are not automatically executed. The bus is in-process and bounded, not a distributed message broker.
+
 ## 4. Capability and trust boundaries
 
 - **Model providers generate content; they do not grant authority.**

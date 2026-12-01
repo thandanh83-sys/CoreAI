@@ -1,0 +1,67 @@
+import { readFile as defaultReadFile } from "node:fs/promises";
+import { resolve, relative, isAbsolute, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+const FILE_ID_PREFIX="om-file:";
+const DEFAULT_REPOSITORY_ROOT=resolve(fileURLToPath(new URL("../../",import.meta.url)));
+function normalizeRepositoryPath(root,reference) {
+ if(typeof reference!=="string"&&!(reference instanceof URL))throw new TypeError("file reference must be a path, file URL, or om-file ID");
+ let value=reference instanceof URL?fileURLToPath(reference):reference.trim();
+ if(!value)throw new TypeError("file reference must not be empty");
+ if(value.startsWith(FILE_ID_PREFIX))value=value.slice(FILE_ID_PREFIX.length);
+ else if(value.startsWith("file:"))value=fileURLToPath(value);
+ const absolute=isAbsolute(value)?resolve(value):resolve(root,value),rel=relative(root,absolute);
+ if(!rel||rel===".."||rel.startsWith(".."+sep)||isAbsolute(rel))throw new Error("file reference must resolve inside the repository root");
+ return rel.split(sep).join("/");
+}
+function validateRecord(record,source) {
+ if(!record||typeof record!=="object"||Array.isArray(record))throw new TypeError("Invalid file identity record in "+source);
+ if(typeof record.path!=="string"||!record.path.trim())throw new TypeError("File identity record requires path in "+source);
+ if(record.file_id!==FILE_ID_PREFIX+record.path)throw new Error("File identity does not match its canonical path: "+record.path);
+ for(const field of ["entity_class","domain","role","lifecycle_state"])if(typeof record[field]!=="string"||!record[field].trim())throw new Error("File identity is missing "+field+": "+record.path);
+ if(!Array.isArray(record.input_contract)||!Array.isArray(record.output_contract))throw new Error("File identity requires input/output contracts: "+record.path);
+ return record;
+}
+/** Canonical per-file identity lookup. IDs never grant execution authority. */
+export class FileIdentityRegistry {
+ constructor({repositoryRoot=DEFAULT_REPOSITORY_ROOT,mapPath="CATALOG/file-architecture-map.json",readFileImpl=defaultReadFile}={}) {
+  if(typeof repositoryRoot!=="string"||!repositoryRoot.trim())throw new TypeError("repositoryRoot must be a non-empty path");
+  if(typeof mapPath!=="string"||!mapPath.trim()||isAbsolute(mapPath))throw new TypeError("mapPath must be a repository-relative path");
+  if(typeof readFileImpl!=="function")throw new TypeError("readFileImpl must be a function");
+  this.repositoryRoot=resolve(repositoryRoot);this.mapPath=mapPath;this.readFileImpl=readFileImpl;this.manifest=null;
+  this.recordsById=new Map();this.recordsByPath=new Map();this.loaded=false;
+ }
+ async load() {
+  const parsed=JSON.parse(await this.readFileImpl(resolve(this.repositoryRoot,this.mapPath),"utf8"));
+  if(!parsed||parsed.schema_version!==1||!Array.isArray(parsed.file_shards?.shards))throw new Error("Unsupported or incomplete file architecture map");
+  const shardArrays=await Promise.all(parsed.file_shards.shards.map(async shard=>{
+   if(!shard||typeof shard.path!=="string"||!shard.path.trim())throw new TypeError("Every file-map shard requires a relative path");
+   if(normalizeRepositoryPath(this.repositoryRoot,shard.path)!==shard.path)throw new Error("Non-canonical shard path: "+shard.path);
+   const records=JSON.parse(await this.readFileImpl(resolve(this.repositoryRoot,shard.path),"utf8"));
+   if(!Array.isArray(records)||records.length!==shard.count)throw new Error("File-map shard count mismatch: "+shard.path);
+   if(records[0]?.path!==shard.first_path||records.at(-1)?.path!==shard.last_path)throw new Error("File-map shard range mismatch: "+shard.path);
+   return records.map(record=>validateRecord(record,shard.path));
+  }));
+  const all=shardArrays.flat();
+  if(all.length!==parsed.file_shards.count||all.length!==parsed.coverage?.architecture_records||all.length!==parsed.coverage?.tracked_file_paths||all.length!==parsed.summary?.file_count)throw new Error("File architecture map total does not match its coverage summary");
+  const byId=new Map(),byPath=new Map();
+  for(const item of all){if(normalizeRepositoryPath(this.repositoryRoot,item.path)!==item.path)throw new Error("Non-canonical file path: "+item.path);
+   if(byId.has(item.file_id))throw new Error("Duplicate file identity: "+item.file_id);if(byPath.has(item.path))throw new Error("Duplicate file path: "+item.path);
+   byId.set(item.file_id,Object.freeze({...item}));byPath.set(item.path,item.file_id);}
+  this.manifest=Object.freeze(parsed);this.recordsById=byId;this.recordsByPath=byPath;this.loaded=true;return this.getSummary();
+ }
+ getSummary(){if(!this.loaded)return {loaded:false,fileCount:0,shardCount:0};
+  return {loaded:true,branch:this.manifest.branch||null,snapshotCommit:this.manifest.source_snapshot_commit||null,
+   fileCount:this.recordsById.size,shardCount:this.manifest.file_shards.shards.length,reviewRequired:this.manifest.summary.files_needing_content_review||0};}
+ get(reference){if(!this.loaded)throw new Error("FileIdentityRegistry.load() must be called before lookup");
+  let path;try{path=normalizeRepositoryPath(this.repositoryRoot,reference);}catch{return null;}
+  const id=this.recordsByPath.get(path);return id?this.recordsById.get(id)||null:null;}
+ identifySelf(moduleUrl){const record=this.get(moduleUrl);if(!record)throw new Error("Current module is not present in the canonical file identity map: "+String(moduleUrl));return record;}
+ fileIdForPath(reference){return this.get(reference)?.file_id||null;}
+ getRelationships(reference){const item=this.get(reference);if(!item)return null;
+  return {fileId:item.file_id,componentId:item.component_id||null,relations:[...(item.composability?.composable_with||[])],rule:item.composability?.rule||null};}
+ list({domain=null,entityClass=null,reviewRequired=null,limit=null}={}){if(!this.loaded)throw new Error("FileIdentityRegistry.load() must be called before listing");
+  let items=[...this.recordsById.values()];if(domain)items=items.filter(x=>x.domain===domain);if(entityClass)items=items.filter(x=>x.entity_class===entityClass);
+  if(typeof reviewRequired==="boolean")items=items.filter(x=>x.review_required===reviewRequired);items.sort((a,b)=>a.path.localeCompare(b.path));
+  if(limit!==null){if(!Number.isSafeInteger(limit)||limit<0)throw new RangeError("limit must be a non-negative safe integer");items=items.slice(0,limit);}return items;}
+}
+export default FileIdentityRegistry;

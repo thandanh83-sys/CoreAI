@@ -1,7 +1,7 @@
 # OpenMind — Per-file Architecture Map
 
 **Branch:** `main` · **Snapshot base:** `8aac4314b7b092a454c8b0082974bb24622e6671` · **Verified:** 2026-12-01  
-**Coverage:** **1,031 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
+**Coverage:** **1,034 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ This catalog assigns every tracked parent-repository file a stable ID, entity cl
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the cleanup audit, this repository-structure guide and its own shard record.** The result is 1,031 unique records across 13 shards.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the cleanup audit, this repository-structure guide and its own shard record.** The result is 1,034 unique records across 13 shards.
 
 The validator loads all shards and checks record count, stable IDs, unique paths, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -45,7 +45,7 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | `Proxy` | 2 |
 | `Platform` | 1 |
 | `Bot` | 1 |
-| **Total** | **1030** |
+| **Total** | **1034** |
 
 ## Registry snapshot
 
@@ -59,6 +59,16 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | Submodule pointers | 64 | Pinned repositories; inner trees are outside the parent inventory |
 
 **Review state:** 234 file records are flagged for content review. Task-bot Skills and Prompts are indexed as separate files with unique IDs and one-to-one links. They remain review-required and do not auto-activate in runtime. Read source, tests and actual consumers before promoting runtime/composability claims.
+
+## Runtime identity and collaboration
+
+Every tracked parent-repository file has a canonical ID in the form \`om-file:<repository-relative-path>\`. This identifies a resource; it does not grant execution permission. \`FileIdentityRegistry\` loads all map shards, validates uniqueness, and supports lookup by ID, repository path or a module's own \`import.meta.url\`. A file can inspect its domain, role, lifecycle, input/output contracts and declared relationships.
+
+Runtime participants use separate identity namespaces: registered agents retain \`agent:<key>\`; Master instances use \`om-master:<master-profile-id>\` and point back to their implementation file ID. Documentation, source snapshots, tests, prompts and configuration files remain addressable resources but are not automatically started as agents.
+
+\`IdentityMessageBus\` reuses the existing \`RequestResponseBus\` over a bounded in-process transport. It validates registration, message types, payload size and timeouts. It is process-local coordination, not a distributed network or durable queue.
+
+The Master Council has one primary conductor plus domain-specific secondary Masters: Knowledge, Workflow, Quality and Language. The conductor can request plans from several matching domains concurrently (default maximum: three), preserve partial failures, exchange typed messages and dispatch independent tasks. Each secondary keeps a child Core and a domain-specific capability filter. Parallel planning produces proposals only; execution still passes each Master's approval verifier, capability policy, authorization checks and HostAgent.
 
 ## Per-file contract
 

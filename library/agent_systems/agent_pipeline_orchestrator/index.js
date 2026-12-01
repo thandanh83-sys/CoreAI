@@ -2,6 +2,7 @@ import {ResponseNormalizer} from "../../output_processing/response_normalizer/in
 import {normalizeVietnameseText} from "../../input_processing/text_preprocessor/index.js";
 import {HostAgent} from "../host_agent/index.js";
 import {openMindCore} from "../../core_systems/component_registry.js";
+import {IdentityMessageBus} from "../../core_systems/identity_message_bus.js";
 
 function isRecord(value) {
  return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -257,63 +258,95 @@ export class OpenMindMaster {
  * Every Master still validates plans against the live capability registry.
  */
 export class OpenMindMasterCouncil {
- constructor({primary,id="openmind-master-council",specialists=[]}={}) {
+ constructor({primary,id="openmind-master-council",specialists=[],messageBus=null,identityRegistry=null,maxParallelMasters=3,messageTimeoutMs=15000}={}){
   if(!primary||typeof primary.plan!=="function"||typeof primary.run!=="function")throw new TypeError("primary Master must implement plan() and run()");
-  this.id=id;this.primaryId=primary.id||"openmind-master";this.masters=new Map();
-  this.register(primary,{id:this.primaryId,role:"primary",priority:0,keywords:[]});
-  for(const item of specialists){
-   if(!item||!item.master)throw new TypeError("specialists must contain Master registrations");
-   this.register(item.master,item);
-  }
+  if(!Number.isSafeInteger(maxParallelMasters)||maxParallelMasters<1)throw new RangeError("maxParallelMasters must be positive");
+  if(!Number.isFinite(messageTimeoutMs)||messageTimeoutMs<1)throw new RangeError("messageTimeoutMs must be positive");
+  this.id=id;this.primaryId=primary.id||"openmind-master";this.masters=new Map();this.identityRegistry=identityRegistry;
+  this.messageBus=messageBus||new IdentityMessageBus({identityRegistry});this.maxParallelMasters=maxParallelMasters;this.messageTimeoutMs=messageTimeoutMs;
+  this.register(primary,{id:this.primaryId,role:"primary",priority:0,keywords:[],domain:"global"});
+  for(const item of specialists){if(!item||!item.master)throw new TypeError("specialists must contain Master registrations");this.register(item.master,item);}
   this.primary=this.masters.get(this.primaryId).master;
  }
- register(master,{id=master?.id,role="specialist",priority=0,keywords=[]}={}) {
+ register(master,{id=master?.id,role="specialist",priority=0,keywords=[],domain=null,fileId="om-file:library/agent_systems/agent_pipeline_orchestrator/index.js"}={}){
   if(!master||typeof master.plan!=="function"||typeof master.run!=="function")throw new TypeError("Master must implement plan() and run()");
   if(typeof id!=="string"||!id.trim())throw new TypeError("Master id is required");
-  if(!["primary","specialist"].includes(role))throw new TypeError("Master role must be primary or specialist");
+  const normalizedRole=role==="secondary"?"specialist":role;
+  if(!["primary","specialist"].includes(normalizedRole))throw new TypeError("Master role must be primary or secondary");
   if(!Number.isSafeInteger(priority))throw new TypeError("Master priority must be a safe integer");
-  if(!Array.isArray(keywords)||!keywords.every(item=>typeof item==="string"&&item.trim()))throw new TypeError("Master keywords must be non-empty strings");
+  if(!Array.isArray(keywords)||!keywords.every(x=>typeof x==="string"&&x.trim()))throw new TypeError("Master keywords must be non-empty strings");
   if(this.masters.has(id))throw new Error("Duplicate Master id: "+id);
-  if(role==="primary"&&[...this.masters.values()].some(item=>item.role==="primary"))throw new Error("Master council already has a primary");
-  const record=Object.freeze({id,role,priority,keywords:Object.freeze(keywords.map(x=>x.trim())),master});
-  this.masters.set(id,record);
-  if(role==="primary"){this.primaryId=id;this.primary=master;}
+  if(normalizedRole==="primary"&&[...this.masters.values()].some(x=>x.role==="primary"))throw new Error("Master council already has a primary");
+  const domainName=typeof domain==="string"&&domain.trim()?domain.trim():id.replace(/-master$/,"");
+  const record=Object.freeze({id,role:normalizedRole,tier:normalizedRole==="primary"?"primary":"secondary",priority,keywords:Object.freeze(keywords.map(x=>x.trim())),domain:domainName,fileId,master});
+  this.masters.set(id,record);if(normalizedRole==="primary"){this.primaryId=id;this.primary=master;}
+  this.messageBus.register({id:"om-master:"+id,fileId,role:"master-"+record.tier,domain:domainName,
+   allowedTypes:["master.describe","master.plan","master.run","master.message"],eventTypes:["master.broadcast"],handler:envelope=>this._handleMasterMessage(record,envelope)});
   return id;
  }
- _normalizeText(goal) {
-  const value=typeof goal==="string"?goal:[goal?.text,goal?.intent,goal?.description].filter(x=>typeof x==="string").join(" ");
-  return Array.from(value.normalize("NFD"))
-   .filter(char=>{const code=char.codePointAt(0);return code<768||code>879;})
-   .join("").toLocaleLowerCase();
+ async _handleMasterMessage(record,envelope){
+  const master=record.master,payload=envelope.payload||{};
+  if(envelope.type==="master.describe")return {id:record.id,role:record.role,tier:record.tier,domain:record.domain,priority:record.priority,fileId:record.fileId,keywords:[...record.keywords]};
+  if(envelope.type==="master.plan")return master.plan(payload.goal||{},payload.options||{});
+  if(envelope.type==="master.run")return master.run(payload.goal||{},payload.options||{});
+  if(envelope.type==="master.message"){if(typeof master.receiveMessage==="function")return master.receiveMessage(payload,{from:envelope.from,traceId:envelope.traceId});return {ok:true,status:"received",masterId:record.id,domain:record.domain};}
+  if(envelope.type==="master.broadcast"){if(typeof master.receiveMessage==="function")await master.receiveMessage(payload,{from:envelope.from,traceId:envelope.traceId});return {received:true,masterId:record.id};}
+  return {ok:false,code:"UNSUPPORTED_MASTER_MESSAGE"};
  }
- resolve(goal={}) {
-  const text=this._normalizeText(goal);let best=null;
-  for(const record of this.masters.values()){
-   if(record.role!=="specialist")continue;
-   for(const keyword of record.keywords){
-    const normalized=this._normalizeText(keyword);
-    if(normalized&&text.includes(normalized)){
-     const candidate={record,keyword:normalized.length};
-     if(!best||candidate.keyword>best.keyword||(candidate.keyword===best.keyword&&record.priority>best.record.priority))best=candidate;
-    }
-   }
-  }
-  const selected=best?.record||this.masters.get(this.primaryId);
-  return {id:selected.id,role:selected.role,matchedKeyword:best?selected.keywords.find(k=>text.includes(this._normalizeText(k))):null};
+ _normalizeText(goal){const value=typeof goal==="string"?goal:[goal?.text,goal?.intent,goal?.description,goal?.domain].filter(x=>typeof x==="string").join(" ");
+  return Array.from(value.normalize("NFD")).filter(c=>{const n=c.codePointAt(0);return n<768||n>879;}).join("").toLocaleLowerCase();}
+ resolveAll(goal,{maxMasters=this.maxParallelMasters}={}){
+  if(!Number.isSafeInteger(maxMasters)||maxMasters<1)throw new RangeError("maxMasters must be positive");
+  const text=this._normalizeText(goal),matches=[];
+  for(const record of this.masters.values()){if(record.role!=="specialist")continue;let best=null;
+   for(const keyword of record.keywords){const normalized=this._normalizeText(keyword);if(normalized&&text.includes(normalized)&&(!best||normalized.length>best.length))best=normalized;}
+   if(best)matches.push({record,score:best.length});}
+  matches.sort((a,b)=>b.score-a.score||b.record.priority-a.record.priority||a.record.id.localeCompare(b.record.id));
+  if(!matches.length){const p=this.masters.get(this.primaryId);return [{id:p.id,role:p.role,tier:p.tier,domain:p.domain,priority:p.priority,matchedKeyword:null,fileId:p.fileId}];}
+  return matches.slice(0,maxMasters).map(({record,score})=>({id:record.id,role:record.role,tier:record.tier,domain:record.domain,priority:record.priority,matchedKeyword:record.keywords.find(k=>text.includes(this._normalizeText(k)))||null,specificity:score,fileId:record.fileId}));
  }
- listMasters() {
-  return [...this.masters.values()].map(({id,role,priority,keywords,master})=>({id,role,priority,keywords:[...keywords],coreId:master.core?.id||null}));
+ resolve(goal){return this.resolveAll(goal,{maxMasters:1})[0];}
+ listMasters(){return [...this.masters.values()].map(({id,role,tier,priority,keywords,domain,fileId,master})=>({id,role,tier,priority,keywords:[...keywords],domain,fileId,coreId:master.core?.id||null}));}
+ async sendMessage(masterId,{fromMasterId=this.primaryId,type="master.message",payload={},timeoutMs=this.messageTimeoutMs}={}){
+  if(!this.masters.has(masterId))return {ok:false,status:"rejected",code:"UNKNOWN_MASTER"};if(!this.masters.has(fromMasterId))return {ok:false,status:"rejected",code:"UNKNOWN_SENDER_MASTER"};
+  return this.messageBus.request({from:"om-master:"+fromMasterId,to:"om-master:"+masterId,type,payload,timeoutMs});}
+ broadcast({fromMasterId=this.primaryId,payload={},type="master.broadcast"}={}){if(!this.masters.has(fromMasterId))return {ok:false,status:"rejected",code:"UNKNOWN_SENDER_MASTER",recipients:[]};
+  return this.messageBus.publish({from:"om-master:"+fromMasterId,type,payload,to:"all"});}
+ _planMessageOptions(options={}){const result={};for(const key of ["principal","requestId","metadata"])if(options[key]!==undefined)result[key]=options[key];return result;}
+ async planTogether(goal={},options={}){
+  const routes=this.resolveAll(goal,{maxMasters:options.maxMasters??this.maxParallelMasters});
+  if(routes.length===1&&routes[0].role==="primary"){const result=await this.primary.plan(goal,this._planMessageOptions(options));
+   return {ok:result?.ok!==false,status:result?.ok===false?"failed":"completed",mode:"primary-only",coordinator:this.primaryId,results:[{masterId:this.primaryId,domain:"global",status:"fulfilled",result}]};}
+  const results=await Promise.all(routes.map(async route=>{
+   const scopedGoal=typeof goal==="string"?{text:goal,domain:route.domain,delegatedBy:this.primaryId}:{...goal,domain:route.domain,delegatedBy:this.primaryId};
+   const message=await this.messageBus.request({from:"om-master:"+this.primaryId,to:"om-master:"+route.id,type:"master.plan",payload:{goal:scopedGoal,options:this._planMessageOptions(options)},timeoutMs:options.messageTimeoutMs??this.messageTimeoutMs});
+   if(!message.ok)return {masterId:route.id,domain:route.domain,matchedKeyword:route.matchedKeyword,status:"rejected",error:{code:message.code,status:message.status}};
+   return {masterId:route.id,domain:route.domain,matchedKeyword:route.matchedKeyword,status:"fulfilled",result:message.payload};}));
+  const success=results.filter(x=>x.status==="fulfilled"&&x.result?.ok!==false).length;
+  return {ok:success>0,status:success===results.length?"completed":success>0?"partial":"failed",mode:"parallel-domain-planning",coordinator:this.primaryId,maxParallelMasters:this.maxParallelMasters,results};
  }
- async _delegate(method,goal,options) {
-  const route=this.resolve(goal);let result=await this.masters.get(route.id).master[method](goal,options);
-  let fallback=false;
-  if(route.role==="specialist"&&result?.ok===false&&result.code==="NO_AVAILABLE_AGENT_CAPABILITIES"){
-   result=await this.primary[method](goal,options);fallback=true;
-  }
-  return {...result,masterRoute:{...route,fallback}};
- }
- async plan(goal={},options={}) {return this._delegate("plan",goal,options);}
- async run(goal={},options={}) {return this._delegate("run",goal,options);}
+ async runIndependent(tasks,{maxConcurrency=this.maxParallelMasters,timeoutMs=this.messageTimeoutMs}={}){
+  if(!Array.isArray(tasks)||tasks.length===0)throw new TypeError("tasks must be a non-empty array");if(tasks.length>32)throw new RangeError("runIndependent accepts at most 32 tasks");
+  if(!Number.isSafeInteger(maxConcurrency)||maxConcurrency<1)throw new RangeError("maxConcurrency must be positive");
+  const outcomes=new Array(tasks.length);let cursor=0;
+  const worker=async()=>{while(true){const i=cursor++;if(i>=tasks.length)return;const task=tasks[i];
+   if(!task||typeof task!=="object"||!Object.prototype.hasOwnProperty.call(task,"goal")){outcomes[i]={taskId:task?.id??String(i),status:"rejected",error:{code:"INVALID_TASK"}};continue;}
+   const route=task.masterId?(this.masters.has(task.masterId)?{id:task.masterId,domain:this.masters.get(task.masterId).domain}:null):this.resolve(task.goal);
+   if(!route){outcomes[i]={taskId:task.id??String(i),status:"rejected",error:{code:"UNKNOWN_MASTER"}};continue;}
+   const opts=task.options||{},safe={};for(const key of ["principal","input","context","requestId","planApproval","runId","taskId","stopOnError","retryDelayMs","evaluation","artifactRefs"])if(opts[key]!==undefined)safe[key]=opts[key];
+   try{let result;if(route.id===this.primaryId)result=await this.primary.run(task.goal,safe);else{
+    const message=await this.messageBus.request({from:"om-master:"+this.primaryId,to:"om-master:"+route.id,type:"master.run",payload:{goal:task.goal,options:safe},timeoutMs:task.timeoutMs??timeoutMs});
+    if(!message.ok){outcomes[i]={taskId:task.id??String(i),masterId:route.id,domain:route.domain,status:"rejected",error:{code:message.code,status:message.status}};continue;}result=message.payload;}
+    outcomes[i]={taskId:task.id??String(i),masterId:route.id,domain:route.domain,status:result?.ok===false?"failed":"fulfilled",result};
+   }catch(error){outcomes[i]={taskId:task.id??String(i),masterId:route.id,domain:route.domain,status:"rejected",error:{code:"MASTER_EXECUTION_FAILED",message:error instanceof Error?error.message:String(error)}};}
+  }};
+  await Promise.all(Array.from({length:Math.min(maxConcurrency,tasks.length)},worker));
+  const completed=outcomes.filter(x=>x?.status==="fulfilled").length,failed=outcomes.length-completed;
+  return {ok:failed===0,status:failed===0?"completed":completed>0?"partial":"failed",mode:"independent-master-execution",maxConcurrency,results:outcomes};}
+ async _delegate(method,goal,options){const route=this.resolve(goal);let result=await this.masters.get(route.id).master[method](goal,options),fallback=false;
+  if(route.role==="specialist"&&result?.ok===false&&result.code==="NO_AVAILABLE_AGENT_CAPABILITIES"){result=await this.primary[method](goal,options);fallback=true;}
+  return {...result,masterRoute:{...route,fallback}};}
+ async plan(goal={},options={}){return this._delegate("plan",goal,options);}
+ async run(goal={},options={}){return this._delegate("run",goal,options);}
 }
-
 export default AgentPipelineOrchestrator;

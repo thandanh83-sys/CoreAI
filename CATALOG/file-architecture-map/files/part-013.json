@@ -48,6 +48,101 @@
     "review_required": false
   },
   {
+    "file_id": "om-file:library/core_systems/file_identity_registry.js",
+    "path": "library/core_systems/file_identity_registry.js",
+    "entity_class": "Core",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "core_systems",
+    "role": "canonical-per-file-identity-registry",
+    "lifecycle_state": "RUNTIME_SERVICE",
+    "input_contract": [
+      "Repository root, file architecture map manifest, and ordered file-map shards."
+    ],
+    "output_contract": [
+      "Unique om-file identities and validated per-file metadata, ownership, lifecycle, contracts and relationships."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "om-file:CATALOG/file-architecture-map.json",
+          "relation": "LOADS_CANONICAL_IDENTITY_MAP"
+        }
+      ],
+      "rule": "Metadata lookup only; a file identity does not activate a file or grant execution authority."
+    },
+    "evidence_level": "IMPLEMENTED_CODE_AND_TESTS",
+    "io_evidence": "IMPLEMENTATION_AND_REGRESSION_TESTS",
+    "content_review": "RUNTIME_CONTRACT_REVIEWED",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:library/core_systems/identity_message_bus.js",
+    "path": "library/core_systems/identity_message_bus.js",
+    "entity_class": "Core",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "core_systems",
+    "role": "identity-aware-local-agent-message-bus",
+    "lifecycle_state": "RUNTIME_SERVICE",
+    "input_contract": [
+      "Registered participant IDs, canonical file IDs, typed JSON payload, recipient, and timeout."
+    ],
+    "output_contract": [
+      "Bounded request/reply or publish delivery with sender/recipient identity, trace ID and explicit timeout/error status."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "request-response-bus",
+          "relation": "USES_TYPED_REQUEST_RESPONSE_TRANSPORT"
+        }
+      ],
+      "rule": "In-process only; only explicitly registered runtime participants can send or receive messages. It does not provide permissions or external side effects."
+    },
+    "evidence_level": "IMPLEMENTED_CODE_AND_TESTS",
+    "io_evidence": "IMPLEMENTATION_AND_REGRESSION_TESTS",
+    "content_review": "RUNTIME_CONTRACT_REVIEWED",
+    "review_required": false
+  },
+  {
+    "file_id": "om-file:scripts/validate-ai-resource-registries.py",
+    "path": "scripts/validate-ai-resource-registries.py",
+    "entity_class": "Tooling",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "developer-tooling",
+    "role": "agent-bot-skill-prompt-registry-validator",
+    "lifecycle_state": "CI_VALIDATION",
+    "input_contract": [
+      "Agent/Bot Skill and Prompt registries, resource frontmatter and paired resource paths."
+    ],
+    "output_contract": [
+      "Validation pass/fail and resource registry integrity checks; no runtime AI capability."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "om-file:agents/bots/skill-prompt-registry.json",
+          "relation": "VALIDATES_REGISTRY"
+        },
+        {
+          "target_type": "file",
+          "target_id": "om-file:library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
+          "relation": "VALIDATES_REGISTRY"
+        }
+      ],
+      "rule": "Developer/CI validation tool only; do not import it into production runtime."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "SOURCE_AND_WORKFLOW_REVIEW",
+    "content_review": "SOURCE_REVIEWED",
+    "review_required": false
+  },
+  {
     "file_id": "om-file:REPOSITORY_STRUCTURE.md",
     "path": "REPOSITORY_STRUCTURE.md",
     "entity_class": "Documentation",

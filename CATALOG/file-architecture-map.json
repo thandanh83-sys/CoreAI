@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "8aac4314b7b092a454c8b0082974bb24622e6671",
-  "generated_from": "GitHub recursive tree API; regenerated from main at 8aac4314b7b092a454c8b0082974bb24622e6671.",
+  "source_snapshot_commit": "bd7b40c96a30a4e044016a3a171b6f0359dbb119",
+  "generated_from": "GitHub recursive tree API; base main revision bd7b40c96a30a4e044016a3a171b6f0359dbb119 and three new records added for identity runtime and AI resource registry validation.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1031,
-    "architecture_records": 1031,
+    "tracked_file_paths": 1034,
+    "architecture_records": 1034,
     "submodule_gitlinks": 64
   },
   "policy": {
@@ -18,7 +18,7 @@
     "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
   },
   "summary": {
-    "file_count": 1031,
+    "file_count": 1034,
     "files_by_entity_class": {
       "TestBenchmark": 100,
       "Configuration": 21,
@@ -37,8 +37,8 @@
       "Unknown": 33,
       "SchemaRule": 82,
       "PlatformAdapter": 12,
-      "Core": 30,
-      "Tooling": 29,
+      "Core": 32,
+      "Tooling": 30,
       "Playbook": 20,
       "KnowledgeData": 21,
       "PromptTemplate": 28,
@@ -1643,6 +1643,22 @@
       "outputs": [
         "Pass/fail assertions for the unified runtime contract; no external network calls."
       ]
+    },
+    "component:file-identity-registry": {
+      "inputs": [
+        "Repository root, file architecture map manifest and file-map shards."
+      ],
+      "outputs": [
+        "Validated file identities and per-file metadata lookup; it does not execute files."
+      ]
+    },
+    "component:identity-message-bus": {
+      "inputs": [
+        "Registered participant IDs, canonical file IDs, typed JSON payload, recipient and timeout."
+      ],
+      "outputs": [
+        "Bounded local request/reply or publish delivery with identity metadata and explicit failure status."
+      ]
     }
   },
   "generic_io_profiles": {
@@ -2366,6 +2382,19 @@
         "nodejs-standard-library"
       ],
       "rule": "Declared dependencies only. Peer/cross-layer pairing needs explicit I/O, data-scope, timeout and failure contracts."
+    },
+    "component:identity-message-bus": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "request-response-bus",
+          "relation": "USES_TYPED_REQUEST_RESPONSE_TRANSPORT"
+        }
+      ],
+      "non_component_dependencies": [
+        "nodejs-standard-library"
+      ],
+      "rule": "In-process, bounded message routing. Registration is required; no permission or execution authority is implied."
     }
   },
   "entity_registries": {
@@ -4937,7 +4966,7 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1031,
+    "count": 1034,
     "shard_count": 13,
     "records_per_shard": 160,
     "strategy": "Unique per-file records. Existing task-bot Skill/Prompt records and pairing registry are preserved; part-013 adds the cleanup audit. Two orphan files removed.",
@@ -5016,7 +5045,7 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-013.json",
-        "count": 3,
+        "count": 6,
         "first_path": "CATALOG/file-architecture-map/files/part-013.json",
         "last_path": "REPOSITORY_STRUCTURE.md"
       }

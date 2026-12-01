@@ -4612,7 +4612,10 @@
       "priority": 0,
       "core_id": "openmind-core",
       "keywords": [],
-      "capability_patterns": []
+      "capability_patterns": [],
+      "tier": "primary",
+      "domain": "global",
+      "collaboration_scope": "global-coordination-and-final-reconciliation"
     },
     {
       "id": "knowledge-master",
@@ -4639,7 +4642,10 @@
         "lookup",
         "query",
         "entity"
-      ]
+      ],
+      "tier": "secondary",
+      "domain": "knowledge",
+      "collaboration_scope": "retrieval-evidence-and-source-grounding"
     },
     {
       "id": "workflow-master",
@@ -4668,7 +4674,10 @@
         "execute",
         "pipeline",
         "action"
-      ]
+      ],
+      "tier": "secondary",
+      "domain": "workflow",
+      "collaboration_scope": "task-decomposition-dispatch-and-workflow-planning"
     },
     {
       "id": "quality-master",
@@ -4695,7 +4704,10 @@
         "integrity",
         "quality",
         "review"
-      ]
+      ],
+      "tier": "secondary",
+      "domain": "quality",
+      "collaboration_scope": "validation-audit-and-policy-review"
     },
     {
       "id": "language-master",
@@ -4724,7 +4736,10 @@
         "dialogue",
         "generate",
         "content"
-      ]
+      ],
+      "tier": "secondary",
+      "domain": "language",
+      "collaboration_scope": "language-generation-editing-and-localization"
     }
   ],
   "core_profiles": [
@@ -4886,5 +4901,13 @@
       "usage_basis": "Local open-weight model under Apache-2.0; model card notes primarily English performance, so review Vietnamese outputs carefully."
     }
   ],
-  "bot_registry": "agents/bots/registry.json"
+  "bot_registry": "agents/bots/registry.json",
+  "master_council": {
+    "strategy": "PRIMARY_CONDUCTOR_WITH_DOMAIN_SECONDARIES",
+    "max_parallel_masters": 3,
+    "plan_mode": "PARALLEL_FOR_MATCHED_DOMAINS",
+    "execution_mode": "INDEPENDENT_APPROVED_TASKS",
+    "failure_policy": "PRESERVE_PARTIAL_RESULTS_AND_ISOLATE_FAILURES",
+    "authority_boundary": "Every Master must use OpenMindMaster plan verification, capability policy, authorization and HostAgent. Message routing does not grant execution authority."
+  }
 }
