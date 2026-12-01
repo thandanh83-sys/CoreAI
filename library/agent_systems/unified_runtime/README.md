@@ -27,7 +27,7 @@ Each dependency is injected so the runtime can be tested without network provide
 - `specialistAI.evaluate({request fields, plan, round})` and `agentBotDispatcher.evaluate(...)` return proposals/observations only.
 - `contextRanker.synthesize({request fields, plan, specialist, agents, round})`
 - `governanceGate.evaluate({request fields, plan, synthesis, round, planDigest})` returns `{decision: "allow" | "deny" | "revise", ...}`.
-- `hostAgent.runApprovedPlan(approved, options)` is preferred. The compatibility adapter calls existing `HostAgent.run(goal, options)` and passes the reviewed plan in `options.approvedPlan`; the host must independently enforce its own policy and approval checks.
+- `hostAgent.runApprovedPlan(approved, options)` is mandatory. The adapter must bind the exact approved plan digest to the host authorization decision and execute only that immutable plan. The runtime deliberately does not fall back to `HostAgent.run(goal, options)`, because that method may independently re-plan and would break approval-to-execution binding.
 - `outputEgress.process({request, execution, synthesis, plan})`
 - Optional `auditLogger.record(metadataEvent)` must be durable enough for the deployment's governance requirements. If the pre-execution approval event cannot be appended, execution is blocked.
 
