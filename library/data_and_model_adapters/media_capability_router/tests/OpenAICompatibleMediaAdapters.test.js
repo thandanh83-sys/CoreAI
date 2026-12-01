@@ -80,6 +80,8 @@ test("audio synthesis returns bytes for tenant-scoped storage by MediaCapability
 
 test("text document adapter rejects binary PDF instead of pretending to parse it", async () => {
   const adapters = createOpenAICompatibleMediaAdapters({baseURL: "https://models.example/v1"});
-  const result = await adapters.textDocument.handler({content: Buffer.from("%PDF-1.7"), contentType: "application/pdf"});
-  await assert.rejects(Promise.resolve(result), /only text-based documents/);
+  await assert.rejects(
+    adapters.textDocument.handler({content: Buffer.from("%PDF-1.7"), contentType: "application/pdf"}),
+    /only text-based documents/
+  );
 });
