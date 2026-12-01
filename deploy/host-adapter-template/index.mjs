@@ -83,12 +83,22 @@ export async function createHostAdapter({env = process.env} = {}) {
     },
     async checkReady({runtime}) {
       try {
-        await pool.query("SELECT 1");
-        const ledgerReady = await auditLogger.verify({scopeId: "system"});
-        const runtimeReady = await runtime.checkReadiness({probeProviders: true});
-        return {ready: ledgerReady.valid === true && runtimeReady.ok === true};
+        const ledgerReady = await auditLogger.healthCheck();
+        const runtimeReady = await runtime.checkReadiness({
+          probeProviders: true,
+          requireAudit: true,
+          requireExecutionHost: true,
+          requireMultimodal: env.OPENMIND_MEDIA_ENABLED === "true"
+        });
+        return {
+          ready: ledgerReady.ok === true && runtimeReady.ok === true,
+          checks: {
+            distributedAudit: ledgerReady.ok === true,
+            runtime: runtimeReady.ok === true
+          }
+        };
       } catch {
-        return {ready: false};
+        return {ready: false, checks: {distributedAudit: false, runtime: false}};
       }
     },
     async close() {
