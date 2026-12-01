@@ -86,6 +86,8 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 
 ## Runtime gateway và multimodal
 
+- [Hướng dẫn triển khai Generative API](../deploy/README.md)
+- [Kiến trúc AI tạo sinh hợp nhất](OPENMIND_GENERATIVE_AI_ARCHITECTURE.md)
 - [Proxy và Model Gateway](PROXY_ARCHITECTURE.md)
 - [Unified Runtime HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md)
 - [Multimodal Adapter Registry](../library/data_and_model_adapters/multimodal_adapter_registry/README.md)
