@@ -827,3 +827,32 @@ test("production readiness requires complete multimodal adapters and host asset 
   assert.equal(ready.checks.multimodalStorage, true);
   assert.deepEqual(ready.checks.multimodalOperations, []);
 });
+
+
+test("readiness rejects audit adapters without a working health check", async () => {
+  const conversation = {async reply() {return {ok: true, status: "completed", message: "ready"};}};
+  const runtime = makeRuntime({conversation, auditLogger: {async record() {}}});
+  const result = await runtime.checkReadiness({
+    probeProviders: false, requireAudit: true, requireExecutionHost: false
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.checks.auditIntegrity, false);
+});
+
+test("production readiness distinguishes local audit from shared distributed audit", async () => {
+  const conversation = {async reply() {return {ok: true, status: "completed", message: "ready"};}};
+  const auditLogger = {
+    async record() {},
+    async healthCheck() {return {ok: true, status: "ready"};}
+  };
+  const runtime = makeRuntime({conversation, auditLogger});
+  const localReady = await runtime.checkReadiness({
+    probeProviders: false, requireAudit: true, requireExecutionHost: false
+  });
+  const distributedReady = await runtime.checkReadiness({
+    probeProviders: false, requireAudit: true, requireDistributedAudit: true, requireExecutionHost: false
+  });
+  assert.equal(localReady.ok, true);
+  assert.equal(distributedReady.ok, false);
+  assert.equal(distributedReady.checks.auditDistributed, false);
+});
