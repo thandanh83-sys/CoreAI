@@ -12,6 +12,6 @@ WorkingDirectory=/opt/OpenMind
 ExecStart=/opt/OpenMind/deploy/scripts/backup-postgres.sh
 PrivateTmp=true
 ProtectSystem=strict
-ProtectHome=true
+ProtectHome=read-only
 ReadWritePaths=/var/backups/openmind
 NoNewPrivileges=true
