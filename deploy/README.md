@@ -21,7 +21,7 @@ Prepare two trusted extension modules outside the repository and mount them read
    - Optional `getPlanApproval(request, envelope, principal)` and `close()`.
    - Never trust identity headers supplied directly by clients. If a reverse proxy injects identity, authenticate the proxy-to-app channel and strip client-supplied copies at the edge.
 
-2. `execution/index.mjs` exports `createExecutionHost({env})` returning a configured `HostAgent` with reviewed capability handlers, deny-by-default capability policies, authorization, `verifyApprovedPlan`, write approval, scope routing, safety invariants and its own audit hooks. It may also return `runtimeOptions` and `close()`.
+2. `execution/index.mjs` exports `createExecutionHost({env})` returning a configured `HostAgent` with reviewed capability handlers, deny-by-default capability policies, authorization, `verifyApprovedPlan`, write approval, scope routing, safety invariants and its own audit hooks. The HostAgent verifier receives the execution request ID, original `planRequestId`, exact SHA-256 `planDigest`, approval reference and governance decision; it must verify all of them against trusted approval state. It may also return `runtimeOptions` and `close()`.
 
 Copy `host-adapter-template/` to a private deployment directory and install its dependency:
 
