@@ -27,6 +27,8 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 
 ## Bản đồ tài nguyên
 
+| [`REPOSITORY_STRUCTURE.md`](REPOSITORY_STRUCTURE.md) | Sơ đồ thư mục chuẩn và ranh giới Agent, Bot, Skill, Prompt, Expert, AI và mã thực thi |
+
 | Đường dẫn | Vai trò |
 |---|---|
 | [`index.html`](index.html) | Khung giao diện và hai màn hình Trang chủ / Chức năng |
@@ -39,7 +41,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`library/foundation_models/om0_training.py`](library/foundation_models/om0_training.py) | Đọc corpus, kiểm tra dữ liệu, huấn luyện và checkpoint |
 | [`library/foundation_models/om0_server.py`](library/foundation_models/om0_server.py) | API suy luận cục bộ chỉ bind loopback |
 | [`ai/registry.json`](ai/registry.json) | Bản đồ điều hướng trung tâm cho Agent, Bot, Skill, Prompt, Expert và các lớp AI dùng chung |
-| [`agents/registry.json`](agents/registry.json) | Chỉ mục Agent trỏ đến catalog có thẩm quyền, không sao chép định nghĩa |
+| [`agents/README.md`](agents/README.md) và [`agents/registry.json`](agents/registry.json) | Quy ước Agent/Bot và chỉ mục Agent trỏ đến catalog có thẩm quyền |
 | [`agents/bots/registry.json`](agents/bots/registry.json) | Registry của 9 task bot được UnifiedBotRuntime nạp; capability vẫn chịu readiness gate |
 | [`agents/bots/skill-prompt-registry.json`](agents/bots/skill-prompt-registry.json) | Chỉ mục liên kết Skill và Prompt riêng của từng task bot |
 | [`experts/registry.json`](experts/registry.json) | Chỉ mục chuyên gia dùng chung và capability nền |
@@ -54,7 +56,8 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`docs/`](docs/README.md) | Mục lục tài liệu: kiến trúc, audit, governance, review nguồn và lộ trình |
 | [`configs/`](configs/README.md) | Profile cấu hình mẫu và ranh giới vận hành |
 | [`schemas/`](schemas/) | Schema và hợp đồng dữ liệu |
-| [`prompts/`](prompts/README.md) | Prompt có phiên bản và hợp đồng đầu vào/đầu ra |
+| [`skills/`](skills/README.md) | Skill độc lập cho Agent và task bot, mỗi file có ID riêng |
+| [`prompts/`](prompts/README.md) | Prompt độc lập, liên kết một-một với Skill |
 | [`playbooks/`](playbooks/README.md) | Quy trình tác vụ được mô tả và review |
 | [`knowledge/`](knowledge/README.md) | Tri thức tuyển chọn, có provenance |
 | [`experiments/`](experiments/README.md) | Thử nghiệm và benchmark |

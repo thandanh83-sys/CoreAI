@@ -1,7 +1,7 @@
 # OpenMind — Per-file Architecture Map
 
-**Branch:** `main` · **Snapshot base:** `d4e5d8532410ec7f6bd9876cf379937969566197` · **Verified:** 2026-12-01  
-**Coverage:** **1,030 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
+**Branch:** `main` · **Snapshot base:** `ad1af5fda36b427106d3e14a475003f541bac836` · **Verified:** 2026-12-01  
+**Coverage:** **1,031 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ This catalog assigns every tracked parent-repository file a stable ID, entity cl
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains this cleanup audit and its own shard record.** The result is 1,030 unique records across 13 shards.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the cleanup audit, this repository-structure guide and its own shard record.** The result is 1,031 unique records across 13 shards.
 
 The validator loads all shards and checks record count, stable IDs, unique paths, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -23,7 +23,7 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 
 | Entity class | Files |
 | `SourceReference` | 351 |
-| `Documentation` | 107 |
+| `Documentation` | 108 |
 | `TestBenchmark` | 100 |
 | `SchemaRule` | 82 |
 | `Module` | 69 |

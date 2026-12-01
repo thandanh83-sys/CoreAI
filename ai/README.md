@@ -3,6 +3,7 @@
 This directory is the **single navigation point** for the AI ecosystem. It links to authoritative registries and implementation folders; it does not collect all definitions, prompts or source code into one file.
 
 - [`registry.json`](registry.json) — machine-readable map of Agents, Bots, Skills, Prompts, shared Experts, AI systems, knowledge and runtime layers.
+- [`../REPOSITORY_STRUCTURE.md`](../REPOSITORY_STRUCTURE.md) — canonical directory ownership and migration rules.
 
 ## Resource layout
 

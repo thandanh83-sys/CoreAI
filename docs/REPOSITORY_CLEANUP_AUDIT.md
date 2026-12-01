@@ -64,3 +64,12 @@ This commit removes files from the current tree only. Their previous blob object
 - 1,480 recursive tree entries
 - 13 architecture shards with one unique record per current file
 - CI validation passes on the cleanup commit
+
+
+## Follow-up structure review
+
+The follow-up review started from `main` at `ad1af5fda36b427106d3e14a475003f541bac836`. The complete recursive tree contained 1,030 parent blobs, 64 submodule gitlinks and 1,480 tree entries. GitHub Actions run [46660864103](https://github.com/thandanh83-sys/OpenMind/actions/runs/46660864103) completed successfully on that baseline.
+
+The user's additions to `agents/README.md` and this audit were retained. The resource boundaries were rechecked: Agent/Bot discovery remains separate from Skills, Prompts, shared Experts and executable modules. The nine task bots each have an independent Skill and Prompt file; non-bot Agent competency resources retain their separate registry. No additional implementation or source file was deleted in this follow-up because no further deletion candidate had sufficiently verified duplicate and reference evidence.
+
+The canonical directory map is now `REPOSITORY_STRUCTURE.md`. File moves remain staged: implementation paths under `library/` are not moved until imports, manifests, tests and host integrations can be migrated together.

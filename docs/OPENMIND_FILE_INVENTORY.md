@@ -6,19 +6,20 @@ This page explains the top-level repository layout. The complete machine-readabl
 
 | Metric | Count |
 |---|---:|
-| Tracked file blobs | 1,030 |
+| Tracked file blobs | 1,031 |
 | Pinned submodule references | 64 |
-| Files plus submodule references | 1,094 |
-| Recursive Git tree entries | 1,480 |
+| Files plus submodule references | 1,095 |
+| Recursive Git tree entries | 1,481 |
 | Per-file architecture shards | 13 |
 | Git tree truncated | No |
 
-**Snapshot base:** `d4e5d8532410ec7f6bd9876cf379937969566197` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
+**Snapshot base:** `ad1af5fda36b427106d3e14a475003f541bac836` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
 
 ## Repository layout
 
 | Directory | Responsibility |
 |---|---|
+| `REPOSITORY_STRUCTURE.md` | Canonical directory ownership and resource boundaries |
 | `.github/` | CI workflows and repository automation |
 | `agents/` | Agent discovery pointers, task-bot registry and Skill/Prompt pair registry |
 | `ai/`, `experts/` | Central AI resource map and shared domain-expert registry |

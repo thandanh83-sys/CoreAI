@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_from": "Complete recursive main tree d4e5d8532410ec7f6bd9876cf379937969566197; two orphan files removed, duplicate map entries reconciled, cleanup audit and part-013 self-record indexed.",
+  "generated_from": "GitHub recursive tree at main ad1af5fda36b427106d3e14a475003f541bac836; inventory refreshed with canonical REPOSITORY_STRUCTURE.md.",
   "branch": "main",
-  "snapshot_commit": "d4e5d8532410ec7f6bd9876cf379937969566197",
+  "snapshot_commit": "ad1af5fda36b427106d3e14a475003f541bac836",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1480,
-    "tracked_blobs": 1030,
+    "tree_entries": 1481,
+    "tracked_blobs": 1031,
     "submodule_gitlinks": 64,
-    "tracked_entries": 1094
+    "tracked_entries": 1095
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -39,7 +39,8 @@
     "skills": 30,
     "sources": 350,
     "tools": 5,
-    "training-data": 9
+    "training-data": 9,
+    "REPOSITORY_STRUCTURE.md": 1
   },
   "library_file_counts_by_domain": {
     "(root)": 3,
@@ -292,6 +293,11 @@
     {
       "path": "README.md",
       "size": 14426,
+      "mode": "100644"
+    },
+    {
+      "path": "REPOSITORY_STRUCTURE.md",
+      "size": 6655,
       "mode": "100644"
     },
     {
@@ -5505,6 +5511,6 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
-  "verification_note": "Derived from complete non-truncated main tree d4e5d8532410ec7f6bd9876cf379937969566197; 1,030 parent blobs and 64 submodule gitlinks. Includes the architecture shard file itself.",
-  "count": 1030
+  "verification_note": "Baseline tree ad1af5fda36b427106d3e14a475003f541bac836 was complete and non-truncated; this commit adds one root-level structure guide and updates the inventory/map record.",
+  "count": 1031
 }

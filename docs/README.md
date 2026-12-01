@@ -4,6 +4,8 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 
 ## Bắt đầu từ đây
 
+- [Cấu trúc repository](../REPOSITORY_STRUCTURE.md) — bản đồ thư mục chuẩn, trách nhiệm từng miền và quy tắc di chuyển/xóa an toàn.
+
 - [Bản đồ tài nguyên AI](../ai/README.md) — điểm điều hướng cho Agents, Bots, Skills, Prompts, shared Experts và runtime AI.
 - [Registry Agent](../agents/registry.json) và [Registry chuyên gia](../experts/registry.json) — discovery pointers, không thay thế registry runtime.
 

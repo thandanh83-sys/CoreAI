@@ -1,6 +1,6 @@
 # OpenMind — Repository Map
 
-> **Branch:** `main` · **Snapshot base:** `d4e5d8532410ec7f6bd9876cf379937969566197` · **Generated:** 2026-12-01  
+> **Branch:** `main` · **Snapshot base:** `ad1af5fda36b427106d3e14a475003f541bac836` · **Generated:** 2026-12-01  
 > Bản đồ tổng thể này giúp lần từ cấu trúc thư mục đến request flow, registry, runtime, dữ liệu và trạng thái triển khai. Đây là bản đồ repository, không khẳng định mọi thành phần đã được kết nối hoặc đang chạy production.
 
 ## 1. Bức tranh tổng thể
@@ -64,6 +64,7 @@ flowchart TB
 
 | Thư mục / tệp | Trách nhiệm | Cách hiểu đúng |
 |---|---|---|
+| `REPOSITORY_STRUCTURE.md` | Sơ đồ thư mục chuẩn và ranh giới tài nguyên | Tài liệu điều hướng; không phải runtime registry |
 | `index.html`, `css/`, `js/`, `pages/`, `assets/` | Website giới thiệu OpenMind | Website tĩnh; không phải backend inference |
 | `.github/workflows/` | CI và kiểm tra tự động | Workflow là bằng chứng kiểm thử, không tự chứng minh production |
 | `CATALOG/` | Component, Agent, Bot, platform, proxy, schema, dependency, inventory và architecture map | Metadata/discovery; không đồng nghĩa mọi entry đã được tích hợp |
@@ -73,7 +74,6 @@ flowchart TB
 | `ai/` | Bản đồ điều hướng trung tâm cho toàn bộ tài nguyên AI | Index trỏ đến registry gốc, không chứa implementation |
 | `experts/` | Registry chuyên gia dùng chung | Chỉ mục domain expert; code riêng nằm trong `library/expert_systems/` |
 | `skills/`, `prompts/` | Agent Skills, Bot Skills và Prompt riêng lẻ | Mỗi tài nguyên là một file; registry ghép cặp và index riêng |
-| `experts/` | Chuyên gia miền dùng chung | Đăng ký một lần, nhiều Agent có thể tham chiếu |
 | `knowledge/`, `playbooks/` | Tri thức chọn lọc và quy trình tác vụ | Cần provenance, scope và kiểm định |
 | `schemas/`, `configs/` | Hợp đồng dữ liệu và cấu hình mẫu | Schema xác thực hình dạng; config mẫu không chứa quyền production |
 | `deploy/` | Docker/Compose, Caddy, PostgreSQL, systemd, scripts và adapter templates | Bộ khung triển khai; cần secrets, preflight và security review |
@@ -202,12 +202,14 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 
 ## 10. Resource organization
 
+- Sơ đồ thư mục chuẩn: [REPOSITORY_STRUCTURE.md](../REPOSITORY_STRUCTURE.md).
 - Báo cáo quyết định dọn dẹp: [REPOSITORY_CLEANUP_AUDIT.md](REPOSITORY_CLEANUP_AUDIT.md).
 
 - `agents/` giữ discovery pointers và Bot registry; các implementation Agent hiện vẫn ở `library/agent_systems/` vì component manifests/imports đang tham chiếu các đường dẫn này.
 - `skills/agent-competencies/` giữ Skill cho Agent không phải Bot; `skills/task-bots/<bot-id>/` giữ một Skill riêng cho từng task bot. Không gộp nội dung Skill vào registry JSON.
 - `prompts/agent-competencies/` giữ từng Prompt độc lập, liên kết một-một với Skill qua competency registry.
+- `prompts/task-bots/<bot-id>/` giữ một Prompt riêng cho từng task bot; registry ghép cặp nằm tại `agents/bots/skill-prompt-registry.json`.
 - `experts/` là discovery surface cho domain experts dùng chung. ExpertRegistry và handler vẫn ở `library/expert_systems/`; shared capabilities vẫn ở `library/capabilities/`.
 - `ai/registry.json` chỉ nối các registry gốc. Không dùng nó làm nơi chứa tất cả prompt, skill hoặc code.
 
-Snapshot sau khi đồng bộ: **1.020 parent blobs**, **64 submodule gitlinks**, **1.084 tracked entries**, **1.451 recursive tree entries** và **12 architecture shards**. Submodule internals không nằm trong số file parent repository.
+Snapshot trước commit cấu trúc này: **1.030 parent blobs**, **64 submodule gitlinks**, **1.094 tracked entries**, **1.480 recursive tree entries** và **13 architecture shards**. Submodule internals không nằm trong số file parent repository.

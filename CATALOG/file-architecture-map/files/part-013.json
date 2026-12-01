@@ -46,5 +46,29 @@
     "io_evidence": "TREE_AND_REFERENCE_AUDIT",
     "content_review": "DOCUMENTATION_RECORD",
     "review_required": false
+  },
+  {
+    "file_id": "om-file:REPOSITORY_STRUCTURE.md",
+    "path": "REPOSITORY_STRUCTURE.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "repository-architecture",
+    "role": "canonical-repository-directory-structure-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
+    "input_contract": [
+      "Current main root directory inventory and authoritative resource registries."
+    ],
+    "output_contract": [
+      "Human-readable directory ownership and safe migration rules; no runtime behavior."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Navigation document only; does not execute or register runtime components."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "TREE_AND_REGISTRY_REVIEW",
+    "content_review": "DOCUMENTATION_RECORD",
+    "review_required": false
   }
 ]
