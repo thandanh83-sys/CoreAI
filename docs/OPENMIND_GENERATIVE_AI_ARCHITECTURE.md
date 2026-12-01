@@ -105,7 +105,7 @@ flowchart TB
 | Shared Context | Carry request-scoped context, evidence and run metadata | In-memory/Core context and local knowledge; not a distributed context fabric |
 | Memory & Knowledge | Retrieve scoped knowledge and maintain bounded state | Existing local knowledge and memory components; vector retrieval/distributed memory are not implied |
 | Provider Router | Select an explicitly registered model adapter | Provider configuration is host/environment-owned; connectivity must be probed separately |
-| Event & Audit | Correlate lifecycle and governed execution | EventBus is telemetry; HostAgent AuditLogger is local metadata journaling |
+| Event & Audit | Correlate lifecycle and governed execution | Core EventBus telemetry plus shared transactional PostgresAuditLedger; local AuditLogger remains development-only |
 | Multimodal | Process image/audio/document asset references before planning | Built-in tenant/owner-scoped PostgreSQL asset store and authenticated upload API; optional custom adapters for PDF/video |
 
 ## 6. Runtime API
@@ -140,11 +140,11 @@ The built-in adapters cover PNG/JPEG/WebP/GIF description, MPEG/WAV/OGG/WebM tra
 | Network ingress/egress proxy | Not provided by this application runtime | Model gateway is a separate narrow loopback adapter; catalog proxy entries are not deployed proxies |
 | Shared transactional audit ledger | Adapter implemented; deployment configured | PostgreSQL row-lock/transaction adapter plus schema and real PostgreSQL CI test; production DB, backup and permissions are deployment-owned |
 | Async distributed job execution | Not implemented | Requires a queue/worker adapter |
-| Production deployment baseline | Implemented with limits | Docker, Compose, unprivileged container, least-privilege DB role and HTTP boundary are provided; external auth/execution extensions, TLS/WAF and live deployment remain required |
+| Production deployment baseline | Implemented with limits | Docker, Compose, restricted DB roles, repeatable migrations, authenticated API, Caddy/firewall preflight and readiness are provided; live host deployment, real IdP/provider/approval secrets, WAF and independent penetration test remain external gates |
 
 `library/agent_systems/unified_runtime/` is now composed by `OpenMindGenerativeRuntime` and is the default path for `handle()` / `handlePlatformRequest()`. It supports response-only and planning-only actions without crossing HostAgent, and execute actions only after host plan-approval verification. There is one public authenticated ingress. The old dispatch body remains private during compatibility transition.
 
-## 8. Validation
+## 9. Validation
 
 Run the agent-system tests:
 
