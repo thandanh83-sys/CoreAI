@@ -37,3 +37,28 @@ test("enforces a bounded request body",async()=>{
   assert.equal(response.status,413);
  });
 });
+
+
+test("reuses the OpenAI-compatible provider for its configured upstream HTTP request",async()=>{
+ const upstreamCalls=[];
+ const fetchImpl=async(url,options)=>{
+  upstreamCalls.push({url,options});
+  return {ok:true,status:200,json:async()=>({model:"local-model",choices:[{message:{content:"upstream reply"},finish_reason:"stop"}]})};
+ };
+ const gateway=createOpenMindGatewayServer({
+  gatewayApiKey:token,upstreamModel:"local-model",upstreamBaseURL:"http://127.0.0.1:11434/v1",
+  upstreamAllowlist:["http://127.0.0.1:11434"],upstreamApiKey:"upstream-secret",fetchImpl
+ });
+ const address=await gateway.listen();
+ try{
+  const response=await fetch("http://127.0.0.1:"+address.port+"/v1/chat/completions",{
+   method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},
+   body:JSON.stringify({model:"local-model",messages:[{role:"user",content:"hello"}]})
+  });
+  const data=await response.json();
+  assert.equal(data.choices[0].message.content,"upstream reply");
+  assert.equal(upstreamCalls.length,1);
+  assert.match(upstreamCalls[0].url,/chat\\/completions$/);
+  assert.equal(upstreamCalls[0].options.headers.authorization,"Bearer upstream-secret");
+ }finally{await gateway.close();}
+});
