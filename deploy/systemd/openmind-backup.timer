@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily encrypted OpenMind PostgreSQL backup schedule
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 UTC
+Persistent=true
+RandomizedDelaySec=15m
+Unit=openmind-backup.service
+
+[Install]
+WantedBy=timers.target
