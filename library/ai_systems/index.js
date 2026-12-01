@@ -582,3 +582,5 @@ export class NonGenerativeAICompetencyTrainingSystem {
 }
 
 export const defaultNonGenerativeAICompetencyTraining = new NonGenerativeAICompetencyTrainingSystem();
+
+export { NonGenerativeTrainingExecutionSystem, defaultNonGenerativeTrainingExecution } from "./training-execution.js";
