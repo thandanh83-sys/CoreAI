@@ -177,3 +177,19 @@ test("execution action fails closed when HostAgent is not configured", async () 
   const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
   assert.equal(result.code, "HOST_AGENT_UNAVAILABLE");
 });
+
+test("stops before ingress and intelligence when platform profiling fails", async () => {
+  let ingressCalls = 0;
+  let specialistCalls = 0;
+  const {runtime} = setup({
+    platformProfiler: {profile: async () => ({ok: false, code: "PLATFORM_RUNTIME_FACTS_UNAVAILABLE"})},
+    ingressSecurityProxy: {inspect: async () => {ingressCalls += 1; return {allowed: true};}},
+    specialistAI: {evaluate: async () => {specialistCalls += 1; return {};}}
+  });
+  const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "PLATFORM_RUNTIME_FACTS_UNAVAILABLE");
+  assert.equal(result.stage, "platform-profiler");
+  assert.equal(ingressCalls, 0);
+  assert.equal(specialistCalls, 0);
+});
