@@ -12,6 +12,7 @@ export const AgentMap = Object.create(null);
 
 export const AgentRegistry = {
   agents:Object.create(null),
+  identities:Object.create(null),
   loadReport:null,
 
   register(agent,{componentId=null}={}) {
@@ -28,6 +29,7 @@ export const AgentRegistry = {
     }
     AgentMap[info.key] = agent;
     this.agents[info.key] = info;
+    this.identities[info.key] = Object.freeze({id:"agent:" + info.key,entityType:"agent",key:info.key});
     return info.key;
   },
 
@@ -35,6 +37,7 @@ export const AgentRegistry = {
     componentRegistry.clear();
     for (const key of Object.keys(AgentMap)) delete AgentMap[key];
     for (const key of Object.keys(this.agents)) delete this.agents[key];
+    for (const key of Object.keys(this.identities)) delete this.identities[key];
 
     if (rootDirectory) throw new Error("AgentRegistry runtime discovery is index-only; use CATALOG/index.json.");
     const report = await componentRegistry.loadFromCatalog({catalogIndexPath:catalogPath,repositoryRoot:root});
@@ -58,6 +61,8 @@ export const AgentRegistry = {
   async refresh(options={}) { return this.load(options); },
   getAllAgentKeys() { return Object.keys(this.agents); },
   getAgent(key) { return AgentMap[key] || null; },
+  getAgentIdentity(key) { return this.identities[key] || null; },
+  listAgentIdentities() { return Object.values(this.identities).map(item => ({...item})).sort((a,b) => a.id.localeCompare(b.id)); },
   getCompetencyProfile(agentKey) { return defaultAgentCompetencyTraining.getProfile(agentKey); },
   getCompetencyStatus(agentKey) { return defaultAgentCompetencyTraining.getStatus(agentKey); },
   getCompetencyTrainingPlan(agentKey) { return defaultAgentCompetencyTraining.getTrainingPlan(agentKey); },
