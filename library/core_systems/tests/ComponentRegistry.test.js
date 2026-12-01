@@ -203,6 +203,9 @@ test("loads canonical submodule IDs alongside file identities",async()=>{
  const summary=await registry.load();
  assert.equal(summary.fileCount,1);
  assert.equal(registry.get("library/example.js").file_id,record.file_id);
+ assert.equal(registry.stableIdForPath("library/example.js"),"OM-FILE-000001");
+ assert.equal(registry.getByStableId("OM-FILE-000001").path,"library/example.js");
+ assert.equal(registry.get("OM-FILE-000001").file_id,record.file_id);
  assert.equal(registry.getSubmodule("sources/example").id,"om-submodule:sources/example");
  assert.equal(registry.getSubmodule("om-submodule:sources/missing"),null);
  assert.equal(registry.listSubmodules().length,1);
