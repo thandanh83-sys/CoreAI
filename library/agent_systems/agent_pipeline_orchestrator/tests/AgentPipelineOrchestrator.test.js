@@ -455,6 +455,33 @@ test("federated HTTP transport rejects unknown peers and expired timestamps",()=
 });
 
 
+test("Master Council promotes a healthy secondary and rebuilds the primary hierarchy",async()=>{
+ const makeMaster=id=>({id,async plan(goal){return {ok:true,id,goal};},async run(goal){return {ok:true,id,goal};}});
+ const primary=makeMaster("primary");
+ const council=new OpenMindMasterCouncil({primary,specialists:[
+  {master:makeMaster("knowledge"),id:"knowledge",priority:10,keywords:["knowledge"],domain:"knowledge"},
+  {master:makeMaster("quality"),id:"quality",priority:5,keywords:["quality"],domain:"quality"}
+ ]});
+ const promoted=await council.promoteBestAvailable({
+  isHealthy:async({id})=>id==="knowledge",
+  reason:"primary health probe failed"
+ });
+ assert.equal(promoted.ok,true);
+ assert.equal(promoted.primaryId,"knowledge");
+ assert.equal(promoted.previousPrimaryId,"primary");
+ assert.equal(council.primaryId,"knowledge");
+ const masters=council.listMasters();
+ assert.equal(masters.filter(item=>item.role==="primary").length,1);
+ assert.equal(masters.find(item=>item.id==="primary").parentId,"knowledge");
+ assert.equal(masters.find(item=>item.id==="quality").parentId,"knowledge");
+ assert.equal(council.messageBus.listParticipants().find(item=>item.id==="om-master:knowledge").role,"master-primary");
+ const response=await council.sendMessage("primary",{fromMasterId:"knowledge",type:"master.describe"});
+ assert.equal(response.ok,true);
+ assert.equal(response.payload.id,"primary");
+ assert.equal(council.promoteMaster("quality",{expectedPrimaryId:"stale-primary"}).code,"PRIMARY_CHANGED");
+ council.messageBus.close();
+});
+
 test("aggregateResults keeps matching proposals, flags conflicts and never marks drafts executable",()=>{
  const primary={id:"primary",plan:async()=>({ok:true}),run:async()=>({ok:true})};
  const council=new OpenMindMasterCouncil({primary});
