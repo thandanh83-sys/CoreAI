@@ -56,7 +56,7 @@ test("executes approved local handlers through the existing DAG engine", async (
     {principal, input: {notes: "grounded source material"}}
   );
 
-  assert.equal(result.ok, true);
+  assert.equal(result.ok, true, JSON.stringify(result));
   assert.equal(result.status, "completed");
   assert.equal(result.execution.results.summarize, "Summary: grounded source material");
   assert.deepEqual(result.authorization.authorizedStepIds, ["retrieve", "summarize"]);
@@ -373,7 +373,7 @@ test("denies approved-plan execution when the trusted digest verifier is unavail
   const result = await agent.runApprovedPlan({
     intent: "research-topic",
     planDigest: "sha256:approved",
-    governanceDecision: {decision: "allow"},
+    governanceDecision: {decision: "allow", approvalId: "approval-123"},
     plan: {nodes: [{id: "approved-step", capability: "retrieve-notes", dependsOn: []}]}
   }, {principal});
   assert.equal(result.code, "APPROVED_PLAN_VERIFIER_UNAVAILABLE");
