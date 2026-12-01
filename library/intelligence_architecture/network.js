@@ -114,7 +114,7 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
     for (const item of ai.list()) add("ai_system",item.id,{
       name:item.id,status:item.status || "IMPLEMENTATION_REFERENCE",
       available:item.status === "runtime_registered",source:item.path,
-      description:item.type,metadata:{algorithmType:item.type,generative:false,entityId:item.entityId || entityId("ai",item.id)}
+      description:item.type,metadata:{algorithmType:item.type,generative:false,entityId:item.entityId || entityId("ai_system",item.id)}
     });
   } else {
     warnings.push("Non-generative AI registry was not supplied.");
