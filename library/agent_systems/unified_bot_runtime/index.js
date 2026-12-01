@@ -199,13 +199,23 @@ export class UnifiedBotRuntime {
     return item;
   }
 
-  sendMessage({from,to,taskId,content}={}) {
-    if (!this.profiles.has(from)||!this.profiles.has(to)) throw new Error("Unknown bot identity");
-    const message={id:makeId(),from,to,taskId:taskId||null,content:text(content).slice(0,4000),timestamp:new Date().toISOString()};
+  _recordMessage({from,to,taskId,content}={}) {
+    if (typeof from!=="string"||!from.trim()||!this.profiles.has(to)) throw new Error("Message requires a known recipient and sender identity");
+    const message={id:makeId(),from:from.trim(),to,taskId:taskId||null,content:text(content).slice(0,4000),timestamp:new Date().toISOString()};
     this.messages.push(message);
     if (this.messages.length>500) this.messages.shift();
     this._emit({type:"message",...message});
     return message;
+  }
+
+  sendMessage({from,to,taskId,content}={}) {
+    if (!this.profiles.has(from)||!this.profiles.has(to)) throw new Error("Unknown bot identity");
+    return this._recordMessage({from,to,taskId,content});
+  }
+
+  receiveMessage({from,to,taskId,content}={}) {
+    if (this.profiles.has(from)) throw new Error("Use sendMessage() for bot-to-bot messages");
+    return this._recordMessage({from,to,taskId,content});
   }
 
   getMessages({botId=null,limit=50}={}) {
