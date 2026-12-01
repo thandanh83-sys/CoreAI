@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ENV_FILE="${OPENMIND_ENV_FILE:-$ROOT/deploy/.env.production}"
+CADDYFILE="${OPENMIND_CADDYFILE:-/etc/caddy/Caddyfile}"
+fail() { echo "PRODUCTION PREFLIGHT FAILED: $*" >&2; exit 1; }
+[[ -f "$ENV_FILE" && -r "$ENV_FILE" ]] || fail "missing readable env file: $ENV_FILE"
+mode="$(stat -c '%a' "$ENV_FILE")"
+(( (8#$mode & 077) == 0 )) || fail "env file permissions must not grant group/other access (expected 600)"
+grep -Eq '^(POSTGRES_PASSWORD|OPENMIND_DB_RUNTIME_PASSWORD|OPENMIND_API_KEY|OPENMIND_APPROVAL_VERIFY_TOKEN)=.+' "$ENV_FILE" || fail "required secrets are missing"
+grep -Eq '^OPENMIND_OIDC_ISSUER=https://' "$ENV_FILE" || fail "OIDC issuer must be configured with HTTPS"
+grep -Eq '^OPENMIND_OIDC_JWKS_URL=https://' "$ENV_FILE" || fail "OIDC JWKS URL must be configured with HTTPS"
+grep -Eq '^OPENMIND_APPROVAL_VERIFY_URL=https://' "$ENV_FILE" || fail "approval verifier must be configured with HTTPS"
+if grep -Eq 'REPLACE_|example\.com|model-provider\.example|approval\.example' "$ENV_FILE"; then
+  fail "env file still contains example or replacement values"
+fi
+command -v docker >/dev/null || fail "Docker is not installed"
+command -v curl >/dev/null || fail "curl is not installed"
+command -v caddy >/dev/null || fail "Caddy is not installed"
+command -v ufw >/dev/null || fail "UFW is not installed; configure an equivalent host firewall"
+ufw status | grep -q "Status: active" || fail "host firewall is not active"
+docker compose --env-file "$ENV_FILE" -f "$ROOT/deploy/compose.yaml" config --quiet || fail "Docker Compose configuration is invalid"
+grep -Eq '^[[:space:]]*[^#[:space:]]+\.[A-Za-z0-9.-]+[[:space:]]*\{' "$CADDYFILE" || fail "Caddyfile must contain a configured public hostname"
+if grep -q 'api.example.com' "$CADDYFILE"; then fail "Caddyfile still uses the example hostname"; fi
+caddy validate --config "$CADDYFILE" || fail "Caddy configuration is invalid"
+echo "Preflight passed. This verifies configuration only; it does not prove WAF coverage, IdP connectivity, provider health or penetration-test status."
