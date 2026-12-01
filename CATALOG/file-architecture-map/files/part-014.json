@@ -17,9 +17,18 @@
     ],
     "composability": {
       "composable_with": [
-        "library/core_systems/file_identity_registry.js",
-        "library/core_systems/identity_message_bus.js",
-        "library/agent_systems/agent_pipeline_orchestrator/index.js"
+        {
+          "target_type": "file",
+          "target_id": "library/core_systems/file_identity_registry.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "library/core_systems/identity_message_bus.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "library/agent_systems/agent_pipeline_orchestrator/index.js"
+        }
       ],
       "rule": "Identity lookup is descriptive only. Message delivery and task delegation require a host-supplied authorization callback; default behavior denies."
     },
@@ -56,8 +65,9 @@
       "resolved_component_dependency_ids": [],
       "other_dependency_labels": [],
       "composability_relation_refs": [
-        "library/core_systems/file_identity_registry.js",
-        "library/core_systems/identity_message_bus.js"
+        "file:library/core_systems/file_identity_registry.js",
+        "file:library/core_systems/identity_message_bus.js",
+        "file:library/agent_systems/agent_pipeline_orchestrator/index.js"
       ],
       "static_import_scan": "NOT_PERFORMED"
     }
@@ -79,7 +89,10 @@
     ],
     "composability": {
       "composable_with": [
-        "library/core_systems/identity_runtime.js"
+        {
+          "target_type": "file",
+          "target_id": "library/core_systems/identity_runtime.js"
+        }
       ],
       "rule": "Test-only module; not registered as an autonomous runtime participant."
     },
@@ -115,7 +128,7 @@
       "resolved_component_dependency_ids": [],
       "other_dependency_labels": [],
       "composability_relation_refs": [
-        "library/core_systems/identity_runtime.js"
+        "file:library/core_systems/identity_runtime.js"
       ],
       "static_import_scan": "NOT_PERFORMED"
     }
