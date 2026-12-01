@@ -104,7 +104,7 @@ function makeCatalogs() {
   };
 }
 
-function makeRuntime({ conversation = null, masterCouncil = null, eventBus = null } = {}) {
+function makeRuntime({ conversation = null, masterCouncil = null, eventBus = null, mediaRouter = null } = {}) {
   const component = {
     id: "local-knowledge-agent",
     type: "agent",
@@ -137,7 +137,8 @@ function makeRuntime({ conversation = null, masterCouncil = null, eventBus = nul
     componentRegistry,
     conversation,
     masterCouncil,
-    eventBus
+    eventBus,
+    mediaRouter
   });
 }
 
