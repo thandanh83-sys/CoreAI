@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "0901362468a343d1f4dbe8db67d1cf29f0cf7213",
-  "generated_from": "GitHub recursive tree API; main snapshot 0901362468a343d1f4dbe8db67d1cf29f0cf7213; includes universal identity network catalog.",
+  "source_snapshot_commit": "72f84565f5cfe4ef084662786291721625bec3fe",
+  "generated_from": "GitHub recursive tree API; main snapshot 72f84565f5cfe4ef084662786291721625bec3fe; all 1,035 parent-repository file paths matched inventory and 13 architecture shards.",
   "coverage": {
     "tree_truncated": false,
     "tracked_file_paths": 1035,
@@ -41,7 +41,7 @@
       "Tooling": 30,
       "Playbook": 20,
       "KnowledgeData": 21,
-      "PromptTemplate": 28,
+      "PromptTemplate": 37,
       "Skill": 9
     },
     "components": 69,

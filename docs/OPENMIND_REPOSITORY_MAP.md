@@ -1,6 +1,6 @@
 # OpenMind — Repository Map
 
-> **Branch:** `main` · **Snapshot base:** `bd7b40c96a30a4e044016a3a171b6f0359dbb119` · **Generated:** 2026-12-01  
+> **Branch:** `main` · **Snapshot base:** `72f84565f5cfe4ef084662786291721625bec3fe` · **Generated:** 2026-12-01  
 > Bản đồ tổng thể này giúp lần từ cấu trúc thư mục đến request flow, registry, runtime, dữ liệu và trạng thái triển khai. Đây là bản đồ repository, không khẳng định mọi thành phần đã được kết nối hoặc đang chạy production.
 
 ## 1. Bức tranh tổng thể
@@ -25,7 +25,7 @@ flowchart TB
     PROVIDER["ModelProviderRouter + configured provider"]
     KNOW["LocalTextSearch / KnowledgeGraph / Memory"]
     MEDIA["MediaCapabilityRouter + multimodal adapters"]
-    SKILLS["29 Skill files + 30 Prompt files"]
+    SKILLS["30 Skill files + 31 Prompt files"]
   end
   GR <--> CONV
   CONV <--> PROVIDER
@@ -185,11 +185,11 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 
 | Metric | Giá trị |
 |---|---:|
-| Parent-repository file blobs | 1,030 |
+| Parent-repository file blobs | 1,035 |
 | Submodule gitlinks | 64 |
-| Tracked files + submodule gitlinks | 1,094 |
-| Recursive tree entries | 1,480 |
-| Per-file architecture shards | 12 |
+| Tracked files + submodule gitlinks | 1,099 |
+| Recursive tree entries | 1,485 |
+| Per-file architecture shards | 13 |
 
 - **Đường dẫn/kích thước:** `CATALOG/repository-file-inventory.json`.
 - **Vai trò, I/O, lifecycle và composability:** `CATALOG/file-architecture-map.json` và `CATALOG/file-architecture-map/files/part-*.json`.
@@ -212,4 +212,4 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các file 
 - `experts/` là discovery surface cho domain experts dùng chung. ExpertRegistry và handler vẫn ở `library/expert_systems/`; shared capabilities vẫn ở `library/capabilities/`.
 - `ai/registry.json` chỉ nối các registry gốc. Không dùng nó làm nơi chứa tất cả prompt, skill hoặc code.
 
-Snapshot trước commit cấu trúc này: **1.030 parent blobs**, **64 submodule gitlinks**, **1.094 tracked entries**, **1.480 recursive tree entries** và **13 architecture shards**. Submodule internals không nằm trong số file parent repository.
+Snapshot đã đối chiếu với `main` tại commit `72f8456`: **1.035 parent blobs**, **64 submodule gitlinks**, **1.099 tracked entries**, **1.485 recursive tree entries** và **13 architecture shards**. Submodule internals không nằm trong số file parent repository.

@@ -6,14 +6,14 @@ This page explains the top-level repository layout. The complete machine-readabl
 
 | Metric | Count |
 |---|---:|
-| Tracked file blobs | 1,034 |
+| Tracked file blobs | 1,035 |
 | Pinned submodule references | 64 |
-| Files plus submodule references | 1,098 |
-| Recursive Git tree entries | 1,484 |
+| Files plus submodule references | 1,099 |
+| Recursive Git tree entries | 1,485 |
 | Per-file architecture shards | 13 |
 | Git tree truncated | No |
 
-**Snapshot base:** `bd7b40c96a30a4e044016a3a171b6f0359dbb119` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only. The snapshot uses the `bd7b40c` base plus the two identity runtime files introduced in the following identity/collaboration commit. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
+**Snapshot base:** `72f84565f5cfe4ef084662786291721625bec3fe` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only and was checked against the complete `72f8456` main tree. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
 
 ## Repository layout
 

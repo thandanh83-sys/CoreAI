@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive tree API; main snapshot 0901362468a343d1f4dbe8db67d1cf29f0cf7213.",
+  "generated_from": "GitHub recursive tree API; main snapshot 72f84565f5cfe4ef084662786291721625bec3fe.",
   "branch": "main",
-  "snapshot_commit": "0901362468a343d1f4dbe8db67d1cf29f0cf7213",
+  "snapshot_commit": "72f84565f5cfe4ef084662786291721625bec3fe",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
@@ -5531,6 +5531,6 @@
   ],
   "limitation": "The parent repository tree stores each submodule as one gitlink. Files inside submodule repositories are not included in tracked_files and need separate recursive tree inventories.",
   "verified_at": "2026-12-01",
-  "verification_note": "Inventory generated from complete, non-truncated parent tree 8aac4314b7b092a454c8b0082974bb24622e6671; 1031 tracked blobs and 64 submodule gitlinks.",
+  "verification_note": "Inventory verified against complete, non-truncated parent tree 72f84565f5cfe4ef084662786291721625bec3fe; 1,035 tracked blobs and 64 submodule gitlinks.",
   "count": 1035
 }
