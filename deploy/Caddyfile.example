@@ -1,0 +1,22 @@
+# Replace api.example.com with a DNS name whose A/AAAA records point to this host.
+# Caddy obtains and renews a publicly trusted certificate automatically.
+api.example.com {
+  encode zstd gzip
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "no-referrer"
+    X-Frame-Options "DENY"
+    -Server
+  }
+  request_body {
+    max_size 1MB
+  }
+  reverse_proxy 127.0.0.1:8080 {
+    header_up -Forwarded
+    header_up -X-Forwarded-For
+    header_up -X-Forwarded-Host
+    header_up -X-Forwarded-Proto
+    header_up -X-Real-IP
+  }
+}
