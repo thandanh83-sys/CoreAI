@@ -74,7 +74,7 @@ test("rejects unsafe routes, malformed requests, unapproved models and remote bi
   await assert.rejects(createOpenMindModelGateway({
     router: new ModelProviderRouter(), token, authorize: async () => true, host: "0.0.0.0"
   }), /loopback/);
-  assert.throws(() => createOpenMindModelGateway({
+  await assert.rejects(createOpenMindModelGateway({
     router: new ModelProviderRouter(), token: "short", authorize: async () => true
   }), /32 characters/);
 });
