@@ -177,6 +177,10 @@ export class UnifiedRuntime {
     let execution;
     try {
       await this._audit({principal, requestId, decision: "allowed", reasonCode: "governance-approved"});
+    } catch {
+      return this._safeFailure("AUDIT_UNAVAILABLE", "audit", requestId);
+    }
+    try {
       const approved = {
         plan,
         planDigest: plan.digest || null,
