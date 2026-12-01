@@ -12,7 +12,7 @@
     "provenance_records": 1045,
     "dependency_assessment_records": 1045,
     "manifest_dependency_records": 237,
-    "static_import_scan_required": 324,
+    "static_import_scan_required": 326,
     "static_imports_verified": 0
   },
   "policy": {
