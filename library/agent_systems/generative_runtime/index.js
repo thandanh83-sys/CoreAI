@@ -956,6 +956,31 @@ export class OpenMindGenerativeRuntime {
         result = { ok: false, status: "unsupported", code: "UNSUPPORTED_PLATFORM_TASK_INTENT" };
       }
 
+      if (taskIntent === "generative.reply" && envelope.output?.format === "audio" && result?.ok === true) {
+        if (!this.mediaRouter || typeof this.mediaRouter.synthesizeAudio !== "function") {
+          return { ok: false, status: "unsupported", code: "AUDIO_SYNTHESIS_ADAPTER_REQUIRED", requestId };
+        }
+        const answer = typeof result.message === "string" ? result.message : result.output?.answer;
+        if (typeof answer !== "string" || !answer.trim()) {
+          return { ok: false, status: "failed", code: "AUDIO_SYNTHESIS_TEXT_UNAVAILABLE", requestId };
+        }
+        const audioResult = await this.mediaRouter.synthesizeAudio({
+          text: answer,
+          principal: trustedPrincipal,
+          requestId,
+          signal
+        });
+        if (audioResult?.ok !== true || !isRecord(audioResult.asset)) {
+          return {
+            ok: false,
+            status: audioResult?.status || "failed",
+            code: audioResult?.code || "AUDIO_SYNTHESIS_FAILED",
+            requestId
+          };
+        }
+        result = { ...result, generatedAudio: audioResult.asset, outputFormat: "audio" };
+      }
+
       const status = result?.ok === true ? "completed" : (result?.status || "failed");
       this._publishRequestEvent("openmind.request.completed", {
         ...metadata,
