@@ -279,7 +279,8 @@ export class OpenMindMasterCouncil {
   if(normalizedRole==="primary"&&[...this.masters.values()].some(x=>x.role==="primary"))throw new Error("Master council already has a primary");
   const domainName=typeof domain==="string"&&domain.trim()?domain.trim():id.replace(/-master$/,"");
   const parentId=normalizedRole==="primary"?null:this.primaryId;
-  const record=Object.freeze({id,role:normalizedRole,tier:normalizedRole==="primary"?"primary":"secondary",parentId,priority,keywords:Object.freeze(keywords.map(x=>x.trim())),domain:domainName,fileId,master});
+  const stableFileId=this.identityRegistry?.get(fileId)?.stable_id||null;
+  const record=Object.freeze({id,role:normalizedRole,tier:normalizedRole==="primary"?"primary":"secondary",parentId,priority,keywords:Object.freeze(keywords.map(x=>x.trim())),domain:domainName,fileId,stableFileId,master});
   this.masters.set(id,record);if(normalizedRole==="primary"){this.primaryId=id;this.primary=master;}
   this.messageBus.register({id:"om-master:"+id,fileId,role:"master-"+record.tier,domain:domainName,
    allowedTypes:["master.describe","master.plan","master.run","master.message"],eventTypes:["master.broadcast"],handler:envelope=>this._handleMasterMessage(record,envelope)});
@@ -287,10 +288,10 @@ export class OpenMindMasterCouncil {
  }
  async _handleMasterMessage(record,envelope){
   const master=record.master,payload=envelope.payload||{};
-  if(envelope.type==="master.describe")return {id:record.id,role:record.role,tier:record.tier,parentId:record.parentId,domain:record.domain,priority:record.priority,fileId:record.fileId,keywords:[...record.keywords]};
+  if(envelope.type==="master.describe")return {id:record.id,role:record.role,tier:record.tier,parentId:record.parentId,domain:record.domain,priority:record.priority,fileId:record.fileId,stableFileId:record.stableFileId,keywords:[...record.keywords]};
   if(envelope.type==="master.plan")return master.plan(payload.goal||{},payload.options||{});
   if(envelope.type==="master.run")return master.run(payload.goal||{},payload.options||{});
-  if(envelope.type==="master.message"){if(typeof master.receiveMessage==="function")return master.receiveMessage(payload,{from:envelope.from,traceId:envelope.traceId});return {ok:true,status:"received",masterId:record.id,domain:record.domain};}
+  if(envelope.type==="master.message"){if(typeof master.receiveMessage==="function")return master.receiveMessage(payload,{from:envelope.from,fromFileId:envelope.fromFileId,fromStableFileId:envelope.fromStableFileId,traceId:envelope.traceId});return {ok:true,status:"received",masterId:record.id,domain:record.domain};}
   if(envelope.type==="master.broadcast"){if(typeof master.receiveMessage==="function")await master.receiveMessage(payload,{from:envelope.from,traceId:envelope.traceId});return {received:true,masterId:record.id};}
   return {ok:false,code:"UNSUPPORTED_MASTER_MESSAGE"};
  }
@@ -308,7 +309,7 @@ export class OpenMindMasterCouncil {
   return matches.slice(0,boundedMaxMasters).map(({record,score})=>({id:record.id,role:record.role,tier:record.tier,parentId:record.parentId,domain:record.domain,priority:record.priority,matchedKeyword:record.keywords.find(k=>text.includes(this._normalizeText(k)))||null,specificity:score,fileId:record.fileId}));
  }
  resolve(goal){return this.resolveAll(goal,{maxMasters:1})[0];}
- listMasters(){return [...this.masters.values()].map(({id,role,tier,parentId,priority,keywords,domain,fileId,master})=>({id,role,tier,parentId,priority,keywords:[...keywords],domain,fileId,coreId:master.core?.id||null}));}
+ listMasters(){return [...this.masters.values()].map(({id,role,tier,parentId,priority,keywords,domain,fileId,stableFileId,master})=>({id,role,tier,parentId,priority,keywords:[...keywords],domain,fileId,stableFileId,coreId:master.core?.id||null}));}
  async sendMessage(masterId,{fromMasterId=this.primaryId,type="master.message",payload={},timeoutMs=this.messageTimeoutMs}={}){
   if(!this.masters.has(masterId))return {ok:false,status:"rejected",code:"UNKNOWN_MASTER"};if(!this.masters.has(fromMasterId))return {ok:false,status:"rejected",code:"UNKNOWN_SENDER_MASTER"};
   return this.messageBus.request({from:"om-master:"+fromMasterId,to:"om-master:"+masterId,type,payload,timeoutMs});}

@@ -61,6 +61,7 @@ export const AgentRegistry = {
     if(!agent||!info||!component)return {status:"skipped",reason:"agent component unavailable",agentKey};
     const identity=component.fileIdentity;
     const fileId=identity?.fileId||binding.identityRegistry?.fileIdForPath?.(component.entrypointPath)||null;
+    const stableFileId=identity?.stableId||binding.identityRegistry?.stableIdForPath?.(component.entrypointPath)||null;
     if(!fileId)return {status:"skipped",reason:"agent entrypoint has no file identity",agentKey,componentId:component.id};
     const participantId="agent:"+agentKey;
     const existing=binding.messageBus.listParticipants?.().find(item=>item.id===participantId);
@@ -70,14 +71,14 @@ export const AgentRegistry = {
       id:participantId,fileId,role:"specialist-agent",domain,
       allowedTypes:["agent.describe","agent.message"],eventTypes:["agent.broadcast"],
       handler:async envelope=>{
-        if(envelope.type==="agent.describe")return {id:participantId,fileId,role:"specialist-agent",domain,
+        if(envelope.type==="agent.describe")return {id:participantId,fileId,stableFileId,role:"specialist-agent",domain,
           name:info.name||agentKey,description:info.description||"",capabilities:Object.keys(info.capabilities||{}).sort()};
-        if(typeof agent.receiveMessage==="function")return agent.receiveMessage(envelope.payload,{from:envelope.from,traceId:envelope.traceId});
+        if(typeof agent.receiveMessage==="function")return agent.receiveMessage(envelope.payload,{from:envelope.from,fromFileId:envelope.fromFileId,fromStableFileId:envelope.fromStableFileId,traceId:envelope.traceId});
         return {ok:true,status:"received",agentId:participantId,traceId:envelope.traceId};
       }
     });
     binding.participantIds.add(participantId);
-    return {status:"registered",agentId:participantId,fileId,componentId:component.id};
+    return {status:"registered",agentId:participantId,fileId,stableFileId,componentId:component.id};
   },
 
   bindMessageBus({messageBus,identityRegistry=null}={}) {

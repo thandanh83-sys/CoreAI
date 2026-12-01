@@ -38,17 +38,19 @@ export class IdentityMessageBus {
   if(!Array.isArray(allowedTypes)||!allowedTypes.every(x=>typeof x==="string"))throw new TypeError("allowedTypes must be an array");
   if(!Array.isArray(eventTypes)||!eventTypes.every(x=>typeof x==="string"))throw new TypeError("eventTypes must be an array");
   if(this.participants.has(id))throw new Error("Duplicate message participant: "+id);
-  if(this.identityRegistry&&!this.identityRegistry.get(fileId))throw new Error("Participant file identity is not registered: "+fileId);
+  const identityRecord=this.identityRegistry?.get(fileId)||null;
+  if(this.identityRegistry&&!identityRecord)throw new Error("Participant file identity is not registered: "+fileId);
+  const stableFileId=identityRecord?.stable_id||null;
   const requestTypes=[...new Set(allowedTypes.map(validateType))],eventList=[...new Set(eventTypes.map(validateType))];
   const requestBus=new RequestResponseBus({transport:this.transportHub.connect(id),nodeId:id,timeoutMs:this.timeoutMs});
-  const participant={id,fileId,role:role.trim(),domain:typeof domain==="string"&&domain.trim()?domain.trim():null,
+  const participant={id,fileId,stableFileId,role:role.trim(),domain:typeof domain==="string"&&domain.trim()?domain.trim():null,
    handler,requestBus,allowedTypes:requestTypes,eventTypes:eventList,requestsHandled:0,eventsHandled:0};
   for(const type of requestTypes)requestBus.onRequest(type,async(data,{message,respond})=>{
    const source=this.participants.get(message.from);
    const envelope=Object.freeze({schemaVersion:1,messageId:message.requestId,traceId:data?.traceId||message.requestId,type,
-    from:message.from,fromFileId:source?.fileId||null,to:id,toFileId:fileId,fromRole:source?.role||"unregistered-transport-peer",
+    from:message.from,fromFileId:data?.fromFileId||source?.fileId||null,fromStableFileId:data?.fromStableFileId||source?.stableFileId||null,to:id,toFileId:fileId,toStableFileId:participant.stableFileId,fromRole:source?.role||"unregistered-transport-peer",
     toRole:participant.role,domain:participant.domain,hopCount:data?.hopCount||1,createdAt:data?.createdAt||null,payload:data?.payload});
-   try{participant.requestsHandled+=1;const result=await handler(envelope);respond({ok:true,payload:result,traceId:envelope.traceId,responder:id,responderFileId:fileId});}
+   try{participant.requestsHandled+=1;const result=await handler(envelope);respond({ok:true,payload:result,traceId:envelope.traceId,responder:id,responderFileId:fileId,responderStableFileId:participant.stableFileId});}
    catch(error){respond({ok:false,status:"handler_failed",code:"IDENTITY_MESSAGE_HANDLER_FAILED",
     error:error instanceof Error?error.message:String(error),traceId:envelope.traceId});}
   });
@@ -59,7 +61,7 @@ export class IdentityMessageBus {
     toRole:participant.role,domain:participant.domain,hopCount:data?.hopCount||1,createdAt:data?.createdAt||null,payload:data?.payload});
    try{participant.eventsHandled+=1;await handler(envelope);}catch{/* isolate event consumers */}
   });
-  this.participants.set(id,participant);return Object.freeze({id,fileId,role:participant.role,domain:participant.domain});
+  this.participants.set(id,participant);return Object.freeze({id,fileId,stableFileId,role:participant.role,domain:participant.domain});
  }
  async request({from,to,type,payload={},timeoutMs=this.timeoutMs,traceId=randomUUID()}={}){
   if(this.closed)return {ok:false,status:"closed",code:"IDENTITY_MESSAGE_BUS_CLOSED"};
@@ -71,10 +73,10 @@ export class IdentityMessageBus {
   if(!target.allowedTypes.includes(messageType))return {ok:false,status:"rejected",code:"MESSAGE_TYPE_NOT_ALLOWED"};
   if(payloadBytes(payload)>this.maxPayloadBytes)return {ok:false,status:"rejected",code:"MESSAGE_PAYLOAD_TOO_LARGE"};
   if(!Number.isFinite(timeoutMs)||timeoutMs<1)throw new RangeError("timeoutMs must be positive");
-  const response=await source.requestBus.request(messageType,{schemaVersion:1,traceId,createdAt:new Date().toISOString(),hopCount:1,payload},{to,timeoutMs});
+  const response=await source.requestBus.request(messageType,{schemaVersion:1,traceId,createdAt:new Date().toISOString(),hopCount:1,fromFileId:source.fileId,fromStableFileId:source.stableFileId,payload},{to,timeoutMs});
   if(response===null)return {ok:false,status:"timeout",code:"MESSAGE_TIMEOUT",traceId,from,to,type:messageType};
   if(response?.ok!==true)return {ok:false,status:response?.status||"handler_failed",code:response?.code||"IDENTITY_MESSAGE_DELIVERY_FAILED",error:response?.error||null,traceId,from,to,type:messageType};
-  return {ok:true,status:"delivered",payload:response.payload,traceId,messageId:traceId,from,to,fromFileId:source.fileId,toFileId:target.fileId,type:messageType};
+  return {ok:true,status:"delivered",payload:response.payload,traceId,messageId:traceId,from,to,fromFileId:source.fileId,fromStableFileId:source.stableFileId,toFileId:target.fileId,toStableFileId:target.stableFileId,responderStableFileId:response.responderStableFileId||null,type:messageType};
  }
  publish({from,type,payload={},to="all",traceId=randomUUID()}={}){
   if(this.closed)return {ok:false,status:"closed",code:"IDENTITY_MESSAGE_BUS_CLOSED",recipients:[]};
@@ -83,11 +85,11 @@ export class IdentityMessageBus {
   if(payloadBytes(payload)>this.maxPayloadBytes)return {ok:false,status:"rejected",code:"MESSAGE_PAYLOAD_TOO_LARGE",recipients:[]};
   if(to!=="all"&&!this.participants.has(to))return {ok:false,status:"rejected",code:"UNKNOWN_MESSAGE_RECIPIENT",recipients:[]};
   const recipients=[...this.participants.values()].filter(x=>x.id!==from&&x.eventTypes.includes(messageType)&&(to==="all"||x.id===to));
-  source.requestBus.publish(messageType,{schemaVersion:1,traceId,createdAt:new Date().toISOString(),hopCount:1,payload},to);
+  source.requestBus.publish(messageType,{schemaVersion:1,traceId,createdAt:new Date().toISOString(),hopCount:1,fromFileId:source.fileId,fromStableFileId:source.stableFileId,payload},to);
   return {ok:true,status:"published",traceId,recipients:recipients.map(x=>x.id)};
  }
  unregister(id){const participant=this.participants.get(id);if(!participant)return false;participant.requestBus.close({closeTransport:true});this.participants.delete(id);return true;}
- listParticipants(){return [...this.participants.values()].map(x=>({id:x.id,fileId:x.fileId,role:x.role,domain:x.domain,allowedTypes:[...x.allowedTypes],eventTypes:[...x.eventTypes],requestsHandled:x.requestsHandled,eventsHandled:x.eventsHandled})).sort((a,b)=>a.id.localeCompare(b.id));}
+ listParticipants(){return [...this.participants.values()].map(x=>({id:x.id,fileId:x.fileId,stableFileId:x.stableFileId,role:x.role,domain:x.domain,allowedTypes:[...x.allowedTypes],eventTypes:[...x.eventTypes],requestsHandled:x.requestsHandled,eventsHandled:x.eventsHandled})).sort((a,b)=>a.id.localeCompare(b.id));}
  close(){if(this.closed)return false;this.closed=true;for(const p of this.participants.values())p.requestBus.close({closeTransport:true});this.participants.clear();return true;}
 }
 export default IdentityMessageBus;

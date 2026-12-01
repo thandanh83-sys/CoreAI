@@ -568,6 +568,7 @@ export class OpenMindGenerativeRuntime {
       return report;
     }
     const fileId = identities.fileIdForPath("library/agent_systems/unified_bot_runtime/index.js");
+    const stableFileId = identities.get?.(fileId)?.stable_id || identities.stableIdForPath?.(fileId) || null;
     if (!fileId) {
       report.status = "degraded";
       report.errors.push({code:"BOT_RUNTIME_FILE_IDENTITY_MISSING"});
@@ -592,7 +593,7 @@ export class OpenMindGenerativeRuntime {
           handler:async envelope => {
             const payload = envelope.payload && typeof envelope.payload === "object" && !Array.isArray(envelope.payload)
               ? envelope.payload : {};
-            if (envelope.type === "bot.describe") return this.botRuntime.getBotStatus(botId);
+            if (envelope.type === "bot.describe") return {...this.botRuntime.getBotStatus(botId),stableFileId};
             if (envelope.type === "bot.message" || envelope.type === "bot.broadcast") {
               if (!["master-","specialist-agent","task-bot"].some(prefix => String(envelope.fromRole || "").startsWith(prefix))) {
                 return {ok:false,status:"rejected",code:"BOT_MESSAGE_SENDER_NOT_ALLOWED"};
@@ -601,8 +602,8 @@ export class OpenMindGenerativeRuntime {
                 return {ok:false,status:"unavailable",code:"BOT_INBOX_UNAVAILABLE"};
               }
               return this.botRuntime.receiveMessage({
-                from:envelope.from,to:botId,taskId:payload.taskId || envelope.traceId,
-                content:payload.content ?? payload.text ?? ""
+                from:envelope.from,fromFileId:envelope.fromFileId,fromStableFileId:envelope.fromStableFileId,
+                to:botId,taskId:payload.taskId || envelope.traceId,content:payload.content ?? payload.text ?? ""
               });
             }
             if (envelope.type === "bot.run") {
@@ -625,7 +626,7 @@ export class OpenMindGenerativeRuntime {
           }
         });
         registered.add(participantId);
-        report.registered.push({botId:participantId,fileId});
+        report.registered.push({botId:participantId,fileId,stableFileId});
       } catch (error) {
         report.errors.push({botId:participantId,error:error instanceof Error ? error.message : String(error)});
       }
