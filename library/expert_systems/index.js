@@ -1,4 +1,4 @@
-const normalize = value => String(value ?? "").normalize("NFD").replace(/\\p{M}/gu,"").replace(/đ/giu,"d").toLocaleLowerCase().trim();
+const normalize = value => String(value ?? "").normalize("NFD").replace(/\p{M}/gu,"").replace(/đ/giu,"d").toLocaleLowerCase().trim();
 
 export class ExpertRegistry {
   constructor() { this.experts = new Map(); }
