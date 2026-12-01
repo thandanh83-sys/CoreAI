@@ -195,6 +195,10 @@ jobs:
         env:
           OPENMIND_RUNTIME_TEST_DATABASE_URL: postgres://openmind_runtime:runtime-db-test-password@127.0.0.1:5432/openmind
         run: node --test library/governance/audit_logger/tests/PostgresAuditLedger.runtime-role.integration.test.js
+      - name: Verify multimodal asset storage with the restricted runtime role
+        env:
+          OPENMIND_RUNTIME_TEST_DATABASE_URL: postgres://openmind_runtime:runtime-db-test-password@127.0.0.1:5432/openmind
+        run: node --test library/data_and_model_adapters/media_capability_router/tests/PostgresMediaAssetStore.integration.test.js
       - name: Stop deployment test database
         if: always()
         env:
@@ -212,6 +216,7 @@ jobs:
           bash -n deploy/scripts/backup-postgres.sh
           bash -n deploy/scripts/restore-postgres.sh
           bash -n deploy/scripts/preflight-production.sh
+          bash -n deploy/scripts/migrate-postgres.sh
           bash -n deploy/scripts/deploy-production.sh
       - name: Test OIDC adapter fail-closed behavior
         run: node --test deploy/oidc-auth-adapter-template/index.test.mjs
