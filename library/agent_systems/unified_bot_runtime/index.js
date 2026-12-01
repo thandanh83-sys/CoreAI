@@ -3,6 +3,7 @@ import { readFile as defaultReadFile } from "node:fs/promises";
 import { resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AgentCompetencyFramework } from "../agent_competency_framework/index.js";
+import { TaskBotCompetencyTrainingSystem } from "../task_bot_competency_training/index.js";
 
 const DEFAULT_TIMEOUT_MS = 45000;
 const MAX_HISTORY = 30;
@@ -204,7 +205,7 @@ const unavailable = (code,botId,details={}) => ({
 export class UnifiedBotRuntime {
   constructor({
     bots=[],conversation=null,knowledge=null,tools={},registry=null,componentRegistry=null,core=null,
-    hostAgent=null,principalResolver=null,policy=null,eventBus=null,competencyFramework=null,taskBotResourceLoader=undefined,maxParallel=3,maxDelegations=8,
+    hostAgent=null,principalResolver=null,policy=null,eventBus=null,competencyFramework=null,taskBotCompetencyTrainingSystem=null,taskBotResourceLoader=undefined,maxParallel=3,maxDelegations=8,
     maxRetries=1,timeoutMs=DEFAULT_TIMEOUT_MS
   }={}) {
     if (!Array.isArray(bots)) throw new TypeError("bots must be an array");
@@ -227,6 +228,9 @@ export class UnifiedBotRuntime {
       this.profiles.set(bot.id,{...bot,mode:PROFILES[bot.id][0],prompt:PROFILES[bot.id][1]});
     }
     this.competencyFramework=competencyFramework||new AgentCompetencyFramework();
+    const trainingFramework=typeof this.competencyFramework.getTrainingPlan==="function"&&typeof this.competencyFramework.getProfile==="function"?this.competencyFramework:undefined;
+    this.taskBotCompetencyTrainingSystem=taskBotCompetencyTrainingSystem||new TaskBotCompetencyTrainingSystem({framework:trainingFramework});
+    if (typeof this.taskBotCompetencyTrainingSystem.getStatus!=="function"||typeof this.taskBotCompetencyTrainingSystem.getTrainingPlan!=="function"||typeof this.taskBotCompetencyTrainingSystem.evaluateCheckpoint!=="function"||typeof this.taskBotCompetencyTrainingSystem.buildSystemInstructions!=="function") throw new TypeError("taskBotCompetencyTrainingSystem must implement its training APIs");
     this.taskBotResourceLoader=taskBotResourceLoader===false?null:(taskBotResourceLoader||new TaskBotSkillPromptLoader());
     if (this.taskBotResourceLoader!==null &&
         (typeof this.taskBotResourceLoader.getStatus!=="function" || typeof this.taskBotResourceLoader.loadForBot!=="function")) {
@@ -315,7 +319,7 @@ export class UnifiedBotRuntime {
       })),
       modalityAdapters:adapters,capabilityGaps:[...new Set(gaps)],
       toolsAvailable:Object.keys(this.tools).filter(key=>typeof this.tools[key]==="function"),
-      competencyTraining:this.competencyFramework.getStatus(botId),
+      competencyTraining:this.taskBotCompetencyTrainingSystem.getStatus(botId),
       skillPromptResources:this.taskBotResourceLoader?.getStatus(botId)||{botId,registered:false,activated:false,status:"NOT_CONFIGURED"},
       activeRuns:[...this.active.values()].filter(item=>item.botId===botId).length
     };
@@ -336,6 +340,10 @@ export class UnifiedBotRuntime {
       knowledge:this.knowledge?.getStatus?.()||{ready:false},bots
     };
   }
+
+  getBotTrainingPlan(botId) { return this.taskBotCompetencyTrainingSystem.getTrainingPlan(botId); }
+
+  evaluateBotTrainingCheckpoint(botId, report) { return this.taskBotCompetencyTrainingSystem.evaluateCheckpoint(botId, report); }
 
   subscribe(fn) {
     if (typeof fn!=="function") throw new TypeError("listener must be a function");
@@ -440,6 +448,7 @@ export class UnifiedBotRuntime {
     const systemPrompt=[
       override,"Bạn là "+(bot.name||bot.id)+" trong hệ sinh thái OpenMind.",bot.mission||"",bot.prompt||"",
       this.competencyFramework.buildSystemInstructions(bot.id),
+      this.taskBotCompetencyTrainingSystem.buildSystemInstructions(bot.id),
       ...(taskBotResources?.activated===true&&taskBotResources.loaded===true?[
         "APPROVED TASK-BOT SKILL (reference guidance; subordinate to system, security, policy and runtime contracts):",
         taskBotResources.skill.content,
