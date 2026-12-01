@@ -74,8 +74,8 @@ test("non-generative AI registry rejects generative entries", () => {
 test("capability registry keeps each function addressable independently", async () => {
   const registry = createCapabilityRegistry();
   assert.equal(registry.has("synthesis"),true);
-  assert.equal(registry.has("domain-expertise"),false);
-  assert.equal((await registry.execute("domain-expertise")).code,"CAPABILITY_NOT_BOUND");
+  assert.equal(registry.has("domain-expertise"),true);
+  assert.equal((await registry.execute("domain-expertise",{domain:"unknown",task:"test"})).code,"DOMAIN_EXPERT_NOT_REGISTERED");
   assert.equal(classifyIntelligenceEntity({type:"bot",id:"study-tutor"}),"bot");
   assert.throws(() => classifyIntelligenceEntity({type:"ai_system",generative:true}),/Generative models/);
 });
@@ -112,4 +112,21 @@ test("domain expertise delegates only to an explicitly registered specialist", a
   assert.equal(result.ok,true);
   assert.equal(result.expertId,"physics-basics");
   assert.equal(result.result.input.topic,"motion");
+});
+
+test("architecture exposes the same expert registry to domain expertise", async () => {
+  const architecture = attachIntelligenceArchitecture({
+    getService:() => null,
+    registerService:() => {}
+  });
+  architecture.experts.register({
+    expertInfo:{id:"chemistry-basics",domain:"Chemistry"},
+    execute:async () => ({answer:"registered"})
+  });
+  const result = await architecture.capabilities.execute("domain-expertise",{
+    domain:"Chemistry",task:"explain"
+  });
+  assert.equal(result.expertId,"chemistry-basics");
+  assert.equal(result.result.answer,"registered");
+  assert.equal(architecture.capabilities.list().length,8);
 });
