@@ -6,6 +6,10 @@ Trang này là mục lục tập trung cho tài liệu trong `docs/`. Các tài 
 
 | Tài liệu | Dùng khi cần |
 |---|---|
+| [Unified Runtime Architecture HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md) | Bản thiết kế chuẩn: 5 lớp trách nhiệm, luồng request, governance, audit, contracts và mapping implementation |
+
+| Tài liệu | Dùng khi cần |
+|---|---|
 | [Tổng quan OpenMind](OPENMIND_OVERVIEW.md) | Hiểu mục tiêu, ranh giới runtime/source và trạng thái hiện tại |
 | [Kiểm kê toàn bộ file](OPENMIND_FILE_INVENTORY.md) | Tra cứu đường dẫn, số lượng file và submodule |
 | [Kiểm toán repository](OPENMIND_REPOSITORY_AUDIT.md) | Xem kết quả audit và các quyết định kỹ thuật đã ghi nhận |
