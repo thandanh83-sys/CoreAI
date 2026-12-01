@@ -107,6 +107,7 @@ export async function createHostAdapter({env = process.env} = {}) {
     runtimeOptions: {
       ...runtimeOptions,
       auditLogger,
+      requireDistributedAudit: true,
       hostAgent: executionHost.hostAgent,
       verifyPlanApproval: input => authenticator.verifyPlanApproval(input)
     },
