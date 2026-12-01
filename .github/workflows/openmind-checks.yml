@@ -154,6 +154,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install PostgreSQL driver for runtime-role verification
+        run: npm install --prefix library --no-save --package-lock=false pg@8.16.3
       - name: Validate Docker Compose interpolation and deployment topology
         env:
           POSTGRES_PASSWORD: migration-admin-test-password
@@ -184,6 +189,12 @@ jobs:
             echo "Runtime database role unexpectedly modified audit history"
             exit 1
           fi
-          docker compose -f deploy/compose.yaml down -v
+      - name: Verify PostgreSQL ledger using the restricted runtime role
+        env:
+          OPENMIND_RUNTIME_TEST_DATABASE_URL: postgres://openmind_runtime:runtime-db-test-password@127.0.0.1:5432/openmind
+        run: node --test library/governance/audit_logger/tests/PostgresAuditLedger.runtime-role.integration.test.js
+      - name: Stop deployment test database
+        if: always()
+        run: docker compose -f deploy/compose.yaml down -v
       - name: Build the production API container
         run: docker build -f deploy/Dockerfile -t openmind-generative-api:ci .
