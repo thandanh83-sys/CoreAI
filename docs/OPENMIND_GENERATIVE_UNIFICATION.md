@@ -62,3 +62,64 @@ Xem Unified Intelligence Runtime và chạy npm --prefix library/agent_systems t
 This is an application request-contract boundary, **not a deployed network proxy, reverse proxy, TLS gateway or firewall**. `CATALOG/proxy-types.json` remains a reference inventory; no proxy server is claimed as active. Platform vendor adapters remain unavailable until implemented and explicitly configured.
 
 Run `node --test library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js` and `npm --prefix library/agent_systems test` to validate the ingress and agent subsystem.
+
+
+## Runtime wiring audit — 2026-12-01
+
+This section records the concrete implementation boundaries in the current repository. It does not promote catalog-only entries to active integrations.
+
+### File-level composition map
+
+| Layer | Active implementation | Contract / data passed | Boundary |
+|---|---|---|---|
+| Runtime composition | `library/agent_systems/generative_runtime/index.js` | Catalog objects, live registry, Core services, Master Council, conversation, knowledge, bot runtime | Application runtime; not an HTTP server or network proxy |
+| Component loading | `library/core_systems/component_registry.js` | `CATALOG/index.json#runtime_components` descriptors -> validated manifest -> named module export | Loads enabled, indexed local components only; validates paths remain inside repository |
+| Agent discovery | `library/agent_systems/registry.js` | Loaded agent `agentInfo`, capability -> method mapping | Live AgentRegistry is the executable capability source; source archives and reference catalogs are not executable |
+| Master / meta | `library/agent_systems/agent_pipeline_orchestrator/index.js` | Goal + live capabilities -> generated plan DAG; council routes by specialist keywords | Plans are drafts until the injected plan verifier returns exactly true |
+| Planning | `library/agent_systems/task_playbook_planner/index.js` | Intent + requested capability allowlist -> validated playbook DAG | Rejects unknown dependencies, duplicate IDs and cycles |
+| Bot coordination | `library/agent_systems/unified_bot_runtime/index.js` | Bot ID + task payload + declared component IDs -> local capability, model response or bounded delegation | Per-bot capability allowlist; max depth 2, bounded parallelism/delegations/retries and timeout |
+| Model routing | `library/data_and_model_adapters/model_provider_router/router.js` | Operation, model and required capabilities -> one explicitly registered provider | No automatic provider failover; connectivity is not inferred from registration |
+| Generation | `library/data_and_model_adapters/model_provider_router/generative-ai.js` and `generative-conversation.js` | Prompt/messages + session + AbortSignal -> provider output and bounded session history | Provider errors and empty output remain failures |
+| Local model | `library/foundation_models/om0_model.py`, `om0_training.py`, `om0_server.py` | Owned/licensed corpus -> checkpoint -> loopback OpenAI-compatible inference | No trained checkpoint or host-side inference is implied by the source files |
+| Ingress validation | `library/validation_and_safety/platform_request_validator/index.js` | Versioned request envelope + host-authenticated principal | Rejects actor/tenant mismatch, unsupported properties, oversized payloads and invalid modality references |
+| Execution gate | `library/agent_systems/host_agent/index.js` | Approved DAG + trusted principal + capability handlers/policies | Every step is authorized before execution; write/approval steps require a trusted approval verifier |
+| Scope / safety / audit | `library/governance/scope_router/index.js`, `safety_invariant_checker/index.js`, `audit_logger/index.js` | Scope decisions, declarative invariants and allowlisted audit metadata | ScopeRouter is default-deny; safety checker is preflight, not an OS sandbox; audit hash chain is not a signature |
+| Output | `library/output_processing/response_normalizer/index.js` | Runtime result + language metadata -> normalized response | Normalization does not certify factual correctness |
+
+### Request and execution sequence
+
+1. A host authenticates the caller and supplies the trusted principal separately from the request envelope.
+2. `handlePlatformRequest()` validates the envelope and matches actor and tenant identity. Only synchronous text requests are currently dispatched.
+3. `generative.reply` enters TextPreprocessor, catalog-grounded context construction and GenerativeConversation. If a bot is explicitly selected, the request is routed through that bot's runtime and declared capabilities.
+4. `generative.plan` passes the goal and read-only catalog context to the Master Council. The planner can only use capabilities in the live AgentRegistry.
+5. `generative.execute` asks the Master to create a fresh plan. The Master verifier must approve that exact plan; HostAgent then checks handler presence, explicit read/write policy, authorization for every step, scope policy when configured, and approval for write or approval-marked steps.
+6. Results return through the runtime response contract. Lifecycle events contain request metadata, not prompt text, model output or credentials.
+
+### Boundedness and fail-closed behavior
+
+- Platform ingress rejects async tasks until a queue adapter exists and rejects non-text parts until a modality adapter exists.
+- Master plans are bounded by the plan creator's configured step limit; playbook DAG validation rejects cycles and unknown dependencies.
+- Bot collaboration is bounded by configured parallelism, delegation count, depth, retry count and task timeout.
+- Provider routing selects only registered providers matching operation/model/capabilities. There is no automatic fallback or retry in the provider router.
+- Master execution defaults deny because the plan verifier and capability authorizer default to false. Missing handlers, capability policies, trusted principals or approval verifiers prevent execution.
+- The HostAgent is not a general shell, browser or arbitrary-code executor. A capability handler must be injected by the host.
+
+### Explicitly not deployed
+
+- `CATALOG/proxy-types.json` is a 200-entry capability inventory. `ModelProviderRouter` is an in-process provider adapter router, not a reverse proxy, TLS gateway, firewall or deployed ingress proxy.
+- `CATALOG/platform-registry.json` is a 200-entry reference registry. Vendor platform adapters, mobile clients, cloud/edge deployments and device integrations are not activated by catalog membership.
+- The platform INI files are inert examples; they are not loaded by the runtime.
+- OM-0's server binds to loopback. A trained checkpoint, a successful local model smoke test and production deployment must be verified on the target host.
+
+### Configuration source-of-truth correction
+
+The live component loader reads `CATALOG/index.json#runtime_components`, not a directory scan of `component.json` files. The inert platform examples now name that source explicitly:
+- `configs/platform/ai-platform.example.ini`: `registry-source = CATALOG/index.json`
+- `configs/platform/agent-runtime.example.ini`: `source = catalog-index`
+
+`scripts/validate-config-bundle.py` enforces this alignment and checks that the index contains `runtime_components` and `master_profiles`.
+
+### Verification
+
+The workflow run for commit `2508bf6d652e1f14bd2ca0d2c21dbdf70d9de534` completed successfully, including JavaScript tests, agent subsystem tests, catalog consistency, configuration bundle validation, platform/proxy catalog validation and OM-0 tests:
+https://github.com/thandanh83-sys/OpenMind/actions/runs/46554960759
