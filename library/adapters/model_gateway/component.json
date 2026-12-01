@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "openmind-model-gateway",
+  "type": "adapter",
+  "name": "OpenMind Model Gateway",
+  "version": "0.2.0",
+  "category": "adapters",
+  "description": "Loopback-only authenticated OpenAI-compatible model API gateway backed by ModelProviderRouter and host authorization.",
+  "enabled": false,
+  "entrypoint": "index.js",
+  "export": "createOpenMindModelGateway",
+  "capabilities": [
+    "authenticated-chat-completions-gateway",
+    "provider-router-integration",
+    "model-allowlist-authorization",
+    "bounded-request-concurrency-and-rate"
+  ],
+  "tags": [
+    "loopback-only",
+    "host-authorization-required",
+    "no-open-proxy",
+    "no-streaming",
+    "host-managed-secrets"
+  ],
+  "dependencies": [
+    "model-provider-router",
+    "openai-compatible-provider",
+    "nodejs-standard-library"
+  ],
+  "status": "IMPLEMENTED_WITH_HOST_CONFIGURATION_REQUIRED"
+}
