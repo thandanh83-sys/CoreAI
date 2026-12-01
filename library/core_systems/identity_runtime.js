@@ -83,6 +83,9 @@ export class OpenMindIdentityRuntime {
       const master = value.startsWith("om-master:")
         ? this.masterCouncil?.listMasters().find(item => "om-master:" + item.id === value) || null
         : null;
+      const domainMaster = !master && participant.domain
+        ? this.masterCouncil?.listMasters().find(item => item.tier === "secondary" && item.domain === participant.domain) || null
+        : null;
       return {
         ok: true,
         kind: "runtime_participant",
@@ -104,9 +107,7 @@ export class OpenMindIdentityRuntime {
         relationships: {
           implementationFileId: participant.fileId,
           parentMasterId: master?.parentId || null,
-          domainMasterId: !master && participant.domain
-            ? ("om-master:" + (this.masterCouncil?.listMasters().find(item => item.tier === "secondary" && item.domain === participant.domain)?.id || "")) || null
-            : null,
+          domainMasterId: domainMaster ? "om-master:" + domainMaster.id : null,
           domain: participant.domain || master?.domain || null,
           messageTypes: {
             receives: [...(participant.allowedTypes || [])],
