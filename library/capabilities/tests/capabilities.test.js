@@ -78,7 +78,7 @@ test("capability registry keeps each function addressable independently", async 
   assert.equal(registry.has("domain-expertise"),true);
   assert.equal((await registry.execute("domain-expertise",{domain:"unknown",task:"test"})).code,"DOMAIN_EXPERT_NOT_REGISTERED");
   assert.equal(classifyIntelligenceEntity({type:"bot",id:"study-tutor"}),"bot");
-  assert.throws(() => classifyIntelligenceEntity({type:"ai_system",generative:true}),/Generative models/);
+  assert.throws(() => classifyIntelligenceEntity({type:"ai_system",id:"generated-text",generative:true}),/Generative models/);
 });
 
 test("existing Vietnamese literature specialist network can register as domain experts", async () => {
