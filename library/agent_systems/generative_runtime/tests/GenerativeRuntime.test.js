@@ -667,7 +667,7 @@ test("unified execute requires verified approval, audit and exact-plan HostAgent
   const auditEvents = [];
   const runtime = makeRuntime({
     masterCouncil,
-    hostAgent: {async run() {return {ok: false};}, async runApprovedPlan(approved, options) {
+    hostAgent: {async run() {return {ok: false};}, verifyApprovedPlan() {return true;}, async runApprovedPlan(approved, options) {
       approvedPlan = {approved, options};
       return {ok: true, status: "completed", runId: "host-run-1"};
     }},
@@ -705,7 +705,7 @@ test("unified execute denies invalid approval before HostAgent", async () => {
   let executed = false;
   const runtime = makeRuntime({
     masterCouncil,
-    hostAgent: {async run() {return {ok: false};}, async runApprovedPlan() {executed = true; return {ok: true};}},
+    hostAgent: {async run() {return {ok: false};}, verifyApprovedPlan() {return true;}, async runApprovedPlan() {executed = true; return {ok: true};}},
     auditLogger: {async record() {}},
     verifyPlanApproval: async () => false
   });
