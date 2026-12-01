@@ -1027,18 +1027,21 @@ export class OpenMindGenerativeRuntime {
       typeof this.mediaRouter.resolveAsset === "function" &&
       typeof this.mediaRouter.storeGeneratedAsset === "function"
     );
-    const multimodalReady = !requireMultimodal || (
-      Boolean(this.mediaRouter && typeof this.mediaRouter.processAssetPart === "function") &&
+    const multimodalConfigured = Boolean(
+      this.mediaRouter &&
+      typeof this.mediaRouter.processAssetPart === "function" &&
       mediaStorageReady &&
       requiredMediaOperations.every(operation => mediaOperations.has(operation))
     );
+    const multimodalReady = !requireMultimodal || multimodalConfigured;
     const checks = {
       requestPipeline: Boolean(this.unifiedRuntime && this.requestValidator && this.platformProfiler && this.ingressSecurityProxy),
       generation: Boolean(this._conversation()),
       providerConfigured: Boolean(status.providerConfigured),
       providerConnectivity: providerHealth ? providerHealth.ok : null,
-      multimodal: multimodalReady,
-      multimodalStorage: requireMultimodal ? mediaStorageReady : null,
+      multimodal: multimodalConfigured,
+      multimodalRequired: requireMultimodal,
+      multimodalStorage: this.mediaRouter ? mediaStorageReady : false,
       multimodalOperations: requireMultimodal
         ? requiredMediaOperations.filter(operation => !mediaOperations.has(operation))
         : [],
