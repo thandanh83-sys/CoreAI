@@ -125,7 +125,7 @@ export function createOpenAICompatibleProvider({
       }
       timeoutHandle = setTimeout(() => controller.abort(), Math.min(timeoutMs, 10000));
       try {
-        const response = await fetchImpl(parsedURL.toString().replace(/\\/+$/, "") + "/models", {
+        const response = await fetchImpl(parsedURL.toString().replace(/\/+$/, "") + "/models", {
           method: "GET",
           headers: { ...(apiKey ? { authorization: "Bearer " + apiKey } : {}), ...headers },
           signal: controller.signal,
