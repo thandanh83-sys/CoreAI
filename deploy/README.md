@@ -45,7 +45,8 @@ cp deploy/oidc-auth-adapter-template/package.json /secure/openmind-extensions/au
 cp -R deploy/host-adapter-template/. /secure/openmind-host-adapter/
 (cd /secure/openmind-host-adapter && npm install --omit=dev)
 cp deploy/host-adapter-template/execution-extension-contract.mjs /secure/openmind-extensions/execution/index.mjs
-# Provision /secure/openmind-extensions/capabilities/index.mjs using the reviewed contract below.
+cp deploy/capability-extension-template/index.mjs /secure/openmind-extensions/capabilities/index.mjs
+# Review and test the capability module before enabling any additional operations.
 ```
 
 Configure the real OIDC issuer, audience, HTTPS JWKS URL and tenant claim. The adapter validates signed JWTs against the remote JWKS and rejects missing tenant claims when tenant enforcement is enabled. It never trusts forwarded identity headers. The adapter cannot create an identity-provider tenant or client registration; those must be provisioned in the selected IdP.
