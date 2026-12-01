@@ -24,6 +24,9 @@ CREATE TABLE IF NOT EXISTS openmind_audit_events (
   PRIMARY KEY(scope_id, sequence)
 );
 
+ALTER TABLE openmind_audit_events ADD COLUMN IF NOT EXISTS plan_digest VARCHAR(64);
+ALTER TABLE openmind_audit_events ADD COLUMN IF NOT EXISTS approval_id VARCHAR(128);
+
 CREATE INDEX IF NOT EXISTS openmind_audit_events_scope_recorded_idx
   ON openmind_audit_events(scope_id, recorded_at DESC);
 
