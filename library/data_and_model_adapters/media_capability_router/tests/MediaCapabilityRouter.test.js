@@ -11,10 +11,6 @@ function makeRouter(overrides = {}) {
     resolveAsset: async ({ assetId, mediaType, tenantId }) => ({
       assetId, mediaType, content: Buffer.from("sample-media"), tenantId
     }),
-    storeGeneratedAsset: async ({ content }) => ({
-      assetId: "generated-audio-1",
-      sha256: createHash("sha256").update(content).digest("hex")
-    }),
     ...overrides
   });
 }
