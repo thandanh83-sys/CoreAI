@@ -33,7 +33,7 @@ test("rejects cross-scope assets, media-type mismatches and digest mismatches",a
  assert.equal((await digest.processParts({requestId:"r",scopeId:"tenant-1",principal,parts:[{type:"asset_ref",assetId:"image-1",mediaType:"image",sha256:"b".repeat(64)}]})).code,"ASSET_DIGEST_MISMATCH");
 });
 test("synthesizes speech only with authorization and a scoped asset writer",async()=>{
- const registry=setup({speechSynthesis:async()=>({bytes:Buffer.from("audio"),mimeType:"audio/wav"}),assetWriter:async()=>({assetId:"stored-audio"})});
+ const registry=setup({speechSynthesis:async()=>({bytes:Buffer.from("audio"),mimeType:"audio/wav"}),assetWriter:async({scopeId})=>({assetId:"stored-audio",scopeId})});
  const result=await registry.synthesizeSpeech({requestId:"r",scopeId:"tenant-1",principal,text:"Hello"});
  assert.equal(result.ok,true);assert.equal(result.asset.assetId,"stored-audio");
 });
