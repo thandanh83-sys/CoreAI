@@ -69,11 +69,12 @@ test("enforces content type, body size and readiness", async () => {
     const ready = await fetch(base + "/health/ready");
     assert.equal(ready.status, 503);
     const wrongType = await fetch(base + "/v1/requests", {method: "POST", body: "{}"});
-    assert.equal(wrongType.status, 401);
+    assert.equal(wrongType.status, 415);
     const tooLarge = await fetch(base + "/v1/requests", {
-      method: "POST", headers: {"content-type": "application/json", "content-length": "2048"}, body: "{}"
+      method: "POST", headers: {"content-type": "application/json"},
+      body: JSON.stringify({...envelope, input: {parts: [{type: "text", text: "x".repeat(1500)}]}})
     });
-    assert.equal(tooLarge.status, 401);
+    assert.equal(tooLarge.status, 413);
   });
 });
 
