@@ -12,6 +12,7 @@ import { PlatformRequestValidator } from "../../validation_and_safety/platform_r
 import { UnifiedRuntime } from "../unified_runtime/index.js";
 import { PlatformProfiler } from "../unified_runtime/platform-profiler.js";
 import { IngressSecurityProxy } from "../unified_runtime/ingress-security-proxy.js";
+import { createOpenMindIntelligenceNetwork } from "../../intelligence_architecture/network.js";
 
 const INPUT_PREPROCESSOR = new TextPreprocessor();
 
@@ -550,6 +551,11 @@ export class OpenMindGenerativeRuntime {
     this.ingressSecurityProxy = ingressSecurityProxy || new IngressSecurityProxy();
     this.requireDistributedAudit = requireDistributedAudit === true;
     this.unifiedRuntime = unifiedRuntime || this._createUnifiedRuntime();
+    this.intelligenceNetwork = createOpenMindIntelligenceNetwork({runtime:this});
+    if (this.core?.registerService) {
+      const existingNetwork = this.core.getService?.("openmind.intelligenceNetwork");
+      this.core.registerService("openmind.intelligenceNetwork",this.intelligenceNetwork,{replace:Boolean(existingNetwork)});
+    }
   }
 
   _createUnifiedRuntime() {
