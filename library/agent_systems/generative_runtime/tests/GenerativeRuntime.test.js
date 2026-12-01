@@ -684,10 +684,14 @@ test("unified execute requires verified approval, audit and exact-plan HostAgent
     task: {mode: "sync", description: "Đọc nguồn", intent: "generative.execute"},
     input: {parts: [{type: "text", text: "Đọc nguồn đã chọn"}]}
   };
+  assert.equal(typeof runtime.verifyPlanApproval, "function");
+  assert.equal(typeof runtime.hostAgent.verifyApprovedPlan, "function");
   const result = await runtime.handle(envelope, {
     principal: {type: "user", id: "user-1"},
     planApproval: {opaque: "host-issued"}
   });
+  assert.deepEqual(approvalInput?.approval, {opaque: "host-issued"});
+  assert.equal(approvalInput?.planDigest?.length, 64);
   assert.equal(result.ok, true, JSON.stringify(result));
   assert.equal(approvalInput.approval.opaque, "host-issued");
   assert.equal(approvalInput.planDigest, approvedPlan.approved.planDigest);
