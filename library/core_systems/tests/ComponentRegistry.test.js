@@ -184,3 +184,24 @@ test("child cores inherit shared services and keep scoped overrides", () => {
   assert.equal(context.services.get("retriever"),local);
   assert.equal(root.getService("retriever"),null);
 });
+
+
+test("loads canonical submodule IDs alongside file identities",async()=>{
+ const record={path:"library/example.js",file_id:"om-file:library/example.js",entity_class:"Core",domain:"core_systems",role:"runtime",lifecycle_state:"active",input_contract:[],output_contract:[]};
+ const map={schema_version:1,file_shards:{count:1,shards:[{path:"shard.json",count:1,first_path:record.path,last_path:record.path}]},
+  coverage:{architecture_records:1,tracked_file_paths:1},summary:{file_count:1}};
+ const network={submodules:[{id:"om-submodule:sources/example",path:"sources/example",pinned_commit:"0123456789abcdef",content_review_status:"NOT_REVIEWED"}]};
+ const readFileImpl=async path=>{
+  if(path.endsWith("file-architecture-map.json"))return JSON.stringify(map);
+  if(path.endsWith("shard.json"))return JSON.stringify([record]);
+  if(path.endsWith("identity-network.json"))return JSON.stringify(network);
+  const error=new Error("not found");error.code="ENOENT";throw error;
+ };
+ const registry=new FileIdentityRegistry({repositoryRoot:"/repo",readFileImpl});
+ const summary=await registry.load();
+ assert.equal(summary.fileCount,1);
+ assert.equal(registry.get("library/example.js").file_id,record.file_id);
+ assert.equal(registry.getSubmodule("sources/example").id,"om-submodule:sources/example");
+ assert.equal(registry.getSubmodule("om-submodule:sources/missing"),null);
+ assert.equal(registry.listSubmodules().length,1);
+});
