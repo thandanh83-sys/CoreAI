@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "34409f09b3bdecb636076d1be2d7e74cde6a05f0",
-  "generated_from": "GitHub recursive tree API; main snapshot 34409f09b3bdecb636076d1be2d7e74cde6a05f0; 1,046 parent blobs, 64 submodule gitlinks, 14 architecture shards. Complete non-truncated tree; shard self-record included. Ownership and provenance use registry/manifests or explicit path classifications. Direct imports remain unverified.",
+  "source_snapshot_commit": "57bb2b4fcd91369f24251870384bc55b004c63b3",
+  "generated_from": "GitHub recursive tree API; main snapshot 57bb2b4fcd91369f24251870384bc55b004c63b3; 1,046 parent blobs and 64 submodule gitlinks. Complete non-truncated tree; repository-wide exact-blob audit recorded separately. Direct imports remain unverified.",
   "coverage": {
     "tree_truncated": false,
     "tracked_file_paths": 1046,
@@ -62,7 +62,7 @@
     "proxy_entries": 200,
     "submodules": 64,
     "files_needing_content_review": 206,
-    "duplicate_audit_status": "AUDITED_NO_EXACT_DUPLICATES",
+    "duplicate_audit_status": "AUDITED_NO_ACTIVE_COMPONENT_DUPLICATES_WITH_RETAINED_EXACT_BLOB_MATCHES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
     "reference_only_relation_records": 5465

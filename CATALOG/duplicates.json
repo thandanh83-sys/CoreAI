@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "status": "AUDITED_NO_EXACT_DUPLICATES",
-  "scope": "Active components discovered from enabled component.json manifests on main.",
+  "status": "AUDITED_NO_ACTIVE_COMPONENT_DUPLICATES_WITH_RETAINED_EXACT_BLOB_MATCHES",
+  "scope": "Active components discovered from enabled component.json manifests, plus repository-wide exact Git blob SHA comparison on the recorded snapshot.",
   "method": "Compared declared responsibilities, public capabilities, runtime role and implementation boundaries; similarity of names or shared concepts alone is not treated as duplication.",
-  "summary": "No active components were identified as exact duplicates requiring deletion. Several groups have adjacent responsibilities and should remain separate behind explicit boundaries.",
+  "summary": "No active components were identified as exact duplicates requiring deletion. A repository-wide exact-blob scan found four groups (eight paths); every match is retained because the paths have distinct packaging, implementation-versus-reference, or per-repository licensing roles.",
   "groups": [
     {
       "id": "workflow-orchestration",
@@ -165,5 +165,54 @@
     "Replace stale category and search references with active manifest IDs.",
     "Keep historical entries in CATALOG/modules.json but label that file as a research ledger, not a runtime inventory.",
     "Do not delete source snapshots or archived upstream projects as part of deduplication."
-  ]
+  ],
+  "repository_exact_blob_audit": {
+    "snapshot_commit": "57bb2b4fcd91369f24251870384bc55b004c63b3",
+    "method": "Compared every tracked parent-repository blob SHA from the complete recursive Git tree. Equal blob SHA values identify byte-identical content; path role, imports, packaging semantics and provenance were reviewed before any deletion decision.",
+    "exact_match_group_count": 4,
+    "matched_path_count": 8,
+    "deleted_paths": [],
+    "groups": [
+      {
+        "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size_bytes": 0,
+        "paths": [
+          ".nojekyll",
+          "sources/document-extraction-grounding/langextract/py.typed"
+        ],
+        "disposition": "KEEP_BOTH",
+        "reason": "Both files are intentionally empty but serve unrelated repository and Python packaging marker roles; identical bytes do not make their paths interchangeable."
+      },
+      {
+        "blob_sha": "102d7df28ec9b20a3f778b4d9b104d532bdef7dc",
+        "size_bytes": 11206,
+        "paths": [
+          "library/prompt_engineering/prompt_linter/error_rules.py",
+          "sources/prompt-quality-evaluation/error_rules.py"
+        ],
+        "disposition": "KEEP_BOTH",
+        "reason": "The Library copy is part of the native implementation; the sources copy preserves the imported upstream reference snapshot and provenance."
+      },
+      {
+        "blob_sha": "e5ad2c5aa30343f143a5c418004ca1a8d2cfaff4",
+        "size_bytes": 1063,
+        "paths": [
+          "sources/agent-runtime-framework/LICENSE",
+          "sources/ai-workflow-reference-library/LICENSE"
+        ],
+        "disposition": "KEEP_BOTH",
+        "reason": "Each LICENSE belongs to a different imported source repository; retaining both preserves per-source licensing context."
+      },
+      {
+        "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "size_bytes": 11358,
+        "paths": [
+          "sources/document-extraction-grounding/LICENSE",
+          "sources/open-weight-model-runtime/LICENSE"
+        ],
+        "disposition": "KEEP_BOTH",
+        "reason": "Each LICENSE belongs to a different imported source repository; identical text does not remove the need for repository-local license provenance."
+      }
+    ]
+  }
 }

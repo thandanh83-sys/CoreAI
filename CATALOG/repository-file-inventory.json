@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive tree API; main snapshot 34409f09b3bdecb636076d1be2d7e74cde6a05f0; complete, non-truncated tree. Inventory reconciled with all 1,046 parent blobs and 64 submodule gitlinks.",
+  "generated_from": "GitHub recursive tree API; main snapshot 57bb2b4fcd91369f24251870384bc55b004c63b3; complete, non-truncated tree. Inventory reconciled with all 1,046 parent blobs and 64 submodule gitlinks.",
   "branch": "main",
-  "snapshot_commit": "34409f09b3bdecb636076d1be2d7e74cde6a05f0",
+  "snapshot_commit": "57bb2b4fcd91369f24251870384bc55b004c63b3",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
@@ -337,7 +337,7 @@
     },
     {
       "path": "CATALOG/duplicates.json",
-      "size": 8615,
+      "size": 11092,
       "mode": "100644"
     },
     {
@@ -347,7 +347,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 421823,
+      "size": 421790,
       "mode": "100644"
     },
     {
