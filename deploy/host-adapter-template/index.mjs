@@ -19,8 +19,9 @@ export async function createHostAdapter({env = process.env} = {}) {
   const executionHost = await executionModule.createExecutionHost({env});
   if (typeof authenticator?.authenticate !== "function") throw new Error("authenticator must implement authenticate(request)");
   if (typeof authenticator?.verifyPlanApproval !== "function") throw new Error("authenticator must implement verifyPlanApproval()");
-  if (!executionHost?.hostAgent || typeof executionHost.hostAgent.runApprovedPlan !== "function") {
-    throw new Error("execution extension must supply a configured HostAgent");
+  if (!executionHost?.hostAgent || typeof executionHost.hostAgent.runApprovedPlan !== "function" ||
+      typeof executionHost.hostAgent.verifyApprovedPlan !== "function") {
+    throw new Error("execution extension must supply a HostAgent with a trusted approved-plan verifier");
   }
 
   const runtimeOptions = {...(executionHost.runtimeOptions || {})};
