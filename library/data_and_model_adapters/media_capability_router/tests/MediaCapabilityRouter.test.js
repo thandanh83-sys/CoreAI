@@ -107,6 +107,21 @@ test("synthesizes audio only through an approved adapter and host asset store", 
   assert.equal(stored.contentType, "audio/wav");
 });
 
+test("does not route incoming audio assets to text-to-speech handlers", async () => {
+  const router = makeRouter();
+  router.register({
+    id: "tts-only",
+    mediaTypes: ["audio"],
+    operation: "synthesize-audio",
+    handler: async () => ({ content: Buffer.from("audio"), contentType: "audio/wav" })
+  });
+  const result = await router.processAssetPart({
+    part: { type: "asset_ref", assetId: "audio-in", mediaType: "audio" },
+    principal, requestId
+  });
+  assert.equal(result.code, "MEDIA_ADAPTER_UNAVAILABLE");
+});
+
 test("refuses audio synthesis when storage or a speech adapter is missing", async () => {
   const noStore = makeRouter();
   assert.equal((await noStore.synthesizeAudio({ text: "hello", principal, requestId })).code, "MEDIA_ASSET_STORAGE_UNAVAILABLE");
