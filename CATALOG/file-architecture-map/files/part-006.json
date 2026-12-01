@@ -21,7 +21,35 @@
     "evidence_level": "GENERATED_ARTIFACT",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "GENERATED_CATALOG_RECORD",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "CANONICAL_CATALOGS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/foundation_models/om0_model.py",
@@ -45,7 +73,35 @@
     ],
     "output_contract": [
       "ByteTokenizer, ModelConfig and OpenMindDecoderLM model definitions."
-    ]
+    ],
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/foundation_models/om0_server.py",
@@ -69,7 +125,35 @@
     ],
     "output_contract": [
       "Local /health, /v1/models and /v1/chat/completions responses."
-    ]
+    ],
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/foundation_models/om0_training.py",
@@ -93,7 +177,35 @@
     ],
     "output_contract": [
       "Validated token corpus, training progress and versioned OM-0 checkpoints."
-    ]
+    ],
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/prompt_engineering/prompt_linter/criteria_catalog.py",
@@ -117,6 +229,34 @@
     ],
     "output_contract": [
       "Shared criteria dictionaries and rewrite-section constants for Prompt Linter."
-    ]
+    ],
+    "owner": {
+      "owner_id": "directory:library/prompt_engineering/prompt_linter",
+      "owner_ids": [
+        "directory:library/prompt_engineering/prompt_linter"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/prompt_engineering/prompt_linter/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   }
 ]

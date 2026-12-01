@@ -21,7 +21,35 @@
     "evidence_level": "GENERATED_ARTIFACT",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "GENERATED_CATALOG_RECORD",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "CANONICAL_CATALOGS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/OPENMIND_GENERATIVE_UNIFICATION.md",
@@ -45,7 +73,35 @@
     "evidence_level": "PATH_AND_EXTENSION",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:experiments/capability-fusion-lab/bot-candidate-builder.mjs",
@@ -69,7 +125,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:experiments",
+      "owner_ids": [
+        "directory:experiments"
+      ],
+      "owner_type": "directory",
+      "owner_path": "experiments/",
+      "basis": "EXPERIMENTS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:experiments/capability-fusion-lab/candidate-generator-shared.mjs",
@@ -93,7 +177,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:experiments",
+      "owner_ids": [
+        "directory:experiments"
+      ],
+      "owner_type": "directory",
+      "owner_path": "experiments/",
+      "basis": "EXPERIMENTS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:experiments/capability-fusion-lab/component-candidate-builder.mjs",
@@ -117,7 +229,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:experiments",
+      "owner_ids": [
+        "directory:experiments"
+      ],
+      "owner_type": "directory",
+      "owner_path": "experiments/",
+      "basis": "EXPERIMENTS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:experiments/capability-fusion-lab/platform-proxy-candidate-builder.mjs",
@@ -141,7 +281,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:experiments",
+      "owner_ids": [
+        "directory:experiments"
+      ],
+      "owner_type": "directory",
+      "owner_path": "experiments/",
+      "basis": "EXPERIMENTS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/generative_runtime/component.json",
@@ -201,7 +369,59 @@
     ],
     "output_contract": [
       "Registry declaration for generative-runtime; the manifest does not prove provider connectivity or external platform activation."
-    ]
+    ],
+    "owner": {
+      "owner_id": "component:generative-runtime",
+      "owner_ids": [
+        "component:generative-runtime"
+      ],
+      "owner_type": "component",
+      "owner_path": "library/agent_systems/generative_runtime",
+      "basis": "DISCOVERED_COMPONENT_MANIFEST",
+      "assignment": "COMPONENT_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_COMPONENT_RESOURCE",
+      "evidence": "DISCOVERED_COMPONENT_MANIFEST",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "MANIFEST_DECLARED",
+      "declaration_source": "CATALOG/discovered-components.json#generative-runtime",
+      "manifest_dependencies": [
+        "model-provider-router",
+        "agent-pipeline-orchestrator",
+        "task-playbook-planner",
+        "host-agent",
+        "local-knowledge-agent",
+        "scope-router",
+        "safety-invariant-checker"
+      ],
+      "resolved_component_dependency_ids": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/generative_runtime/index.js",
@@ -261,7 +481,59 @@
     ],
     "output_contract": [
       "OpenMindGenerativeRuntime with catalog search, bot composition status, provider-backed reply, validated plan delegation and approval-gated run delegation."
-    ]
+    ],
+    "owner": {
+      "owner_id": "component:generative-runtime",
+      "owner_ids": [
+        "component:generative-runtime"
+      ],
+      "owner_type": "component",
+      "owner_path": "library/agent_systems/generative_runtime",
+      "basis": "DISCOVERED_COMPONENT_MANIFEST",
+      "assignment": "COMPONENT_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_COMPONENT_RESOURCE",
+      "evidence": "DISCOVERED_COMPONENT_MANIFEST",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "MANIFEST_DECLARED",
+      "declaration_source": "CATALOG/discovered-components.json#generative-runtime",
+      "manifest_dependencies": [
+        "model-provider-router",
+        "agent-pipeline-orchestrator",
+        "task-playbook-planner",
+        "host-agent",
+        "local-knowledge-agent",
+        "scope-router",
+        "safety-invariant-checker"
+      ],
+      "resolved_component_dependency_ids": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js",
@@ -321,7 +593,59 @@
     ],
     "output_contract": [
       "Regression assertions for catalog search/status, bot composition, model references, provider-state honesty and plan delegation."
-    ]
+    ],
+    "owner": {
+      "owner_id": "component:generative-runtime",
+      "owner_ids": [
+        "component:generative-runtime"
+      ],
+      "owner_type": "component",
+      "owner_path": "library/agent_systems/generative_runtime",
+      "basis": "DISCOVERED_COMPONENT_MANIFEST",
+      "assignment": "COMPONENT_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_COMPONENT_RESOURCE",
+      "evidence": "DISCOVERED_COMPONENT_MANIFEST",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "MANIFEST_DECLARED",
+      "declaration_source": "CATALOG/discovered-components.json#generative-runtime",
+      "manifest_dependencies": [
+        "model-provider-router",
+        "agent-pipeline-orchestrator",
+        "task-playbook-planner",
+        "host-agent",
+        "local-knowledge-agent",
+        "scope-router",
+        "safety-invariant-checker"
+      ],
+      "resolved_component_dependency_ids": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:training-data/om0/biology.txt",
@@ -345,7 +669,35 @@
     "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:training-data/om0/chemistry.txt",
@@ -369,7 +721,35 @@
     "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:training-data/om0/english.txt",
@@ -393,7 +773,35 @@
     "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:training-data/om0/general_knowledge.txt",
@@ -417,7 +825,35 @@
     "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:training-data/om0/literature.txt",
@@ -441,7 +877,35 @@
     "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:training-data/om0/mathematics.txt",
@@ -465,7 +929,35 @@
     "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:training-data/om0/physics.txt",
@@ -489,7 +981,35 @@
     "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:training-data/om0/programming.txt",
@@ -513,7 +1033,35 @@
     "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:training-data/om0/reasoning.txt",
@@ -537,7 +1085,35 @@
     "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
     "io_evidence": "TEXT_CORPUS_PROFILE",
     "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_bot_runtime/index.js",
@@ -561,7 +1137,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "RUNTIME_SOURCE_REVIEW",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_bot_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_bot_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_bot_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_bot_runtime/tests/UnifiedBotRuntime.test.js",
@@ -585,7 +1189,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "RUNTIME_SOURCE_REVIEW",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_bot_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_bot_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_bot_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/README.md",
@@ -609,7 +1241,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "RUNTIME_SOURCE_REVIEW",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/index.js",
@@ -633,7 +1293,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "RUNTIME_SOURCE_REVIEW",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/specialists.js",
@@ -657,7 +1345,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "RUNTIME_SOURCE_REVIEW",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/tests/Specialists.test.js",
@@ -681,7 +1397,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "RUNTIME_SOURCE_REVIEW",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/authors.json",
@@ -705,7 +1449,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/works.json",
@@ -729,7 +1501,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/genres.json",
@@ -753,7 +1553,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/genre-dictionary.json",
@@ -777,7 +1605,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/quotes.json",
@@ -801,7 +1657,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/theory.json",
@@ -825,7 +1709,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/contemplative-prompts.json",
@@ -849,7 +1761,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/symbols.json",
@@ -873,7 +1813,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/allusions.json",
@@ -897,7 +1865,35 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/han-viet.json",
@@ -921,6 +1917,34 @@
     "evidence_level": "CODE_AND_TEST",
     "io_evidence": "RUNTIME_IMPORT_REVIEW",
     "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   }
 ]

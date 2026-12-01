@@ -401,15 +401,21 @@
     "file_map_shards": 13,
     "submodule_gitlinks": 64,
     "submodule_internal_files_mapped": 0,
-    "files_requiring_content_review": 234,
-    "snapshot_commit": "72452522626ca305721ba85cbec73b96e82244f0",
-    "note": "Counts describe the main-branch snapshot 0901362468a343d1f4dbe8db67d1cf29f0cf7213, including this identity catalog. The file architecture map and repository inventory are refreshed in subsequent catalog commits.",
+    "files_requiring_content_review": 204,
+    "snapshot_commit": "d6459e246eb447705ccfa7ab149d81fe2ae6136d",
+    "note": "Verified against main commit d6459e246eb447705ccfa7ab149d81fe2ae6136d. Parent inventory covers 1,043 file blobs and 64 gitlinks. The 136,164 submodule internal file records are separately indexed and are not assigned IDs in the parent file ledger. Direct source imports have not been statically scanned.",
     "submodule_identity_records": 64,
     "submodule_tree_entries_catalogued": 159481,
     "submodule_internal_files_catalogued": 136164,
     "submodule_internal_directories_catalogued": 23317,
     "submodule_tree_truncated": 0,
-    "submodule_tree_index_shards": 8
+    "submodule_tree_index_shards": 8,
+    "owner_records": 1043,
+    "provenance_records": 1043,
+    "dependency_assessment_records": 1043,
+    "manifest_dependency_records": 237,
+    "static_import_scan_required": 324,
+    "static_imports_verified": 0
   },
   "submodules": [
     {
@@ -454,6 +460,27 @@
           ".json": 9,
           ".toml": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/agent-harness/akincenk-agent-harness",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/agent-harness/akincenk-agent-harness",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/akincenk/agent-harness.git",
+        "tracking_branch": "main",
+        "pinned_commit": "bfdb35622a7c4ef473698c8087b671ac287628fd",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -578,6 +605,27 @@
           ".tmpl": 2,
           ".dockerfile": 2
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/agent-harness/deepagents",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/agent-harness/deepagents",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/langchain-ai/deepagents.git",
+        "tracking_branch": "main",
+        "pinned_commit": "2ae8232767aac617af3742111fedf45736617473",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -621,6 +669,27 @@
           ".py": 3,
           ".toml": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/agent-harness/gitpilot-mcp",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/agent-harness/gitpilot-mcp",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/Divyanshu-hash/GitPilot-MCP.git",
+        "tracking_branch": "main",
+        "pinned_commit": "9ed9f153ba4158a2ad230ee4871b25130da29ffd",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -693,6 +762,27 @@
           ".txt": 1,
           ".lock": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/agent-harness/harnessx",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/agent-harness/harnessx",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/datagol/agent-harness-x.git",
+        "tracking_branch": "main",
+        "pinned_commit": "bd93d209ad2bd17150291ad02723159b8d976669",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -759,6 +849,27 @@
           ".ps1": 1,
           ".sh": 3
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/agent-harness/openharness",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/agent-harness/openharness",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/HKUDS/OpenHarness.git",
+        "tracking_branch": "main",
+        "pinned_commit": "6007fcc371541e3d37fc617965378b532e194698",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -835,6 +946,27 @@
           ".ico": 1,
           ".ini": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/agent-harness/oxygent",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/agent-harness/oxygent",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/jd-opensource/OxyGent.git",
+        "tracking_branch": "main",
+        "pinned_commit": "546333fdadd6ede4e91e82ee6aa968f236c5174f",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -884,6 +1016,27 @@
           ".png": 1,
           ".toml": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/agent-harness/python-agent-harness",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/agent-harness/python-agent-harness",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/beacoder/python-agent-harness.git",
+        "tracking_branch": "main",
+        "pinned_commit": "eadd19db3bf4a5f923f58ffa5d7186d59e837658",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -970,6 +1123,27 @@
           ".sh": 2,
           ".pdf": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/agent-harness/selectools",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/agent-harness/selectools",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/johnnichev/selectools.git",
+        "tracking_branch": "main",
+        "pinned_commit": "a0a40224635695476b29ba5383d567f7afc1f1b6",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1030,6 +1204,27 @@
           ".toml": 1,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/coding/cwm",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/coding/cwm",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/facebookresearch/cwm.git",
+        "tracking_branch": "main",
+        "pinned_commit": "7930e0298bf32aae28cc0e35e18a54c772603364",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1135,6 +1330,27 @@
           ".jsonl": 2,
           ".astro": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/coding/deepcode",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/coding/deepcode",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/HKUDS/DeepCode.git",
+        "tracking_branch": "main",
+        "pinned_commit": "c0395516e3bce04890ccbd86d8d0d40a03057796",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1226,6 +1442,27 @@
           ".spec": 2,
           ".data": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/coding/mistral-vibe",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/coding/mistral-vibe",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/mistralai/mistral-vibe.git",
+        "tracking_branch": "main",
+        "pinned_commit": "fb7511a791f80516a57b06525707215b6a00ebd1",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1262,6 +1499,27 @@
           ".pdf": 1,
           ".png": 3
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/coding/stable-diffcoder",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/coding/stable-diffcoder",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/ByteDance-Seed/Stable-DiffCoder.git",
+        "tracking_branch": "master",
+        "pinned_commit": "ece1ffb526ee44fb6c9f212a8ef118d204cb9145",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1299,6 +1557,27 @@
           ".py": 1,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/coding/starcoder2",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/coding/starcoder2",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/bigcode-project/starcoder2.git",
+        "tracking_branch": "main",
+        "pinned_commit": "ce2ddd0867d6390f8e1eea7d045b8abf361def4b",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1339,6 +1618,27 @@
           ".wav": 3,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/multimodal/interactiveomni",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/multimodal/interactiveomni",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/OpenSenseNova/InteractiveOmni.git",
+        "tracking_branch": "main",
+        "pinned_commit": "b64f49fb21af5aeb818ba03211943ae5c0f78ae3",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1433,6 +1733,27 @@
           ".jsonl": 1,
           ".cfg": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/multimodal/llava-onevision-2",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/multimodal/llava-onevision-2",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5.git",
+        "tracking_branch": "main",
+        "pinned_commit": "8fcc665d3ef113eff21df6572f6a2536f98ecd2d",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1488,6 +1809,27 @@
           ".txt": 1,
           ".pdf": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/multimodal/longcat-flash-omni",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/multimodal/longcat-flash-omni",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/meituan-longcat/LongCat-Flash-Omni.git",
+        "tracking_branch": "main",
+        "pinned_commit": "f6f1f0fbe40da06b25d08033bd8c6d27f352dff0",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1588,6 +1930,27 @@
           ".fst": 4,
           ".patch": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/multimodal/ming",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/multimodal/ming",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/inclusionAI/Ming.git",
+        "tracking_branch": "main",
+        "pinned_commit": "2a0c02ae3130190160c215f89fce7de3005db483",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1666,6 +2029,27 @@
           ".css": 3,
           ".less": 2
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/multimodal/minicpm-o",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/multimodal/minicpm-o",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/OpenBMB/MiniCPM-V.git",
+        "tracking_branch": "main",
+        "pinned_commit": "c338612890a93889f08be0155c62706c6e4d00ef",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1715,6 +2099,27 @@
           ".toml": 1,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/multimodal/qwen2.5-omni",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/multimodal/qwen2.5-omni",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/QwenLM/Qwen2.5-Omni.git",
+        "tracking_branch": "main",
+        "pinned_commit": "d8a31ca56c0456b6edfcbcbf4bdbb6ae2200ef42",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1758,6 +2163,27 @@
           ".ipynb": 18,
           ".py": 2
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/multimodal/qwen3-omni",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/multimodal/qwen3-omni",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/QwenLM/Qwen3-Omni.git",
+        "tracking_branch": "main",
+        "pinned_commit": "e4235853125589c789f06a2dd83e9f4126df5e9d",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -1890,6 +2316,27 @@
           ".npy": 3,
           ".ming": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/multimodal/vllm-omni",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/multimodal/vllm-omni",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/vllm-project/vllm-omni.git",
+        "tracking_branch": "main",
+        "pinned_commit": "3edf4f64367e0729443b7a1e3d9537e2877da013",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2025,6 +2472,27 @@
           ".py": 1,
           ".jsonl": 8
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/orchestration/ai-maestro",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/orchestration/ai-maestro",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/23blocks-OS/ai-maestro.git",
+        "tracking_branch": "main",
+        "pinned_commit": "ae38e1a3a99ea9f880ee2594cf37599236f73982",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2104,6 +2572,27 @@
           ".snap": 3,
           ".xml": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/orchestration/beeai-framework",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/orchestration/beeai-framework",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/i-am-bee/beeai-framework.git",
+        "tracking_branch": "main",
+        "pinned_commit": "04f69e8c00770279e86d20d4ae0cf2b43d2bc4aa",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2246,6 +2735,27 @@
           ".ts": 236,
           ".lock": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/orchestration/captain-claw",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/orchestration/captain-claw",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/kstevica/captain-claw.git",
+        "tracking_branch": "main",
+        "pinned_commit": "f474ef64cb8e4f6a1f133c4b0fb6cd1b72245c03",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2319,6 +2829,27 @@
           ".lock": 2,
           ".toml": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/orchestration/coagent",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/orchestration/coagent",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/OpenCSGs/coagent.git",
+        "tracking_branch": "main",
+        "pinned_commit": "a078d1447c4af432c843ce9df6c4e48e070686f4",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2403,6 +2934,27 @@
           ".sh": 1,
           ".lock": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/orchestration/crewai",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/orchestration/crewai",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/crewAIInc/crewAI.git",
+        "tracking_branch": "main",
+        "pinned_commit": "a66cefdb004dac2fa8443ab78ff2aaad7efb1f3f",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2483,6 +3035,27 @@
           ".xsd": 39,
           ".cjs": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/orchestration/lightagent",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/orchestration/lightagent",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/wanxingai/LightAgent.git",
+        "tracking_branch": "main",
+        "pinned_commit": "f8083ab03badffe3331bfc0d35e3ac6dab6812c8",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2588,6 +3161,27 @@
           ".ico": 1,
           ".ps1": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/orchestration/ms-agent",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/orchestration/ms-agent",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/modelscope/ms-agent.git",
+        "tracking_branch": "main",
+        "pinned_commit": "d23a926182ff3550309d87f1bdf16f1c51e1006c",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2651,6 +3245,27 @@
           ".typed": 1,
           ".lock": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/orchestration/stirrup",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/orchestration/stirrup",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/ArtificialAnalysis/Stirrup.git",
+        "tracking_branch": "main",
+        "pinned_commit": "1a5d5e282a5a7e993f53382bb27da283ab39d6cf",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2796,6 +3411,27 @@
           ".js": 1,
           ".nix": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/orchestration/vibex",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/orchestration/vibex",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/vibex-ai/vibex.git",
+        "tracking_branch": "main",
+        "pinned_commit": "1bea7b515424b92c49101c98a368d45da39e898b",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2857,6 +3493,27 @@
           ".json": 1,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/retrieval/deeprepo",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/retrieval/deeprepo",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/abhishek2432001/deeprepo.git",
+        "tracking_branch": "main",
+        "pinned_commit": "1dcac5dee16b3e7ed26c12721df9ba216883b188",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -2953,6 +3610,27 @@
           ".pdf": 1,
           ".lock": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/retrieval/haiku-rag",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/retrieval/haiku-rag",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/ggozad/haiku.rag.git",
+        "tracking_branch": "main",
+        "pinned_commit": "43b510c8d201c8fbd522dd869be9a369e158b7f4",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3062,6 +3740,27 @@
           ".lock": 1,
           ".gif": 4
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/retrieval/leann",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/retrieval/leann",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/StarTrail-org/LEANN.git",
+        "tracking_branch": "main",
+        "pinned_commit": "494ef3c473922b4de9d578db26c08c40a7e7d796",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3177,6 +3876,27 @@
           ".jsonl": 8,
           ".jpg": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/retrieval/lightrag",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/retrieval/lightrag",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/HKUDS/LightRAG.git",
+        "tracking_branch": "main",
+        "pinned_commit": "9e610ee5809b9d7c7e12641ac597d38e6718cf5a",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3267,6 +3987,27 @@
           ".toml": 1,
           ".lock": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/retrieval/piragi",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/retrieval/piragi",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/hemanth/piragi.git",
+        "tracking_branch": "main",
+        "pinned_commit": "ded1d083c0471b91f44c30cc5a9f7bfb79a4f397",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3320,6 +4061,27 @@
           ".html": 1,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/retrieval/semantixrag",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/retrieval/semantixrag",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/SemantixRAG/SemantixRAG.git",
+        "tracking_branch": "main",
+        "pinned_commit": "d289acd58a63178e17faa3a0663a111f35fb7188",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3364,6 +4126,27 @@
           ".pyc": 40,
           ".typed": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/retrieval/vi-rag",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/retrieval/vi-rag",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/QLong-polax/PBL_2025_Vi-RAG_framework.git",
+        "tracking_branch": "main",
+        "pinned_commit": "fe75feb1b4b2c0da7af49ee12ad09cb8e5b3b1e4",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3436,6 +4219,27 @@
           ".prometheus": 1,
           ".graph": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/robotics/om1",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/robotics/om1",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/OpenMind/OM1.git",
+        "tracking_branch": "main",
+        "pinned_commit": "9262ccbb84ace889184d84a60e80ecec02550ba7",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3489,6 +4293,27 @@
           ".py": 59,
           ".toml": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/chatterbox",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/chatterbox",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/resemble-ai/chatterbox.git",
+        "tracking_branch": "master",
+        "pinned_commit": "ab55923c27757c90cfcc407baa57dc25a7d25217",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3568,6 +4393,27 @@
           ".h": 3,
           ".wav": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/fun-asr",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/fun-asr",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/QwenAudio/Fun-ASR.git",
+        "tracking_branch": "main",
+        "pinned_commit": "5df2b86c73d19fb9afca24411e4a052d9113e619",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3640,6 +4486,27 @@
           ".ts": 23,
           ".css": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/fun-audio-chat",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/fun-audio-chat",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/QwenAudio/Fun-Audio-Chat.git",
+        "tracking_branch": "main",
+        "pinned_commit": "7000b00511479e6131f43cf724e85b97cb138ee2",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3705,6 +4572,27 @@
           ".server": 1,
           ".pbtxt": 12
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/fun-cosyvoice3",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/fun-cosyvoice3",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/QwenAudio/CosyVoice.git",
+        "tracking_branch": "main",
+        "pinned_commit": "074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3836,6 +4724,27 @@
           ".gif": 1,
           ".ps1": 3
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/moonshine",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/moonshine",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/moonshine-ai/moonshine.git",
+        "tracking_branch": "main",
+        "pinned_commit": "d8d8fa29d05ca67441a7719e70099f9f48917a93",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3897,6 +4806,27 @@
           ".parquet": 1,
           ".lst": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/omnilingual-asr",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/omnilingual-asr",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/facebookresearch/omnilingual-asr.git",
+        "tracking_branch": "main",
+        "pinned_commit": "81f51e224ce9e74b02cc2a3eaf21b2d91d743455",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -3956,6 +4886,27 @@
           ".json": 4,
           ".toml": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/vibevoice",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/vibevoice",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/microsoft/VibeVoice.git",
+        "tracking_branch": "main",
+        "pinned_commit": "16fb2cb1217c9934a886e1948ffb06120caa2df5",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4034,6 +4985,27 @@
           ".txt": 2,
           ".lock": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/vocal",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/vocal",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/niradler/vocal.git",
+        "tracking_branch": "master",
+        "pinned_commit": "c312704d91c38aa884d127afd5ac7f31e18b8177",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4095,6 +5067,27 @@
           ".toml": 1,
           ".lock": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/voxcpm",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/voxcpm",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/OpenBMB/VoxCPM.git",
+        "tracking_branch": "main",
+        "pinned_commit": "300e4260b509066151d623dc9c0aa922cf82232b",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4157,6 +5150,27 @@
           ".png": 3,
           ".ini": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/ai-ecosystem/speech/whisperspeech",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/ai-ecosystem/speech/whisperspeech",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/WhisperSpeech/WhisperSpeech.git",
+        "tracking_branch": "main",
+        "pinned_commit": "a45964589f0a5c7b8518b2fda1b60e334872c4bd",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4260,6 +5274,27 @@
           ".png": 10,
           ".gif": 2
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/android-platforms/bitwarden-android",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/android-platforms/bitwarden-android",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/bitwarden/android.git",
+        "tracking_branch": "main",
+        "pinned_commit": "2461e3bc9b0f77778ff963bb011d83e59aff8f31",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4361,6 +5396,27 @@
           ".xslt": 1,
           ".py": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/android-platforms/owncloud-android",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/android-platforms/owncloud-android",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/owncloud/android.git",
+        "tracking_branch": "master",
+        "pinned_commit": "268c1284e0be4417a4adf01ca4a7785df7e75287",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4480,6 +5536,27 @@
           ".instrpkg": 1,
           ".jpg": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/apple-platforms/duckduckgo-ios",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/apple-platforms/duckduckgo-ios",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/duckduckgo/iOS.git",
+        "tracking_branch": "main",
+        "pinned_commit": "7b3f6010d27a3a69fe92a2ad698543f2e67c8900",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4611,6 +5688,27 @@
           ".in": 1,
           ".out": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/apple-platforms/home-assistant-ios",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/apple-platforms/home-assistant-ios",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/home-assistant/iOS.git",
+        "tracking_branch": "main",
+        "pinned_commit": "097ab3533c2717004769ec263cb528590a443d8a",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4703,6 +5801,27 @@
           ".rtf": 1,
           ".stringsdict": 107
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/apple-platforms/nextcloud-ios",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/apple-platforms/nextcloud-ios",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/nextcloud/ios.git",
+        "tracking_branch": "master",
+        "pinned_commit": "aa4acf95d2d15acfc386423ff058e2cc10a3ed58",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4873,6 +5992,27 @@
           ".scala": 1,
           ".zig": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/claude-code/claude-mem",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/claude-code/claude-mem",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/thedotmack/claude-mem.git",
+        "tracking_branch": "main",
+        "pinned_commit": "ad682a38da4cdbd2076451f595adc7db512a626c",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -4943,6 +6083,27 @@
           ".sql": 1,
           ".lock": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/claude-code/free-claude-code",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/claude-code/free-claude-code",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/Alishahryar1/free-claude-code.git",
+        "tracking_branch": "main",
+        "pinned_commit": "e0fdc169e6d07c2e9830572fe2b52950e4ad211e",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -5035,6 +6196,27 @@
           ".ico": 1,
           ".css": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/claude-code/learn-claude-code",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/claude-code/learn-claude-code",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/shareAI-lab/learn-claude-code.git",
+        "tracking_branch": "main",
+        "pinned_commit": "448c75bb596917ad196cc1fb7558f459c5c50fdd",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -5093,6 +6275,27 @@
           ".tif": 1,
           ".jpeg": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/deepseek/DeepSeek-Coder",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/deepseek/DeepSeek-Coder",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/deepseek-ai/DeepSeek-Coder.git",
+        "tracking_branch": "main",
+        "pinned_commit": "2f9fd85927c669dae3c0fbb2d607274023af243e",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -5143,6 +6346,27 @@
           ".jpeg": 1,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/deepseek/DeepSeek-LLM",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/deepseek/DeepSeek-LLM",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/deepseek-ai/DeepSeek-LLM.git",
+        "tracking_branch": "main",
+        "pinned_commit": "6712a86bfb7dd25c73383c5ad2eb7a8db540258b",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -5186,6 +6410,27 @@
           ".jpg": 4,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/deepseek/DeepSeek-OCR",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/deepseek/DeepSeek-OCR",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/deepseek-ai/DeepSeek-OCR.git",
+        "tracking_branch": "main",
+        "pinned_commit": "09eaf526153e7a01ed16c9dea8c96282aaea29c0",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -5224,6 +6469,27 @@
           ".md": 1,
           ".jpg": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/deepseek/DeepSeek-R1",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/deepseek/DeepSeek-R1",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/deepseek-ai/DeepSeek-R1.git",
+        "tracking_branch": "main",
+        "pinned_commit": "0cf78561f1d51c84a21b2190626b21116d5c68bb",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -5267,6 +6533,27 @@
           ".py": 5,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/deepseek/DeepSeek-V3",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/deepseek/DeepSeek-V3",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/deepseek-ai/DeepSeek-V3.git",
+        "tracking_branch": "main",
+        "pinned_commit": "9b4e9788e4a3a731f7567338ed15d3ec549ce03b",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -5328,6 +6615,27 @@
           ".toml": 1,
           ".txt": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/deepseek/DeepSeek-VL2",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/deepseek/DeepSeek-VL2",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/deepseek-ai/DeepSeek-VL2.git",
+        "tracking_branch": "main",
+        "pinned_commit": "ef9f91e2b6426536b83294c11742c27be66361b1",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -5441,6 +6749,27 @@
           ".svg": 13,
           ".webp": 6
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/deepseek/awesome-deepseek-integration",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/deepseek/awesome-deepseek-integration",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/deepseek-ai/awesome-deepseek-integration.git",
+        "tracking_branch": "main",
+        "pinned_commit": "172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     },
     {
@@ -5688,6 +7017,27 @@
           ".gif": 1,
           ".local": 1
         }
+      },
+      "owner": {
+        "owner_id": "upstream-repository:sources/deepseek/deepseek-harness",
+        "owner_type": "upstream-repository",
+        "owner_path": "sources/deepseek/deepseek-harness",
+        "basis": "GITLINK_PATH_AND_REMOTE_METADATA",
+        "accountable_human_owner": "NOT_DECLARED"
+      },
+      "provenance": {
+        "origin_kind": "UPSTREAM_GIT_SUBMODULE",
+        "repository_url": "https://github.com/deepseek-ai/deepseek-harness.git",
+        "tracking_branch": "master",
+        "pinned_commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+        "evidence": "GITLINK",
+        "content_review_status": "TREE_INDEXED_CONTENT_PENDING"
+      },
+      "dependency_assessment": {
+        "status": "SUBMODULE_PIN_ONLY",
+        "manifest_dependencies": [],
+        "static_import_scan": "NOT_PERFORMED",
+        "runtime_use": "NOT_INFERRED_FROM_GITLINK"
       }
     }
   ],

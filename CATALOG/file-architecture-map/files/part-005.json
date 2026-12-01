@@ -21,7 +21,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/plugins_test.py",
@@ -45,7 +73,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/pr_security_check_test.py",
@@ -69,7 +125,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/progress_test.py",
@@ -93,7 +177,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/prompt_validation_test.py",
@@ -117,7 +229,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/prompting_test.py",
@@ -141,7 +281,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/provider_plugin_test.py",
@@ -165,7 +333,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/provider_schema_test.py",
@@ -189,7 +385,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/registry_test.py",
@@ -213,7 +437,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/resolver_test.py",
@@ -237,7 +489,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/schema_test.py",
@@ -261,7 +541,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/test_gemini_batch_api.py",
@@ -285,7 +593,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/test_kwargs_passthrough.py",
@@ -309,7 +645,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/test_live_api.py",
@@ -333,7 +697,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/test_ollama_integration.py",
@@ -357,7 +749,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/tokenizer_test.py",
@@ -381,7 +801,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tests/visualization_test.py",
@@ -405,7 +853,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/document-extraction-grounding/tox.ini",
@@ -429,7 +905,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/.github/workflows/validate-and-export-web.yml",
@@ -453,7 +957,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/behaviors/EffectBehavior.gd",
@@ -477,7 +1009,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/behaviors/LawnMowerBehavior.gd",
@@ -501,7 +1061,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/behaviors/PlantBehavior.gd",
@@ -525,7 +1113,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/behaviors/ProjectileBehavior.gd",
@@ -549,7 +1165,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/behaviors/README.md",
@@ -573,7 +1217,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/behaviors/ZombieBehavior.gd",
@@ -597,7 +1269,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/AudioManager.gd",
@@ -621,7 +1321,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/CardManager.gd",
@@ -645,7 +1373,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/DataLoader.gd",
@@ -669,7 +1425,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/EntityFactory.gd",
@@ -693,7 +1477,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/GameEvents.gd",
@@ -717,7 +1529,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/GameManager.gd",
@@ -741,7 +1581,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/GridManager.gd",
@@ -765,7 +1633,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/SaveSystem.gd",
@@ -789,7 +1685,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/SunManager.gd",
@@ -813,7 +1737,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/UITheme.gd",
@@ -837,7 +1789,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/WaveManager.gd",
@@ -861,7 +1841,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/core/ZenGardenManager.gd",
@@ -885,7 +1893,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/docs/AI_CONTENT_STUDIO.md",
@@ -909,7 +1945,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/docs/ART_ASSET_CHECKLIST.md",
@@ -933,7 +1997,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/docs/DEVELOPMENT_TOOLCHAIN.md",
@@ -957,7 +2049,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/docs/QA_UI_UX_CHECKLIST.md",
@@ -981,7 +2101,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/docs/reports/BASELINE_GODOT.md",
@@ -1005,7 +2153,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/docs/reports/CURRENT_STATUS.md",
@@ -1029,7 +2205,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/export_presets.cfg",
@@ -1053,7 +2257,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/project.godot",
@@ -1077,7 +2309,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/README.md",
@@ -1101,7 +2361,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/scenes/Main.gd",
@@ -1125,7 +2413,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/tools/game_ai_studio.py",
@@ -1149,7 +2465,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/tools/rename_assets.py",
@@ -1173,7 +2517,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/tools/tests/test_game_ai_studio.py",
@@ -1197,7 +2569,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/tools/validate_project.py",
@@ -1221,7 +2621,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/game-content-validation/web/custom_shell.html",
@@ -1245,7 +2673,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/model-api-client-contracts/LICENSE",
@@ -1269,7 +2725,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/model-api-client-contracts/README.md",
@@ -1293,7 +2777,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/model-api-client-contracts/src/openai/_base_client.py",
@@ -1317,7 +2829,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/model-api-client-contracts/src/openai/resources/audio/speech.py",
@@ -1341,7 +2881,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/model-api-client-contracts/src/openai/resources/responses/responses.py",
@@ -1365,7 +2933,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/open-weight-model-runtime/gpt_oss/chat.py",
@@ -1389,7 +2985,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/open-weight-model-runtime/gpt_oss/responses_api/serve.py",
@@ -1413,7 +3037,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/open-weight-model-runtime/gpt_oss/torch/model.py",
@@ -1437,7 +3089,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/open-weight-model-runtime/LICENSE",
@@ -1461,7 +3141,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/open-weight-model-runtime/README.md",
@@ -1485,7 +3193,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/open-weight-model-runtime/USAGE_POLICY",
@@ -1509,7 +3245,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/prompt-quality-evaluation/error_rules.py",
@@ -1533,7 +3297,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/prompt-quality-evaluation/main.py",
@@ -1557,7 +3349,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/prompt-quality-evaluation/README.md",
@@ -1581,7 +3401,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/prompt-quality-evaluation/requirements.txt",
@@ -1605,7 +3453,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/prompt-quality-evaluation/rules_v38.py",
@@ -1629,7 +3505,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/prompt-quality-evaluation/tests/test_validator.py",
@@ -1653,7 +3557,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/prompt-quality-evaluation/validator.py",
@@ -1677,7 +3609,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/README.md",
@@ -1701,7 +3661,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_SOURCE_INDEX.json",
@@ -1725,7 +3713,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_OSINT_AND_RESEARCH_TREE_INDEX.json",
@@ -1749,7 +3765,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_OSINT_SMALL_REPOSITORIES_TREE_INDEX.json",
@@ -1773,7 +3817,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_01.json",
@@ -1797,7 +3869,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_02.json",
@@ -1821,7 +3921,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_03.json",
@@ -1845,7 +3973,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_04.json",
@@ -1869,7 +4025,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_05.json",
@@ -1893,7 +4077,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_06.json",
@@ -1917,7 +4129,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_07.json",
@@ -1941,7 +4181,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/GOOGLE_RESEARCH_TREE_INDEX_PART_08.json",
@@ -1965,7 +4233,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/OPENAI_MODELS_AND_AUDIO_TREE_INDEX.json",
@@ -1989,7 +4285,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/research-source-indexes/OPENAI_REPOSITORIES_TREE_INDEX.json",
@@ -2013,7 +4337,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/behaviors/enemy_behavior.gd",
@@ -2037,7 +4389,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/behaviors/portal_behavior.gd",
@@ -2061,7 +4441,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/behaviors/village_npc.gd",
@@ -2085,7 +4493,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/core/campaign_manager.gd",
@@ -2109,7 +4545,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/core/content_registry.gd",
@@ -2133,7 +4597,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/core/game_manager.gd",
@@ -2157,7 +4649,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/core/save_system.gd",
@@ -2181,7 +4701,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/data/pet/pet_config.json",
@@ -2205,7 +4753,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/docs/ARCHITECTURE.md",
@@ -2229,7 +4805,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/docs/PET_GAME_ARCHITECTURE.md",
@@ -2253,7 +4857,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/pet/pet_agent_coordinator.gd",
@@ -2277,7 +4909,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/pet/pet_behavior_agent.gd",
@@ -2301,7 +4961,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/pet/pet_home.gd",
@@ -2325,7 +5013,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/pet/pet_interaction_agent.gd",
@@ -2349,7 +5065,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/pet/pet_needs_system.gd",
@@ -2373,7 +5117,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/pet/pet_runtime.gd",
@@ -2397,7 +5169,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/pet/pet_state.gd",
@@ -2421,7 +5221,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/pet/pet_time_system.gd",
@@ -2445,7 +5273,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/README.md",
@@ -2469,7 +5325,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/SOURCE_REVIEW.md",
@@ -2493,7 +5377,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/tests/test_pet_foundation.py",
@@ -2517,7 +5429,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/simulation-agent-behavior/tools/dungeon_content_contract.py",
@@ -2541,7 +5481,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/speech-generation-interface/LICENSE",
@@ -2565,7 +5533,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/speech-generation-interface/README.md",
@@ -2589,7 +5585,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/speech-generation-interface/src/app/api/generate/route.ts",
@@ -2613,7 +5637,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/speech-generation-interface/src/components/TTSPage.tsx",
@@ -2637,7 +5689,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/speech-generation-interface/src/lib/library.ts",
@@ -2661,7 +5741,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/.github/workflows/validate-data.yml",
@@ -2685,7 +5793,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/data/manifests/agents-manifest.json",
@@ -2709,7 +5845,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai.js",
@@ -2733,7 +5897,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/analysis.js",
@@ -2757,7 +5949,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/character.js",
@@ -2781,7 +6001,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/comparison.js",
@@ -2805,7 +6053,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/fortune.js",
@@ -2829,7 +6105,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/goi-mo.js",
@@ -2853,7 +6157,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/history.js",
@@ -2877,7 +6209,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/index.js",
@@ -2901,7 +6261,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/khuc-tan-thuong.js",
@@ -2925,7 +6313,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/knowledge.js",
@@ -2949,7 +6365,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/literature.js",
@@ -2973,7 +6417,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/poetics.js",
@@ -2997,7 +6469,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/agents/translation.js",
@@ -3021,7 +6521,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/contemplative-engine.js",
@@ -3045,7 +6573,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/core.js",
@@ -3069,7 +6625,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/dialogue-engine.js",
@@ -3093,7 +6677,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/identity.js",
@@ -3117,7 +6729,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/input-ai.js",
@@ -3141,7 +6781,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/literary-engine.js",
@@ -3165,7 +6833,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/master.js",
@@ -3189,7 +6885,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/math-utils.js",
@@ -3213,7 +6937,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/memory-engine.js",
@@ -3237,7 +6989,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/nlp-tools.js",
@@ -3261,7 +7041,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/entity-extractor.js",
@@ -3285,7 +7093,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/intent-definitions.js",
@@ -3309,7 +7145,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/nlp/language-signals.js",
@@ -3333,7 +7197,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/output-ai.js",
@@ -3357,7 +7249,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/smart-input-parser.js",
@@ -3381,7 +7301,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/ai/validators/insight-validator.js",
@@ -3405,7 +7353,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/audit.js",
@@ -3429,7 +7405,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/config.js",
@@ -3453,7 +7457,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/network/bus.js",
@@ -3477,7 +7509,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/network/data-hub.js",
@@ -3501,7 +7561,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/network/dictionary-db.js",
@@ -3525,7 +7613,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/network/index.js",
@@ -3549,7 +7665,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/offline.js",
@@ -3573,7 +7717,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/search.js",
@@ -3597,7 +7769,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/js/utils.js",
@@ -3621,7 +7821,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/README.md",
@@ -3645,7 +7873,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/sw.js",
@@ -3669,7 +7925,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/tools/normalize_all.py",
@@ -3693,7 +7977,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:sources/vietnamese-knowledge-and-retrieval/tools/validate_data.py",
@@ -3717,7 +8029,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:sources",
+      "owner_ids": [
+        "directory:sources"
+      ],
+      "owner_type": "directory",
+      "owner_path": "sources/",
+      "basis": "UPSTREAM_PROVENANCE_ARCHIVE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "UPSTREAM_SOURCE_ARCHIVE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:tools/benchmarks/foundation-regression-suite.json",
@@ -3741,7 +8081,35 @@
     "evidence_level": "PATH",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "repository:openmind",
+      "owner_ids": [
+        "repository:openmind"
+      ],
+      "owner_type": "repository",
+      "owner_path": "/",
+      "basis": "REPOSITORY_ROOT_SCOPE",
+      "assignment": "REPOSITORY_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REPOSITORY_RESOURCE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:tools/benchmarks/README.md",
@@ -3765,6 +8133,34 @@
     "evidence_level": "PATH_AND_EXTENSION",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "PATH_OR_ARTIFACT_PROFILE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "repository:openmind",
+      "owner_ids": [
+        "repository:openmind"
+      ],
+      "owner_type": "repository",
+      "owner_path": "/",
+      "basis": "REPOSITORY_ROOT_SCOPE",
+      "assignment": "REPOSITORY_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   }
 ]

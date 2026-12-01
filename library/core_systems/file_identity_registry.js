@@ -18,6 +18,22 @@ function validateRecord(record,source) {
  if(typeof record.path!=="string"||!record.path.trim())throw new TypeError("File identity record requires path in "+source);
  if(record.file_id!==FILE_ID_PREFIX+record.path)throw new Error("File identity does not match its canonical path: "+record.path);
  for(const field of ["entity_class","domain","role","lifecycle_state"])if(typeof record[field]!=="string"||!record[field].trim())throw new Error("File identity is missing "+field+": "+record.path);
+ const owner=record.owner,provenance=record.provenance,dependencies=record.dependency_assessment;
+ if(!owner||typeof owner.owner_id!=="string"||!owner.owner_id.trim()||typeof owner.owner_type!=="string"||
+  typeof owner.owner_path!=="string"||!owner.owner_path.trim()||!Array.isArray(owner.owner_ids)||!owner.owner_ids.length||
+  typeof owner.basis!=="string"||!owner.basis.trim()||typeof owner.accountable_human_owner!=="string"){
+  throw new Error("File identity is missing logical owner metadata: "+record.path);
+ }
+ if(!provenance||typeof provenance.origin_kind!=="string"||!provenance.origin_kind.trim()||
+  typeof provenance.evidence!=="string"||!provenance.evidence.trim()||!Array.isArray(provenance.source_paths)||
+  typeof provenance.source_verification!=="string"){
+  throw new Error("File identity is missing provenance metadata: "+record.path);
+ }
+ if(!dependencies||typeof dependencies.status!=="string"||!Array.isArray(dependencies.manifest_dependencies)||
+  !Array.isArray(dependencies.resolved_component_dependency_ids)||!Array.isArray(dependencies.composability_relation_refs)||
+  !["NOT_PERFORMED","NOT_APPLICABLE"].includes(dependencies.static_import_scan)){
+  throw new Error("File identity is missing dependency assessment: "+record.path);
+ }
  if(!Array.isArray(record.input_contract)||!Array.isArray(record.output_contract))throw new Error("File identity requires input/output contracts: "+record.path);
  return record;
 }
@@ -111,8 +127,20 @@ export class FileIdentityRegistry {
  stableIdForPath(reference){return this.get(reference)?.stable_id||null;}
  identifySelf(moduleUrl){const record=this.get(moduleUrl);if(!record)throw new Error("Current module is not present in the canonical file identity map: "+String(moduleUrl));return record;}
  fileIdForPath(reference){return this.get(reference)?.file_id||null;}
+ getMetadata(reference){const item=this.get(reference);if(!item)return null;
+  return {
+   fileId:item.file_id,stableId:item.stable_id,path:item.path,entityClass:item.entity_class,
+   domain:item.domain,role:item.role,lifecycleState:item.lifecycle_state,componentId:item.component_id||null,
+   owner:item.owner,provenance:item.provenance,dependencyAssessment:item.dependency_assessment,
+   evidenceLevel:item.evidence_level,contentReview:item.content_review,reviewRequired:item.review_required
+  };
+ }
  getRelationships(reference){const item=this.get(reference);if(!item)return null;
-  return {fileId:item.file_id,componentId:item.component_id||null,relations:[...(item.composability?.composable_with||[])],rule:item.composability?.rule||null};}
+  return {
+   fileId:item.file_id,componentId:item.component_id||null,relations:[...(item.composability?.composable_with||[])],
+   rule:item.composability?.rule||null,owner:item.owner,provenance:item.provenance,
+   dependencyAssessment:item.dependency_assessment,lifecycleState:item.lifecycle_state
+  };}
  list({domain=null,entityClass=null,reviewRequired=null,limit=null}={}){if(!this.loaded)throw new Error("FileIdentityRegistry.load() must be called before listing");
   let items=[...this.recordsById.values()];if(domain)items=items.filter(x=>x.domain===domain);if(entityClass)items=items.filter(x=>x.entity_class===entityClass);
   if(typeof reviewRequired==="boolean")items=items.filter(x=>x.review_required===reviewRequired);items.sort((a,b)=>a.path.localeCompare(b.path));

@@ -21,7 +21,35 @@
     "evidence_level": "GENERATED_ARTIFACT",
     "io_evidence": "ARTIFACT_PROFILE",
     "content_review": "GENERATED_CATALOG_RECORD",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "CANONICAL_CATALOGS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/model_provider_router/cli.js",
@@ -45,7 +73,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/model_provider_router/generative-ai.js",
@@ -69,7 +125,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/model_provider_router/generative-conversation.js",
@@ -93,7 +177,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/model_provider_router/openai-compatible-provider.js",
@@ -117,7 +229,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/model_provider_router/router.js",
@@ -141,7 +281,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/model_provider_router/runtime.js",
@@ -165,7 +333,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/model_provider_router/utils.js",
@@ -189,7 +385,35 @@
     "evidence_level": "SOURCE_AND_TEST_REVIEW",
     "io_evidence": "CODE_AND_TEST_PROFILE",
     "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/foundation_models/README.md",
@@ -213,6 +437,34 @@
     "evidence_level": "GENERATED_ARTIFACT",
     "io_evidence": "DOCUMENT_PROFILE",
     "content_review": "DOCUMENTATION_MAINTENANCE",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   }
 ]

@@ -12,6 +12,7 @@ import { createCapabilityRegistry } from "../index.js";
 import { NonGenerativeAIRegistry } from "../../ai_systems/index.js";
 import { attachIntelligenceArchitecture, classifyIntelligenceEntity } from "../../intelligence_architecture/index.js";
 import { IntelligenceNetworkRegistry, createOpenMindIntelligenceNetwork } from "../../intelligence_architecture/network.js";
+import { FileIdentityRegistry } from "../../core_systems/file_identity_registry.js";
 
 test("synthesis groups matching claims and exposes conflicting values", () => {
   const result = synthesizeEvidence({sources:[
@@ -212,3 +213,46 @@ test("entity classifier keeps generative models distinct from non-generative AI"
   assert.equal(classifyIntelligenceEntity({type:"ai_system",id:"knn",generative:false}),"ai_system");
   assert.throws(() => classifyIntelligenceEntity({type:"ai_system",id:"text-model",generative:true}),/Generative models/);
 });
+
+test("file identity registry exposes ID, logical owner, provenance, lifecycle and dependency metadata",async()=>{
+  const path="library/core_systems/example/index.js";
+  const record={
+    file_id:"om-file:"+path,path,entity_class:"Module",domain:"core",role:"identity-test",
+    lifecycle_state:"ACTIVE",input_contract:["test input"],output_contract:["test metadata"],
+    composability:{composable_with:[],rule:"No implicit dependencies."},
+    owner:{owner_id:"component:example",owner_ids:["component:example"],owner_type:"component",owner_path:"library/core_systems/example",basis:"DISCOVERED_COMPONENT_MANIFEST",accountable_human_owner:"NOT_DECLARED"},
+    provenance:{origin_kind:"NATIVE_COMPONENT_RESOURCE",evidence:"DISCOVERED_COMPONENT_MANIFEST",source_repository:null,source_commit:null,source_paths:[],source_verification:"PATH_OR_REGISTRY_CLASSIFICATION_ONLY"},
+    dependency_assessment:{status:"MANIFEST_DECLARED",declaration_source:"CATALOG/discovered-components.json#example",manifest_dependencies:["nodejs-standard-library"],resolved_component_dependency_ids:[],other_dependency_labels:["nodejs-standard-library"],composability_relation_refs:[],static_import_scan:"NOT_PERFORMED"},
+    evidence_level:"TEST",io_evidence:"TEST",content_review:"TEST",review_required:false
+  };
+  const shardPath="CATALOG/file-architecture-map/files/part-001.json";
+  const map={
+    schema_version:1,branch:"main",source_snapshot_commit:"test",
+    file_shards:{count:1,shard_count:1,shards:[{path:shardPath,count:1,first_path:path,last_path:path}]},
+    coverage:{architecture_records:1,tracked_file_paths:1},
+    summary:{file_count:1,files_needing_content_review:0},
+    stable_identity_ledger:{schema_version:1,count:1,records:[{path,file_id:record.file_id,stable_id:"OM-FILE-000001"}]}
+  };
+  const files=new Map([
+    ["/repo/CATALOG/file-architecture-map.json",JSON.stringify(map)],
+    ["/repo/"+shardPath,JSON.stringify([record])],
+    ["/repo/CATALOG/identity-network.json",JSON.stringify({submodules:[]})]
+  ]);
+  const registry=new FileIdentityRegistry({
+    repositoryRoot:"/repo",
+    readFileImpl:async value=>{
+      const content=files.get(String(value).replace(/\\\\/g,"/"));
+      if(content===undefined)throw new Error("Unexpected identity file read: "+String(value));
+      return content;
+    }
+  });
+  const summary=await registry.load();
+  const metadata=registry.getMetadata("OM-FILE-000001");
+  assert.equal(summary.fileCount,1);
+  assert.equal(metadata.owner.owner_id,"component:example");
+  assert.equal(metadata.provenance.origin_kind,"NATIVE_COMPONENT_RESOURCE");
+  assert.equal(metadata.dependencyAssessment.status,"MANIFEST_DECLARED");
+  assert.equal(metadata.lifecycleState,"ACTIVE");
+  assert.equal(registry.getRelationships(path).owner.owner_id,"component:example");
+});
+

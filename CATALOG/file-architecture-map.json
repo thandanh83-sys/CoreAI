@@ -1,13 +1,19 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "72452522626ca305721ba85cbec73b96e82244f0",
-  "generated_from": "GitHub recursive tree API; main snapshot 72f84565f5cfe4ef084662786291721625bec3fe; all 1,043 parent-repository file paths matched inventory and 13 architecture shards.",
+  "source_snapshot_commit": "d6459e246eb447705ccfa7ab149d81fe2ae6136d",
+  "generated_from": "GitHub recursive tree API; main snapshot d6459e246eb447705ccfa7ab149d81fe2ae6136d; 1,043 parent blobs, 64 submodule gitlinks, 13 architecture shards. Ownership and provenance are derived from registries/manifests or explicit path classifications. Direct imports have not been statically scanned.",
   "coverage": {
     "tree_truncated": false,
     "tracked_file_paths": 1043,
     "architecture_records": 1043,
-    "submodule_gitlinks": 64
+    "submodule_gitlinks": 64,
+    "owner_records": 1043,
+    "provenance_records": 1043,
+    "dependency_assessment_records": 1043,
+    "manifest_dependency_records": 237,
+    "static_import_scan_required": 324,
+    "static_imports_verified": 0
   },
   "policy": {
     "native_first": true,
@@ -15,7 +21,10 @@
     "sources": "ARCHIVE_AND_PROVENANCE_ONLY",
     "runtime_claims": "Manifest enabled status is not proof of runtime deployment.",
     "io": "Manifest-derived for components; artifact-level for non-code; exact API signatures require code/test review.",
-    "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit."
+    "duplicates": "No component is deleted by name similarity; CATALOG/duplicates.json is authoritative audit.",
+    "ownership": "owner identifies a logical component, registry, agent, bot or directory scope, not a named human. accountable_human_owner remains NOT_DECLARED unless a human/team is explicitly recorded.",
+    "provenance": "Source repository, commit and source paths are populated only from component manifests; other origins are path/registry classifications and are not external-provenance verification.",
+    "dependencies": "Manifest-declared dependencies and composability relations are separately recorded. Direct source imports are not verified until a static import scan is completed."
   },
   "summary": {
     "file_count": 1043,

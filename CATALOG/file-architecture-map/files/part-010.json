@@ -21,7 +21,35 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "DOCUMENTATION_RECORD",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "CANONICAL_CATALOGS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
@@ -45,7 +73,35 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "DOCUMENTATION_RECORD",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/registered_agent_competency_training",
+      "owner_ids": [
+        "directory:library/agent_systems/registered_agent_competency_training"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/registered_agent_competency_training/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/README.md",
@@ -69,7 +125,35 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "DOCUMENTATION_RECORD",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:prompts",
+      "owner_ids": [
+        "registry:prompts"
+      ],
+      "owner_type": "registry",
+      "owner_path": "prompts/",
+      "basis": "PROMPT_RESOURCE_DISCOVERY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/collaboration.md",
@@ -119,7 +203,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:collaboration",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/domain-expertise.md",
@@ -169,7 +291,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:domain_expertise",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/information-management.md",
@@ -219,7 +379,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:information_management",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/language.md",
@@ -269,7 +467,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:language",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/presentation.md",
@@ -319,7 +555,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:presentation",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/psychological-communication.md",
@@ -369,7 +643,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:psychological_communication",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/question-answering.md",
@@ -419,7 +731,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:question_answering",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/reading-comprehension.md",
@@ -469,7 +819,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:reading_comprehension",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/synthesis.md",
@@ -519,7 +907,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:synthesis",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/game-content-qa/game-schema-validation.md",
@@ -549,7 +975,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:game-content-qa",
+      "owner_ids": [
+        "agent:game-content-qa"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/game-content-qa/qa-reporting.md",
@@ -579,7 +1035,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:game-content-qa",
+      "owner_ids": [
+        "agent:game-content-qa"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/local-knowledge/grounded-qa.md",
@@ -609,7 +1095,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:local-knowledge",
+      "owner_ids": [
+        "agent:local-knowledge"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:local-knowledge-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/local-knowledge/retrieval-relevance.md",
@@ -639,7 +1155,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:local-knowledge",
+      "owner_ids": [
+        "agent:local-knowledge"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:local-knowledge-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/needs-driven-utility/state-transition.md",
@@ -669,7 +1215,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:needs-driven-utility",
+      "owner_ids": [
+        "agent:needs-driven-utility"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:needs-driven-utility-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/needs-driven-utility/utility-modeling.md",
@@ -699,7 +1275,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:needs-driven-utility",
+      "owner_ids": [
+        "agent:needs-driven-utility"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:needs-driven-utility-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/network-policy/network-configuration-analysis.md",
@@ -729,7 +1335,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:network-policy",
+      "owner_ids": [
+        "agent:network-policy"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:network-policy-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/network-policy/security-explanation.md",
@@ -759,7 +1395,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:network-policy",
+      "owner_ids": [
+        "agent:network-policy"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:network-policy-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/prompt-linter/prompt-intent-risk.md",
@@ -789,7 +1455,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:prompt-linter",
+      "owner_ids": [
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/specialists/prompt-linter/rubric-report-validation.md",
@@ -819,7 +1515,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:prompt-linter",
+      "owner_ids": [
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/README.md",
@@ -843,7 +1569,35 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "DOCUMENTATION_RECORD",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:skills",
+      "owner_ids": [
+        "registry:skills"
+      ],
+      "owner_type": "registry",
+      "owner_path": "skills/",
+      "basis": "SKILL_RESOURCE_DISCOVERY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/collaboration.md",
@@ -893,7 +1647,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:collaboration",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/domain-expertise.md",
@@ -943,7 +1735,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:domain_expertise",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/information-management.md",
@@ -993,7 +1823,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:information_management",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/language.md",
@@ -1043,7 +1911,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:language",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/presentation.md",
@@ -1093,7 +1999,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:presentation",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/psychological-communication.md",
@@ -1143,7 +2087,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:psychological_communication",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/question-answering.md",
@@ -1193,7 +2175,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:question_answering",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/reading-comprehension.md",
@@ -1243,7 +2263,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:reading_comprehension",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/synthesis.md",
@@ -1293,7 +2351,45 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:synthesis",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent",
+        "agent:local-knowledge-agent",
+        "agent:needs-driven-utility-agent",
+        "agent:network-policy-agent",
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/game-content-qa/game-schema-validation.md",
@@ -1323,7 +2419,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:game-content-qa",
+      "owner_ids": [
+        "agent:game-content-qa"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/game-content-qa/qa-reporting.md",
@@ -1353,7 +2479,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:game-content-qa",
+      "owner_ids": [
+        "agent:game-content-qa"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:game-content-qa-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/local-knowledge/grounded-qa.md",
@@ -1383,7 +2539,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:local-knowledge",
+      "owner_ids": [
+        "agent:local-knowledge"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:local-knowledge-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/local-knowledge/retrieval-relevance.md",
@@ -1413,7 +2599,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:local-knowledge",
+      "owner_ids": [
+        "agent:local-knowledge"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:local-knowledge-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/needs-driven-utility/state-transition.md",
@@ -1443,7 +2659,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:needs-driven-utility",
+      "owner_ids": [
+        "agent:needs-driven-utility"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:needs-driven-utility-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/needs-driven-utility/utility-modeling.md",
@@ -1473,7 +2719,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:needs-driven-utility",
+      "owner_ids": [
+        "agent:needs-driven-utility"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:needs-driven-utility-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/network-policy/network-configuration-analysis.md",
@@ -1503,7 +2779,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:network-policy",
+      "owner_ids": [
+        "agent:network-policy"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:network-policy-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/network-policy/security-explanation.md",
@@ -1533,7 +2839,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:network-policy",
+      "owner_ids": [
+        "agent:network-policy"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:network-policy-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/prompt-linter/prompt-intent-risk.md",
@@ -1563,7 +2899,37 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:prompt-linter",
+      "owner_ids": [
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/specialists/prompt-linter/rubric-report-validation.md",
@@ -1593,6 +2959,36 @@
     "evidence_level": "AUTHORED_GUIDANCE",
     "io_evidence": "RESOURCE_CONTRACT",
     "content_review": "HUMAN_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent:prompt-linter",
+      "owner_ids": [
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent",
+      "owner_path": "CATALOG/agents.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SPECIALTY_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "agent:prompt-linter-agent"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   }
 ]

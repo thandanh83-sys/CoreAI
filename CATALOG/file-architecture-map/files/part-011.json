@@ -21,7 +21,35 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "MAP_CONTENT_REVIEWED",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "CANONICAL_CATALOGS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/.env.production.example",
@@ -45,7 +73,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/Caddyfile.example",
@@ -69,7 +125,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/Dockerfile",
@@ -93,7 +177,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/README.md",
@@ -117,7 +229,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/capability-extension-template/README.md",
@@ -141,7 +281,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/capability-extension-template/index.mjs",
@@ -165,7 +333,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/capability-extension-template/index.test.mjs",
@@ -189,7 +385,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/compose.ci.yaml",
@@ -213,7 +437,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/compose.yaml",
@@ -237,7 +489,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/host-adapter-template/execution-extension-contract.mjs",
@@ -261,7 +541,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/host-adapter-template/index.mjs",
@@ -285,7 +593,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/host-adapter-template/package.json",
@@ -309,7 +645,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/oidc-auth-adapter-template/README.md",
@@ -333,7 +697,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/oidc-auth-adapter-template/index.mjs",
@@ -357,7 +749,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/oidc-auth-adapter-template/index.test.mjs",
@@ -381,7 +801,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/oidc-auth-adapter-template/package.json",
@@ -405,7 +853,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/postgres-init/001-create-runtime-role.sql",
@@ -429,7 +905,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/postgres-init/003-audit-grants.sql",
@@ -453,7 +957,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/scripts/backup-postgres.sh",
@@ -477,7 +1009,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/scripts/deploy-production.sh",
@@ -501,7 +1061,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/scripts/migrate-postgres.sh",
@@ -525,7 +1113,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/scripts/preflight-production.sh",
@@ -549,7 +1165,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/scripts/restore-postgres.sh",
@@ -573,7 +1217,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:deploy/systemd/backup.env.example",
@@ -597,7 +1269,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/systemd/openmind-backup.service",
@@ -621,7 +1321,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:deploy/systemd/openmind-backup.timer",
@@ -645,7 +1373,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:deploy",
+      "owner_ids": [
+        "directory:deploy"
+      ],
+      "owner_type": "directory",
+      "owner_path": "deploy/",
+      "basis": "DEPLOYMENT_TEMPLATES",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "OPERATIONS_CONFIGURATION_OR_TEMPLATE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/AGENT_COMPETENCY_TRAINING.md",
@@ -669,7 +1425,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/GENERAL_AGENT_COMPETENCY_TRAINING.md",
@@ -693,7 +1477,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/INTELLIGENCE_ARCHITECTURE.md",
@@ -717,7 +1529,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/INTELLIGENCE_NETWORK.md",
@@ -741,7 +1581,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md",
@@ -765,7 +1633,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/OPENMIND_PRODUCTION_ACCEPTANCE.md",
@@ -789,7 +1685,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/OPENMIND_REPOSITORY_MAP.md",
@@ -813,7 +1737,35 @@
     "evidence_level": "REPOSITORY_INSPECTED",
     "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
     "content_review": "MAP_CONTENT_REVIEWED",
-    "review_required": false
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/OPENMIND_RUNTIME_ARCHITECTURE.md",
@@ -837,7 +1789,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/OPENMIND_UNIFIED_RUNTIME_HLD.md",
@@ -861,7 +1841,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/PRODUCTION_SECURITY_ACCEPTANCE.md",
@@ -885,7 +1893,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:docs/REGISTERED_AGENT_COMPETENCY_TRAINING.md",
@@ -909,7 +1945,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/adapters/generative_runtime/server.js",
@@ -933,7 +1997,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/generative_runtime",
+      "owner_ids": [
+        "directory:library/adapters/generative_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/generative_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/adapters/generative_runtime/tests/server.test.js",
@@ -957,7 +2049,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/generative_runtime",
+      "owner_ids": [
+        "directory:library/adapters/generative_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/generative_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/adapters/model_gateway/component.json",
@@ -981,7 +2101,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/model_gateway",
+      "owner_ids": [
+        "directory:library/adapters/model_gateway"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/model_gateway/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/adapters/model_gateway/index.js",
@@ -1005,7 +2153,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/model_gateway",
+      "owner_ids": [
+        "directory:library/adapters/model_gateway"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/model_gateway/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/adapters/model_gateway/server.js",
@@ -1029,7 +2205,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/model_gateway",
+      "owner_ids": [
+        "directory:library/adapters/model_gateway"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/model_gateway/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/adapters/model_gateway/tests/ModelGateway.test.js",
@@ -1053,7 +2257,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/model_gateway",
+      "owner_ids": [
+        "directory:library/adapters/model_gateway"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/model_gateway/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/adapters/platform_request_adapter/component.json",
@@ -1077,7 +2309,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/platform_request_adapter",
+      "owner_ids": [
+        "directory:library/adapters/platform_request_adapter"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/platform_request_adapter/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/adapters/platform_request_adapter/index.js",
@@ -1101,7 +2361,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/platform_request_adapter",
+      "owner_ids": [
+        "directory:library/adapters/platform_request_adapter"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/platform_request_adapter/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/adapters/platform_request_adapter/standard_platform_adapters.js",
@@ -1125,7 +2413,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/platform_request_adapter",
+      "owner_ids": [
+        "directory:library/adapters/platform_request_adapter"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/platform_request_adapter/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/adapters/platform_request_adapter/tests/PlatformAdapterRegistry.test.js",
@@ -1149,7 +2465,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/platform_request_adapter",
+      "owner_ids": [
+        "directory:library/adapters/platform_request_adapter"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/platform_request_adapter/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/adapters/platform_request_adapter/tests/StandardPlatformAdapters.test.js",
@@ -1173,7 +2517,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/adapters/platform_request_adapter",
+      "owner_ids": [
+        "directory:library/adapters/platform_request_adapter"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/adapters/platform_request_adapter/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/agent_competency_framework/competency-curriculum.json",
@@ -1197,7 +2569,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/agent_competency_framework",
+      "owner_ids": [
+        "directory:library/agent_systems/agent_competency_framework"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/agent_competency_framework/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/agent_competency_framework/index.js",
@@ -1221,7 +2621,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/agent_competency_framework",
+      "owner_ids": [
+        "directory:library/agent_systems/agent_competency_framework"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/agent_competency_framework/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/agent_competency_framework/tests/AgentCompetencyFramework.test.js",
@@ -1245,7 +2673,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/agent_competency_framework",
+      "owner_ids": [
+        "directory:library/agent_systems/agent_competency_framework"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/agent_competency_framework/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/general_agent_competency_framework/curriculum.json",
@@ -1269,7 +2725,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/general_agent_competency_framework",
+      "owner_ids": [
+        "directory:library/agent_systems/general_agent_competency_framework"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/general_agent_competency_framework/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/general_agent_competency_framework/index.js",
@@ -1293,7 +2777,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/general_agent_competency_framework",
+      "owner_ids": [
+        "directory:library/agent_systems/general_agent_competency_framework"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/general_agent_competency_framework/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/general_agent_competency_framework/tests/GeneralAgentCompetencyFramework.test.js",
@@ -1317,7 +2829,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/general_agent_competency_framework",
+      "owner_ids": [
+        "directory:library/agent_systems/general_agent_competency_framework"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/general_agent_competency_framework/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/generative_runtime/README.md",
@@ -1341,7 +2881,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/generative_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/generative_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/generative_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/registered_agent_competency_training/component.json",
@@ -1365,7 +2933,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/registered_agent_competency_training",
+      "owner_ids": [
+        "directory:library/agent_systems/registered_agent_competency_training"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/registered_agent_competency_training/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/registered_agent_competency_training/curriculum.json",
@@ -1389,7 +2985,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/registered_agent_competency_training",
+      "owner_ids": [
+        "directory:library/agent_systems/registered_agent_competency_training"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/registered_agent_competency_training/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/registered_agent_competency_training/index.js",
@@ -1413,7 +3037,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/registered_agent_competency_training",
+      "owner_ids": [
+        "directory:library/agent_systems/registered_agent_competency_training"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/registered_agent_competency_training/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/registered_agent_competency_training/tests/AgentCompetencyTrainingSystem.test.js",
@@ -1437,7 +3089,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/registered_agent_competency_training",
+      "owner_ids": [
+        "directory:library/agent_systems/registered_agent_competency_training"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/registered_agent_competency_training/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_bot_runtime/component.json",
@@ -1461,7 +3141,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_bot_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_bot_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_bot_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_runtime/README.md",
@@ -1485,7 +3193,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_runtime/index.js",
@@ -1509,7 +3245,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_runtime/ingress-security-proxy.js",
@@ -1533,7 +3297,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_runtime/platform-profiler.js",
@@ -1557,7 +3349,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_runtime/tests/IngressSecurityProxy.test.js",
@@ -1581,7 +3401,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_runtime/tests/PlatformProfiler.test.js",
@@ -1605,7 +3453,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/agent_systems/unified_runtime/tests/UnifiedRuntime.test.js",
@@ -1629,7 +3505,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/ai_systems/README.md",
@@ -1653,7 +3557,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/ai_systems",
+      "owner_ids": [
+        "directory:library/ai_systems"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/ai_systems/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/ai_systems/index.js",
@@ -1677,7 +3609,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/ai_systems",
+      "owner_ids": [
+        "directory:library/ai_systems"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/ai_systems/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/README.md",
@@ -1701,7 +3661,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities",
+      "owner_ids": [
+        "directory:library/capabilities"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/coordination/index.js",
@@ -1725,7 +3713,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities/coordination",
+      "owner_ids": [
+        "directory:library/capabilities/coordination"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/coordination/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/domain_expertise/index.js",
@@ -1749,7 +3765,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities/domain_expertise",
+      "owner_ids": [
+        "directory:library/capabilities/domain_expertise"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/domain_expertise/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/index.js",
@@ -1773,7 +3817,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities",
+      "owner_ids": [
+        "directory:library/capabilities"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/information_management/index.js",
@@ -1797,7 +3869,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities/information_management",
+      "owner_ids": [
+        "directory:library/capabilities/information_management"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/information_management/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/presentation/index.js",
@@ -1821,7 +3921,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities/presentation",
+      "owner_ids": [
+        "directory:library/capabilities/presentation"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/presentation/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/psychological_understanding/index.js",
@@ -1845,7 +3973,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities/psychological_understanding",
+      "owner_ids": [
+        "directory:library/capabilities/psychological_understanding"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/psychological_understanding/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/question_answering/index.js",
@@ -1869,7 +4025,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities/question_answering",
+      "owner_ids": [
+        "directory:library/capabilities/question_answering"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/question_answering/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/reading_comprehension/index.js",
@@ -1893,7 +4077,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities/reading_comprehension",
+      "owner_ids": [
+        "directory:library/capabilities/reading_comprehension"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/reading_comprehension/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/synthesis/index.js",
@@ -1917,7 +4129,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities/synthesis",
+      "owner_ids": [
+        "directory:library/capabilities/synthesis"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/synthesis/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/capabilities/tests/capabilities.test.js",
@@ -1941,7 +4181,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/capabilities/tests",
+      "owner_ids": [
+        "directory:library/capabilities/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/capabilities/tests/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/media_capability_router/index.js",
@@ -1965,7 +4233,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/media_capability_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/media_capability_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/media_capability_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/media_capability_router/openai-compatible-media-adapters.js",
@@ -1989,7 +4285,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/media_capability_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/media_capability_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/media_capability_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/media_capability_router/postgres-asset-store.js",
@@ -2013,7 +4337,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/media_capability_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/media_capability_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/media_capability_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/media_capability_router/tests/MediaCapabilityRouter.test.js",
@@ -2037,7 +4389,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/media_capability_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/media_capability_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/media_capability_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/media_capability_router/tests/OpenAICompatibleMediaAdapters.test.js",
@@ -2061,7 +4441,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/media_capability_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/media_capability_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/media_capability_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/media_capability_router/tests/PostgresMediaAssetStore.integration.test.js",
@@ -2085,7 +4493,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/media_capability_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/media_capability_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/media_capability_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/media_capability_router/tests/PostgresMediaAssetStore.test.js",
@@ -2109,7 +4545,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/media_capability_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/media_capability_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/media_capability_router/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/multimodal_adapter_registry/README.md",
@@ -2133,7 +4597,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/multimodal_adapter_registry",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/multimodal_adapter_registry"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/multimodal_adapter_registry/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/multimodal_adapter_registry/component.json",
@@ -2157,7 +4649,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/multimodal_adapter_registry",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/multimodal_adapter_registry"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/multimodal_adapter_registry/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/multimodal_adapter_registry/index.js",
@@ -2181,7 +4701,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/multimodal_adapter_registry",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/multimodal_adapter_registry"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/multimodal_adapter_registry/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/data_and_model_adapters/multimodal_adapter_registry/tests/MultimodalAdapterRegistry.test.js",
@@ -2205,7 +4753,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/multimodal_adapter_registry",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/multimodal_adapter_registry"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/multimodal_adapter_registry/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/expert_systems/README.md",
@@ -2229,7 +4805,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/expert_systems",
+      "owner_ids": [
+        "directory:library/expert_systems"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/expert_systems/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/expert_systems/index.js",
@@ -2253,7 +4857,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/expert_systems",
+      "owner_ids": [
+        "directory:library/expert_systems"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/expert_systems/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/expert_systems/vietnamese_literature.js",
@@ -2277,7 +4909,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/expert_systems",
+      "owner_ids": [
+        "directory:library/expert_systems"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/expert_systems/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/foundation_models/agent_competency_prompts.jsonl",
@@ -2301,7 +4961,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/foundation_models/general_agent_competency_prompts.jsonl",
@@ -2325,7 +5013,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/governance/audit_logger/postgres-ledger.js",
@@ -2349,7 +5065,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/governance/audit_logger",
+      "owner_ids": [
+        "directory:library/governance/audit_logger"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/governance/audit_logger/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/governance/audit_logger/postgres-schema.sql",
@@ -2373,7 +5117,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/governance/audit_logger",
+      "owner_ids": [
+        "directory:library/governance/audit_logger"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/governance/audit_logger/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:library/governance/audit_logger/tests/PostgresAuditLedger.integration.test.js",
@@ -2397,7 +5169,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/governance/audit_logger",
+      "owner_ids": [
+        "directory:library/governance/audit_logger"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/governance/audit_logger/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/governance/audit_logger/tests/PostgresAuditLedger.runtime-role.integration.test.js",
@@ -2421,7 +5221,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/governance/audit_logger",
+      "owner_ids": [
+        "directory:library/governance/audit_logger"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/governance/audit_logger/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/governance/audit_logger/tests/PostgresAuditLedger.test.js",
@@ -2445,7 +5273,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/governance/audit_logger",
+      "owner_ids": [
+        "directory:library/governance/audit_logger"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/governance/audit_logger/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/intelligence_architecture/index.js",
@@ -2469,7 +5325,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/intelligence_architecture",
+      "owner_ids": [
+        "directory:library/intelligence_architecture"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/intelligence_architecture/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:library/intelligence_architecture/network.js",
@@ -2493,7 +5377,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/intelligence_architecture",
+      "owner_ids": [
+        "directory:library/intelligence_architecture"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/intelligence_architecture/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:prompts/agent-competencies/shared/skill-prompt-authoring.md",
@@ -2519,7 +5431,41 @@
     "evidence_level": "CONTENT_REVIEWED",
     "io_evidence": "PROMPT_TEMPLATE_REVIEW",
     "content_review": "DRAFT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:skill_prompt_authoring",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "undefined:undefined"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:scripts/validate-agent-competency-training.py",
@@ -2543,7 +5489,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:scripts",
+      "owner_ids": [
+        "directory:scripts"
+      ],
+      "owner_type": "directory",
+      "owner_path": "scripts/",
+      "basis": "REPOSITORY_TOOLING",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REPOSITORY_RESOURCE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:scripts/validate-general-agent-training.py",
@@ -2567,7 +5541,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:scripts",
+      "owner_ids": [
+        "directory:scripts"
+      ],
+      "owner_type": "directory",
+      "owner_path": "scripts/",
+      "basis": "REPOSITORY_TOOLING",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REPOSITORY_RESOURCE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
   },
   {
     "file_id": "om-file:skills/agent-competencies/shared/skill-prompt-authoring.md",
@@ -2593,7 +5595,41 @@
     "evidence_level": "CONTENT_REVIEWED",
     "io_evidence": "SKILL_CONTENT_REVIEW",
     "content_review": "DRAFT_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "agent-cohort:skill_prompt_authoring",
+      "owner_ids": [
+        "agent:game-content-qa",
+        "agent:local-knowledge",
+        "agent:needs-driven-utility",
+        "agent:network-policy",
+        "agent:prompt-linter"
+      ],
+      "owner_type": "agent-cohort",
+      "owner_path": "agents/registry.json",
+      "basis": "AGENT_SKILL_PROMPT_REGISTRY",
+      "assignment": "SHARED_COMPETENCY",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "RELATIONSHIPS_ONLY",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "undefined:undefined"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:tools/benchmarks/agent-competency-regression-suite.json",
@@ -2617,7 +5653,35 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "repository:openmind",
+      "owner_ids": [
+        "repository:openmind"
+      ],
+      "owner_type": "repository",
+      "owner_path": "/",
+      "basis": "REPOSITORY_ROOT_SCOPE",
+      "assignment": "REPOSITORY_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REPOSITORY_RESOURCE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   },
   {
     "file_id": "om-file:tools/benchmarks/general-agent-competency-regression-suite.json",
@@ -2641,6 +5705,34 @@
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
     "content_review": "PATH_ONLY_REVIEW_REQUIRED",
-    "review_required": true
+    "review_required": true,
+    "owner": {
+      "owner_id": "repository:openmind",
+      "owner_ids": [
+        "repository:openmind"
+      ],
+      "owner_type": "repository",
+      "owner_path": "/",
+      "basis": "REPOSITORY_ROOT_SCOPE",
+      "assignment": "REPOSITORY_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REPOSITORY_RESOURCE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
   }
 ]

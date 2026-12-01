@@ -33,13 +33,14 @@ const loadFileRecords = async map => {
   return records;
 };
 
-const [map, inventory, components, agents, bots, botResources] = await Promise.all([
+const [map, inventory, components, agents, bots, botResources, identityNetwork] = await Promise.all([
   readJson("CATALOG/file-architecture-map.json"),
   readJson("CATALOG/repository-file-inventory.json"),
   readJson("CATALOG/discovered-components.json"),
   readJson("CATALOG/discovered-agents.json"),
   readJson("agents/bots/registry.json"),
-  readJson("agents/bots/skill-prompt-registry.json")
+  readJson("agents/bots/skill-prompt-registry.json"),
+  readJson("CATALOG/identity-network.json")
 ]);
 
 const files = await loadFileRecords(map);
@@ -83,7 +84,8 @@ const allowedClasses = new Set([
   "SourceReference", "Asset", "KnowledgeData", "PromptTemplate", "Playbook", "UI",
   "MetadataCatalog", "ArchitectureMetadata", "Unknown"
 ]);
-const componentIds = new Set(components.components.map(item => item.id));
+const componentById = new Map(components.components.map(item => [item.id, item]));
+const componentIds = new Set(componentById.keys());
 const agentIds = new Set(agents.agents.map(item => item.id));
 const botIds = new Set(bots.bots.map(item => item.id));
 const botResourceEntries = botResources.entries;
@@ -135,6 +137,58 @@ for (const file of files) {
   if (!Array.isArray(file.output_contract) || file.output_contract.length === 0) fail("missing output contract for " + file.path);
   if (!file.composability || !Array.isArray(file.composability.composable_with)) fail("missing composability declaration for " + file.path);
   if (file.component_id && !componentIds.has(file.component_id)) fail("unknown component_id " + file.component_id + " on " + file.path);
+
+  const owner = file.owner;
+  if (!owner || typeof owner.owner_id !== "string" || !owner.owner_id.trim() ||
+      typeof owner.owner_type !== "string" || !owner.owner_type.trim() ||
+      typeof owner.owner_path !== "string" || !owner.owner_path.trim() ||
+      typeof owner.basis !== "string" || !owner.basis.trim() ||
+      !Array.isArray(owner.owner_ids) || owner.owner_ids.length === 0 ||
+      typeof owner.accountable_human_owner !== "string" || !owner.accountable_human_owner.trim()) {
+    fail("missing explicit logical owner metadata for " + file.path);
+  }
+  const provenance = file.provenance;
+  if (!provenance || typeof provenance.origin_kind !== "string" || !provenance.origin_kind.trim() ||
+      typeof provenance.evidence !== "string" || !provenance.evidence.trim() ||
+      !Array.isArray(provenance.source_paths) || typeof provenance.source_verification !== "string") {
+    fail("missing provenance metadata or evidence qualifier for " + file.path);
+  }
+  if (provenance.source_repository && provenance.source_verification !== "MANIFEST_DECLARED_NOT_EXTERNALLY_REVERIFIED") {
+    fail("source repository provenance must be explicitly marked as manifest-declared for " + file.path);
+  }
+  const dependency = file.dependency_assessment;
+  const dependencyStatuses = new Set(["MANIFEST_DECLARED","STATIC_IMPORT_SCAN_REQUIRED","RELATIONSHIPS_ONLY","NOT_APPLICABLE"]);
+  if (!dependency || !dependencyStatuses.has(dependency.status) ||
+      !Array.isArray(dependency.manifest_dependencies) ||
+      !Array.isArray(dependency.resolved_component_dependency_ids) ||
+      !Array.isArray(dependency.other_dependency_labels) ||
+      !Array.isArray(dependency.composability_relation_refs) ||
+      !["NOT_PERFORMED","NOT_APPLICABLE"].includes(dependency.static_import_scan)) {
+    fail("missing or invalid dependency assessment for " + file.path);
+  }
+  const component = file.component_id ? componentById.get(file.component_id) : null;
+  const expectedDependencies = component?.dependencies || [];
+  if (JSON.stringify(dependency.manifest_dependencies) !== JSON.stringify(expectedDependencies)) {
+    fail("manifest dependency mismatch for " + file.path);
+  }
+  const expectedResolved = expectedDependencies.filter(id => componentIds.has(id)).map(id => "component:" + id);
+  const expectedOther = expectedDependencies.filter(id => !componentIds.has(id));
+  if (JSON.stringify(dependency.resolved_component_dependency_ids) !== JSON.stringify(expectedResolved) ||
+      JSON.stringify(dependency.other_dependency_labels) !== JSON.stringify(expectedOther)) {
+    fail("dependency resolution metadata mismatch for " + file.path);
+  }
+  const expectedRelations = file.composability.composable_with.map(item => item.target_type + ":" + item.target_id);
+  if (JSON.stringify(dependency.composability_relation_refs) !== JSON.stringify(expectedRelations)) {
+    fail("composability/dependency relation mismatch for " + file.path);
+  }
+  const isCode = /\.(mjs|cjs|js|jsx|ts|tsx|py|gd|sh)$/.test(file.path);
+  if (isCode && dependency.static_import_scan !== "NOT_PERFORMED") {
+    fail("code dependency evidence must disclose that static imports were not scanned: " + file.path);
+  }
+  if (!isCode && dependency.static_import_scan !== "NOT_APPLICABLE") {
+    fail("non-code dependency evidence must be not-applicable: " + file.path);
+  }
+  if (!component && expectedDependencies.length) fail("non-component file must not claim manifest dependencies: " + file.path);
   for (const relation of file.composability.composable_with) {
     if (relation.target_type === "component" && !componentIds.has(relation.target_id)) fail("unknown component target " + relation.target_id + " on " + file.path);
     if (relation.target_type === "agent" && !agentIds.has(relation.target_id)) fail("unknown agent target " + relation.target_id + " on " + file.path);
@@ -145,9 +199,32 @@ const inventorySubmodules = inventory.submodules.map(item => ({path: item.path, 
 const mapSubmodules = map.submodules.map(item => ({path: item.path, sha: item.pinned_commit})).sort((a,b) => a.path.localeCompare(b.path));
 if (JSON.stringify(inventorySubmodules) !== JSON.stringify(mapSubmodules)) fail("submodule pins do not match inventory");
 
+if (!Array.isArray(identityNetwork.submodules) || identityNetwork.submodules.length !== map.submodules.length) {
+  fail("identity network must cover every pinned submodule");
+}
+for (const submodule of identityNetwork.submodules) {
+  if (submodule.id !== "om-submodule:" + submodule.path || !submodule.owner?.owner_id ||
+      submodule.provenance?.origin_kind !== "UPSTREAM_GIT_SUBMODULE" ||
+      submodule.provenance?.pinned_commit !== submodule.pinned_commit ||
+      submodule.dependency_assessment?.status !== "SUBMODULE_PIN_ONLY") {
+    fail("submodule owner/provenance/dependency metadata invalid: " + submodule.path);
+  }
+}
+
 if (map.summary.file_count !== files.length) fail("summary.file_count mismatch");
 if (map.coverage.architecture_records !== files.length) fail("coverage.architecture_records mismatch");
 if (map.coverage.tracked_file_paths !== files.length) fail("coverage.tracked_file_paths mismatch");
+if (map.coverage.owner_records !== files.length || map.coverage.provenance_records !== files.length ||
+    map.coverage.dependency_assessment_records !== files.length) {
+  fail("owner, provenance and dependency assessments must cover every tracked parent file");
+}
+if (map.coverage.manifest_dependency_records !== files.filter(file => file.dependency_assessment.status === "MANIFEST_DECLARED").length) {
+  fail("manifest_dependency_records summary mismatch");
+}
+if (map.coverage.static_import_scan_required !== files.filter(file => file.dependency_assessment.status === "STATIC_IMPORT_SCAN_REQUIRED").length ||
+    map.coverage.static_imports_verified !== 0) {
+  fail("static import scan coverage must be explicit and accurate");
+}
 if (map.entity_registries.components.length !== components.components.length) fail("component entity registry count mismatch");
 if (map.entity_registries.agents.length !== agents.agents.length) fail("agent entity registry count mismatch");
 if (map.entity_registries.bots.length !== bots.bots.length) fail("bot blueprint registry count mismatch");
