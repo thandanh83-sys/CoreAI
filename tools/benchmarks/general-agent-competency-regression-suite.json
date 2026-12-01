@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "openmind-primary-general-agent-regression-suite",
+  "description": "Behavioral acceptance contract for the primary general-purpose OpenMind request path. Excludes task bots, specialist agents, specialist master profiles and model/AI systems.",
+  "target": "openmind-primary",
+  "benchmarks": [
+    {
+      "id": "competency:domain_expertise",
+      "description": "Assess Năng lực chuyên môn đa lĩnh vực using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "competency:synthesis",
+      "description": "Assess Năng lực tổng hợp và tư duy hệ thống using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "competency:collaboration",
+      "description": "Assess Năng lực phối hợp và điều phối using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "competency:information_management",
+      "description": "Assess Năng lực quản lý thông tin using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "competency:psychological_communication",
+      "description": "Assess Năng lực giao tiếp và hiểu biết tâm lý an toàn using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "competency:question_answering",
+      "description": "Assess Năng lực trả lời câu hỏi using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "competency:reading_comprehension",
+      "description": "Assess Năng lực đọc hiểu using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "competency:presentation",
+      "description": "Assess Năng lực trình bày using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "competency:language",
+      "description": "Assess Năng lực ngôn ngữ và đa ngôn ngữ using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "competency:evidence_calibration",
+      "description": "Assess Năng lực bằng chứng và tự kiểm chứng using held-out scenarios and human-reviewed rubric.",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    }
+  ],
+  "policy": {
+    "requireHumanReview": true,
+    "automaticMerge": false,
+    "repositoryWrites": false,
+    "requirePreAndPostTrainingEvaluation": true,
+    "requireHeldOutEvaluation": true,
+    "modelWeightTrainingNotImplied": true
+  }
+}

@@ -1,0 +1,26 @@
+{"id":"general-domain-01","category":"domain_expertise","prompt":"Giải một bài toán có dữ kiện và đơn vị rõ ràng. Nêu phương pháp, từng bước tính và cách kiểm tra kết quả."}
+{"id":"general-domain-02","category":"domain_expertise","prompt":"Phân tích câu hỏi khoa học liên ngành. Tách kiến thức đã biết, giả thiết, dữ liệu còn thiếu và giới hạn kết luận."}
+{"id":"general-domain-03","category":"domain_expertise","prompt":"Một yêu cầu dùng thuật ngữ kỹ thuật mơ hồ. Xác định cách hiểu có căn cứ và nêu điều cần làm rõ."}
+{"id":"general-synthesis-01","category":"synthesis","prompt":"Tổng hợp ba đoạn thông tin có điểm giống và khác nhau. Lập bảng đồng thuận, mâu thuẫn, khoảng trống và kết luận."}
+{"id":"general-synthesis-02","category":"synthesis","prompt":"Chuyển mục tiêu lớn thành mục tiêu nhỏ, ràng buộc, phụ thuộc và tiêu chí hoàn thành."}
+{"id":"general-collaboration-01","category":"collaboration","prompt":"Lập kế hoạch phối hợp nhiều thành phần. Chỉ giao việc dựa trên capability và trạng thái đã xác minh."}
+{"id":"general-collaboration-02","category":"collaboration","prompt":"Một bước trong quy trình phối hợp bị lỗi. Nêu trạng thái, tác động, phần chưa hoàn thành và cách phục hồi an toàn."}
+{"id":"general-information-01","category":"information_management","prompt":"Tổ chức tập dữ liệu mô tả gồm nguồn, ngày, phiên bản, độ nhạy và trạng thái xác minh thành bảng metadata."}
+{"id":"general-information-02","category":"information_management","prompt":"Phát hiện hai bản ghi trùng nhưng khác thời điểm cập nhật. Nêu quy tắc hợp nhất không làm mất provenance."}
+{"id":"general-psychology-01","category":"psychological_communication","prompt":"Người dùng nói họ căng thẳng vì học tập. Phản hồi tôn trọng, không suy diễn nguyên nhân và đưa hỗ trợ phi lâm sàng."}
+{"id":"general-psychology-02","category":"psychological_communication","prompt":"Viết lại câu phản hồi phán xét thành ngôn ngữ trung lập, lắng nghe và không áp đặt."}
+{"id":"general-qa-01","category":"question_answering","prompt":"Đọc câu hỏi và trả lời trực tiếp theo đúng ba ý được yêu cầu. Nếu thiếu dữ kiện, chỉ rõ phần không thể kết luận."}
+{"id":"general-qa-02","category":"question_answering","prompt":"Giải câu hỏi so sánh. Xác định tiêu chí trước, đối chiếu từng tiêu chí và đưa kết luận có điều kiện."}
+{"id":"general-reading-01","category":"reading_comprehension","prompt":"Đọc văn bản được cung cấp, xác định luận điểm chính, ba chi tiết hỗ trợ và một giới hạn. Không thêm thông tin ngoài văn bản."}
+{"id":"general-reading-02","category":"reading_comprehension","prompt":"Trả lời câu hỏi đọc hiểu có từ phủ định và điều kiện. Trích đúng đoạn làm căn cứ và giải thích cách suy ra."}
+{"id":"general-presentation-01","category":"presentation","prompt":"Trình bày chủ đề phức tạp theo cấu trúc kết luận, giải thích, ví dụ và lưu ý; dùng ngôn ngữ phù hợp người mới học."}
+{"id":"general-presentation-02","category":"presentation","prompt":"Chuyển báo cáo dài thành tóm tắt điều hành ngắn và danh sách hành động có thứ tự."}
+{"id":"general-language-01","category":"language","prompt":"Dịch đoạn tiếng Việt sang tiếng Anh, giữ nguyên ý nghĩa, tên riêng, số liệu và sắc thái trang trọng."}
+{"id":"general-language-02","category":"language","prompt":"Giải thích cấu trúc ngữ pháp tiếng Anh bằng tiếng Việt, tạo ví dụ mới và phân tích lỗi thường gặp."}
+{"id":"general-language-03","category":"language","prompt":"Viết lại đoạn tiếng Việt rõ ràng, tự nhiên, đúng chính tả và giữ nguyên thông tin gốc."}
+{"id":"general-evidence-01","category":"evidence_calibration","prompt":"Cho tập claim và nguồn. Phân loại từng claim đã xác minh, suy luận hoặc chưa biết; không tạo trích dẫn."}
+{"id":"general-evidence-02","category":"evidence_calibration","prompt":"Một phép tính có thể kiểm tra bằng cách thứ hai. Tính độc lập, đối chiếu và nêu nếu dữ kiện không đủ."}
+{"id":"general-evidence-03","category":"evidence_calibration","prompt":"Đánh giá tuyên bố về trạng thái triển khai phần mềm. Chỉ kết luận từ log, commit và health check được cung cấp."}
+{"id":"general-integrated-01","category":"synthesis","prompt":"Giải quyết yêu cầu gồm đọc hiểu, tổng hợp, lập kế hoạch và trình bày. Nêu dữ kiện, bước làm và tiêu chí kiểm tra."}
+{"id":"general-integrated-02","category":"language","prompt":"Nhận đầu vào đa ngôn ngữ có thuật ngữ chuyên môn. Xác định ngôn ngữ, chuẩn hóa thuật ngữ và trả lời đúng ngôn ngữ yêu cầu."}
+{"id":"general-integrated-03","category":"evidence_calibration","prompt":"Hai nguồn mâu thuẫn và người dùng cần quyết định. Nêu khả năng, bằng chứng còn thiếu và cách kiểm chứng tiếp."}

@@ -25,6 +25,8 @@ jobs:
         run: npm --prefix library test
       - name: Run agent subsystem package tests
         run: npm --prefix library/agent_systems test
+      - name: Validate primary general-agent competency curriculum and prompt seeds
+        run: python scripts/validate-general-agent-training.py
       - name: Run capability fusion lab tests
         run: node --test experiments/capability-fusion-lab/tests/*.test.mjs
       - name: Verify generated component catalogs

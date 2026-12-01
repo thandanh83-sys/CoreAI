@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { TextPreprocessor } from "../../input_processing/text_preprocessor/index.js";
 import { normalizeResponse } from "../../output_processing/response_normalizer/index.js";
 import { UnifiedBotRuntime } from "../unified_bot_runtime/index.js";
+import { defaultGeneralAgentCompetencyFramework } from "../general_agent_competency_framework/index.js";
 import { VietnameseLiteratureKnowledge } from "../../knowledge_systems/vietnamese_literature/index.js";
 import { VietnameseLiteratureSpecialistNetwork } from "../../knowledge_systems/vietnamese_literature/specialists.js";
 import { PlatformRequestValidator } from "../../validation_and_safety/platform_request_validator/index.js";
@@ -459,7 +460,8 @@ export class OpenMindGenerativeRuntime {
     requireDistributedAudit = false,
     verifyPlanApproval = null,
     unifiedRuntime = null,
-    systemPrompt = DEFAULT_SYSTEM_PROMPT
+    systemPrompt = DEFAULT_SYSTEM_PROMPT,
+    generalAgentCompetencyFramework = defaultGeneralAgentCompetencyFramework
   } = {}) {
     if (!isRecord(catalogs)) throw new TypeError("catalogs must be an object");
     if (registry !== null && typeof registry.listCapabilities !== "function") {
@@ -504,6 +506,10 @@ export class OpenMindGenerativeRuntime {
     if (unifiedRuntime !== null && typeof unifiedRuntime.handle !== "function") {
       throw new TypeError("unifiedRuntime must implement handle()");
     }
+    if (!generalAgentCompetencyFramework || typeof generalAgentCompetencyFramework.buildSystemInstructions !== "function" ||
+        typeof generalAgentCompetencyFramework.getStatus !== "function") {
+      throw new TypeError("generalAgentCompetencyFramework must implement buildSystemInstructions() and getStatus()");
+    }
     if (typeof systemPrompt !== "string" || !systemPrompt.trim()) {
       throw new TypeError("systemPrompt must be a non-empty string");
     }
@@ -514,6 +520,7 @@ export class OpenMindGenerativeRuntime {
     this.masterCouncil = masterCouncil;
     this.conversation = conversation;
     this.systemPrompt = systemPrompt.trim();
+    this.generalAgentCompetencyFramework = generalAgentCompetencyFramework;
     this.requestValidator = requestValidator;
     this.mediaRouter = mediaRouter;
     this.eventBus = eventBus;
@@ -961,6 +968,7 @@ export class OpenMindGenerativeRuntime {
       providerConnectivity: "NOT_PROBED",
       providers,
       masterCouncilAvailable: Boolean(masterCouncil),
+      generalAgentCompetency: this.generalAgentCompetencyFramework.getStatus("openmind-primary"),
       masters: masterCouncil?.listMasters?.() || [],
       platformIngress: {
         available: Boolean(this.requestValidator && this.unifiedRuntime),
@@ -1171,8 +1179,9 @@ export class OpenMindGenerativeRuntime {
       JSON.stringify(context),
       "When referring to platform, proxy, bot or source integration status, preserve the status labels and cite the sourcePath in your response.",
       "A blueprint-only bot is not an active autonomous agent. A missing or proposed adapter must not be described as integrated.",
-      "Do not infer that a capability is usable just because it appears in a catalog."
-    ].join("\n\n");
+      "Do not infer that a capability is usable just because it appears in a catalog.",
+      ...(!botId ? [this.generalAgentCompetencyFramework.buildSystemInstructions("openmind-primary")] : [])
+    ].filter(Boolean).join("\n\n");
     if (botId) {
       const botResult = await this.botRuntime.run({
         botId,

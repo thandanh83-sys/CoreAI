@@ -856,3 +856,18 @@ test("production readiness distinguishes local audit from shared distributed aud
   assert.equal(distributedReady.ok, false);
   assert.equal(distributedReady.checks.auditDistributed, false);
 });
+
+
+test("general-agent curriculum is injected only into the primary non-bot reply path", async () => {
+  const received = [];
+  const conversation = { async reply(request) { received.push(request); return {ok:true,status:"completed",message:"Đã trả lời."}; } };
+  const runtime = makeRuntime({conversation});
+  const status = runtime.getStatus();
+  assert.equal(status.generalAgentCompetency.agentId, "openmind-primary");
+  assert.equal(status.generalAgentCompetency.competencyCount, 10);
+  await runtime.reply({sessionId:"general-1",message:"Tổng hợp thông tin và giải thích bằng tiếng Việt."});
+  assert.match(received[0].systemPrompt, /OPENMIND PRIMARY GENERAL-AGENT COMPETENCY STANDARD/);
+  assert.match(received[0].systemPrompt, /Năng lực đọc hiểu/);
+  await runtime.reply({sessionId:"bot-1",message:"Giải bài toán với Study Tutor.",botId:"study-tutor"});
+  assert.doesNotMatch(received[1].systemPrompt, /OPENMIND PRIMARY GENERAL-AGENT COMPETENCY STANDARD/);
+});
