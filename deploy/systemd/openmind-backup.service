@@ -1,0 +1,17 @@
+[Unit]
+Description=Encrypted off-host OpenMind PostgreSQL backup
+Wants=docker.service
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/etc/openmind/backup.env
+WorkingDirectory=/opt/OpenMind
+ExecStart=/opt/OpenMind/deploy/scripts/backup-postgres.sh
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/backups/openmind
+NoNewPrivileges=true
