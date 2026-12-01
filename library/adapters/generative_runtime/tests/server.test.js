@@ -92,3 +92,79 @@ test("rejects unsupported routes and malformed JSON after authentication", async
     assert.equal(malformed.status, 400);
   });
 });
+
+
+test("uploads a tenant-scoped asset only after host authentication", async () => {
+  let stored = null;
+  const hostAdapter = {
+    async authenticate() {return {type: "user", id: "user-1", tenantId: "tenant-1"};},
+    async storeAsset(input) {
+      stored = input;
+      return {assetId: "00000000-0000-4000-8000-000000000001", sha256: "a".repeat(64)};
+    },
+    async checkReady() {return {ready: true};}
+  };
+  const runtime = {async handle() {return {ok: true};}};
+  await withServer({runtime, hostAdapter}, async base => {
+    const response = await fetch(base + "/v1/assets?mediaType=document", {
+      method: "POST",
+      headers: {"content-type": "text/plain", "x-file-name": "notes.txt"},
+      body: "OpenMind asset"
+    });
+    assert.equal(response.status, 201);
+    const payload = await response.json();
+    assert.equal(payload.asset.type, "asset_ref");
+    assert.equal(payload.asset.mediaType, "document");
+    assert.equal(payload.asset.assetId, "00000000-0000-4000-8000-000000000001");
+    assert.equal(stored.principal.tenantId, "tenant-1");
+    assert.equal(stored.content.toString(), "OpenMind asset");
+    assert.equal(stored.fileName, "notes.txt");
+    assert.equal(typeof stored.requestId, "string");
+  });
+});
+
+test("rejects unauthenticated and unsupported multimodal uploads before storage", async () => {
+  let writes = 0;
+  const hostAdapter = {
+    async authenticate() {return null;},
+    async storeAsset() {writes += 1; return {};},
+    async checkReady() {return {ready: false};}
+  };
+  const runtime = {async handle() {return {ok: true};}};
+  await withServer({runtime, hostAdapter}, async base => {
+    const unauthenticated = await fetch(base + "/v1/assets?mediaType=image", {
+      method: "POST", headers: {"content-type": "image/png"}, body: "not-an-image"
+    });
+    assert.equal(unauthenticated.status, 401);
+    assert.equal(writes, 0);
+  });
+  const authenticated = {
+    ...hostAdapter,
+    async authenticate() {return {type: "user", id: "user-1", tenantId: "tenant-1"};}
+  };
+  await withServer({runtime, hostAdapter: authenticated}, async base => {
+    const unsupported = await fetch(base + "/v1/assets?mediaType=image", {
+      method: "POST", headers: {"content-type": "text/plain"}, body: "not-an-image"
+    });
+    assert.equal(unsupported.status, 415);
+    assert.equal(writes, 0);
+  });
+});
+
+test("enforces the independent multimodal upload byte limit", async () => {
+  let writes = 0;
+  const hostAdapter = {
+    async authenticate() {return {type: "user", id: "user-1", tenantId: "tenant-1"};},
+    async storeAsset() {writes += 1; return {};},
+    async checkReady() {return {ready: true};}
+  };
+  const runtime = {async handle() {return {ok: true};}};
+  await withServer({runtime, hostAdapter, maxAssetBytes: 1024}, async base => {
+    const response = await fetch(base + "/v1/assets?mediaType=document", {
+      method: "POST", headers: {"content-type": "text/plain"},
+      body: "x".repeat(1200)
+    });
+    assert.equal(response.status, 413);
+    assert.equal(writes, 0);
+  });
+});
