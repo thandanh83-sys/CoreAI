@@ -187,6 +187,7 @@ export class UnifiedRuntime {
       const approved = {
         plan,
         planDigest: plan.digest || null,
+        intent: request.goal.intent,
         governanceDecision: governance,
         synthesis,
         requestId
