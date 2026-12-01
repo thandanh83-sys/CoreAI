@@ -71,7 +71,7 @@ export class PostgresAuditLedger {
       if (!head) throw new Error("audit chain head could not be locked");
       const sequence = Number(head.event_count) + 1;
       if (!Number.isSafeInteger(sequence) || sequence < 1) throw new Error("audit sequence is invalid");
-      const event = {...base, sequence, previousHash: head.head_hash};
+      const event = {...base, sequence, previousHash: String(head.head_hash).trim()};
       event.hash = hashEntry(event);
       await client.query(
         `INSERT INTO ${this.eventsTable}(scope_id, sequence, event_id, actor_id, event_type, action_id, capability, decision, reason_code, recorded_at, previous_hash, hash) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
@@ -119,16 +119,17 @@ export class PostgresAuditLedger {
         eventId: row.event_id, scopeId: row.scope_id, sequence: Number(row.sequence),
         actorId: row.actor_id, eventType: row.event_type, actionId: row.action_id,
         capability: row.capability, decision: row.decision, reasonCode: row.reason_code,
-        recordedAt: new Date(row.recorded_at).toISOString(), previousHash: row.previous_hash
+        recordedAt: new Date(row.recorded_at).toISOString(), previousHash: String(row.previous_hash).trim()
       };
-      if (event.sequence !== sequence || event.previousHash !== previous || row.hash !== hashEntry(event)) {
+      const storedHash = String(row.hash).trim();
+      if (event.sequence !== sequence || event.previousHash !== previous || storedHash !== hashEntry(event)) {
         return {valid: false, count: sequence - 1, failedSequence: sequence, headHash: previous};
       }
-      previous = row.hash;
+      previous = storedHash;
     }
     const headResult = await this.pool.query(`SELECT head_hash, event_count FROM ${this.headsTable} WHERE scope_id=$1`, [scopeId]);
     const head = headResult.rows?.[0];
-    if ((Number(head?.event_count || 0) !== sequence) || (head?.head_hash || GENESIS) !== previous) {
+    if ((Number(head?.event_count || 0) !== sequence) || (head?.head_hash ? String(head.head_hash).trim() : GENESIS) !== previous) {
       return {valid: false, count: sequence, failedSequence: sequence + 1, headHash: previous};
     }
     return {valid: true, count: sequence, headHash: previous};
