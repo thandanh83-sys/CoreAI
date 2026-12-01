@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import {MultimodalAdapterRegistry,createTransformersModalityHandler} from "../index.js";
 
 const principal={id:"user-1",scopeId:"tenant-1"};
-const asset=(mediaType,bytes=Buffer.from("fixture"))=>({mediaType,mimeType:mediaType==="audio"?"audio/wav":"application/octet-stream",bytes,sha256:"a".repeat(64)});
+const asset=(assetId,scopeId,mediaType,bytes=Buffer.from("fixture"))=>({assetId,scopeId,mediaType,mimeType:mediaType==="audio"?"audio/wav":"application/octet-stream",bytes});
 function setup(overrides={}){return new MultimodalAdapterRegistry({
- assetResolver:async({assetId})=>asset(assetId.startsWith("audio")?"audio":"image"),
+ assetResolver:async({assetId,scopeId})=>asset(assetId,scopeId,assetId.startsWith("audio")?"audio":"image"),
  authorize:async()=>true,
  handlers:{image:async({bytes})=>({label:"image",size:bytes.length}),audio:async({bytes})=>({transcript:"spoken words",size:bytes.length})},
  ...overrides
@@ -26,10 +26,10 @@ test("fails closed when a modality adapter is absent or authorization is denied"
  assert.equal((await denied.processParts({requestId:"r",scopeId:"tenant-1",principal,parts:[{type:"asset_ref",assetId:"image-1",mediaType:"image"}]})).code,"MODALITY_NOT_AUTHORIZED");
 });
 test("rejects cross-scope assets, media-type mismatches and digest mismatches",async()=>{
- const registry=setup({assetResolver:async()=>asset("audio")});
+ const registry=setup({assetResolver:async({assetId,scopeId})=>asset(assetId,scopeId,"audio")});
  const result=await registry.processParts({requestId:"r",scopeId:"tenant-1",principal,parts:[{type:"asset_ref",assetId:"image-1",mediaType:"image"}]});
  assert.equal(result.code,"INVALID_OR_OVERSIZED_ASSET");
- const digest=setup({assetResolver:async()=>asset("image")});
+ const digest=setup({assetResolver:async({assetId,scopeId})=>asset(assetId,scopeId,"image")});
  assert.equal((await digest.processParts({requestId:"r",scopeId:"tenant-1",principal,parts:[{type:"asset_ref",assetId:"image-1",mediaType:"image",sha256:"b".repeat(64)}]})).code,"ASSET_DIGEST_MISMATCH");
 });
 test("synthesizes speech only with authorization and a scoped asset writer",async()=>{
