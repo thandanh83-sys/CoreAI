@@ -315,6 +315,35 @@ export class OpenMindMasterCouncil {
  broadcast({fromMasterId=this.primaryId,payload={},type="master.broadcast"}={}){if(!this.masters.has(fromMasterId))return {ok:false,status:"rejected",code:"UNKNOWN_SENDER_MASTER",recipients:[]};
   return this.messageBus.publish({from:"om-master:"+fromMasterId,type,payload,to:"all"});}
  _planMessageOptions(options={}){const result={};for(const key of ["principal","requestId","metadata"])if(options[key]!==undefined)result[key]=options[key];return result;}
+ aggregateResults(proposals=[]){
+  if(!Array.isArray(proposals))throw new TypeError("proposals must be an array");
+  const nodesById=new Map(),conflicts=[],unresolvedDependencies=[],summaries=[],domains=new Set(),sourceMasters=new Set();
+  const signature=node=>JSON.stringify({capability:node.capability||null,agentKey:node.agentKey||null,
+   action:node.action||null,dependsOn:[...(node.dependsOn||[])].sort()});
+  for(const proposal of proposals){
+   if(!proposal||typeof proposal!=="object")continue;
+   if(proposal.masterId)sourceMasters.add(proposal.masterId);if(proposal.domain)domains.add(proposal.domain);
+   if(typeof proposal.summary==="string"&&proposal.summary.trim())summaries.push({masterId:proposal.masterId||null,domain:proposal.domain||null,text:proposal.summary});
+   const plan=proposal.plan;if(!Array.isArray(plan?.nodes))continue;
+   plan.nodes.forEach((raw,index)=>{
+    if(!raw||typeof raw!=="object"||Array.isArray(raw))return;
+    const id=typeof raw.id==="string"&&raw.id.trim()?raw.id.trim():(proposal.masterId||"master")+":node-"+index;
+    const node={...raw,id,sourceMaster:proposal.masterId||null,sourceDomain:proposal.domain||null};
+    const existing=nodesById.get(id);
+    if(!existing){nodesById.set(id,{node,signature:signature(node),sources:[proposal.masterId||null]});return;}
+    if(existing.signature!==signature(node))conflicts.push({nodeId:id,reason:"DUPLICATE_NODE_ID_WITH_DIFFERENT_CONTRACT",sources:[...existing.sources,proposal.masterId||null],variants:[existing.node,node]});
+    else existing.sources.push(proposal.masterId||null);
+   });
+  }
+  const nodes=[...nodesById.values()].map(item=>({...item.node,sourceMasters:[...new Set(item.sources.filter(Boolean))]}));
+  const known=new Set(nodes.map(node=>node.id));
+  for(const node of nodes)for(const dependency of Array.isArray(node.dependsOn)?node.dependsOn:[]){
+   if(typeof dependency==="string"&&!known.has(dependency))unresolvedDependencies.push({nodeId:node.id,dependency});
+  }
+  return {status:conflicts.length?"conflicted":unresolvedDependencies.length?"needs_review":"merged",
+   proposalCount:proposals.length,sourceMasters:[...sourceMasters].sort(),domains:[...domains].sort(),summaries,
+   nodes,conflicts,unresolvedDependencies,requiresPrimaryReview:true,executable:false};
+ }
  async planTogether(goal={},options={}){
   const requestedMaxMasters=options.maxMasters??this.maxParallelMasters;
   if(!Number.isSafeInteger(requestedMaxMasters)||requestedMaxMasters<1)throw new RangeError("maxMasters must be positive");
@@ -334,9 +363,10 @@ export class OpenMindMasterCouncil {
    const proposals=successfulProposals.map(({masterId,domain,matchedKeyword,result})=>({
     masterId,domain,matchedKeyword,intent:result?.intent||null,summary:result?.summary||null,plan:result?.plan||null
    }));
+   const aggregation=this.aggregateResults(proposals);
    const reconciliationGoal=typeof goal==="string"
-    ?{text:goal,collaboration:{coordinator:this.primaryId,proposals}}
-    :{...goal,collaboration:{coordinator:this.primaryId,proposals}};
+    ?{text:goal,collaboration:{coordinator:this.primaryId,proposals,aggregation}}
+    :{...goal,collaboration:{coordinator:this.primaryId,proposals,aggregation}};
    try{
     const result=await this.primary.plan(reconciliationGoal,this._planMessageOptions(options));
     reconciliation={status:result?.ok===false?"failed":"completed",masterId:this.primaryId,result};
@@ -346,7 +376,7 @@ export class OpenMindMasterCouncil {
   }
   const reconciliationFailed=reconciliation?.status==="failed";
   const complete=success===results.length&&!reconciliationFailed;
-  return {ok:success>0,status:complete?"completed":success>0?"partial":"failed",mode:"parallel-domain-planning",coordinator:this.primaryId,maxParallelMasters:this.maxParallelMasters,requestedMaxMasters,effectiveMaxMasters,reconciliation,results};
+  return {ok:success>0,status:complete?"completed":success>0?"partial":"failed",mode:"parallel-domain-planning",coordinator:this.primaryId,maxParallelMasters:this.maxParallelMasters,requestedMaxMasters,effectiveMaxMasters,aggregation:success>0?this.aggregateResults(successfulProposals.map(({masterId,domain,matchedKeyword,result})=>({masterId,domain,matchedKeyword,intent:result?.intent||null,summary:result?.summary||null,plan:result?.plan||null}))):null,reconciliation,results};
  }
  async runIndependent(tasks,{maxConcurrency=this.maxParallelMasters,timeoutMs=this.messageTimeoutMs}={}){
   if(!Array.isArray(tasks)||tasks.length===0)throw new TypeError("tasks must be a non-empty array");if(tasks.length>32)throw new RangeError("runIndependent accepts at most 32 tasks");
