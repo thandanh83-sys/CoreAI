@@ -112,7 +112,7 @@ The API is published only on host loopback. Configure TLS, WAF, network segmenta
 - Compose initializes separate `openmind_admin` and `openmind_runtime` roles. The runtime role receives SELECT/INSERT on audit events and SELECT/INSERT/UPDATE on chain heads only; it receives no UPDATE/DELETE or DDL privileges on audit events. Existing volumes do not rerun init scripts, so apply schema and grants through a controlled migration procedure.
 - Use a separate backup role and immutable off-host backups or an independently controlled retention system. A hash chain detects changes; it is not a digital signature or protection against a database superuser rewriting all history.
 - Configure provider endpoint, model, credentials and outbound network allowlist.
-- Configure modality-specific asset storage and processors. The media router only processes opaque tenant-scoped asset references; no image/audio/video/document model is silently installed.
+- When media is enabled, the host adapter provides PostgreSQL-backed tenant/owner-scoped asset storage and registers the configured OpenAI-compatible image, audio and text-document processors. Uploads return opaque references; PDF and video processing still require separately reviewed adapters.
 - Perform external penetration testing, identity-provider review, authorization review, disaster-recovery tests, load tests and privacy/retention review.
 
 A green CI run verifies repository tests. It cannot prove the security of external extensions, live provider connectivity, production network isolation or a real deployment.
@@ -163,4 +163,4 @@ Backups cover the PostgreSQL database only. Any external object/media store, pro
 
 ## Production acceptance and penetration testing
 
-Use `docs/PRODUCTION_SECURITY_ACCEPTANCE.md` as the evidence checklist. Repository tests are not an independent penetration test. Obtain written authorization and a bounded scope before any external test; do not test provider or third-party infrastructure without separate permission.
+Use `docs/OPENMIND_PRODUCTION_ACCEPTANCE.md` as the evidence checklist. Repository tests are not an independent penetration test. Obtain written authorization and a bounded scope before any external test; do not test provider or third-party infrastructure without separate permission.
