@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { RequestResponseBus } from "./request_response_bus/index.js";
 const DEFAULT_MAX_PAYLOAD_BYTES=256*1024,DEFAULT_TIMEOUT_MS=15000;
 const TYPE_PATTERN=/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/;
@@ -90,3 +90,103 @@ export class IdentityMessageBus {
  close(){if(this.closed)return false;this.closed=true;for(const p of this.participants.values())p.requestBus.close({closeTransport:true});this.participants.clear();return true;}
 }
 export default IdentityMessageBus;
+
+
+/**
+ * Signed HTTP federation transport for IdentityMessageBus.
+ *
+ * Each peer is explicitly trusted by id, URL and shared secret. This adapter
+ * provides authenticated, replay-bounded best-effort delivery; it is not a
+ * durable broker and does not grant execution permissions.
+ */
+export class FederatedHttpTransportHub {
+ constructor({nodeId,peers=[],fetchImpl=globalThis.fetch,now=()=>Date.now(),maxClockSkewMs=30000,
+  maxPayloadBytes=256*1024,maxReplayEntries=10000,onDeliveryError=()=>{}}={}) {
+  if(typeof nodeId!=="string"||!nodeId.trim())throw new TypeError("federation nodeId is required");
+  if(!Array.isArray(peers))throw new TypeError("federation peers must be an array");
+  if(typeof fetchImpl!=="function")throw new TypeError("fetchImpl must be a function");
+  if(typeof now!=="function")throw new TypeError("now must be a function");
+  if(!Number.isSafeInteger(maxClockSkewMs)||maxClockSkewMs<0)throw new RangeError("maxClockSkewMs must be non-negative");
+  if(!Number.isSafeInteger(maxPayloadBytes)||maxPayloadBytes<1)throw new RangeError("maxPayloadBytes must be positive");
+  if(!Number.isSafeInteger(maxReplayEntries)||maxReplayEntries<1)throw new RangeError("maxReplayEntries must be positive");
+  if(typeof onDeliveryError!=="function")throw new TypeError("onDeliveryError must be a function");
+  this.nodeId=nodeId;this.fetchImpl=fetchImpl;this.now=now;this.maxClockSkewMs=maxClockSkewMs;
+  this.maxPayloadBytes=maxPayloadBytes;this.maxReplayEntries=maxReplayEntries;this.onDeliveryError=onDeliveryError;
+  this.peers=new Map();this.connections=new Map();this.remoteRoutes=new Map();this.seenNonces=new Map();this.closed=false;
+  for(const peer of peers){
+   if(!peer||typeof peer.id!=="string"||!peer.id.trim()||typeof peer.url!=="string"||!/^https:\/\//i.test(peer.url)||
+    typeof peer.secret!=="string"||peer.secret.length<32)throw new TypeError("Each federation peer requires id, HTTPS url and a 32+ character secret");
+   if(this.peers.has(peer.id))throw new Error("Duplicate federation peer: "+peer.id);
+   const participantIds=peer.participantIds===undefined?null:peer.participantIds;
+   if(participantIds!==null&&(!Array.isArray(participantIds)||!participantIds.every(x=>typeof x==="string"&&x.trim())))throw new TypeError("peer participantIds must be an array of strings");
+   this.peers.set(peer.id,Object.freeze({id:peer.id,url:peer.url,secret:peer.secret,participantIds:participantIds?new Set(participantIds):null}));
+  }
+ }
+ connect(nodeId){
+  if(this.closed)throw new Error("Federated transport hub is closed");
+  if(typeof nodeId!=="string"||!nodeId.trim())throw new TypeError("transport nodeId is required");
+  if(this.connections.has(nodeId))throw new Error("Transport node is already connected: "+nodeId);
+  const listeners=new Set(),hub=this;this.connections.set(nodeId,listeners);let closed=false;
+  return {
+   send(message){if(closed)throw new Error("Transport connection is closed");hub._send(message,nodeId);},
+   subscribe(listener){if(closed)throw new Error("Transport connection is closed");if(typeof listener!=="function")throw new TypeError("listener must be a function");listeners.add(listener);return()=>listeners.delete(listener);},
+   close(){if(closed)return false;closed=true;listeners.clear();hub.connections.delete(nodeId);return true;}
+  };
+ }
+ _deliverLocal(message){
+  const targets=message.to==="all"?[...this.connections.entries()].filter(([id])=>id!==message.from).map(([,set])=>set):
+   [this.connections.get(message.to)].filter(Boolean);
+  for(const set of targets)for(const listener of [...set]){try{listener(message);}catch{/* isolate local subscribers */}}
+ }
+ _signature(secret,timestamp,nonce,message){
+  return createHmac("sha256",secret).update(String(timestamp)+"\n"+nonce+"\n"+JSON.stringify(message)).digest("hex");
+ }
+ _send(message,fromNodeId){
+  if(!message||typeof message!=="object"||Array.isArray(message))throw new TypeError("federation message must be an object");
+  const serialized=JSON.stringify(message);
+  if(Buffer.byteLength(serialized,"utf8")>this.maxPayloadBytes)throw new RangeError("Federation message exceeds payload limit");
+  if(message.from!==fromNodeId)throw new Error("Federation sender identity does not match transport connection");
+  const localTarget=message.to==="all"||this.connections.has(message.to);
+  if(localTarget)this._deliverLocal(message);
+  if(message.to!=="all"&&localTarget)return;
+  let targets;
+  if(message.to==="all")targets=[...this.peers.values()];
+  else {
+   const routedPeer=this.remoteRoutes.get(message.to);
+   targets=routedPeer?[this.peers.get(routedPeer)].filter(Boolean):[...this.peers.values()].filter(peer=>!peer.participantIds||peer.participantIds.has(message.to));
+  }
+  for(const peer of targets)this._post(peer,message);
+ }
+ async _post(peer,message){
+  const timestamp=this.now(),nonce=randomUUID(),signature=this._signature(peer.secret,timestamp,nonce,message);
+  try{
+   const response=await this.fetchImpl(peer.url,{method:"POST",headers:{"content-type":"application/json",
+    "x-openmind-peer":this.nodeId,"x-openmind-timestamp":String(timestamp),"x-openmind-nonce":nonce,
+    "x-openmind-signature":signature},body:JSON.stringify(message)});
+   if(!response?.ok)throw new Error("Federation peer returned HTTP "+(response?.status??"unknown"));
+  }catch(error){try{this.onDeliveryError({peerId:peer.id,messageId:message.requestId||null,error:error instanceof Error?error.message:String(error)});}catch{/* isolate telemetry */}}
+ }
+ accept({peerId,timestamp,nonce,signature,message}={}){
+  if(this.closed)return {ok:false,code:"FEDERATION_HUB_CLOSED"};
+  const peer=this.peers.get(peerId);
+  if(!peer)return {ok:false,code:"UNKNOWN_FEDERATION_PEER"};
+  if(!Number.isFinite(Number(timestamp))||Math.abs(this.now()-Number(timestamp))>this.maxClockSkewMs)return {ok:false,code:"FEDERATION_TIMESTAMP_REJECTED"};
+  if(typeof nonce!=="string"||nonce.length<16||nonce.length>128||typeof signature!=="string"||!/^[a-f0-9]{64}$/i.test(signature))return {ok:false,code:"FEDERATION_AUTH_HEADERS_INVALID"};
+  if(!message||typeof message!=="object"||Array.isArray(message)||typeof message.from!=="string"||typeof message.to!=="string")return {ok:false,code:"FEDERATION_MESSAGE_INVALID"};
+  let serialized;try{serialized=JSON.stringify(message);}catch{return {ok:false,code:"FEDERATION_MESSAGE_INVALID"};}
+  if(Buffer.byteLength(serialized,"utf8")>this.maxPayloadBytes)return {ok:false,code:"FEDERATION_PAYLOAD_TOO_LARGE"};
+  if(peer.participantIds&&!peer.participantIds.has(message.from))return {ok:false,code:"FEDERATION_SENDER_NOT_ALLOWED"};
+  const expected=this._signature(peer.secret,Number(timestamp),nonce,message);
+  const supplied=Buffer.from(signature,"hex"),wanted=Buffer.from(expected,"hex");
+  if(supplied.length!==wanted.length||!timingSafeEqual(supplied,wanted))return {ok:false,code:"FEDERATION_SIGNATURE_INVALID"};
+  const replayKey=peerId+":"+nonce;
+  if(this.seenNonces.has(replayKey))return {ok:false,code:"FEDERATION_REPLAY_REJECTED"};
+  if(this.seenNonces.size>=this.maxReplayEntries)this.seenNonces.delete(this.seenNonces.keys().next().value);
+  this.seenNonces.set(replayKey,Number(timestamp));
+  this.remoteRoutes.set(message.from,peerId);
+  if(message.to==="all"||this.connections.has(message.to))this._deliverLocal(message);
+  return {ok:true,code:"FEDERATION_MESSAGE_ACCEPTED",deliveredTo:message.to};
+ }
+ listPeers(){return [...this.peers.values()].map(({id,url,participantIds})=>({id,url,participantIds:participantIds?[...participantIds]:null}));}
+ close(){if(this.closed)return false;this.closed=true;this.connections.clear();this.remoteRoutes.clear();this.seenNonces.clear();return true;}
+}
