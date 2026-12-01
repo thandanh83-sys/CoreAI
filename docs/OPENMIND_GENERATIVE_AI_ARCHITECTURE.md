@@ -106,7 +106,7 @@ flowchart TB
 | Memory & Knowledge | Retrieve scoped knowledge and maintain bounded state | Existing local knowledge and memory components; vector retrieval/distributed memory are not implied |
 | Provider Router | Select an explicitly registered model adapter | Provider configuration is host/environment-owned; connectivity must be probed separately |
 | Event & Audit | Correlate lifecycle and governed execution | EventBus is telemetry; HostAgent AuditLogger is local metadata journaling |
-| Multimodal | Process image/audio/video/document references | Requires explicit modality handler, tenant-aware asset storage and authorization |
+| Multimodal | Process image/audio/document asset references before planning | Built-in tenant/owner-scoped PostgreSQL asset store and authenticated upload API; optional custom adapters for PDF/video |
 
 ## 6. Runtime API
 
@@ -118,7 +118,13 @@ flowchart TB
 - `runtime.runLiterarySpecialist(options)` — invoke the available domain specialist network.
 - `runtime.search(query, options)`, `runtime.getStatus()`, `runtime.getArchitecture()` — read-only discovery and diagnostics.
 
-## 7. Implementation status — do not overstate
+## 7. Multimodal asset ingress
+
+When OPENMIND_MEDIA_ENABLED=true, the host adapter creates a PostgreSQL-backed MediaCapabilityRouter unless a reviewed custom router is supplied. Authenticated clients upload raw bytes to POST /v1/assets?mediaType=image|audio|document; the service validates MIME allowlists, basic file signatures/UTF-8, byte budgets, trusted principal, tenant and owner scope, and SHA-256 before returning an opaque asset_ref. The normal POST /v1/requests path resolves the reference only for the same owner and tenant. Generated speech assets use the same storage. Runtime database grants are SELECT/INSERT only.
+
+The built-in adapters cover PNG/JPEG/WebP/GIF description, MPEG/WAV/OGG/WebM transcription, speech synthesis, and UTF-8 text/Markdown/CSV/JSON extraction. PDF parsing, video frame extraction, cross-user sharing, retention deletion and external asset CDN delivery are not included by default.
+
+## 8. Implementation status — do not overstate
 
 | Capability | Status | Qualification |
 |---|---|---|
@@ -129,8 +135,8 @@ flowchart TB
 | Specialist and bot collaboration | Implemented with limits | Only registered handlers; bounded delegation |
 | Knowledge and catalog grounding | Implemented with limits | Existing lexical/local retrieval is not automatically vector RAG |
 | Plan approval and HostAgent execution | Implemented with limits | Trusted host verifier, policies, handlers and audit hooks must be injected |
-| Multimodal processing | Implemented with limits | OpenAI-compatible image/audio and text-document adapters are opt-in; PDF parsing and video frame extraction require host adapters |
-| Platform Profiler and Ingress Security Proxy | Implemented with limits | Concrete request metadata profiler and request-level guard; not a network firewall/WAF |
+| Multimodal processing | Implemented with limits | Built-in PostgreSQL asset store and authenticated upload route; image/audio/text-document adapters are opt-in; PDF/video remain separate adapters |
+| Platform Profiler and Ingress Security Proxy | Implemented with limits | Default request pipeline runs both stages; production requires distributed-audit health before request processing; these are not a network firewall/WAF |
 | Network ingress/egress proxy | Not provided by this application runtime | Model gateway is a separate narrow loopback adapter; catalog proxy entries are not deployed proxies |
 | Shared transactional audit ledger | Adapter implemented; deployment configured | PostgreSQL row-lock/transaction adapter plus schema and real PostgreSQL CI test; production DB, backup and permissions are deployment-owned |
 | Async distributed job execution | Not implemented | Requires a queue/worker adapter |
