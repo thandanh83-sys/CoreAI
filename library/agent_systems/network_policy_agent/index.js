@@ -250,6 +250,7 @@ export const NetworkPolicyAgent = {
 };
 
 NetworkPolicyAgent.agentInfo = {
+  id:"agent:network-policy",
   key: "network-policy",
   name: "Network Policy Agent",
   description: "Read-only assistant for reviewing proxy, DNS, ad-block and privacy policy profiles.",
