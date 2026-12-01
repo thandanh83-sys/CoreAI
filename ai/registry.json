@@ -10,7 +10,8 @@
     "skill_prompt_pairs": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
     "components": "CATALOG/index.json",
     "dependencies": "CATALOG/dependencies.json",
-    "task_bot_skill_prompt_pairs": "agents/bots/skill-prompt-registry.json"
+    "task_bot_skill_prompt_pairs": "agents/bots/skill-prompt-registry.json",
+    "non_generative_competency_training": "library/ai_systems/index.js#NonGenerativeAICompetencyTrainingSystem"
   },
   "groups": {
     "agents": {
@@ -109,6 +110,40 @@
       "governance": "library/governance/",
       "host_agent": "library/agent_systems/host_agent/",
       "request_validation": "library/validation_and_safety/platform_request_validator/"
+    },
+    "non_generative_training": {
+      "runtime": "library/ai_systems/index.js",
+      "core_service_id": "openmind.nonGenerativeAICompetencyTraining",
+      "registry": "library/ai_systems/index.js#NonGenerativeAIRegistry",
+      "scope": {
+        "registered_agents": 6,
+        "task_bots": 9,
+        "non_generative_ai_modules": 9,
+        "domain_expert_networks": 1,
+        "total_targets": 25
+      },
+      "competencies": [
+        "domain_expertise",
+        "synthesis",
+        "collaboration",
+        "information_management",
+        "psychological_communication",
+        "question_answering",
+        "reading_comprehension",
+        "presentation",
+        "language",
+        "evidence_calibration"
+      ],
+      "exclusions": [
+        "openmind-primary",
+        "generative-runtime",
+        "foundation-models",
+        "model-provider-router",
+        "provider-adapters",
+        "generative-teacher-pipeline"
+      ],
+      "status": "CURRICULUM_AND_EVALUATION_CONTRACTS_READY_HELD_OUT_RUNS_AND_HUMAN_REVIEW_PENDING",
+      "note": "Curricula and checkpoint evaluators do not themselves execute model training or update weights. Classical ML training requires approved host-provided data and the algorithm's fit/update API. Task bots may have optional generative conversation dependencies; base Generative AI weights are excluded."
     }
   },
   "organization_rules": [
