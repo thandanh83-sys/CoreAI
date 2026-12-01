@@ -1,7 +1,7 @@
 # OpenMind — Per-file Architecture Map
 
-**Branch:** `main` · **Snapshot base:** `bd7b40c96a30a4e044016a3a171b6f0359dbb119` · **Verified:** 2026-12-01  
-**Coverage:** **1,035 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
+**Branch:** `main` · **Snapshot base:** `72f84565f5cfe4ef084662786291721625bec3fe` · **Verified:** 2026-12-01  
+**Coverage:** **1,043 tracked parent-repository file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ This catalog assigns every tracked parent-repository file a persistent stable ID
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins, an ordered shard index and a persistent stable-identity ledger. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide and its own shard record.** The result is 1,035 unique records across 13 shards.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins, an ordered shard index and a persistent stable-identity ledger. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide, submodule inventory records and its own shard record.** The result is 1,043 unique records across 13 shards. The 64 pinned upstream repositories also have separate tree inventories in `CATALOG/submodules/inventory/part-001.json` through `part-008.json`; these record pinned tree metadata, counts, top-level paths and selected key files, not a completed line-by-line review of every upstream file.
 
 The validator loads all shards and checks record count, unique legacy path IDs, stable-identity ledger coverage and uniqueness, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -59,7 +59,7 @@ The validator loads all shards and checks record count, unique legacy path IDs, 
 | Proxy references | 200 | Reference taxonomy, not 200 live gateways |
 | Submodule pointers | 64 | Pinned repositories; inner trees are outside the parent inventory |
 
-**Review state:** 234 file records are flagged for content review. Task-bot Skills and Prompts are indexed as separate files with unique IDs and one-to-one links. They remain review-required and do not auto-activate in runtime. Read source, tests and actual consumers before promoting runtime/composability claims.
+**Review state:** 204 parent-repository file records are flagged for content review. Task-bot Skills and Prompts are indexed as separate files with unique IDs and one-to-one links. They remain review-required and do not auto-activate in runtime. Read source, tests and actual consumers before promoting runtime/composability claims.
 
 ## Runtime identity and collaboration
 
