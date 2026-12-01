@@ -44,6 +44,7 @@ Export these variables in the deployment environment (or a protected environment
 - `OPENMIND_BASE_URL`: HTTPS OpenAI-compatible model endpoint reachable from the container.
 - `OPENMIND_MODEL`: exact model ID exposed by that endpoint.
 - `OPENMIND_API_KEY`: provider credential, when required.
+- `OPENMIND_REQUIRE_TENANT=true`: require the authenticator to supply a tenant ID for every request (default in Compose).
 - `OPENMIND_MEDIA_ENABLED=true`: optional opt-in to the built-in image description, audio transcription/synthesis and text-only document adapters. Requires a host-provided `MediaCapabilityRouter` with tenant-aware asset resolution and generated-asset storage. PDF parsing and video frame extraction remain separate reviewed adapters.
 
 The built-in provider refuses non-loopback HTTP endpoints. Use HTTPS for remote model servers. A local model server must be attached to a private container network and configured through a reviewed adapter; do not assume `127.0.0.1` inside the API container refers to the host.
