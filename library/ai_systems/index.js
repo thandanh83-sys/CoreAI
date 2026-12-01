@@ -153,7 +153,7 @@ const MODEL_PROFILES = Object.freeze({
 });
 
 const NATIVE_AGENT_PROFILE = Object.freeze({
-  id:"agent:native-bot-capabilities", targetType:"registered-agent",
+  id:"agent:native-bot-capabilities", key:"native-bot-capabilities", targetType:"registered-agent",
   name:"OpenMind Native Bot Capability Agent",
   specialty:"Deterministic and bounded task capabilities",
   requiredCompetencyIds:["domain_expertise","synthesis","collaboration","information_management","question_answering","reading_comprehension","presentation","evidence_calibration","bounded_input_validation","structured_output","capability_contracts"],
