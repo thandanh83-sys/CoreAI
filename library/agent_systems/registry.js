@@ -6,6 +6,7 @@ import { FileIdentityRegistry } from "../core_systems/file_identity_registry.js"
 import { IdentityMessageBus } from "../core_systems/identity_message_bus.js";
 import { OpenMindIdentityRuntime } from "../core_systems/identity_runtime.js";
 import { defaultAgentCompetencyTraining } from "./registered_agent_competency_training/index.js";
+import { defaultNonGenerativeAICompetencyTraining } from "../ai_systems/index.js";
 
 const libraryRoot = resolve(fileURLToPath(new URL("..",import.meta.url)));
 const repositoryRoot = resolve(libraryRoot,"..");
@@ -166,6 +167,22 @@ export const AgentRegistry = {
   },
   buildCompetencyInstructions(agentKey, options) { return defaultAgentCompetencyTraining.buildInstructions(agentKey, options); },
   evaluateCompetencyCheckpoint(agentKey, report) { return defaultAgentCompetencyTraining.evaluateCheckpoint(agentKey, report); },
+
+  getUniversalCompetencyCoverageReport() {
+    return defaultNonGenerativeAICompetencyTraining.getCoverageReport();
+  },
+  getUniversalCompetencyTrainingPlan(targetId) {
+    return defaultNonGenerativeAICompetencyTraining.getTrainingPlan(targetId);
+  },
+  getUniversalCompetencyStatus(targetId) {
+    return defaultNonGenerativeAICompetencyTraining.getStatus(targetId);
+  },
+  buildUniversalTrainingGuide(targetId) {
+    return defaultNonGenerativeAICompetencyTraining.buildTrainingGuide(targetId);
+  },
+  evaluateUniversalCompetencyCheckpoint(targetId, report) {
+    return defaultNonGenerativeAICompetencyTraining.evaluateCheckpoint(targetId, report);
+  },
 
   listCapabilities() {
     const components = componentRegistry.list({type:"agent",enabledOnly:true});
@@ -380,6 +397,12 @@ export async function createOpenMindMasterNetwork(options = {}) {
   const existingIdentityRuntime=core.getService("identityRuntime");
   if(existingIdentityRuntime!==identityRuntime)core.registerService("identityRuntime",identityRuntime,{replace:Boolean(existingIdentityRuntime)});
   council.identityRuntime=identityRuntime;
+  const trainingServiceId="openmind.nonGenerativeAICompetencyTraining";
+  const existingTrainingService=core.getService(trainingServiceId);
+  if(existingTrainingService!==defaultNonGenerativeAICompetencyTraining) {
+   core.registerService(trainingServiceId,defaultNonGenerativeAICompetencyTraining,{replace:Boolean(existingTrainingService)});
+  }
+  council.nonGenerativeAICompetencyTraining=defaultNonGenerativeAICompetencyTraining;
   return council;
 }
 /**
