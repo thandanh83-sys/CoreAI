@@ -1,6 +1,6 @@
 # OpenMind — Runtime Architecture & Collaboration Map
 
- > **Normative HLD:** [OPENMIND_UNIFIED_RUNTIME_HLD.md](OPENMIND_UNIFIED_RUNTIME_HLD.md) là bản thiết kế chuẩn cho vòng đời request, 5 lớp trách nhiệm, governance và audit. Tài liệu này giữ vai trò bản đồ runtime/collaboration chi tiết và master map toàn hệ sinh thái; nếu có khác biệt về luồng xử lý chuẩn, ưu tiên HLD.
+> **Normative HLD:** [OPENMIND_UNIFIED_RUNTIME_HLD.md](OPENMIND_UNIFIED_RUNTIME_HLD.md) là bản thiết kế chuẩn cho vòng đời request, 5 lớp trách nhiệm, governance và audit. Tài liệu này giữ vai trò bản đồ runtime/collaboration chi tiết và master map toàn hệ sinh thái; nếu có khác biệt về luồng xử lý chuẩn, ưu tiên HLD.
 
 > **Purpose:** mô tả cách các thành phần OpenMind tiếp nhận yêu cầu, phối hợp, tổng hợp, kiểm định và trả kết quả; đồng thời phân biệt implementation hiện có với adapter/đích triển khai.
 
