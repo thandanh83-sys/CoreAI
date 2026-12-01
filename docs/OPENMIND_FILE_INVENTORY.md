@@ -48,9 +48,10 @@ This page explains the top-level repository layout. The complete machine-readabl
 | `scripts/` | 17 |
 | `experiments/` | 13 |
 | `schemas/` | 12 |
-| `configs/` | 12 |
+| `configs/` | 11 |
 | `training-data/` | 9 |
 | `pages/` | 5 |
+| `tools/` | 5 |
 
 ## How to inspect
 

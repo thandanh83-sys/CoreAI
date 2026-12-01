@@ -15,7 +15,7 @@ This catalog assigns every tracked parent-repository file a stable ID, entity cl
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–010 are preserved. **Part-011 adds the 108 paths missing from the previous inventory plus this repository-map document and the shard itself.** The result is 1,020 records across 12 shards.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the 12 Bot Skill/competency benchmark files that were not yet indexed, five AI organization files and its own shard record.** The result is 1,020 records across 12 shards.
 
 The validator loads all shards and checks record count, stable IDs, unique paths, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -57,7 +57,7 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | Proxy references | 200 | Reference taxonomy, not 200 live gateways |
 | Submodule pointers | 64 | Pinned repositories; inner trees are outside the parent inventory |
 
-**Review state:** 225 file records are flagged for content review. New entries in part-012 includes the newly discovered Bot Skill and benchmark paths as path-only evidence unless the resource is the map document or generated shard itself. Read source, tests and actual consumers before promoting runtime/composability claims.
+**Review state:** 225 file records are flagged for content review. New entries in part-012 include the Bot Skill and benchmark paths as path-only evidence; review the source content and consumers before promoting runtime/composability claims. Read source, tests and actual consumers before promoting runtime/composability claims.
 
 ## Per-file contract
 
