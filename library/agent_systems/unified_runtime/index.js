@@ -1,0 +1,218 @@
+import {randomUUID} from "node:crypto";
+
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const requiredMethod = (value, method, name) => {
+  if (!value || typeof value[method] !== "function") throw new TypeError(name + " must implement " + method + "()");
+};
+const normalizeResult = value => isRecord(value) ? value : {value};
+
+export class UnifiedRuntime {
+  constructor({
+    requestValidator,
+    platformProfiler,
+    ingressSecurityProxy,
+    metaOrchestrator,
+    specialistAI,
+    agentBotDispatcher,
+    contextRanker,
+    governanceGate,
+    hostAgent,
+    outputEgress,
+    auditLogger = null,
+    clock = () => new Date(),
+    maxFeedbackRounds = 2
+  } = {}) {
+    requiredMethod(requestValidator, "assertAuthenticatedPrincipal", "requestValidator");
+    requiredMethod(platformProfiler, "profile", "platformProfiler");
+    requiredMethod(ingressSecurityProxy, "inspect", "ingressSecurityProxy");
+    requiredMethod(metaOrchestrator, "plan", "metaOrchestrator");
+    requiredMethod(specialistAI, "evaluate", "specialistAI");
+    requiredMethod(agentBotDispatcher, "evaluate", "agentBotDispatcher");
+    requiredMethod(contextRanker, "synthesize", "contextRanker");
+    requiredMethod(governanceGate, "evaluate", "governanceGate");
+    if (!hostAgent || (typeof hostAgent.run !== "function" && typeof hostAgent.runApprovedPlan !== "function")) {
+      throw new TypeError("hostAgent must implement run() or runApprovedPlan()");
+    }
+    requiredMethod(outputEgress, "process", "outputEgress");
+    if (auditLogger !== null) requiredMethod(auditLogger, "record", "auditLogger");
+    if (typeof clock !== "function") throw new TypeError("clock must be a function");
+    if (!Number.isInteger(maxFeedbackRounds) || maxFeedbackRounds < 0 || maxFeedbackRounds > 5) {
+      throw new RangeError("maxFeedbackRounds must be between 0 and 5");
+    }
+    Object.assign(this, {
+      requestValidator, platformProfiler, ingressSecurityProxy, metaOrchestrator,
+      specialistAI, agentBotDispatcher, contextRanker, governanceGate, hostAgent,
+      outputEgress, auditLogger, clock, maxFeedbackRounds
+    });
+  }
+
+  async _audit({principal, requestId, decision, reasonCode, capability = "runtime.request", actionId = "request"}) {
+    if (!this.auditLogger) return;
+    await this.auditLogger.record({
+      scopeId: principal.scopeId || principal.tenantId || principal.id,
+      actorId: principal.id,
+      eventType: "runtime-governance",
+      actionId,
+      capability,
+      decision,
+      reasonCode,
+      eventId: randomUUID().toLowerCase()
+    });
+  }
+
+  _safeFailure(code, stage, requestId, details = {}) {
+    return {ok: false, status: "safe_failure", code, stage, requestId, ...details};
+  }
+
+  async handle(envelope, {trustedPrincipal, signal = null} = {}) {
+    const requestId = isRecord(envelope) && typeof envelope.requestId === "string" ? envelope.requestId : null;
+    let principal;
+    try {
+      principal = this.requestValidator.assertAuthenticatedPrincipal(envelope, trustedPrincipal);
+    } catch (error) {
+      return this._safeFailure(error.code || "REQUEST_REJECTED", "request-preflight", requestId, {
+        issues: Array.isArray(error.issues) ? error.issues : undefined
+      });
+    }
+
+    if (signal?.aborted) return this._safeFailure("REQUEST_CANCELLED", "request-preflight", requestId);
+    const now = this.clock();
+    if (!(now instanceof Date) || !Number.isFinite(now.getTime())) throw new TypeError("clock must return a valid Date");
+    if (envelope.deadlineAt && Date.parse(envelope.deadlineAt) <= now.getTime()) {
+      await this._audit({principal, requestId, decision: "denied", reasonCode: "deadline-expired"});
+      return this._safeFailure("DEADLINE_EXPIRED", "request-preflight", requestId);
+    }
+
+    let profile;
+    try {
+      profile = await this.platformProfiler.profile({envelope, principal, signal});
+      const ingress = await this.ingressSecurityProxy.inspect({envelope, principal, profile, signal});
+      if (!ingress || ingress.allowed !== true) {
+        await this._audit({principal, requestId, decision: "denied", reasonCode: ingress?.code || "ingress-denied"});
+        return this._safeFailure(ingress?.code || "INGRESS_DENIED", "ingress-security", requestId);
+      }
+    } catch (error) {
+      await this._audit({principal, requestId, decision: "denied", reasonCode: "ingress-check-failed"});
+      return this._safeFailure("INGRESS_CHECK_FAILED", "ingress-security", requestId);
+    }
+
+    const request = {
+      requestId,
+      envelope,
+      principal,
+      profile,
+      signal,
+      goal: {intent: envelope.task.intent || "general-task", text: envelope.task.description},
+      input: envelope.input,
+      context: envelope.context || {},
+      requestedCapabilities: envelope.task.requestedCapabilities || []
+    };
+
+    let plan;
+    try {
+      plan = await this.metaOrchestrator.plan(request);
+      if (!isRecord(plan) || plan.ok === false || !plan.plan) {
+        await this._audit({principal, requestId, decision: "denied", reasonCode: plan?.code || "planning-failed"});
+        return this._safeFailure(plan?.code || "PLAN_UNAVAILABLE", "meta-orchestrator", requestId);
+      }
+    } catch {
+      await this._audit({principal, requestId, decision: "denied", reasonCode: "planning-exception"});
+      return this._safeFailure("PLANNING_FAILED", "meta-orchestrator", requestId);
+    }
+
+    let synthesis;
+    let governance;
+    for (let round = 0; round <= this.maxFeedbackRounds; round += 1) {
+      if (signal?.aborted) return this._safeFailure("REQUEST_CANCELLED", "intelligence", requestId);
+      let specialist;
+      let agents;
+      try {
+        [specialist, agents] = await Promise.all([
+          this.specialistAI.evaluate({...request, plan, round}),
+          this.agentBotDispatcher.evaluate({...request, plan, round})
+        ]);
+        synthesis = await this.contextRanker.synthesize({
+          ...request, plan, specialist: normalizeResult(specialist), agents: normalizeResult(agents), round
+        });
+      } catch {
+        return this._safeFailure("INTELLIGENCE_STAGE_FAILED", "intelligence", requestId);
+      }
+
+      try {
+        governance = await this.governanceGate.evaluate({
+          ...request, plan, synthesis, round,
+          planDigest: plan.digest || null
+        });
+      } catch {
+        await this._audit({principal, requestId, decision: "denied", reasonCode: "governance-check-failed"});
+        return this._safeFailure("GOVERNANCE_CHECK_FAILED", "governance", requestId);
+      }
+
+      if (governance?.decision === "allow") break;
+      if (governance?.decision === "deny") {
+        await this._audit({principal, requestId, decision: "denied", reasonCode: governance.reasonCode || "policy-denied"});
+        return this._safeFailure(governance.code || "GOVERNANCE_DENIED", "governance", requestId);
+      }
+      if (governance?.decision !== "revise" || round === this.maxFeedbackRounds ||
+          typeof this.metaOrchestrator.revise !== "function") {
+        await this._audit({principal, requestId, decision: "denied", reasonCode: "governance-revision-exhausted"});
+        return this._safeFailure("GOVERNANCE_REVISION_EXHAUSTED", "governance", requestId);
+      }
+      try {
+        plan = await this.metaOrchestrator.revise({ ...request, plan, synthesis, decision: governance });
+        if (!isRecord(plan) || plan.ok === false || !plan.plan) {
+          return this._safeFailure("PLAN_REVISION_FAILED", "meta-orchestrator", requestId);
+        }
+      } catch {
+        return this._safeFailure("PLAN_REVISION_FAILED", "meta-orchestrator", requestId);
+      }
+    }
+
+    if (governance?.decision !== "allow") {
+      await this._audit({principal, requestId, decision: "denied", reasonCode: "governance-not-approved"});
+      return this._safeFailure("GOVERNANCE_NOT_APPROVED", "governance", requestId);
+    }
+
+    // The only side-effect boundary: candidates and specialist outputs are never executable.
+    let execution;
+    try {
+      await this._audit({principal, requestId, decision: "allowed", reasonCode: "governance-approved"});
+      const approved = {
+        plan,
+        planDigest: plan.digest || null,
+        governanceDecision: governance,
+        synthesis,
+        requestId
+      };
+      execution = typeof this.hostAgent.runApprovedPlan === "function"
+        ? await this.hostAgent.runApprovedPlan(approved, {principal, input: envelope.input, context: envelope.context || {}, signal})
+        : await this.hostAgent.run(
+            {intent: request.goal.intent, requestedCapabilities: request.requestedCapabilities},
+            {principal, input: envelope.input, context: envelope.context || {}, signal, planApproval: governance.approval || null, approvedPlan: approved}
+          );
+    } catch {
+      await this._audit({principal, requestId, decision: "failed", reasonCode: "host-execution-failed"});
+      return this._safeFailure("HOST_EXECUTION_FAILED", "host-execution", requestId);
+    }
+
+    if (!isRecord(execution) || execution.ok !== true) {
+      await this._audit({principal, requestId, decision: "failed", reasonCode: execution?.code || "execution-not-completed"});
+      return this._safeFailure(execution?.code || "EXECUTION_NOT_COMPLETED", "host-execution", requestId, {
+        executionStatus: execution?.status || "unknown"
+      });
+    }
+
+    try {
+      const output = await this.outputEgress.process({request, execution, synthesis, plan});
+      return {ok: true, status: "completed", requestId, output, execution: {
+        status: execution.status || "completed",
+        runId: execution.runId || null
+      }};
+    } catch {
+      await this._audit({principal, requestId, decision: "failed", reasonCode: "output-egress-failed"});
+      return this._safeFailure("OUTPUT_EGRESS_FAILED", "output-egress", requestId);
+    }
+  }
+}
+
+export default UnifiedRuntime;
