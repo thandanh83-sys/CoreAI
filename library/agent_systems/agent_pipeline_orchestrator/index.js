@@ -278,7 +278,8 @@ export class OpenMindMasterCouncil {
   if(this.masters.has(id))throw new Error("Duplicate Master id: "+id);
   if(normalizedRole==="primary"&&[...this.masters.values()].some(x=>x.role==="primary"))throw new Error("Master council already has a primary");
   const domainName=typeof domain==="string"&&domain.trim()?domain.trim():id.replace(/-master$/,"");
-  const record=Object.freeze({id,role:normalizedRole,tier:normalizedRole==="primary"?"primary":"secondary",priority,keywords:Object.freeze(keywords.map(x=>x.trim())),domain:domainName,fileId,master});
+  const parentId=normalizedRole==="primary"?null:this.primaryId;
+  const record=Object.freeze({id,role:normalizedRole,tier:normalizedRole==="primary"?"primary":"secondary",parentId,priority,keywords:Object.freeze(keywords.map(x=>x.trim())),domain:domainName,fileId,master});
   this.masters.set(id,record);if(normalizedRole==="primary"){this.primaryId=id;this.primary=master;}
   this.messageBus.register({id:"om-master:"+id,fileId,role:"master-"+record.tier,domain:domainName,
    allowedTypes:["master.describe","master.plan","master.run","master.message"],eventTypes:["master.broadcast"],handler:envelope=>this._handleMasterMessage(record,envelope)});
@@ -286,7 +287,7 @@ export class OpenMindMasterCouncil {
  }
  async _handleMasterMessage(record,envelope){
   const master=record.master,payload=envelope.payload||{};
-  if(envelope.type==="master.describe")return {id:record.id,role:record.role,tier:record.tier,domain:record.domain,priority:record.priority,fileId:record.fileId,keywords:[...record.keywords]};
+  if(envelope.type==="master.describe")return {id:record.id,role:record.role,tier:record.tier,parentId:record.parentId,domain:record.domain,priority:record.priority,fileId:record.fileId,keywords:[...record.keywords]};
   if(envelope.type==="master.plan")return master.plan(payload.goal||{},payload.options||{});
   if(envelope.type==="master.run")return master.run(payload.goal||{},payload.options||{});
   if(envelope.type==="master.message"){if(typeof master.receiveMessage==="function")return master.receiveMessage(payload,{from:envelope.from,traceId:envelope.traceId});return {ok:true,status:"received",masterId:record.id,domain:record.domain};}
@@ -297,16 +298,17 @@ export class OpenMindMasterCouncil {
   return Array.from(value.normalize("NFD")).filter(c=>{const n=c.codePointAt(0);return n<768||n>879;}).join("").toLocaleLowerCase();}
  resolveAll(goal,{maxMasters=this.maxParallelMasters}={}){
   if(!Number.isSafeInteger(maxMasters)||maxMasters<1)throw new RangeError("maxMasters must be positive");
+  const boundedMaxMasters=Math.min(maxMasters,this.maxParallelMasters);
   const text=this._normalizeText(goal),matches=[];
   for(const record of this.masters.values()){if(record.role!=="specialist")continue;let best=null;
    for(const keyword of record.keywords){const normalized=this._normalizeText(keyword);if(normalized&&text.includes(normalized)&&(!best||normalized.length>best.length))best=normalized;}
    if(best)matches.push({record,score:best.length});}
   matches.sort((a,b)=>b.score-a.score||b.record.priority-a.record.priority||a.record.id.localeCompare(b.record.id));
-  if(!matches.length){const p=this.masters.get(this.primaryId);return [{id:p.id,role:p.role,tier:p.tier,domain:p.domain,priority:p.priority,matchedKeyword:null,fileId:p.fileId}];}
-  return matches.slice(0,maxMasters).map(({record,score})=>({id:record.id,role:record.role,tier:record.tier,domain:record.domain,priority:record.priority,matchedKeyword:record.keywords.find(k=>text.includes(this._normalizeText(k)))||null,specificity:score,fileId:record.fileId}));
+  if(!matches.length){const p=this.masters.get(this.primaryId);return [{id:p.id,role:p.role,tier:p.tier,parentId:p.parentId,domain:p.domain,priority:p.priority,matchedKeyword:null,fileId:p.fileId}];}
+  return matches.slice(0,boundedMaxMasters).map(({record,score})=>({id:record.id,role:record.role,tier:record.tier,parentId:record.parentId,domain:record.domain,priority:record.priority,matchedKeyword:record.keywords.find(k=>text.includes(this._normalizeText(k)))||null,specificity:score,fileId:record.fileId}));
  }
  resolve(goal){return this.resolveAll(goal,{maxMasters:1})[0];}
- listMasters(){return [...this.masters.values()].map(({id,role,tier,priority,keywords,domain,fileId,master})=>({id,role,tier,priority,keywords:[...keywords],domain,fileId,coreId:master.core?.id||null}));}
+ listMasters(){return [...this.masters.values()].map(({id,role,tier,parentId,priority,keywords,domain,fileId,master})=>({id,role,tier,parentId,priority,keywords:[...keywords],domain,fileId,coreId:master.core?.id||null}));}
  async sendMessage(masterId,{fromMasterId=this.primaryId,type="master.message",payload={},timeoutMs=this.messageTimeoutMs}={}){
   if(!this.masters.has(masterId))return {ok:false,status:"rejected",code:"UNKNOWN_MASTER"};if(!this.masters.has(fromMasterId))return {ok:false,status:"rejected",code:"UNKNOWN_SENDER_MASTER"};
   return this.messageBus.request({from:"om-master:"+fromMasterId,to:"om-master:"+masterId,type,payload,timeoutMs});}
@@ -314,7 +316,10 @@ export class OpenMindMasterCouncil {
   return this.messageBus.publish({from:"om-master:"+fromMasterId,type,payload,to:"all"});}
  _planMessageOptions(options={}){const result={};for(const key of ["principal","requestId","metadata"])if(options[key]!==undefined)result[key]=options[key];return result;}
  async planTogether(goal={},options={}){
-  const routes=this.resolveAll(goal,{maxMasters:options.maxMasters??this.maxParallelMasters});
+  const requestedMaxMasters=options.maxMasters??this.maxParallelMasters;
+  if(!Number.isSafeInteger(requestedMaxMasters)||requestedMaxMasters<1)throw new RangeError("maxMasters must be positive");
+  const effectiveMaxMasters=Math.min(requestedMaxMasters,this.maxParallelMasters);
+  const routes=this.resolveAll(goal,{maxMasters:effectiveMaxMasters});
   if(routes.length===1&&routes[0].role==="primary"){const result=await this.primary.plan(goal,this._planMessageOptions(options));
    return {ok:result?.ok!==false,status:result?.ok===false?"failed":"completed",mode:"primary-only",coordinator:this.primaryId,results:[{masterId:this.primaryId,domain:"global",status:"fulfilled",result}]};}
   const results=await Promise.all(routes.map(async route=>{
@@ -323,11 +328,12 @@ export class OpenMindMasterCouncil {
    if(!message.ok)return {masterId:route.id,domain:route.domain,matchedKeyword:route.matchedKeyword,status:"rejected",error:{code:message.code,status:message.status}};
    return {masterId:route.id,domain:route.domain,matchedKeyword:route.matchedKeyword,status:"fulfilled",result:message.payload};}));
   const success=results.filter(x=>x.status==="fulfilled"&&x.result?.ok!==false).length;
-  return {ok:success>0,status:success===results.length?"completed":success>0?"partial":"failed",mode:"parallel-domain-planning",coordinator:this.primaryId,maxParallelMasters:this.maxParallelMasters,results};
+  return {ok:success>0,status:success===results.length?"completed":success>0?"partial":"failed",mode:"parallel-domain-planning",coordinator:this.primaryId,maxParallelMasters:this.maxParallelMasters,requestedMaxMasters,effectiveMaxMasters,results};
  }
  async runIndependent(tasks,{maxConcurrency=this.maxParallelMasters,timeoutMs=this.messageTimeoutMs}={}){
   if(!Array.isArray(tasks)||tasks.length===0)throw new TypeError("tasks must be a non-empty array");if(tasks.length>32)throw new RangeError("runIndependent accepts at most 32 tasks");
   if(!Number.isSafeInteger(maxConcurrency)||maxConcurrency<1)throw new RangeError("maxConcurrency must be positive");
+  const requestedMaxConcurrency=maxConcurrency,effectiveMaxConcurrency=Math.min(maxConcurrency,this.maxParallelMasters);
   const outcomes=new Array(tasks.length);let cursor=0;
   const worker=async()=>{while(true){const i=cursor++;if(i>=tasks.length)return;const task=tasks[i];
    if(!task||typeof task!=="object"||!Object.prototype.hasOwnProperty.call(task,"goal")){outcomes[i]={taskId:task?.id??String(i),status:"rejected",error:{code:"INVALID_TASK"}};continue;}
@@ -340,9 +346,9 @@ export class OpenMindMasterCouncil {
     outcomes[i]={taskId:task.id??String(i),masterId:route.id,domain:route.domain,status:result?.ok===false?"failed":"fulfilled",result};
    }catch(error){outcomes[i]={taskId:task.id??String(i),masterId:route.id,domain:route.domain,status:"rejected",error:{code:"MASTER_EXECUTION_FAILED",message:error instanceof Error?error.message:String(error)}};}
   }};
-  await Promise.all(Array.from({length:Math.min(maxConcurrency,tasks.length)},worker));
+  await Promise.all(Array.from({length:Math.min(effectiveMaxConcurrency,tasks.length)},worker));
   const completed=outcomes.filter(x=>x?.status==="fulfilled").length,failed=outcomes.length-completed;
-  return {ok:failed===0,status:failed===0?"completed":completed>0?"partial":"failed",mode:"independent-master-execution",maxConcurrency,results:outcomes};}
+  return {ok:failed===0,status:failed===0?"completed":completed>0?"partial":"failed",mode:"independent-master-execution",maxConcurrency:effectiveMaxConcurrency,requestedMaxConcurrency,results:outcomes};}
  async _delegate(method,goal,options){const route=this.resolve(goal);let result=await this.masters.get(route.id).master[method](goal,options),fallback=false;
   if(route.role==="specialist"&&result?.ok===false&&result.code==="NO_AVAILABLE_AGENT_CAPABILITIES"){result=await this.primary[method](goal,options);fallback=true;}
   return {...result,masterRoute:{...route,fallback}};}

@@ -1,5 +1,7 @@
 # OpenMind — Repository Audit and Integration Baseline
 
+> **Historical snapshot:** this audit records the repository at `adb6959d04e22fad93c991b9fbf13c1cb80f0cad` on 2026-11-30. Its 829-file count is not the current `main` inventory. Use [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [OPENMIND_FILE_ARCHITECTURE.md](OPENMIND_FILE_ARCHITECTURE.md) for the later 1,034-file snapshot.
+
 **Audit date:** 2026-11-30  
 **Branch:** `main`  
 **Verified HEAD:** `adb6959d04e22fad93c991b9fbf13c1cb80f0cad`  

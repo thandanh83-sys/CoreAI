@@ -1,6 +1,6 @@
 # OpenMind — Per-file Architecture Map
 
-**Branch:** `main` · **Snapshot base:** `8aac4314b7b092a454c8b0082974bb24622e6671` · **Verified:** 2026-12-01  
+**Branch:** `main` · **Snapshot base:** `bd7b40c96a30a4e044016a3a171b6f0359dbb119` · **Verified:** 2026-12-01  
 **Coverage:** **1,034 tracked file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
@@ -15,7 +15,7 @@ This catalog assigns every tracked parent-repository file a stable ID, entity cl
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the cleanup audit, this repository-structure guide and its own shard record.** The result is 1,034 unique records across 13 shards.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins and an ordered shard index. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide and its own shard record.** The result is 1,034 unique records across 13 shards.
 
 The validator loads all shards and checks record count, stable IDs, unique paths, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -29,9 +29,9 @@ The validator loads all shards and checks record count, stable IDs, unique paths
 | `Module` | 69 |
 | `Unknown` | 33 |
 | `Asset` | 31 |
-| `Core` | 30 |
+| `Core` | 32 |
 | `MetadataCatalog` | 34 |
-| `Tooling` | 29 |
+| `Tooling` | 30 |
 | `Configuration` | 21 |
 | `KnowledgeData` | 21 |
 | `AI` | 20 |

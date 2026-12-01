@@ -249,8 +249,11 @@ export async function createOpenMindMasterNetwork(options = {}) {
   const primaryProfiles=profiles.filter(profile=>profile?.role==="primary");
   if(primaryProfiles.length!==1)throw new Error("Master network requires exactly one primary profile");
   let identityRegistry=providedIdentityRegistry||core.getService("fileIdentityRegistry");
-  if(!identityRegistry){identityRegistry=new FileIdentityRegistry({repositoryRoot});await identityRegistry.load();core.registerService("fileIdentityRegistry",identityRegistry);}
-  else if(identityRegistry.loaded!==true)await identityRegistry.load();
+  if(!identityRegistry)identityRegistry=new FileIdentityRegistry({repositoryRoot});
+  if(typeof identityRegistry.get!=="function"||typeof identityRegistry.load!=="function")throw new TypeError("identityRegistry must implement get() and load()");
+  if(identityRegistry.loaded!==true)await identityRegistry.load();
+  const registeredIdentityRegistry=core.getService("fileIdentityRegistry");
+  if(registeredIdentityRegistry!==identityRegistry)core.registerService("fileIdentityRegistry",identityRegistry,{replace:Boolean(registeredIdentityRegistry)});
   const existingMessageBus=core.getService("identityMessageBus");
   const messageBus=providedMessageBus||new IdentityMessageBus({identityRegistry});
   if(existingMessageBus!==messageBus) {

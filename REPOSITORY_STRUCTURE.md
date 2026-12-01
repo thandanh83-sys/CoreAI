@@ -38,6 +38,14 @@ OpenMind/
     └── data_and_model_adapters/    # Model providers and modality adapters
 ```
 
+## Stable identities and collaboration
+
+- Every tracked parent-repository file has a canonical `om-file:<repository-relative-path>` identity in `CATALOG/file-architecture-map.json`; the 1,034 records cover the parent repository, while 64 submodules remain separate pinned references.
+- `library/core_systems/file_identity_registry.js` loads the map and resolves a file by ID, path or module URL. A file identity describes and locates a resource; it does not grant execution permission.
+- Runtime entities keep their own namespaces: `agent:<key>`, `bot:<id>`, `expert:<id>`, `component:<id>` and `om-master:<profile-id>`. Each Master instance points to its implementation file ID.
+- `OpenMindMasterCouncil` uses one primary conductor and domain-specific secondary Masters (Knowledge, Workflow, Quality and Language). `IdentityMessageBus` supports typed, bounded, in-process Master messages; it is not a distributed broker.
+- Only trusted runtime participants are registered on the message bus. Documentation, prompts, source archives, assets and configuration files remain addressable resources, not autonomous workers.
+
 ## Other repository domains
 
 | Path | Ownership |

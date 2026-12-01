@@ -289,3 +289,50 @@ test("Master Council plans across secondary domains and runs tasks independently
  assert.equal(executed.status,"completed");assert.deepEqual(executed.results.map(x=>x.result.approval),["approved-1","approved-2"]);
  assert.equal(council.listMasters().filter(x=>x.tier==="secondary").length,3);council.messageBus.close();
 });
+
+test("Master Council caps requested fan-out and exposes explicit primary-secondary ownership", async () => {
+ let active=0,peak=0;
+ const delay=()=>new Promise(resolve=>setTimeout(resolve,5));
+ const makeMaster=id=>({
+  id,
+  async plan(){active+=1;peak=Math.max(peak,active);await delay();active-=1;return{ok:true,master:id};},
+  async run(){active+=1;peak=Math.max(peak,active);await delay();active-=1;return{ok:true,master:id};}
+ });
+ const primary=makeMaster("primary");
+ const {OpenMindMasterCouncil}=await import("../index.js");
+ const council=new OpenMindMasterCouncil({primary,maxParallelMasters:2});
+ for(const id of ["knowledge-master","quality-master","language-master"]){
+  council.register(makeMaster(id),{id,role:"secondary",domain:id,priority:10,keywords:["shared"]});
+ }
+ const plan=await council.planTogether({text:"shared"},{maxMasters:99});
+ assert.equal(plan.results.length,2);
+ assert.equal(plan.effectiveMaxMasters,2);
+ assert.ok(peak<=2);
+ active=0;peak=0;
+ const executed=await council.runIndependent([
+  {masterId:"knowledge-master",goal:{text:"one"}},
+  {masterId:"quality-master",goal:{text:"two"}},
+  {masterId:"language-master",goal:{text:"three"}}
+ ],{maxConcurrency:99});
+ assert.equal(executed.maxConcurrency,2);
+ assert.equal(executed.requestedMaxConcurrency,99);
+ assert.ok(peak<=2);
+ assert.ok(council.listMasters().filter(x=>x.tier==="secondary").every(x=>x.parentId==="primary"));
+ council.messageBus.close();
+});
+
+test("provided FileIdentityRegistry is registered on the shared Core", async () => {
+ const core=new OpenMindCore();
+ const {FileIdentityRegistry}=await import("../../../core_systems/file_identity_registry.js");
+ const identities=new FileIdentityRegistry();
+ const {createOpenMindMasterNetwork}=await import("../../registry.js");
+ const network=await createOpenMindMasterNetwork({
+  core,registry:{listCapabilities:()=>[],dispatch:async()=>({ok:true})},identityRegistry:identities,
+  masterProfiles:[{id:"identity-primary",role:"primary",keywords:[],capability_patterns:[]}]
+ });
+ assert.equal(identities.loaded,true);
+ assert.equal(core.getService("fileIdentityRegistry"),identities);
+ assert.equal(core.getService("identityMessageBus"),network.messageBus);
+ assert.equal(network.listMasters()[0].parentId,null);
+ network.messageBus.close();
+});
