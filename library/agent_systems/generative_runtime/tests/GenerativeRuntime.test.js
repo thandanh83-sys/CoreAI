@@ -558,7 +558,7 @@ test("factory composes the real catalog with injected generation and governance 
   assert.equal(status.system, "openmind-generative-ai");
   assert.equal(status.generationConfigured, true);
   assert.equal(status.masterCouncilAvailable, true);
-  assert.equal(status.catalog.runtimeComponents, 68);
+  assert.equal(status.catalog.runtimeComponents, 69);
   assert.equal(status.catalog.bots.total, 9);
   assert.equal(status.networkProxy.available, false);
   assert.equal(status.providerConnectivity, "NOT_PROBED");
