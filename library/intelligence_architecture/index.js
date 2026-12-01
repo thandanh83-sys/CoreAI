@@ -38,3 +38,14 @@ export function createIntelligenceArchitecture(options = {}) {
     entityTypes:INTELLIGENCE_ENTITY_TYPES
   });
 }
+
+export function attachIntelligenceArchitecture(core, options = {}) {
+  if (!core || typeof core.registerService !== "function" || typeof core.getService !== "function") {
+    throw new TypeError("core must implement registerService() and getService()");
+  }
+  const serviceName = "openmind.intelligenceArchitecture";
+  if (core.getService(serviceName)) throw new Error("Intelligence architecture is already attached to this core");
+  const architecture = createIntelligenceArchitecture(options);
+  core.registerService(serviceName, architecture);
+  return architecture;
+}
