@@ -26,6 +26,7 @@ const gateway = await createOpenMindModelGateway({
   maxBodyBytes: Number(env.OPENMIND_GATEWAY_MAX_BODY_BYTES || 1_048_576),
   maxConcurrentRequests: Number(env.OPENMIND_GATEWAY_MAX_CONCURRENT || 16),
   requestsPerMinute: Number(env.OPENMIND_GATEWAY_REQUESTS_PER_MINUTE || 60),
+  requestTimeoutMs: config.timeoutMs,
   authorize: async ({ model }) => model === config.model
 });
 process.stdout.write("OpenMind model gateway listening on http://127.0.0.1:" + gateway.address.port + "\n");
