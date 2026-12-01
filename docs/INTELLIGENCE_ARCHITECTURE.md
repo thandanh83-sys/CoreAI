@@ -12,6 +12,8 @@
 
 Generative models are intentionally excluded from the non-generative AI registry. They remain in the existing generative runtime and model-provider router.
 
+In `NON_GENERATIVE_AI_TYPES`, `expert_system` means an AI technique based on explicit domain rules and inference. An `expert` entity means a registered domain specialist handler. These are different concepts and must not be merged.
+
 ## Eight independent capabilities
 
 1. Domain expertise: delegates only to a registered domain expert.
