@@ -794,3 +794,36 @@ test("unified execute rejects a modified plan whose digest no longer matches", a
   assert.equal(verified, false);
   assert.equal(executed, false);
 });
+
+test("production readiness requires complete multimodal adapters and host asset storage when enabled", async () => {
+  const conversation = {async reply() {return {ok: true, status: "completed", message: "ready"};}};
+  const withoutMedia = makeRuntime({conversation});
+  const missing = await withoutMedia.checkReadiness({
+    probeProviders: false, requireAudit: false, requireExecutionHost: false, requireMultimodal: true
+  });
+  assert.equal(missing.ok, false);
+  assert.equal(missing.checks.multimodal, false);
+
+  const operations = [
+    ["image", "describe-image"],
+    ["audio", "transcribe-audio"],
+    ["audio", "synthesize-audio"],
+    ["document", "extract-document"]
+  ];
+  const mediaRouter = {
+    resolveAsset: async () => ({}),
+    storeGeneratedAsset: async () => ({}),
+    async processAssetPart() {return {ok: true, text: "processed"};},
+    async synthesizeAudio() {return {ok: true, asset: {assetId: "asset-1"}};},
+    list() {return operations.map(([mediaType, operation], index) => ({
+      id: "adapter-" + index, mediaTypes: [mediaType], operation, enabled: true
+    }));}
+  };
+  const withMedia = makeRuntime({conversation, mediaRouter});
+  const ready = await withMedia.checkReadiness({
+    probeProviders: false, requireAudit: false, requireExecutionHost: false, requireMultimodal: true
+  });
+  assert.equal(ready.ok, true);
+  assert.equal(ready.checks.multimodalStorage, true);
+  assert.deepEqual(ready.checks.multimodalOperations, []);
+});
