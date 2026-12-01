@@ -195,6 +195,13 @@ jobs:
         run: node --test library/governance/audit_logger/tests/PostgresAuditLedger.runtime-role.integration.test.js
       - name: Stop deployment test database
         if: always()
+        env:
+          POSTGRES_PASSWORD: migration-admin-test-password
+          OPENMIND_DB_RUNTIME_PASSWORD: runtime-db-test-password
+          OPENMIND_HOST_ADAPTER_DIR: /tmp/openmind-host-adapter
+          OPENMIND_EXTENSION_DIR: /tmp/openmind-extensions
+          OPENMIND_BASE_URL: https://models.example/v1
+          OPENMIND_MODEL: test-model
         run: docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml down -v
       - name: Build the production API container
         run: docker build -f deploy/Dockerfile -t openmind-generative-api:ci .
