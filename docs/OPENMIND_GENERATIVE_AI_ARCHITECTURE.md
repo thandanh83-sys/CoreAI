@@ -84,14 +84,14 @@ flowchart TB
 5. For ordinary generation, `GenerativeConversation` calls `GenerativeAI` and the configured `ModelProviderRouter`. If no provider is configured or the provider fails, the runtime must report unavailability/failure rather than fabricate a model result.
 6. Specialist and bot paths use registered handlers. Bot-to-bot collaboration is bounded by the bot runtime's policy, delegation, concurrency and timeout limits.
 7. Planning uses the Master Council and the live AgentRegistry. A `generative.plan` response returns the exact plan, SHA-256 `planDigest`, `planRequestId` and `goalDigest`.
-8. A later `generative.execute` request must supply that same plan reference under `context.approvedPlan`; the runtime recomputes and checks the digest and never silently regenerates a different plan. The host approval verifier binds the principal, plan request ID, plan digest and approval reference. HostAgent verifies the same envelope again, then checks handler presence, capability effect policy, authorization, optional scope routing, safety invariants and write approval before invoking a host-injected handler.
+8. A later `generative.execute` request must supply that same plan reference under `context.hints.approvedPlan`; the runtime recomputes and checks the digest and never silently regenerates a different plan. The host approval verifier binds the principal, plan request ID, plan digest and approval reference. HostAgent verifies the same envelope again, then checks handler presence, capability effect policy, authorization, optional scope routing, safety invariants and write approval before invoking a host-injected handler.
 9. Results pass through response normalization. Lifecycle events contain bounded metadata rather than prompts, generated content, credentials or raw assets.
 
 ## 4. Capability and trust boundaries
 
 - **Model providers generate content; they do not grant authority.**
 - **Specialists and bots return evidence, analysis and proposals.** They do not directly perform external writes.
-- **Master Council plans are drafts until a trusted verifier approves the exact plan.** The two-phase handoff is `generative.plan` → `context.approvedPlan` → `generative.execute`; execute rejects missing or altered plan references.
+- **Master Council plans are drafts until a trusted verifier approves the exact plan.** The two-phase handoff is `generative.plan` → `context.hints.approvedPlan` → `generative.execute`; execute rejects missing or altered plan references.
 - **HostAgent is the only side-effect execution boundary.** The host supplies authorization, approval verification, handlers and any required sandbox.
 - **Capability Registry is discovery, not permission.** A registered capability must still be enabled, have a handler and pass policy checks.
 - **Media assets use opaque, tenant-scoped references.** Request data cannot supply arbitrary filesystem paths or upstream URLs.
