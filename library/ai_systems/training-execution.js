@@ -256,7 +256,7 @@ function validateClassificationSplit(train, holdout, textMode) {
     if (train.texts.length !== train.labels.length || holdout.texts.length !== holdout.labels.length) {
       throw new TypeError("texts and labels must have matching lengths in both splits");
     }
-    assertNoOverlap(train.texts.map((text, index) => [text, train.labels[index]]), holdout.texts.map((text, index) => [text, holdout.labels[index]]), "text");
+    assertNoOverlap(train.texts, holdout.texts, "text");
   } else {
     requireArray(train?.features, "train.features");
     requireArray(train?.labels, "train.labels");
@@ -265,7 +265,7 @@ function validateClassificationSplit(train, holdout, textMode) {
     if (train.features.length !== train.labels.length || holdout.features.length !== holdout.labels.length) {
       throw new TypeError("features and labels must have matching lengths in both splits");
     }
-    assertNoOverlap(train.features.map((row, index) => [row, train.labels[index]]), holdout.features.map((row, index) => [row, holdout.labels[index]]), "feature");
+    assertNoOverlap(train.features, holdout.features, "feature");
   }
 }
 
@@ -490,13 +490,14 @@ export class NonGenerativeTrainingExecutionSystem {
     return [...SUPPORTED_TARGETS];
   }
 
-  async run({targetId, dataset, config = {}, environmentFactory = null} = {}) {
+  async run({targetId, dataset, config = {}, environmentFactory = null, includeArtifactSnapshot = false} = {}) {
     const normalizedId = typeof targetId === "string" ? targetId.replace(/^ai_system:/, "") : "";
     if (!SUPPORTED_TARGETS.includes(normalizedId)) {
       return {ok:false,status:"TRAINING_TARGET_NOT_SUPPORTED_BY_ALGORITHMIC_RUNNER",targetId:targetId || null,
         note:"Agent/Bot/Expert competency evaluation uses its own runtime and human-reviewed checkpoint; this runner executes the nine registered deterministic/ML algorithms."};
     }
     if (!isRecord(config)) throw new TypeError("config must be an object");
+    if (typeof includeArtifactSnapshot !== "boolean") throw new TypeError("includeArtifactSnapshot must be boolean");
     const data = assertApprovedDataset(dataset);
     let result;
     switch (normalizedId) {
@@ -547,6 +548,7 @@ export class NonGenerativeTrainingExecutionSystem {
       artifactKind:normalizedId==="q-learning-agent"?"q_table_state":
         normalizedId==="game-content-validator"||normalizedId==="vietnamese-poetry-surface-analyzer"?"deterministic_code_no_model_artifact":"model_parameters",
       artifactPersisted:false,
+      ...(includeArtifactSnapshot && result.artifact !== null ? {artifactSnapshot:result.artifact,artifactSnapshotIncluded:true} : {artifactSnapshotIncluded:false}),
       humanReviewRequired:true,
       automaticPromotion:false,
       modelWeightsModified: false,
