@@ -353,14 +353,25 @@ test("provided FileIdentityRegistry is registered on the shared Core", async () 
  const core=new OpenMindCore();
  const {FileIdentityRegistry}=await import("../../../core_systems/file_identity_registry.js");
  const identities=new FileIdentityRegistry();
+ const durableQueue={
+  initialized:false,
+  async initialize(){this.initialized=true;},
+  async enqueue(){return {duplicate:false};},
+  async claim(){return [];},
+  async acknowledge(){return true;},
+  async fail(){return {status:"retry_scheduled"};}
+ };
  const {createOpenMindMasterNetwork}=await import("../../registry.js");
  const network=await createOpenMindMasterNetwork({
-  core,registry:{listCapabilities:()=>[],dispatch:async()=>({ok:true})},identityRegistry:identities,
+  core,registry:{listCapabilities:()=>[],dispatch:async()=>({ok:true})},identityRegistry:identities,durableQueue,
   masterProfiles:[{id:"identity-primary",role:"primary",keywords:[],capability_patterns:[]}]
  });
  assert.equal(identities.loaded,true);
  assert.equal(core.getService("fileIdentityRegistry"),identities);
  assert.equal(core.getService("identityMessageBus"),network.messageBus);
+ assert.equal(durableQueue.initialized,true);
+ assert.equal(network.messageBus.durableQueue,durableQueue);
+ assert.equal(core.getService("durableMessageQueue"),durableQueue);
  assert.equal(network.listMasters()[0].parentId,null);
  const ownRecord=identities.get("library/core_systems/file_identity_registry.js");
  assert.match(ownRecord.stable_id,/^OM-FILE-[0-9]{6}$/);
