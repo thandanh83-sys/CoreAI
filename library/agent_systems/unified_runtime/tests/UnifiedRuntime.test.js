@@ -193,3 +193,32 @@ test("stops before ingress and intelligence when platform profiling fails", asyn
   assert.equal(ingressCalls, 0);
   assert.equal(specialistCalls, 0);
 });
+
+
+test("production mode fails closed before orchestration when shared audit health is unavailable", async () => {
+  let profiled = false;
+  const {runtime} = setup({
+    requireDistributedAudit: true,
+    auditLogger: {
+      async record() {},
+      async healthCheck() {return {ok: false, code: "AUDIT_LEDGER_PRIVILEGE_MISMATCH"};}
+    },
+    platformProfiler: {profile: async () => {profiled = true; return {platform: "web"};}}
+  });
+  const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
+  assert.equal(result.code, "AUDIT_UNAVAILABLE");
+  assert.equal(result.stage, "audit-preflight");
+  assert.equal(profiled, false);
+});
+
+test("production mode accepts a healthy distributed audit adapter before processing", async () => {
+  const {runtime} = setup({
+    requireDistributedAudit: true,
+    auditLogger: {
+      async record() {},
+      async healthCheck() {return {ok: true, status: "ready"};}
+    }
+  });
+  const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
+  assert.equal(result.ok, true);
+});
