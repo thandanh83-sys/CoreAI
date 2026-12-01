@@ -37,7 +37,8 @@ Create the auth and execution extension modules in a separate protected director
 
 Export these variables in the deployment environment (or a protected environment file not committed to Git):
 
-- `POSTGRES_PASSWORD`: strong random database password.
+- `POSTGRES_PASSWORD`: strong random password for the PostgreSQL migration administrator.
+- `OPENMIND_DB_RUNTIME_PASSWORD`: a separate strong, URL-safe random password for the restricted runtime database role.
 - `OPENMIND_HOST_ADAPTER_DIR`: path to the prepared host-adapter directory.
 - `OPENMIND_EXTENSION_DIR`: path containing `auth/index.mjs` and `execution/index.mjs`.
 - `OPENMIND_BASE_URL`: HTTPS OpenAI-compatible model endpoint reachable from the container.
@@ -63,7 +64,8 @@ The API is published only on host loopback. Configure TLS, WAF, network segmenta
 
 - Provision the auth and execution extensions; the template deliberately refuses startup without them.
 - Run database migrations with a migration role. Give the runtime database role SELECT/INSERT on audit events and SELECT/INSERT/UPDATE on chain heads, but no UPDATE/DELETE on audit events.
-- Use a separate migration/backup role and immutable off-host backups or an independently controlled retention system. A hash chain detects changes; it is not a digital signature or protection against a database superuser rewriting all history.
+- Compose initializes separate `openmind_admin` and `openmind_runtime` roles. The runtime role receives SELECT/INSERT on audit events and SELECT/INSERT/UPDATE on chain heads only; it receives no UPDATE/DELETE or DDL privileges on audit events. Existing volumes do not rerun init scripts, so apply schema and grants through a controlled migration procedure.
+- Use a separate backup role and immutable off-host backups or an independently controlled retention system. A hash chain detects changes; it is not a digital signature or protection against a database superuser rewriting all history.
 - Configure provider endpoint, model, credentials and outbound network allowlist.
 - Configure modality-specific asset storage and processors. The media router only processes opaque tenant-scoped asset references; no image/audio/video/document model is silently installed.
 - Perform external penetration testing, identity-provider review, authorization review, disaster-recovery tests, load tests and privacy/retention review.
