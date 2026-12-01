@@ -1697,7 +1697,7 @@
     },
     {
       "path": "library/core_systems/identity_runtime.js",
-      "size": 6996,
+      "size": 13331,
       "mode": "100644"
     },
     {
@@ -1787,7 +1787,7 @@
     },
     {
       "path": "library/core_systems/tests/IdentityRuntime.test.js",
-      "size": 4899,
+      "size": 4972,
       "mode": "100644"
     },
     {
