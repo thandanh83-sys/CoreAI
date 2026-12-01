@@ -40,10 +40,12 @@ OpenMind/
 
 ## Stable identities and collaboration
 
-- Every tracked parent-repository file has a canonical `om-file:<repository-relative-path>` identity in `CATALOG/file-architecture-map.json`; the 1,035 records cover the parent repository, while 64 submodules remain separate pinned references.
-- `library/core_systems/file_identity_registry.js` loads the map and resolves a file by ID, path or module URL. A file identity describes and locates a resource; it does not grant execution permission.
-- Runtime entities keep their own namespaces: `agent:<key>`, `bot:<id>`, `expert:<id>`, `component:<id>` and `om-master:<profile-id>`. Each Master instance points to its implementation file ID.
-- `OpenMindMasterCouncil` uses one primary conductor and domain-specific secondary Masters (Knowledge, Workflow, Quality, Language, Engineering, Models and Multimodal). `IdentityMessageBus` supports typed, bounded, in-process Master messages; it is not a distributed broker.
+- Every tracked parent-repository file has a canonical `om-file:<repository-relative-path>` locator plus a persistent `OM-FILE-000001`-style stable identity in `CATALOG/file-architecture-map.json#stable_identity_ledger`. The ledger covers 1,035 parent-repository files; 64 submodules remain separate pinned references.
+- `library/core_systems/file_identity_registry.js` loads both the architecture map and stable identity ledger. It resolves files by legacy path ID, stable ID, repository path or module URL. Stable IDs survive a rename only when the migration updates the ledger path while preserving the existing stable ID. An identity does not grant execution permission.
+- Runtime entities keep separate namespaces: `agent:<key>`, `bot:<id>`, `expert:<id>`, `component:<id>` and `om-master:<profile-id>`. Each runtime participant points to its implementation file identity.
+- `OpenMindMasterCouncil` currently defines one primary conductor and seven domain Masters (Knowledge, Workflow, Quality, Language, Engineering, Models and Multimodal). It supports bounded parallel planning, independent task execution, direct Master messages and broadcasts.
+- The live network registers the six canonical executable Agents from `AgentRegistry`; broader enabled catalog entries are not automatically promoted to autonomous participants. Nine task-bot profiles have their own registry/runtime boundary and are not yet all connected as message-bus participants.
+- `IdentityMessageBus` is a typed, bounded in-process bus. `FederatedHttpTransportHub` provides signed peer-authenticated best-effort transport, but it is not a durable broker, persistent outbox, or production-ready ingress by itself.
 - Only trusted runtime participants are registered on the message bus. Documentation, prompts, source archives, assets and configuration files remain addressable resources, not autonomous workers.
 
 ## Other repository domains
