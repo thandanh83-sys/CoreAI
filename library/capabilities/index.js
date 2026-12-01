@@ -1,4 +1,5 @@
 import { createDomainExpertiseCapability } from "./domain_expertise/index.js";
+import { ExpertRegistry } from "../expert_systems/index.js";
 import { synthesizeEvidence } from "./synthesis/index.js";
 import { buildExecutionPlan } from "./coordination/index.js";
 import { InformationStore } from "./information_management/index.js";
@@ -12,7 +13,7 @@ export const CAPABILITY_IDS = Object.freeze([
   "psychological-understanding","question-answering","reading-comprehension","presentation"
 ]);
 
-export function createCapabilityRegistry({ expertRegistry = null, informationStore = new InformationStore() } = {}) {
+export function createCapabilityRegistry({ expertRegistry = new ExpertRegistry(), informationStore = new InformationStore() } = {}) {
   const handlers = new Map([
     ["synthesis", input => synthesizeEvidence(input)],
     ["coordination", input => buildExecutionPlan(input)],
@@ -29,7 +30,7 @@ export function createCapabilityRegistry({ expertRegistry = null, informationSto
     ["reading-comprehension", input => comprehendText(input)],
     ["presentation", input => presentContent(input)]
   ]);
-  if (expertRegistry) handlers.set("domain-expertise", createDomainExpertiseCapability({expertRegistry}).execute);
+  handlers.set("domain-expertise", createDomainExpertiseCapability({expertRegistry}).execute);
   return Object.freeze({
     list:() => CAPABILITY_IDS.map(id => ({id, available:id !== "domain-expertise" || handlers.has(id)})),
     has:id => handlers.has(id),
