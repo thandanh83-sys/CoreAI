@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "openmind-universal-identity-network-v1",
-  "status": "ARCHITECTURE_CATALOG_WITH_LOCAL_RUNTIME_MESSAGING",
+  "status": "ARCHITECTURE_CATALOG_WITH_LOCAL_RUNTIME_MESSAGING_AND_PRIMARY_PLAN_RECONCILIATION",
   "source_of_truth": {
     "file_identity_map": "CATALOG/file-architecture-map.json",
     "master_profiles": "CATALOG/index.json#master_profiles",
@@ -38,7 +38,8 @@
         "route requests to matching domain Masters",
         "coordinate bounded parallel planning",
         "collect partial results and per-domain status",
-        "dispatch independent approved tasks and preserve partial failures"
+        "dispatch independent approved tasks and preserve partial failures",
+        "reconcile successful secondary-domain proposals into one global plan draft"
       ],
       "must_not": [
         "execute every specialist task itself",
@@ -47,7 +48,7 @@
       ],
       "planned_responsibilities": [
         "semantic cross-domain conflict resolution",
-        "final synthesis of multiple specialist results into one unified answer"
+        "semantic cross-domain conflict resolution and final answer synthesis"
       ],
       "construction_file_id": "om-file:library/agent_systems/registry.js"
     },
@@ -258,10 +259,11 @@
   "orchestration": {
     "strategy": "PRIMARY_CONDUCTOR_WITH_DOMAIN_SECONDARIES",
     "max_parallel_masters": 3,
-    "planning": "PARALLEL_FOR_MATCHED_DOMAINS",
+    "planning": "PARALLEL_SECONDARY_PROPOSALS_THEN_PRIMARY_PLAN_RECONCILIATION",
     "execution": "INDEPENDENT_APPROVED_TASKS",
     "failure_policy": "PRESERVE_PARTIAL_RESULTS_AND_ISOLATE_FAILURES",
-    "authority_boundary": "Every Master must pass plan verification, capability policy, authorization and HostAgent. Identity and message delivery never grant execution permission."
+    "authority_boundary": "Every Master must pass plan verification, capability policy, authorization and HostAgent. Identity and message delivery never grant execution permission.",
+    "primary_reconciliation": "ENABLED_AFTER_SUCCESSFUL_SECONDARY_PROPOSALS; RETURNS_A_PLAN_DRAFT_ONLY"
   },
   "coverage": {
     "parent_repository_files": 1035,

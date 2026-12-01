@@ -271,7 +271,8 @@ test("identity message bus routes typed messages between registered file identit
 });
 
 test("Master Council plans across secondary domains and runs tasks independently", async () => {
- const primary={id:"primary",plan:async()=>({ok:true,source:"primary"}),run:async()=>({ok:true,source:"primary"})};
+ const primaryPlans=[];
+ const primary={id:"primary",plan:async goal=>{primaryPlans.push(goal);return{ok:true,source:"primary-reconciliation"};},run:async()=>({ok:true,source:"primary"})};
  const makeMaster=id=>({id,plan:async goal=>({ok:true,domain:goal.domain,master:id}),run:async(goal,options)=>({ok:true,master:id,approval:options.planApproval||null})});
  const {OpenMindMasterCouncil}=await import("../index.js");
  const council=new OpenMindMasterCouncil({primary,maxParallelMasters:3});
@@ -282,6 +283,8 @@ test("Master Council plans across secondary domains and runs tasks independently
  assert.deepEqual(routes.map(x=>x.id),["knowledge-master","quality-master","language-master"]);
  const planned=await council.planTogether({text:"tìm kiếm và kiểm tra chất lượng, sau đó viết báo cáo"});
  assert.equal(planned.mode,"parallel-domain-planning");assert.equal(planned.status,"completed");assert.equal(planned.results.length,3);
+ assert.equal(planned.reconciliation.status,"completed");assert.equal(planned.reconciliation.result.source,"primary-reconciliation");
+ assert.equal(primaryPlans.length,1);assert.equal(primaryPlans[0].collaboration.proposals.length,3);
  const executed=await council.runIndependent([
   {id:"knowledge-task",masterId:"knowledge-master",goal:{text:"search"},options:{planApproval:"approved-1"}},
   {id:"quality-task",masterId:"quality-master",goal:{text:"review"},options:{planApproval:"approved-2"}}

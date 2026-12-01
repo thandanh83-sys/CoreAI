@@ -327,8 +327,26 @@ export class OpenMindMasterCouncil {
    const message=await this.messageBus.request({from:"om-master:"+this.primaryId,to:"om-master:"+route.id,type:"master.plan",payload:{goal:scopedGoal,options:this._planMessageOptions(options)},timeoutMs:options.messageTimeoutMs??this.messageTimeoutMs});
    if(!message.ok)return {masterId:route.id,domain:route.domain,matchedKeyword:route.matchedKeyword,status:"rejected",error:{code:message.code,status:message.status}};
    return {masterId:route.id,domain:route.domain,matchedKeyword:route.matchedKeyword,status:"fulfilled",result:message.payload};}));
-  const success=results.filter(x=>x.status==="fulfilled"&&x.result?.ok!==false).length;
-  return {ok:success>0,status:success===results.length?"completed":success>0?"partial":"failed",mode:"parallel-domain-planning",coordinator:this.primaryId,maxParallelMasters:this.maxParallelMasters,requestedMaxMasters,effectiveMaxMasters,results};
+  const successfulProposals=results.filter(x=>x.status==="fulfilled"&&x.result?.ok!==false);
+  const success=successfulProposals.length;
+  let reconciliation=null;
+  if(success>0&&options.reconcile!==false){
+   const proposals=successfulProposals.map(({masterId,domain,matchedKeyword,result})=>({
+    masterId,domain,matchedKeyword,intent:result?.intent||null,summary:result?.summary||null,plan:result?.plan||null
+   }));
+   const reconciliationGoal=typeof goal==="string"
+    ?{text:goal,collaboration:{coordinator:this.primaryId,proposals}}
+    :{...goal,collaboration:{coordinator:this.primaryId,proposals}};
+   try{
+    const result=await this.primary.plan(reconciliationGoal,this._planMessageOptions(options));
+    reconciliation={status:result?.ok===false?"failed":"completed",masterId:this.primaryId,result};
+   }catch(error){
+    reconciliation={status:"failed",masterId:this.primaryId,error:error instanceof Error?error.message:String(error)};
+   }
+  }
+  const reconciliationFailed=reconciliation?.status==="failed";
+  const complete=success===results.length&&!reconciliationFailed;
+  return {ok:success>0,status:complete?"completed":success>0?"partial":"failed",mode:"parallel-domain-planning",coordinator:this.primaryId,maxParallelMasters:this.maxParallelMasters,requestedMaxMasters,effectiveMaxMasters,reconciliation,results};
  }
  async runIndependent(tasks,{maxConcurrency=this.maxParallelMasters,timeoutMs=this.messageTimeoutMs}={}){
   if(!Array.isArray(tasks)||tasks.length===0)throw new TypeError("tasks must be a non-empty array");if(tasks.length>32)throw new RangeError("runIndependent accepts at most 32 tasks");
