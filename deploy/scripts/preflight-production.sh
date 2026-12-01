@@ -8,12 +8,13 @@ fail() { echo "PRODUCTION PREFLIGHT FAILED: $*" >&2; exit 1; }
 [[ -f "$ENV_FILE" && -r "$ENV_FILE" ]] || fail "missing readable env file: $ENV_FILE"
 mode="$(stat -c '%a' "$ENV_FILE")"
 (( (8#$mode & 077) == 0 )) || fail "env file permissions must not grant group/other access (expected 600)"
-for key in POSTGRES_PASSWORD OPENMIND_DB_RUNTIME_PASSWORD OPENMIND_API_KEY OPENMIND_APPROVAL_VERIFY_TOKEN OPENMIND_OIDC_ISSUER OPENMIND_OIDC_AUDIENCE OPENMIND_OIDC_JWKS_URL OPENMIND_APPROVAL_VERIFY_URL OPENMIND_BASE_URL OPENMIND_MODEL OPENMIND_PUBLIC_HOST OPENMIND_HOST_ADAPTER_DIR OPENMIND_EXTENSION_DIR; do
+for key in POSTGRES_PASSWORD OPENMIND_DB_RUNTIME_PASSWORD OPENMIND_API_KEY OPENMIND_APPROVAL_VERIFY_TOKEN OPENMIND_OIDC_ISSUER OPENMIND_OIDC_AUDIENCE OPENMIND_OIDC_JWKS_URL OPENMIND_APPROVAL_VERIFY_URL OPENMIND_APPROVAL_HEALTH_URL OPENMIND_BASE_URL OPENMIND_MODEL OPENMIND_PUBLIC_HOST OPENMIND_HOST_ADAPTER_DIR OPENMIND_EXTENSION_DIR; do
   grep -Eq "^${key}=.+" "$ENV_FILE" || fail "required setting is missing: $key"
 done
 grep -Eq '^OPENMIND_OIDC_ISSUER=https://' "$ENV_FILE" || fail "OIDC issuer must be configured with HTTPS"
 grep -Eq '^OPENMIND_OIDC_JWKS_URL=https://' "$ENV_FILE" || fail "OIDC JWKS URL must be configured with HTTPS"
 grep -Eq '^OPENMIND_APPROVAL_VERIFY_URL=https://' "$ENV_FILE" || fail "approval verifier must be configured with HTTPS"
+grep -Eq '^OPENMIND_APPROVAL_HEALTH_URL=https://' "$ENV_FILE" || fail "approval health endpoint must be configured with HTTPS"
 if grep -Eq 'REPLACE_|example\.com|model-provider\.example|approval\.example' "$ENV_FILE"; then
   fail "env file still contains example or replacement values"
 fi
