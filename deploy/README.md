@@ -76,7 +76,7 @@ cp deploy/.env.production.example deploy/.env.production
 - `OPENMIND_APPROVAL_VERIFY_URL`, `OPENMIND_APPROVAL_HEALTH_URL`, `OPENMIND_APPROVAL_VERIFY_TOKEN`: trusted HTTPS approval verification service and its authenticated readiness endpoint.
 - `OPENMIND_CAPABILITY_MODULE`: absolute path to the separately reviewed capability implementation.
 - `OPENMIND_REQUIRE_TENANT=true`: require the authenticator to supply a tenant ID for every request (default in Compose).
-- `OPENMIND_MEDIA_ENABLED=true`: optional opt-in to the built-in image description, audio transcription/synthesis and text-only document adapters. Requires a host-provided `MediaCapabilityRouter` with tenant-aware asset resolution and generated-asset storage. PDF parsing and video frame extraction remain separate reviewed adapters.
+- `OPENMIND_MEDIA_ENABLED=true`: opt in to the built-in PostgreSQL-backed tenant/owner-scoped asset store and OpenAI-compatible image description, audio transcription/synthesis and text-only document adapters. If no custom media router is supplied, the host adapter creates `MediaCapabilityRouter` and `PostgresMediaAssetStore` automatically. Upload raw bytes through authenticated `POST /v1/assets?mediaType=image|audio|document`; the API returns an opaque `asset_ref` for the next `/v1/requests` envelope. Supported image types are PNG/JPEG/WebP/GIF, audio types are MPEG/WAV/OGG/WebM, and documents are UTF-8 plain text/Markdown/CSV/JSON. PDF parsing and video frame extraction remain separate reviewed adapters.
 
 The built-in provider refuses non-loopback HTTP endpoints. Use HTTPS for remote model servers. A local model server must be attached to a private container network and configured through a reviewed adapter; do not assume `127.0.0.1` inside the API container refers to the host.
 
@@ -91,7 +91,7 @@ bash deploy/scripts/preflight-production.sh
 bash deploy/scripts/deploy-production.sh
 ```
 
-The deploy script builds and starts Compose, reloads Caddy and checks both loopback and public HTTPS readiness. It must be run on the actual production host; a repository commit cannot perform this deployment remotely.
+The deploy script builds the API image, starts PostgreSQL, applies repeatable role/schema/grant migrations through `deploy/scripts/migrate-postgres.sh`, starts Compose, reloads Caddy and checks both loopback and public HTTPS readiness. It must be run on the actual production host; a repository commit cannot perform this deployment remotely.
 
 ## Start
 
@@ -119,7 +119,7 @@ A green CI run verifies repository tests. It cannot prove the security of extern
 
 ## Readiness and verification
 
-The deployment readiness endpoint is fail-closed. The host adapter checks the shared PostgreSQL ledger's table existence and runtime-role privileges, probes configured model providers, requires a verified HostAgent, and—when `OPENMIND_MEDIA_ENABLED=true`—requires tenant-aware asset resolution/storage plus the configured image, audio transcription, audio synthesis and text-document handlers. A configured provider entry alone is not considered connected.
+The deployment readiness endpoint is fail-closed. The host adapter checks the shared PostgreSQL ledger's table existence and runtime-role privileges, probes the exact configured model ID, requires a verified HostAgent, and—when `OPENMIND_MEDIA_ENABLED=true`—checks append-only PostgreSQL asset storage plus the configured image, audio transcription, audio synthesis and text-document handlers. The production `UnifiedRuntime` also checks shared-ledger health before processing each request. A configured provider entry alone is not considered connected.
 
 The CI deployment job now runs the real ledger integration test as the restricted `openmind_runtime` database role. It verifies the ledger readiness probe, append/verify behavior and denial of UPDATE/DELETE on audit events. This is an automated integration test against an ephemeral PostgreSQL service; it is not a production penetration test or a deployment to the operator's infrastructure.
 
