@@ -119,7 +119,7 @@ test("runner fits Collaborative Filtering and measures held-out NDCG@K", async()
   });
   assert.equal(result.ok,true);
   assert.equal(result.heldOutCases,40);
-  assert.equal(result.relevantUsers,10);
+  assert.equal(result.relevantUsers,20);
   assert.equal(result.metric.name,"ndcg_at_k");
   assert.ok(Number.isFinite(result.metric.candidate));
   assert.match(result.artifactFingerprint,/^[a-f0-9]{64}$/);
