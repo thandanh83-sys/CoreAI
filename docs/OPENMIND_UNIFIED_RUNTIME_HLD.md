@@ -297,7 +297,7 @@ revision, HostAgent execution, and output egress through injected adapters.
 
 The HostAgent exposes `runApprovedPlan()` for exact-plan execution. A trusted
 `verifyApprovedPlan` callback is mandatory; it must bind the authenticated
-principal, request ID, governance allow decision, immutable plan digest and verified approval reference.
+principal, execution request ID, original plan request ID, governance allow decision, immutable SHA-256 plan digest and verified approval reference.
 After that verification, HostAgent reuses its existing per-capability
 authorization, explicit read/write policy, write-approval, safety-invariant,
 audit, and DAG execution checks. The unified runtime does not fall back to a
