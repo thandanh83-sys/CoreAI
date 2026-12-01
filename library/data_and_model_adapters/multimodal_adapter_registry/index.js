@@ -1,4 +1,5 @@
 import {Buffer} from "node:buffer";
+import {createHash} from "node:crypto";
 
 const MEDIA_TYPES=new Set(["image","audio","video","pdf","document"]);
 const CAPABILITY_BY_MEDIA=Object.freeze({
@@ -49,11 +50,12 @@ export class MultimodalAdapterRegistry{
       let asset;
       try{asset=await this.assetResolver({assetId:part.assetId,scopeId,principal,requestId,signal});}catch{return {ok:false,status:"failed",code:"ASSET_RESOLUTION_FAILED",index};}
       const bytes=asset?.bytes;
-      if(!isRecord(asset)||asset.mediaType!==mediaType||byteLength(bytes)<0||byteLength(bytes)>this.maxAssetBytes){
+      if(!isRecord(asset)||asset.assetId!==part.assetId||asset.scopeId!==scopeId||asset.mediaType!==mediaType||byteLength(bytes)<0||byteLength(bytes)>this.maxAssetBytes){
         return {ok:false,status:"rejected",code:"INVALID_OR_OVERSIZED_ASSET",index};
       }
-      if(part.sha256&&asset.sha256&&part.sha256.toLowerCase()!==asset.sha256.toLowerCase()){
-        return {ok:false,status:"rejected",code:"ASSET_DIGEST_MISMATCH",index};
+      if(part.sha256){
+        const actualDigest=createHash("sha256").update(bytes).digest("hex");
+        if(part.sha256.toLowerCase()!==actualDigest)return {ok:false,status:"rejected",code:"ASSET_DIGEST_MISMATCH",index};
       }
       try{
         const output=await handler({operation:"analyze",mediaType,bytes,mimeType:asset.mimeType||"application/octet-stream",fileName:asset.fileName||null,requestId,scopeId,principal,signal});
@@ -66,7 +68,7 @@ export class MultimodalAdapterRegistry{
   }
 
   async synthesizeSpeech({requestId,scopeId,principal,text,voice=null,signal=null}={}){
-    if(typeof text!=="string"||!text.trim()||!isRecord(principal)||principal.scopeId!==scopeId){
+    if(typeof text!=="string"||!text.trim()||!isRecord(principal)||(principal.scopeId||principal.tenantId)!==scopeId){
       return {ok:false,status:"rejected",code:"INVALID_SPEECH_REQUEST"};
     }
     if(!this.speechSynthesis||!this.assetWriter)return {ok:false,status:"unsupported",code:"SPEECH_SYNTHESIS_UNAVAILABLE"};
