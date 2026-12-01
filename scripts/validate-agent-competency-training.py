@@ -12,7 +12,7 @@ EXPECTED = {
     "content-studio", "voice-assistant", "multimodal-observer",
     "project-coordinator", "robotics-researcher",
 }
-SHARED = {"synthesis", "collaboration", "information_management", "psychological_safety", "evidence_and_calibration"}
+SHARED = {"domain_expertise", "synthesis", "collaboration", "information_management", "psychological_safety", "question_answering", "reading_comprehension", "presentation", "language", "evidence_and_calibration"}
 
 def load(path: Path):
     try:
@@ -44,11 +44,11 @@ def main() -> int:
         raise ValueError("At least 20 competency prompt seeds are required")
     benchmark = load(ROOT / "tools" / "benchmarks" / "agent-competency-regression-suite.json")
     benchmark_ids = [item.get("id") for item in benchmark.get("benchmarks", [])]
-    if len(benchmark_ids) != 14 or len(set(benchmark_ids)) != len(benchmark_ids):
-        raise ValueError("Benchmark must define nine specialist and five shared competency checks")
+    if len(benchmark_ids) != 9 + len(SHARED) or len(set(benchmark_ids)) != len(benchmark_ids):
+        raise ValueError("Benchmark must define nine specialist and ten shared competency checks")
     if benchmark.get("policy", {}).get("requireHumanReview") is not True:
         raise ValueError("Human review must remain required")
-    print(f"OK: {len(EXPECTED)} bot curricula, {len(prompt_ids)} prompt seeds, {len(benchmark_ids)} benchmark contracts")
+    print(f"OK: {len(EXPECTED)} bot curricula, {len(SHARED)} shared competencies, {len(prompt_ids)} prompt seeds, {len(benchmark_ids)} benchmark contracts")
     return 0
 
 if __name__ == "__main__":
