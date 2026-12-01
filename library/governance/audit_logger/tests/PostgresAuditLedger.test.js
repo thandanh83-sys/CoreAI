@@ -73,8 +73,9 @@ test("initializes shared tables and appends verifiable per-scope hash-chain even
   assert.notEqual(result.headHash, "GENESIS");
   const listed = await ledger.list({scopeId: "tenant-1"});
   assert.equal(listed.length, 2);
-  assert.equal(listed[0].planDigest, "a".repeat(64));
-  assert.equal(listed[0].approvalId, "approval-2");
+  const approved = listed.find(item => item.eventId === "event-2");
+  assert.equal(approved.planDigest, "a".repeat(64));
+  assert.equal(approved.approvalId, "approval-2");
 });
 
 test("rejects payload fields that could persist prompts or secrets", async () => {
