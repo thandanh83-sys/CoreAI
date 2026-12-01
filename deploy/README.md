@@ -17,7 +17,7 @@ Prepare two trusted extension modules outside the repository and mount them read
 
 1. `auth/index.mjs` exports `createAuthenticator({env})` returning:
    - `authenticate(request)`: validate a real session/JWT/API credential and return `{type:"user"|"service", id, tenantId?}`.
-   - `verifyPlanApproval({principal, requestId, intent, plan, planDigest, approval})`: cryptographically or authoritatively verify an approval bound to the exact plan digest, principal and request ID; return `true` or `{verified:true, approvalId}`.
+   - `verifyPlanApproval({principal, requestId, intent, plan, planDigest, approval})`: cryptographically or authoritatively verify an approval bound to the exact plan digest, principal and request ID; return `{verified:true, approvalId}` only after verification. Boolean approval is deliberately rejected.
    - Optional `getPlanApproval(request, envelope, principal)` and `close()`.
    - Never trust identity headers supplied directly by clients. If a reverse proxy injects identity, authenticate the proxy-to-app channel and strip client-supplied copies at the edge.
 
