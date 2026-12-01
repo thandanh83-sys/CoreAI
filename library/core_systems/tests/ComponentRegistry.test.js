@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { ComponentRegistry,OpenMindCore } from "../component_registry.js";
+import { FileIdentityRegistry } from "../file_identity_registry.js";
 
 async function createFixture(root, folder, manifest, source = null) {
   const directory = resolve(root, folder);
