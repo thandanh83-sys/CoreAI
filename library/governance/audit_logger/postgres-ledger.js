@@ -118,11 +118,11 @@ export class PostgresAuditLedger {
           has_table_privilege(current_user, to_regclass($2), 'INSERT') AS heads_insert,
           has_table_privilege(current_user, to_regclass($2), 'UPDATE') AS heads_update,
           has_table_privilege(current_user, to_regclass($2), 'DELETE') AS heads_delete,
-          NOT role.rolsuper AND NOT role.rolcreaterole AND NOT role.rolcreatedb
-            AND NOT role.rolreplication AND NOT role.rolbypassrls AS role_restricted,
+          NOT runtime_role.rolsuper AND NOT runtime_role.rolcreaterole AND NOT runtime_role.rolcreatedb
+            AND NOT runtime_role.rolreplication AND NOT runtime_role.rolbypassrls AS role_restricted,
           NOT has_schema_privilege(current_user, 'public', 'CREATE') AS schema_create_denied
-        FROM pg_roles AS role
-        WHERE role.rolname = current_user`,
+        FROM pg_roles AS runtime_role
+        WHERE runtime_role.rolname = current_user`,
         [this.eventsTable, this.headsTable]
       );
       const access = privileges.rows?.[0];
@@ -142,8 +142,13 @@ export class PostgresAuditLedger {
         code: ok ? null : "AUDIT_LEDGER_PRIVILEGE_MISMATCH",
         checks
       };
-    } catch {
-      return {ok: false, status: "unavailable", code: "AUDIT_LEDGER_UNAVAILABLE"};
+    } catch (error) {
+      return {
+        ok: false,
+        status: "unavailable",
+        code: "AUDIT_LEDGER_UNAVAILABLE",
+        causeCode: typeof error?.code === "string" ? error.code : "UNKNOWN"
+      };
     }
   }
 
