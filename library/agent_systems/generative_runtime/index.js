@@ -996,8 +996,8 @@ export class OpenMindGenerativeRuntime {
     const providers = router.list({enabledOnly: true});
     const results = await Promise.all(providers.map(provider => router.probe(provider.id, {signal})));
     return {
-      ok: results.length > 0 && results.every(result => result.ok === true && result.modelAvailable !== false),
-      status: results.length ? (results.every(result => result.ok === true && result.modelAvailable !== false) ? "ready" : "degraded") : "unavailable",
+      ok: results.length > 0 && results.every(result => result.ok === true && result.modelAvailable === true),
+      status: results.length ? (results.every(result => result.ok === true && result.modelAvailable === true) ? "ready" : "degraded") : "unavailable",
       providers: results
     };
   }
@@ -1005,6 +1005,7 @@ export class OpenMindGenerativeRuntime {
   async checkReadiness({
     probeProviders = false,
     requireAudit = true,
+    requireDistributedAudit = false,
     requireExecutionHost = true,
     requireMultimodal = false,
     signal = null
@@ -1014,6 +1015,8 @@ export class OpenMindGenerativeRuntime {
     let auditHealth = null;
     if (requireAudit && this.auditLogger && typeof this.auditLogger.healthCheck === "function") {
       auditHealth = await this.auditLogger.healthCheck();
+    } else if (requireAudit) {
+      auditHealth = {ok: false, status: "health-check-unavailable", code: "AUDIT_HEALTH_CHECK_UNAVAILABLE"};
     }
     const mediaAdapters = this.mediaRouter && typeof this.mediaRouter.list === "function"
       ? this.mediaRouter.list().filter(adapter => adapter.enabled === true)
@@ -1046,15 +1049,15 @@ export class OpenMindGenerativeRuntime {
         ? requiredMediaOperations.filter(operation => !mediaOperations.has(operation))
         : [],
       auditConfigured: Boolean(this.auditLogger),
-      auditIntegrity: auditHealth ? auditHealth.ok === true : null,\n      auditDistributed: status.audit.distributed,
+      auditIntegrity: auditHealth ? auditHealth.ok === true : null,
+      auditDistributed: status.audit.distributed,\n      auditDistributed: status.audit.distributed,
       executionHost: Boolean(this.hostAgent && typeof this.hostAgent.runApprovedPlan === "function" && typeof this.hostAgent.verifyApprovedPlan === "function"),
       executionAudit: Boolean(this.auditLogger)
     };
-    const auditReady = !requireAudit || (
-      checks.auditConfigured && (auditHealth === null || auditHealth.ok === true)
-    );
+    const auditReady = !requireAudit || (checks.auditConfigured && auditHealth?.ok === true);
+    const distributedAuditReady = !requireDistributedAudit || (checks.auditDistributed && auditHealth?.ok === true);
     const ready = checks.requestPipeline && checks.generation &&
-      auditReady &&
+      auditReady && distributedAuditReady &&
       (!requireExecutionHost || checks.executionHost) &&
       multimodalReady &&
       (!probeProviders || checks.providerConnectivity === true);
