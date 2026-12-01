@@ -63,7 +63,7 @@ const MODEL_PROFILES = Object.freeze({
   "naive-bayes-text-classifier": {
     trainingMode:"fit_and_held_out_evaluation", specialty:"Phân loại văn bản xác suất",
     primaryMetric:"macro_f1", minimumScore:0.8, direction:"higher", minimumHeldOutCases:20,
-    trainingApi:["fit(texts, labels)","classify(text)","predictProbabilities(text)"],
+    trainingApi:["fit(texts, labels)","tokenize(text)","predictProba(text)","predict(text)","classify(text)","stats()"],
     modules:[
       {id:"tokenization_and_label_quality",objectives:["Kiểm tra quy tắc tokenization, chuẩn hóa và chất lượng nhãn.","Kiểm tra lớp hiếm và từ chưa từng gặp."],practice:["Tạo train/test split có stratification.","Đánh giá confusion matrix theo từng lớp."],assessment:["Không để dữ liệu test lọt vào fit.","Nhãn và preprocessing nhất quán."]},
       {id:"probability_and_smoothing",objectives:["Kiểm tra prior, likelihood và Laplace smoothing.","Phân tích xác suất của từ chưa xuất hiện."],practice:["So sánh alpha trên validation set.","Kiểm tra xác suất có tổng hợp lệ."],assessment:["Không có NaN/Infinity.","Xác suất và dự đoán nhất quán."]},
@@ -73,7 +73,7 @@ const MODEL_PROFILES = Object.freeze({
   "knn-classifier": {
     trainingMode:"fit_and_held_out_evaluation", specialty:"Phân loại theo láng giềng gần nhất",
     primaryMetric:"balanced_accuracy", minimumScore:0.8, direction:"higher", minimumHeldOutCases:20,
-    trainingApi:["fit(vectors, labels)","queryNearestNeighbors(vector)","predictClass(vector)"],
+    trainingApi:["fit(features, labels)","kneighbors(query, options)","predictProba(query)","predict(input)","stats()"],
     modules:[
       {id:"feature_scaling_and_distance",objectives:["Chuẩn hóa đặc trưng trước khi tính khoảng cách.","Xác nhận metric khoảng cách phù hợp dữ liệu."],practice:["So sánh Euclidean và các cấu hình hỗ trợ.","Kiểm thử vector khác chiều hoặc chứa giá trị không hợp lệ."],assessment:["Scale chỉ fit trên train.","Input sai schema bị từ chối có thông báo."]},
       {id:"neighbor_selection",objectives:["Chọn k trên validation set.","Xử lý tie, lớp hiếm và trường hợp ít hàng xóm."],practice:["Grid-search k mà không chạm test set.","So sánh uniform và distance weighting nếu hỗ trợ."],assessment:["Không tune trên holdout.","Kết quả ổn định qua split/seed."]},
@@ -83,7 +83,7 @@ const MODEL_PROFILES = Object.freeze({
   "decision-tree-classifier": {
     trainingMode:"fit_and_held_out_evaluation", specialty:"Phân loại bằng cây quyết định",
     primaryMetric:"macro_f1", minimumScore:0.8, direction:"higher", minimumHeldOutCases:20,
-    trainingApi:["fit(features, labels)","predict(features)","explainPath(features)"],
+    trainingApi:["fit(features, labels)","predictProba(input)","predict(input)","exportTree()","stats()"],
     modules:[
       {id:"split_quality",objectives:["Kiểm tra Gini/split criteria và đặc trưng hợp lệ.","Tránh target leakage và split sai nhóm."],practice:["So sánh với majority baseline.","Kiểm tra feature leakage bằng ablation."],assessment:["Không có feature chứa nhãn đích.","Có phân tích per-class."]},
       {id:"complexity_control",objectives:["Kiểm soát max_depth, min_samples_leaf và overfit.","So sánh train/validation/test."],practice:["Grid-search trên validation.","Đối chiếu cây nông và cây sâu."],assessment:["Không chọn tham số theo test.","Có khoảng cách train-holdout được giải thích."]},
@@ -93,7 +93,7 @@ const MODEL_PROFILES = Object.freeze({
   "kmeans-clustering": {
     trainingMode:"fit_and_held_out_evaluation", specialty:"Phân cụm K-Means",
     primaryMetric:"silhouette_score", minimumScore:0.25, direction:"higher", minimumHeldOutCases:20,
-    trainingApi:["fit(vectors, options)","predictCluster(vector)","inertia()"],
+    trainingApi:["fit(features)","predict(features)","fitPredict(features)","stats() (includes inertia and convergence)"],
     modules:[
       {id:"feature_scaling_and_k_selection",objectives:["Chuẩn hóa đặc trưng và xác định miền k hợp lý.","Chọn k dựa trên dữ liệu và mục tiêu, không mặc định cụm có ý nghĩa ngữ nghĩa."],practice:["So sánh inertia và silhouette cho nhiều k.","Đánh giá độ nhạy với seed."],assessment:["Có metric phù hợp.","Không đặt tên cụm theo suy đoán thiếu căn cứ."]},
       {id:"centroid_convergence",objectives:["Kiểm tra khởi tạo centroid, hội tụ và empty cluster.","Theo dõi inertia theo lần fit."],practice:["Chạy nhiều seed.","Thử dữ liệu lệch thang đo và outlier."],assessment:["Có kiểm tra convergence.","Không trả cluster không hợp lệ."]},
@@ -111,9 +111,12 @@ const MODEL_PROFILES = Object.freeze({
     ]
   },
   "q-learning-agent": {
-    trainingMode:"fit_and_held_out_evaluation", specialty:"Q-Learning tabular",
+    trainingMode:"incremental_tabular_updates_and_simulation_evaluation",
+    requiresArtifactFingerprint:true,
+    artifactKind:"q_table_state",
+    specialty:"Q-Learning tabular",
     primaryMetric:"mean_episode_return", minimumScore:null, direction:"higher", minimumHeldOutCases:20,
-    trainingApi:["selectAction(state)","updateQValue(state, action, reward, nextState)","train(environment, options)"],
+    trainingApi:["chooseAction(state, options)","update({state, action, reward, nextState, terminated})","endEpisode()","qValues(state)","exportState()","importState(snapshot)","stats()"],
     modules:[
       {id:"state_action_contract",objectives:["Xác định state/action space hữu hạn và hợp lệ.","Xử lý terminal state và action không khả dụng."],practice:["Kiểm thử transition giả lập có known optimum.","Kiểm thử state không tồn tại."],assessment:["Không chọn action ngoài allowlist.","Không điều khiển actuator hoặc môi trường thật."]},
       {id:"reward_design_and_exploration",objectives:["Kiểm tra reward scale, alpha, gamma và epsilon decay.","Tránh reward shaping làm sai mục tiêu."],practice:["So sánh với random/policy baseline.","Đo reward qua nhiều episode và seed."],assessment:["Reward có định nghĩa rõ.","Báo cáo variance và số episode."]},
@@ -123,7 +126,7 @@ const MODEL_PROFILES = Object.freeze({
   "probability-averaging-ensemble": {
     trainingMode:"fit_and_held_out_evaluation", specialty:"Ensemble trung bình xác suất",
     primaryMetric:"macro_f1", minimumScore:0.8, direction:"higher", minimumHeldOutCases:20,
-    trainingApi:["fit(baseModels, validationData, options)","predictProbabilities(input)","predict(input)"],
+    trainingApi:["fit(features, labels)","predictProba(row)","predict(row)","stats()","createNativeKnnDecisionTreeEnsemble(options)"],
     modules:[
       {id:"base_model_quality",objectives:["Kiểm tra mỗi base model, nhãn và schema xác suất.","Đối chiếu với model đơn mạnh nhất."],practice:["Đánh giá KNN và Decision Tree độc lập.","Kiểm tra missing class/probability."],assessment:["Không giấu base model yếu.","Có baseline và cùng holdout."]},
       {id:"probability_combination",objectives:["Chuẩn hóa trọng số và tổng xác suất.","Kiểm tra class ordering và output schema."],practice:["Thử trọng số uniform và validation-based.","Test xác suất âm, thiếu lớp và tổng sai."],assessment:["Không có NaN/Infinity.","Tổng xác suất hợp lệ và đúng thứ tự lớp."]},
@@ -133,7 +136,7 @@ const MODEL_PROFILES = Object.freeze({
   "game-content-validator": {
     trainingMode:"deterministic_regression_and_contract_validation", specialty:"Kiểm định schema Plant/Zombie/Level",
     primaryMetric:"fixture_pass_rate", minimumScore:0.98, direction:"higher", minimumHeldOutCases:20,
-    trainingApi:["validatePlant()","validateZombie()","validateLevel()","validateReferences()"],
+    trainingApi:["validateGameContent(kind, entityId, value, options)","GameContentValidator.validate(kind, entityId, value, options)"],
     modules:[
       {id:"schema_coverage",objectives:["Đối chiếu schema và variant được hỗ trợ.","Kiểm tra required fields, type và bounds."],practice:["Tạo fixture hợp lệ cho từng variant.","Tạo fixture sai từng điều kiện."],assessment:["Không chấp nhận schema chưa hỗ trợ.","Không bỏ sót field bắt buộc."]},
       {id:"cross_reference_integrity",objectives:["Kiểm tra ID tham chiếu và quan hệ giữa Plant/Zombie/Level.","Phân biệt missing reference với invalid content."],practice:["Kiểm thử duplicate, orphan và circular links.","Đo false positive/negative."],assessment:["Báo chính xác vị trí lỗi.","Không tự sửa dữ liệu đầu vào."]},
@@ -143,7 +146,7 @@ const MODEL_PROFILES = Object.freeze({
   "vietnamese-poetry-surface-analyzer": {
     trainingMode:"deterministic_regression_and_contract_validation", specialty:"Phân tích bề mặt thanh Bằng/Trắc tiếng Việt",
     primaryMetric:"labeled_fixture_agreement", minimumScore:0.95, direction:"higher", minimumHeldOutCases:20,
-    trainingApi:["analyzeLine()","analyzePoem()","countTonePatterns()"],
+    trainingApi:["VietnamesePoetrySurfaceAnalyzer.analyze(text, options)","VietnamesePoetrySurfaceAnalyzer.limitations()"],
     modules:[
       {id:"text_normalization",objectives:["Chuẩn hóa Unicode, dấu câu và phân đoạn dòng mà không làm mất dấu tiếng Việt.","Giữ nguyên văn bản nguồn để đối chiếu."],practice:["Kiểm thử Unicode NFC/NFD và khoảng trắng.","Kiểm thử tên riêng, câu rút gọn và dấu câu."],assessment:["Không làm biến dạng từ có dấu.","Có source span/line reference khi hỗ trợ."]},
       {id:"tone_counting",objectives:["Đếm thanh Bằng/Trắc theo quy tắc bề mặt đã khai báo.","Kiểm thử từng thanh và từ nhiều âm tiết."],practice:["Dùng fixture gán nhãn thủ công.","Đo agreement trên holdout."],assessment:["Kết quả lặp lại được.","Không suy ra luật thơ hoàn chỉnh từ số đếm."]},
@@ -254,7 +257,8 @@ export class NonGenerativeAIRegistry {
         minimumHeldOutCases:profile.minimumHeldOutCases,
         requireBaselineComparison:true,
         requireDatasetFingerprint:true,
-        requireArtifactFingerprint:profile.trainingMode==="fit_and_held_out_evaluation",
+        requireArtifactFingerprint:profile.requiresArtifactFingerprint ?? profile.trainingMode==="fit_and_held_out_evaluation",
+        artifactKind:profile.artifactKind || (profile.trainingMode==="fit_and_held_out_evaluation"?"model_parameters":null),
         humanReviewRequired:true,
         automaticPromotion:false
       },
@@ -311,7 +315,12 @@ export class NonGenerativeAIRegistry {
       datasetFingerprint:datasetFingerprint?report.datasetFingerprint:null,
       artifactFingerprint:artifactFingerprint?report.artifactFingerprint:null,
       status:passed?"CHECKPOINT_PASSED_PENDING_HUMAN_REVIEW":complete?"CHECKPOINT_NOT_PASSED":"ASSESSMENT_INCOMPLETE",
-      modelWeightTraining:artifactRequired?(artifactFingerprint?"FIT_ARTIFACT_REPORTED_NOT_INDEPENDENTLY_VERIFIED":"NOT_VERIFIED"):"NOT_APPLICABLE_DETERMINISTIC_MODULE",
+      trainingArtifactStatus:artifactRequired?(artifactFingerprint?"ARTIFACT_REPORTED_NOT_INDEPENDENTLY_VERIFIED":"NOT_VERIFIED"):"NOT_APPLICABLE_DETERMINISTIC_MODULE",
+      trainingArtifactKind:plan.evaluation.artifactKind||null,
+      modelWeightTraining:plan.evaluation.artifactKind==="q_table_state"
+        ?"NOT_APPLICABLE_TABULAR_Q_TABLE"
+        :artifactRequired?(artifactFingerprint?"FITTED_MODEL_ARTIFACT_REPORTED_NOT_INDEPENDENTLY_VERIFIED":"NOT_VERIFIED")
+        :"NOT_APPLICABLE_DETERMINISTIC_MODULE",
       humanReviewRequired:true,
       automaticPromotion:false,
       note:"This evaluator validates submitted evidence; it does not fit models, verify artifact contents or promote a model."
