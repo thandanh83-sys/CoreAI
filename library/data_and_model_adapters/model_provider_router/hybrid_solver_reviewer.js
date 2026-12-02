@@ -98,7 +98,8 @@ export function createHybridSolverReviewer({
   if (!Number.isInteger(maxInputChars) || maxInputChars < 256 || maxInputChars > 1000000) throw new RangeError("maxInputChars is invalid");
 
   return Object.freeze({
-    async evaluate(args = {}) {\n      const request = args.request || args;\n      const plan = args.plan;\n      const round = args.round ?? 0;
+    async evaluate(args = {}) {
+      const request = args.request || args;\n      const plan = args.plan;\n      const round = args.round ?? 0;
       const trusted = {
         intent: request.goal?.intent || "general-task",
         goal: request.goal?.text || "",
@@ -129,7 +130,8 @@ export function createHybridSolverReviewer({
       };
     },
 
-    async synthesize(args = {}) {\n      const request = args.request || args;\n      const plan = args.plan;\n      const specialist = args.specialist;\n      const agents = args.agents;\n      const round = args.round ?? 0;
+    async synthesize(args = {}) {
+      const request = args.request || args;\n      const plan = args.plan;\n      const specialist = args.specialist;\n      const agents = args.agents;\n      const round = args.round ?? 0;
       const draft = typeof specialist?.draft === "string" ? specialist.draft : "";
       const agentProposals = agents ?? {};
       const untrustedInput = extractTextParts(request.input).slice(0, maxInputChars);
