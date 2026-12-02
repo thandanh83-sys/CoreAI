@@ -4929,7 +4929,7 @@
       "name": "OpenMind OM-0 Hybrid MoE (Experimental)",
       "type": "hybrid-decoder-transformer-moe",
       "runtime": "python",
-      "entrypoint": "library/foundation_models/om0_hybrid_model.py",
+      "entrypoint": "library/foundation_models/hybrid_moe_lm.py",
       "tokenizer": "openmind-byte-v1",
       "initialization": "random",
       "pretrained_weights": false,
@@ -4939,10 +4939,13 @@
         "latent-kv-factorization",
         "sparse-top-k-experts",
         "shared-experts",
-        "from-scratch-model-forward"
+        "load-balancing-loss",
+        "from-scratch-training",
+        "isolated-checkpoints",
+        "local-inference"
       ],
-      "status": "ARCHITECTURE_EXPERIMENTAL_NOT_TRAINED",
-      "notes": "Additive architecture experiment. Not connected to the OM-0 training CLI, checkpoint loader, HTTP server or default provider route. Do not select as a runtime model until those integrations and tests are complete."
+      "status": "TRAINING_PIPELINE_IMPLEMENTED_NOT_TRAINED",
+      "notes": "Canonical Hybrid MoE architecture now has a separate trainer, checkpoint lifecycle, loopback inference server and ModelProviderRouter adapter. It remains disabled until a reviewed corpus is trained and a validated checkpoint is available."
     }
   ],
   "runtime_policy": {
