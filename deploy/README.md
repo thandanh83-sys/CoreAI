@@ -1,6 +1,6 @@
 # OpenMind Generative API deployment
 
-This is a hardened container baseline, not a turnkey public production service. Authentication and capability execution are intentionally host-injected: the repository does not contain your identity provider, approval signing keys, external write handlers or production secrets.
+This is a hardened self-hosted container baseline, not a turnkey public production service. The model inference path is native OpenMind OM-0; it does not call third-party model APIs. Authentication and capability execution remain host-injected, and production secrets are never committed.
 
 ## Included
 
@@ -8,8 +8,25 @@ This is a hardened container baseline, not a turnkey public production service. 
 - Read-only application filesystem, dropped Linux capabilities, no-new-privileges and bounded temporary storage.
 - API bound to loopback on the host; place a TLS-terminating reverse proxy/WAF in front before remote exposure.
 - PostgreSQL service for the shared audit chain.
+- A dedicated `om0-model` container built from `deploy/om0.Dockerfile`, serving the OpenMind-trained OM-0 checkpoint on the private Compose network only. The model endpoint is bearer-authenticated and is not published to the host.
 - `PostgresAuditLedger` uses a per-scope row lock and transactional head update so multiple runtime instances serialize appends against the same shared database.
 - API rejects unauthenticated requests, untrusted forwarded identity, unsupported content types, oversized bodies and excessive per-IP request rates.
+
+## Native model service
+
+Train OM-0 on your own or properly licensed corpus before deployment. The repository starter corpus is only a smoke-test corpus; it is not a production-grade training dataset.
+
+```bash
+python -m venv .venv
+# Activate the environment, then install the CPU/GPU-compatible PyTorch build.
+python -m pip install torch
+python library/foundation_models/openmind_lm.py train --data training-data/om0 --output artifacts/openmind-om0.pt --steps 500 --seq-len 128 --d-model 64 --layers 2 --heads 4 --kv-heads 2 --batch-size 1 --device cpu
+python library/foundation_models/openmind_lm.py status --checkpoint artifacts/openmind-om0.pt
+```
+
+Copy the verified checkpoint to `${OPENMIND_OM0_CHECKPOINT_DIR}/openmind-om0.pt`, set a random `OPENMIND_MODEL_SERVER_TOKEN` of at least 32 characters, and start the stack with `docker compose --env-file .env.production -f deploy/compose.yaml up --build`. Compose starts `om0-model` on the private network and configures the API to use `http://om0-model:8765/v1`. It does not publish the model port. The API rejects remote model URLs and `OPENMIND_API_KEY`.
+
+OM-0 is currently a small, randomly initialized architecture that must be trained. A successful server start is not proof of useful language ability; evaluate held-out loss and run task-specific quality tests before relying on it.
 
 ## Required host extensions
 
@@ -49,9 +66,9 @@ cp deploy/capability-extension-template/index.mjs /secure/openmind-extensions/ca
 # Review and test the capability module before enabling any additional operations.
 ```
 
-Configure the real OIDC issuer, audience, HTTPS JWKS URL and tenant claim. The adapter validates signed JWTs against the remote JWKS and rejects missing tenant claims when tenant enforcement is enabled. It never trusts forwarded identity headers. The adapter cannot create an identity-provider tenant or client registration; those must be provisioned in the selected IdP.
+The included OIDC template is an optional integration for deployments that already operate an identity provider. It uses that provider's JWKS endpoint; it is not required for OM-0 inference. If your requirement is a fully self-contained stack, replace it with a locally operated identity adapter and do not configure remote OIDC endpoints.
 
-The execution contract requires a separately reviewed capability module at `OPENMIND_CAPABILITY_MODULE`; use `deploy/capability-extension-template/README.md` as its exact interface and safety contract. The module must export `createCapabilities({env})` and return concrete `capabilityHandlers`, `capabilityPolicies`, `authorizeCapability`, `verifyApproval` and `checkReady`. No generic filesystem, shell, network or database write capability is enabled by default. The execution contract rechecks the approval ID and exact plan digests with the HTTPS approval service before HostAgent execution. The approval service must enforce one-time use and expiry; the adapter alone cannot guarantee replay prevention.
+The execution contract requires a separately reviewed capability module at `OPENMIND_CAPABILITY_MODULE`; use `deploy/capability-extension-template/README.md` as its exact interface and safety contract. The module must export `createCapabilities({env})` and return concrete `capabilityHandlers`, `capabilityPolicies`, `authorizeCapability`, `verifyApproval` and `checkReady`. No generic filesystem, shell, network or database write capability is enabled by default. The current remote approval verifier is an optional extension; a fully self-contained deployment must replace it with a local verifier backed by a local signing key and persistent one-time approval ledger.
 
 Until the real IdP, approval service and capability module are configured and tested, production readiness remains false or execution remains denied. Do not create dummy credentials to make readiness green.
 

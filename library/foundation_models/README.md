@@ -15,6 +15,20 @@ OM-0 is OpenMind's small, byte-level decoder-only language-model experiment. It 
 
 The RoPE/GQA implementation is native OpenMind code. The architecture choice was informed by public model configurations from [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) (Apache-2.0) and [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) (Apache-2.0). Their learned weights and tokenizer files are not compatible with OM-0's 259-token byte vocabulary and 128-wide model, so they are not copied into OM-0.
 
+## Native inference server
+
+OpenMind cung cấp model server riêng trong `om0_server.py`, sử dụng checkpoint OM-0 do pipeline `om0_training.py` tạo. Server mặc định chỉ bind `127.0.0.1:8765`; khi bind địa chỉ khác loopback, phải đặt `OPENMIND_MODEL_SERVER_TOKEN`, và các endpoint model yêu cầu bearer token. Docker Compose chạy server trên private network, không publish cổng model ra Internet.
+
+Tạo checkpoint và chạy server:
+
+~~~bash
+python library/foundation_models/openmind_lm.py train --data training-data/om0 --output artifacts/openmind-om0.pt --steps 500 --seq-len 128 --d-model 64 --layers 2 --heads 4 --kv-heads 2 --batch-size 1 --device cpu
+python library/foundation_models/openmind_lm.py status --checkpoint artifacts/openmind-om0.pt
+python library/foundation_models/openmind_lm.py serve --checkpoint artifacts/openmind-om0.pt --host-port 8765
+~~~
+
+Runtime mặc định dùng `openmind-om0` tại `http://127.0.0.1:8765/v1`; không sử dụng third-party model API. Chỉ chấp nhận loopback hoặc service nội bộ `om0-model` của Docker Compose. Remote base URL và `OPENMIND_API_KEY` bị từ chối. `OPENMIND_MODEL_SERVER_TOKEN` chỉ dùng để xác thực tới server nội bộ của OpenMind.
+
 ## Python virtual environment
 
 OM-0 is an optional Python runtime inside the larger Node.js/ESM repository. Keep its PyTorch dependency isolated from the JavaScript library and unrelated Python tools.

@@ -3,6 +3,9 @@
 from __future__ import annotations
 import json
 import re
+import hmac
+import os
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 if __package__:
@@ -24,7 +27,19 @@ def validate_language_tag(value: object, field_name: str) -> str | None:
     return value
 
 
+def is_authorized(authorization: str | None, token: str | None) -> bool:
+    if not token:
+        return True
+    if not isinstance(authorization, str) or not authorization.startswith("Bearer "):
+        return False
+    return hmac.compare_digest(authorization[7:], token)
+
+
 def serve(args) -> None:
+    host = getattr(args, "host", "127.0.0.1")
+    token = os.environ.get("OPENMIND_MODEL_SERVER_TOKEN", "").strip() or None
+    if host not in ("127.0.0.1", "localhost", "::1") and (not token or len(token) < 32):
+        raise RuntimeError("OPENMIND_MODEL_SERVER_TOKEN with at least 32 characters is required when OM-0 binds beyond loopback")
     device = _choose_device(args.device)
     model, _ = load_model(Path(args.checkpoint), device)
     tokenizer = ByteTokenizer()
@@ -41,10 +56,15 @@ def serve(args) -> None:
             self.end_headers()
             self.wfile.write(body)
 
+        def _authorized(self):
+            return is_authorized(self.headers.get("Authorization"), token)
+
         def do_GET(self):
             if self.path == "/health":
                 return self._send_json(200, {"ok": True, "model": "openmind-om0"})
             if self.path == "/v1/models":
+                if not self._authorized():
+                    return self._send_json(401, {"error": {"message": "Unauthorized"}})
                 return self._send_json(200, {
                     "object": "list",
                     "data": [{"id": "openmind-om0", "object": "model", "owned_by": "openmind"}],
@@ -54,6 +74,8 @@ def serve(args) -> None:
         def do_POST(self):
             if self.path != "/v1/chat/completions":
                 return self._send_json(404, {"error": {"message": "Not found"}})
+            if not self._authorized():
+                return self._send_json(401, {"error": {"message": "Unauthorized"}})
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 if length < 1 or length > MAX_HTTP_BODY_BYTES:
@@ -90,8 +112,13 @@ def serve(args) -> None:
                 temperature = request.get("temperature", 0.8)
                 if isinstance(temperature, bool) or not isinstance(temperature, (int, float)) or not 0 <= temperature <= 2:
                     temperature = 0.8
-                output = model.generate(input_ids, max_new_tokens=max_new_tokens,
-                                        temperature=float(temperature), top_k=40)
+                if not self.server.inference_slots.acquire(blocking=False):
+                    return self._send_json(503, {"error": {"message": "OM-0 inference capacity is busy"}})
+                try:
+                    output = model.generate(input_ids, max_new_tokens=max_new_tokens,
+                                            temperature=float(temperature), top_k=40)
+                finally:
+                    self.server.inference_slots.release()
                 completion = tokenizer.decode(output[0, len(prompt_ids):].tolist())
                 self._send_json(200, {
                     "id": "om0-local",
@@ -112,8 +139,9 @@ def serve(args) -> None:
         def log_message(self, _format, *_args):
             return
 
-    server = ThreadingHTTPServer(("127.0.0.1", args.host_port), Handler)
-    print(f"OpenMind OM-0 local API at http://127.0.0.1:{args.host_port}/v1 (loopback only)")
+    server = ThreadingHTTPServer((host, args.host_port), Handler)
+    server.inference_slots = threading.BoundedSemaphore(1)
+    print(f"OpenMind OM-0 native API at http://{host}:{args.host_port}/v1")
     print(f"Checkpoint: {args.checkpoint}; device: {device}")
     try:
         server.serve_forever()

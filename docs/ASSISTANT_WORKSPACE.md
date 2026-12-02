@@ -14,12 +14,20 @@
 
 ## Cấu hình
 
-1. Triển khai API theo [deploy/README.md](../deploy/README.md). Cần host adapter xác thực thật, audit PostgreSQL, provider/model endpoint hợp lệ và các extension cần thiết.
+1. Triển khai API theo [deploy/README.md](../deploy/README.md). Cần host adapter xác thực thật, audit PostgreSQL, checkpoint OM-0 đã huấn luyện và các extension cần thiết.
 2. Đặt `OPENMIND_ALLOWED_ORIGINS` bằng danh sách origin frontend chính xác, phân tách dấu phẩy. Ví dụ GitHub Pages: `https://thandanh83-sys.github.io`. Không thêm dấu `/` cuối.
 3. Trong trang [AI Workspace](../assistant.html), mở Cài đặt, nhập API base URL (ví dụ `https://api.example.com`). Nếu host adapter dùng bearer token, nhập token cho tab hiện tại.
 4. Chọn “Lưu & kết nối”. UI gọi `GET /v1/session` để lấy principal đã xác thực. Sau đó gửi chat qua `POST /v1/requests`.
 
 Token nhập ở UI chỉ được giữ trong bộ nhớ của tab; chỉ API base URL được lưu cục bộ. Credential model luôn ở máy chủ. Nếu API dùng cookie phiên, yêu cầu HTTPS và cấu hình cookie/CORS phù hợp.
+
+## Model server native của OpenMind
+
+Runtime mặc định không gọi Ollama, OpenAI, Groq, Hugging Face Inference API hay dịch vụ suy luận bên ngoài. `ModelProviderRouter` trỏ tới OM-0 của OpenMind: `http://127.0.0.1:8765/v1` khi chạy cùng máy; Docker Compose dùng riêng hostname nội bộ `om0-model:8765` trên private network và bearer token do host quản lý.
+
+Huấn luyện checkpoint bằng corpus bạn có quyền sử dụng, sau đó chạy `python -m foundation_models.openmind_lm status --checkpoint artifacts/openmind-om0.pt` để xác minh. Chỉ khi trạng thái checkpoint hợp lệ mới khởi chạy server bằng `python -m foundation_models.openmind_lm serve --checkpoint artifacts/openmind-om0.pt --host-port 8765`. Với triển khai container, đặt checkpoint tại `OPENMIND_OM0_CHECKPOINT_DIR/openmind-om0.pt` và cấu hình `OPENMIND_MODEL_SERVER_TOKEN`. Server bắt buộc bearer token khi bind ngoài loopback.
+
+OM-0 hiện là mô hình byte-level nhỏ, tự khởi tạo và tự huấn luyện; starter corpus trong repo chỉ phục vụ thử nghiệm, không chứng minh chất lượng trợ lý cấp thương mại. Không có checkpoint huấn luyện sẵn được commit. Vì vậy API trả trạng thái lỗi nếu checkpoint chưa tồn tại thay vì giả vờ model đã sẵn sàng.
 
 ## Voice local với whisper.cpp và Piper
 
@@ -32,7 +40,7 @@ OpenMind có adapter local tại [`library/data_and_model_adapters/local_speech_
 
 Adapter gọi executable trực tiếp, không dùng shell, không tự tải model, giới hạn kích thước và thời gian xử lý, dùng thư mục tạm riêng và xóa dữ liệu tạm sau mỗi lần gọi. Chỉ host được tin cậy mới được cấu hình executable/model path; tuyệt đối không nhận các đường dẫn này từ request của trình duyệt.
 
-Tích hợp này cung cấp local STT và local TTS ở tầng media. Nó **không** tự cài binary/model, không triển khai wake word/openWakeWord, và không khiến LLM tự động chạy local. Muốn toàn bộ hội thoại không rời máy chủ, cần cấu hình thêm model LLM local trong Model Provider Router.
+Tích hợp này cung cấp local STT và local TTS ở tầng media. Nó **không** tự cài binary/model, không triển khai wake word/openWakeWord, và không khiến LLM tự động chạy local. Phần LLM text có thể chạy hoàn toàn trong OM-0 server nội bộ; STT/TTS vẫn là adapter riêng và chưa phải mô hình speech do OpenMind tự huấn luyện.
 
 Chạy riêng bộ kiểm thử adapter:
 
@@ -42,7 +50,7 @@ npm --prefix library run test:speech
 
 ## Chạy local
 
-Chạy model server tương thích OpenAI trên máy host theo [AI Generative Runtime](AI_GENERATIVE_RUNTIME.md), sau đó khởi chạy API bằng host adapter thật đã cấu hình. Không dùng dummy authenticator hoặc mock approval để bật production. API hiện không tự động cung cấp danh tính người dùng hoặc quyền thực thi nếu host chưa cấu hình.
+Chạy model server tương thích OpenAI trên máy host theo [AI Generative Runtime](AI_GENERATIVE_RUNTIME.md), sau đó khởi chạy API bằng host adapter thật đã cấu hình. Docker Compose sẽ khởi chạy service OM-0 riêng trên private network; checkpoint phải được huấn luyện và mount trước khi deploy. Không dùng dummy authenticator hoặc mock approval để bật production. API hiện không tự động cung cấp danh tính người dùng hoặc quyền thực thi nếu host chưa cấu hình.
 
 ## Trạng thái và giới hạn hiện tại
 

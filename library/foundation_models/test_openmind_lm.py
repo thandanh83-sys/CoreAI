@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -327,3 +328,22 @@ class HybridMoEModelTests(unittest.TestCase):
         from om0_hybrid_model import HybridConfig
         with self.assertRaisesRegex(ValueError, "top_k_experts"):
             HybridConfig(n_routed_experts=4, top_k_experts=5).validate()
+
+
+class OM0ServerAuthenticationTests(unittest.TestCase):
+    def test_bearer_auth_is_optional_for_loopback_and_constant_time_when_configured(self):
+        from om0_server import is_authorized
+        self.assertTrue(is_authorized(None, None))
+        self.assertTrue(is_authorized("Bearer local-secret", "local-secret"))
+        self.assertFalse(is_authorized("Bearer wrong", "local-secret"))
+        self.assertFalse(is_authorized(None, "local-secret"))
+        self.assertFalse(is_authorized("local-secret", "local-secret"))
+
+    def test_non_loopback_server_requires_a_host_managed_token(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from om0_server import serve
+        args = SimpleNamespace(host="0.0.0.0", host_port=8765, device="cpu", checkpoint="missing.pt")
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "TOKEN is required"):
+                serve(args)

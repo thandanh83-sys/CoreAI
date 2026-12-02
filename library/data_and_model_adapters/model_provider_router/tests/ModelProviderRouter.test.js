@@ -203,12 +203,12 @@ test("CLI health command probes the configured model endpoint without generation
   const result = await runOpenMindCLI(["health"], {
     env: {
       OPENMIND_MODEL: "local-model",
-      OPENMIND_BASE_URL: "http://127.0.0.1:11434/v1",
+      OPENMIND_BASE_URL: "http://127.0.0.1:8765/v1",
       OPENMIND_TIMEOUT_MS: "5000"
     },
     output: { write: value => { output += value; } },
     fetchImpl: async (url, options) => {
-      assert.equal(url, "http://127.0.0.1:11434/v1/models");
+      assert.equal(url, "http://127.0.0.1:8765/v1/models");
       assert.equal(options.method, "GET");
       return { ok: true, status: 200, json: async () => ({ data: [{ id: "local-model" }] }) };
     }
@@ -282,12 +282,18 @@ test("OpenMind CLI wires a local provider to conversation and model-generated pl
  const fetchImpl=async(_url,options)=>{
   const body=JSON.parse(options.body);seen.push(body);
   const plan=body.messages.some(m=>m.content.includes("OUTPUT_SCHEMA_JSON"));
-  return {ok:true,status:200,json:async()=>({model:"qwen2.5:3b",choices:[{message:{content:plan
+  return {ok:true,status:200,json:async()=>({model:"openmind-om0",choices:[{message:{content:plan
    ?JSON.stringify({intent:"research-topic",nodes:[{id:"search-notes",capability:"search-local-notes",agentKey:"knowledge-agent",dependsOn:[],requiresApproval:false}]})
    :"Xin chào, tôi là OpenMind."},finish_reason:"stop"}]})};
  };
- assert.equal(resolveOpenMindRuntimeConfig({}).model,"qwen2.5:3b");
- const runtime=await createOpenMindRuntime({model:"qwen2.5:3b",fetchImpl,registry,core});
+ assert.equal(resolveOpenMindRuntimeConfig({}).model,"openmind-om0");
+ assert.equal(resolveOpenMindRuntimeConfig({}).baseURL,"http://127.0.0.1:8765/v1");
+ assert.equal(resolveOpenMindRuntimeConfig({}).backend,"openmind-native-local");
+ assert.throws(()=>resolveOpenMindRuntimeConfig({OPENMIND_BASE_URL:"https://api.example.com/v1"}),/remote model APIs are disabled/);
+ assert.throws(()=>resolveOpenMindRuntimeConfig({OPENMIND_API_KEY:"external-key"}),/third-party model API credentials/);
+ assert.throws(()=>resolveOpenMindRuntimeConfig({OPENMIND_BASE_URL:"http://om0-model:8765/v1"}),/OPENMIND_MODEL_SERVER_TOKEN/);
+ assert.equal(resolveOpenMindRuntimeConfig({OPENMIND_BASE_URL:"http://om0-model:8765/v1",OPENMIND_MODEL_SERVER_TOKEN:"internal-secret"}).apiKey,"internal-secret");
+ const runtime=await createOpenMindRuntime({model:"openmind-om0",fetchImpl,registry,core});
  const chat=await runtime.conversation.reply({sessionId:"test",message:"Xin chào"});
  assert.equal(chat.ok,true);assert.equal(chat.message,"Xin chào, tôi là OpenMind.");
  const draft=await runtime.master.plan({intent:"research-topic",text:"Tìm ghi chú"});

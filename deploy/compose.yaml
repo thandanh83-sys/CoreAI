@@ -1,4 +1,28 @@
 services:
+  om0-model:
+    build:
+      context: ..
+      dockerfile: deploy/om0.Dockerfile
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      OPENMIND_MODEL_SERVER_TOKEN: ${OPENMIND_MODEL_SERVER_TOKEN:?Set a private token for the native OM-0 model server}
+    command: ["python", "-m", "foundation_models.openmind_lm", "serve", "--checkpoint", "/models/openmind-om0.pt", "--host", "0.0.0.0", "--host-port", "8765"]
+    volumes:
+      - ${OPENMIND_OM0_CHECKPOINT_DIR:?Set OPENMIND_OM0_CHECKPOINT_DIR to a directory containing a trained checkpoint}/openmind-om0.pt:/models/openmind-om0.pt:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+    networks: [openmind-private]
+
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
@@ -39,9 +63,9 @@ services:
       OPENMIND_AUTH_ADAPTER_MODULE: /run/openmind/extensions/auth/index.mjs
       OPENMIND_EXECUTION_HOST_MODULE: /run/openmind/extensions/execution/index.mjs
       DATABASE_URL: postgres://openmind_runtime:${OPENMIND_DB_RUNTIME_PASSWORD}@postgres:5432/openmind
-      OPENMIND_BASE_URL: ${OPENMIND_BASE_URL:?Set an HTTPS model endpoint reachable from this container}
-      OPENMIND_MODEL: ${OPENMIND_MODEL:?Set OPENMIND_MODEL}
-      OPENMIND_API_KEY: ${OPENMIND_API_KEY:-}
+      OPENMIND_BASE_URL: http://om0-model:8765/v1
+      OPENMIND_MODEL: openmind-om0
+      OPENMIND_MODEL_SERVER_TOKEN: ${OPENMIND_MODEL_SERVER_TOKEN:?Set the same private token used by om0-model}
       OPENMIND_ALLOWED_ORIGINS: ${OPENMIND_ALLOWED_ORIGINS:-}
       OPENMIND_OIDC_ISSUER: ${OPENMIND_OIDC_ISSUER:-}
       OPENMIND_OIDC_AUDIENCE: ${OPENMIND_OIDC_AUDIENCE:-}
@@ -57,16 +81,14 @@ services:
       OPENMIND_REQUIRE_TENANT: ${OPENMIND_REQUIRE_TENANT:-true}
       OPENMIND_MEDIA_ENABLED: ${OPENMIND_MEDIA_ENABLED:-false}
       OPENMIND_MEDIA_MAX_ASSET_BYTES: ${OPENMIND_MEDIA_MAX_ASSET_BYTES:-20971520}
-      OPENMIND_VISION_MODEL: ${OPENMIND_VISION_MODEL:-gpt-4o-mini}
-      OPENMIND_TRANSCRIPTION_MODEL: ${OPENMIND_TRANSCRIPTION_MODEL:-whisper-1}
-      OPENMIND_SPEECH_MODEL: ${OPENMIND_SPEECH_MODEL:-gpt-4o-mini-tts}
-      OPENMIND_SPEECH_VOICE: ${OPENMIND_SPEECH_VOICE:-alloy}
     volumes:
       - ${OPENMIND_HOST_ADAPTER_DIR:?Set OPENMIND_HOST_ADAPTER_DIR to the host-adapter directory}:/run/openmind/host-adapter:ro
       - ${OPENMIND_EXTENSION_DIR:?Set OPENMIND_EXTENSION_DIR to the trusted auth and execution extension directory}:/run/openmind/extensions:ro
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
+      om0-model:
+        condition: service_healthy
       postgres:
         condition: service_healthy
     healthcheck:

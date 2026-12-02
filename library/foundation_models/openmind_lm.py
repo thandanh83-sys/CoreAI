@@ -57,6 +57,7 @@ def build_parser():
 
     serve_parser = commands.add_parser("serve", help="Serve a local OpenAI-compatible OM-0 endpoint")
     serve_parser.add_argument("--checkpoint", required=True)
+    serve_parser.add_argument("--host", default="127.0.0.1", help="Bind address; non-loopback binds require OPENMIND_MODEL_SERVER_TOKEN")
     serve_parser.add_argument("--host-port", type=int, default=8765)
     serve_parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
     serve_parser.set_defaults(handler=serve)
