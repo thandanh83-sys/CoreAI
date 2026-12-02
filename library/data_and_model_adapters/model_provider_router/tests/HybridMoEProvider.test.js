@@ -49,7 +49,7 @@ test("runtime selects the Hybrid loopback endpoint when enabled by explicit opti
  const standardEnv={};
  const hybridEnv={};
  const standard=resolveOpenMindRuntimeConfig(standardEnv);
- assert.equal(standard.baseURL,"http://127.0.0.1:11434/v1");
+ assert.equal(standard.baseURL,"http://127.0.0.1:8765/v1");
  assert.equal(resolveOpenMindRuntimeConfig({OPENMIND_HYBRID_MOE:"true"}).baseURL,"http://127.0.0.1:8770/v1");
 });
 
@@ -59,10 +59,10 @@ test("runtime configuration honors injected environment and rejects empty overri
   OPENMIND_HYBRID_MOE_BASE_URL:"http://127.0.0.1:9770/v1",
   OPENMIND_TIMEOUT_MS:"45000",
   OPENMIND_MAX_TOKENS:"512",
-  OPENMIND_API_KEY:"local-key"
+  OPENMIND_MODEL_SERVER_TOKEN:"internal-local-key"
  });
  assert.equal(config.baseURL,"http://127.0.0.1:9770/v1");
  assert.equal(config.timeoutMs,45000);
  assert.equal(config.maxTokens,512);
- assert.equal(config.apiKey,"local-key");
+ assert.equal(config.apiKey,"internal-local-key");
 });
