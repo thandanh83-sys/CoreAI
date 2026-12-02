@@ -28,7 +28,7 @@ Do not add a second assistant ROOT loop beside UnifiedRuntime. Extend the existi
 - Authenticated chat request through POST /v1/requests using the existing request envelope.
 - Push-to-talk capture with browser MediaRecorder; audio is uploaded to the configured API host.
 - Image and text-document attachment upload through POST /v1/assets.
-- The browser stores no model API key. Conversation history remains sessionStorage-only in this MVP.
+- The browser stores no model API key. Conversation history remains sessionStorage-only in this MVP. Exact-origin credentialed CORS is configurable through OPENMIND_ALLOWED_ORIGINS; wildcard origins are rejected.
 
 ### Local speech
 
