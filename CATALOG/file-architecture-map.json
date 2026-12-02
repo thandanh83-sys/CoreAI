@@ -2744,10 +2744,12 @@
         "entrypoint": "library/knowledge_systems/document_rag/index.js",
         "export": "DocumentRagPipeline",
         "capabilities": [
-          "document-chunking",
-          "tenant-scoped-vector-retrieval",
-          "source-provenance",
-          "document-deletion"
+          "tenant-scoped-document-chunking",
+          "host-embedding-provider",
+          "qdrant-vector-search",
+          "runtime-context-retrieval",
+          "media-asset-ingestion",
+          "source-provenance"
         ],
         "dependencies": [
           "nodejs-standard-library",
