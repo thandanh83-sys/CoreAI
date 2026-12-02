@@ -35,7 +35,8 @@ Do not add a second assistant ROOT loop beside UnifiedRuntime. Extend the existi
 - LocalSpeechAdapter provides Whisper.cpp transcription and Piper synthesis.
 - Process execution uses absolute host paths, shell=false, bounded time/output, temporary files and cleanup.
 - registerLocalSpeechAdapters connects the local engines to MediaCapabilityRouter.
-- The component is disabled until the host installs reviewed binaries/models and registers it.
+- Voice requests ask the existing runtime for audio output; the API exposes authenticated GET /v1/assets/{assetId}, and PostgresMediaAssetStore verifies owner, tenant and SHA-256 before returning audio.
+- The component is disabled until the host installs reviewed binaries/models and sets OPENMIND_LOCAL_SPEECH_ENABLED=true.
 
 ### Document RAG
 
@@ -59,7 +60,7 @@ Do not add a second assistant ROOT loop beside UnifiedRuntime. Extend the existi
 3. A configured embedding model, Qdrant collection, document ingestion worker and RAG quality evaluation.
 4. Host-configured MCP server processes, reviewed file/search tool allowlists and a separate sandbox for any system or write actions.
 5. Local Whisper.cpp/Piper binaries and model weights installed and evaluated on the target host; wake-word detection is not implemented.
-6. A live voice-output route from Piper to the web client; local synthesis adapter exists, but no user-facing playback endpoint is wired.
+6. Local Whisper/Piper model quality, throughput, privacy and licensing acceptance on the target host; the synthesis and authenticated playback route are wired but remain disabled until configured.
 7. Production vision/video/PDF handlers and modality-specific evaluation. Registry support alone does not activate them.
 8. Real provider credentials, OIDC, HTTPS/CORS, backups, monitoring, load tests and independent security acceptance.
 
