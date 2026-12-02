@@ -1,32 +1,15 @@
-import {createOpenAICompatibleProvider} from "./openai-compatible-provider.js";
-
-/** OpenAI-compatible adapter for the isolated, loopback-only Hybrid MoE server. */
-export function createHybridMoEProvider({
-  baseURL="http://127.0.0.1:8770/v1",
-  model="openmind-om0-hybrid-moe",
-  timeoutMs=120000,
-  fetchImpl=globalThis.fetch,
-  enabled=true,
-  priority=20
-}={}) {
-  const parsed=new URL(baseURL);
-  if(parsed.protocol!=="http:" || !["127.0.0.1","localhost","[::1]","::1"].includes(parsed.hostname) ||
-     parsed.username || parsed.password || parsed.search || parsed.hash) {
-    throw new TypeError("Hybrid MoE provider must use a loopback HTTP endpoint");
-  }
-  if(model!=="openmind-om0-hybrid-moe") throw new TypeError("Hybrid MoE model identity is fixed");
-  const provider=createOpenAICompatibleProvider({
-    id:"openmind-om0-hybrid-moe",
-    baseURL:parsed.toString().replace(/\/$/,""),
-    model,
-    operations:["generate-text","generate-plan"],
-    capabilities:["text-generation","structured-output","local-inference"],
-    timeoutMs,
-    maxTokens:2048,
-    fetchImpl,
-    enabled,
-    priority
-  });
-  return Object.freeze({...provider});
+/**
+ * Legacy Hybrid MoE HTTP adapter intentionally disabled.
+ *
+ * Hybrid MoE may be trained locally, but it is not currently an enabled
+ * inference backend. It must not start or call a model HTTP server.
+ */
+export function createHybridMoEProvider() {
+  const error = new Error(
+    "Hybrid MoE HTTP inference is disabled. The supported runtime is native OM-0 over private stdio."
+  );
+  error.code = "HYBRID_MOE_HTTP_DISABLED";
+  throw error;
 }
+
 export default createHybridMoEProvider;
