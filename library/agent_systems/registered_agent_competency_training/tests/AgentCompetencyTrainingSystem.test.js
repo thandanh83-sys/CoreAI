@@ -372,3 +372,52 @@ test("classical AI training plans name only real implementation APIs and disting
   assert.equal(qLearning.evaluation.requireArtifactFingerprint,true);
   assert.equal(qLearning.modelWeightTraining,"NOT_PERFORMED_BY_CURRICULUM_OR_EVALUATOR");
 });
+
+
+test("Agent Skill/Prompt runtime loader fails closed while the registry remains draft",()=>{
+  const bundle=defaultAgentCompetencyTraining.getApprovedRuntimeBundle("game-content-qa");
+  assert.equal(bundle.status,"DRAFT_REVIEW_REQUIRED");
+  assert.equal(bundle.loaded,false);
+  assert.deepEqual(bundle.skills,[]);
+  assert.deepEqual(bundle.prompts,[]);
+});
+
+test("Agent Skill/Prompt runtime loader loads only approved, correctly linked frontmatter",()=>{
+  const entry=defaultAgentCompetencyTraining.skillPromptRegistry.entries[0];
+  const registry=structuredClone(defaultAgentCompetencyTraining.skillPromptRegistry);
+  registry.status="APPROVED";
+  registry.entries=[entry];
+  const agentKeys=JSON.stringify(entry.agentKeys);
+  const resources={
+    [entry.skillPath]:[
+      "---",'id: "'+entry.skillId+'"','kind: "agent-skill"','version: "1.0.0"','status: "approved"',
+      'scope: "'+entry.scope+'"','agent_keys: '+agentKeys,'competency_id: "'+entry.competencyId+'"',
+      'prompt_id: "'+entry.promptId+'"',"---","","Approved skill body."
+    ].join("\n"),
+    [entry.promptPath]:[
+      "---",'id: "'+entry.promptId+'"','kind: "agent-prompt"','version: "1.0.0"','status: "active"',
+      'scope: "'+entry.scope+'"','agent_keys: '+agentKeys,'competency_id: "'+entry.competencyId+'"',
+      'skill_id: "'+entry.skillId+'"',"---","","Approved prompt body."
+    ].join("\n")
+  };
+  const system=new AgentCompetencyTrainingSystem({skillPromptRegistry:registry,resourceReader:path=>resources[path]});
+  const bundle=system.getApprovedRuntimeBundle(entry.agentKeys[0]);
+  assert.equal(bundle.status,"ACTIVE");
+  assert.equal(bundle.loaded,true);
+  assert.equal(bundle.skills.length,1);
+  assert.equal(bundle.prompts.length,1);
+  assert.equal(bundle.skills[0].content,"Approved skill body.");
+  assert.equal(bundle.prompts[0].content,"Approved prompt body.");
+});
+
+test("AgentRegistry dispatch exposes the approval-gated Skill/Prompt bundle to Agent handlers",async()=>{
+  const key="game-content-qa",agent=AgentMap[key],info=AgentRegistry.agents[key];
+  const capability=Object.keys(info.capabilities)[0],methodName=info.capabilities[capability],original=agent[methodName];
+  agent[methodName]=payload=>payload;
+  try{
+    const payload=await AgentRegistry.dispatch(capability,{probe:"runtime-loader"},{agentKey:key});
+    assert.equal(payload.competencyTraining.skillPromptBundle.status,"DRAFT_REVIEW_REQUIRED");
+    assert.equal(payload.competencyTraining.skillPromptBundle.loaded,false);
+    assert.deepEqual(payload.competencyTraining.skillPromptBundle.skills,[]);
+  }finally{agent[methodName]=original;}
+});

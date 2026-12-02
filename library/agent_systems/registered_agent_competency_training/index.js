@@ -1,12 +1,33 @@
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const clone = value => structuredClone(value);
+const normalizeResourceStatus = value => String(value ?? "").trim().replace(/[- ]+/g,"_").toUpperCase();
+const ACTIVATABLE_RESOURCE_STATUSES = new Set(["APPROVED","ACTIVE","PUBLISHED"]);
+
+function parseResourceFrontmatter(source,path) {
+  const match=String(source).match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if(!match)throw new Error("Missing or invalid Skill/Prompt frontmatter: "+path);
+  const fields={};
+  for(const line of match[1].split(/\r?\n/)){
+    const index=line.indexOf(":");
+    if(index<1)continue;
+    const key=line.slice(0,index).trim();
+    const raw=line.slice(index+1).trim();
+    if(raw.startsWith("[")&&raw.endsWith("]")){
+      try{fields[key]=JSON.parse(raw);}catch{throw new Error("Invalid frontmatter array "+key+" in "+path);}
+    }else if((raw.startsWith('"')&&raw.endsWith('"'))||(raw.startsWith("'")&&raw.endsWith("'"))){
+      fields[key]=raw.slice(1,-1);
+    }else fields[key]=raw;
+  }
+  return {fields,body:String(source).slice(match[0].length).trim()};
+}
+
 const textValue = (value, field) => {
   if (typeof value !== "string" || !value.trim()) throw new TypeError(field + " must be a non-empty string");
   return value.trim();
 };
 
 export class AgentCompetencyTrainingSystem {
-  constructor({ curriculum = DEFAULT_CURRICULUM, skillPromptRegistry = DEFAULT_SKILL_PROMPT_REGISTRY, passingScore = 85 } = {}) {
+  constructor({ curriculum = DEFAULT_CURRICULUM, skillPromptRegistry = DEFAULT_SKILL_PROMPT_REGISTRY, passingScore = 85, resourceReader = null } = {}) {
     if (!isRecord(curriculum) || curriculum.schemaVersion !== 1 ||
         !Array.isArray(curriculum.sharedCompetencies) || !isRecord(curriculum.agents) ||
         !isRecord(curriculum.qualityGate)) throw new TypeError("Invalid registered-agent competency curriculum");
@@ -55,7 +76,9 @@ export class AgentCompetencyTrainingSystem {
     }
     this.curriculum=curriculum;
     this.skillPromptRegistry=skillPromptRegistry;
+    if(resourceReader!==null&&typeof resourceReader!=="function")throw new TypeError("resourceReader must be a function or null");
     this.passingScore=passingScore;
+    this.resourceReader=resourceReader;
   }
 
   listAgentKeys() { return Object.keys(this.curriculum.agents).sort(); }
@@ -74,10 +97,56 @@ export class AgentCompetencyTrainingSystem {
   listPrompts(agentKey) { return this.listSkillPromptPairs(agentKey).map(({promptId,promptPath,skillId,scope,competencyId,moduleId})=>({id:promptId,path:promptPath,skillId,scope,competencyId,moduleId})); }
   _readTrainingResource(path,prefix) {
     if(typeof path!=="string"||!path.startsWith(prefix+"/")||path.includes("..")||path.startsWith("/"))throw new TypeError("Invalid training resource path");
-    return readFileSync(new URL("../../../"+path,import.meta.url),"utf8");
+    const content=this.resourceReader?this.resourceReader(path):readFileSync(new URL("../../../"+path,import.meta.url),"utf8");
+    if(typeof content!=="string")throw new TypeError("Training resource reader must return text");
+    return content;
   }
   getSkill(skillId) { const entry=this.skillPromptRegistry.entries.find(item=>item.skillId===skillId); return entry?{...clone(entry),id:entry.skillId,content:this._readTrainingResource(entry.skillPath,"skills")}:null; }
   getPrompt(promptId) { const entry=this.skillPromptRegistry.entries.find(item=>item.promptId===promptId); return entry?{...clone(entry),id:entry.promptId,content:this._readTrainingResource(entry.promptPath,"prompts")}:null; }
+
+  getApprovedRuntimeBundle(agentKey,{maxChars=20000}={}) {
+    const key=textValue(agentKey,"agentKey");
+    if(!this.curriculum.agents[key])return {agentKey:key,status:"AGENT_NOT_IN_TRAINING_SCOPE",loaded:false,skills:[],prompts:[],pairs:[],blockedPairs:[]};
+    if(!Number.isInteger(maxChars)||maxChars<1000||maxChars>40000)throw new RangeError("maxChars must be 1000..40000");
+    const registryStatus=normalizeResourceStatus(this.skillPromptRegistry.status);
+    if(!ACTIVATABLE_RESOURCE_STATUSES.has(registryStatus)){
+      return {agentKey:key,status:registryStatus||"DRAFT_REVIEW_REQUIRED",loaded:false,skills:[],prompts:[],pairs:[],blockedPairs:[],reason:"AGENT_SKILL_PROMPT_REGISTRY_NOT_APPROVED"};
+    }
+    const skills=[],prompts=[],pairs=[],blockedPairs=[];
+    let totalChars=0;
+    for(const entry of this.listSkillPromptPairs(key)){
+      const entryStatus=normalizeResourceStatus(entry.status||registryStatus);
+      if(!ACTIVATABLE_RESOURCE_STATUSES.has(entryStatus)){
+        blockedPairs.push({skillId:entry.skillId,promptId:entry.promptId,status:entryStatus||"DRAFT_REVIEW_REQUIRED"});
+        continue;
+      }
+      const skill=parseResourceFrontmatter(this._readTrainingResource(entry.skillPath,"skills"),entry.skillPath);
+      const prompt=parseResourceFrontmatter(this._readTrainingResource(entry.promptPath,"prompts"),entry.promptPath);
+      const sf=skill.fields,pf=prompt.fields;
+      const valid=sf.id===entry.skillId&&sf.kind==="agent-skill"&&sf.prompt_id===entry.promptId&&
+        pf.id===entry.promptId&&pf.kind==="agent-prompt"&&pf.skill_id===entry.skillId&&
+        Array.isArray(sf.agent_keys)&&sf.agent_keys.includes(key)&&Array.isArray(pf.agent_keys)&&pf.agent_keys.includes(key)&&
+        sf.scope===entry.scope&&pf.scope===entry.scope&&sf.competency_id===entry.competencyId&&pf.competency_id===entry.competencyId&&
+        (!entry.moduleId||(sf.module_id===entry.moduleId&&pf.module_id===entry.moduleId));
+      if(!valid)throw new Error("Approved Agent Skill/Prompt contract mismatch for "+key+": "+entry.skillPath);
+      const skillStatus=normalizeResourceStatus(sf.status),promptStatus=normalizeResourceStatus(pf.status);
+      if(!ACTIVATABLE_RESOURCE_STATUSES.has(skillStatus)||!ACTIVATABLE_RESOURCE_STATUSES.has(promptStatus)){
+        blockedPairs.push({skillId:entry.skillId,promptId:entry.promptId,status:"FRONTMATTER_NOT_APPROVED"});
+        continue;
+      }
+      totalChars+=skill.body.length+prompt.body.length;
+      if(totalChars>maxChars)throw new RangeError("Approved Agent Skill/Prompt guidance exceeds the configured character limit");
+      skills.push({id:entry.skillId,path:entry.skillPath,scope:entry.scope,competencyId:entry.competencyId,moduleId:entry.moduleId||null,content:skill.body});
+      prompts.push({id:entry.promptId,path:entry.promptPath,scope:entry.scope,competencyId:entry.competencyId,moduleId:entry.moduleId||null,content:prompt.body});
+      pairs.push({skillId:entry.skillId,promptId:entry.promptId,scope:entry.scope,competencyId:entry.competencyId,moduleId:entry.moduleId||null});
+    }
+    return {
+      agentKey:key,status:pairs.length?(blockedPairs.length?"PARTIALLY_ACTIVE":"ACTIVE"):"NO_APPROVED_RESOURCE_PAIRS",
+      loaded:pairs.length>0,skills,prompts,pairs,blockedPairs,
+      note:"Only approved, frontmatter-verified Agent guidance is loaded; this does not train model weights or grant execution permissions."
+    };
+  }
+
   getTrainingBundle(agentKey) {
     const pairs=this.listSkillPromptPairs(agentKey);
     if(!pairs.length)return null;

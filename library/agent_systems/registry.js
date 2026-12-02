@@ -160,6 +160,7 @@ export const AgentRegistry = {
   getAgentSkill(skillId) { return defaultAgentCompetencyTraining.getSkill(skillId); },
   getAgentPrompt(promptId) { return defaultAgentCompetencyTraining.getPrompt(promptId); },
   getAgentTrainingBundle(agentKey) { return defaultAgentCompetencyTraining.getTrainingBundle(agentKey); },
+  getAgentRuntimeBundle(agentKey, options) { return defaultAgentCompetencyTraining.getApprovedRuntimeBundle(agentKey, options); },
   listCompetencyContracts() {
     return defaultAgentCompetencyTraining.listAgentKeys().map(agentKey =>
       defaultAgentCompetencyTraining.getCompetencyContract(agentKey)
@@ -236,11 +237,13 @@ export const AgentRegistry = {
         const trainingTargetId="agent:"+key;
         const trainingPlan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan(trainingTargetId);
         const trainingGuide=defaultNonGenerativeAICompetencyTraining.buildTrainingGuide(trainingTargetId);
+        const skillPromptBundle=defaultAgentCompetencyTraining.getApprovedRuntimeBundle(key);
         const competencyTraining=Object.freeze({
           targetId:trainingTargetId,
           status:trainingPlan?.status||"CURRICULUM_NOT_AVAILABLE",
           plan:trainingPlan,
-          instructions:trainingGuide
+          instructions:trainingGuide,
+          skillPromptBundle
         });
         return AgentMap[key][methodName]({
           ...values,

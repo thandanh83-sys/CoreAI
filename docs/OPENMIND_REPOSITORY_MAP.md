@@ -141,7 +141,7 @@ Các điểm vào:
 - `prompts/task-bots/<bot-id>/`: Prompt riêng theo task bot.
 - `agents/bots/skill-prompt-registry.json`: registry ghép cặp Skill/Prompt của task bot.
 
-**Trạng thái hiện tại:** cả registry Agent và registry task-Bot đều là `DRAFT_REVIEW_REQUIRED`. `AgentRegistry` cung cấp API đọc bundle/checkpoint nhưng cặp Agent chưa tự động được đưa vào request prompt. `UnifiedBotRuntime` đã có `TaskBotSkillPromptLoader`: chỉ cặp có trạng thái registry + entry `APPROVED`/`ACTIVE`/`PUBLISHED`, đường dẫn hợp lệ và frontmatter khớp ID hai chiều mới được đưa vào system prompt sinh văn bản. Cặp nháp hiện tại vẫn không được nạp. Skill/Prompt là guidance, không phải fine-tuning hoặc bằng chứng model weights đã thay đổi; chúng cũng không cấp quyền tool hay side-effect.
+**Trạng thái hiện tại:** cả registry Agent và registry task-Bot đều là `DRAFT_REVIEW_REQUIRED`. `AgentRegistry` cung cấp API đọc bundle/checkpoint và đưa `skillPromptBundle` đã qua cổng phê duyệt vào payload của Agent handler. Registry/frontmatter còn ở trạng thái nháp thì runtime trả bundle rỗng, không tự nạp. `UnifiedBotRuntime` đã có `TaskBotSkillPromptLoader`: chỉ cặp có trạng thái registry + entry `APPROVED`/`ACTIVE`/`PUBLISHED`, đường dẫn hợp lệ và frontmatter khớp ID hai chiều mới được đưa vào system prompt sinh văn bản. Cặp nháp hiện tại vẫn không được nạp. Skill/Prompt là guidance, không phải fine-tuning hoặc bằng chứng model weights đã thay đổi; chúng cũng không cấp quyền tool hay side-effect.
 
 **Ranh giới thực thể cần giữ rõ:**
 - **Expert** là handler chuyên môn dùng chung, đăng ký qua `ExpertRegistry`; **shared capability** là hàm dùng lại được trong `library/capabilities/`, không phải một chuyên gia khác.
