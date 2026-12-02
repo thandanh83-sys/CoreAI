@@ -374,7 +374,7 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
       name:id,status:id.includes("optional") ? "OPTIONAL_ADAPTER_GATE" : "RELATED_NATIVE_MODULE",
       available:false,source:String(path),metadata:{registryKey:id}
     });
-    const relatedComponentId=String(path).replace(/\\/+$/,"").split("/").at(-1).replace(/_/g,"-");
+    const relatedComponentId=String(path).split("/").filter(Boolean).at(-1).replace(/_/g,"-");
     if (componentById.has(relatedComponentId)) edge("ml_related_module:"+slugId(id),"component:"+relatedComponentId,"uses_component");
   }
 
