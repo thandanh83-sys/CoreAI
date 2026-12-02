@@ -83,7 +83,7 @@ function setupVoiceCapture() {
         const file = new File(
           [blob],
           "openmind-voice-" + new Date().toISOString().replace(/[:.]/g, "-") + "." + extensionForMime(actualType),
-          {type: actualType}
+          {type: String(actualType).split(";")[0]}
         );
         const transfer = new DataTransfer();
         for (const existing of fileInput.files || []) transfer.items.add(existing);
