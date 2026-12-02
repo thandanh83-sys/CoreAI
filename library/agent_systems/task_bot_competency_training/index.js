@@ -79,7 +79,7 @@ export class TaskBotCompetencyTrainingSystem {
     return [
       "TASK-BOT COMPETENCY TRAINING CONTRACT",
       "Bot: "+plan.botId+" | Domain: "+plan.domain,
-      "Apply all nine shared competencies. Specialty modules:",
+      "Apply all ten shared competencies, including authorized practical execution. Specialty modules:",
       ...plan.specialtyModules.map(module=>"- "+module.id+": "+module.objectives.join(" ")),
       "Before acting: identify user intent, domain, assumptions, evidence needs and actual tool boundaries.",
       "Keep verified facts, inference and unknown separate; preserve source, time, version and uncertainty.",
