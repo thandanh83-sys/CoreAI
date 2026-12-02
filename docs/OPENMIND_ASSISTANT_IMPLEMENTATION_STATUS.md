@@ -57,7 +57,7 @@ Do not add a second assistant ROOT loop beside UnifiedRuntime. Extend the existi
 1. A production host adapter wired with real identity, provider, PostgreSQL, media and approval dependencies.
 2. A persistent authenticated conversation-thread API and user-controlled memory retention/export/deletion workflow.
 3. A configured embedding model, Qdrant collection, document ingestion worker and RAG quality evaluation.
-4. A real MCP transport, reviewed file/search tools and a separate sandbox for any system or write actions.
+4. Host-configured MCP server processes, reviewed file/search tool allowlists and a separate sandbox for any system or write actions.
 5. Local Whisper.cpp/Piper binaries and model weights installed and evaluated on the target host; wake-word detection is not implemented.
 6. A live voice-output route from Piper to the web client; local synthesis adapter exists, but no user-facing playback endpoint is wired.
 7. Production vision/video/PDF handlers and modality-specific evaluation. Registry support alone does not activate them.
