@@ -24,6 +24,7 @@ export class UnifiedRuntime {
     governanceGate,
     hostAgent = null,
     multimodalProcessor = null,
+    contextRetriever = null,
     outputEgress,
     auditLogger = null,
     requireDistributedAudit = false,
@@ -40,6 +41,7 @@ export class UnifiedRuntime {
     requiredMethod(governanceGate, "evaluate", "governanceGate");
     if (hostAgent !== null) requiredMethod(hostAgent, "runApprovedPlan", "hostAgent");
     if (multimodalProcessor !== null) requiredMethod(multimodalProcessor, "processParts", "multimodalProcessor");
+    if (contextRetriever !== null) requiredMethod(contextRetriever, "retrieve", "contextRetriever");
     requiredMethod(outputEgress, "process", "outputEgress");
     if (auditLogger !== null) requiredMethod(auditLogger, "record", "auditLogger");
     if (typeof requireDistributedAudit !== "boolean") throw new TypeError("requireDistributedAudit must be boolean");
