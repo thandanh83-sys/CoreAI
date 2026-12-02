@@ -4,26 +4,50 @@
 
 ## Tổng quan
 
-OM-0 là decoder-only byte-level language model do OpenMind tự triển khai, khởi tạo ngẫu nhiên và huấn luyện trên corpus được cung cấp.
+OM-0 là decoder-only byte-level language model do OpenMind tự triển khai. Model khởi tạo ngẫu nhiên và chỉ học khi người vận hành thực hiện một lần huấn luyện thật với corpus được phép sử dụng.
 
-## Phạm vi và cách dùng
+## Native inference
 
-Kiến trúc gồm byte tokenizer, causal attention, RMSNorm, SwiGLU, RoPE, GQA và checkpoint resumable; model server OpenAI-compatible mặc định loopback `127.0.0.1:8765`.
+OpenMind nạp checkpoint trực tiếp vào worker Python/PyTorch. Node.js giao tiếp qua stdin/stdout pipes; không có HTTP model server, API key, Ollama, OpenAI-compatible provider hoặc dịch vụ inference bên ngoài.
 
-## Liên kết và tích hợp
+Thành phần:
+- om0_model.py: tokenizer byte-level UTF-8, model và cấu hình.
+- om0_training.py: corpus validation, train loop, checkpoint và provenance.
+- om0_worker.py: inference worker qua pipe nội bộ.
+- openmind_lm.py: CLI train/status/generate.
+- om0_server.py: compatibility stub; không tạo server.
 
-CLI `openmind_lm.py` hỗ trợ train/status/generate/serve. Cần PyTorch và checkpoint do host huấn luyện. Xem `docs/SELF_HOSTED_ASSISTANT_SETUP.md`.
+## Huấn luyện và chạy
 
-## Trạng thái và nguyên tắc vận hành
+~~~bash
+python -m pip install torch
+python library/foundation_models/openmind_lm.py train \
+  --data ./training-data/om0 \
+  --output ./artifacts/openmind-om0.pt \
+  --steps 1000
 
-Không tương thích trực tiếp với weights/tokenizer Qwen/GPT. Không gọi OM-0 pretrained hoặc production-quality nếu chưa có benchmark.
+python library/foundation_models/openmind_lm.py status \
+  --checkpoint ./artifacts/openmind-om0.pt
 
-## Kiểm tra
+npm --prefix library run ai:health
+npm --prefix library run ai:chat
+~~~
 
-Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+Teacher data có thể được tạo từ OM-0 local và luôn ở trạng thái pending-review cho tới khi con người duyệt. Đây là self-distillation nghiên cứu, không phải nguồn teacher độc lập.
 
-```bash
+## Trạng thái
+
+- Chưa có checkpoint OM-0 đã huấn luyện được commit.
+- Chưa có benchmark đủ căn cứ để gọi model là production-quality.
+- Không tương thích trực tiếp với weights/tokenizer Qwen/GPT.
+- PyTorch được dùng như thư viện tính toán/autograd; không cung cấp pretrained weights.
+- Vision local chưa được nối và nghiệm thu. Speech cần local whisper.cpp/Piper binaries và model files.
+
+## Kiểm thử
+
+~~~bash
 npm --prefix library test
-```
+python -m unittest discover -s library/foundation_models -p 'test_*.py' -v
+~~~
 
-Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.
+Kiểm thử source không chứng minh checkpoint, phần cứng, chất lượng mô hình, adapters hoặc cấu hình offline của máy đích.
