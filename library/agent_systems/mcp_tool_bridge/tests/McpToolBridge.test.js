@@ -46,11 +46,11 @@ test("write call requires explicit approval and authorization; unknown tools are
 test("denies unauthorized MCP calls and rejects oversized arguments",async()=>{
  const bridge=new McpToolBridge({
   transport:{listTools:async()=>[],callTool:async()=>({})},
-  authorize:async()=>false,allowedTools:["read_file"],policies:{read_file:{effect:"read",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:1024}},required:["path"],additionalProperties:false}}}
+  authorize:async()=>false,allowedTools:["read_file"],policies:{read_file:{effect:"read",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:100000}},required:["path"],additionalProperties:false}}}
  });
  const base={name:"read_file",principal,scopeId:"tenant-1",requestId:"req-12345678"};
- assert.equal((await bridge.call({...base,arguments:{}})).code,"MCP_TOOL_NOT_AUTHORIZED");
- assert.equal((await bridge.call({...base,arguments:{payload:"x".repeat(70000)}})).code,"MCP_ARGUMENTS_TOO_LARGE");
+ assert.equal((await bridge.call({...base,arguments:{path:"README.md"}})).code,"MCP_TOOL_NOT_AUTHORIZED");
+ assert.equal((await bridge.call({...base,arguments:{path:"x".repeat(70000)}})).code,"MCP_ARGUMENTS_TOO_LARGE");
 });
 
 test("enforces a per-request MCP tool-call budget",async()=>{
