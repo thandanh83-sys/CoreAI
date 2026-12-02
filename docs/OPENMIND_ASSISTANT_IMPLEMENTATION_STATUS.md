@@ -50,7 +50,7 @@ Do not add a second assistant ROOT loop beside UnifiedRuntime. Extend the existi
 - Discovery is filtered by explicit allowlists and trusted local input schemas; remote descriptions are marked untrusted.
 - Calls require a trusted principal and host authorization. Write operations always require a separate approval verifier.
 - Timeouts, result/argument limits and per-request call budgets are enforced.
-- This is not a complete MCP transport or server launcher. The host must supply a reviewed MCP SDK/connection manager and sandboxed capability services.
+- The repository includes a bounded MCP stdio JSON-RPC client. The host still selects and installs each trusted server process, supplies authorization/approval services and runs the server under least-privilege OS permissions. HTTP transports can still be injected separately.
 
 ## Not yet complete
 
