@@ -26,6 +26,7 @@ OpenMind là hệ sinh thái AI dạng module. Repository tổ chức foundation
 | [Unified Runtime HLD](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | Luồng request, policy, audit và execution |
 | [Self-Hosted Assistant Setup](docs/SELF_HOSTED_ASSISTANT_SETUP.md) | Cấu hình OM-0, speech local và memory |
 | [Open LLM Training Ecosystem](docs/OPEN_TRAINING_ECOSYSTEM.md) | OLMo, LLM360, Nanotron, GPT-NeoX và phân biệt training artifacts/open weights |
+| [Training asset acquisition](training-assets/README.md) | Manifest và script tải model snapshots, training sources, dataset tùy chọn |
 | [Deployment](deploy/README.md) | Docker Compose, API, OM-0 service và host extensions |
 | [AI resource map](ai/README.md) | Registry Agent, Bot, Skill, Prompt, Expert và AI systems |
 
@@ -67,9 +68,16 @@ Các thành phần nền tảng:
 
 ## Huấn luyện và dữ liệu
 
-OpenMind có mã nguồn OM-0 và training smoke-test pipeline riêng. OM-0 khởi tạo ngẫu nhiên, không phải checkpoint pretrained thương mại. Xem [hướng dẫn hệ sinh thái training mở](docs/OPEN_TRAINING_ECOSYSTEM.md) để khảo sát các dự án công bố training code, dữ liệu, checkpoint và logs như OLMo/OLMo-core, LLM360, Nanotron và GPT-NeoX.
+OpenMind có mã nguồn OM-0 và training smoke-test pipeline riêng. OM-0 khởi tạo ngẫu nhiên, không phải checkpoint pretrained thương mại. Xem [hướng dẫn hệ sinh thái training mở](docs/OPEN_TRAINING_ECOSYSTEM.md) để khảo sát các dự án công bố training code, dữ liệu, checkpoint và logs.
 
-Không coi “open weights” là đồng nghĩa với “mở toàn bộ quy trình huấn luyện”. Trước khi dùng bất kỳ corpus, tokenizer, checkpoint hay framework nào, phải xác minh license và provenance của từng thành phần. Các dự án bên ngoài trong tài liệu hiện là tài liệu tham khảo; không có nghĩa chúng đã được tích hợp vào runtime OpenMind.
+Thư mục [training-assets](training-assets/README.md) cung cấp manifest cùng script tải có chọn lọc:
+- Model snapshots đã ghim revision trên Hugging Face.
+- Training/data-preparation frameworks được clone từ repository chính thức; commit thực tế được ghi vào báo cáo.
+- Dataset chỉ tải khi chỉ định tên repo rõ ràng.
+
+Các file nhị phân tải về nằm trong `artifacts/open-training/` và được Git ignore. Không có weights/dataset nào được commit vào GitHub. Đây là tập lựa chọn đại diện, không phải toàn bộ lịch sử checkpoint của mọi tổ chức. Dataset lớn như FineWeb/Dolma/Amber/CrystalCoder phải được kiểm tra dung lượng và điều khoản trước khi tải. Llama cần người dùng tự có quyền truy cập và chấp thuận điều khoản của Meta.
+
+Không coi “open weights” là đồng nghĩa với “mở toàn bộ quy trình huấn luyện”. Trước khi dùng bất kỳ corpus, tokenizer, checkpoint hay framework nào, phải xác minh license và provenance của từng thành phần. Các dự án bên ngoài chưa được tự động tích hợp vào runtime OpenMind.
 
 ## Chạy kiểm thử
 
@@ -77,6 +85,7 @@ Từ repository root:
 
 ```bash
 npm --prefix library test
+python -m py_compile tools/fetch_open_training_assets.py
 ```
 
 Các kiểm thử chuyên biệt và kiểm tra Python được ghi trong README của từng miền. Kết quả test code không chứng minh model checkpoint, speech models, identity provider, host extensions hoặc deployment production đã được cài trên máy đích.
@@ -86,6 +95,9 @@ Các kiểm thử chuyên biệt và kiểm tra Python được ghi trong README
 | Thành phần | Trạng thái cần hiểu đúng |
 |---|---|
 | OM-0 | Có kiến trúc, training pipeline và local server; chất lượng phụ thuộc corpus/checkpoint được huấn luyện và đánh giá |
+| External model weights | Có manifest và downloader; cần tải về máy lưu trữ, chấp thuận license/gating và kiểm tra dung lượng |
+| External training frameworks | Có script clone; chưa được nối vào runtime hoặc pipeline huấn luyện OM-0 |
+| Datasets | Tải theo lựa chọn rõ ràng; license và nguồn dữ liệu thành phần cần được rà soát |
 | STT/TTS | Có adapter; binary, voice/model files và quyền sử dụng do host cung cấp |
 | Memory | Có UnifiedMemory; local assistant retrieval là lexical, không phải embedding search |
 | Multimodal | Registry/router có contract; từng modality cần processor thực tế được đăng ký |
@@ -109,5 +121,6 @@ Không commit credentials, private datasets, model weights, voice assets hoặc 
 - [`playbooks/`](playbooks/README.md) — quy trình tác vụ.
 - [`prompts/`](prompts/README.md) và [`skills/`](skills/README.md) — tài nguyên instruction/competency.
 - [`tools/benchmarks/`](tools/benchmarks/README.md) — benchmark contracts.
+- [`training-assets/`](training-assets/README.md) — manifest tải training artifacts.
 
 Tài liệu README của mã nguồn upstream trong `sources/` được giữ nguyên để bảo toàn hướng dẫn và provenance của tác giả gốc.
