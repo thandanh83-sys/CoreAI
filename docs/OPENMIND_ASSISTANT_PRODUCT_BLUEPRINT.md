@@ -82,7 +82,7 @@ Chuyển repository OpenMind thành một trợ lý AI cá nhân có thể vận
 
 ### P5 — Speech, attachments & RAG foundation (implemented on feature branch)
 - Web workspace supports push-to-talk audio upload and image/document asset upload through authenticated `POST /v1/assets`.
-- LocalSpeechAdapter wraps host-installed Whisper.cpp and Piper binaries using absolute paths, no shell, bounded process time/output and temporary-file cleanup. It is not enabled until the host installs models and registers the adapters with MediaCapabilityRouter.
+- LocalSpeechAdapter wraps host-installed Whisper.cpp and Piper binaries using absolute paths, no shell, bounded process time/output and temporary-file cleanup. The host template can register these adapters with MediaCapabilityRouter; the assistant requests audio output and plays it through authenticated owner-scoped asset retrieval. It remains disabled until the host installs models.
 - DocumentRagPipeline provides bounded chunking, injected embeddings, tenant-scoped vector retrieval, source metadata and document removal. The included VectorSimilarityIndex adapter is in-memory; production persistence requires a host vector-store implementation.
 - MCP Tool Bridge provides discovery and invocation over a host-owned MCP transport, explicit allowlists, local read/write policies, authorization, approval for write tools and per-request budgets. It is not a standalone MCP transport or arbitrary shell executor.
 
