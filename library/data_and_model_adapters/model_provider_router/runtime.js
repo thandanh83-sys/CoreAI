@@ -5,7 +5,7 @@ const DEFAULT_LOCAL_BASE_URL="http://127.0.0.1:11434/v1";
 export function resolveOpenMindRuntimeConfig(env=process.env){
  const hybridEnabled=env.OPENMIND_HYBRID_MOE==="true";
  return {
-  model:hybridEnabled?"openmind-hybrid-moe":(env.OPENMIND_MODEL?.trim()||DEFAULT_LOCAL_MODEL),
+  model:hybridEnabled?"openmind-om0-hybrid-moe":(env.OPENMIND_MODEL?.trim()||DEFAULT_LOCAL_MODEL),
   baseURL:hybridEnabled?(env.OPENMIND_HYBRID_MOE_BASE_URL?.trim()||"http://127.0.0.1:8770/v1"):(env.OPENMIND_BASE_URL?.trim()||DEFAULT_LOCAL_BASE_URL),
   apiKey:env.OPENMIND_API_KEY?.trim()||null,
   timeoutMs:Number(env.OPENMIND_TIMEOUT_MS||120000),
@@ -25,7 +25,7 @@ export async function createOpenMindRuntime({
  const selectedRegistry=registry||AgentRegistry;
  const defaults=resolveOpenMindRuntimeConfig();
  const useHybrid=hybridMoE===true||defaults.hybridMoE;
- const selectedModel=useHybrid?"openmind-hybrid-moe":(model||defaults.model);
+ const selectedModel=useHybrid?"openmind-om0-hybrid-moe":(model||defaults.model);
  const selectedBaseURL=baseURL||(useHybrid?defaults.baseURL:defaults.baseURL);
  const config={model:selectedModel,baseURL:selectedBaseURL,apiKey,timeoutMs,maxTokens,hybridMoE:useHybrid};
  const providerOptions=useHybrid
