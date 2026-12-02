@@ -141,6 +141,7 @@ Website dùng sprite tại `assets/svg-library/ai-interface-network-symbols.svg`
 
 ## Đọc sâu hơn
 
+- [Hybrid MoE: kiến trúc, huấn luyện, checkpoint và inference](library/foundation_models/HYBRID_MOE.md)
 - [Kiến trúc AI tạo sinh hợp nhất](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md)
 - [Hướng dẫn triển khai API và PostgreSQL](deploy/README.md)
 - [Production acceptance và security gates](docs/OPENMIND_PRODUCTION_ACCEPTANCE.md)
