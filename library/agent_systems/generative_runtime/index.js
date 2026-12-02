@@ -821,6 +821,7 @@ export class OpenMindGenerativeRuntime {
       },
       hostAgent: this.hostAgent,
       multimodalProcessor,
+      contextRetriever: this.contextRetriever,
       outputEgress: {
         async process({request, synthesis, execution, plan}) {
           if (plan.action === "respond") {
