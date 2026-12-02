@@ -4945,7 +4945,7 @@
         "local-inference"
       ],
       "status": "TRAINING_PIPELINE_IMPLEMENTED_NOT_TRAINED",
-      "notes": "Canonical Hybrid MoE architecture now has a separate trainer, checkpoint lifecycle, loopback inference server and ModelProviderRouter adapter. It remains disabled until a reviewed corpus is trained and a validated checkpoint is available."
+      "notes": "Separate experimental trainer and checkpoint only. Its HTTP inference server/provider are disabled; canonical runtime currently loads native OM-0 only."
     }
   ],
   "runtime_policy": {
