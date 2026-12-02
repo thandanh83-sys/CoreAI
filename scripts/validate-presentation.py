@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static integrity checks for the OpenMind two-view site."""
+"""Static integrity checks for the OpenMind landing page and assistant workspace."""
 from html.parser import HTMLParser
 from pathlib import Path
 import re
