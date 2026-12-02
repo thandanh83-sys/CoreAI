@@ -96,8 +96,8 @@ function validPrincipal(principal) {
 }
 
 /**
- * Hardened HTTP boundary. Authentication, plan approval, storage and provider
- * credentials are host-injected; forwarded headers are never trusted here.
+ * Hardened application HTTP boundary. Authentication, plan approval and storage
+ * are host-injected; model inference is handled by the local native runtime.
  */
 export function createGenerativeApiServer({
   runtime,
