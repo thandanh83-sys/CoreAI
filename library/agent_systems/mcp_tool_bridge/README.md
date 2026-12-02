@@ -20,6 +20,8 @@ The stdio transport does not sandbox the server process. Run each MCP server wit
 
 ## Example
 
+    import {McpStdioTransport, McpToolBridge} from "./index.js";
+
     const transport = new McpStdioTransport({
       command: "/opt/openmind/mcp/read-only-files-server",
       args: ["--stdio"]
