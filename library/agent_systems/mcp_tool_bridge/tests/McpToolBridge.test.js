@@ -8,9 +8,9 @@ test("discovery only exposes explicitly allowlisted tools with local policies",a
  const bridge=new McpToolBridge({
   transport:{listTools:async()=>[{name:"read_file",description:"Read a file"},{name:"delete_file",description:"Delete"},{name:"unreviewed",description:"Unknown"}],callTool:async()=>({})},
   authorize:async()=>true,allowedTools:["read_file","delete_file"],
-  policies:{read_file:{effect:"read"},delete_file:{effect:"write"}}
+  policies:{read_file:{effect:"read",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:1024}},required:["path"],additionalProperties:false}},delete_file:{effect:"write",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:1024}},required:["path"],additionalProperties:false}}}
  });
- const result=await bridge.discover({principal,scopeId:"tenant-1"});
+ const result=await bridge.discover({principal,scopeId:"tenant-1",requestId:"discover-request-123"});
  assert.deepEqual(result.tools.map(item=>item.name),["read_file","delete_file"]);
  assert.equal(result.tools[1].approvalRequired,true);
 });
@@ -34,7 +34,7 @@ test("write call requires explicit approval and authorization; unknown tools are
  const bridge=new McpToolBridge({
   transport:{listTools:async()=>[],callTool:async()=>({ok:true})},
   authorize:async()=>true,verifyApproval:async()=>approved,
-  allowedTools:["write_file"],policies:{write_file:{effect:"write"}}
+  allowedTools:["write_file"],policies:{write_file:{effect:"write",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:1024}},required:["path"],additionalProperties:false}}}
  });
  const input={name:"write_file",arguments:{path:"note.txt"},principal,scopeId:"tenant-1",requestId:"req-12345678"};
  assert.equal((await bridge.call(input)).code,"MCP_APPROVAL_REQUIRED");
@@ -46,7 +46,7 @@ test("write call requires explicit approval and authorization; unknown tools are
 test("denies unauthorized MCP calls and rejects oversized arguments",async()=>{
  const bridge=new McpToolBridge({
   transport:{listTools:async()=>[],callTool:async()=>({})},
-  authorize:async()=>false,allowedTools:["read_file"],policies:{read_file:{effect:"read"}}
+  authorize:async()=>false,allowedTools:["read_file"],policies:{read_file:{effect:"read",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:1024}},required:["path"],additionalProperties:false}}}
  });
  const base={name:"read_file",principal,scopeId:"tenant-1",requestId:"req-12345678"};
  assert.equal((await bridge.call({...base,arguments:{}})).code,"MCP_TOOL_NOT_AUTHORIZED");
@@ -63,4 +63,14 @@ test("enforces a per-request MCP tool-call budget",async()=>{
  assert.equal((await bridge.call(input)).ok,true);
  assert.equal((await bridge.call(input)).code,"MCP_REQUEST_TOOL_BUDGET_EXCEEDED");
  assert.equal(calls,1);
+});
+
+test("MCP calls reject arguments outside the trusted local schema",async()=>{
+ const bridge=new McpToolBridge({
+  transport:{listTools:async()=>[],callTool:async()=>({})},authorize:async()=>true,
+  allowedTools:["read_file"],policies:{read_file:{effect:"read",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:16}},required:["path"],additionalProperties:false}}}
+ });
+ const base={name:"read_file",principal,scopeId:"tenant-1",requestId:"schema-request-123"};
+ assert.equal((await bridge.call({...base,arguments:{path:"README.md",shell:"rm -rf"}})).code,"MCP_ARGUMENT_SCHEMA_INVALID");
+ assert.equal((await bridge.call({...base,arguments:{path:"x".repeat(17)}})).code,"MCP_ARGUMENT_SCHEMA_INVALID");
 });
