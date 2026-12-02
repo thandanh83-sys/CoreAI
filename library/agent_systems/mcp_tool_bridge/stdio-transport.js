@@ -169,7 +169,12 @@ export class McpStdioTransport{
   if(this.closed)return;
   this.closed=true;
   this._failAll("MCP_TRANSPORT_CLOSED");
-  try{this.child?.stdin.end();}catch{}
-  try{this.child?.kill("SIGTERM");}catch{}
+  const child=this.child;
+  if(!child)return;
+  try{child.stdin.end();}catch{}
+  const killTimer=setTimeout(()=>{if(child.exitCode===null&&child.signalCode===null)try{child.kill("SIGKILL");}catch{}},1500);
+  killTimer.unref?.();
+  child.once("close",()=>clearTimeout(killTimer));
+  try{child.kill("SIGTERM");}catch{}
  }
 }
