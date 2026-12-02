@@ -79,7 +79,7 @@ export class PostgresMediaAssetStore {
       `INSERT INTO ${this.tableName}(asset_id, scope_id, owner_id, media_type, content_type, file_name, content, sha256) VALUES($1,$2,$3,$4,$5,$6,$7,$8)`,
       [assetId, scopeId, ownerId, mediaType, contentType.toLowerCase(), safeFileName(fileName), bytes, sha256]
     );
-    return {assetId, mediaType, sha256, requestId: typeof requestId === "string" ? requestId : null};
+    return {assetId, mediaType, sha256, fileName: safeFileName(fileName), requestId: typeof requestId === "string" ? requestId : null};
   }
 
   async resolveAsset({assetId, mediaType, tenantId = null, principal} = {}) {
