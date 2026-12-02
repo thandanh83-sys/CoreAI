@@ -1,15 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Tools And Automation
 
-# Tools & Automation
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Primitive lịch trình và tự động hóa với execution contract tường minh.</em></p>
+## Tổng quan
 
-## Component
+Scheduling/automation primitives có execution contract tường minh.
 
-- `sequence-scheduler` — chạy các bước bất đồng bộ theo thứ tự, hỗ trợ delay, cancellation signal và stale-run protection.
+## Phạm vi và cách dùng
 
-Scheduler điều phối các function do caller cung cấp; nó không tự quyết định side effect bên ngoài có được cấp quyền hay không. Policy và action execution vẫn thuộc host boundary.
+SequenceScheduler điều phối async steps do caller cung cấp; policy/authorization thuộc host.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Không tự cấp side-effect permission.
+
+## Trạng thái và nguyên tắc vận hành
+
+Mỗi step cần timeout, cancellation và error behavior được xác định.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

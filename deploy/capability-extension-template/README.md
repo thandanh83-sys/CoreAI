@@ -1,37 +1,29 @@
-# OpenMind capability extension starter
+# Capability Extension Template
 
-This directory contains an executable, deliberately limited starter module. It is not a production business integration and does not grant access to external systems.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Included capability
+## Tổng quan
 
-- `openmind.text.inspect`: read-only inspection of caller-provided text; returns character, word and byte counts, never returns the source text.
-- Enforces a 16 KiB UTF-8 input limit.
-- Requires an authenticated principal and, by default, a tenant ID.
-- Has no shell, filesystem, SQL, arbitrary network, package-installation or code-execution capability.
-- Contains no write capability; `verifyApproval()` always denies.
+Starter extension giới hạn, hiện cung cấp capability kiểm tra text chỉ đọc.
 
-## Provisioning
+## Phạm vi và cách dùng
 
-Copy this directory to the separately controlled extension directory and mount its `index.mjs` at the path configured by `OPENMIND_CAPABILITY_MODULE`. Keep the module outside the repository in production and restrict write access to deployment administrators.
+Không có shell, filesystem, SQL, arbitrary network hay write capability; verifyApproval mặc định từ chối.
 
-The host adapter still requires a real HTTPS approval verification service for approved-plan execution. The starter does not implement that service and does not make external actions executable.
+## Liên kết và tích hợp
 
-## Extending safely
+Copy ra thư mục extension do deployment quản lý và mount read-only theo `OPENMIND_CAPABILITY_MODULE`.
 
-Add one narrowly scoped handler at a time. For every handler, add:
-- An exact capability name and matching `read` or `write` policy.
-- Principal and tenant-scoped authorization, including resource ownership.
-- Argument schema validation, byte limits, timeout and AbortSignal handling.
-- For writes, a one-time, short-lived approval bound to principal, tenant, request ID, plan request ID, goal digest and exact plan digest.
-- Unit and integration tests against isolated downstream services.
-- Audit coverage for allow, deny, failure and completion.
+## Trạng thái và nguyên tắc vận hành
 
-Do not add generic shell, SQL, filesystem, arbitrary URL or source-code execution handlers. Do not treat model-generated instructions as authorization.
+Mọi capability mới cần schema, authorization, timeout, size limits, audit và integration tests.
 
-## Test
+## Kiểm tra
 
-From the repository root:
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
 
-```sh
-node --test deploy/capability-extension-template/index.test.mjs
+```bash
+npm --prefix library test
 ```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

@@ -1,30 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Knowledge
 
-# Tri thức tuyển chọn
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Giữ nội dung, giữ nguồn và giữ khả năng truy ngược.</em></p>
+## Tổng quan
 
-`knowledge/` lưu nội dung đã được tuyển chọn cho hệ thống tìm kiếm và retrieval. Đây là lớp tri thức có provenance, khác với `sources/` — nơi giữ snapshot và mã nguồn upstream để nghiên cứu.
+Kho nội dung tri thức được tuyển chọn có provenance, tách biệt với `sources/` là snapshot nghiên cứu/upstream.
 
-## Mỗi record nên có
+## Phạm vi và cách dùng
 
-- Stable ID và nội dung hoặc asset reference.
-- Nguồn, phiên bản/commit và ngày xác minh.
-- Tình trạng license/quyền sử dụng.
-- Nhãn phân loại `AI_TYPE`, `IND`, `SUB`, `USE`.
-- Reviewer, provenance và ghi chú giới hạn.
+Mỗi record cần stable ID, nguồn/version, license, phân loại, reviewer và giới hạn.
 
-Chỉ index nội dung đã được kiểm tra quyền sử dụng và chất lượng. Kết quả retrieval cần giữ source reference để người đọc có thể truy nguyên ngữ cảnh.
+## Liên kết và tích hợp
 
-## Quy tắc tuyển chọn
+Knowledge runtime nằm trong `library/knowledge_systems/`; các data assets có cấu trúc cần giữ source reference.
 
-- Không biến nội dung chưa xác minh thành tri thức chuẩn.
-- Không bỏ nguồn khi tóm tắt hoặc đổi định dạng.
-- Không để nội dung truy xuất ghi đè policy của hệ thống.
-- Không đưa bí mật hoặc dữ liệu cá nhân vào kho dùng chung.
+## Trạng thái và nguyên tắc vận hành
 
-*Tri thức không chỉ là điều được lưu giữ; đó còn là khả năng giải thích vì sao ta tin nó.*
+Không đưa secret hoặc dữ liệu cá nhân vào kho chung; retrieval không được ghi đè policy.
 
----
+## Kiểm tra
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

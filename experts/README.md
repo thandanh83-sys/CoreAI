@@ -1,24 +1,29 @@
-# Shared Domain Experts
+# Experts
 
-The `experts/` directory is the discovery surface for reusable domain specialists. It is separate from `agents/`: an Expert provides bounded domain knowledge/analysis that multiple Agents may call; it is not a task orchestrator or an independent permission boundary.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-- [`registry.json`](registry.json) — shared expert and capability references.
-- Runtime contract: [`library/expert_systems/index.js`](../library/expert_systems/index.js).
-- Existing adapter: [`library/expert_systems/vietnamese_literature.js`](../library/expert_systems/vietnamese_literature.js).
-- Shared capabilities: [`library/capabilities/`](../library/capabilities/README.md).
-- Narrow specialist modules: [`library/specialized_ai/`](../library/specialized_ai/README.md).
+## Tổng quan
 
-## Current status
+Registry discovery cho domain experts dùng chung; Expert là handler domain-scoped, không phải task orchestrator.
 
-The repository has an `ExpertRegistry` contract and a Vietnamese-literature specialist adapter. That adapter registers only dependency-ready specialists from its underlying network. It does not mean every listed domain is always available. The repository should add new expert domains as independent modules with their own tests and explicit dependencies.
+## Phạm vi và cách dùng
 
-## Add a shared expert
+`registry.json` là index; contract ở `library/expert_systems/`; adapter văn học Việt ở `library/expert_systems/vietnamese_literature.js`.
 
-1. Create a dedicated implementation file or small component directory under `library/expert_systems/` (or a domain-specific module folder when appropriate).
-2. Give it a stable expert ID, domain, description and bounded keyword set.
-3. Implement the `execute()` contract and validate input/output boundaries.
-4. Add unit tests for normal, missing-dependency, invalid-input and cancellation cases.
-5. Register the implementation once; let Agents reference the expert ID instead of copying its logic.
-6. Update [`registry.json`](registry.json) and [`ai/registry.json`](../ai/registry.json).
+## Liên kết và tích hợp
 
-Do not register a domain name as an operational expert until a real handler and tests exist.
+Agent tham chiếu expert bằng ID thay vì sao chép logic.
+
+## Trạng thái và nguyên tắc vận hành
+
+Chỉ đăng ký expert khi có handler thật, dependency readiness và test.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

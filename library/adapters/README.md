@@ -1,29 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Adapters
 
-<p align="center"><em>Điểm nối giữa OpenMind và hệ thống do host sở hữu.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Adapters định nghĩa ranh giới tích hợp. Chúng phải làm rõ transport, authorization và data contract thay vì giấu network behavior trong domain logic.
+## Tổng quan
 
-## Component hiện có
+Adapters là ranh giới giữa OpenMind và dịch vụ/runtime do host sở hữu.
 
-- `external-agent-adapter/` — kiểm tra envelope request/response có scope và chỉ đọc thông qua transport/authorization do host cung cấp.
+## Phạm vi và cách dùng
 
-## Runtime adapters đã bổ sung
+Model gateway, platform ingress và external-agent adapters có contract riêng; media routing nằm trong `data_and_model_adapters/`.
 
-- `model_gateway/` — HTTP model gateway tương thích Chat Completions, chỉ bind loopback, yêu cầu bearer secret do host quản lý và authorization callback cho từng model. Chỉ chuyển tiếp text generation; không phải CONNECT/SOCKS, TLS MITM hay proxy egress tổng quát.
-- `platform_request_adapter/` — registry ingress cho `web`, `cli`, `ios`, `android` và `automation`. Mỗi nguồn phải có authenticator do host cung cấp; adapter không tin principal nằm trong request envelope.
-- `external_agent_adapter/` — adapter agent bên ngoài chỉ đọc, dùng transport và authorization do host cấp.
+## Liên kết và tích hợp
 
-Media processing nằm trong `library/data_and_model_adapters/media_capability_router/`. Router chỉ nhận asset reference, resolve asset trong tenant qua host callback, kiểm tra loại/hash/kích thước rồi gọi processor đã đăng ký. `TransformersJSPipelineAdapter` có thể làm processor khi host cài model runtime và đăng ký handler tương ứng.
+Host chịu trách nhiệm TLS, egress allowlist, authentication, tenant isolation, timeout và credential lifecycle.
 
-## Trách nhiệm của host
+## Trạng thái và nguyên tắc vận hành
 
-Host kiểm soát egress allowlist, TLS, timeout, cancellation, tenant isolation và credential. Adapter không tự dò endpoint, đọc secret hay mở quyền network vô hạn.
+Adapter không tự cấp quyền network hoặc side effect.
 
-**Adapter là điểm nối, không phải giấy phép truy cập.**
+## Kiểm tra
 
----
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

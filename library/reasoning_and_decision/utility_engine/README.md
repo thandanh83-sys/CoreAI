@@ -1,33 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Utility Engine
 
-# Utility Decision Engine
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Chấm điểm và xếp hạng hành động cục bộ bằng rule có thể kiểm tra.</em></p>
+## Tổng quan
 
-## Khả năng
+Utility engine chấm điểm và xếp hạng action bằng threshold/weights do caller cấu hình.
 
-- Chấm điểm mục tiêu đã cấu hình bằng threshold và utility weight.
-- Xếp hạng action với tie-breaking ổn định.
-- Áp dụng time-based metric decay và state change có giới hạn.
-- Áp dụng numeric effect đã cấu hình.
-- Giới hạn elapsed offline time.
+## Phạm vi và cách dùng
 
-Ví dụ:
+Hỗ trợ stable tie-break, time decay, bounded state changes, numeric effects và offline elapsed-time cap.
 
-```js
-import { chooseAction } from "./index.js";
+## Liên kết và tích hợp
 
-const decision = chooseAction(
-  { focus: 20, energy: 70 },
-  [
-    { id: "restore-focus", action: "focus-break", metric: "focus", threshold: 45, weight: 1.2 },
-    { id: "restore-energy", action: "rest", metric: "energy", threshold: 40, weight: 1.0 }
-  ]
-);
+Caller quyết định ý nghĩa và thực thi action.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không gọi provider hoặc network.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
 ```
 
-Engine chỉ chấm state và goal do caller cung cấp. Nó không tự nghĩ ra objective, không thực thi action, không dùng model provider và không truy cập network.
-
----
-
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

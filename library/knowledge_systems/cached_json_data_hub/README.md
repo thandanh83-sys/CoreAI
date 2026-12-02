@@ -1,15 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Cached Json Data Hub
 
-# Cached JSON Data Hub
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Cổng dữ liệu JSON cục bộ, chỉ đọc, có cache và change detection.</em></p>
+## Tổng quan
 
-Hub đọc collection JSON từ thư mục được cấu hình; tên file là record ID. Nó phát hiện thay đổi bằng signature tên/kích thước/mtime cho từng file và trả defensive copy. Absolute path hoặc path thoát khỏi root bị từ chối.
+Read-only JSON collection loader với cache/change detection.
 
-Hub không ghi source data, không fetch record từ xa và không thực thi nội dung được load.
+## Phạm vi và cách dùng
 
-Khác với JsonContentRegistry: **Hub dùng filename làm ID**, còn Registry index record mang stable `id` bên trong.
+Filename là record ID; kiểm path nằm trong configured root; trả defensive copy.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Không ghi source, fetch remote hoặc execute nội dung JSON.
+
+## Trạng thái và nguyên tắc vận hành
+
+Khác JSON Content Registry: ID lấy từ filename, không phải field id.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

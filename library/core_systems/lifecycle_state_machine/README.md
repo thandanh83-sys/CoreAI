@@ -1,15 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Lifecycle State Machine
 
-<p align="center"><em>Kiểm soát vòng đời qua các chuyển trạng thái đã khai báo.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-State machine độc lập provider, được tách từ mẫu state/transition trong GameManager của Dungeon.
+## Tổng quan
 
-Dùng cho vòng đời như `idle → running → completed/failed`. Chỉ transition đã khai báo mới được chấp nhận; subscriber nhận thông báo về transition hợp lệ. Cạnh không hợp lệ bị từ chối và không thay đổi state.
+State machine kiểm soát vòng đời qua transition đã khai báo.
 
-Component không quản lý cửa sổ, rendering, background execution hay application scheduling. Những phần đó thuộc host.
+## Phạm vi và cách dùng
 
----
+Transition không hợp lệ bị từ chối và không đổi state; subscriber nhận thông báo transition hợp lệ.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Liên kết và tích hợp
+
+Caller sở hữu scheduler, rendering và application lifecycle.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không tự chạy nền hoặc tạo timer.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

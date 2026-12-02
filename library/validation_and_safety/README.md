@@ -1,19 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Validation And Safety
 
-# Validation & Safety
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Kiểm tra contract, evidence và ranh giới dữ liệu trước khi tích hợp.</em></p>
+## Tổng quan
 
-## Thành phần
+Validators cho dataset integrity, evidence/tone, few-shot alignment, platform request và source spans.
 
-- `dataset-integrity-validator` — kiểm tra consistency giữa index/detail, field thiếu, ID trùng và reference chưa giải quyết.
-- `evidence-tone-validator` — kiểm tra literal quote và tone phrase được cấu hình; không phải hallucination detector tổng quát.
-- `few-shot-alignment-validator` — kiểm tra extraction mẫu có thể grounding trong source text.
-- `platform-request-validator` — validate request envelope và gắn actor với principal đã xác thực bên ngoài.
-- `source-span-aligner` — căn cụm trích xuất với source text và trả interval nửa mở có giới hạn.
+## Phạm vi và cách dùng
 
-Kết quả validation cần giữ evidence và giải thích lỗi. Structural check thành công **không chứng minh sự thật** của mọi claim.
+Structural validation giữ findings/evidence; không chứng minh mọi claim là sự thật.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Principal binding phải dựa vào host authentication.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không dùng một validator hẹp như universal hallucination detector.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

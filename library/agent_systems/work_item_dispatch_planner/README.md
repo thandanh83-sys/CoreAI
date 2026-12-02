@@ -1,19 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Work Item Dispatch Planner
 
-<p align="center"><em>Chọn việc nào đủ điều kiện được dispatch — không tự khởi chạy công việc.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Planner xác định cho tracker/queue. Nó chọn item có trạng thái dispatch hợp lệ, kiểm tra blocker, label, claim hiện hữu, thời điểm retry và giới hạn concurrency tổng/theo trạng thái. Thứ tự dựa trên priority số, thời gian tạo và identifier.
+## Tổng quan
 
-## Ranh giới
+Planner chọn work item đủ điều kiện từ queue/tracker đã chuẩn hóa.
 
-Planner không poll GitHub/Linear/Jira, không tạo workspace, không launch agent, không lưu scheduler state và không mutate tracker. Host supervisor cung cấp item đã chuẩn hóa và claim.
+## Phạm vi và cách dùng
 
-Dùng planner để quyết định *việc nào có thể được dispatch*. TaskPlaybookPlanner chọn kế hoạch đã duyệt; WorkflowGraphEngine thực thi dependency graph.
+Kiểm tra dispatch state, blocker, label, claim, retry time và concurrency; tie-break ổn định theo priority/time/ID.
 
-Implementation được tham khảo kiến trúc từ Symphony nhưng **không phải bản port của dịch vụ Elixir Symphony**.
+## Liên kết và tích hợp
 
----
+Host supervisor cung cấp queue data, claim và thực thi dispatch.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Trạng thái và nguyên tắc vận hành
+
+Không poll GitHub/Linear/Jira, tạo workspace, launch agent hay mutate tracker.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

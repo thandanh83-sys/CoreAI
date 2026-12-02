@@ -1,15 +1,29 @@
-# Expert systems
+# Expert Systems
 
-An expert is a domain-scoped executable handler with a stable identity, domain and explicit keywords. Register only handlers that actually exist. ExpertRegistry does not manufacture expertise from a label or model name.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-`vietnamese_literature.js` adapts the existing Vietnamese literature specialist network into this contract. It registers only specialists whose dependencies are reported ready; translation remains unregistered unless a conversation/provider adapter is supplied. Other subject domains remain unregistered until an executable specialist handler and its tests exist.
+## Tổng quan
 
-Example:
+Contract và registry cho executable domain specialists dùng chung.
 
-```js
-import { ExpertRegistry } from "./index.js";
-import { registerVietnameseLiteratureExperts } from "./vietnamese_literature.js";
+## Phạm vi và cách dùng
 
-const experts = new ExpertRegistry();
-registerVietnameseLiteratureExperts({ registry:experts, knowledge });
+Expert có stable ID/domain/keywords và handler bounded; Vietnamese literature adapter chỉ đăng ký specialist có dependency ready.
+
+## Liên kết và tích hợp
+
+Agent tham chiếu Expert ID; không nhân bản logic domain.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không đăng ký domain label khi chưa có handler/test.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
 ```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

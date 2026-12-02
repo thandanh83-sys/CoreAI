@@ -1,42 +1,29 @@
 # Local Speech Runtime
 
-Opt-in local speech adapters for OpenMind's existing `MediaCapabilityRouter`.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Supported engines
+## Tổng quan
 
-- **Speech-to-text:** whisper.cpp CLI (`whisper-cli` or a compatible build).
-- **Text-to-speech:** Piper CLI.
+Adapter speech local opt-in: whisper.cpp cho STT và Piper cho TTS.
 
-The component does not download, bundle, or silently execute third-party binaries or model weights. Install and verify the binaries and model files on the host yourself. The adapter requires absolute executable/model paths, invokes processes without a shell, uses private temporary directories, enforces time/output/input limits, and removes temporary files after each request.
+## Phạm vi và cách dùng
 
-## Register with the existing media router
+Host cài binary/model, cung cấp absolute paths; adapter chạy không shell, giới hạn bytes/time/output và dọn temporary files.
 
-```js
-import {registerLocalSpeechAdapters} from "./library/data_and_model_adapters/local_speech_runtime/index.js";
+## Liên kết và tích hợp
 
-registerLocalSpeechAdapters(mediaRouter, {
-  whisperExecutable: "/opt/openmind/bin/whisper-cli",
-  whisperModelPath: "/opt/openmind/models/ggml-base.bin",
-  piperExecutable: "/opt/openmind/bin/piper",
-  piperModelPath: "/opt/openmind/models/vi_VN-model.onnx",
-  timeoutMs: 120000,
-  maxAssetBytes: 20 * 1024 * 1024
-});
-```
+Đăng ký qua MediaCapabilityRouter và asset flow authenticated tenant-scoped. UI phải yêu cầu thao tác record/submit rõ ràng.
 
-Use the returned adapters only with the authenticated, tenant-scoped asset flow already provided by `MediaCapabilityRouter`. Do not expose arbitrary executable paths or model paths to browser requests.
+## Trạng thái và nguyên tắc vận hành
 
-## Voice workspace flow
+Không wake-word detection, không tự tải voice model, chưa ready đến khi end-to-end audio test.
 
-1. The browser asks for microphone access only after the user presses the record button.
-2. The user stops recording and explicitly submits the audio asset.
-3. The authenticated host resolves the asset and calls the registered transcription adapter.
-4. The generated answer can be sent to the existing synthesis operation if the host/UI enables it.
+## Kiểm tra
 
-This does not add wake-word detection. It also does not make the browser or API ready until the host has installed compatible binaries/models and verified them with an end-to-end audio test.
-
-## Test
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
 
 ```bash
 npm --prefix library test
 ```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

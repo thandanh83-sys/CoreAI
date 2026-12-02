@@ -1,17 +1,29 @@
-# OpenMind OIDC authentication adapter
+# Oidc Auth Adapter Template
 
-This adapter validates bearer JWTs against the configured OIDC issuer and remote JWKS. It accepts only RS256 and ES256, validates issuer/audience/expiry/issued-at, requires a tenant claim by default and ignores forwarded identity headers.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Install
+## Tổng quan
 
-Copy this directory into the read-only extension mount as `auth/`, then run:
+Adapter xác thực bearer JWT qua OIDC issuer/JWKS đã cấu hình.
+
+## Phạm vi và cách dùng
+
+Kiểm tra chữ ký và claims được hỗ trợ; không tin forwarded identity headers. Adapter không tạo IdP tenant/client.
+
+## Liên kết và tích hợp
+
+Cần cấu hình issuer, audience, JWKS URL và tenant claim từ IdP thực tế.
+
+## Trạng thái và nguyên tắc vận hành
+
+Plan approval chỉ được chấp nhận khi verifier HTTPS xác thực exact plan digest và tiêu thụ approval một lần; thiếu verifier thì execution bị từ chối.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
 
 ```bash
-npm install --omit=dev
+npm --prefix library test
 ```
 
-Configure `OPENMIND_OIDC_ISSUER`, `OPENMIND_OIDC_AUDIENCE`, `OPENMIND_OIDC_JWKS_URL` and `OPENMIND_OIDC_TENANT_CLAIM` using values from the actual IdP. Configure `OPENMIND_OIDC_SERVICE_CLIENT_IDS` with the exact `azp` or `client_id` values used for service principals.
-
-The optional approval verifier requires both `OPENMIND_APPROVAL_VERIFY_URL` and `OPENMIND_APPROVAL_VERIFY_TOKEN`. It forwards the approval ID plus principal, tenant, request ID, plan request ID, goal digest, intent and exact plan digest to that trusted HTTPS service. The service must enforce signature/authority, expiration, tenant binding and atomic one-time consumption. If absent or unavailable, plan execution is denied.
-
-This is an adapter implementation, not a created IdP tenant/client. Configure and test the real identity provider before deployment.
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

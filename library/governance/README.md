@@ -1,17 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Governance
 
-# Governance Components
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Kiểm tra policy cục bộ trước hành động do host kiểm soát.</em></p>
+## Tổng quan
 
-Các component này là nền tảng policy cục bộ, **không phải một nền tảng identity/security hoàn chỉnh**.
+Local policy components: scope router, safety invariant checker và audit logger.
 
-- `scope_router/` — default-deny matching theo scope, principal, intent và capability.
-- `safety_invariant_checker/` — preflight cho capability bị cấm, payload bounds, write approval metadata và network hostname allowlist.
-- `audit_logger/` — journal metadata append-only cục bộ, có SHA-256 hash chain.
+## Phạm vi và cách dùng
 
-Host phải xác thực caller, gắn scope ID với identity tin cậy, xác minh approval và bảo vệ audit file/backup. Hash chain không phải chữ ký số hay remote ledger bất biến.
+Dùng để kiểm tra scope/principal/intent/capability, preflight bounds/approval metadata và ghi metadata journal.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Host vẫn phải authenticate caller, bind scope, verify approval và bảo vệ audit storage.
+
+## Trạng thái và nguyên tắc vận hành
+
+Hash chain không thay chữ ký số hoặc distributed immutable ledger.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

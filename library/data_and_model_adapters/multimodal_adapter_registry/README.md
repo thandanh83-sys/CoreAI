@@ -1,17 +1,29 @@
 # Multimodal Adapter Registry
 
-The registry connects asset references to explicit host-provided handlers. Validator acceptance of an `asset_ref` does not imply that a modality is supported.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-| Media type | Handler | Capability |
-|---|---|---|
-| image | `handlers.image` | `process-image` |
-| audio / voice input | `handlers.audio` | `process-audio` |
-| video | `handlers.video` | `process-video` |
-| PDF | `handlers.pdf` | `extract-pdf` |
-| document | `handlers.document` | `extract-document` |
+## Tổng quan
 
-Assets are resolved by a host-owned store using opaque asset IDs and tenant scope. The returned asset must match the requested ID, scope and media type. Size limits apply; supplied SHA-256 values are checked against actual bytes. Each modality requires authorization and an installed handler. Missing adapters fail closed.
+Registry kết nối opaque media asset references tới handlers do host đăng ký.
 
-For Transformers.js voice input, configure a host pipeline with task `automatic-speech-recognition`; for speech output, use `createTransformersSpeechSynthesis()` with a `text-to-audio` adapter as `speechSynthesis`; it converts mono Float32 audio output into WAV bytes. Image tasks such as `image-classification` can be registered as `handlers.image`. The host installs Transformers.js, chooses approved models, supplies the pipeline factory, manages model weights and applies resource limits. Video, PDF and document parsing require separate real handlers.
+## Phạm vi và cách dùng
 
-Inject the registry as `multimodalProcessor` into `UnifiedRuntime`. Asset parts are processed before planning; safe failure is returned when a required adapter is missing. Speech output requires a separate authorization grant, host speech function and tenant-scoped asset writer.
+Image/audio/video/PDF/document cần handler tương ứng; host store resolve asset theo tenant, kiểm media type, size và hash.
+
+## Liên kết và tích hợp
+
+Thiếu handler hoặc authorization thì fail closed. Transformers.js ASR/TTS chỉ hoạt động khi host cài runtime và đăng ký adapter.
+
+## Trạng thái và nguyên tắc vận hành
+
+Asset reference hợp lệ không chứng minh modality đã hỗ trợ.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

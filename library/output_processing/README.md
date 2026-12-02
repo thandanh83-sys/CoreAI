@@ -1,18 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Output Processing
 
-<p align="center"><em>Chuẩn hóa kết quả nhưng vẫn giữ bằng chứng và provenance.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Thành phần
+## Tổng quan
 
-- `extraction-pass-merger` — gộp extraction pass theo thứ tự bằng source span nửa mở; pass trước được ưu tiên khi overlap, record thiếu grounding vẫn được giữ.
-- `response-normalizer` — chuẩn hóa output thành envelope `answer/detail/source/meta`, không render HTML.
+Output helpers để merge extraction passes và chuẩn hóa response envelope.
 
-Giữ nguyên source span và provenance. Normalizer không được biến dữ liệu thiếu thành một khẳng định chắc chắn.
+## Phạm vi và cách dùng
 
-**Định dạng nhất quán không đồng nghĩa nội dung đã được xác minh.**
+Giữ source spans/provenance; response normalizer trả answer/detail/source/meta và không render HTML.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Thiếu grounding không được biến thành khẳng định chắc chắn.
+
+## Trạng thái và nguyên tắc vận hành
+
+Formatting không đồng nghĩa fact verification.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

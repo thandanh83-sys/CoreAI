@@ -1,70 +1,29 @@
-# OpenMind Local Assistant Loop
+# Local Assistant Loop
 
-This component connects OpenMind's native model runtime, local speech adapters and scoped memory without creating outbound network clients.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Runtime contract
+## Tổng quan
 
-The trusted host injects:
+Local assistant loop nối native OM-0 generation, local STT/TTS adapters và scoped UnifiedMemory.
 
-- `generate({model, messages, signal})`: a function backed by OpenMind's canonical native `GenerativeAI` / OM-0 runtime. It must return text or `{text}`.
-- `transcription`: optional local speech adapter from `local_speech_runtime`.
-- `synthesis`: optional local speech adapter from `local_speech_runtime`.
-- `memory`: optional object with `search({scopeId, query, limit})` and `remember({scopeId, actorId, userText, assistantText})`.
+## Phạm vi và cách dùng
 
-`scopeId` and `actorId` must come from the authenticated host principal. Never accept these identifiers as trusted identity from a browser payload. The loop itself does not execute tools or approve plans; all side effects remain behind the existing HostAgent governance boundary.
+Text flow: validate identity/scope → lexical memory recall → injected generation → persist exchange. Voice flow thêm host-resolved audio asset, whisper.cpp transcription và Piper synthesis.
 
-## Text pipeline
+## Liên kết và tích hợp
 
-1. Validate authenticated scope and actor identifiers and bound the prompt.
-2. Retrieve a small number of relevant memory entries from the same scope only.
-3. Send system context and user text to the injected native OM-0 runtime.
-4. Persist the exchange through the injected memory adapter.
-5. Return the assistant text and retrieval/write metadata.
+`scopeId`/`actorId` phải lấy từ authenticated host principal. Audio chỉ đi qua asset store tenant-scoped; không nhận arbitrary path.
 
-## Voice pipeline
+## Trạng thái và nguyên tắc vận hành
 
-1. The host resolves an authenticated, tenant/owner-scoped audio asset.
-2. whisper.cpp adapter transcribes the audio locally.
-3. The text pipeline runs through the native OM-0 runtime and scoped memory.
-4. Piper synthesizes the answer locally and returns WAV bytes.
-5. The host returns the audio asset through its authenticated media response path.
+Memory adapter hiện lexical, không vector/semantic. Loop không thực thi tool hoặc tự approve plan.
 
-No microphone access, arbitrary file path, shell command, model download, remote model API or network request is exposed by this component.
+## Kiểm tra
 
-## Existing persistent memory integration
-
-Use `createUnifiedMemoryAdapter(new UnifiedMemory({filePath: ...}))` to adapt OpenMind's append-only, provenance-aware `UnifiedMemory` ledger. Retrieval currently uses bounded lexical overlap over active facts; it is **not vector embeddings or semantic similarity**. The adapter stores a bounded text excerpt as a scoped conversation fact. Configure a private, persistent file path with appropriate filesystem permissions and backups.
-
-## Example wiring
-
-```js
-import {UnifiedMemory} from "../../memory_systems/unified_memory/index.js";
-import {createUnifiedMemoryAdapter, createOpenMindLocalAssistant} from "./index.js";
-import {createLocalSpeechAdapters} from "../../data_and_model_adapters/local_speech_runtime/index.js";
-
-const memory = createUnifiedMemoryAdapter(new UnifiedMemory({
-  filePath: "/var/lib/openmind/memory/conversations.json"
-}));
-const speech = createLocalSpeechAdapters({
-  whisperExecutable: "/opt/openmind/bin/whisper-cli",
-  whisperModelPath: "/opt/openmind/models/ggml-base.bin",
-  piperExecutable: "/opt/openmind/bin/piper",
-  piperModelPath: "/opt/openmind/models/vi_VN-model.onnx"
-});
-
-const {assistant, runtime} = await createOpenMindLocalAssistant({
-  runtimeOptions: {},
-  transcription: speech.transcription,
-  synthesis: speech.synthesis,
-  memory
-});
-```
-
-The exact `GenerativeAI.generate` signature depends on the selected canonical runtime adapter; verify it in the host before wiring. The example is an integration sketch, not a claim that deployment is already configured.
-
-## Tests
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
 
 ```bash
-npm --prefix library run test:assistant-loop
-npm --prefix library run test:speech
+npm --prefix library test
 ```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

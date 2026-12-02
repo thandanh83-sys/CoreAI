@@ -1,15 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Game Content Role Catalog
 
-<p align="center"><em>Danh mục metadata mô tả vai trò chuyên biệt trong AI Content Studio.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Catalog lưu 12 specialist role descriptor được tìm thấy trong source AI Content Studio.
+## Tổng quan
 
-Đây là **role blueprint**, không phải agent đang hoạt động. Source gốc có thể dùng provider adapter tùy chọn cho generation/review; OpenMind không tuyên bố 12 profile này là autonomous agent đã triển khai.
+Metadata catalog cho 12 specialist role descriptors từ AI Content Studio source.
 
-Catalog không chứa model call, credential hay provider dependency. Host có thể dùng metadata này khi tự xây workflow đã review.
+## Phạm vi và cách dùng
 
----
+Đây là blueprint/role metadata, không phải 12 agent runtime.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Liên kết và tích hợp
+
+Không chứa model call, credentials hoặc provider dependency.
+
+## Trạng thái và nguyên tắc vận hành
+
+Workflow host phải review và triển khai riêng nếu muốn dùng role.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

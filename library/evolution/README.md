@@ -1,20 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Evolution
 
-# Evolution Components
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Đánh giá bằng chứng và chuẩn bị đề xuất — không tự sửa hay phát hành code.</em></p>
+## Tổng quan
 
-## Thành phần
+Components đánh giá baseline/candidate và đề xuất cải tiến dựa trên evidence.
 
-- `evolution_engine/` — so sánh baseline/candidate benchmark report do host chạy, phát hiện regression và đánh dấu candidate không suy giảm để con người review.
-- `skill_forge/` — tìm chuỗi capability lặp lại trong archive đã được evaluator chấp thuận và xuất đề xuất không thực thi kèm provenance.
+## Phạm vi và cách dùng
 
-## Ranh giới an toàn
+Evolution Engine so benchmark reports; Skill Forge phát hiện pattern lặp lại trong archive đã được duyệt.
 
-Không có source generation, repository write, Git commit, pull request creation hay auto-merge. Proposal không phải deployment authorization.
+## Liên kết và tích hợp
 
-Host phải sandbox việc chạy candidate, kiểm soát filesystem/network và gắn scope với identity đã xác thực.
+Host sandbox candidate và sở hữu filesystem/network/Git operations.
 
----
+## Trạng thái và nguyên tắc vận hành
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Không sinh/ghi code, commit, tạo PR, merge hoặc deploy tự động.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

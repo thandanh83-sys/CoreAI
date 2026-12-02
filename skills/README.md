@@ -1,13 +1,29 @@
-# OpenMind Skills
+# Skills
 
-Skills are independent, versioned Markdown resources. Each file has its own stable `id`, scope, status and (when paired) a `prompt_id`.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Layout
+## Tổng quan
 
-- `agent-competencies/`: shared and specialist Skills for registered non-bot Agent components.
-- `task-bots/<bot-id>/`: Skills dedicated to one of the nine registered task bots.
-- `task-bots/<bot-id>/<skill-id>.md`: one Skill per file; never embed its Prompt in the same file.
+Thư viện Skill Markdown độc lập, versioned, mô tả quy trình và acceptance criteria.
 
-Task-bot pairings are indexed by `agents/bots/skill-prompt-registry.json`. Non-bot Agent pairings remain indexed by `library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json`.
+## Phạm vi và cách dùng
 
-All training resources remain draft/review-required until reviewed and evaluated. A Skill does not grant capabilities or execution permissions.
+Skill không phải prompt, executable code hoặc permission grant; mapping task bots ở `agents/bots/skill-prompt-registry.json`.
+
+## Liên kết và tích hợp
+
+Non-bot Agent mapping ở registered agent competency training registry.
+
+## Trạng thái và nguyên tắc vận hành
+
+Training resources cần review/evaluation trước khi dùng.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

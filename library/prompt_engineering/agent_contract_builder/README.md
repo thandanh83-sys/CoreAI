@@ -1,15 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Agent Contract Builder
 
-<p align="center"><em>Dựng message có cấu trúc và kiểm tra output JSON.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-`buildAgentMessages()` nhận role/task, brief không đáng tin cậy, context không đáng tin cậy và JSON output schema; sau đó trả system/user message object cho runtime suy luận tương lai của OpenMind.
+## Tổng quan
 
-`validateStructuredOutput()` kiểm tra required field, JSON type cơ bản, key ngoài dự kiến, độ dài chuỗi tối thiểu và constraint của array.
+Builder tạo system/user message contract và validate JSON output structure.
 
-Module không gọi model, provider, API, network, filesystem hay tool. Nó tạo contract và validation result; một component riêng đã review mới quyết định proposal có được chấp nhận hay không.
+## Phạm vi và cách dùng
 
----
+Input gồm task, untrusted brief/context và output schema; validator kiểm required fields, types, unexpected keys và bounds.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Liên kết và tích hợp
+
+Không gọi model, provider, filesystem hoặc network.
+
+## Trạng thái và nguyên tắc vận hành
+
+Caller/evaluator riêng quyết định proposal có được chấp nhận.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

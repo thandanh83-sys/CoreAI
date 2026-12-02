@@ -1,29 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Benchmarks
 
-# Benchmark Contracts
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Đo lường để hiểu tiến bộ, không phải để hợp thức hóa lời hứa.</em></p>
+## Tổng quan
 
-## Phạm vi
+Benchmark contracts cho governance, memory, Skill Forge và HostAgent; không phải benchmark runner độc lập.
 
-Thư mục này lưu benchmark contract cho governance, memory, Skill Forge và Host Agent. Đây **không phải dịch vụ thực thi benchmark độc lập**.
+## Phạm vi và cách dùng
 
-- `foundation-regression-suite.json` — ID, mô tả, metric và ngưỡng đạt tối thiểu.
-- `registered-agent-competency-regression-suite.json` — ma trận held-out riêng cho 5 Agent đã đăng ký; không bao gồm bot, model, provider, master profile hoặc Generative Runtime.
-- `scripts/validate-benchmarks.py` — kiểm tra cấu trúc registry và policy field.
-- JavaScript component test vẫn là hợp đồng kiểm thử thực thi.
-- Runner bên ngoài có thể thu thập report rồi chuyển kết quả cho EvolutionEngine.
+JSON suites mô tả ID/metric/threshold; `scripts/validate-benchmarks.py` kiểm cấu trúc. Runner do host cung cấp.
 
-## Ranh giới an toàn
+## Liên kết và tích hợp
 
-EvolutionEngine nhận benchmark runner do host inject. Host phải chạy candidate trong sandbox/worktree riêng đã được review, với policy filesystem và network phù hợp.
+EvolutionEngine chỉ nhận report đã chạy trong sandbox/worktree được review.
 
-Component trong repository không tự spawn process, tạo workspace tạm, sửa Git ref, sinh code hay merge pull request.
+## Trạng thái và nguyên tắc vận hành
 
-Candidate không suy giảm chỉ được đánh dấu **đủ điều kiện để con người xem xét**. Benchmark không cấp phép publish, deploy hay mở rộng quyền.
+Candidate tốt hơn baseline chỉ đủ điều kiện human review, không được tự deploy/merge.
 
-*Con số đo một lát cắt của năng lực; nó không thể thay con người chịu trách nhiệm cho toàn hệ thống.*
+## Kiểm tra
 
----
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

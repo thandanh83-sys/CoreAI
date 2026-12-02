@@ -1,17 +1,29 @@
 # Vector Similarity Index
 
-<p align="center"><em>Truy xuất theo hình học vector, không tự sinh embedding</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Một chỉ mục vector nhỏ, chạy trong bộ nhớ, hỗ trợ cosine similarity, dot product và Euclidean distance.
+## Tổng quan
 
-## API
+In-memory vector index cho cosine, dot-product hoặc Euclidean ranking.
 
-- `new VectorSimilarityIndex({ dimension, metric })`
-- `upsert({ id, vector, metadata })`
-- `addMany(records)`
-- `search(queryVector, { limit, filter })`
-- `remove(id)`, `clear()`, `stats()`
+## Phạm vi và cách dùng
 
-## Ranh giới
+API upsert/addMany/search/remove/clear/stats; caller cung cấp vector và metadata.
 
-Embedding phải do caller cung cấp từ một mô hình/encoder được quản lý riêng. Module này không tải model, token hóa văn bản, tạo embedding, truy cập database hoặc gọi network. Dùng nó với embedding vectors đã được tạo và version hóa; không gọi cosine similarity là một model embedding.
+## Liên kết và tích hợp
+
+Không sinh embedding, tokenize text, persist database hoặc gọi network.
+
+## Trạng thái và nguyên tắc vận hành
+
+Embedding model/version phải do host quản lý riêng.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

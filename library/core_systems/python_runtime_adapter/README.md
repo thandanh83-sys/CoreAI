@@ -1,20 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Python Runtime Adapter
 
-# Local Python Runtime Adapter
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Cầu nối JSON có giới hạn tới Python bridge cục bộ đã được review.</em></p>
+## Tổng quan
 
-Adapter chạy Python bridge nằm trong thư mục component bằng subprocess với argument array, JSON stdin/stdout có giới hạn, timeout và môi trường child-process được thu hẹp.
+Bridge JSON có giới hạn tới Python module cục bộ đã review.
 
-## Ranh giới bảo mật
+## Phạm vi và cách dùng
 
-- Không cài package, không tải code và không gọi model provider.
-- Đây **không phải OS sandbox**. Process con vẫn mang quyền filesystem/network của process cha nếu code yêu cầu.
-- Cần review source bridge trước khi bật.
-- Prompt Linter hiện dùng operation allowlist và import module cục bộ cùng Python standard library.
+Dùng subprocess argument array, JSON stdin/stdout, timeout và environment được thu hẹp.
 
-Biến môi trường `COREAI_PYTHON` được giữ nguyên vì đó là tên cấu hình mà code hiện tại đọc; đây là tên tương thích kỹ thuật, không phải tên thương hiệu website.
+## Liên kết và tích hợp
 
----
+Không cài package hay tải code. Process vẫn thừa hưởng quyền OS của host; đây không phải sandbox.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Trạng thái và nguyên tắc vận hành
+
+Chỉ bật sau khi review bridge và test input/output bounds.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

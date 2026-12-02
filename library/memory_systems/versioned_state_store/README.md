@@ -1,22 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Versioned State Store
 
-<p align="center"><em>Persistence JSON cục bộ với version, migration và backup recovery.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Đảm bảo của component
+## Tổng quan
 
-- Lưu JSON envelope có version.
-- Ghi qua temporary file và flush trước khi thay primary.
-- Giữ primary hợp lệ trước đó làm backup.
-- Thử recovery từ primary, backup và temporary data.
-- Áp dụng migration từng phiên bản một cách tường minh.
-- Validate state khi load và save.
+JSON persistence local có schema version, migration và backup recovery.
 
-Component dùng Node.js built-ins; không có hosted database, network hay model provider.
+## Phạm vi và cách dùng
 
-Caller sở hữu data contract và validation rule. File **không được mã hóa bởi component này**; không lưu credential hoặc secret trong JSON thuần.
+Ghi qua temporary file, flush và validate; thử recovery từ primary/backup/temp theo contract.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Caller định nghĩa data schema/validator. File không được component mã hóa.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không lưu credentials hoặc secret trong JSON thuần.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

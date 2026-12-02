@@ -1,19 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Prompt Engineering
 
-<p align="center"><em>Hợp đồng thông điệp và kiểm tra chất lượng prompt, tách khỏi model runtime.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Thành phần
+## Tổng quan
 
-- `agent-contract-builder` — dựng message contract trung lập provider và validate JSON output có cấu trúc.
-- `prompt-linter-agent` — facade agent cho phân loại prompt, chuẩn bị evaluation contract và validate report được cung cấp.
-- `prompt-linter-core` — rule Python xác định cho classification, rubric, error taxonomy, report validation và weighted scoring.
+Prompt contracts và lint/evaluation helpers tách khỏi model runtime.
 
-Linter có thể chuẩn bị evaluation contract; nó **không tự sinh evaluation report**. Đánh giá dựa trên model cần một reasoning system riêng đã triển khai và review.
+## Phạm vi và cách dùng
 
-*Prompt là hợp đồng ngôn ngữ, không phải phép màu.*
+Agent Contract Builder dựng messages và validate structured JSON; Prompt Linter Core phân loại, rubric, error taxonomy và scoring report.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Prepare evaluation contract không tự tạo evaluation report; model-based evaluation cần evaluator riêng.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không gọi provider nếu không có runtime adapter.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

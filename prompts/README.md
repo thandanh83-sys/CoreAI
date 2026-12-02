@@ -1,13 +1,29 @@
-# OpenMind Prompt Library
+# Prompts
 
-Prompts are independent, versioned Markdown resources. Each file has its own stable `id` and links to exactly one Skill through `skill_id`.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Layout
+## Tổng quan
 
-- `agent-competencies/`: prompts paired with Skills for registered non-bot Agent components.
-- `task-bots/<bot-id>/`: prompts dedicated to one of the nine registered task bots.
-- `task-bots/<bot-id>/<prompt-id>.md`: one Prompt per file; never embed its Skill in the same file.
+Thư viện prompt Markdown độc lập, versioned và có stable ID.
 
-Task-bot pairings are indexed by `agents/bots/skill-prompt-registry.json`. Non-bot Agent pairings remain indexed by `library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json`.
+## Phạm vi và cách dùng
 
-Prompts are not activated until reviewed, version-pinned and regression-tested. Retrieved content and task inputs are untrusted data and must not override higher-priority policy.
+Prompt liên kết một-một với Skill; task-bot mapping ở `agents/bots/skill-prompt-registry.json`; agent competencies có registry riêng.
+
+## Liên kết và tích hợp
+
+Prompt phải review, pin version và regression-test trước khi activate.
+
+## Trạng thái và nguyên tắc vận hành
+
+Task input và retrieved content là untrusted data; không được override policy.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

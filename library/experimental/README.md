@@ -1,17 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Experimental
 
-<p align="center"><em>Vùng cô lập cho ý tưởng chưa đủ điều kiện vào bộ component hoạt động.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Hiện chưa có component active được đăng ký trong danh mục này.
+## Tổng quan
 
-Mỗi thử nghiệm mới cần manifest mặc định tắt, giả thuyết rõ ràng, giới hạn đã biết, test data và tiêu chí chuyển sang danh mục chính thức hoặc loại bỏ.
+Vùng cách ly cho component chưa đủ điều kiện vào catalog active.
 
-Không dùng thư mục này để tăng số lượng component. Khi một phần đã được review và tái sử dụng, chuyển nó tới đúng danh mục trách nhiệm.
+## Phạm vi và cách dùng
 
-*Thử nghiệm được phép chưa hoàn thiện; trạng thái của nó phải được nói rõ.*
+Mỗi thử nghiệm cần manifest disabled, giả thuyết, giới hạn, test data và promotion criteria.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Sau review, chuyển vào domain chính xác hoặc loại bỏ.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không tính thử nghiệm như component sẵn sàng.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

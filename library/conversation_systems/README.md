@@ -1,18 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Conversation Systems
 
-# Hệ thống hội thoại
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Luật đối thoại rõ ràng, tách biệt khỏi lớp sinh ngôn ngữ.</em></p>
+## Tổng quan
 
-Các component trong nhóm này xử lý quy tắc hội thoại và câu hỏi theo cấu trúc. Chúng không mặc định có mô hình ngôn ngữ.
+Components cho dialogue rules và structured question generation.
 
-## Thành phần
+## Phạm vi và cách dùng
 
-- `contemplative-question-engine` — tạo một nhóm câu hỏi gợi mở từ tín hiệu cấu trúc được cung cấp.
-- `dialogue-rule-engine` — chọn thoại đã viết sẵn và đánh giá điều kiện tương tác từ flag, knowledge record và context.
+DialogueRuleEngine chọn thoại đã biên soạn theo flag/knowledge/context; contemplative question engine tạo câu hỏi từ tín hiệu cấu trúc.
 
-Giữ riêng **thoại đã biên soạn**, đánh giá state và lớp generation tương lai. Component chỉ chọn/kiểm tra không được tự bịa ra lời thoại.
+## Liên kết và tích hợp
 
----
+Tách authored dialogue và state evaluation khỏi language generation.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Trạng thái và nguyên tắc vận hành
+
+Không mặc định có LLM hoặc sinh tự do.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

@@ -1,15 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Unclassified
 
-<p align="center"><em>Khu vực tạm — không phải danh mục lâu dài cho component active.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Hiện không có component active được đăng ký tại đây.
+## Tổng quan
 
-Chuyển module mới sang category mô tả đúng trách nhiệm trước khi bật trong registry. Mỗi component cần manifest, entrypoint, test và ownership boundary rõ ràng.
+Khu vực tạm cho module chưa được phân loại; hiện không có component active.
 
-Không dùng thư mục này để làm tăng số component trên báo cáo.
+## Phạm vi và cách dùng
 
----
+Chuyển module sang category mô tả đúng trách nhiệm trước khi đăng ký/bật.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Liên kết và tích hợp
+
+Cần manifest, entrypoint, tests và ownership boundary.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không dùng thư mục này để tăng số lượng component.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

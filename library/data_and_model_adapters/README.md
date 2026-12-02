@@ -1,27 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Data And Model Adapters
 
-# Data & Model Adapters
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Ranh giới tích hợp với provider do host cung cấp.</em></p>
+## Tổng quan
 
-## Component
+Adapters cho model provider, media capability và pipeline do host inject.
 
-- `model-provider-router` — chọn adapter do caller inject dựa trên operation, model, capability, preference và exclusion constraints.
+## Phạm vi và cách dùng
 
-Router không tạo network client, không lấy credential và không đảm bảo provider availability. Transport, authentication, retry, rate limit và lifecycle thuộc host adapter; các phần này cần được kiểm thử riêng.
+ModelProviderRouter chọn provider đã đăng ký; MediaCapabilityRouter xử lý asset reference tenant-scoped; local speech adapter dùng whisper.cpp/Piper; Transformers.js adapter cần runtime/weights host cài.
 
-~~Router không phải model runtime.~~
+## Liên kết và tích hợp
 
----
+Health probe kiểm tra reachability/configured model riêng biệt với model quality.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Trạng thái và nguyên tắc vận hành
 
+Không có provider, credential, model weights hoặc speech binary nào được tải/kích hoạt ngầm.
 
-## Provider readiness and media routing
+## Kiểm tra
 
-- `model_provider_router/` provides explicit provider selection, one-shot invocation and `router.probe(providerId)`. The OpenAI-compatible provider probes `GET /models` with a bounded timeout and reports endpoint reachability separately from whether the configured model appears in the returned model list.
-- `media_capability_router/` handles host-resolved image, audio, video and document asset references. It enforces tenant-aware host resolution, media type, optional SHA-256, payload/output limits and explicit processor registration.
-- Audio output is supported only when a host registers a `synthesize-audio` processor and a tenant-aware `storeGeneratedAsset` callback. No speech model, weights, storage backend or credentials are downloaded or activated implicitly.
-- `transformers_js_pipeline_adapter/` already supports image, automatic speech recognition and text-to-audio task contracts, but requires a host-installed Transformers.js runtime, approved model weights and explicit handler registration.
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
 
-Run `npm --prefix library run ai:health` to probe the configured provider. Run `npm --prefix library run ai:gateway` only after setting `OPENMIND_GATEWAY_TOKEN` to a host-managed secret of at least 32 characters. The gateway binds to loopback and does not expose a general-purpose proxy.
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

@@ -1,17 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Reasoning And Decision
 
-# Reasoning & Decision
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Primitive quyết định tường minh trên dữ liệu và luật do caller cung cấp.</em></p>
+## Tổng quan
 
-## Thành phần
+Deterministic decision primitives trên structured state, metrics và rules.
 
-- `objective-evaluator` — đánh giá objective khai báo và báo tiến độ/điều kiện chưa đạt.
-- `state-assessment-engine` — phân loại state theo numeric metric đã cấu hình.
-- `utility-engine` — chấm điểm, xếp hạng mục tiêu, áp dụng state dynamics có giới hạn và tính elapsed-time cap.
+## Phạm vi và cách dùng
 
-Các component suy luận trên cấu trúc và luật được cung cấp. Chúng không tự nghĩ ra mục tiêu, không gọi model và không phải hệ autonomous reasoning đa dụng.
+Gồm Objective Evaluator, State Assessment Engine và Utility Engine.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Các module không tự sinh goal hoặc thực hiện action; caller cung cấp context/config.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không phải general autonomous reasoning model.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

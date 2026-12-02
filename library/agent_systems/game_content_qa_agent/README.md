@@ -1,21 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Game Content Qa Agent
 
-# Game Content QA Agent
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Kiểm định nội dung game theo dữ liệu đầu vào và contract cụ thể.</em></p>
+## Tổng quan
 
-Đây là agent QA xác định cho dữ liệu game do caller cung cấp.
+Agent QA xác định cho dữ liệu game Plant, Zombie và Level theo contract được hỗ trợ.
 
-## Phạm vi
+## Phạm vi và cách dùng
 
-- Kiểm tra contract JSON của Plant, Zombie và Level được hỗ trợ.
-- Kiểm tra cross-reference khi caller cung cấp các collection liên quan.
-- Trả về kết quả validation có cấu trúc để workflow khác xử lý.
+Kiểm tra schema và cross-reference khi caller cung cấp collection liên quan; trả validation report có cấu trúc.
 
-Agent **không tạo hoặc viết lại nội dung**, không gọi model provider và không tự quét repository game. Input là bằng chứng; việc sửa dữ liệu phải thuộc một workflow riêng đã review.
+## Liên kết và tích hợp
 
-~~Không tự động chỉnh sửa asset hay script game.~~
+Input do caller cung cấp; workflow khác chịu trách nhiệm sửa dữ liệu.
 
----
+## Trạng thái và nguyên tắc vận hành
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Không sinh nội dung, gọi model provider hoặc tự quét repository game.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

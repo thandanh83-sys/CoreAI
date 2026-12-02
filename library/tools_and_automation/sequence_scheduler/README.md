@@ -1,21 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Sequence Scheduler
 
-<p align="center"><em>Điều phối các bước async tuần tự, có chờ, hủy và kiểm tra lượt chạy.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Component trung lập provider được tách từ mẫu sequencing bất đồng bộ của WaveManager.
+## Tổng quan
 
-## Hành vi
+Scheduler chạy function steps tuần tự, có delay, cancellation và stale-run protection.
 
-- Caller cung cấp từng step dưới dạng function.
-- Hỗ trợ ordered steps, wait/delay và kiểm tra active run.
-- Cancellation trả kết quả có trạng thái `cancelled`.
-- Lỗi thông thường của step được ném lại cho caller.
-- Mỗi scheduler instance chỉ cho phép một run tại một thời điểm.
+## Phạm vi và cách dùng
 
-Scheduler không spawn entity và không hiểu khái niệm game wave. Quyền quyết định side effect thuộc workflow/host gọi nó.
+Mỗi instance chỉ cho phép một run; lỗi step thông thường được trả caller.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Không spawn game entities hoặc hiểu domain-specific wave semantics.
+
+## Trạng thái và nguyên tắc vận hành
+
+Side effects phải được authorize ở workflow/host.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

@@ -1,28 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Experiments
 
-# Thử nghiệm và benchmark
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Mỗi giả thuyết cần một phép thử; mỗi kết quả cần dấu vết có thể truy lại.</em></p>
+## Tổng quan
 
-`experiments/` dành cho những câu hỏi đang được kiểm chứng: thiết kế thử nghiệm, benchmark, baseline/candidate và kết quả có thể tái lập.
+Không gian nghiên cứu, giả thuyết, benchmark và đánh giá candidate có thể tái lập.
 
-## Một hồ sơ thử nghiệm cần ghi
+## Phạm vi và cách dùng
 
-- Câu hỏi nghiên cứu, giả thuyết và phạm vi đo.
-- Model/provider version nếu có; dataset, nguồn và license.
-- Prompt, cấu hình và commit tương ứng.
-- Môi trường, phương pháp, metric và ngưỡng đánh giá.
-- Kết quả, giới hạn, sai số và ngày thực hiện.
-- Phân biệt test/synthetic data với production data.
+Mỗi experiment ghi dataset provenance/license, commit, model version, prompt/config, môi trường, metric, kết quả và giới hạn.
 
-## Nguyên tắc
+## Liên kết và tích hợp
 
-Không commit credential, log riêng tư, dữ liệu cá nhân hoặc dữ liệu chưa rõ quyền sử dụng. Không lấy một kết quả đơn lẻ làm bằng chứng tổng quát.
+Capability Fusion Lab là thử nghiệm nội bộ; xem `capability-fusion-lab/README.md`.
 
-Benchmark có thể cho thấy candidate tốt hơn baseline trong phạm vi được đo; nó **không chứng minh an toàn**, không cấp quyền truy cập và không thay thế review của con người.
+## Trạng thái và nguyên tắc vận hành
 
-*Thử nghiệm là nơi ý tưởng được quyền thất bại — miễn là thất bại được ghi lại trung thực.*
+Benchmark không cấp quyền triển khai, không chứng minh an toàn tổng quát và không thay thế review.
 
----
+## Kiểm tra
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

@@ -1,23 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Grid Memory
 
-# Spatial Grid Memory
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Ghi nhớ cell đã khám phá theo từng bản đồ, không phụ thuộc renderer.</em></p>
+## Tổng quan
 
-Component xác định được chuyển hóa từ logic reveal/persistence cell theo map của Dungeon.
+Store cell discovery theo map ID và dimensions do caller cung cấp.
 
-## API
+## Phạm vi và cách dùng
 
-- `new GridMemory({ maps, initialState, maxRadius })`
-- `registerMap(mapId, { width, height, tileSize, columns, rows })`
-- `reveal(mapId, { x, y }, radiusCells)`
-- `isDiscovered(mapId, cellIndex)`
-- `getDiscoveredCells(mapId)`
-- `restore(snapshot)`
-- `snapshot()`
+Hỗ trợ registerMap, reveal, isDiscovered, getDiscoveredCells, restore và snapshot.
 
-Component lưu cell index và map dimensions do caller cung cấp. Nó không load map, ghi save file, render minimap, suy luận địa lý thật hoặc truy cập network. Có thể kết hợp VersionedStateStore nếu cần persistence.
+## Liên kết và tích hợp
 
----
+Không load map, render minimap, persist file hoặc suy luận địa lý thật.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Trạng thái và nguyên tắc vận hành
+
+Có thể kết hợp VersionedStateStore khi cần persistence.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

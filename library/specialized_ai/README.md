@@ -1,17 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
+# Specialized Ai
 
-# Specialized AI
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Năng lực hẹp theo miền, với giới hạn đo lường được ghi rõ.</em></p>
+## Tổng quan
 
-## Thành phần
+Các AI modules hẹp theo domain, có giới hạn đo lường rõ.
 
-- `game-content-role-catalog` — descriptor metadata cho 12 role trong source; không phải 12 autonomous agent.
-- `game-content-validator` — validation xác định cho Plant, Zombie và Level được hỗ trợ.
-- `vietnamese-poetry-surface-analyzer` — lấy line context và đếm thanh Bằng/Trắc theo heuristic hình thức.
+## Phạm vi và cách dùng
 
-Heuristic theo miền phải nói đúng điều nó đo. Phân tích bề mặt không phải diễn giải ngữ nghĩa, phát hiện vần hoàn chỉnh hay language model.
+Gồm game content role metadata catalog, game content validator và Vietnamese poetry surface analyzer.
 
----
+## Liên kết và tích hợp
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Role descriptor không phải autonomous agent; poetry surface heuristic không phải semantic interpretation.
+
+## Trạng thái và nguyên tắc vận hành
+
+Đọc contract từng module trước khi tích hợp.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

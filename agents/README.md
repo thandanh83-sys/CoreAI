@@ -1,17 +1,29 @@
-# OpenMind Task Bots
+# Agents
 
-Nine first-party task bots are registered in `bots/registry.json` and executed by `library/agent_systems/unified_bot_runtime/index.js`.
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Resource boundaries
+## Tổng quan
 
-- `registry.json`: bot identity, mission, capability declarations and execution boundaries.
-- `skill-prompt-registry.json`: index linking each bot to its independent Skill and Prompt files.
-- `skills/task-bots/<bot-id>/`: bot Skill documents (one file and ID per Skill).
-- `prompts/task-bots/<bot-id>/`: bot Prompt documents (one file and ID per Prompt).
-- `library/agent_systems/unified_bot_runtime/`: executable runtime and machine-readable competency contract.
+Danh mục task bot và tài nguyên agent; chín bot profile được khai báo trong `agents/bots/registry.json` và được UnifiedBotRuntime quản lý.
 
-Skills describe reusable procedures and acceptance criteria. Prompts define the model-facing instruction for a task. The registry indexes resources; it does not itself execute or train them.
+## Phạm vi và cách dùng
 
-READY means the handler is registered and can accept a task. It does not mean all external tools, audio/video/image adapters, or model endpoints are deployed. Voice and multimodal processing require explicit modality adapters; repository writes and shell execution require sandbox tools and approval; robotics remains simulation/research-only.
+Registry chỉ mô tả identity, mission và capability. Skill/Prompt là tài nguyên riêng. READY chỉ nói handler có thể nhận task; không chứng minh mọi adapter hoặc tool đã được cài.
 
-See `../docs/OPENMIND_UNIFIED_RUNTIME_HLD.md` for runtime stages and execution contracts, and `../docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md` for the end-to-end generative architecture.
+## Liên kết và tích hợp
+
+Runtime: `library/agent_systems/unified_bot_runtime/`; map Skill/Prompt: `agents/bots/skill-prompt-registry.json`; kiến trúc: `docs/OPENMIND_UNIFIED_RUNTIME_HLD.md`.
+
+## Trạng thái và nguyên tắc vận hành
+
+Tool side effect, shell, repository write và external integration phải qua host authorization, sandbox và approval.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

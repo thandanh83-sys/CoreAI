@@ -1,55 +1,29 @@
+# Svg Library
 
-# Thư viện SVG dùng chung
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-<p align="center"><em>Một thư mục phẳng. Một ngôn ngữ hình ảnh. Nhiều giao diện cùng sử dụng.</em></p>
+## Tổng quan
 
-<p align="center">
-  <img src="brand-mark-light.svg" width="52" alt="OpenMind" />
-  &nbsp;&nbsp;
-</p>
+Thư viện SVG dùng chung, đặt phẳng trong thư mục này; provenance và license theo dõi tại `registry.json`.
 
-Toàn bộ SVG dùng chung của OpenMind nằm trực tiếp trong `assets/svg-library/`. **Không tạo thư mục con theo dự án, sản phẩm hay nguồn nhập.** Tên tệp mô tả nội dung thực tế; provenance được giữ trong [`registry.json`](registry.json).
+## Phạm vi và cách dùng
 
-## Danh mục hiện tại
+Dùng symbol và viewBox có tên ổn định; không phân thư mục theo repository nguồn.
 
-| Tệp | Vai trò |
-|---|---|
-| `ai-interface-network-symbols.svg` | Sprite icon giao diện và hình minh họa mạng AI |
-| `brand-mark-light.svg` | Dấu hiệu thương hiệu cho favicon/nền sáng |
-| `brand-mark-dark.svg` | Dấu hiệu thương hiệu cho favicon/nền tối |
-| `navigation-rating-library-profile-theme-icons.svg` | Icon điều hướng, đánh giá, thư viện, hồ sơ và theme |
-| `heritage-home-book-analysis-settings-icons.svg` | Icon trang chủ, sách, di sản, phân tích và cài đặt |
-| `jade-leaf-emblem.svg` | Biểu trưng lá ngọc |
+## Liên kết và tích hợp
 
-## Sprite đang được HTML sử dụng
+Kiểm tra mọi tham chiếu trong HTML/CSS/JS sau khi thêm hoặc đổi tên asset.
 
-Các symbol được tham chiếu trong `index.html`:
+## Trạng thái và nguyên tắc vận hành
 
-- Điều hướng: `icon-menu`, `icon-home`, `icon-functions`, `icon-arrow-right`.
-- Theme: `icon-sun`, `icon-moon`.
-- Nhóm chức năng: `icon-agents`, `icon-prompt`, `icon-knowledge`, `icon-model`, `icon-components`, `icon-validation`.
-- Hình minh họa chính: `openmind-ai-network`.
+Không suy đoán quyền sử dụng từ khả năng xem/tải file.
 
-Ví dụ:
+## Kiểm tra
 
-```html
-<svg viewBox="0 0 24 24" aria-hidden="true">
-  <use href="assets/svg-library/ai-interface-network-symbols.svg#icon-home"></use>
-</svg>
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
 ```
 
-## Quy ước đóng góp
-
-1. Đặt SVG mới trực tiếp trong thư mục này; không tạo cây thư mục theo nguồn.
-2. Đặt tên chữ thường, dùng dấu gạch ngang và mô tả hình ảnh/chức năng.
-3. Với icon tái sử dụng, khai báo `symbol` và `viewBox` rõ ràng; với logo độc lập, dùng `svg` có kích thước phù hợp.
-4. Cập nhật `registry.json` với nguồn, commit, đường dẫn gốc và trạng thái license.
-5. Không suy đoán license từ việc tệp có thể xem hoặc tải xuống.
-6. Kiểm tra đường dẫn trong HTML/CSS/JS sau khi đổi tên.
-
-**Nguyên tắc:** *Một thư viện dùng chung không có nghĩa là xóa dấu vết nguồn gốc.*  
-~~Không phân loại thư mục SVG theo Văn Hiến, Prompt hay OpenMind nữa.~~ Nguồn được lưu trong registry, không nằm trong cấu trúc thư mục.
-
----
-
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

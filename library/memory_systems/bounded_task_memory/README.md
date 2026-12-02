@@ -1,21 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Bounded Task Memory
 
-<p align="center"><em>Ghi lại metadata task tối thiểu với giới hạn retention.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Component lấy cảm hứng từ mẫu MemoryEngine trong dự án Plants-vs.-Zombies.
+## Tổng quan
 
-## Dữ liệu được lưu
+Store metadata task tối thiểu có retention cap.
 
-- Opaque task ID, agent key, outcome label và timestamp.
-- Không lưu brief, full prompt, model output, API key hoặc secret.
-- Retention được giới hạn bởi cấu hình `limit`.
+## Phạm vi và cách dùng
 
-Persistence, atomic replacement, schema check và backup recovery do VersionedStateStore đảm nhiệm. Các lời gọi `record` được tuần tự hóa trong một instance để tránh read-modify-write chồng lấn.
+Lưu opaque task ID, agent key, outcome label và timestamp; không lưu prompt, model output hoặc secret.
 
-*Lưu ít hơn, đúng mục đích hơn.*
+## Liên kết và tích hợp
 
----
+VersionedStateStore đảm nhiệm persistence/recovery; caller sở hữu retention configuration.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Trạng thái và nguyên tắc vận hành
+
+Không dùng như conversation transcript store.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

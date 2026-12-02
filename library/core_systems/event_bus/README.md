@@ -1,19 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Event Bus
 
-<p align="center"><em>Kênh publish/subscribe nhỏ, độc lập với engine và provider.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Event Bus được chuyển hóa từ mẫu GameEvents dựa trên signal.
+## Tổng quan
 
-## Hành vi
+Event bus publish/subscribe cục bộ, tách publisher khỏi consumer.
 
-Listener được gọi từ một snapshot; việc thêm/xóa subscription trong lúc publish chỉ ảnh hưởng lượt phát sau. Nếu một listener lỗi, các listener khác vẫn được gọi; lỗi được ghi trong publish report.
+## Phạm vi và cách dùng
 
-Bus tách publisher khỏi consumer mà không yêu cầu Godot Node, scene ownership hay engine signal.
+Publish trên listener snapshot; subscription changes áp dụng ở lượt sau; lỗi listener được ghi nhận mà không ngăn các listener khác.
 
-*Thông điệp được chuyển đi; quyền thực thi vẫn thuộc consumer.*
+## Liên kết và tích hợp
 
----
+Consumer tự xử lý event và quyền side effect.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Trạng thái và nguyên tắc vận hành
+
+Không phụ thuộc Godot Node hoặc engine signal.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

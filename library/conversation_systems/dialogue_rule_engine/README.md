@@ -1,21 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Dialogue Rule Engine
 
-<p align="center"><em>Chọn lời thoại và kiểm tra điều kiện tương tác bằng luật tường minh.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Component xác định được chuyển hóa từ logic lời thoại lần đầu của NPC và điều kiện portal trong Dungeon.
+## Tổng quan
 
-## Hành vi
+Engine chọn dialogue được biên soạn sẵn và đánh giá điều kiện tương tác.
 
-- Chọn thoại được biên soạn trước theo flag, knowledge ID, context và priority.
-- Phân biệt lần ghé đầu và lần ghé lại.
-- Đánh giá điều kiện mở khóa và trả về yêu cầu còn thiếu dưới dạng cấu trúc.
+## Phạm vi và cách dùng
 
-Component không sinh hội thoại tự do và không gọi language model. Lớp hội thoại tương lai có thể dùng nó làm nền tảng state/grounding.
+Hỗ trợ flag, knowledge ID, context, priority và first-visit/revisit behavior; trả missing requirements có cấu trúc.
 
-*Luật rõ ràng giúp biết vì sao một câu thoại được chọn.*
+## Liên kết và tích hợp
 
----
+Caller cung cấp records/context; engine chỉ đọc.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Trạng thái và nguyên tắc vận hành
+
+Không tự tạo hội thoại hoặc gọi model.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

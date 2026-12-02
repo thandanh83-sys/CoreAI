@@ -1,18 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Input Processing
 
-<p align="center"><em>Chuyển đầu vào thô thành tín hiệu có cấu trúc và giới hạn.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Thành phần
+## Tổng quan
 
-- `document-chunker` — chia văn bản dài theo câu và giữ source offset.
-- `entity-extractor` — khớp tên/alias từ local record do caller cung cấp.
-- `intent-classifier` — áp dụng rule cho action, relation và question pattern.
-- `text-preprocessor` — chuẩn hóa tiếng Việt cục bộ, mở rộng viết tắt, lọc stopword và sửa từ vựng tùy chọn.
+Components chuẩn hóa input và trích tín hiệu có cấu trúc: document chunking, entity matching, intent rules và Vietnamese text preprocessing.
 
-Đây là các component xử lý cục bộ. Output là tín hiệu cho hệ thống phía sau, **không phải bằng chứng** về intent hay độ đúng của sự kiện.
+## Phạm vi và cách dùng
 
----
+Caller cung cấp dữ liệu/records; output hỗ trợ downstream routing.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Liên kết và tích hợp
+
+Các heuristic là tín hiệu, không phải bằng chứng sự thật hoặc chắc chắn về intent.
+
+## Trạng thái và nguyên tắc vận hành
+
+Không gọi model hoặc truy cập mạng nếu không có adapter riêng.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

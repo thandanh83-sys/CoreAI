@@ -1,22 +1,29 @@
-<p align="center"><img src="https://raw.githubusercontent.com/thandanh83-sys/OpenMind/main/assets/svg-library/brand-mark-light.svg" width="48" alt="OpenMind" /></p>
-
 # Game Content Validator
 
-<p align="center"><em>Kiểm tra dữ liệu Plant, Zombie và Level bằng rule xác định.</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Validator độc lập provider, được chuyển hóa từ bước validation trong Plants-vs.-Zombies AI Content Studio.
+## Tổng quan
 
-## Phạm vi kiểm tra
+Deterministic validator cho Plant, Zombie và Level records.
 
-- Record Plant, Zombie và Level.
-- Ability key được hỗ trợ và numeric range.
-- Thứ tự growth stage.
-- Cross-reference do caller cung cấp.
+## Phạm vi và cách dùng
 
-Đường dẫn `behavior_script` sinh tự động bị từ chối vì thay đổi script cần review thủ công.
+Kiểm tra schema, ability keys/ranges, growth order và cross-references do caller cung cấp.
 
-Validator không tạo content, gọi model, thực thi GDScript hoặc cài file. Đây là validator theo domain, không phải reasoning engine tổng quát.
+## Liên kết và tích hợp
 
----
+Từ chối behavior_script path được sinh tự động; không execute GDScript.
 
-<p align="center"><sub><em>OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></sub></p>
+## Trạng thái và nguyên tắc vận hành
+
+Không tạo content hoặc gọi model.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.

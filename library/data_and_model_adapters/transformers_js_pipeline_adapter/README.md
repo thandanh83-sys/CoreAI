@@ -1,15 +1,29 @@
-# Transformers.js Pipeline Adapter
+# Transformers Js Pipeline Adapter
 
-<p align="center"><em>Adapter tùy chọn cho model runtime do host cung cấp</em></p>
+> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-Adapter nhận `pipelineFactory` do host inject cùng task và model identifier đã được phê duyệt. Nó khởi tạo pipeline khi có request đầu tiên, dùng lại pipeline trong vòng đời adapter và gọi `dispose()` nếu runtime hỗ trợ.
+## Tổng quan
 
-## Task family được nhận diện
+Adapter gọi Transformers.js pipelineFactory do host inject.
 
-Text classification/generation, summarization, translation, token classification, question answering, image classification/segmentation, object detection, automatic speech recognition, text-to-audio và feature extraction.
+## Phạm vi và cách dùng
 
-## Trạng thái hiện tại
+Nhận task/model đã được phê duyệt, cache pipeline trong vòng đời adapter và dispose nếu runtime hỗ trợ.
 
-Manifest `enabled: false`. Repository chưa cài `@huggingface/transformers`, chưa pin model/weights và chưa chứng minh inference end-to-end. Host phải quản lý dependency, model approval, download/cache, device/backend và license của từng model.
+## Liên kết và tích hợp
 
-Adapter không tự tải model hoặc truy cập credential. Test hiện tại dùng pipeline giả lập để xác minh contract, không phải benchmark mô hình thật.
+Manifest hiện disabled; dependency, model weights và end-to-end inference chưa được xác minh.
+
+## Trạng thái và nguyên tắc vận hành
+
+Tests mock contract, không phải benchmark model thật.
+
+## Kiểm tra
+
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+
+```bash
+npm --prefix library test
+```
+
+Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.
