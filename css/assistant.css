@@ -159,3 +159,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+
+/* Voice capture controls */
+.voice-button { color:#aab5ff; font-size:16px; }
+.voice-button:hover { color:#fff; background:rgba(139,156,247,.12); }
+.voice-button.is-recording { color:#fff; background:rgba(255,127,134,.18); box-shadow:0 0 0 2px rgba(255,127,134,.18); }
+.voice-feedback { min-height:0; margin:0 4px; color:#aab5ff; font-size:9px; line-height:1.5; }
+.voice-feedback:not(:empty) { margin-top:7px; }
