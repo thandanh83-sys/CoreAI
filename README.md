@@ -28,6 +28,7 @@ OpenMind là hệ sinh thái AI dạng module. Repository tổ chức foundation
 | [Open LLM Training Ecosystem](docs/OPEN_TRAINING_ECOSYSTEM.md) | OLMo, LLM360, Nanotron, GPT-NeoX và phân biệt training artifacts/open weights |
 | [Training asset acquisition](training-assets/README.md) | Manifest và script tải model snapshots, training sources, dataset tùy chọn |
 | [Pinned training sources](sources/ai-ecosystem/training/README.md) | 12 upstream source repositories được ghim commit bằng Git submodule |
+| [Training integration](docs/OPENMIND_TRAINING_INTEGRATION.md) | Tích hợp backend huấn luyện vào Foundation Models, adapters, agents và governance |
 | [Deployment](deploy/README.md) | Docker Compose, API, OM-0 service và host extensions |
 | [AI resource map](ai/README.md) | Registry Agent, Bot, Skill, Prompt, Expert và AI systems |
 

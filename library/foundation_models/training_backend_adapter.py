@@ -30,7 +30,7 @@ def source_status(backend: dict[str, Any], repo_root: Path) -> str:
     candidate = (root / source_path).resolve()
     if root not in candidate.parents:
         return "invalid-path"
-    if not candidate.exists() or not any(candidate.iterdir()):
+    if not candidate.is_dir() or not any(candidate.iterdir()):
         return "not-initialized"
     return "checked-out"
 
