@@ -10,6 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/svg-library/brand-mark-dark.svg">
   <link rel="stylesheet" href="css/assistant.css">
   <script type="module" src="js/assistant.js"></script>
+  <script type="module" src="js/assistant-voice.js"></script>
 </head>
 <body>
   <div class="workspace" id="workspace">
@@ -70,8 +71,9 @@
         <div class="composer-wrap">
           <div class="attachment-list" id="attachment-list" aria-live="polite"></div>
           <form class="composer" id="composer">
-            <input id="file-input" type="file" hidden accept=".txt,.md,.csv,.json,image/png,image/jpeg,image/webp,image/gif,audio/mpeg,audio/wav,audio/ogg,audio/webm">
+            <input id="file-input" type="file" hidden accept=".txt,.md,.csv,.json,image/png,image/jpeg,image/webp,image/gif,audio/mpeg,audio/wav,audio/ogg,audio/webm,audio/mp4">
             <button class="composer-tool" id="attach-file" type="button" aria-label="Đính kèm tệp" title="Đính kèm tệp">＋</button>
+            <button class="composer-tool voice-button" id="record-audio" type="button" aria-label="Ghi âm giọng nói" aria-pressed="false" title="Ghi âm giọng nói">🎙</button>
             <textarea id="message-input" rows="1" maxlength="12000" placeholder="Nhắn tin cho OpenMind..." aria-label="Nội dung tin nhắn"></textarea>
             <div class="composer-right">
               <span class="composer-hint">Enter để gửi · Shift + Enter xuống dòng</span>
@@ -79,6 +81,7 @@
               <button class="stop-button" id="stop-button" type="button" hidden>■</button>
             </div>
           </form>
+          <div class="voice-feedback" id="voice-feedback" role="status" aria-live="polite"></div>
           <div class="composer-footer"><span>OpenMind có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.</span><span id="session-label">Phiên làm việc mới</span></div>
         </div>
       </section>
