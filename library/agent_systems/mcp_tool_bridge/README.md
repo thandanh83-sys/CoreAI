@@ -1,6 +1,6 @@
 # MCP Tool Bridge
 
-A policy boundary around a host-owned MCP transport. It is not an MCP server launcher or a standalone stdio/HTTP transport.
+A policy boundary around a host-configured MCP server. The repository includes a bounded stdio JSON-RPC client; the host still chooses and installs each trusted server executable.
 
 ## Security model
 
@@ -14,6 +14,31 @@ A policy boundary around a host-owned MCP transport. It is not an MCP server lau
 
 ## Host integration
 
-Create a host-owned MCP transport using a reviewed MCP SDK/connection manager, then inject it into McpToolBridge. Register only reviewed tool names and local JSON input schemas. Pass the bridge through an explicitly authorized HostAgent capability handler; do not expose raw MCP transport methods to the model.
+Create a McpStdioTransport with an absolute executable path and fixed host-controlled arguments, then inject it into McpToolBridge. Alternatively inject a reviewed SDK/HTTP transport. Register only reviewed tool names and local JSON input schemas. Pass the bridge through an explicitly authorized HostAgent capability handler; do not expose raw MCP transport methods to the model.
 
-The bridge does not implement sandboxing by itself. File and system tools must be backed by a separate sandbox/least-privilege service. Do not register arbitrary shell execution as a general-purpose capability.
+The stdio transport does not sandbox the server process. Run each MCP server with least-privilege OS permissions and an isolated working directory. The bridge does not implement sandboxing by itself. File and system tools must be backed by a separate sandbox/least-privilege service. Do not register arbitrary shell execution as a general-purpose capability.
+
+## Example
+
+    const transport = new McpStdioTransport({
+      command: "/opt/openmind/mcp/read-only-files-server",
+      args: ["--stdio"]
+    });
+    const bridge = new McpToolBridge({
+      transport,
+      allowedTools: ["read_file"],
+      policies: {
+        read_file: {
+          effect: "read",
+          inputSchema: {
+            type: "object",
+            properties: { path: { type: "string", maxLength: 1024 } },
+            required: ["path"],
+            additionalProperties: false
+          }
+        }
+      },
+      authorize: hostAuthorize
+    });
+
+The command, arguments, environment and working directory are host-owned configuration. Never let the model or browser select a process command.
