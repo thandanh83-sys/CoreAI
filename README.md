@@ -62,7 +62,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
 | [`CATALOG/system-manifest.json`](CATALOG/system-manifest.json) | Bản khai báo toàn hệ thống, namespace, nguồn chuẩn, lớp runtime, quyền hạn và vòng đời |
 | [`docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md`](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc tổng thể AI tạo sinh OpenMind: một entrypoint, 5 lớp, model, agent, bot, tri thức, governance và execution |
-| [`docs/OPENMIND_ASSISTANT_PRODUCT_BLUEPRINT.md`](docs/OPENMIND_ASSISTANT_PRODUCT_BLUEPRINT.md) | Audit baseline, phân lớp sản phẩm và lộ trình phát triển trợ lý AI P0–P7 |
+| [`docs/OPENMIND_ASSISTANT_IMPLEMENTATION_STATUS.md`](docs/OPENMIND_ASSISTANT_IMPLEMENTATION_STATUS.md) | Trạng thái tính năng trợ lý AI, adapter mới và các điều kiện triển khai còn lại |\n| [`docs/OPENMIND_ASSISTANT_PRODUCT_BLUEPRINT.md`](docs/OPENMIND_ASSISTANT_PRODUCT_BLUEPRINT.md) | Audit baseline, phân lớp sản phẩm và lộ trình phát triển trợ lý AI P0–P7 |
 | [`docs/OPENMIND_UNIFIED_RUNTIME_HLD.md`](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | HLD chi tiết cho Unified Runtime: stage 0–7, control/data/feedback flow, contracts và roadmap P0–P7 |
 | [`docs/`](docs/README.md) | Mục lục tài liệu: kiến trúc, audit, governance, review nguồn và lộ trình |
 | [`configs/`](configs/README.md) | Profile cấu hình mẫu và ranh giới vận hành |
