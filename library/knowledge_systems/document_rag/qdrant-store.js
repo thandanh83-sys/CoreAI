@@ -1,5 +1,3 @@
-import {Buffer} from "node:buffer";
-
 const ID=/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/;
 function normalizeBaseURL(value){
  if(typeof value!=="string"||!value.trim())throw new TypeError("Qdrant baseURL is required");
