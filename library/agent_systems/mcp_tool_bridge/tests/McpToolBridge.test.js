@@ -74,3 +74,17 @@ test("MCP calls reject arguments outside the trusted local schema",async()=>{
  assert.equal((await bridge.call({...base,arguments:{path:"README.md",shell:"rm -rf"}})).code,"MCP_ARGUMENT_SCHEMA_INVALID");
  assert.equal((await bridge.call({...base,arguments:{path:"x".repeat(17)}})).code,"MCP_ARGUMENT_SCHEMA_INVALID");
 });
+
+test("MCP schema validator checks array item types and numeric bounds",async()=>{
+ const bridge=new McpToolBridge({
+  transport:{listTools:async()=>[],callTool:async()=>({})},authorize:async()=>true,
+  allowedTools:["save_tags"],
+  policies:{save_tags:{effect:"read",inputSchema:{type:"object",properties:{
+   tags:{type:"array",items:{type:"string"},maxItems:3},
+   score:{type:"number",minimum:0,maximum:1}
+  },required:["tags","score"],additionalProperties:false}}}
+ });
+ const base={name:"save_tags",principal,scopeId:"tenant-1",requestId:"schema-array-123"};
+ assert.equal((await bridge.call({...base,arguments:{tags:["one",{}],score:0.5}})).code,"MCP_ARGUMENT_SCHEMA_INVALID");
+ assert.equal((await bridge.call({...base,arguments:{tags:["one"],score:2}})).code,"MCP_ARGUMENT_SCHEMA_INVALID");
+});
