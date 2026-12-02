@@ -287,24 +287,27 @@ export async function createOpenMindMaster(options = {}) {
     throw new TypeError("core must implement run contexts and shared services");
   }
 
-  const [{OpenMindMaster,OpenMindMasterCouncil},{GenerativePlanCreator},{ModelProviderRouter,GenerativeAI,GenerativeConversation,createOpenAICompatibleProvider}] = await Promise.all([
+  const [{OpenMindMaster,OpenMindMasterCouncil},{GenerativePlanCreator},{ModelProviderRouter,GenerativeAI,GenerativeConversation}] = await Promise.all([
     import("./agent_pipeline_orchestrator/index.js"),
     import("./task_playbook_planner/index.js"),
     import("../data_and_model_adapters/model_provider_router/index.js")
   ]);
 
   if (providers !== null && !Array.isArray(providers)) throw new TypeError("providers must be an array");
-  if (openAICompatible !== null && (!openAICompatible || typeof openAICompatible !== "object" || Array.isArray(openAICompatible))) {
-    throw new TypeError("openAICompatible must be a provider configuration object");
+  if (openAICompatible !== null) {
+    throw new Error("OpenAI-compatible HTTP inference is disabled; use the native OpenMind OM-0 runtime.");
   }
   if (!conversationOptions || typeof conversationOptions !== "object" || Array.isArray(conversationOptions)) {
     throw new TypeError("conversationOptions must be an object");
   }
+  if (providers?.some(provider => provider?.localOnly !== true || provider?.transport !== "native-stdio")) {
+    throw new Error("Only OpenMind native stdio model providers are allowed; external and HTTP AI providers are disabled.");
+  }
+  if (providedRouter && typeof providedRouter.list === "function" &&
+      providedRouter.list({enabledOnly:false}).some(provider => provider.id !== "openmind-native-om0")) {
+    throw new Error("Only the native openmind-om0 provider may be registered in the canonical runtime.");
+  }
   const configuredProviders = [...(providers || [])];
-  if (openAICompatible) configuredProviders.push(createOpenAICompatibleProvider({
-    ...openAICompatible,
-    model:openAICompatible.model || model
-  }));
 
   let router = providedRouter || core.getService("modelProviderRouter");
   if (!router && configuredProviders.length) router = new ModelProviderRouter({providers:configuredProviders});
@@ -312,7 +315,7 @@ export async function createOpenMindMaster(options = {}) {
     if (typeof router.register !== "function") throw new TypeError("modelProviderRouter must implement register() to add providers");
     configuredProviders.forEach(provider => router.register(provider));
   }
-  const selectedModel = model || openAICompatible?.model || null;
+  const selectedModel = model || "openmind-om0";
   if (router) {
     if (typeof router.invoke !== "function") throw new TypeError("modelProviderRouter must implement invoke()");
     core.registerService("modelProviderRouter",router,{
