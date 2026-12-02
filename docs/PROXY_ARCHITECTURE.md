@@ -1,55 +1,53 @@
-# Proxy Architecture and Integration Policy
+# Model Inference Architecture — Native Local Only
 
 ## Scope
 
-OpenMind catalogs 200 proposed proxy categories across seven domains. The canonical inventory is [`CATALOG/proxy-types.json`](../CATALOG/proxy-types.json).
+This document describes **model inference inside OpenMind**, not every network integration that may exist in the wider application. The canonical model runtime is local-only.
 
-This is an architecture and gap-analysis catalog, **not a claim that OpenMind currently implements 200 proxies**. A proxy can mean an application-level adapter, an API gateway, an egress policy point or a transport relay; those are different operational systems and must not be merged under one generic interface.
+## Current verified inference path
 
-## Current verified building blocks
+1. Node.js runtime calls `createNativeOM0Provider()`.
+2. The provider starts `om0_worker.py` with Python's isolated mode, no shell, a restricted process environment and private stdin/stdout pipes.
+3. The worker loads the locally supplied `artifacts/openmind-om0.pt` checkpoint using OpenMind's own PyTorch model code.
+4. Text and structured-plan requests are exchanged as bounded JSON Lines messages over the process pipe.
+5. If the checkpoint, Python environment or PyTorch is unavailable, the provider fails closed. It does not fall back to HTTP or a hosted provider.
 
-- `ModelProviderRouter`: selects caller-injected model adapters and exposes an explicit provider readiness probe.
-- `library/adapters/model_gateway/`: implements an authenticated loopback-only HTTP model gateway for the Chat Completions route, with bounded body size, model authorization, per-IP rate limits, concurrency limits and request cancellation. It forwards only to an injected `ModelProviderRouter`; it is not a general-purpose HTTP CONNECT/SOCKS proxy, TLS interceptor or unrestricted egress gateway.
-- `openai-compatible-provider.js`: performs bounded HTTP transport to one configured provider and rejects redirects. Its `healthCheck()` probes `GET /models` without invoking generation.
-- `AgentPipelineOrchestrator`, `WorkflowGraphEngine`, `WorkItemDispatchPlanner` and `TaskPlaybookPlanner`: different agent routing, execution and planning layers; they are not network proxies.
-- `EventBus` and `RequestResponseBus`: complementary in-process messaging patterns.
-- `LocalTextSearch`, `DocumentChunker`, `KnowledgeGraph`, `LocalKnowledgeAgent` and `SourceSpanAligner`: retrieval/grounding capabilities, not vector database proxy servers.
-- `PlatformRequestValidator`, `AgentContractBuilder`, `NetworkPolicyAgent` and `DatasetIntegrityValidator`: policy and validation support. `NetworkPolicyAgent` performs read-only static profile analysis; it does not apply live network rules.
-- `configs/proxy/vietnam-protection-suite.conf`: a user-facing client policy profile with DNS/domain rules. It contains no proxy server endpoints or credentials and is not an egress service.
+This is a private process transport, not a model API, HTTP endpoint or network proxy.
 
-## Integration status definitions
+## Disabled model transports
 
-- `OPENMIND_SUPPORT_CAPABILITY_ONLY`: a related OpenMind component or source exists. It supports future integration but is **not** an implemented proxy.
-- `PROPOSED_ADAPTER_NOT_IMPLEMENTED`: no corresponding proxy runtime was verified.
-- `RESTRICTED_REVIEW_REQUIRED`: high-risk access/identity evasion patterns. Do not implement bypass, CAPTCHA-solving, residential/mobile identity rotation or ban evasion.
-- `PRIVILEGED_INFRASTRUCTURE_REVIEW`: transport, tunnel, raw socket, packet interception or TLS termination features requiring privileged network ownership and explicit security review.
+The following legacy adapters are retired from the canonical runtime:
 
-## Mandatory design requirements
+- OpenAI-compatible HTTP/HTTPS text provider, including loopback endpoints.
+- Anthropic/Claude Messages provider.
+- Hybrid MoE HTTP provider and HTTP server.
+- Remote OpenAI-compatible vision, transcription and speech adapters.
+- Local model HTTP gateway and OM-0 HTTP server.
 
-1. **Explicit scope:** each proxy must name its caller, upstream, protocols, data classes, allowed destinations and operational owner.
-2. **Deny by default:** allowlisted routes only; reject unknown hosts, unsafe redirects, private-address escapes and unexpected protocols.
-3. **Strong identity:** authenticate callers; bind authorization to a trusted principal, not caller-supplied role fields.
-4. **Secrets:** use a dedicated secret manager and short-lived scoped credentials. Never put secrets in checked-in configs, catalog entries or logs.
-5. **Observability:** structured audit events, request correlation, bounded retention, redaction and operational health checks.
-6. **Resilience:** explicit timeouts, circuit breakers, concurrency limits and stop-on-policy-denial; do not retry a blocked action through a different identity or route.
-7. **Data handling:** classify PII/PHI, minimize payloads, define retention/deletion, isolate tenants and enforce source permissions.
-8. **TLS and tunnels:** managed environments only, with owner approval, notice, approved trust roots, key lifecycle and auditable change control. No covert interception or certificate-pinning bypass.
-9. **Collection:** use official APIs where available, comply with source terms/robots/rate limits, identify automated clients and stop on access challenges.
-10. **Claims:** heuristic moderation, grounding and redaction are not guarantees. Compliance labels require independent evidence and operational controls.
+Their compatibility exports fail closed instead of making requests. Do not restore them as a fallback.
 
-## Recommended implementation sequence
+## Application HTTP is a separate layer
 
-1. The narrow model gateway is implemented at `library/adapters/model_gateway/`; it binds only to `127.0.0.1` or `::1`, requires a 32-character bearer token and a host authorization callback, limits request size, selected model, concurrent requests and per-IP request rate, and rejects streaming and unknown routes.
-2. The gateway forwards only `POST /v1/chat/completions` to `ModelProviderRouter`; the configured `openai-compatible-provider.js` performs the upstream HTTP(S) request. It does not accept upstream URLs from callers and does not implement CONNECT, SOCKS, TLS interception or arbitrary egress.
-3. The host must manage `OPENMIND_GATEWAY_TOKEN`, provider credentials, process supervision, network namespace and operational monitoring. Start it from `library/` with `npm run gateway:start`.
-4. Streaming protocols and remote gateway binding remain disabled until a separate threat model, TLS/identity deployment and cancellation/backpressure tests exist.
-5. Treat database/vector, crawl, mobile OS, VPN, packet-level and service-mesh integrations as independent adapters with their own platform-specific tests.
-6. Keep privileged and restricted categories disabled until an owner, threat model, rollback plan and security review are recorded.
+The web application may expose its own HTTP routes for browser sessions, requests and file uploads. These routes terminate inside the OpenMind application and are not upstream model endpoints. The model inference path remains private stdio.
 
-## Validation
+A browser UI hosted remotely still needs to reach the user's application host. For an entirely disconnected single-machine installation, package the UI and application runtime locally or use a local desktop shell.
 
-`scripts/validate-proxy-catalog.py` checks the 200-item inventory, unique IDs, seven group counts, status/risk totals and repository path references. Gateway integration tests are in `library/adapters/model_gateway/tests/ModelGateway.test.js`; they cover authentication, model authorization, rate/concurrency limits and safe routing. Provider probe tests are in `library/data_and_model_adapters/model_provider_router/tests/ModelProviderRouter.test.js`. These tests validate the loopback model gateway, not arbitrary network proxy behavior or production deployment.
+## Non-model network dependencies
 
-## Mapping precision correction
+Authentication, OIDC discovery, approval verification, database access, package installation, source-code acquisition, news and web browsing are not model inference. Some current deployment templates still allow external identity/approval URLs and use PostgreSQL. A fully air-gapped deployment must replace those host security integrations with reviewed local implementations; do not bypass authentication or approval to remove their network use.
 
-A supporting component is recorded only when its current contract has a meaningful overlap with the listed proxy category. Generic validation, generic messaging, or the mere existence of a network policy agent is not sufficient evidence for a proxy implementation. Every mapped component is accompanied by a scope note, and each catalog status remains explicit that supporting capability is not a running proxy.
+Dependency acquisition during installation/build is also separate from inference. For an offline build, pre-provision Node/Python packages, PyTorch wheels and OS packages in a controlled local mirror or cache.
+
+## Offline acceptance
+
+1. Install dependencies, checkpoint, and any required local speech binaries/weights before disconnecting.
+2. Set `OPENMIND_PYTHON`, `OPENMIND_CHECKPOINT_PATH` and `OPENMIND_DEVICE`.
+3. Remove legacy model URL, API key and model server token variables.
+4. Disable network interfaces or enforce outbound deny at the host firewall.
+5. Restart the application and run `npm --prefix library run ai:health` and `npm --prefix library run ai:ask -- "offline test"`.
+6. Inspect Node/Python process network sockets and firewall counters. The successful model answer alone is not proof of zero egress.
+7. Repeat with speech only when local whisper.cpp/Piper assets are installed. Vision is not accepted until a local vision backend passes a real offline test.
+
+## Implementation boundary
+
+`CATALOG/index.json` is the model/teacher metadata source. Only `openmind-om0` is registered as the canonical text model and local self-distillation teacher. The repository does not include a trained checkpoint or claim production model quality.
