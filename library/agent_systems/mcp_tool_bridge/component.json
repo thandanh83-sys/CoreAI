@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "mcp-tool-bridge",
+  "type": "adapter",
+  "name": "MCP Tool Bridge",
+  "version": "0.1.0",
+  "category": "agent_systems",
+  "description": "Allowlisted MCP tool discovery and policy-gated invocation over a host-owned transport.",
+  "enabled": false,
+  "entrypoint": "index.js",
+  "export": "McpToolBridge",
+  "capabilities": ["mcp-tool-discovery", "read-only-tool-invocation", "approval-gated-write-tools"],
+  "tags": ["host-transport-required", "explicit-tool-allowlist", "default-deny", "write-approval-required", "bounded-requests"],
+  "dependencies": ["nodejs-standard-library", "host-mcp-transport", "host-authorization", "approval-verifier-for-write-tools"],
+  "status": "IMPLEMENTED_HOST_TRANSPORT_REQUIRED"
+}
