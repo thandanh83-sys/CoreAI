@@ -138,3 +138,5 @@ export class McpToolBridge{
   }
  }
 }
+
+export {McpStdioTransport} from "./stdio-transport.js";
