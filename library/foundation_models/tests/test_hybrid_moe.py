@@ -24,15 +24,15 @@ class HybridMoETests(unittest.TestCase):
         model=HybridMoELanguageModel(self.config()); opt=torch.optim.AdamW(model.parameters())
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"hybrid.pt"
-            save_checkpoint(path,model,opt,self.config(),3,2.5,42)
+            save_checkpoint(path,model,opt,self.config(),3,2.5,42,data_fingerprint="abc")
             restored,payload=load_checkpoint(path)
             self.assertEqual(payload["model_id"],HYBRID_MODEL_ID)
             self.assertEqual(restored.config,self.config())
+            self.assertEqual(payload["training"]["data_fingerprint"],"abc")
             self.assertTrue(inspect_checkpoint(path)["ok"])
             payload["model_id"]="openmind-om0"
             torch.save(payload,path)
             with self.assertRaises(ValueError): load_checkpoint(path)
-
     def test_one_step_training_creates_a_resumable_hybrid_checkpoint(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); data=root/"vi"; data.mkdir()
@@ -45,7 +45,12 @@ class HybridMoETests(unittest.TestCase):
             model,payload=load_checkpoint(root/"hybrid.pt")
             self.assertEqual(payload["training"]["steps"],1)
             self.assertEqual(model.config.d_model,32)
-
+            args.resume=str(root/"hybrid.pt"); args.steps=1
+            resumed=train(args)
+            self.assertEqual(resumed["completed_steps"],2)
+            (data/"corpus.txt").write_text("Corpus changed. "*100,encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"fingerprint"):
+                train(args)
     def test_invalid_router_dimensions_rejected(self):
         with self.assertRaises(ValueError): HybridConfig(d_model=30,n_heads=4).validate()
         with self.assertRaises(ValueError): HybridConfig(n_routed_experts=2,top_k_experts=3).validate()
