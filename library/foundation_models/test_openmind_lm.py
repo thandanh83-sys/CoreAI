@@ -111,15 +111,12 @@ class OpenMindModelTests(unittest.TestCase):
                         position_embedding_type="rotary").validate()
 
 class LocalTeacherPipelineTests(unittest.TestCase):
-    def test_teacher_registry_contains_catalogued_local_open_models(self):
+    def test_teacher_registry_contains_only_openmind_native_checkpoint(self):
         from teacher_data_pipeline import load_teacher_registry
         teachers = load_teacher_registry()
-        self.assertIn("qwen3-0.6b", teachers)
-        self.assertIn("deepseek-r1-distill-qwen-1.5b", teachers)
-        self.assertIn("qwen2.5-1.5b", teachers)
-        self.assertIn("phi-4-mini-instruct", teachers)
-        self.assertIn("smollm2-1.7b", teachers)
-        self.assertTrue(all(item["provider"] == "ollama-local" for item in teachers.values()))
+        self.assertEqual(list(teachers), ["openmind-om0"])
+        self.assertEqual(teachers["openmind-om0"]["provider"], "openmind-native")
+        self.assertTrue(teachers["openmind-om0"]["distillation_allowed"])
 
     def test_training_cli_exposes_checkpoint_resume(self):
         from openmind_lm import build_parser
@@ -129,19 +126,15 @@ class LocalTeacherPipelineTests(unittest.TestCase):
         self.assertEqual(args.resume, "artifacts/openmind-om0.pt")
         self.assertIsNone(args.seq_len)
 
-    def test_teacher_endpoint_must_be_loopback(self):
-        from teacher_data_pipeline import validate_ollama_base_url
-        self.assertEqual(validate_ollama_base_url("http://127.0.0.1:11434/"), "http://127.0.0.1:11434")
-        with self.assertRaises(ValueError):
-            validate_ollama_base_url("https://api.example.com")
-        with self.assertRaises(ValueError):
-            validate_ollama_base_url("http://192.168.1.10:11434")
-        with self.assertRaises(ValueError):
-            validate_ollama_base_url("http://127.0.0.1:11434/api")
+    def test_teacher_registry_does_not_expose_remote_teacher_backends(self):
+        from teacher_data_pipeline import load_teacher_registry
+        teachers = load_teacher_registry()
+        self.assertNotIn("ollama-local", {item["provider"] for item in teachers.values()})
+        self.assertNotIn("huggingface", {item["provider"] for item in teachers.values()})
 
     def test_review_requires_pending_sample_and_records_reviewer(self):
         from teacher_data_pipeline import load_teacher_registry, review_dataset
-        teacher = load_teacher_registry()["qwen2.5-1.5b"]
+        teacher = load_teacher_registry()["openmind-om0"]
         record = {
             "id": "sample-1",
             "prompt": "Giải thích phép cộng.",
@@ -150,12 +143,11 @@ class LocalTeacherPipelineTests(unittest.TestCase):
             "reviewed_by": None,
             "reviewed_at": None,
             "provenance": {
-                "source_kind": "local-open-weights-teacher",
-                "provider": "ollama-local",
+                "source_kind": "openmind-native-checkpoint",
+                "provider": "openmind-native",
                 "teacher_id": teacher["id"],
                 "model_tag": teacher["model_tag"],
-                "weight_license": teacher["weight_license"],
-                "license_url": teacher["license_url"],
+                "checkpoint_sha256": "a" * 64,
             },
         }
         with tempfile.TemporaryDirectory() as directory:
@@ -186,7 +178,7 @@ class LocalTeacherPipelineTests(unittest.TestCase):
     def test_training_reader_accepts_approved_catalogued_teacher_samples(self):
         from openmind_lm import _read_corpus
         from teacher_data_pipeline import load_teacher_registry
-        teacher = load_teacher_registry()["deepseek-r1-distill-qwen-1.5b"]
+        teacher = load_teacher_registry()["openmind-om0"]
         record = {
             "id": "sample-approved",
             "prompt": "Giải phương trình x + 1 = 2.",
@@ -195,12 +187,11 @@ class LocalTeacherPipelineTests(unittest.TestCase):
             "reviewed_by": "test-reviewer",
             "reviewed_at": "2026-11-30T00:00:00+00:00",
             "provenance": {
-                "source_kind": "local-open-weights-teacher",
-                "provider": "ollama-local",
+                "source_kind": "openmind-native-checkpoint",
+                "provider": "openmind-native",
                 "teacher_id": teacher["id"],
                 "model_tag": teacher["model_tag"],
-                "weight_license": teacher["weight_license"],
-                "license_url": teacher["license_url"],
+                "checkpoint_sha256": "a" * 64,
             },
         }
         with tempfile.TemporaryDirectory() as directory:
@@ -218,18 +209,17 @@ class LocalTeacherPipelineTests(unittest.TestCase):
             "review_status": "approved",
             "reviewed_by": "test-reviewer",
             "provenance": {
-                "source_kind": "local-open-weights-teacher",
-                "provider": "ollama-local",
+                "source_kind": "openmind-native-checkpoint",
+                "provider": "openmind-native",
                 "teacher_id": "chatgpt",
                 "model_tag": "unknown",
-                "weight_license": "unknown",
-                "license_url": "https://example.com/license",
+                "checkpoint_sha256": "a" * 64,
             },
         }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "forged.jsonl"
             path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "not approved in CATALOG"):
+            with self.assertRaisesRegex(ValueError, "not approved in the OpenMind native teacher registry"):
                 _read_corpus(path, ByteTokenizer())
 
 
