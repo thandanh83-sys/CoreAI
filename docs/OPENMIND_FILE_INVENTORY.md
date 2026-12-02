@@ -1,74 +1,74 @@
 # OpenMind — Repository File Inventory
 
-This page explains the top-level repository layout. The complete machine-readable path list and UTF-8 blob sizes live in [CATALOG/repository-file-inventory.json](../CATALOG/repository-file-inventory.json). Per-file roles and interfaces live in [CATALOG/file-architecture-map.json](../CATALOG/file-architecture-map.json).
+This page explains the top-level repository layout. The complete machine-readable path list and UTF-8 blob sizes live in [CATALOG/repository-file-inventory.json](../CATALOG/repository-file-inventory.json). Per-file roles, stable IDs, ownership, provenance and dependency metadata live in [CATALOG/file-architecture-map.json](../CATALOG/file-architecture-map.json).
 
 ## Verified parent-repository snapshot
 
 | Metric | Count |
 |---|---:|
-| Tracked file blobs | 1,060 |
+| Tracked file blobs | 1,083 |
 | Pinned submodule references | 64 |
-| Files plus submodule references | 1,124 |
-| Recursive Git tree entries | 1,515 |
+| Files plus submodule references | 1,147 |
+| Recursive Git tree entries | 1,541 |
 | Per-file architecture shards | 15 |
 | Git tree truncated | No |
 
-**Snapshot base:** `822a3804a14c544472f8203e5de1341c38833fd3` · **Branch:** `main` · **Verified:** 2026-12-02. The inventory covers the parent repository only and was checked against the complete `822a380` main tree. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
+**Snapshot base:** `ebb938ed7378198f076e82d30c917295198ef6be` · **Branch:** `main` · **Verified:** 2026-12-02. The inventory covers the parent repository only. Each submodule is represented by one pinned Git reference; its internal files are separate and are not assigned parent-repository file IDs.
 
 ## Repository layout
 
-| Directory | Responsibility |
-|---|---|
-| `REPOSITORY_STRUCTURE.md` | Canonical directory ownership and resource boundaries |
-| `.github/` | CI workflows and repository automation |
-| `agents/` | Agent discovery pointers, task-bot registry and Skill/Prompt pair registry |
-| `ai/`, `experts/` | Central AI resource map and shared domain-expert registry |
-| `assets/`, `css/`, `js/`, `pages/` | Static website presentation |
-| `CATALOG/` | Registry, discovery snapshots, schema references, inventory and architecture map |
-| `configs/`, `schemas/` | Configuration examples and typed contracts |
-| `deploy/` | Docker/Compose, Caddy, PostgreSQL, systemd, deployment scripts and adapter templates |
-| `docs/` | Architecture, audit, acceptance, security and usage documentation |
-| `experiments/`, `tools/` | Capability research, test fixtures and benchmarks |
-| `library/` | Native OpenMind runtime, Agent implementations, shared capabilities, experts, adapters, knowledge, memory, governance, models and tests |
-| `skills/`, `prompts/`, `playbooks/`, `knowledge/` | Independent Agent/Bot Skills, Prompts, procedures and curated data |
-| `sources/` | Upstream research snapshots and pinned submodules |
-| `scripts/` | Build, validation and audit tooling |
-| `training-data/` | Subject-separated OM-0 starter corpus |
+| Directory or file | Responsibility | Files |
+|---|---|---:|
+| `library/` | Native runtime, Agent, capability, model, memory, governance and adapter code | 406 |
+| `sources/` | Reference-only upstream snapshots and pinned submodules | 350 |
+| `docs/` | Architecture, implementation, testing and audit documentation | 66 |
+| `CATALOG/` | System manifest, registries, file identities and architecture maps | 47 |
+| `assets/` | Repository resources, code, schemas or configuration | 32 |
+| `prompts/` | Independent Agent/Bot Prompt resources | 31 |
+| `skills/` | Independent Agent/Bot Skill resources | 30 |
+| `deploy/` | Deployment templates, configuration and operational scripts | 26 |
+| `scripts/` | Repository validation and generation tooling | 19 |
+| `experiments/` | Capability research, experiments and benchmarks | 13 |
+| `schemas/` | Repository resources, code, schemas or configuration | 12 |
+| `configs/` | Repository resources, code, schemas or configuration | 11 |
+| `training-data/` | Repository resources, code, schemas or configuration | 9 |
+| `tools/` | Repository resources, code, schemas or configuration | 6 |
+| `pages/` | Repository resources, code, schemas or configuration | 5 |
+| `agents/` | Agent discovery pointers, task-Bot registry and Skill/Prompt pairs | 4 |
+| `ai/` | Repository resources, code, schemas or configuration | 2 |
+| `experts/` | Repository resources, code, schemas or configuration | 2 |
+| `playbooks/` | Repository resources, code, schemas or configuration | 2 |
+| `.github/` | Repository resources, code, schemas or configuration | 1 |
+| `.gitignore` | Repository resources, code, schemas or configuration | 1 |
+| `.gitmodules` | Repository resources, code, schemas or configuration | 1 |
+| `.nojekyll` | Repository resources, code, schemas or configuration | 1 |
+| `css/` | Repository resources, code, schemas or configuration | 1 |
+| `index.html` | Repository resources, code, schemas or configuration | 1 |
+| `js/` | Repository resources, code, schemas or configuration | 1 |
+| `knowledge/` | Repository resources, code, schemas or configuration | 1 |
+| `README.md` | Repository resources, code, schemas or configuration | 1 |
+| `REPOSITORY_STRUCTURE.md` | Repository resources, code, schemas or configuration | 1 |
 
-## Largest top-level areas
+## Identity and runtime interpretation
 
-| Root path | Files |
-| `library/` | 386 |
-| `sources/` | 350 |
-| `docs/` | 65 |
-| `CATALOG/` | 46 |
-| `assets/` | 32 |
-| `deploy/` | 26 |
-| `prompts/` | 31 |
-| `agents/` | 4 |
-| `ai/` | 2 |
-| `experts/` | 2 |
-| `skills/` | 30 |
-| `scripts/` | 18 |
-| `experiments/` | 13 |
-| `schemas/` | 12 |
-| `configs/` | 11 |
-| `training-data/` | 9 |
-| `pages/` | 5 |
-| `tools/` | 6 |
+- Every tracked parent-repository blob has one canonical `om-file:<path>` locator and one persistent `OM-FILE-xxxxxx` stable identity.
+- File identity is descriptive metadata, not an execution capability.
+- A file becomes a runtime participant only when it is explicitly registered with a runtime message bus under an allowlisted role and handler.
+- Submodule gitlinks have their own pinned repository identities. Their internal file paths are reference inventory only; they do not become parent file IDs or executable components.
+- Manifest presence is not proof that a model is trained, a provider is configured, a Bot is ready or a service is deployed.
 
 ## How to inspect
 
-- Use `CATALOG/repository-file-inventory.json` for paths, sizes, modes, top-level totals and submodule pins.
-- Use `CATALOG/file-architecture-map.json` for global policies, entity registries, I/O profiles and the shard index.
-- Read the JSON arrays in `CATALOG/file-architecture-map/files/` for per-file role, I/O and composability.
-- Use [OPENMIND_REPOSITORY_MAP.md](OPENMIND_REPOSITORY_MAP.md) for the high-level system and request flow.
-- Use [docs/README.md](README.md) to navigate technical documentation by topic.
+- Use `CATALOG/repository-file-inventory.json` for tracked paths, blob sizes, modes, directory totals and submodule pins.
+- Use `CATALOG/file-architecture-map.json` for per-file stable IDs, roles, input/output contracts, ownership, provenance, dependencies and composability.
+- Use `CATALOG/identity-network.json` for Master/Core/Agent/Bot and submodule identity and transport contracts.
+- Use `CATALOG/system-manifest.json` for universal identity namespaces, authoritative sources, system layers, relationship types and authority boundaries.
+- Runtime observations are exposed through `OpenMindGenerativeRuntime.getStatus()` and `intelligenceNetwork.getSystemManifest()`.
 
 ## Maintenance rules
 
 1. Regenerate from a non-truncated recursive Git tree after file changes.
 2. Count parent-repository blobs and submodule gitlinks separately.
-3. Do not describe source archives, catalog entries, draft bot profiles or draft guidance as runtime integrations.
-4. Before moving files, validate imports, Markdown links, manifests, workflows, scripts and submodule declarations.
-5. Preserve source provenance and pinned upstream revisions.
+3. Do not describe source archives, catalog entries, draft Bot profiles or draft guidance as runtime integrations.
+4. Preserve stable file IDs when paths are renamed or moved.
+5. Keep static imports, dependencies and composability as separate evidence categories.

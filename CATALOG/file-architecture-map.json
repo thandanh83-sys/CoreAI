@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "822a3804a14c544472f8203e5de1341c38833fd3",
-  "generated_from": "GitHub recursive tree API; main snapshot 822a3804a14c544472f8203e5de1341c38833fd3; 1,060 parent blobs and 64 submodule gitlinks. Complete non-truncated tree; exact paths and blob sizes reconciled. Direct imports remain unverified.",
+  "source_snapshot_commit": "ebb938ed7378198f076e82d30c917295198ef6be",
+  "generated_from": "GitHub recursive tree API; main snapshot ebb938ed7378198f076e82d30c917295198ef6be; 1083 parent blobs and 64 submodule gitlinks. Complete non-truncated tree; exact tracked paths and blob sizes reconciled. Direct imports remain unverified.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1060,
-    "architecture_records": 1060,
+    "tracked_file_paths": 1083,
+    "architecture_records": 1083,
     "submodule_gitlinks": 64,
-    "owner_records": 1060,
-    "provenance_records": 1060,
-    "dependency_assessment_records": 1060,
+    "owner_records": 1083,
+    "provenance_records": 1083,
+    "dependency_assessment_records": 1083,
     "manifest_dependency_records": 237,
-    "static_import_scan_required": 334,
+    "static_import_scan_required": 353,
     "static_imports_verified": 0
   },
   "policy": {
@@ -27,27 +27,27 @@
     "dependencies": "Manifest-declared dependencies and composability relations are separately recorded. Direct source imports are not verified until a static import scan is completed."
   },
   "summary": {
-    "file_count": 1060,
+    "file_count": 1083,
     "files_by_entity_class": {
-      "TestBenchmark": 107,
+      "TestBenchmark": 113,
       "Configuration": 24,
       "SourceReference": 351,
-      "MetadataCatalog": 46,
+      "MetadataCatalog": 47,
       "Agent": 12,
       "ArchitectureMetadata": 9,
       "Platform": 1,
       "Proxy": 2,
-      "Documentation": 132,
+      "Documentation": 135,
       "Bot": 1,
       "Asset": 31,
       "UI": 8,
-      "Module": 74,
-      "AI": 23,
+      "Module": 78,
+      "AI": 31,
       "Unknown": 1,
       "SchemaRule": 82,
       "PlatformAdapter": 12,
       "Core": 34,
-      "Tooling": 30,
+      "Tooling": 31,
       "Playbook": 20,
       "KnowledgeData": 21,
       "PromptTemplate": 38,
@@ -61,7 +61,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 219,
+    "files_needing_content_review": 242,
     "duplicate_audit_status": "AUDITED_NO_ACTIVE_COMPONENT_DUPLICATES_WITH_RETAINED_EXACT_BLOB_MATCHES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
@@ -4975,7 +4975,7 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1060,
+    "count": 1083,
     "shard_count": 15,
     "records_per_shard": 160,
     "strategy": "Unique per-file records. Existing task-bot Skill/Prompt records, cleanup audit, identity runtime files, and universal identity network catalog are preserved.",
@@ -5066,7 +5066,7 @@
       },
       {
         "path": "CATALOG/file-architecture-map/files/part-015.json",
-        "count": 14,
+        "count": 37,
         "first_path": "CATALOG/file-architecture-map/files/part-015.json",
         "last_path": "tools/benchmarks/task-bot-competency-benchmark-suite.json"
       }
@@ -5075,7 +5075,7 @@
   "stable_identity_ledger": {
     "schema_version": 1,
     "policy": "Stable IDs are assigned once and retained across file renames/moves. For a rename, update the record path and legacy file_id but preserve stable_id.",
-    "count": 1060,
+    "count": 1083,
     "records": [
       {
         "path": ".github/workflows/openmind-checks.yml",
@@ -10376,6 +10376,121 @@
         "path": "tools/benchmarks/task-bot-competency-benchmark-suite.json",
         "file_id": "om-file:tools/benchmarks/task-bot-competency-benchmark-suite.json",
         "stable_id": "OM-FILE-001060"
+      },
+      {
+        "path": "CATALOG/system-manifest.json",
+        "file_id": "om-file:CATALOG/system-manifest.json",
+        "stable_id": "OM-FILE-001061"
+      },
+      {
+        "path": "docs/HYBRID_SOLVER_REVIEWER.md",
+        "file_id": "om-file:docs/HYBRID_SOLVER_REVIEWER.md",
+        "stable_id": "OM-FILE-001062"
+      },
+      {
+        "path": "library/agent_systems/unified_runtime/hybrid-runtime.js",
+        "file_id": "om-file:library/agent_systems/unified_runtime/hybrid-runtime.js",
+        "stable_id": "OM-FILE-001063"
+      },
+      {
+        "path": "library/data_and_model_adapters/model_provider_router/hybrid_solver_reviewer.js",
+        "file_id": "om-file:library/data_and_model_adapters/model_provider_router/hybrid_solver_reviewer.js",
+        "stable_id": "OM-FILE-001064"
+      },
+      {
+        "path": "library/data_and_model_adapters/model_provider_router/hybrid-moe-provider.js",
+        "file_id": "om-file:library/data_and_model_adapters/model_provider_router/hybrid-moe-provider.js",
+        "stable_id": "OM-FILE-001065"
+      },
+      {
+        "path": "library/data_and_model_adapters/model_provider_router/tests/HybridMoEProvider.test.js",
+        "file_id": "om-file:library/data_and_model_adapters/model_provider_router/tests/HybridMoEProvider.test.js",
+        "stable_id": "OM-FILE-001066"
+      },
+      {
+        "path": "library/data_and_model_adapters/model_provider_router/tests/HybridSolverReviewer.test.js",
+        "file_id": "om-file:library/data_and_model_adapters/model_provider_router/tests/HybridSolverReviewer.test.js",
+        "stable_id": "OM-FILE-001067"
+      },
+      {
+        "path": "library/data_and_model_adapters/multimodal_capability_catalog/index.js",
+        "file_id": "om-file:library/data_and_model_adapters/multimodal_capability_catalog/index.js",
+        "stable_id": "OM-FILE-001068"
+      },
+      {
+        "path": "library/data_and_model_adapters/multimodal_capability_catalog/README.md",
+        "file_id": "om-file:library/data_and_model_adapters/multimodal_capability_catalog/README.md",
+        "stable_id": "OM-FILE-001069"
+      },
+      {
+        "path": "library/data_and_model_adapters/multimodal_capability_catalog/tests/MultimodalCapabilityCatalog.test.js",
+        "file_id": "om-file:library/data_and_model_adapters/multimodal_capability_catalog/tests/MultimodalCapabilityCatalog.test.js",
+        "stable_id": "OM-FILE-001070"
+      },
+      {
+        "path": "library/foundation_models/hybrid_moe_lm.py",
+        "file_id": "om-file:library/foundation_models/hybrid_moe_lm.py",
+        "stable_id": "OM-FILE-001071"
+      },
+      {
+        "path": "library/foundation_models/hybrid_moe_model.py",
+        "file_id": "om-file:library/foundation_models/hybrid_moe_model.py",
+        "stable_id": "OM-FILE-001072"
+      },
+      {
+        "path": "library/foundation_models/hybrid_moe_server.py",
+        "file_id": "om-file:library/foundation_models/hybrid_moe_server.py",
+        "stable_id": "OM-FILE-001073"
+      },
+      {
+        "path": "library/foundation_models/hybrid_moe_training.py",
+        "file_id": "om-file:library/foundation_models/hybrid_moe_training.py",
+        "stable_id": "OM-FILE-001074"
+      },
+      {
+        "path": "library/foundation_models/HYBRID_MOE.md",
+        "file_id": "om-file:library/foundation_models/HYBRID_MOE.md",
+        "stable_id": "OM-FILE-001075"
+      },
+      {
+        "path": "library/foundation_models/om0_hybrid_model.py",
+        "file_id": "om-file:library/foundation_models/om0_hybrid_model.py",
+        "stable_id": "OM-FILE-001076"
+      },
+      {
+        "path": "library/foundation_models/om0_vlm_training.py",
+        "file_id": "om-file:library/foundation_models/om0_vlm_training.py",
+        "stable_id": "OM-FILE-001077"
+      },
+      {
+        "path": "library/foundation_models/om0_vlm.py",
+        "file_id": "om-file:library/foundation_models/om0_vlm.py",
+        "stable_id": "OM-FILE-001078"
+      },
+      {
+        "path": "library/foundation_models/openmind_vlm.py",
+        "file_id": "om-file:library/foundation_models/openmind_vlm.py",
+        "stable_id": "OM-FILE-001079"
+      },
+      {
+        "path": "library/foundation_models/test_openmind_vlm.py",
+        "file_id": "om-file:library/foundation_models/test_openmind_vlm.py",
+        "stable_id": "OM-FILE-001080"
+      },
+      {
+        "path": "library/foundation_models/tests/__init__.py",
+        "file_id": "om-file:library/foundation_models/tests/__init__.py",
+        "stable_id": "OM-FILE-001081"
+      },
+      {
+        "path": "library/foundation_models/tests/test_hybrid_moe.py",
+        "file_id": "om-file:library/foundation_models/tests/test_hybrid_moe.py",
+        "stable_id": "OM-FILE-001082"
+      },
+      {
+        "path": "scripts/validate-system-manifest.mjs",
+        "file_id": "om-file:scripts/validate-system-manifest.mjs",
+        "stable_id": "OM-FILE-001083"
       }
     ]
   }

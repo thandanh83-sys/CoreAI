@@ -52,6 +52,59 @@
     }
   },
   {
+    "file_id": "om-file:CATALOG/system-manifest.json",
+    "path": "CATALOG/system-manifest.json",
+    "stable_id": "OM-FILE-001061",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": "MetadataCatalog",
+    "component_id": null,
+    "domain": "architecture-metadata",
+    "role": "universal-system-declaration",
+    "lifecycle_state": "REVIEW_REQUIRED",
+    "input_contract": [
+      "Authoritative component, agent, bot, model, competency and repository identity registries."
+    ],
+    "output_contract": [
+      "Typed namespaces, source-of-truth map, system layers, lifecycle states, relationship vocabulary and authority boundaries."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "DECLARATION_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
     "file_id": "om-file:docs/FULL_NON_GENERATIVE_TRAINING_BATCH.md",
     "path": "docs/FULL_NON_GENERATIVE_TRAINING_BATCH.md",
     "entity_class": "Documentation",
@@ -94,6 +147,59 @@
         "library/ai_systems/training-batch.js"
       ],
       "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:docs/HYBRID_SOLVER_REVIEWER.md",
+    "path": "docs/HYBRID_SOLVER_REVIEWER.md",
+    "stable_id": "OM-FILE-001062",
+    "entity_class": "Documentation",
+    "owner_entity_class": "Documentation",
+    "component_id": null,
+    "domain": "architecture-documentation",
+    "role": "foundation-model-architecture-and-reviewer-documentation",
+    "lifecycle_state": "REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository architecture, model lifecycle and implementation evidence."
+    ],
+    "output_contract": [
+      "Human-readable implementation scope, constraints, verification and limitations."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "DOCUMENTATION_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "documentation",
+      "owner_path": "docs/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_DOCUMENTATION",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
     },
     "dependency_assessment": {
       "status": "NOT_APPLICABLE",
@@ -403,6 +509,66 @@
       "other_dependency_labels": [],
       "composability_relation_refs": [
         "file:library/agent_systems/task_bot_competency_training/index.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/unified_runtime/hybrid-runtime.js",
+    "path": "library/agent_systems/unified_runtime/hybrid-runtime.js",
+    "stable_id": "OM-FILE-001063",
+    "entity_class": "Module",
+    "owner_entity_class": "Module",
+    "component_id": null,
+    "domain": "model-adapters",
+    "role": "hybrid-model-provider-or-review-runtime-adapter",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local model checkpoint reference, task envelope and host-scoped provider configuration."
+    ],
+    "output_contract": [
+      "Structured provider/reviewer result with bounded status; network and external side effects remain host-controlled."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router"
+        }
+      ],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_runtime/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "component:model-provider-router"
       ],
       "static_import_scan": "NOT_PERFORMED"
     }
@@ -808,6 +974,1080 @@
         "file:library/machine_learning/collaborative_filtering_recommender/index.js",
         "file:library/machine_learning/q_learning_agent/index.js"
       ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/data_and_model_adapters/model_provider_router/hybrid_solver_reviewer.js",
+    "path": "library/data_and_model_adapters/model_provider_router/hybrid_solver_reviewer.js",
+    "stable_id": "OM-FILE-001064",
+    "entity_class": "Module",
+    "owner_entity_class": "Module",
+    "component_id": null,
+    "domain": "model-adapters",
+    "role": "hybrid-model-provider-or-review-runtime-adapter",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local model checkpoint reference, task envelope and host-scoped provider configuration."
+    ],
+    "output_contract": [
+      "Structured provider/reviewer result with bounded status; network and external side effects remain host-controlled."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router"
+        }
+      ],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "component:model-provider-router"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/data_and_model_adapters/model_provider_router/hybrid-moe-provider.js",
+    "path": "library/data_and_model_adapters/model_provider_router/hybrid-moe-provider.js",
+    "stable_id": "OM-FILE-001065",
+    "entity_class": "Module",
+    "owner_entity_class": "Module",
+    "component_id": null,
+    "domain": "model-adapters",
+    "role": "hybrid-model-provider-or-review-runtime-adapter",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local model checkpoint reference, task envelope and host-scoped provider configuration."
+    ],
+    "output_contract": [
+      "Structured provider/reviewer result with bounded status; network and external side effects remain host-controlled."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router"
+        }
+      ],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "component:model-provider-router"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/data_and_model_adapters/model_provider_router/tests/HybridMoEProvider.test.js",
+    "path": "library/data_and_model_adapters/model_provider_router/tests/HybridMoEProvider.test.js",
+    "stable_id": "OM-FILE-001066",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "TestBenchmark",
+    "component_id": null,
+    "domain": "model-adapters",
+    "role": "model-and-adapter-regression-tests",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Model, provider adapter, capability catalog and deterministic test fixtures."
+    ],
+    "output_contract": [
+      "Assertions for model shape, adapter contracts, training/checkpoint behavior and failure boundaries."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "TEST_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router/tests",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/data_and_model_adapters/model_provider_router/tests/HybridSolverReviewer.test.js",
+    "path": "library/data_and_model_adapters/model_provider_router/tests/HybridSolverReviewer.test.js",
+    "stable_id": "OM-FILE-001067",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "TestBenchmark",
+    "component_id": null,
+    "domain": "model-adapters",
+    "role": "model-and-adapter-regression-tests",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Model, provider adapter, capability catalog and deterministic test fixtures."
+    ],
+    "output_contract": [
+      "Assertions for model shape, adapter contracts, training/checkpoint behavior and failure boundaries."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "TEST_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/model_provider_router/tests",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/model_provider_router/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/model_provider_router/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/data_and_model_adapters/multimodal_capability_catalog/index.js",
+    "path": "library/data_and_model_adapters/multimodal_capability_catalog/index.js",
+    "stable_id": "OM-FILE-001068",
+    "entity_class": "Module",
+    "owner_entity_class": "Module",
+    "component_id": null,
+    "domain": "multimodal-capabilities",
+    "role": "multimodal-task-capability-catalog",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Host-registered provider capabilities and typed task input."
+    ],
+    "output_contract": [
+      "Catalog metadata and bounded provider dispatch result; provider availability remains host-configured."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/multimodal_capability_catalog",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/multimodal_capability_catalog"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/multimodal_capability_catalog/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/data_and_model_adapters/multimodal_capability_catalog/README.md",
+    "path": "library/data_and_model_adapters/multimodal_capability_catalog/README.md",
+    "stable_id": "OM-FILE-001069",
+    "entity_class": "Documentation",
+    "owner_entity_class": "Documentation",
+    "component_id": null,
+    "domain": "multimodal-capabilities",
+    "role": "multimodal-capability-catalog-contract",
+    "lifecycle_state": "REVIEW_REQUIRED",
+    "input_contract": [
+      "Host-registered provider capabilities and typed task input."
+    ],
+    "output_contract": [
+      "Catalog metadata and bounded provider dispatch result; provider availability remains host-configured."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/multimodal_capability_catalog",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/multimodal_capability_catalog"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/multimodal_capability_catalog/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/data_and_model_adapters/multimodal_capability_catalog/tests/MultimodalCapabilityCatalog.test.js",
+    "path": "library/data_and_model_adapters/multimodal_capability_catalog/tests/MultimodalCapabilityCatalog.test.js",
+    "stable_id": "OM-FILE-001070",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "TestBenchmark",
+    "component_id": null,
+    "domain": "model-adapters",
+    "role": "model-and-adapter-regression-tests",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Model, provider adapter, capability catalog and deterministic test fixtures."
+    ],
+    "output_contract": [
+      "Assertions for model shape, adapter contracts, training/checkpoint behavior and failure boundaries."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "TEST_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/data_and_model_adapters/multimodal_capability_catalog/tests",
+      "owner_ids": [
+        "directory:library/data_and_model_adapters/multimodal_capability_catalog/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/data_and_model_adapters/multimodal_capability_catalog/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/hybrid_moe_lm.py",
+    "path": "library/foundation_models/hybrid_moe_lm.py",
+    "stable_id": "OM-FILE-001071",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "generative-models",
+    "role": "native-hybrid-foundation-model-or-training-pipeline",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local training corpus, model configuration and resource budget."
+    ],
+    "output_contract": [
+      "Model forward/generation result, training metrics or versioned checkpoint; successful inference does not establish broad task proficiency."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/hybrid_moe_model.py",
+    "path": "library/foundation_models/hybrid_moe_model.py",
+    "stable_id": "OM-FILE-001072",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "generative-models",
+    "role": "native-hybrid-foundation-model-or-training-pipeline",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local training corpus, model configuration and resource budget."
+    ],
+    "output_contract": [
+      "Model forward/generation result, training metrics or versioned checkpoint; successful inference does not establish broad task proficiency."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/hybrid_moe_server.py",
+    "path": "library/foundation_models/hybrid_moe_server.py",
+    "stable_id": "OM-FILE-001073",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "generative-models",
+    "role": "native-hybrid-foundation-model-or-training-pipeline",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local training corpus, model configuration and resource budget."
+    ],
+    "output_contract": [
+      "Model forward/generation result, training metrics or versioned checkpoint; successful inference does not establish broad task proficiency."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/hybrid_moe_training.py",
+    "path": "library/foundation_models/hybrid_moe_training.py",
+    "stable_id": "OM-FILE-001074",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "generative-models",
+    "role": "native-hybrid-foundation-model-or-training-pipeline",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local training corpus, model configuration and resource budget."
+    ],
+    "output_contract": [
+      "Model forward/generation result, training metrics or versioned checkpoint; successful inference does not establish broad task proficiency."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/HYBRID_MOE.md",
+    "path": "library/foundation_models/HYBRID_MOE.md",
+    "stable_id": "OM-FILE-001075",
+    "entity_class": "Documentation",
+    "owner_entity_class": "Documentation",
+    "component_id": null,
+    "domain": "foundation-models",
+    "role": "foundation-model-architecture-and-training-documentation",
+    "lifecycle_state": "REVIEW_REQUIRED",
+    "input_contract": [
+      "Model architecture, dataset policy and verified training/test evidence."
+    ],
+    "output_contract": [
+      "Human-readable architecture, training, checkpoint and runtime guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "DOCUMENTATION_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/om0_hybrid_model.py",
+    "path": "library/foundation_models/om0_hybrid_model.py",
+    "stable_id": "OM-FILE-001076",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "generative-models",
+    "role": "native-hybrid-foundation-model-or-training-pipeline",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local training corpus, model configuration and resource budget."
+    ],
+    "output_contract": [
+      "Model forward/generation result, training metrics or versioned checkpoint; successful inference does not establish broad task proficiency."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/om0_vlm_training.py",
+    "path": "library/foundation_models/om0_vlm_training.py",
+    "stable_id": "OM-FILE-001077",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "generative-models",
+    "role": "native-vision-language-model-or-training-pipeline",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local training corpus, model configuration and resource budget."
+    ],
+    "output_contract": [
+      "Model forward/generation result, training metrics or versioned checkpoint; successful inference does not establish broad task proficiency."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/om0_vlm.py",
+    "path": "library/foundation_models/om0_vlm.py",
+    "stable_id": "OM-FILE-001078",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "generative-models",
+    "role": "native-vision-language-model-or-training-pipeline",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local training corpus, model configuration and resource budget."
+    ],
+    "output_contract": [
+      "Model forward/generation result, training metrics or versioned checkpoint; successful inference does not establish broad task proficiency."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/openmind_vlm.py",
+    "path": "library/foundation_models/openmind_vlm.py",
+    "stable_id": "OM-FILE-001079",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "generative-models",
+    "role": "native-vision-language-model-or-training-pipeline",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Approved local training corpus, model configuration and resource budget."
+    ],
+    "output_contract": [
+      "Model forward/generation result, training metrics or versioned checkpoint; successful inference does not establish broad task proficiency."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/test_openmind_vlm.py",
+    "path": "library/foundation_models/test_openmind_vlm.py",
+    "stable_id": "OM-FILE-001080",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "TestBenchmark",
+    "component_id": null,
+    "domain": "foundation-models",
+    "role": "model-and-adapter-regression-tests",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Model, provider adapter, capability catalog and deterministic test fixtures."
+    ],
+    "output_contract": [
+      "Assertions for model shape, adapter contracts, training/checkpoint behavior and failure boundaries."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "TEST_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models",
+      "owner_ids": [
+        "directory:library/foundation_models"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/tests/__init__.py",
+    "path": "library/foundation_models/tests/__init__.py",
+    "stable_id": "OM-FILE-001081",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "TestBenchmark",
+    "component_id": null,
+    "domain": "foundation-models",
+    "role": "model-and-adapter-regression-tests",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Model, provider adapter, capability catalog and deterministic test fixtures."
+    ],
+    "output_contract": [
+      "Assertions for model shape, adapter contracts, training/checkpoint behavior and failure boundaries."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "TEST_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models/tests",
+      "owner_ids": [
+        "directory:library/foundation_models/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/foundation_models/tests/test_hybrid_moe.py",
+    "path": "library/foundation_models/tests/test_hybrid_moe.py",
+    "stable_id": "OM-FILE-001082",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "TestBenchmark",
+    "component_id": null,
+    "domain": "foundation-models",
+    "role": "model-and-adapter-regression-tests",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Model, provider adapter, capability catalog and deterministic test fixtures."
+    ],
+    "output_contract": [
+      "Assertions for model shape, adapter contracts, training/checkpoint behavior and failure boundaries."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "TEST_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/foundation_models/tests",
+      "owner_ids": [
+        "directory:library/foundation_models/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/foundation_models/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:scripts/validate-system-manifest.mjs",
+    "path": "scripts/validate-system-manifest.mjs",
+    "stable_id": "OM-FILE-001083",
+    "entity_class": "Tooling",
+    "owner_entity_class": "Tooling",
+    "component_id": null,
+    "domain": "repository-validation",
+    "role": "universal-system-manifest-integrity-validator",
+    "lifecycle_state": "IMPLEMENTATION_REVIEW_PENDING",
+    "input_contract": [
+      "Universal system manifest, authoritative registries, file identity ledger and capability registry."
+    ],
+    "output_contract": [
+      "Fail-closed validation result for namespaces, references, inventories and authority declarations."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Explicitly declared resource relationship only; a file identity does not grant runtime execution authority."
+    },
+    "evidence_level": "CODE_PRESENT_TEST_OR_MANIFEST_REVIEW_REQUIRED",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:scripts",
+      "owner_ids": [
+        "directory:scripts"
+      ],
+      "owner_type": "tooling",
+      "owner_path": "scripts/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
       "static_import_scan": "NOT_PERFORMED"
     }
   },
