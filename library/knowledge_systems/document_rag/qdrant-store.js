@@ -73,7 +73,7 @@ export class QdrantDocumentVectorStore{
    const vectors=info?.config?.params?.vectors;
    const size=Number.isInteger(vectors?.size)?vectors.size:null;
    if(!info||info.status!=="green")return {ok:false,status:"collection_not_green",code:"QDRANT_COLLECTION_UNAVAILABLE"};
-   if(vectors?.distance&&vectors.distance!=="Cosine")return {ok:false,status:"distance_mismatch",code:"QDRANT_DISTANCE_MISMATCH"};
+   if(vectors?.distance!=="Cosine")return {ok:false,status:"distance_mismatch",code:"QDRANT_DISTANCE_MISMATCH"};
    if(this.vectorSize!==null&&size!==this.vectorSize)return {ok:false,status:"vector_size_mismatch",code:"QDRANT_VECTOR_SIZE_MISMATCH"};
    return {ok:true,status:"ready",collection:this.collection,vectorSize:size};
   }catch{return {ok:false,status:"unavailable",code:"QDRANT_UNAVAILABLE"};}
