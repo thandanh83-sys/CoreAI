@@ -1626,11 +1626,11 @@
         "approval-gated-write-tools"
       ],
       "tags": [
-        "host-transport-required",
         "explicit-tool-allowlist",
         "default-deny",
         "write-approval-required",
-        "bounded-requests"
+        "bounded-requests",
+        "host-server-config-required"
       ],
       "dependencies": [
         "nodejs-standard-library",
