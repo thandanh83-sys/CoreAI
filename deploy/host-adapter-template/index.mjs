@@ -5,6 +5,7 @@ import {PostgresAuditLedger} from "/opt/openmind/library/governance/audit_logger
 import {PostgresMediaAssetStore} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/postgres-asset-store.js";
 import {MediaCapabilityRouter} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/index.js";
 import {createOpenAICompatibleMediaAdapters} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/openai-compatible-media-adapters.js";
+import {createLocalSpeechAdapters, registerLocalSpeechAdapters} from "/opt/openmind/library/data_and_model_adapters/local_speech_adapter/index.js";
 import {IngressSecurityProxy} from "/opt/openmind/library/agent_systems/unified_runtime/ingress-security-proxy.js";
 
 async function loadRequiredModule(path, label) {
@@ -52,7 +53,8 @@ export async function createHostAdapter({env = process.env} = {}) {
   const mediaEnabled = env.OPENMIND_MEDIA_ENABLED === "true";
   let mediaRouter = executionHost.mediaRouter || runtimeOptions.mediaRouter || null;
   let mediaAssetStore = null;
-  let storeAsset = typeof executionHost.storeAsset === "function" ? executionHost.storeAsset : null;
+  let storeAsset = typeof executionHost.storeAsset === "function" ? args => executionHost.storeAsset(args) : null;
+  let getAsset = typeof executionHost.getAsset === "function" ? args => executionHost.getAsset(args) : null;
   if (mediaEnabled) {
     if (!mediaRouter) {
       mediaAssetStore = new PostgresMediaAssetStore({
@@ -65,8 +67,9 @@ export async function createHostAdapter({env = process.env} = {}) {
         maxAssetBytes: mediaAssetStore.maxAssetBytes
       });
       storeAsset = args => mediaAssetStore.storeAsset(args);
-    } else if (!storeAsset) {
-      throw new Error("custom mediaRouter requires executionHost.storeAsset() so uploads use the same trusted asset store");
+      getAsset = args => mediaAssetStore.getAsset(args);
+    } else if (!storeAsset || !getAsset) {
+      throw new Error("custom mediaRouter requires executionHost.storeAsset() and executionHost.getAsset() for the same owner-scoped asset store");
     }
     if (typeof mediaRouter.register !== "function" || typeof mediaRouter.list !== "function" ||
         typeof mediaRouter.processAssetPart !== "function" || typeof mediaRouter.synthesizeAudio !== "function") {
@@ -83,6 +86,15 @@ export async function createHostAdapter({env = process.env} = {}) {
     });
     for (const adapter of Object.values(mediaAdapters)) {
       if (!mediaRouter.list().some(item => item.id === adapter.id)) mediaRouter.register(adapter);
+    }
+    if (env.OPENMIND_LOCAL_SPEECH_ENABLED === "true") {
+      const localSpeech = createLocalSpeechAdapters({
+        whisperExecutable: env.OPENMIND_WHISPER_BIN,
+        whisperModel: env.OPENMIND_WHISPER_MODEL,
+        piperExecutable: env.OPENMIND_PIPER_BIN,
+        piperModel: env.OPENMIND_PIPER_MODEL
+      });
+      registerLocalSpeechAdapters(mediaRouter, localSpeech, {priority: 100});
     }
     runtimeOptions.mediaRouter = mediaRouter;
   } else if (mediaRouter) {
@@ -103,6 +115,10 @@ export async function createHostAdapter({env = process.env} = {}) {
         return {ok: false, status: "unavailable", code: "MEDIA_ASSET_STORAGE_UNAVAILABLE"};
       }
       return storeAsset(input);
+    },
+    async getAsset(input) {
+      if (!mediaEnabled || typeof getAsset !== "function") return null;
+      return getAsset(input);
     },
     runtimeOptions: {
       ...runtimeOptions,
