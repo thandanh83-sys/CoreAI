@@ -7,6 +7,10 @@ import {createOpenMindGenerativeRuntime} from "../../agent_systems/generative_ru
 const DEFAULT_MAX_BODY_BYTES = 1024 * 1024;
 const DEFAULT_MAX_ASSET_BYTES = 20 * 1024 * 1024;
 const DEFAULT_MAX_FEDERATION_BYTES = 256 * 1024;
+const safeAssetFileName = value => typeof value === "string"
+  ? value.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").trim().slice(0, 128) || null
+  : null;
+
 const UPLOAD_TYPES = Object.freeze({
   image: new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]),
   audio: new Set(["audio/mpeg", "audio/wav", "audio/x-wav", "audio/ogg", "audio/webm"]),
@@ -323,13 +327,14 @@ export function createGenerativeApiServer({
             typeof stored.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(stored.sha256)) {
           return json(response, 503, {ok: false, code: "MEDIA_ASSET_STORAGE_FAILED"});
         }
+        const assetFileName = safeAssetFileName(stored.fileName || request.headers["x-file-name"]);
         const asset = {type: "asset_ref", assetId: stored.assetId, mediaType, sha256: stored.sha256,
-          ...(typeof stored.fileName === "string" ? {fileName: stored.fileName} : {})};
+          ...(assetFileName ? {fileName: assetFileName} : {})};
         let ingestion = null;
         if (mediaType === "document" && typeof hostAdapter.ingestDocument === "function") {
           try {
             ingestion = await hostAdapter.ingestDocument({
-              asset, principal, fileName: stored.fileName || request.headers["x-file-name"] || null,
+              asset, principal, fileName: assetFileName,
               requestId: randomUUID().toLowerCase()
             });
           } catch {
