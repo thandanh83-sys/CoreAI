@@ -11,7 +11,8 @@ This adapter supplies a local-only Whisper.cpp STT function and Piper TTS functi
 
 ## Example
 
-js
+Example integration (the host supplies asset resolution and storage):
+
 import {createLocalSpeechAdapters, registerLocalSpeechAdapters} from "./index.js";
 import {MediaCapabilityRouter} from "../media_capability_router/index.js";
 
