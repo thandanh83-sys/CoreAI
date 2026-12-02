@@ -189,7 +189,7 @@ export function createGenerativeApiServer({
     }
     const isAssetUpload = request.method === "POST" && routeUrl.pathname === "/v1/assets";
     const isAssetRead = request.method === "GET" && routeUrl.search === "" &&
-      /^\/v1\/assets\/[a-f0-9-]{36}$/i.test(routeUrl.pathname);
+      /^\/v1\/assets\/[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(routeUrl.pathname);
     const isRequest = request.method === "POST" && routeUrl.pathname === "/v1/requests" && routeUrl.search === "";
     if (!isAssetUpload && !isAssetRead && !isRequest) {
       return json(response, 404, {ok: false, code: "ROUTE_NOT_FOUND"});
