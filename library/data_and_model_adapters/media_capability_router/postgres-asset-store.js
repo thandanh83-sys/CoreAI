@@ -103,6 +103,29 @@ export class PostgresMediaAssetStore {
     };
   }
 
+  async getAsset({assetId, tenantId = null, principal} = {}) {
+    if (typeof assetId !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(assetId)) return null;
+    const {scopeId, ownerId} = principalScope(principal, tenantId);
+    const result = await this.pool.query(
+      `SELECT asset_id, scope_id, media_type, content_type, file_name, content, sha256 FROM ${this.tableName} WHERE asset_id=$1 AND scope_id=$2 AND owner_id=$3 LIMIT 1`,
+      [assetId, scopeId, ownerId]
+    );
+    const row = result.rows?.[0];
+    if (!row || !MEDIA_TYPES.has(row.media_type) || !MIME_TYPES[row.media_type].has(String(row.content_type || "").toLowerCase())) return null;
+    const bytes = Buffer.isBuffer(row.content) ? row.content : Buffer.from(row.content || []);
+    if (bytes.length < 1 || bytes.length > this.maxAssetBytes || digest(bytes) !== String(row.sha256).trim()) {
+      throw Object.assign(new Error("stored asset digest or size mismatch"), {code: "MEDIA_ASSET_INTEGRITY_FAILED"});
+    }
+    return {
+      assetId: row.asset_id,
+      mediaType: row.media_type,
+      contentType: row.content_type,
+      fileName: row.file_name || null,
+      content: bytes,
+      sha256: row.sha256
+    };
+  }
+
   async healthCheck() {
     try {
       const table = await this.pool.query("SELECT to_regclass($1) AS asset_table", [this.tableName]);
