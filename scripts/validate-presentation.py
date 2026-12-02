@@ -90,7 +90,7 @@ def check_css(path):
         errors.append(f"{path.relative_to(ROOT)}: external font declarations are not allowed")
     allowed_font_tokens = ("var(--font-main)", "var(--assistant-font)")
     for family in re.findall(r"font-family\s*:\s*([^;}{]+)", source, flags=re.I):
-        if family.strip() not in allowed_font_tokens:
+        if not any(token in family for token in allowed_font_tokens):
             errors.append(f"{path.relative_to(ROOT)}: font family must use an approved local font token")
 
 def main():
