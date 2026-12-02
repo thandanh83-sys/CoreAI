@@ -115,8 +115,7 @@ function addMessage(role, text, {typing=false}={}) {
   return article;
 }
 function renderPlainText(container, text) {
-  const blocks = String(text || "").replace(/\r/g,"").split(/
-{2,}/);
+  const blocks = String(text || "").replace(/\r/g,"").split(/\n{2,}/);
   for (const block of blocks) {
     const p = document.createElement("p");
     p.textContent = block;
