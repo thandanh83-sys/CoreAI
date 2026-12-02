@@ -7,7 +7,7 @@ Chuyển repository OpenMind thành một trợ lý AI cá nhân có thể vận
 ## Baseline đã xác minh
 
 - Repository: `thandanh83-sys/OpenMind`, nhánh mặc định `main`.
-- Cây mã nguồn tại thời điểm audit: 1.541 mục.
+- Baseline branch audit trước các bổ sung trợ lý: 69 runtime descriptors, 68 enabled; 9 bot blueprints. Các số này mô tả catalog, không chứng minh tất cả component đã được load hoặc deployed.
 - Lõi ứng dụng: `library/agent_systems/generative_runtime/`.
 - HTTP boundary: `library/adapters/generative_runtime/server.js`, gồm `POST /v1/requests`, upload asset có xác thực và health endpoints.
 - Request contract: `schemas/platform-request-envelope.schema.json`.
@@ -36,12 +36,12 @@ Chuyển repository OpenMind thành một trợ lý AI cá nhân có thể vận
 | Generative runtime | Composition root, generate/reply/plan/run, unified ingress | Smoke test với provider thật, response contract ổn định |
 | Provider | ModelProviderRouter, OpenAI-compatible provider, Ollama CLI config | Cấu hình host, secret injection, timeout/cancellation/fallback policy |
 | Agents & bots | AgentRegistry, MasterCouncil, UnifiedBotRuntime, manifests | Capability readiness, eval cho từng agent, không tự cấp quyền |
-| Memory | ConversationContextMemory, UnifiedMemory, provenance ledger | Persistent user-scoped store, retention, export/delete workflows |
-| Knowledge | LocalTextSearch, KnowledgeGraph, Vietnamese Literature | Ingestion pipeline, source trust, optional embeddings/vector retrieval, evaluation |
-| Tools | Capabilities, playbooks, workflow graph, HostAgent | Chỉ bật tool có schema, permission, sandbox và audit |
-| Multimodal | MediaCapabilityRouter, upload/store contracts, adapters | Chỉ công bố modality đã cấu hình và test trên host |
+| Memory | ConversationContextMemory (bounded in-memory context), UnifiedMemory (append-only file-backed fact ledger), VersionedStateStore | Multi-user durable deployment, retention/export/delete API, semantic retrieval integration |
+| Knowledge | LocalTextSearch, KnowledgeGraph, Vietnamese Literature, VectorSimilarityIndex, DocumentRagPipeline | Host embedding provider and durable vector-store adapter; RAG evaluation and citation quality |
+| Tools | CapabilityRuntime, playbooks, workflow graph, HostAgent, McpToolBridge | Host-owned MCP transport, reviewed tool schemas, sandboxed execution, approval and audit integration |
+| Multimodal | MediaCapabilityRouter, MultimodalAdapterRegistry, authenticated asset upload, OpenAI-compatible media adapters, LocalSpeechAdapter | Install local Whisper/Piper binaries and models; connect host media router; add wake-word only after privacy review |
 | Security | Validator, ingress proxy, scope router, safety invariants, audit | Auth provider, tenant isolation, rate/quotas, DLP, security test |
-| Frontend | Static landing page | Assistant workspace, API integration, loading/error/empty states |
+| Frontend | Static landing page and dark assistant workspace; chat, image/document attachments and push-to-talk client | Persistent cloud history, streaming response UI, browser tests and host-specific auth polish |
 | Deployment | Deploy templates/docs | Host adapter cụ thể, env/secrets, database migrations, production runbook |
 
 ## Lộ trình phát triển
@@ -67,18 +67,24 @@ Chuyển repository OpenMind thành một trợ lý AI cá nhân có thể vận
 
 ### P3 — Memory & knowledge
 - Lưu session/user memory theo tenant scope; cho phép export và xóa theo policy.
-- Ingestion tài liệu với MIME validation, size limits, malware scanning và provenance.
+- Ingestion tài liệu với MIME validation, size limits, malware scanning và provenance; DocumentRagPipeline is implemented but production vector persistence and ingestion scanning remain host responsibilities.
 - Retrieval có trích nguồn, ranking/evaluation; vector search chỉ thêm khi benchmark chứng minh lợi ích.
 
 ### P4 — Agent & tools
 - Bật agent từng cái sau khi contract/eval/readiness pass.
-- Tool allowlist, read/write classification, sandbox, approval cho write/external actions.
+- Tool allowlist, read/write classification, sandbox, approval cho write/external actions; McpToolBridge requires a separately supplied MCP transport and must be wired into the host capability registry.
 - Agent collaboration có hop/concurrency/deadline budgets.
 
 ### P5 — Multimodal
 - Image/document/audio adapters chỉ bật khi host lưu asset theo owner/tenant.
-- Voice input/output, streaming và cancellation có test thực tế.
+- Voice input/output, streaming và cancellation có test thực tế; push-to-talk client and local STT/TTS adapter are present but require host wiring and local model acceptance.
 - UI luôn thể hiện modality chưa cấu hình thay vì giả lập hỗ trợ.
+
+### P5 — Speech, attachments & RAG foundation (implemented on feature branch)
+- Web workspace supports push-to-talk audio upload and image/document asset upload through authenticated `POST /v1/assets`.
+- LocalSpeechAdapter wraps host-installed Whisper.cpp and Piper binaries using absolute paths, no shell, bounded process time/output and temporary-file cleanup. It is not enabled until the host installs models and registers the adapters with MediaCapabilityRouter.
+- DocumentRagPipeline provides bounded chunking, injected embeddings, tenant-scoped vector retrieval, source metadata and document removal. The included VectorSimilarityIndex adapter is in-memory; production persistence requires a host vector-store implementation.
+- MCP Tool Bridge provides discovery and invocation over a host-owned MCP transport, explicit allowlists, local read/write policies, authorization, approval for write tools and per-request budgets. It is not a standalone MCP transport or arbitrary shell executor.
 
 ### P6 — Production hardening
 - Shared PostgreSQL audit and data persistence, backups, migrations.
