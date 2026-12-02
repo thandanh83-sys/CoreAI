@@ -20,7 +20,7 @@ test("read calls are authorized and write calls fail closed without approval ver
  const bridge=new McpToolBridge({
   transport:{listTools:async()=>[],callTool:async()=>{calls++;return {content:[{type:"text",text:"ok"}]};}},
   authorize:async()=>true,allowedTools:["read_file","delete_file"],
-  policies:{read_file:{effect:"read"},delete_file:{effect:"write"}}
+  policies:{read_file:{effect:"read",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:1024}},required:["path"],additionalProperties:false}},delete_file:{effect:"write",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:1024}},required:["path"],additionalProperties:false}}}
  });
  const read=await bridge.call({name:"read_file",arguments:{path:"README.md"},principal,scopeId:"tenant-1",requestId:"req-12345678"});
  assert.equal(read.ok,true);
@@ -57,7 +57,7 @@ test("enforces a per-request MCP tool-call budget",async()=>{
  let calls=0;
  const bridge=new McpToolBridge({
   transport:{listTools:async()=>[],callTool:async()=>{calls++;return {ok:true};}},
-  authorize:async()=>true,allowedTools:["read_file"],policies:{read_file:{effect:"read"}},maxCallsPerRequest:1
+  authorize:async()=>true,allowedTools:["read_file"],policies:{read_file:{effect:"read",inputSchema:{type:"object",properties:{path:{type:"string",maxLength:1024}},required:["path"],additionalProperties:false}}},maxCallsPerRequest:1
  });
  const input={name:"read_file",arguments:{path:"README.md"},principal,scopeId:"tenant-1",requestId:"budget-request-123"};
  assert.equal((await bridge.call(input)).ok,true);
