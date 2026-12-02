@@ -6,17 +6,24 @@
 
 Mục lục tài liệu kiến trúc, HLD, triển khai, governance, kiểm toán, lộ trình và nghiên cứu của OpenMind.
 
+## Tài liệu chính
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Generative AI Architecture](OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc runtime tạo sinh |
+| [Unified Runtime HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md) | Request flow, policy, audit và execution |
+| [Self-Hosted Assistant Setup](SELF_HOSTED_ASSISTANT_SETUP.md) | Cài đặt OM-0, speech local và memory |
+| [Open LLM Training Ecosystem](OPEN_TRAINING_ECOSYSTEM.md) | Nguồn training code/dữ liệu/checkpoint, phân biệt open training và open weights |
+| [Repository Structure](../REPOSITORY_STRUCTURE.md) | Cấu trúc và quyền sở hữu thư mục |
+| [Deployment](../deploy/README.md) | Docker Compose, API và host extensions |
+
 ## Phạm vi và cách dùng
 
-Ưu tiên tài liệu kiến trúc Generative AI, Unified Runtime HLD, repository map, deployment và self-host guide làm nguồn điều hướng.
-
-## Liên kết và tích hợp
-
-Tài liệu con được giữ nguyên đường dẫn để không làm hỏng liên kết, script và tham chiếu catalog.
+Ưu tiên tài liệu kiến trúc Generative AI, Unified Runtime HLD, repository map, deployment và self-host guide làm nguồn điều hướng. Tài liệu hệ sinh thái training là danh mục nghiên cứu; các framework bên ngoài chưa được coi là dependency hoặc tích hợp mặc định của OpenMind.
 
 ## Trạng thái và nguyên tắc vận hành
 
-Đọc trạng thái triển khai theo code/tests hiện tại; roadmap hoặc design document không tự chứng minh implementation.
+Đọc trạng thái triển khai theo code/tests hiện tại; roadmap hoặc design document không tự chứng minh implementation. Với dữ liệu, model và framework bên ngoài, xác minh license/provenance riêng cho code, dataset và weights.
 
 ## Kiểm tra
 
