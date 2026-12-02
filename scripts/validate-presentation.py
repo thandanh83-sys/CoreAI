@@ -89,8 +89,12 @@ def check_css(path):
     if "@font-face" in source.lower():
         errors.append(f"{path.relative_to(ROOT)}: external font declarations are not allowed")
     for family in re.findall(r"font-family\s*:\s*([^;}{]+)", source, flags=re.I):
-        if "var(--font-main)" not in family:
+        if path.name == "openmind.css" and "var(--font-main)" not in family:
             errors.append(f"{path.relative_to(ROOT)}: font family is not the Times New Roman token")
+        if path.name == "assistant.css" and not (
+            "var(--assistant-font)" in family or "var(--assistant-code-font)" in family
+        ):
+            errors.append(f"{path.relative_to(ROOT)}: font family must use an assistant font token")
 
 def main():
     html = HTML_FILE.read_text(encoding="utf-8")
@@ -111,6 +115,22 @@ def main():
         errors.append("index.html: navigation contains a view outside home/functions")
     if re.search(r"<img\b", html, flags=re.I):
         errors.append("index.html: use SVG artwork instead of raster image elements")
+    assistant_html = ROOT / "assistant.html"
+    assistant_source = assistant_html.read_text(encoding="utf-8")
+    assistant_parser = DocumentCheck()
+    assistant_parser.feed(assistant_source)
+    assistant_parser.close()
+    if assistant_parser.stack:
+        errors.append("assistant.html: unclosed tags: " + ", ".join(assistant_parser.stack))
+    for relative in assistant_parser.local_files:
+        if relative and not (ROOT / relative).resolve().is_file():
+            errors.append(f"assistant.html: missing local file {relative}")
+    if re.search(r"<img\\b", assistant_source, flags=re.I):
+        errors.append("assistant.html: use CSS/SVG artwork instead of raster image elements")
+    for required_id in {"messages", "message-input", "send-button", "settings-dialog"}:
+        if required_id not in assistant_parser.ids:
+            errors.append(f"assistant.html: missing required element #{required_id}")
+
     if "Times New Roman" not in "".join(p.read_text(encoding="utf-8") for p in CSS_FILES):
         errors.append("CSS: Times New Roman is not defined as the site font")
     for css_file in CSS_FILES:
@@ -118,7 +138,7 @@ def main():
     if errors:
         print("\n".join(f"ERROR: {item}" for item in errors))
         return 1
-    print(f"OpenMind integrity OK: exactly two views, Times New Roman only, SVG-based UI and {len(CSS_FILES)} CSS files.")
+    print(f"OpenMind integrity OK: two landing views plus assistant workspace, tokenized fonts, SVG/CSS-based UI and {len(CSS_FILES)} CSS files.")
     return 0
 
 if __name__ == "__main__":
