@@ -4,7 +4,7 @@ const isRecord=value=>value!==null&&typeof value==="object"&&!Array.isArray(valu
 const safeId=value=>typeof value==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
 const digest=value=>createHash("sha256").update(value).digest("hex");
 
-/** Split plain text into bounded, overlapping chunks without losing source offsets. */
+/** Split normalized plain text into bounded, overlapping chunks with normalized-text offsets. */
 export function chunkDocumentText(text,{chunkSize=1200,overlap=160,maxChunks=2000}={}){
  if(typeof text!=="string"||!text.trim())throw new TypeError("document text is required");
  if(text.length>2_000_000)throw new RangeError("document text exceeds the 2 MB character budget");
@@ -65,7 +65,8 @@ export class DocumentRagPipeline{
     contentDigest:digest(chunk.text)
    }};
   });
-  try{await this.vectorStore.upsertMany(records,{signal});}catch{return {ok:false,status:"failed",code:"VECTOR_STORE_WRITE_FAILED"};}
+  try{for(let offset=0;offset<records.length;offset+=1000)await this.vectorStore.upsertMany(records.slice(offset,offset+1000),{signal});}
+  catch{return {ok:false,status:"failed",code:"VECTOR_STORE_WRITE_FAILED"};}
   return {ok:true,status:"completed",tenantId,documentId,chunkCount:records.length,contentDigest:digest(chunks.map(item=>item.text).join("\n"))};
  }
  async search({tenantId,query,limit=5,documentId=null,signal=null}={}){
