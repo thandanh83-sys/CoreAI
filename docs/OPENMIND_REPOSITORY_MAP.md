@@ -1,6 +1,6 @@
 # OpenMind — Repository Map
 
-> **Branch:** `main` · **Snapshot base:** `d18a91d0db587ecc6c739377c7df917d2b00671c` · **Generated:** 2026-12-02  
+> **Branch:** `main` · **Snapshot base:** `f2b1f3ab91028d831e07144bc4611ffd99ed3a79` · **Generated:** 2026-12-02  
 > Bản đồ tổng thể này giúp lần từ cấu trúc thư mục đến request flow, registry, runtime, dữ liệu và trạng thái triển khai. Đây là bản đồ repository, không khẳng định mọi thành phần đã được kết nối hoặc đang chạy production.
 
 ## 1. Bức tranh tổng thể
@@ -186,9 +186,10 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các tree 
 
 ### Library audit — bằng chứng và giới hạn
 
-- Recursive tree hiện có **88 thư mục module chứa `index.js`** và **89 tệp test**. 11 thư mục module không có test đặt ngay trong thư mục của chúng: `library/ai_systems/`, `library/expert_systems/`, `library/intelligence_architecture/` và tám miền con của `library/capabilities/`. Đây không phải 11 module “chưa được test”: aggregate suite `library/capabilities/tests/capabilities.test.js` trực tiếp import/kiểm tra cả tám capability, `ExpertRegistry`, `NonGenerativeAIRegistry` và `IntelligenceNetworkRegistry`.
-- `CATALOG/duplicates.json` hiện có trạng thái `AUDITED_NO_EXACT_DUPLICATES`. Các module có trách nhiệm liền kề nhưng khác contract/runtime boundary được giữ riêng; không xóa theo tên gần giống.
-- Không gắn nhãn module nào là “không có người dùng” chỉ vì không thấy trong một registry. 324 file code chưa có dependency manifest được đánh dấu cần quét import; chưa có static-import graph đầy đủ để chứng minh mọi consumer hoặc kết luận orphan.
+- Có 72 tệp `component.json`; 69 manifest được index trong runtime catalog. Ba manifest adapter chưa được index: `model_gateway` và `multimodal_adapter_registry` đang disabled; `platform_request_adapter` cần host cung cấp runtime/authenticator nên được giữ ngoài auto-load.
+- Recursive tree hiện có **89 thư mục module chứa `index.js`** và **97 tệp test**. 10 thư mục module không có test riêng tại chỗ: `library/expert_systems/`, `library/intelligence_architecture/` và tám miền con của `library/capabilities/`. Đây không phải 10 module “chưa được test”: aggregate suite `library/capabilities/tests/capabilities.test.js` trực tiếp import/kiểm tra cả tám capability, `ExpertRegistry`, `NonGenerativeAIRegistry` và `IntelligenceNetworkRegistry`.
+- `CATALOG/duplicates.json` ghi nhận 10 nhóm trách nhiệm liền kề, không có active component duplicate cần xóa. Exact-blob scan có bốn nhóm (tám đường dẫn); giữ lại vì khác vai trò đóng gói, source/reference hoặc điều kiện license. Không xóa theo tên gần giống.
+- Không gắn nhãn module nào là “không có người dùng” chỉ vì không thấy trong một registry. 334 file code chưa có dependency manifest được đánh dấu cần quét import; chưa có static-import graph đầy đủ để chứng minh mọi consumer hoặc kết luận orphan.
 - Các điểm **chưa phải integration đang hoạt động** vẫn giữ trạng thái tham chiếu: 200 platform entries và 200 proxy entries không phải 400 adapter triển khai; model/provider và multimodal readiness tiếp tục phụ thuộc adapter/configuration/host.
 
 ## 9. Kiểm kê snapshot và cách tra cứu sâu
@@ -197,9 +198,9 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các tree 
 |---|---:|
 | Parent-repository file blobs | 1,060 |
 | Submodule gitlinks | 64 |
-| Tracked files + submodule gitlinks | 1,107 |
-| Recursive tree entries | 1,495 |
-| Per-file architecture shards | 13 |
+| Tracked files + submodule gitlinks | 1,124 |
+| Recursive tree entries | 1,515 |
+| Per-file architecture shards | 15 |
 
 - **Đường dẫn/kích thước:** `CATALOG/repository-file-inventory.json`.
 - **Vai trò, I/O, lifecycle và composability:** `CATALOG/file-architecture-map.json` và `CATALOG/file-architecture-map/files/part-*.json`.

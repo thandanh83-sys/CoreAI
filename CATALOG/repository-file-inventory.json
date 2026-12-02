@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive tree API; main snapshot 388d695e715570b19497d81f05fef929a8b30a7e; complete non-truncated tree with 1,060 parent blobs and 64 submodule gitlinks. Every tracked path is mapped; exact blob sizes are reconciled with the current tree.",
+  "generated_from": "GitHub recursive tree API; main snapshot f2b1f3ab91028d831e07144bc4611ffd99ed3a79; complete non-truncated tree with 1,060 parent blobs and 64 submodule gitlinks. Every tracked path is mapped; exact blob sizes are reconciled with the current tree.",
   "branch": "main",
-  "snapshot_commit": "388d695e715570b19497d81f05fef929a8b30a7e",
+  "snapshot_commit": "f2b1f3ab91028d831e07144bc4611ffd99ed3a79",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
@@ -912,7 +912,7 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 11123,
+      "size": 11330,
       "mode": "100644"
     },
     {
@@ -962,7 +962,7 @@
     },
     {
       "path": "docs/OPENMIND_REPOSITORY_MAP.md",
-      "size": 20963,
+      "size": 21302,
       "mode": "100644"
     },
     {

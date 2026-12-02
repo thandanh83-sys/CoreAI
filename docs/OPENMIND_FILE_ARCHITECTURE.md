@@ -1,6 +1,6 @@
 # OpenMind — Per-file Architecture Map
 
-**Branch:** `main` · **Snapshot base:** `d18a91d0db587ecc6c739377c7df917d2b00671c` · **Verified:** 2026-12-02  
+**Branch:** `main` · **Snapshot base:** `f2b1f3ab91028d831e07144bc4611ffd99ed3a79` · **Verified:** 2026-12-02  
 **Coverage:** **1,060 tracked parent-repository file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
@@ -15,7 +15,7 @@ This catalog assigns every tracked parent-repository file a persistent stable ID
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins, an ordered shard index and a persistent stable-identity ledger. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide, submodule inventory records and its own shard record.** The result is 1,060 unique records across 15 shards. The 64 pinned upstream repositories also have separate tree inventories in `CATALOG/submodules/inventory/part-001.json` through `part-008.json`; these record pinned tree metadata, counts, top-level paths and selected key files, not a completed line-by-line review of every upstream file.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins, an ordered shard index and a persistent stable-identity ledger. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide and submodule inventory records. Part-014 adds the identity runtime and tests. Part-015 adds the recent training/simulation files and its own shard record.** The result is 1,060 unique records across 15 shards. The 64 pinned upstream repositories also have separate tree inventories in `CATALOG/submodules/inventory/part-001.json` through `part-008.json`; these record pinned tree metadata, counts, top-level paths and selected key files, not a completed line-by-line review of every upstream file.
 
 The validator loads all shards and checks record count, unique legacy path IDs, stable-identity ledger coverage and uniqueness, logical owner/provenance/dependency fields, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -53,6 +53,7 @@ The validator loads all shards and checks record count, unique legacy path IDs, 
 | Registry | Count | Meaning |
 |---|---:|---|
 | Indexed runtime components | 69 | 68 enabled, 1 disabled; declarations, not process counts |
+| Component manifests on disk | 72 | 69 indexed; three adapter manifests remain host-staged/not indexed |
 | Registered Agent manifests | 6 | The competency program applies to 5 non-bot Agents |
 | Task bots | 9 | Registered handlers with capability gates; not proof of production deployment |
 | Platform references | 200 | Reference catalog, not 200 live adapters |

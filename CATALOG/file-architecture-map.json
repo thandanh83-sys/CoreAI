@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "388d695e715570b19497d81f05fef929a8b30a7e",
-  "generated_from": "GitHub recursive tree API; main snapshot 388d695e715570b19497d81f05fef929a8b30a7e; 1,060 parent blobs and 64 submodule gitlinks. Complete non-truncated tree; exact paths and blob sizes reconciled. Direct imports remain unverified.",
+  "source_snapshot_commit": "f2b1f3ab91028d831e07144bc4611ffd99ed3a79",
+  "generated_from": "GitHub recursive tree API; main snapshot f2b1f3ab91028d831e07144bc4611ffd99ed3a79; 1,060 parent blobs and 64 submodule gitlinks. Complete non-truncated tree; exact paths and blob sizes reconciled. Direct imports remain unverified.",
   "coverage": {
     "tree_truncated": false,
     "tracked_file_paths": 1060,
