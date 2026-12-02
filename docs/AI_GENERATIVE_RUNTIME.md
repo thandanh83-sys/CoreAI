@@ -83,7 +83,7 @@ Mọi mẫu bắt đầu ở trạng thái pending. Người duyệt phải ki�
 ## 5. Ranh giới multimodal, memory và agent
 
 - **Speech:** local whisper.cpp/Piper adapters có thể đăng ký khi binary và model file được cài trên máy. Chưa tự tải tài nguyên.
-- **Vision:** remote vision adapter đã bị vô hiệu hóa. Không tuyên bố vision inference sẵn sàng cho tới khi có local vision backend và test end-to-end.
+- **Vision:** có VLM OM-0 thử nghiệm và CLI train/generate riêng (openmind_vlm.py), nhưng chưa có media-router adapter nối vào ứng dụng, chưa có checkpoint được huấn luyện và chưa vượt test offline end-to-end. Không xem vision trong app là đã sẵn sàng.
 - **Memory:** conversation history mặc định của GenerativeConversation nằm trong RAM; bộ nhớ bền vững là thành phần riêng, cần kiểm tra adapter/storage đang đăng ký.
 - **Agent actions:** model chỉ tạo nội dung/kế hoạch đề xuất. Quyền thực thi vẫn thuộc HostAgent, policy, authorization và approval.
 
