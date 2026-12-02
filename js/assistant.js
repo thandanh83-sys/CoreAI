@@ -170,8 +170,11 @@ async function sendMessage(rawText, inputParts = null) {
     elements.feedback.classList.add("error");
     return;
   }
+  const requestSessionId = sessionId;
   busy = true;
   elements.send.disabled = true;
+  if (elements.voice) elements.voice.disabled = true;
+  if (elements.attach) elements.attach.disabled = true;
   elements.input.value = "";
   resizeInput();
   addMessage("user",message);
@@ -201,6 +204,7 @@ async function sendMessage(rawText, inputParts = null) {
     });
     const data = await response.json().catch(() => ({}));
     pending.remove();
+    if (sessionId !== requestSessionId) return;
     if (!response.ok || data.ok === false) {
       addMessage("assistant",friendlyError(data,response.status));
     } else {
@@ -209,11 +213,13 @@ async function sendMessage(rawText, inputParts = null) {
     }
   } catch (error) {
     pending.remove();
-    addMessage("assistant",error?.name === "AbortError" ? "Yêu cầu đã hết thời gian chờ hoặc bị hủy." : "Không thể kết nối máy chủ. Kiểm tra API URL, CORS và trạng thái host.");
+    if (sessionId === requestSessionId) addMessage("assistant",error?.name === "AbortError" ? "Yêu cầu đã hết thời gian chờ hoặc bị hủy." : "Không thể kết nối máy chủ. Kiểm tra API URL, CORS và trạng thái host.");
   } finally {
     window.clearTimeout(timeout);
     abortController = null;
     busy = false;
+    if (elements.voice) elements.voice.disabled = false;
+    if (elements.attach) elements.attach.disabled = false;
     elements.send.disabled = !elements.input.value.trim();
     persistHistory();
     elements.input.focus();
@@ -223,6 +229,11 @@ async function sendMessage(rawText, inputParts = null) {
 
 async function uploadAttachment(file) {
   if (!file) return;
+  if (!settings.actorId) {
+    elements.dialog.showModal();
+    elements.feedback.textContent = "Cấu hình API và phiên đăng nhập trước khi gửi tệp.";
+    return;
+  }
   const mediaType = file.type.startsWith("image/") ? "image" :
     ["text/plain","text/markdown","text/csv","application/json"].includes(file.type) ? "document" : null;
   if (!mediaType) {
