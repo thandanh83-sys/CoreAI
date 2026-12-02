@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="OpenMind — không gian trợ lý AI cá nhân.">
+  <title>OpenMind Assistant</title>
+  <link rel="stylesheet" href="css/assistant.css">
+  <script src="js/assistant-config.js"></script>
+  <script type="module" src="js/assistant.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="OpenMind trang chủ">
+        <span class="brand-mark">O</span><span>openmind</span>
+      </a>
+      <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> Cuộc trò chuyện mới</button>
+      <div class="sidebar-label">KHÔNG GIAN</div>
+      <nav class="side-nav" aria-label="Điều hướng">
+        <a class="side-link active" href="assistant.html"><span class="nav-icon">◈</span> Trợ lý</a>
+        <a class="side-link" href="index.html#functions"><span class="nav-icon">▦</span> Thư viện năng lực</a>
+        <a class="side-link" href="https://github.com/thandanh83-sys/OpenMind" target="_blank" rel="noopener noreferrer"><span class="nav-icon">⌘</span> Mã nguồn</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="connection-dot" id="sidebar-dot"></span>
+          <div><strong id="sidebar-status">Chưa kết nối</strong><small id="sidebar-detail">Cấu hình máy chủ AI</small></div>
+        </div>
+        <button class="profile-button" id="open-settings" type="button">
+          <span class="avatar">OM</span><span><strong>OpenMind</strong><small>Cài đặt kết nối</small></span><span class="profile-more">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Mở thanh bên">☰</button>
+          <div><span class="eyebrow">PERSONAL AI WORKSPACE</span><h1>Trợ lý</h1></div>
+        </div>
+        <div class="topbar-right">
+          <div class="model-pill"><span class="pulse-dot"></span><span id="model-label">OpenMind Runtime</span><span class="pill-caret">⌄</span></div>
+          <button class="icon-button" id="top-settings" type="button" aria-label="Cài đặt">⚙</button>
+        </div>
+      </header>
+
+      <section class="chat-layout" aria-label="Khu vực hội thoại">
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orb"><span>O</span><i></i><b></b></div>
+            <div class="welcome-kicker">OPENMIND · AI ASSISTANT</div>
+            <h2>Mở rộng tư duy.<br><em>Đi xa hơn cùng AI.</em></h2>
+            <p>Trò chuyện, khám phá ý tưởng và xử lý công việc trong một không gian tập trung.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Giải thích một khái niệm khó theo cách dễ hiểu."><span>✳</span><strong>Học tập</strong><small>Giải thích khái niệm khó</small></button>
+              <button class="suggestion" data-prompt="Giúp tôi phân tích một vấn đề và xây dựng kế hoạch từng bước."><span>⌁</span><strong>Lập kế hoạch</strong><small>Chia nhỏ mục tiêu</small></button>
+              <button class="suggestion" data-prompt="Hãy giúp tôi viết và cải thiện một đoạn văn rõ ràng, tự nhiên."><span>✎</span><strong>Sáng tạo</strong><small>Viết và phát triển ý tưởng</small></button>
+              <button class="suggestion" data-prompt="Tóm tắt nội dung sau thành các ý chính dễ ghi nhớ: "><span>▤</span><strong>Tóm tắt</strong><small>Chắt lọc thông tin</small></button>
+            </div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer" id="composer">
+            <textarea id="message-input" rows="1" maxlength="200000" placeholder="Nhắn tin cho OpenMind..." aria-label="Tin nhắn"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-tools"><span class="privacy-note"><span>●</span> Phiên làm việc riêng tư</span></div>
+              <div class="composer-actions"><span class="key-hint">Enter để gửi · Shift + Enter xuống dòng</span><button class="send-button" id="send-button" type="button" aria-label="Gửi tin nhắn"><span>↑</span></button></div>
+            </div>
+          </div>
+          <p class="disclaimer">OpenMind có thể mắc lỗi. Hãy kiểm tra lại thông tin quan trọng.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+  <dialog class="settings-dialog" id="settings-dialog">
+    <form method="dialog" class="settings-form" id="settings-form">
+      <div class="dialog-heading"><div><span class="eyebrow">WORKSPACE SETTINGS</span><h2>Kết nối OpenMind</h2></div><button class="icon-button" value="cancel" aria-label="Đóng">×</button></div>
+      <p class="settings-intro">Giao diện web cần kết nối tới máy chủ đang chạy OpenMind Generative Runtime. Thông tin xác thực không được lưu trong trình duyệt.</p>
+      <label for="api-url">Địa chỉ API</label>
+      <input id="api-url" type="url" inputmode="url" placeholder="http://127.0.0.1:8787" autocomplete="url">
+      <label for="actor-id">ID người dùng do máy chủ xác thực cấp</label>
+      <input id="actor-id" type="text" maxlength="200" placeholder="Ví dụ: user-123" autocomplete="off">
+      <div class="settings-help">Máy chủ phải cung cấp <code>POST /v1/requests</code>, <code>GET /health/ready</code> và cơ chế xác thực qua cookie phiên hoặc cấu hình host. ID ở đây phải khớp principal mà máy chủ xác thực.</div>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Đóng</button><button class="save-button" id="save-settings" value="default">Lưu và kiểm tra</button></div>
+      <p class="settings-feedback" id="settings-feedback" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
