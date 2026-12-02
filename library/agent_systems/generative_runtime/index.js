@@ -1640,22 +1640,37 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
   const core = options.core || defaultCore;
   let masterCouncil = options.masterCouncil || null;
 
+  if (options.openAICompatible !== undefined && options.openAICompatible !== null) {
+    throw new Error("OpenAI-compatible HTTP inference is disabled; OpenMind uses its native OM-0 checkpoint.");
+  }
+
+  const hasExistingRouter = Boolean(options.modelProviderRouter || core.getService("modelProviderRouter"));
+  let providers = options.providers || null;
+  let selectedModel = options.model || null;
+  let nativeProvider = null;
+  let resolvedConfig = null;
+
+  if (options.model && options.model !== "openmind-om0") {
+    throw new Error("Only the local OpenMind OM-0 model is supported.");
+  }
+  if (providers !== null && (!Array.isArray(providers) ||
+      providers.some(provider => provider?.localOnly !== true || provider?.transport !== "native-stdio"))) {
+    throw new Error("Only OpenMind native stdio model providers are permitted.");
+  }
+
+  if (!masterCouncil && !hasExistingRouter && !providers && options.useEnvironmentProvider !== false) {
+    const { resolveOpenMindRuntimeConfig } = await import("../../data_and_model_adapters/model_provider_router/runtime.js");
+    const { createNativeOM0Provider } = await import("../../data_and_model_adapters/model_provider_router/native-om0-provider.js");
+    resolvedConfig = resolveOpenMindRuntimeConfig(options.environment || process.env);
+    selectedModel = resolvedConfig.model;
+    nativeProvider = createNativeOM0Provider({
+      ...resolvedConfig,
+      ...(options.nativeProviderOptions || {})
+    });
+    providers = [nativeProvider];
+  }
+
   if (!masterCouncil) {
-    let openAICompatible = options.openAICompatible;
-    const hasExplicitProviderConfig = Object.prototype.hasOwnProperty.call(options, "openAICompatible");
-    const hasExistingRouter = Boolean(options.modelProviderRouter || core.getService("modelProviderRouter"));
-    if (!hasExplicitProviderConfig && !hasExistingRouter && !options.providers && options.useEnvironmentProvider !== false) {
-      const { resolveOpenMindRuntimeConfig } = await import("../../data_and_model_adapters/model_provider_router/runtime.js");
-      const config = resolveOpenMindRuntimeConfig(options.environment || process.env);
-      openAICompatible = {
-        id: "openmind-local-model",
-        baseURL: config.baseURL,
-        model: config.model,
-        apiKey: config.apiKey,
-        timeoutMs: config.timeoutMs,
-        maxTokens: config.maxTokens
-      };
-    }
     masterCouncil = await createOpenMindMasterNetwork({
       ...(options.masterOptions || {}),
       registry,
@@ -1665,13 +1680,12 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
       ...(options.transportHub ? {transportHub: options.transportHub} : {}),
       ...(options.maxParallelMasters !== undefined ? {maxParallelMasters: options.maxParallelMasters} : {}),
       ...(options.modelProviderRouter ? { modelProviderRouter: options.modelProviderRouter } : {}),
-      ...(options.providers ? { providers: options.providers } : {}),
-      ...(openAICompatible !== undefined ? { openAICompatible } : {}),
-      ...(options.model ? { model: options.model } : {})
+      ...(providers ? { providers } : {}),
+      ...(selectedModel ? { model: selectedModel } : {})
     });
   }
 
-  return new OpenMindGenerativeRuntime({
+  const runtime = new OpenMindGenerativeRuntime({
     catalogs,
     registry,
     componentRegistry,
@@ -1697,6 +1711,12 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT,
     capabilityRuntime: options.capabilityRuntime || core.getService("capabilityRuntime") || null
   });
+  runtime.modelProviderBackend = resolvedConfig?.backend || "injected-local-provider";
+  runtime.modelNetworkAccess = false;
+  runtime.close = async () => {
+    if (nativeProvider) await nativeProvider.close();
+  };
+  return runtime;
 }
 
 export default OpenMindGenerativeRuntime;
