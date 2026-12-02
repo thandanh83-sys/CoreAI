@@ -1,6 +1,5 @@
 import {createHash} from "node:crypto";
 
-const isRecord=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
 const safeId=value=>typeof value==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
 const digest=value=>createHash("sha256").update(value).digest("hex");
 
