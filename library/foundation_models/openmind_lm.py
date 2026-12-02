@@ -55,12 +55,7 @@ def build_parser():
     generate_parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
     generate_parser.set_defaults(handler=generate)
 
-    serve_parser = commands.add_parser("serve", help="Serve a local OpenAI-compatible OM-0 endpoint")
-    serve_parser.add_argument("--checkpoint", required=True)
-    serve_parser.add_argument("--host", default="127.0.0.1", help="Bind address; non-loopback binds require OPENMIND_MODEL_SERVER_TOKEN")
-    serve_parser.add_argument("--host-port", type=int, default=8765)
-    serve_parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
-    serve_parser.set_defaults(handler=serve)
+    # Inference runs in-process through the private stdio worker; no HTTP model server exists.
 
     status_parser = commands.add_parser("status", help="Validate the configured OM-0 checkpoint and model weights")
     status_parser.add_argument("--checkpoint", default="artifacts/openmind-om0.pt")
