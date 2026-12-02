@@ -32,3 +32,10 @@ Chạy model server tương thích OpenAI trên máy host theo [AI Generative Ru
 - Xử lý ảnh/âm thanh yêu cầu media adapter tương ứng được cấu hình trên host. Có asset storage không đồng nghĩa đã có model vision/transcription.
 - Giao diện chỉ hỗ trợ trả lời hội thoại `generative.reply`; lập kế hoạch và thực thi tác vụ vẫn cần luồng phê duyệt riêng, chưa được bật trong composer.
 - Readiness xanh không thay thế kiểm thử inference thực tế; phải xác minh model/provider thật trên môi trường triển khai.
+
+
+## Ghi âm giọng nói trên workspace
+
+Workspace có nút ghi âm tùy chọn trong composer. Trình duyệt chỉ xin quyền micro sau thao tác rõ ràng của người dùng; nhấn lần nữa để dừng. Bản ghi được thêm vào danh sách tệp đính kèm, sau đó người dùng chủ động gửi như một audio asset qua endpoint đã xác thực. Hỗ trợ ghi âm phụ thuộc vào `MediaRecorder`, quyền micro và HTTPS (hoặc localhost).
+
+Đây là **capture phía trình duyệt**, không phải STT chạy cục bộ. Việc phiên âm yêu cầu `OPENMIND_MEDIA_ENABLED=true` hoặc một host audio adapter tương đương được cấu hình và kiểm tra thực tế. API xử lý audio theo hợp đồng modality hiện có; nếu thiếu adapter, request phải trả lỗi unavailable thay vì giả lập phiên âm. Chưa có bằng chứng repository đã cài whisper.cpp, piper-tts hay openWakeWord; các tích hợp đó vẫn là công việc riêng, cần dependency/model/license review và smoke test trên host.
