@@ -75,7 +75,7 @@ jobs:
           python-version: "3.12"
       - name: Install OM-0 CPU PyTorch wheel
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
-      - name: Run OM-0 tokenizer, model, training and data-pipeline tests
+      - name: Run OM-0 and Hybrid MoE model, training and checkpoint tests
         run: python -m unittest discover -s library/foundation_models -p 'test_*.py' -v
 
   gdscript-catalog:
