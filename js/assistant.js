@@ -166,6 +166,10 @@ function friendlyError(data, status) {
     ACTOR_MISMATCH: "ID người dùng trong cài đặt không khớp tài khoản đã xác thực.",
     GENERATIVE_CONVERSATION_UNAVAILABLE: "Runtime chưa có dịch vụ hội thoại hoặc model provider khả dụng.",
     AUDIT_UNAVAILABLE: "Dịch vụ audit chưa sẵn sàng; yêu cầu bị chặn an toàn.",
+    AUDIO_SYNTHESIS_ADAPTER_REQUIRED: "Máy chủ chưa cấu hình Piper hoặc adapter tổng hợp giọng nói.",
+    AUDIO_SYNTHESIS_FAILED: "Không thể tạo âm thanh từ câu trả lời.",
+    MEDIA_ASSET_RETRIEVAL_UNAVAILABLE: "Máy chủ chưa cấu hình truy xuất âm thanh.",
+    MEDIA_ASSET_INTEGRITY_FAILED: "Tệp âm thanh không vượt qua kiểm tra toàn vẹn.",
     INVALID_JSON: "Máy chủ không nhận được JSON hợp lệ.",
     REQUEST_TOO_LARGE: "Yêu cầu vượt giới hạn kích thước.",
     RATE_LIMITED: "Đã gửi quá nhiều yêu cầu. Hãy chờ một chút.",
@@ -275,7 +279,7 @@ async function uploadAttachment(file) {
     await sendMessage("Phân tích tệp: " + file.name, [
       {type: "text", text: instruction, language: "vi"},
       stored.asset
-    ]);
+    ], "audio");
     elements.voiceStatus.textContent = "Đã gửi tệp";
   } catch {
     elements.voiceStatus.textContent = "Không thể tải tệp lên máy chủ";
