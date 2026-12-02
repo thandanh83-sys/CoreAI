@@ -331,8 +331,12 @@ async function main() {
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT is invalid");
   server.listen(port, host, () => process.stdout.write("OpenMind Generative API listening on " + host + ":" + port + "\n"));
   const shutdown = () => server.close(async () => {
-    if (typeof hostAdapter.close === "function") await hostAdapter.close();
-    process.exit(0);
+    try {
+      if (typeof runtime.close === "function") await runtime.close();
+    } finally {
+      if (typeof hostAdapter.close === "function") await hostAdapter.close();
+      process.exit(0);
+    }
   });
   process.once("SIGTERM", shutdown);
   process.once("SIGINT", shutdown);
