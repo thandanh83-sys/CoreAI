@@ -104,118 +104,54 @@ test("registers, lists and unregisters adapters without exposing invocation func
   assert.equal(router.unregister("local-provider"), false);
 });
 
-test("OpenAI-compatible provider sends structured local chat-completions requests", async () => {
-  let captured = null;
-  const provider = createOpenAICompatibleProvider({
-    id:"local-ollama",baseURL:"http://127.0.0.1:11434/v1",model:"gpt-oss:20b",
-    fetchImpl:async (url,options) => {
-      captured = {url,options,body:JSON.parse(options.body)};
-      return {ok:true,status:200,json:async()=>({
-        model:"gpt-oss:20b",
-        choices:[{message:{content:JSON.stringify({intent:"research-topic",nodes:[]})},finish_reason:"stop"}],
-        usage:{prompt_tokens:12,completion_tokens:4}
-      })};
-    }
-  });
-  const router = new ModelProviderRouter({providers:[provider]});
-  const routed = await router.invoke({
-    systemPrompt:"Return JSON only.",input:{goal:"research"},
-    outputSchema:{type:"object",required:["intent","nodes"]}
-  },{
-    operation:"generate-plan",model:"gpt-oss:20b",
-    requiredCapabilities:["text-generation","structured-output"]
-  });
-  assert.equal(captured.url,"http://127.0.0.1:11434/v1/chat/completions");
-  assert.equal(captured.options.headers.authorization,undefined);
-  assert.equal(captured.body.stream,false);
-  assert.equal(captured.body.model,"gpt-oss:20b");
-  assert.deepEqual(captured.body.response_format,{type:"json_object"});
-  assert.equal(captured.body.messages[0].role,"system");
-  assert.match(captured.body.messages[1].content,/INPUT_JSON/);
-  assert.match(captured.body.messages[1].content,/OUTPUT_SCHEMA_JSON/);
-  assert.equal(routed.result.model,"gpt-oss:20b");
-  assert.equal(routed.result.usage.completion_tokens,4);
+test("legacy OpenAI-compatible model inference is disabled, including loopback HTTP", () => {
+  assert.throws(
+    () => createOpenAICompatibleProvider({
+      id: "legacy-local", baseURL: "http://127.0.0.1:8765/v1", model: "openmind-om0"
+    }),
+    error => error.code === "HTTP_MODEL_INFERENCE_DISABLED"
+  );
 });
 
-test("OpenAI-compatible provider uses only host-injected bearer credentials", async () => {
-  let authorization = null;
-  const provider=createOpenAICompatibleProvider({
-    id:"remote-model",baseURL:"https://models.example.test/v1",model:"private-model",apiKey:"host-secret",
-    fetchImpl:async (_url,options)=>{
-      authorization=options.headers.authorization;
-      return {ok:true,status:200,json:async()=>({choices:[{message:{content:"hello"}}]})};
-    }
+test("native OM-0 provider is local-only and reports a missing checkpoint without network fallback", async () => {
+  const { createNativeOM0Provider } = await import("../native-om0-provider.js");
+  let spawnCalls = 0;
+  const provider = createNativeOM0Provider({
+    checkpointPath: "/this/path/does/not/exist/openmind-om0.pt",
+    spawnImpl: () => { spawnCalls += 1; throw new Error("spawn should not be reached"); }
   });
-  await provider.invoke({request:{prompt:"hello"}});
-  assert.equal(authorization,"Bearer host-secret");
+  const health = await provider.healthCheck();
+  assert.equal(health.ok, false);
+  assert.equal(health.code, "OM0_CHECKPOINT_NOT_FOUND");
+  assert.equal(spawnCalls, 0);
+  assert.equal(provider.localOnly, true);
+  assert.equal(provider.transport, "native-stdio");
+  await provider.close();
 });
 
-test("OpenAI-compatible provider rejects insecure remote HTTP and malformed model output", async () => {
-  assert.throws(()=>createOpenAICompatibleProvider({
-    id:"insecure",baseURL:"http://models.example.test/v1",model:"m"
-  }),/HTTPS/);
-  const provider=createOpenAICompatibleProvider({
-    id:"bad-response",model:"local",
-    fetchImpl:async()=>({ok:true,status:200,json:async()=>({choices:[]})})
-  });
-  await assert.rejects(provider.invoke({request:{prompt:"hello"}}),error=>error.code==="MODEL_PROVIDER_INVALID_RESPONSE");
+test("native runtime rejects API keys, all model URLs and remote model selections", async () => {
+  const { resolveOpenMindRuntimeConfig, createOpenMindRuntime } = await import("../runtime.js");
+  assert.equal(resolveOpenMindRuntimeConfig({}).model, "openmind-om0");
+  assert.equal(resolveOpenMindRuntimeConfig({}).backend, "openmind-native-stdio");
+  assert.equal(resolveOpenMindRuntimeConfig({}).networkAccess, false);
+  assert.throws(() => resolveOpenMindRuntimeConfig({ OPENMIND_API_KEY: "secret" }), /External or HTTP model configuration is disabled/);
+  assert.throws(() => resolveOpenMindRuntimeConfig({ OPENMIND_MODEL_SERVER_TOKEN: "secret" }), /External or HTTP model configuration is disabled/);
+  assert.throws(() => resolveOpenMindRuntimeConfig({ OPENMIND_BASE_URL: "http://127.0.0.1:8765/v1" }), /External or HTTP model configuration is disabled/);
+  assert.throws(() => resolveOpenMindRuntimeConfig({ OPENMIND_BASE_URL: "https://api.example.test/v1" }), /External or HTTP model configuration is disabled/);
+  assert.throws(() => resolveOpenMindRuntimeConfig({ OPENMIND_HYBRID_MOE: "true" }), /Hybrid MoE HTTP inference is disabled/);
+  assert.throws(() => resolveOpenMindRuntimeConfig({ OPENMIND_MODEL: "gpt-4.1" }), /Only the locally installed OpenMind OM-0 model/);
+  await assert.rejects(createOpenMindRuntime({ baseURL: "http://127.0.0.1:8765/v1", registry: {}, core: {} }), /baseURL is disabled/);
+  await assert.rejects(createOpenMindRuntime({ apiKey: "secret", registry: {}, core: {} }), /API credentials are not accepted/);
+  await assert.rejects(createOpenMindRuntime({
+    fetchImpl: async () => { throw new Error("network must never be called"); }, registry: {}, core: {}
+  }), /Injected HTTP fetch transports are disabled/);
 });
 
-test("probes provider reachability and configured model availability without invoking generation", async () => {
-  let observed = null;
-  const provider = createOpenAICompatibleProvider({
-    id: "probe-local",
-    baseURL: "http://127.0.0.1:11434/v1",
-    model: "qwen2.5:3b",
-    apiKey: "host-secret",
-    fetchImpl: async (url, options) => {
-      observed = { url, options };
-      return { ok: true, status: 200, json: async () => ({ data: [{ id: "qwen2.5:3b" }] }) };
-    }
-  });
-  const router = new ModelProviderRouter({ providers: [provider] });
-  const result = await router.probe("probe-local");
-  assert.equal(result.ok, true);
-  assert.equal(result.status, "reachable");
-  assert.equal(result.modelAvailable, true);
-  assert.equal(observed.url, "http://127.0.0.1:11434/v1/models");
-  assert.equal(observed.options.method, "GET");
-  assert.equal(observed.options.headers.authorization, "Bearer host-secret");
-  assert.equal(observed.options.redirect, "error");
-});
-
-test("reports provider model mismatch and missing health probes without fallback", async () => {
-  const provider = createOpenAICompatibleProvider({
-    id: "probe-missing-model",
-    baseURL: "http://127.0.0.1:11434/v1",
-    model: "configured-model",
-    fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ data: [{ id: "another-model" }] }) })
-  });
-  const router = new ModelProviderRouter({ providers: [provider, adapter("no-probe")] });
-  assert.equal((await router.probe("probe-missing-model")).modelAvailable, false);
-  assert.equal((await router.probe("no-probe")).code, "PROVIDER_HEALTH_CHECK_UNAVAILABLE");
-  assert.equal((await router.probe("unknown")).code, "PROVIDER_NOT_REGISTERED");
-});
-
-test("CLI health command probes the configured model endpoint without generation", async () => {
-  const { runOpenMindCLI } = await import("../index.js");
-  let output = "";
-  const result = await runOpenMindCLI(["health"], {
-    env: {
-      OPENMIND_MODEL: "local-model",
-      OPENMIND_BASE_URL: "http://127.0.0.1:8765/v1",
-      OPENMIND_TIMEOUT_MS: "5000"
-    },
-    output: { write: value => { output += value; } },
-    fetchImpl: async (url, options) => {
-      assert.equal(url, "http://127.0.0.1:8765/v1/models");
-      assert.equal(options.method, "GET");
-      return { ok: true, status: 200, json: async () => ({ data: [{ id: "local-model" }] }) };
-    }
-  });
-  assert.equal(result.ok, true);
-  assert.match(output, /"connectivity": "reachable"/);
-  assert.match(output, /"modelAvailable": true/);
+test("Anthropic provider and Hybrid MoE HTTP inference are disabled", async () => {
+  const { createAnthropicMessagesProvider } = await import("../hybrid_solver_reviewer.js");
+  const { createHybridMoEProvider } = await import("../hybrid-moe-provider.js");
+  assert.throws(() => createAnthropicMessagesProvider(), error => error.code === "EXTERNAL_AI_PROVIDER_DISABLED");
+  assert.throws(() => createHybridMoEProvider(), error => error.code === "HYBRID_MOE_HTTP_DISABLED");
 });
 
 test("GenerativeConversation bounds history and isolates sessions", async () => {
@@ -270,59 +206,12 @@ test("conversation serializes turns per session and stores only successful model
 });
 
 
-test("OpenMind CLI wires a local provider to conversation and model-generated plans",async()=>{
- const {createOpenMindRuntime,resolveOpenMindRuntimeConfig,runOpenMindCLI}=await import("../index.js");
- const {OpenMindCore}=await import("../../../core_systems/component_registry.js");
- const core=new OpenMindCore(),seen=[];
- const registry={
-  getAllAgentKeys:()=>["knowledge-agent"],
-  listCapabilities:()=>[{capability:"search-local-notes",agentKey:"knowledge-agent",agentName:"Knowledge Agent"}],
-  dispatch:async()=>({ok:true})
- };
- const fetchImpl=async(_url,options)=>{
-  const body=JSON.parse(options.body);seen.push(body);
-  const plan=body.messages.some(m=>m.content.includes("OUTPUT_SCHEMA_JSON"));
-  return {ok:true,status:200,json:async()=>({model:"openmind-om0",choices:[{message:{content:plan
-   ?JSON.stringify({intent:"research-topic",nodes:[{id:"search-notes",capability:"search-local-notes",agentKey:"knowledge-agent",dependsOn:[],requiresApproval:false}]})
-   :"Xin chào, tôi là OpenMind."},finish_reason:"stop"}]})};
- };
- assert.equal(resolveOpenMindRuntimeConfig({}).model,"openmind-om0");
- assert.equal(resolveOpenMindRuntimeConfig({}).baseURL,"http://127.0.0.1:8765/v1");
- assert.equal(resolveOpenMindRuntimeConfig({}).backend,"openmind-native-local");
- assert.throws(()=>resolveOpenMindRuntimeConfig({OPENMIND_BASE_URL:"https://api.example.com/v1"}),/remote model APIs are disabled/);
- assert.throws(()=>resolveOpenMindRuntimeConfig({OPENMIND_API_KEY:"external-key"}),/third-party model API credentials/);
- assert.throws(()=>resolveOpenMindRuntimeConfig({OPENMIND_BASE_URL:"http://om0-model:8765/v1"}),/OPENMIND_MODEL_SERVER_TOKEN/);
- assert.equal(resolveOpenMindRuntimeConfig({OPENMIND_BASE_URL:"http://om0-model:8765/v1",OPENMIND_MODEL_SERVER_TOKEN:"internal-secret"}).apiKey,"internal-secret");
- const runtime=await createOpenMindRuntime({model:"openmind-om0",fetchImpl,registry,core});
- const chat=await runtime.conversation.reply({sessionId:"test",message:"Xin chào"});
- assert.equal(chat.ok,true);assert.equal(chat.message,"Xin chào, tôi là OpenMind.");
- const draft=await runtime.master.plan({intent:"research-topic",text:"Tìm ghi chú"});
- assert.equal(draft.ok,true);assert.equal(draft.plan.nodes[0].agentKey,"knowledge-agent");
- assert.equal(seen.length,2);assert.equal(seen[1].response_format.type,"json_object");
- let help="";const result=await runOpenMindCLI(["help"],{output:{write:s=>{help+=s;}}});
- assert.equal(result.ok,true);assert.match(help,/ai:chat/);
-});
-
-
-test("OpenAI-compatible provider honors validated per-request token and temperature bounds", async () => {
-  let payload;
-  const provider = createOpenAICompatibleProvider({
-    model: "local-model",
-    fetchImpl: async (_url, options) => {
-      payload = JSON.parse(options.body);
-      return {ok:true,status:200,json:async()=>({model:"local-model",choices:[{message:{content:"ok"},finish_reason:"stop"}]})};
-    }
-  });
-  await provider.invoke({
-    model:"local-model",
-    request:{messages:[{role:"user",content:"hello"}],max_tokens:64,temperature:0.4}
-  });
-  assert.equal(payload.max_tokens,64);
-  assert.equal(payload.temperature,0.4);
-  await assert.rejects(provider.invoke({
-    model:"local-model",request:{messages:[{role:"user",content:"hello"}],max_tokens:0}
-  }),error=>error.code==="INVALID_MAX_TOKENS");
-  await assert.rejects(provider.invoke({
-    model:"local-model",request:{messages:[{role:"user",content:"hello"}],temperature:3}
-  }),error=>error.code==="INVALID_TEMPERATURE");
+test("OpenMind CLI help does not require a model server or network", async () => {
+  const { runOpenMindCLI } = await import("../index.js");
+  let help = "";
+  const result = await runOpenMindCLI(["help"], { output: { write: value => { help += value; } } });
+  assert.equal(result.ok, true);
+  assert.match(help, /native local AI/);
+  assert.match(help, /No model HTTP server/);
+  assert.doesNotMatch(help, /OPENMIND_API_KEY|OPENMIND_BASE_URL|Ollama/);
 });
