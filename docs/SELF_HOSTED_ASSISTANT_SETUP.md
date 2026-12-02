@@ -84,7 +84,7 @@ Node spawn worker với shell:false, Python isolated mode và stdio pipes. Khôn
 
 Voice chỉ khả dụng khi cài whisper.cpp + Piper và cung cấp đường dẫn binary/model tin cậy thông qua OPENMIND_WHISPER_EXECUTABLE, OPENMIND_WHISPER_MODEL_PATH, OPENMIND_PIPER_EXECUTABLE, OPENMIND_PIPER_MODEL_PATH. Adapter thực thi binary cục bộ, không tự tải model. Chưa được nghiệm thu audio end-to-end trên máy triển khai.
 
-Remote vision/STT/TTS model adapter đã bị vô hiệu hóa. Vision local chưa có bài kiểm thử hoàn chỉnh.
+Remote vision/STT/TTS model adapter đã bị vô hiệu hóa. Có VLM OM-0 thử nghiệm qua CLI riêng, nhưng chưa tích hợp vào MediaCapabilityRouter, chưa có checkpoint được huấn luyện và chưa có bài kiểm thử offline end-to-end.
 
 GenerativeConversation giữ history theo session trong RAM và mất khi process kết thúc. UnifiedMemory là subsystem riêng; phải kiểm tra storage adapter và scope của nó trước khi tuyên bố dữ liệu hội thoại được lưu bền vững.
 
