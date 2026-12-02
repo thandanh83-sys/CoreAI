@@ -6,7 +6,7 @@ const elements = {
   actorId: $("#actor-id"), dialog: $("#settings-dialog"), feedback: $("#settings-feedback"),
   status: $("#sidebar-status"), detail: $("#sidebar-detail"), dot: $("#sidebar-dot"),
   model: $("#model-label"), pulse: $(".pulse-dot"), sidebar: $("#sidebar"),
-  scrim: $("#sidebar-scrim"), voice: $("#voice-button"), voiceLabel: $("#voice-label"), voiceStatus: $("#voice-status")
+  scrim: $("#sidebar-scrim"), voice: $("#voice-button"), voiceLabel: $("#voice-label"), voiceStatus: $("#voice-status"), attach: $("#attach-button"), attachment: $("#attachment-input")
 };
 const SETTINGS_KEY = "openmind-assistant-settings";
 const SESSION_KEY = "openmind-assistant-session";
@@ -220,7 +220,46 @@ async function sendMessage(rawText, inputParts = null) {
   }
 }
 
-function preferredAudioMimeType() {
+
+async function uploadAttachment(file) {
+  if (!file) return;
+  const mediaType = file.type.startsWith("image/") ? "image" :
+    ["text/plain","text/markdown","text/csv","application/json"].includes(file.type) ? "document" : null;
+  if (!mediaType) {
+    elements.voiceStatus.textContent = "Định dạng tệp chưa được hỗ trợ";
+    return;
+  }
+  if (file.size > 20 * 1024 * 1024) {
+    elements.voiceStatus.textContent = "Tệp vượt giới hạn 20 MB";
+    return;
+  }
+  elements.voiceStatus.textContent = "Đang tải tệp lên…";
+  try {
+    const upload = await fetch(endpoint("/v1/assets?mediaType=" + mediaType), {
+      method: "POST", credentials: "include",
+      headers: {"content-type": file.type, "x-file-name": file.name, "accept": "application/json"},
+      body: file
+    });
+    const stored = await upload.json().catch(() => ({}));
+    if (!upload.ok || stored.ok !== true || !stored.asset) {
+      elements.voiceStatus.textContent = friendlyError(stored, upload.status);
+      return;
+    }
+    const instruction = mediaType === "image"
+      ? "Hãy phân tích hình ảnh người dùng gửi. Chỉ mô tả điều có thể quan sát và nêu rõ điểm không chắc chắn."
+      : "Hãy đọc và phân tích tài liệu người dùng gửi. Trích dẫn tên tài liệu và các đoạn nội dung liên quan khi có thể.";
+    await sendMessage("Phân tích tệp: " + file.name, [
+      {type: "text", text: instruction, language: "vi"},
+      stored.asset
+    ]);
+    elements.voiceStatus.textContent = "Đã gửi tệp";
+  } catch {
+    elements.voiceStatus.textContent = "Không thể tải tệp lên máy chủ";
+  } finally {
+    elements.attachment.value = "";
+  }
+}
+\nfunction preferredAudioMimeType() {
   if (!window.MediaRecorder) return "";
   return ["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/ogg"]
     .find(type => MediaRecorder.isTypeSupported(type)) || "";
@@ -339,6 +378,8 @@ $("#top-settings").addEventListener("click",openSettings);
 $("#new-chat").addEventListener("click",newChat);
 $("#send-button").addEventListener("click",() => sendMessage(elements.input.value));
 elements.voice?.addEventListener("click",toggleVoiceRecording);
+elements.attach?.addEventListener("click",() => elements.attachment?.click());
+elements.attachment?.addEventListener("change",() => uploadAttachment(elements.attachment.files?.[0]));
 window.addEventListener("pagehide",() => recordingStream?.getTracks().forEach(track => track.stop()));
 elements.input.addEventListener("input",resizeInput);
 elements.input.addEventListener("keydown",event => {
