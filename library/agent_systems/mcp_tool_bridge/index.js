@@ -23,11 +23,12 @@ function validArguments(value,schema){
  for(const [key,item] of Object.entries(value)){
   const rule=properties[key];
   if(rule.enum&&!rule.enum.some(option=>option===item))return false;
-  if(rule.type==="string"&&(typeof item!=="string"||(rule.maxLength!==undefined&&item.length>rule.maxLength)))return false;
-  if(rule.type==="number"&&(typeof item!=="number"||!Number.isFinite(item)))return false;
+  if(rule.type==="string"&&(typeof item!=="string"||(rule.maxLength!==undefined&&item.length>rule.maxLength)||(rule.minLength!==undefined&&item.length<rule.minLength)))return false;
+  if(rule.type==="number"&&(typeof item!=="number"||!Number.isFinite(item)||(rule.minimum!==undefined&&item<rule.minimum)||(rule.maximum!==undefined&&item>rule.maximum)))return false;
   if(rule.type==="integer"&&!Number.isSafeInteger(item))return false;
   if(rule.type==="boolean"&&typeof item!=="boolean")return false;
   if(rule.type==="array"&&(!Array.isArray(item)||(rule.maxItems!==undefined&&item.length>rule.maxItems)))return false;
+  if(rule.type==="array"&&item.some(entry=>rule.items?.type==="string"?typeof entry!=="string":rule.items?.type==="number"?typeof entry!=="number"||!Number.isFinite(entry):rule.items?.type==="integer"?!Number.isSafeInteger(entry):rule.items?.type==="boolean"?typeof entry!=="boolean":true))return false;
   if(rule.type==="object"&&!validArguments(item,rule))return false;
  }
  return true;
