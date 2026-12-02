@@ -4922,6 +4922,27 @@
         "autoregressive-decoding"
       ],
       "status": "TRAINING_SCAFFOLD"
+    },
+    {
+      "id": "openmind-om0-hybrid-moe",
+      "entity_id": "generative_model:openmind-om0-hybrid-moe",
+      "name": "OpenMind OM-0 Hybrid MoE (Experimental)",
+      "type": "hybrid-decoder-transformer-moe",
+      "runtime": "python",
+      "entrypoint": "library/foundation_models/om0_hybrid_model.py",
+      "tokenizer": "openmind-byte-v1",
+      "initialization": "random",
+      "pretrained_weights": false,
+      "enabled": false,
+      "capabilities": [
+        "hybrid-transformer-architecture",
+        "latent-kv-factorization",
+        "sparse-top-k-experts",
+        "shared-experts",
+        "from-scratch-model-forward"
+      ],
+      "status": "ARCHITECTURE_EXPERIMENTAL_NOT_TRAINED",
+      "notes": "Additive architecture experiment. Not connected to the OM-0 training CLI, checkpoint loader, HTTP server or default provider route. Do not select as a runtime model until those integrations and tests are complete."
     }
   ],
   "runtime_policy": {
