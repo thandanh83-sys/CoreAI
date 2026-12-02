@@ -128,7 +128,7 @@ export class McpToolBridge{
    let encoded;
    try{encoded=JSON.stringify(result);}catch{return {ok:false,status:"failed",code:"MCP_RESULT_INVALID"};}
    if(encoded===undefined||Buffer.byteLength(encoded,"utf8")>this.maxResultBytes)return {ok:false,status:"failed",code:"MCP_RESULT_TOO_LARGE"};
-   return {ok:true,status:"completed",toolName:name,result};
+   return {ok:true,status:"completed",toolName:name,result,resultIsUntrusted:true};
   }catch(error){
    const code=error?.code==="MCP_CALL_TIMEOUT"?"MCP_CALL_TIMEOUT":error?.code==="MCP_CALL_CANCELLED"?"MCP_CALL_CANCELLED":"MCP_TOOL_CALL_FAILED";
    return {ok:false,status:code==="MCP_CALL_CANCELLED"?"cancelled":"failed",code};
