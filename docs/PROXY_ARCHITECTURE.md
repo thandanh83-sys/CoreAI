@@ -1,5 +1,10 @@
 # Model Inference Architecture — Native Local Only
 
+> **Local-only decision:** model gateways and remote model providers are retired
+> from the canonical runtime. The OpenMind model path is the native OM-0 worker
+> in-process/private-stdio path; this document covers only non-model application
+> ingress and security policy. It is not permission to add an AI API endpoint.
+
 ## Scope
 
 This document describes **model inference inside OpenMind**, not every network integration that may exist in the wider application. The canonical model runtime is local-only.

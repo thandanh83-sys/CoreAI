@@ -19,7 +19,7 @@ Client / API / CLI
        |-> GenerativeConversation
               -> GenerativeAI
                     -> ModelProviderRouter
-                          -> configured provider / OM-0 endpoint
+                          -> native OM-0 worker (private stdio)
   -> Master Council / planning / output normalization
 ```
 
@@ -27,7 +27,9 @@ Client / API / CLI
 
 - 9 bot handler đã được đăng ký và có thể nhận tác vụ độc lập.
 - Local fallback hỗ trợ intake, lập dàn ý, text review, triage và truy xuất tri thức.
-- Model-based generation hoạt động khi GenerativeConversation và provider được cấu hình; việc tạo service không chứng minh endpoint đã kết nối.
+- Model-based generation hoạt động khi GenerativeConversation và checkpoint
+  OM-0 local đã được cấu hình; thiếu checkpoint phải trả trạng thái unavailable,
+  không được thử endpoint hoặc provider khác.
 - Bot collaboration có giới hạn song song, số lần ủy thác, timeout và policy.
 - Voice và multimodal cần adapter audio/vision/video; không tự nhận đã xử lý modality nếu adapter chưa có.
 - Software Engineer hiện là read-only; ghi file, shell và test runner cần sandbox tool cùng approval.
@@ -59,7 +61,7 @@ Xem Unified Intelligence Runtime và chạy npm --prefix library/agent_systems t
 - Emits request lifecycle metadata through the injected Core EventBus. Prompt, response, asset content and credentials are not included in these events.
 - Rejects expired deadlines and aborted requests before dispatch.
 
-This is an application request-contract boundary, not a general-purpose egress proxy or firewall. A narrow authenticated loopback model gateway now exists at `library/adapters/model_gateway/`; it supports only Chat Completions and is not CONNECT/SOCKS/TLS interception. `CATALOG/proxy-types.json` remains a reference inventory. `PlatformAdapterRegistry` provides host-authenticated ingress bindings for web, CLI, iOS, Android and automation request sources, but native iOS/Android client applications and vendor SDK integrations are not included in this repository.
+This is an application request-contract boundary, not a general-purpose egress proxy or firewall. The canonical model path is the native OM-0 worker through private stdin/stdout; the old model gateway and HTTP provider boundaries are retired fail-closed. `CATALOG/proxy-types.json` remains a reference inventory. `PlatformAdapterRegistry` provides host-authenticated ingress bindings for web, CLI, iOS, Android and automation request sources, but native iOS/Android client applications and vendor SDK integrations are not included in this repository.
 
 Run `node --test library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js` and `npm --prefix library/agent_systems test` to validate the ingress and agent subsystem.
 
@@ -78,12 +80,12 @@ This section records the concrete implementation boundaries in the current repos
 | Master / meta | `library/agent_systems/agent_pipeline_orchestrator/index.js` | Goal + live capabilities -> generated plan DAG; council routes by specialist keywords | Plans are drafts until the injected plan verifier returns exactly true |
 | Planning | `library/agent_systems/task_playbook_planner/index.js` | Intent + requested capability allowlist -> validated playbook DAG | Rejects unknown dependencies, duplicate IDs and cycles |
 | Bot coordination | `library/agent_systems/unified_bot_runtime/index.js` | Bot ID + task payload + declared component IDs -> local capability, model response or bounded delegation | Per-bot capability allowlist; max depth 2, bounded parallelism/delegations/retries and timeout |
-| Model routing | `library/data_and_model_adapters/model_provider_router/router.js`, `openai-compatible-provider.js` | Operation, model and required capabilities -> one explicitly registered provider; explicit `probe()` -> endpoint/model readiness | No automatic provider failover; probe reachability is separate from model availability |
-| Model gateway | `library/adapters/model_gateway/index.js`, `server.js` | Authenticated loopback Chat Completions -> ModelProviderRouter -> one configured provider | Requires host-managed bearer secret and authorization callback; no arbitrary upstream URL, CONNECT or remote bind |
+| Model routing | `library/data_and_model_adapters/model_provider_router/router.js`, native provider | Operation, model and required capabilities -> native OM-0 worker | No HTTP endpoint, API key, remote provider or fallback |
+| Model gateway | `library/adapters/model_gateway/index.js`, `server.js` | Retired compatibility boundary | Not part of the canonical runtime; fail-closed for model inference |
 | Platform ingress | `library/adapters/platform_request_adapter/index.js` | Source-specific host authenticator -> trusted principal -> `handlePlatformRequest()` | Host must provide authenticators; native mobile apps are not present |
 | Media routing | `library/data_and_model_adapters/media_capability_router/index.js` | Opaque asset ref -> tenant-aware host asset resolver -> explicit image/audio/video/document handler | Host must provide storage, processor weights and per-tenant asset authorization |
 | Generation | `library/data_and_model_adapters/model_provider_router/generative-ai.js` and `generative-conversation.js` | Prompt/messages + session + AbortSignal -> provider output and bounded session history | Provider errors and empty output remain failures |
-| Local model | `library/foundation_models/om0_model.py`, `om0_training.py`, `om0_server.py`, `openmind_lm.py` | Owned/licensed corpus -> checkpoint -> strict checkpoint inspection -> loopback inference | The repository contains no trained checkpoint; `openmind_lm.py status` validates a checkpoint on the target host |
+| Local model | `library/foundation_models/om0_model.py`, `om0_training.py`, `om0_worker.py`, `openmind_lm.py` | Owned/licensed corpus -> checkpoint -> strict checkpoint inspection -> private-stdio inference | The repository contains no trained checkpoint; `openmind_lm.py status` validates a checkpoint on the target host |
 | Ingress validation | `library/validation_and_safety/platform_request_validator/index.js` | Versioned request envelope + host-authenticated principal | Rejects actor/tenant mismatch, unsupported properties, oversized payloads and invalid modality references |
 | Execution gate | `library/agent_systems/host_agent/index.js` | Approved DAG + trusted principal + capability handlers/policies | Every step is authorized before execution; write/approval steps require a trusted approval verifier |
 | Scope / safety / audit | `library/governance/scope_router/index.js`, `safety_invariant_checker/index.js`, `audit_logger/index.js` | Scope decisions, declarative invariants and allowlisted audit metadata | ScopeRouter is default-deny; safety checker is preflight, not an OS sandbox; audit hash chain is not a signature |
@@ -109,11 +111,11 @@ This section records the concrete implementation boundaries in the current repos
 
 ### Explicitly not deployed
 
-- `CATALOG/proxy-types.json` is a 200-entry capability inventory. The implemented model gateway is a narrow loopback Chat Completions gateway, not a general reverse proxy, firewall, CONNECT/SOCKS proxy or TLS gateway.
+- `CATALOG/proxy-types.json` is a 200-entry capability inventory. The retired model gateway is not a production inference route and must remain fail-closed.
 - `CATALOG/platform-registry.json` is a 200-entry reference registry. Platform ingress bindings exist, but native iOS/Android clients, cloud/edge deployments and device integrations are not activated by catalog membership.
 - The platform INI files remain inert examples; they are not loaded by the runtime.
-- OM-0 has a loopback server and strict checkpoint inspection command, but the Git tree contains no trained checkpoint. Local training and inference readiness must be verified on the target host.
-- Provider connectivity can now be probed with `npm --prefix library run ai:health`; GitHub CI cannot prove reachability of a model server running on a user's machine.
+- OM-0 uses a private native worker and strict checkpoint inspection command, but the Git tree contains no trained checkpoint. Local training and inference readiness must be verified on the target host.
+- Native readiness is checked with `npm --prefix library run ai:health`; it does not probe a model server or remote provider.
 
 ### Configuration source-of-truth correction
 
@@ -131,8 +133,7 @@ https://github.com/thandanh83-sys/OpenMind/actions/runs/46554960759
 
 ## New integration and verification commands
 
-- Start the loopback model gateway after setting a host-managed secret: `OPENMIND_GATEWAY_TOKEN=<secret-at-least-32-characters> npm --prefix library run ai:gateway`.
-- Probe the configured provider: `npm --prefix library run ai:health`.
+- Check the local native checkpoint and worker: `npm --prefix library run ai:health`.
 - Validate the local OM-0 checkpoint before serving: `python library/foundation_models/openmind_lm.py status --checkpoint artifacts/openmind-om0.pt --device auto`.
 - Connect media processors by constructing `MediaCapabilityRouter` with host asset resolver/storage callbacks and registering explicit handlers. The repository does not install model weights or media storage automatically.
 

@@ -32,7 +32,7 @@ flowchart TB
       direction LR
       SPEC["SPECIALIST / KNOWLEDGE<br/>retrieval · classify · verify · domain handlers<br/>LocalTextSearch · KnowledgeGraph · literature specialists"]
       BOTS["UNIFIED BOT RUNTIME<br/>registered bot handlers · bounded bot-to-bot delegation<br/>per-bot history · events · depth / timeout limits"]
-      MODEL["MODEL & GENERATION ADAPTERS<br/>GenerativeConversation · GenerativeAI<br/>ModelProviderRouter · configured provider / OM-0 endpoint"]
+      MODEL["MODEL & GENERATION ADAPTERS<br/>GenerativeConversation · GenerativeAI<br/>ModelProviderRouter · native OM-0 worker / private stdio"]
       TOOLS["HOST-INJECTED CAPABILITIES<br/>reviewed playbooks · handlers · read/write policy<br/>WorkflowGraphEngine via HostAgent"]
       SPEC <-->|"bounded specialist ↔ bot handoff<br/>shared task context + structured results"| BOTS
       SPEC <-->|"evidence / generation context"| MODEL
@@ -113,7 +113,7 @@ flowchart TB
 | Catalog / registry | Tra cứu component, agent, bot, platform/proxy metadata | `CATALOG/index.json`, component registry, `agents/bots/registry.json` | Catalog là metadata; blueprint/reference không đồng nghĩa handler đã active |
 | Specialist / knowledge | Tìm kiếm, xử lý domain và trả evidence | `library/knowledge_systems/`, Vietnamese literature specialists, specialist handlers | Các handler hiện có có phạm vi riêng; lexical search không phải vector DB |
 | Bot collaboration | Chạy bot đã đăng ký và ủy thác có giới hạn | `library/agent_systems/unified_bot_runtime/` | 9 bot handlers được ghi nhận trong Generative Runtime docs; collaboration bị giới hạn depth/timeout/policy |
-| Model / generation | Gọi model qua adapter được inject | `library/data_and_model_adapters/model_provider_router/`, GenerativeConversation, GenerativeAI | Router chọn adapter; endpoint/provider chỉ hoạt động khi host cấu hình và kết nối thành công |
+| Model / generation | Gọi native OM-0 qua worker private stdio | `library/data_and_model_adapters/model_provider_router/`, GenerativeConversation, GenerativeAI | Không có model endpoint, API key, remote provider hoặc network fallback |
 | Context fusion | Hợp nhất output, chuẩn hóa response và tạo DAG khai báo | Generative Runtime, Master Council/planning, `response-normalizer` | Plan là mô tả tác vụ; không tự động đồng nghĩa được phép thực thi |
 | Governance | Kiểm tra scope, invariant, approval và audit | `library/governance/scope_router/`, `safety_invariant_checker/`, `audit_logger/` | Có nền tảng local; đây không phải một policy service tập trung hoặc OS sandbox |
 | Controlled execution | Chạy playbook đã review qua handler do host cấp | `library/agent_systems/host_agent/`, `task_playbook_planner/`, `workflow_graph_engine/` | HostAgent yêu cầu principal, handler, policy và authorization do host inject; write cần approval verifier |

@@ -70,7 +70,7 @@ jobs:
       - name: Validate 200 future agent-role proposals
         run: python scripts/validate-future-agent-roles.py
 
-  om0-model-runtime:
+  native-om0-runtime:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

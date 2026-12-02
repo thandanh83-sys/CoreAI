@@ -5,15 +5,12 @@
   "name": "OpenMind Model Gateway",
   "version": "0.2.0",
   "category": "adapters",
-  "description": "Loopback-only authenticated OpenAI-compatible model API gateway backed by ModelProviderRouter and host authorization.",
+  "description": "Retired compatibility boundary. The canonical runtime uses the native OM-0 worker and does not expose a model HTTP gateway.",
   "enabled": false,
   "entrypoint": "index.js",
   "export": "createOpenMindModelGateway",
   "capabilities": [
-    "authenticated-chat-completions-gateway",
-    "provider-router-integration",
-    "model-allowlist-authorization",
-    "bounded-request-concurrency-and-rate"
+    "retired-model-http-boundary"
   ],
   "tags": [
     "loopback-only",
@@ -23,9 +20,7 @@
     "host-managed-secrets"
   ],
   "dependencies": [
-    "model-provider-router",
-    "openai-compatible-provider",
     "nodejs-standard-library"
   ],
-  "status": "IMPLEMENTED_WITH_HOST_CONFIGURATION_REQUIRED"
+  "status": "RETIRED_FAIL_CLOSED"
 }

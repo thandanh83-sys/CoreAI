@@ -315,9 +315,11 @@ operational policies remain environment-specific.
 
 ### Model API gateway
 
-The canonical gateway is `library/adapters/model_gateway/`. It is a loopback-only authenticated OpenAI-compatible API gateway backed by `ModelProviderRouter`; the configured `openai-compatible-provider.js` performs the upstream HTTP(S) call. It is not a general-purpose forward proxy. It now applies bounded body size, selected-model authorization, per-IP rate limits, concurrent-request limits and request cancellation. Streaming, arbitrary upstream destinations and remote bind addresses remain disabled.
+The canonical generative API is `library/adapters/generative_runtime/`. Text inference uses the native OM-0 worker through `ModelProviderRouter`; `library/adapters/model_gateway/server.js` and `openai-compatible-provider.js` are retired fail-closed compatibility boundaries. The generative API still applies bounded body size, principal binding, rate limits, audit and request cancellation. It does not forward model requests to an upstream URL.
 
-Start from `library/` with `npm run gateway:start`. The host must supply `OPENMIND_GATEWAY_TOKEN`, configure model-server credentials and supervise the process.
+Start the authenticated generative API with the reviewed host adapter. The host must
+mount a verified OM-0 checkpoint, supply the local Python/PyTorch runtime and supervise
+the process; no model gateway token or upstream model URL is configured.
 
 ### Platform ingress
 

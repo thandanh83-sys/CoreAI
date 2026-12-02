@@ -28,6 +28,9 @@ export async function createHostAdapter({env = process.env} = {}) {
   }
 
   const runtimeOptions = {...(executionHost.runtimeOptions || {})};
+  runtimeOptions.checkpointPath ||= env.OPENMIND_CHECKPOINT_PATH || "/opt/openmind/artifacts/openmind-om0.pt";
+  runtimeOptions.pythonExecutable ||= env.OPENMIND_PYTHON || "python";
+  runtimeOptions.device ||= env.OPENMIND_DEVICE || "auto";
   if (!runtimeOptions.ingressSecurityProxy) {
     runtimeOptions.ingressSecurityProxy = new IngressSecurityProxy({
       requireTenant: env.OPENMIND_REQUIRE_TENANT !== "false"

@@ -121,6 +121,8 @@ test("factory wires indexed agents, provider-backed planning and text generation
   model:"test-model",
   providers:[{
    id:"test-generator",
+   localOnly:true,
+   transport:"native-stdio",
    operations:["generate-plan","generate-text"],
    capabilities:["text-generation"],
    models:["test-model"],
@@ -154,7 +156,7 @@ test("factory wires indexed agents, provider-backed planning and text generation
  assert.deepEqual(calls,["generate-text","generate-plan"]);
 });
 
-test("local HTTP model provider powers chat, generated plans and approved agent dispatch through Master", async () => {
+test("native local provider powers chat, generated plans and approved agent dispatch through Master", async () => {
  const core=new OpenMindCore();
  const dispatched=[];
  const modelCalls=[];
@@ -168,22 +170,20 @@ test("local HTTP model provider powers chat, generated plans and approved agent 
  const master=await createOpenMindMaster({
   core,
   registry,
-  openAICompatible:{
-   id:"local-model",baseURL:"http://127.0.0.1:11434/v1",model:"test-local-model",
-   fetchImpl:async (_url,options)=>{
-    const request=JSON.parse(options.body);
-    modelCalls.push(request);
-    const userText=request.messages.filter(message=>message.role==="user").at(-1)?.content || "";
-    if(userText.includes("OUTPUT_SCHEMA_JSON")) {
-     return {ok:true,status:200,json:async()=>({model:"test-local-model",choices:[{message:{content:JSON.stringify({
-      intent:"research-topic",summary:"Search the indexed local knowledge capability.",
-      rationale:"One read-only capability is enough.",
-      nodes:[{id:"retrieve",capability:"search-local-notes",agentKey:"knowledge-agent",dependsOn:[],requiresApproval:false}]
-     })},finish_reason:"stop"}]})};
-    }
-    return {ok:true,status:200,json:async()=>({model:"test-local-model",choices:[{message:{content:"OpenMind local AI is ready."},finish_reason:"stop"}]})};
+  providers:[{
+   id:"local-native-model",localOnly:true,transport:"native-stdio",
+   operations:["generate-plan","generate-text"],capabilities:["text-generation"],models:["openmind-om0"],
+   invoke:async ({operation})=>{
+    modelCalls.push(operation);
+    if(operation==="generate-plan") return {
+     intent:"research-topic",summary:"Search the indexed local knowledge capability.",
+     rationale:"One read-only capability is enough.",
+     nodes:[{id:"retrieve",capability:"search-local-notes",agentKey:"knowledge-agent",dependsOn:[],requiresApproval:false}]
+    };
+    return {text:"OpenMind local AI is ready.",model:"openmind-om0"};
    }
-  },
+  }],
+  model:"openmind-om0",
   verifyPlanApproval:async({approval})=>approval==="approved",
   resolveCapabilityPolicy:async()=>({effect:"read"}),
   authorizeCapability:async()=>true
@@ -204,7 +204,7 @@ test("local HTTP model provider powers chat, generated plans and approved agent 
  assert.equal(executed.status,"completed");
  assert.equal(dispatched.length,1);
  assert.equal(dispatched[0].coreContext.core,core);
- assert.equal(modelCalls.length,3);
+ assert.deepEqual(modelCalls,["generate-text","generate-plan","generate-plan"]);
 });
 
 
@@ -226,13 +226,13 @@ test("Master council routes to specialists and falls back to primary when scope 
 test("master network builds specialist Masters with child cores from catalog profiles", async () => {
  const core=new OpenMindCore();
  const registry={listCapabilities:()=>[{capability:"search-local-knowledge",agentKey:"knowledge",category:"knowledge_systems"}],dispatch:async()=>({ok:true})};
- const provider={id:"network-test-provider",operations:["generate-plan"],capabilities:["text-generation"],models:["network-model"],invoke:async()=>({
+ const provider={id:"openmind-native-om0",localOnly:true,transport:"native-stdio",operations:["generate-plan"],capabilities:["text-generation"],models:["openmind-om0"],invoke:async()=>({
   intent:"research-topic",summary:"Search local knowledge.",
   nodes:[{id:"retrieve",capability:"search-local-knowledge",agentKey:"knowledge",dependsOn:[],requiresApproval:false}]
  })};
  const {createOpenMindMasterNetwork}=await import("../../registry.js");
  const network=await createOpenMindMasterNetwork({
-  core,registry,model:"network-model",providers:[provider],
+  core,registry,model:"openmind-om0",providers:[provider],
   masterProfiles:[
    {id:"primary-network",role:"primary",priority:0,keywords:[],capability_patterns:[]},
    {id:"knowledge-network",role:"specialist",priority:10,core_id:"knowledge-network-core",keywords:["knowledge","tìm kiếm"],capability_patterns:["search","knowledge"]}

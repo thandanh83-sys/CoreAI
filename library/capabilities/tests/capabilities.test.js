@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { resolve as resolvePath } from "node:path";
 import { synthesizeEvidence } from "../synthesis/index.js";
 import { buildExecutionPlan } from "../coordination/index.js";
 import { InformationStore } from "../information_management/index.js";
@@ -233,13 +234,14 @@ test("file identity registry exposes ID, logical owner, provenance, lifecycle an
     summary:{file_count:1,files_needing_content_review:0},
     stable_identity_ledger:{schema_version:1,count:1,records:[{path,file_id:record.file_id,stable_id:"OM-FILE-000001"}]}
   };
+  const repositoryRoot = resolvePath("/repo");
   const files=new Map([
-    ["/repo/CATALOG/file-architecture-map.json",JSON.stringify(map)],
-    ["/repo/"+shardPath,JSON.stringify([record])],
-    ["/repo/CATALOG/identity-network.json",JSON.stringify({submodules:[]})]
+    [resolvePath(repositoryRoot,"CATALOG/file-architecture-map.json"),JSON.stringify(map)],
+    [resolvePath(repositoryRoot,shardPath),JSON.stringify([record])],
+    [resolvePath(repositoryRoot,"CATALOG/identity-network.json"),JSON.stringify({submodules:[]})]
   ]);
   const registry=new FileIdentityRegistry({
-    repositoryRoot:"/repo",
+    repositoryRoot,
     readFileImpl:async value=>{
       const content=files.get(String(value).replace(/\\\\/g,"/"));
       if(content===undefined)throw new Error("Unexpected identity file read: "+String(value));

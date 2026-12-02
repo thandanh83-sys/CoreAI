@@ -2,8 +2,8 @@ import {UnifiedRuntime} from "./index.js";
 import {createHybridSolverReviewer} from "../../data_and_model_adapters/model_provider_router/hybrid_solver_reviewer.js";
 
 /**
- * Compose the existing governed UnifiedRuntime with the DeepSeek Solver and
- * optional Claude Reviewer. All non-model dependencies remain host-injected.
+ * Compose the existing governed UnifiedRuntime with separately injected local
+ * Solver and Reviewer modules. All non-model dependencies remain host-injected.
  */
 export function createHybridUnifiedRuntime({
   runtimeDependencies,
@@ -21,7 +21,7 @@ export function createHybridUnifiedRuntime({
     specialistAI: hybrid,
     contextRanker: hybrid
   });
-  return Object.freeze({runtime, hybrid, mode: "deepseek-solver-claude-reviewer"});
+  return Object.freeze({runtime, hybrid, mode: "local-solver-local-reviewer"});
 }
 
 export default createHybridUnifiedRuntime;

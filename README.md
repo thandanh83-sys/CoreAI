@@ -16,6 +16,19 @@ OpenMind là hệ sinh thái AI dạng module. Repository tổ chức foundation
 
 > **Nguyên tắc:** chỉ mô tả năng lực là sẵn sàng khi implementation, dependency, quyền truy cập và kiểm thử tương ứng đã được xác minh.
 
+## Native local-only runtime
+
+OpenMind không phụ thuộc OpenAI, Gemini, Claude, Ollama, Hugging Face Inference hay
+bất kỳ API suy luận AI bên ngoài nào. Runtime chuẩn dùng checkpoint OM-0 đã cài trên
+máy và một worker JSON-lines riêng tư qua stdin/stdout; không tạo model HTTP server,
+không đọc API key và không gửi hội thoại hoặc tệp ra ngoài.
+
+Các adapter HTTP tương thích OpenAI, Anthropic, Hybrid MoE HTTP và model gateway đã
+được vô hiệu hóa theo kiểu fail-closed. Chúng không phải đường dự phòng của runtime.
+Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenMind phải chạy
+được khi ngắt Internet. Quy trình nghiệm thu nằm ở
+[Local-only offline acceptance](docs/LOCAL_ONLY_OFFLINE_ACCEPTANCE.md).
+
 ## Bắt đầu
 
 | Tài liệu | Mục đích |
@@ -29,7 +42,7 @@ OpenMind là hệ sinh thái AI dạng module. Repository tổ chức foundation
 | [Training asset acquisition](training-assets/README.md) | Manifest và script tải model snapshots, training sources, dataset tùy chọn |
 | [Pinned training sources](sources/ai-ecosystem/training/README.md) | 12 upstream source repositories được ghim commit bằng Git submodule |
 | [Training integration](docs/OPENMIND_TRAINING_INTEGRATION.md) | Tích hợp backend huấn luyện vào Foundation Models, adapters, agents và governance |
-| [Deployment](deploy/README.md) | Docker Compose, API, OM-0 service và host extensions |
+| [Deployment](deploy/README.md) | Docker Compose, native OM-0 worker, API và host extensions |
 | [AI resource map](ai/README.md) | Registry Agent, Bot, Skill, Prompt, Expert và AI systems |
 
 ## Kiến trúc ở mức cao
@@ -96,7 +109,7 @@ Các kiểm thử chuyên biệt và kiểm tra Python được ghi trong README
 
 | Thành phần | Trạng thái cần hiểu đúng |
 |---|---|
-| OM-0 | Có kiến trúc, training pipeline và local server; chất lượng phụ thuộc corpus/checkpoint được huấn luyện và đánh giá |
+| OM-0 | Có kiến trúc, training pipeline và native stdio worker local; chất lượng phụ thuộc corpus/checkpoint được huấn luyện và đánh giá |
 | External model weights | Có manifest và downloader; cần tải về máy lưu trữ, chấp thuận license/gating và kiểm tra dung lượng |
 | External training frameworks | Có script clone; chưa được nối vào runtime hoặc pipeline huấn luyện OM-0 |
 | Datasets | Tải theo lựa chọn rõ ràng; license và nguồn dữ liệu thành phần cần được rà soát |
@@ -106,7 +119,7 @@ Các kiểm thử chuyên biệt và kiểm tra Python được ghi trong README
 | Tool execution | Chỉ qua HostAgent, authorization, approval và audit của host |
 | Website AI Workspace | Frontend tĩnh; cần backend để chat thực tế |
 
-Không commit credentials, private datasets, model weights, voice assets hoặc memory data. Không public inference ports trực tiếp ra Internet. Kiểm tra license và provenance của mọi model/binary trước khi sử dụng.
+Không commit credentials, private datasets, model weights, voice assets hoặc memory data. Không mở model inference port; runtime native không cần port. Kiểm tra license và provenance của mọi model/binary trước khi sử dụng.
 
 ## Bản đồ thư mục
 

@@ -41,7 +41,7 @@ export async function invokePythonBridge({
   }
 
   return new Promise((resolvePromise, rejectPromise) => {
-    const child = spawn(pythonExecutable, ["-I", "-B", target], {
+    const child = spawn(pythonExecutable, ["-I", "-B", "-X", "utf8", target], {
       cwd: root,
       shell: false,
       windowsHide: true,
@@ -51,7 +51,9 @@ export async function invokePythonBridge({
         SYSTEMROOT: process.env.SYSTEMROOT || "",
         WINDIR: process.env.WINDIR || "",
         TEMP: process.env.TEMP || "",
-        TMP: process.env.TMP || ""
+        TMP: process.env.TMP || "",
+        PYTHONIOENCODING: "utf-8",
+        PYTHONUTF8: "1"
       }
     });
 

@@ -54,7 +54,8 @@ def save_checkpoint(path,model,optimizer,config,step,best_loss,seed,*,data_finge
     fd,tmp=tempfile.mkstemp(prefix=path.name+".",suffix=".tmp",dir=path.parent); os.close(fd)
     try:
         torch.save(payload,tmp)
-        with open(tmp,"rb") as f: os.fsync(f.fileno())
+        # Reopen read/write: Windows rejects fsync on a read-only descriptor.
+        with open(tmp,"r+b") as f: os.fsync(f.fileno())
         os.replace(tmp,path)
     finally:
         if os.path.exists(tmp): os.unlink(tmp)

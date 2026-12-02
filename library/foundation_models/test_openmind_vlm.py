@@ -67,7 +67,10 @@ class OpenMindVLMTests(unittest.TestCase):
 @unittest.skipIf(torch is None, "PyTorch is not installed")
 class VLMDataAndTrainingTests(unittest.TestCase):
     def test_manifest_approvals_and_path_confinement(self):
-        from PIL import Image
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is required for image-manifest tests")
         from om0_vlm_training import load_manifest
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
@@ -87,7 +90,10 @@ class VLMDataAndTrainingTests(unittest.TestCase):
                 load_manifest(manifest)
 
     def test_one_step_training_writes_a_real_checkpoint(self):
-        from PIL import Image
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is required for image-training tests")
         from om0_vlm_training import train
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)

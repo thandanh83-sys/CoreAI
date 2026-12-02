@@ -2,7 +2,7 @@ const CAPABILITIES = Object.freeze([
   { id: "vision-understanding", domain: "vision", inputs: ["image"], outputs: ["description", "visual_qa"], providers: ["deepseek-vl2", "qwen-vl", "llava"], status: "adapter_required" },
   { id: "document-ocr", domain: "document", inputs: ["image", "pdf", "document"], outputs: ["text", "layout", "tables", "math"], providers: ["deepseek-ocr", "paddleocr", "transformers-ocr"], status: "adapter_required" },
   { id: "image-generation", domain: "image_generation", inputs: ["text"], outputs: ["image"], providers: ["janus-pro", "diffusers"], status: "adapter_required" },
-  { id: "code-intelligence", domain: "code", inputs: ["text", "repository"], outputs: ["code", "patch", "tests"], providers: ["deepseek-coder", "openai-compatible"], status: "adapter_required" },
+  { id: "code-intelligence", domain: "code", inputs: ["text", "repository"], outputs: ["code", "patch", "tests"], providers: ["openmind-native-om0", "deepseek-coder"], status: "adapter_required" },
   { id: "formal-mathematics", domain: "formal_math", inputs: ["text", "lean"], outputs: ["lean_proof", "verification"], providers: ["deepseek-prover", "lean4"], status: "adapter_required" },
   { id: "semantic-retrieval", domain: "retrieval", inputs: ["text", "image"], outputs: ["embedding", "ranked_results"], providers: ["sentence-transformers", "bge", "voyage-compatible"], status: "adapter_required" },
   { id: "speech-recognition", domain: "speech", inputs: ["audio"], outputs: ["transcript"], providers: ["whisper", "transformers-asr"], status: "adapter_required" },

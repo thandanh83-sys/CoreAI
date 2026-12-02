@@ -24,7 +24,7 @@ if (directExecution) {
     })
     .catch(error => {
       process.stderr.write("OpenMind CLI failed: " + (error?.message || String(error)) + "\n");
-      process.stderr.write("Check that the model server is running and the selected model is installed.\n");
+      process.stderr.write("Check that a trained local OM-0 checkpoint is installed and that the native worker can load it.\n");
       process.exitCode = 1;
     });
 }

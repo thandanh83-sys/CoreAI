@@ -25,7 +25,7 @@ flowchart TB
   UR <--> REG
   subgraph INTELLIGENCE["INTELLIGENCE PLANE · GENERATION & SPECIALISTS"]
     CONV["GenerativeConversation / GenerativeAI"]
-    PROVIDER["ModelProviderRouter + configured provider"]
+    PROVIDER["ModelProviderRouter + native OM-0 worker"]
     KNOW["LocalTextSearch / KnowledgeGraph / Memory"]
     MEDIA["MediaCapabilityRouter + multimodal adapters"]
     SKILLS["Agent/Bot Skill + Prompt resources · approval-gated"]

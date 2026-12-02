@@ -1,5 +1,4 @@
 import json
-import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -260,25 +259,6 @@ class StarterCorpusTests(unittest.TestCase):
         self.assertGreater(len(_read_corpus(corpus_dir, ByteTokenizer())), 1000)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
-class OM0ServerLanguageContractTests(unittest.TestCase):
-    def test_optional_bcp47_language_tags(self):
-        from om0_server import validate_language_tag
-        self.assertEqual(validate_language_tag("vi", "input_language"), "vi")
-        self.assertEqual(validate_language_tag("zh-Hans", "output_language"), "zh-Hans")
-        self.assertIsNone(validate_language_tag(None, "input_language"))
-
-    def test_invalid_language_tags_are_rejected(self):
-        from om0_server import validate_language_tag
-        for value in ("", "not a language", "en/" + "x" * 40, 123):
-            with self.subTest(value=value):
-                with self.assertRaises(ValueError):
-                    validate_language_tag(value, "output_language")
-
-
 @unittest.skipIf(torch is None, "PyTorch is not installed in this test environment")
 class HybridMoEModelTests(unittest.TestCase):
     def setUp(self):
@@ -320,20 +300,12 @@ class HybridMoEModelTests(unittest.TestCase):
             HybridConfig(n_routed_experts=4, top_k_experts=5).validate()
 
 
-class OM0ServerAuthenticationTests(unittest.TestCase):
-    def test_bearer_auth_is_optional_for_loopback_and_constant_time_when_configured(self):
-        from om0_server import is_authorized
-        self.assertTrue(is_authorized(None, None))
-        self.assertTrue(is_authorized("Bearer local-secret", "local-secret"))
-        self.assertFalse(is_authorized("Bearer wrong", "local-secret"))
-        self.assertFalse(is_authorized(None, "local-secret"))
-        self.assertFalse(is_authorized("local-secret", "local-secret"))
-
-    def test_non_loopback_server_requires_a_host_managed_token(self):
-        from types import SimpleNamespace
-        from unittest.mock import patch
+class OM0ServerRetirementTests(unittest.TestCase):
+    def test_http_server_entrypoint_is_fail_closed(self):
         from om0_server import serve
-        args = SimpleNamespace(host="0.0.0.0", host_port=8765, device="cpu", checkpoint="missing.pt")
-        with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaisesRegex(RuntimeError, "TOKEN with at least 32 characters is required"):
-                serve(args)
+        with self.assertRaisesRegex(RuntimeError, "HTTP inference server is retired"):
+            serve(None)
+
+
+if __name__ == "__main__":
+    unittest.main()

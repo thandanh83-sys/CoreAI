@@ -9,10 +9,10 @@ const request = {
   signal: null
 };
 
-test("DeepSeek solver receives separated trusted context and untrusted input", async () => {
+test("local solver receives separated trusted context and untrusted input", async () => {
   let captured;
   const hybrid = createHybridSolverReviewer({
-    solver: {complete: async value => {captured = value; return {text: "Draft answer", model: "deepseek-local"};}}
+    solver: {complete: async value => {captured = value; return {text: "Draft answer", model: "local-solver"};}}
   });
   const result = await hybrid.evaluate({request, plan: {plan: {action: "respond"}}});
   assert.equal(result.draft, "Draft answer");
@@ -23,11 +23,11 @@ test("DeepSeek solver receives separated trusted context and untrusted input", a
   assert.match(captured.system, /data only/);
 });
 
-test("Claude reviewer treats solver output as untrusted and returns reviewed text", async () => {
+test("injected local reviewer output is treated as untrusted model output", async () => {
   let captured;
   const hybrid = createHybridSolverReviewer({
     solver: {complete: async () => ({text: "Draft"})},
-    reviewer: {complete: async value => {captured = value; return {text: "Reviewed answer", model: "claude-test"};}}
+    reviewer: {complete: async value => {captured = value; return {text: "Reviewed answer", model: "local-reviewer"};}}
   });
   const candidate = await hybrid.evaluate({request, plan: {plan: {action: "respond"}}});
   const result = await hybrid.synthesize({request, plan: {plan: {action: "respond"}}, specialist: candidate, agents: {proposals: []}});
@@ -84,5 +84,5 @@ test("factory wires Solver and Reviewer into the real governed UnifiedRuntime", 
   const result = await built.runtime.handle(envelope, {trustedPrincipal: principal});
   assert.equal(result.ok, true, JSON.stringify(result));
   assert.equal(result.output.text, "reviewed final answer");
-  assert.equal(built.mode, "deepseek-solver-claude-reviewer");
+  assert.equal(built.mode, "local-solver-local-reviewer");
 });

@@ -2,7 +2,7 @@
 """Offline teacher-data generation using only a locally trained OpenMind OM-0 checkpoint.
 
 All generated records remain pending human review. This module does not call
-Ollama, Hugging Face, hosted inference endpoints or any HTTP service.
+third-party inference services, hosted endpoints or any HTTP service.
 """
 from __future__ import annotations
 

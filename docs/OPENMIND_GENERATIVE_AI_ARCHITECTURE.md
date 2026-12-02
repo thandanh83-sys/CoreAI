@@ -147,7 +147,7 @@ The built-in adapters cover PNG/JPEG/WebP/GIF description, MPEG/WAV/OGG/WebM tra
 | Plan approval and HostAgent execution | Implemented with limits | Trusted host verifier, policies, handlers and audit hooks must be injected |
 | Multimodal processing | Implemented with limits | Built-in PostgreSQL asset store and authenticated upload route; image/audio/text-document adapters are opt-in; PDF/video remain separate adapters |
 | Platform Profiler and Ingress Security Proxy | Implemented with limits | Default request pipeline runs both stages; production requires distributed-audit health before request processing; these are not a network firewall/WAF |
-| Network ingress/egress proxy | Not provided by this application runtime | Model gateway is a separate narrow loopback adapter; catalog proxy entries are not deployed proxies |
+| Network ingress/egress proxy | Not provided by this application runtime | Model inference uses native private stdio; catalog proxy entries and retired model-gateway code are not deployed inference proxies |
 | Shared transactional audit ledger | Adapter implemented; deployment configured | PostgreSQL row-lock/transaction adapter plus schema and real PostgreSQL CI test; production DB, backup and permissions are deployment-owned |
 | Async distributed job execution | Not implemented | Requires a queue/worker adapter |
 | Production deployment baseline | Implemented with limits | Docker, Compose, restricted DB roles, repeatable migrations, authenticated API, Caddy/firewall preflight and readiness are provided; live host deployment, real IdP/provider/approval secrets, WAF and independent penetration test remain external gates |
@@ -168,7 +168,7 @@ Run the broader repository workflow:
 # GitHub Actions: OpenMind Checks
 ```
 
-A passing CI job now includes the real PostgreSQL ledger integration test. It still does not prove the security of the external authentication or execution extensions, production TLS/WAF configuration, live provider credentials, network isolation, disaster recovery or penetration-test results. Run the deployment readiness endpoint only after those extensions are installed.
+A passing CI job now includes the real PostgreSQL ledger integration test. It still does not prove the security of the external authentication or execution extensions, production TLS/WAF configuration, host network isolation, disaster recovery or penetration-test results. Run the deployment readiness endpoint only after those extensions are installed.
 
 
 ## 9. Native capability execution

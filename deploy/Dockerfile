@@ -20,6 +20,7 @@ RUN python3 -m venv /opt/openmind/.venv \
 COPY CATALOG ./CATALOG
 COPY agents ./agents
 COPY library ./library
+RUN mkdir -p artifacts
 
 RUN chown -R node:node /opt/openmind
 USER node

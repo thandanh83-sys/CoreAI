@@ -6,7 +6,7 @@ OpenMind sử dụng các upstream training framework như backend chuyên biệ
 ## Luồng huấn luyện chuẩn
 Dataset nguồn có giấy phép -> Dolma / DataTrove / LLM360 data-prep -> dataset đã lọc + manifest nguồn gốc + train/validation split -> OLMo-core / Nanotron / LLM360 / GPT-NeoX / Megatron-LM -> checkpoint + tokenizer/config + optimizer state + metrics -> TRL (khi phù hợp) -> model-specific conversion/serving adapter -> ModelProviderRouter -> OpenMind agent systems, capabilities, memory and clients.
 
-OM-0 native vẫn là nhánh riêng: corpus được duyệt -> byte tokenizer openmind-byte-v1 -> openmind-om0-byte -> checkpoint openmind-om0-v1 -> OM-0 local server. Không gán checkpoint bên ngoài cho OM-0.
+OM-0 native vẫn là nhánh riêng: corpus được duyệt -> byte tokenizer openmind-byte-v1 -> openmind-om0-byte -> checkpoint openmind-om0-v1 -> native OM-0 worker. Không gán checkpoint bên ngoài cho OM-0.
 
 ## Vai trò backend
 | Vai trò | Backend | Công dụng |
@@ -50,5 +50,5 @@ Lệnh validate chỉ kiểm tra contract và trạng thái submodule; không t�
 1. Chọn một stack pre-training duy nhất cho model đầu tiên; không cài mọi framework cùng lúc.
 2. Chọn dataset subset nhỏ có license/provenance rõ ràng; tách train/validation/test.
 3. Chạy smoke test trên phần cứng thực tế; lưu config, source commit, dataset fingerprint, tokenizer ID và checkpoint metadata.
-4. Tích hợp model server qua adapter tương thích; giữ router provider-neutral.
+4. Tích hợp checkpoint qua native worker; giữ các backend nghiên cứu tách khỏi canonical runtime.
 5. Benchmark chất lượng, độ trễ, bộ nhớ, robustness và regressions trước khi thay model mặc định.

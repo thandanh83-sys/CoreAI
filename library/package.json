@@ -13,6 +13,7 @@
     "ai:ask": "node data_and_model_adapters/model_provider_router/index.js ask",
     "ai:plan": "node data_and_model_adapters/model_provider_router/index.js plan",
     "ai:health": "node data_and_model_adapters/model_provider_router/index.js health",
+    "test:local-only": "node --test data_and_model_adapters/model_provider_router/tests/LocalOnlyArchitecture.test.js",
     "hybrid:train": "python -m foundation_models.hybrid_moe_lm train",
     "hybrid:status": "python -m foundation_models.hybrid_moe_lm status",
     "test:speech": "node --test data_and_model_adapters/local_speech_runtime/tests/LocalSpeechRuntime.test.js",

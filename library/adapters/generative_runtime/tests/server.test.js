@@ -11,6 +11,13 @@ async function withServer(options, run) {
   finally { await new Promise(resolve => server.close(resolve)); }
 }
 
+async function waitFor(predicate, timeoutMs = 1000) {
+  const deadline = Date.now() + timeoutMs;
+  while (!predicate() && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+}
+
 const envelope = {
   schemaVersion: "1.0",
   requestId: "api-request-1",
@@ -234,7 +241,7 @@ test("mounts the authenticated federation transport behind the internal HTTP end
     });
     const source=sender.connect("agent:a");
     source.send({kind:"event",type:"agent.message",from:"agent:a",to:"agent:b",data:{text:"arrived through the API"},requestId:"server-ingress-1"});
-    await new Promise(resolve=>setTimeout(resolve,20));
+    await waitFor(() => received !== null);
     assert.equal(received?.data?.text,"arrived through the API");
     const wrongMethod=await fetch(base+"/internal/federation/messages");
     assert.equal(wrongMethod.status,405);

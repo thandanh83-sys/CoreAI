@@ -129,9 +129,9 @@ Prompt Linter Core là logic kiểm định; Prompt Linter Agent chỉ là facad
 - Có `VectorSimilarityIndex` cho vector đã có sẵn; chưa có embedding model, text-to-embedding pipeline hay persistent vector database.
 - UnifiedMemory hiện là local provenance fact ledger và ExperienceArchive là execution metadata archive; chưa có vector/semantic retrieval, distributed memory, automatic consolidation hay continual model learning.
 - Các module ML mới là thuật toán cổ điển có contract/test; chưa có neural-network training stack hoặc model weights.
-- Đã có provider HTTP tương thích OpenAI Chat Completions và facade hội thoại nhiều lượt, có thể nối model server cục bộ qua createOpenMindMaster({ openAICompatible }); đây là mã runtime, chưa chứng minh model server/trọng số đã được cài trên máy host.
+- Đã có native OM-0 provider và facade hội thoại nhiều lượt; provider HTTP tương thích OpenAI chỉ còn là compatibility boundary fail-closed, không được dùng để nối model server.
 - TransformersJSPipelineAdapter vẫn là adapter tùy chọn, manifest disabled; không tự tải runtime/model weights.
-- Agent vẫn được discovery theo catalog; khi host cấu hình model server, GenerativeAI và GenerativeConversation dùng chung provider/Core, còn GenerativePlanCreator sinh DAG từ capability đang đăng ký. Không cấu hình provider thì hệ thống trả trạng thái unavailable thay vì giả lập inference.
+- Agent vẫn được discovery theo catalog; GenerativeAI và GenerativeConversation dùng native OM-0 provider/Core, còn GenerativePlanCreator sinh DAG từ capability đang đăng ký. Thiếu checkpoint thì hệ thống trả trạng thái unavailable thay vì giả lập inference hoặc fallback mạng.
 - `NetworkPolicyAgent` hiện là read-only static analysis, trạng thái cần adaptation; không được xem là hệ thống bảo mật đã kiểm định.
 
 ## 9. Build và kiểm thử
