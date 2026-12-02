@@ -5,6 +5,7 @@ ENV/
 
 # Local training outputs and private datasets
 /artifacts/
+/training-assets/cache/
 *.pt
 *.safetensors
 *.gguf
