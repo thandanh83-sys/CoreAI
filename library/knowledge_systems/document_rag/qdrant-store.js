@@ -26,7 +26,8 @@ export class QdrantDocumentVectorStore{
   if(typeof fetchImpl!=="function")throw new TypeError("fetchImpl is required");
   if(!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>120000)throw new RangeError("timeoutMs is invalid");
   if(!Number.isInteger(maxResults)||maxResults<1||maxResults>50000)throw new RangeError("maxResults is invalid");
-  this.collection=collection;this.apiKey=apiKey;this.fetchImpl=fetchImpl;this.timeoutMs=timeoutMs;this.maxResults=maxResults;
+  if(vectorSize!==null&&(!Number.isInteger(vectorSize)||vectorSize<1||vectorSize>65536))throw new RangeError("vectorSize is invalid");
+  this.collection=collection;this.apiKey=apiKey;this.fetchImpl=fetchImpl;this.timeoutMs=timeoutMs;this.maxResults=maxResults;this.vectorSize=vectorSize;
  }
  async request(path,{method="POST",body=null,signal=null}={}){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),this.timeoutMs);
@@ -65,6 +66,16 @@ export class QdrantDocumentVectorStore{
   return matches.filter(item=>item&&item.payload&&item.payload.tenantId===tenantId&&(documentId===null||item.payload.documentId===documentId))
    .map(item=>({id:item.payload.chunkId,score:item.score,metadata:item.payload}))
    .filter(item=>!filter||filter(item.metadata,item.id));
+ }
+ async healthCheck({signal=null}={}){
+  try{
+   const info=await this.request("/collections/"+encodeURIComponent(this.collection),{method:"GET",signal});
+   const vectors=info?.config?.params?.vectors;
+   const size=Number.isInteger(vectors?.size)?vectors.size:null;
+   if(!info||typeof info.status!=="string")return {ok:false,status:"invalid_response",code:"QDRANT_COLLECTION_UNAVAILABLE"};
+   if(this.vectorSize!==null&&size!==this.vectorSize)return {ok:false,status:"vector_size_mismatch",code:"QDRANT_VECTOR_SIZE_MISMATCH"};
+   return {ok:true,status:"ready",collection:this.collection,vectorSize:size};
+  }catch{return {ok:false,status:"unavailable",code:"QDRANT_UNAVAILABLE"};}
  }
  async deleteDocument({tenantId,documentId,signal=null}={}){
   if(!ID.test(tenantId||"")||!ID.test(documentId||""))throw new TypeError("tenantId and documentId are required");
