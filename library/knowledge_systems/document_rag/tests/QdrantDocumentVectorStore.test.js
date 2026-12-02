@@ -34,3 +34,16 @@ test("Qdrant adapter rejects insecure remote endpoints",()=>{
  assert.throws(()=>new QdrantDocumentVectorStore({baseURL:"http://qdrant.example.com"}),TypeError);
  assert.throws(()=>new QdrantDocumentVectorStore({baseURL:"https://user:pass@qdrant.example.com"}),TypeError);
 });
+
+test("Qdrant readiness checks collection health and configured embedding dimensions",async()=>{
+ const store=new QdrantDocumentVectorStore({
+  baseURL:"http://localhost:6333",vectorSize:768,
+  fetchImpl:async()=>response({status:"ok",result:{status:"green",config:{params:{vectors:{size:768}}}}})
+ });
+ assert.equal((await store.healthCheck()).ok,true);
+ const mismatch=new QdrantDocumentVectorStore({
+  baseURL:"http://localhost:6333",vectorSize:1024,
+  fetchImpl:async()=>response({status:"ok",result:{status:"green",config:{params:{vectors:{size:768}}}}})
+ });
+ assert.equal((await mismatch.healthCheck()).code,"QDRANT_VECTOR_SIZE_MISMATCH");
+});
