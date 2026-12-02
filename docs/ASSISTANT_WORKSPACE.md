@@ -2,67 +2,34 @@
 
 ## Phạm vi
 
-`assistant.html` là giao diện chat tĩnh, dùng chung canonical API của `OpenMindGenerativeRuntime`. Giao diện không tự chạy model trong trình duyệt và không giả lập câu trả lời khi API/model không sẵn sàng.
+assistant.html là giao diện web tĩnh. Phần inference không chạy trong trình duyệt: ứng dụng backend khởi tạo OpenMind runtime, còn runtime gọi checkpoint OM-0 trên cùng máy bằng worker Python/PyTorch qua stdin/stdout. Worker không mở model HTTP server và không gọi API AI bên ngoài.
+
+Các route HTTP như GET /v1/session, POST /v1/requests và POST /v1/assets là API của **ứng dụng OpenMind** để giao diện web giao tiếp với host. Chúng không phải endpoint model và không chuyển tiếp prompt đến nhà cung cấp AI.
 
 ## Thành phần
 
-- `assistant.html`, `css/assistant.css`, `js/assistant.js`: workspace giao diện tối, responsive, chat text, phiên hội thoại, upload tài liệu/ảnh/âm thanh theo loại máy chủ hỗ trợ.
-- `GET /v1/session`: xác thực qua host adapter và trả principal tối thiểu để frontend gắn đúng actor vào request.
-- `POST /v1/requests`: gửi envelope chuẩn vào `runtime.handle()`.
-- `POST /v1/assets?mediaType=image|audio|document`: upload đã xác thực, trả opaque asset reference.
-- CORS chỉ mở cho origin được liệt kê trong `OPENMIND_ALLOWED_ORIGINS`.
+- assistant.html, css/assistant.css, js/assistant.js: giao diện chat và upload.
+- OpenMindGenerativeRuntime: nhận envelope từ ứng dụng, áp dụng host auth/governance rồi gọi GenerativeAI.
+- native-om0-provider.js: tạo worker cục bộ với Python/PyTorch và checkpoint trên máy.
+- UnifiedMemory: bộ nhớ bền vững tách biệt; phải cấu hình storage và scope.
+- local_speech_runtime: adapters tùy chọn whisper.cpp/Piper.
+- Remote vision/STT/TTS adapters và model HTTP gateway: đã bị vô hiệu hóa.
 
 ## Cấu hình
 
-1. Triển khai API theo [deploy/README.md](../deploy/README.md). Cần host adapter xác thực thật, audit PostgreSQL, checkpoint OM-0 đã huấn luyện và các extension cần thiết.
-2. Đặt `OPENMIND_ALLOWED_ORIGINS` bằng danh sách origin frontend chính xác, phân tách dấu phẩy. Ví dụ GitHub Pages: `https://thandanh83-sys.github.io`. Không thêm dấu `/` cuối.
-3. Trong trang [AI Workspace](../assistant.html), mở Cài đặt, nhập API base URL (ví dụ `https://api.example.com`). Nếu host adapter dùng bearer token, nhập token cho tab hiện tại.
-4. Chọn “Lưu & kết nối”. UI gọi `GET /v1/session` để lấy principal đã xác thực. Sau đó gửi chat qua `POST /v1/requests`.
+1. Huấn luyện và kiểm tra artifacts/openmind-om0.pt theo Native Generative Runtime.
+2. Cài PyTorch vào Python environment mà Node worker sẽ dùng; đặt OPENMIND_PYTHON và OPENMIND_CHECKPOINT_PATH.
+3. Cấu hình host auth/execution adapters, audit và CORS cho ứng dụng.
+4. Mở workspace và kết nối tới backend OpenMind của chính bạn. API base URL ở đây là URL ứng dụng, không phải URL model. Không nhập API key của OpenAI/Gemini/Claude.
 
-Token nhập ở UI chỉ được giữ trong bộ nhớ của tab; chỉ API base URL được lưu cục bộ. Credential model luôn ở máy chủ. Nếu API dùng cookie phiên, yêu cầu HTTPS và cấu hình cookie/CORS phù hợp.
+## Media
 
-## Model server native của OpenMind
+Tải tệp không đồng nghĩa model hiểu được tệp đó. Text document processing chỉ khả dụng nếu pipeline local tương ứng được đăng ký. STT/TTS cần whisper.cpp/Piper và model file đã cài. Remote media inference đã bị khóa; vision local chưa có bài kiểm thử hoàn chỉnh nên không được quảng bá là sẵn sàng.
 
-Runtime mặc định không gọi Ollama, OpenAI, Groq, Hugging Face Inference API hay dịch vụ suy luận bên ngoài. `ModelProviderRouter` trỏ tới OM-0 của OpenMind: `http://127.0.0.1:8765/v1` khi chạy cùng máy; Docker Compose dùng riêng hostname nội bộ `om0-model:8765` trên private network và bearer token do host quản lý.
+## Memory và riêng tư
 
-Huấn luyện checkpoint bằng corpus bạn có quyền sử dụng, sau đó chạy `python -m foundation_models.openmind_lm status --checkpoint artifacts/openmind-om0.pt` để xác minh. Chỉ khi trạng thái checkpoint hợp lệ mới khởi chạy server bằng `python -m foundation_models.openmind_lm serve --checkpoint artifacts/openmind-om0.pt --host-port 8765`. Với triển khai container, đặt checkpoint tại `OPENMIND_OM0_CHECKPOINT_DIR/openmind-om0.pt` và cấu hình `OPENMIND_MODEL_SERVER_TOKEN`. Server bắt buộc bearer token khi bind ngoài loopback.
+Chat history mặc định của GenerativeConversation là RAM-only; nó không tự trở thành lịch sử bền vững sau khi backend restart. Nếu bật UnifiedMemory, phải xác minh adapter lưu trữ, tenant/scope isolation, retention và quyền xóa. Không tự động gửi hội thoại/tệp tới model provider bên ngoài.
 
-OM-0 hiện là mô hình byte-level nhỏ, tự khởi tạo và tự huấn luyện; starter corpus trong repo chỉ phục vụ thử nghiệm, không chứng minh chất lượng trợ lý cấp thương mại. Không có checkpoint huấn luyện sẵn được commit. Vì vậy API trả trạng thái lỗi nếu checkpoint chưa tồn tại thay vì giả vờ model đã sẵn sàng.
+## Giới hạn
 
-## Voice local với whisper.cpp và Piper
-
-OpenMind có adapter local tại [`library/data_and_model_adapters/local_speech_runtime/`](../library/data_and_model_adapters/local_speech_runtime/). Adapter đăng ký vào `MediaCapabilityRouter` hiện có, không tạo một pipeline hội thoại riêng.
-
-1. Cài whisper.cpp và Piper trên máy/container API bằng quy trình quản lý phần mềm của bạn; tự xác minh nguồn binary, checksum và license.
-2. Đặt các biến `OPENMIND_WHISPER_EXECUTABLE`, `OPENMIND_WHISPER_MODEL_PATH`, `OPENMIND_PIPER_EXECUTABLE`, `OPENMIND_PIPER_MODEL_PATH` trong môi trường host. Các đường dẫn phải là đường dẫn tuyệt đối bên trong container API.
-3. Giữ `OPENMIND_MEDIA_ENABLED=true` và cấu hình asset storage. Nếu đặt một trong bốn biến local speech thì phải đặt đủ cả bốn; host adapter sẽ từ chối cấu hình thiếu.
-4. Khởi động lại API và chạy thử audio end-to-end. Adapter local được ưu tiên hơn adapter tương thích OpenAI cho tác vụ STT/TTS.
-
-Adapter gọi executable trực tiếp, không dùng shell, không tự tải model, giới hạn kích thước và thời gian xử lý, dùng thư mục tạm riêng và xóa dữ liệu tạm sau mỗi lần gọi. Chỉ host được tin cậy mới được cấu hình executable/model path; tuyệt đối không nhận các đường dẫn này từ request của trình duyệt.
-
-Tích hợp này cung cấp local STT và local TTS ở tầng media. Nó **không** tự cài binary/model, không triển khai wake word/openWakeWord, và không khiến LLM tự động chạy local. Phần LLM text có thể chạy hoàn toàn trong OM-0 server nội bộ; STT/TTS vẫn là adapter riêng và chưa phải mô hình speech do OpenMind tự huấn luyện.
-
-Chạy riêng bộ kiểm thử adapter:
-
-```bash
-npm --prefix library run test:speech
-```
-
-## Chạy local
-
-Chạy model server tương thích OpenAI trên máy host theo [AI Generative Runtime](AI_GENERATIVE_RUNTIME.md), sau đó khởi chạy API bằng host adapter thật đã cấu hình. Docker Compose sẽ khởi chạy service OM-0 riêng trên private network; checkpoint phải được huấn luyện và mount trước khi deploy. Không dùng dummy authenticator hoặc mock approval để bật production. API hiện không tự động cung cấp danh tính người dùng hoặc quyền thực thi nếu host chưa cấu hình.
-
-## Trạng thái và giới hạn hiện tại
-
-- Conversation memory của generative runtime mặc định là in-memory; lịch sử UI chỉ tồn tại trong tab đang mở.
-- Upload chỉ chấp nhận PNG/JPEG/WebP/GIF, MPEG/WAV/OGG/WebM và plain text/Markdown/CSV/JSON theo API hiện tại. PDF/video không được frontend tuyên bố hỗ trợ.
-- Xử lý ảnh/âm thanh yêu cầu media adapter tương ứng được cấu hình trên host. Có asset storage không đồng nghĩa đã có model vision/transcription.
-- Giao diện chỉ hỗ trợ trả lời hội thoại `generative.reply`; lập kế hoạch và thực thi tác vụ vẫn cần luồng phê duyệt riêng, chưa được bật trong composer.
-- Readiness xanh không thay thế kiểm thử inference thực tế; phải xác minh model/provider thật trên môi trường triển khai.
-
-
-## Ghi âm giọng nói trên workspace
-
-Workspace có nút ghi âm tùy chọn trong composer. Trình duyệt chỉ xin quyền micro sau thao tác rõ ràng của người dùng; nhấn lần nữa để dừng. Bản ghi được thêm vào danh sách tệp đính kèm, sau đó người dùng chủ động gửi như một audio asset qua endpoint đã xác thực. Hỗ trợ ghi âm phụ thuộc vào `MediaRecorder`, quyền micro và HTTPS (hoặc localhost).
-
-Đây là **capture phía trình duyệt**, không phải STT chạy cục bộ. Việc phiên âm yêu cầu `OPENMIND_MEDIA_ENABLED=true` hoặc một host audio adapter tương đương được cấu hình và kiểm tra thực tế. API xử lý audio theo hợp đồng modality hiện có; nếu thiếu adapter, request phải trả lỗi unavailable thay vì giả lập phiên âm. Chưa có bằng chứng repository đã cài whisper.cpp, piper-tts hay openWakeWord; các tích hợp đó vẫn là công việc riêng, cần dependency/model/license review và smoke test trên host.
+Giao diện web vẫn cần kết nối tới backend ứng dụng; đây là kết nối tới dịch vụ OpenMind do chủ hệ thống quản lý. Nếu mục tiêu là một ứng dụng desktop/offline hoàn toàn, cần đóng gói backend/runtime cùng máy và dùng loopback hoặc IPC riêng cho giao diện. Hiện tại chưa có bằng chứng rằng tất cả adapters, storage, auth và vision đã vượt qua kiểm thử air-gap trên máy đích.
