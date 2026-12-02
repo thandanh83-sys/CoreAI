@@ -3,6 +3,30 @@ import {Buffer} from "node:buffer";
 const isRecord=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
 const TOOL_NAME=/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/;
 const MAX_ARGUMENT_BYTES=64*1024;
+function validSchema(schema,depth=0){
+ if(!isRecord(schema)||depth>8||schema.type!=="object"||!isRecord(schema.properties))return false;
+ if(schema.required!==undefined&&(!Array.isArray(schema.required)||schema.required.some(key=>typeof key!=="string"||!Object.prototype.hasOwnProperty.call(schema.properties,key))))return false;
+ if(schema.additionalProperties!==undefined&&schema.additionalProperties!==false)return false;
+ return Object.entries(schema.properties).every(([key,field])=>key.length>0&&isRecord(field)&&["string","number","integer","boolean","array","object"].includes(field.type)&&
+  (field.type!=="object"||validSchema(field,depth+1))&&(field.type!=="array"||isRecord(field.items)&&["string","number","integer","boolean"].includes(field.items.type)));
+}
+function validArguments(value,schema){
+ if(!isRecord(value))return false;
+ const properties=schema?.properties||{};
+ if(Object.keys(value).some(key=>!Object.prototype.hasOwnProperty.call(properties,key)))return false;
+ if((schema?.required||[]).some(key=>!Object.prototype.hasOwnProperty.call(value,key)))return false;
+ for(const [key,item] of Object.entries(value)){
+  const rule=properties[key];
+  if(rule.enum&&!rule.enum.some(option=>option===item))return false;
+  if(rule.type==="string"&&(typeof item!=="string"||(rule.maxLength!==undefined&&item.length>rule.maxLength)))return false;
+  if(rule.type==="number"&&(typeof item!=="number"||!Number.isFinite(item)))return false;
+  if(rule.type==="integer"&&!Number.isSafeInteger(item))return false;
+  if(rule.type==="boolean"&&typeof item!=="boolean")return false;
+  if(rule.type==="array"&&(!Array.isArray(item)||(rule.maxItems!==undefined&&item.length>rule.maxItems)))return false;
+  if(rule.type==="object"&&!validArguments(item,rule))return false;
+ }
+ return true;
+}
 
 /**
  * Policy-enforcing bridge around a host-owned MCP transport.
@@ -22,7 +46,7 @@ export class McpToolBridge{
   this.transport=transport;this.authorize=authorize;this.verifyApproval=verifyApproval;this.policies=new Map();this.allowedTools=new Set(allowedTools);
   for(const [name,policy] of Object.entries(policies)){
    if(!TOOL_NAME.test(name)||!isRecord(policy)||!["read","write"].includes(policy.effect))throw new TypeError("invalid MCP tool policy: "+name);
-   this.policies.set(name,Object.freeze({effect:policy.effect,approvalRequired:policy.effect==="write"||policy.approvalRequired===true}));
+   if(policy.inputSchema!==undefined&&!validSchema(policy.inputSchema))throw new TypeError("invalid local MCP input schema: "+name);\n   this.policies.set(name,Object.freeze({effect:policy.effect,approvalRequired:policy.effect==="write"||policy.approvalRequired===true,inputSchema:policy.inputSchema||{type:"object",properties:{},additionalProperties:false}}));
   }
   this.timeoutMs=timeoutMs;this.maxCallsPerRequest=maxCallsPerRequest;this.maxResultBytes=maxResultBytes;this.callsByRequest=new Map();
  }
@@ -30,7 +54,7 @@ export class McpToolBridge{
   if(!isRecord(principal)||typeof scopeId!=="string"||!scopeId)return {ok:false,status:"denied",code:"TRUSTED_SCOPE_REQUIRED"};
   if(signal?.aborted)return {ok:false,status:"cancelled",code:"REQUEST_CANCELLED"};
   let authorized=false;
-  try{authorized=await this.authorize({principal,scopeId,requestId:null,toolName:"mcp.discover",effect:"read"})===true;}catch{authorized=false;}
+  try{authorized=await this.authorize({principal,scopeId,requestId,toolName:"mcp.discover",effect:"read"})===true;}catch{authorized=false;}
   if(!authorized)return {ok:false,status:"denied",code:"MCP_DISCOVERY_NOT_AUTHORIZED"};
   let tools;
   try{tools=await this.transport.listTools({signal});}catch{return {ok:false,status:"unavailable",code:"MCP_DISCOVERY_FAILED"};}
@@ -38,7 +62,7 @@ export class McpToolBridge{
   const available=tools.filter(tool=>isRecord(tool)&&typeof tool.name==="string"&&TOOL_NAME.test(tool.name)&&this.allowedTools.has(tool.name)&&this.policies.has(tool.name));
   return {ok:true,status:"completed",tools:available.map(tool=>({
    name:tool.name,description:typeof tool.description==="string"?tool.description.slice(0,1000):"",
-   inputSchema:isRecord(tool.inputSchema)?tool.inputSchema:{type:"object",properties:{}},
+   inputSchema:policy.inputSchema,
    effect:this.policies.get(tool.name).effect,
    approvalRequired:this.policies.get(tool.name).approvalRequired
   }))};
@@ -71,7 +95,7 @@ export class McpToolBridge{
   const onAbort=()=>controller.abort();
   if(signal?.aborted)controller.abort();else signal?.addEventListener("abort",onAbort,{once:true});
   try{
-   const result=await this.transport.callTool({name,arguments:args,signal:controller.signal});
+   const result=await this.transport.callTool({name,arguments:args,principal,scopeId,requestId,signal:controller.signal});
    const encoded=JSON.stringify(result);
    if(encoded===undefined||Buffer.byteLength(encoded,"utf8")>this.maxResultBytes)return {ok:false,status:"failed",code:"MCP_RESULT_TOO_LARGE"};
    if(controller.signal.aborted)return {ok:false,status:"cancelled",code:"MCP_CALL_CANCELLED"};
