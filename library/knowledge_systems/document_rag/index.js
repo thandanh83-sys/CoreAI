@@ -10,13 +10,16 @@ export function chunkDocumentText(text,{chunkSize=1200,overlap=160,maxChunks=200
  if(!Number.isInteger(chunkSize)||chunkSize<128||chunkSize>10000)throw new RangeError("chunkSize must be between 128 and 10000");
  if(!Number.isInteger(overlap)||overlap<0||overlap>=chunkSize)throw new RangeError("overlap must be smaller than chunkSize");
  if(!Number.isInteger(maxChunks)||maxChunks<1||maxChunks>10000)throw new RangeError("maxChunks is invalid");
- const normalized=text.replace(/\r\n?/g,"\n").trim();
+ const normalized=text.replace(/\r
+?/g,"
+").trim();
  const chunks=[];
  let start=0;
  while(start<normalized.length){
   let end=Math.min(start+chunkSize,normalized.length);
   if(end<normalized.length){
-   const boundary=normalized.lastIndexOf("\n",end);
+   const boundary=normalized.lastIndexOf("
+",end);
    const sentence=normalized.lastIndexOf(". ",end);
    const split=Math.max(boundary,sentence);
    if(split>start+Math.floor(chunkSize*0.55))end=split+1;
@@ -64,7 +67,8 @@ export class DocumentRagPipeline{
    }};
   });
   try{await this.vectorStore.upsertMany(records);}catch{return {ok:false,status:"failed",code:"VECTOR_STORE_WRITE_FAILED"};}
-  return {ok:true,status:"completed",tenantId,documentId,chunkCount:records.length,contentDigest:digest(chunks.map(item=>item.text).join("\\n"))};
+  return {ok:true,status:"completed",tenantId,documentId,chunkCount:records.length,contentDigest:digest(chunks.map(item=>item.text).join("\
+"))};
  }
  async search({tenantId,query,limit=5,documentId=null,signal=null}={}){
   if(!safeId(tenantId))return {ok:false,status:"rejected",code:"INVALID_DOCUMENT_SCOPE"};
@@ -98,6 +102,7 @@ export function createInMemoryDocumentVectorStore(index){
  return {
   async upsertMany(records){index.addMany(records);return records.length;},
   async search(vector,{limit=5,filter=null}={}){return index.search(vector,{limit,filter});},
-  async deleteMany({filter}={}){if(typeof filter!=="function")throw new TypeError("delete filter is required");const ids=[];for(const item of index.records?.values?.()||[])if(filter(item.metadata,item.id))ids.push(item.id);ids.forEach(id=>index.remove(id));return ids.length;},\n  async deleteDocument({tenantId,documentId}={}){return this.deleteMany({filter:metadata=>metadata?.tenantId===tenantId&&metadata?.documentId===documentId});}
+  async deleteMany({filter}={}){if(typeof filter!=="function")throw new TypeError("delete filter is required");const ids=[];for(const item of index.records?.values?.()||[])if(filter(item.metadata,item.id))ids.push(item.id);ids.forEach(id=>index.remove(id));return ids.length;},
+  async deleteDocument({tenantId,documentId}={}){return this.deleteMany({filter:metadata=>metadata?.tenantId===tenantId&&metadata?.documentId===documentId});}
  };
 }
