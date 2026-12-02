@@ -319,7 +319,7 @@ export function createGenerativeApiServer({
           principal,
           requestId: randomUUID().toLowerCase()
         });
-        if (!stored || typeof stored.assetId !== "string" || !/^[a-f0-9-]{36}$/.test(stored.assetId) ||
+        if (!stored || typeof stored.assetId !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(stored.assetId) ||
             typeof stored.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(stored.sha256)) {
           return json(response, 503, {ok: false, code: "MEDIA_ASSET_STORAGE_FAILED"});
         }
