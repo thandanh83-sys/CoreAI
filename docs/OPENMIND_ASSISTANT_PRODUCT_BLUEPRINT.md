@@ -38,7 +38,7 @@ Chuyển repository OpenMind thành một trợ lý AI cá nhân có thể vận
 | Agents & bots | AgentRegistry, MasterCouncil, UnifiedBotRuntime, manifests | Capability readiness, eval cho từng agent, không tự cấp quyền |
 | Memory | ConversationContextMemory (bounded in-memory context), UnifiedMemory (append-only file-backed fact ledger), VersionedStateStore | Multi-user durable deployment, retention/export/delete API, semantic retrieval integration |
 | Knowledge | LocalTextSearch, KnowledgeGraph, Vietnamese Literature, VectorSimilarityIndex, DocumentRagPipeline | Host embedding provider and durable vector-store adapter; RAG evaluation and citation quality |
-| Tools | CapabilityRuntime, playbooks, workflow graph, HostAgent, McpToolBridge | Host-owned MCP transport, reviewed tool schemas, sandboxed execution, approval and audit integration |
+| Tools | CapabilityRuntime, playbooks, workflow graph, HostAgent, McpToolBridge | Host-configured MCP stdio transport, reviewed tool schemas, sandboxed server process, approval and audit integration |
 | Multimodal | MediaCapabilityRouter, MultimodalAdapterRegistry, authenticated asset upload, OpenAI-compatible media adapters, LocalSpeechAdapter | Install local Whisper/Piper binaries and models; connect host media router; add wake-word only after privacy review |
 | Security | Validator, ingress proxy, scope router, safety invariants, audit | Auth provider, tenant isolation, rate/quotas, DLP, security test |
 | Frontend | Static landing page and dark assistant workspace; chat, image/document attachments and push-to-talk client | Persistent cloud history, streaming response UI, browser tests and host-specific auth polish |
