@@ -83,7 +83,7 @@ export class PostgresMediaAssetStore {
   }
 
   async resolveAsset({assetId, mediaType, tenantId = null, principal} = {}) {
-    if (typeof assetId !== "string" || !/^[a-f0-9-]{36}$/.test(assetId) || !MEDIA_TYPES.has(mediaType)) return null;
+    if (typeof assetId !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(assetId) || !MEDIA_TYPES.has(mediaType)) return null;
     const {scopeId, ownerId} = principalScope(principal, tenantId);
     const result = await this.pool.query(
       `SELECT asset_id, scope_id, media_type, content_type, file_name, content, sha256 FROM ${this.tableName} WHERE asset_id=$1 AND scope_id=$2 AND owner_id=$3 LIMIT 1`,
