@@ -273,3 +273,33 @@ test("asset retrieval fails closed when host storage is unavailable or integrity
     assert.equal((await response.json()).code, "MEDIA_ASSET_INTEGRITY_FAILED");
   });
 });
+
+test("allows credentialed CORS only for exact configured origins", async () => {
+  const origin = "https://assistant.example.com";
+  const hostAdapter = {
+    async authenticate() {return {type: "user", id: "user-1", tenantId: "tenant-1"};},
+    async checkReady() {return {ready: true};}
+  };
+  const runtime = {async handle() {return {ok: true};}};
+  await withServer({runtime, hostAdapter, allowedOrigins: [origin]}, async base => {
+    const preflight = await fetch(base + "/v1/assets?mediaType=audio", {
+      method: "OPTIONS",
+      headers: {origin, "access-control-request-method": "POST", "access-control-request-headers": "content-type,x-file-name"}
+    });
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get("access-control-allow-origin"), origin);
+    assert.equal(preflight.headers.get("access-control-allow-credentials"), "true");
+    assert.match(preflight.headers.get("access-control-allow-methods"), /POST/);
+    const health = await fetch(base + "/health/live", {headers: {origin}});
+    assert.equal(health.headers.get("access-control-allow-origin"), origin);
+    const denied = await fetch(base + "/health/live", {headers: {origin: "https://evil.example"}});
+    assert.equal(denied.status, 403);
+  });
+});
+
+test("rejects wildcard and non-origin CORS configuration", () => {
+  const runtime = {async handle() {return {ok: true};}};
+  const hostAdapter = {async authenticate() {return null;}, async checkReady() {return {ready: true};}};
+  assert.throws(() => createGenerativeApiServer({runtime, hostAdapter, allowedOrigins: ["*"]}), TypeError);
+  assert.throws(() => createGenerativeApiServer({runtime, hostAdapter, allowedOrigins: ["https://example.com/path"]}), TypeError);
+});
