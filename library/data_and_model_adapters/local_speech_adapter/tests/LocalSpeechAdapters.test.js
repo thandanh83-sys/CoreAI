@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {writeFile} from "node:fs/promises";
-import {createLocalSpeechAdapters} from "../index.js";
+import {createLocalSpeechAdapters,registerLocalSpeechAdapters} from "../index.js";
+import {MediaCapabilityRouter} from "../../media_capability_router/index.js";
 
 const base={
  whisperExecutable:"/opt/openmind/bin/whisper-cli",
@@ -47,4 +48,21 @@ test("rejects non-absolute executable paths and unsupported audio formats",async
 test("process timeout is surfaced without exposing host errors",async()=>{
  const speech=createLocalSpeechAdapters({...base,runProcess:async()=>{const error=new Error("timeout");error.code="PROCESS_TIMEOUT";throw error;}});
  assert.equal((await speech.transcribe({content:Buffer.from("audio"),contentType:"audio/wav"})).code,"WHISPER_TIMEOUT");
+});
+
+test("local speech adapters register with the existing media capability router",async()=>{
+ const speech=createLocalSpeechAdapters({...base,runProcess:fakeRunner});
+ const router=new MediaCapabilityRouter({
+  resolveAsset:async({assetId,mediaType})=>({assetId,mediaType,content:Buffer.from("audio"),contentType:"audio/wav"})
+ });
+ const ids=registerLocalSpeechAdapters(router,speech);
+ assert.equal(ids.transcriptionId,"whisper-cpp-local");
+ assert.equal(ids.synthesisId,"piper-local");
+ const result=await router.processAssetPart({
+  part:{type:"asset_ref",assetId:"asset-1",mediaType:"audio"},
+  principal:{type:"user",id:"user-1",tenantId:"tenant-1"},
+  requestId:"request-12345678"
+ });
+ assert.equal(result.ok,true);
+ assert.match(result.text,/Xin chào OpenMind/);
 });
