@@ -471,6 +471,7 @@ export class OpenMindGenerativeRuntime {
     requireDistributedAudit = false,
     verifyPlanApproval = null,
     unifiedRuntime = null,
+    contextRetriever = null,
     systemPrompt = DEFAULT_SYSTEM_PROMPT,
     generalAgentCompetencyFramework = defaultGeneralAgentCompetencyFramework,
     capabilityRuntime = null
@@ -518,6 +519,9 @@ export class OpenMindGenerativeRuntime {
     if (unifiedRuntime !== null && typeof unifiedRuntime.handle !== "function") {
       throw new TypeError("unifiedRuntime must implement handle()");
     }
+    if (contextRetriever !== null && typeof contextRetriever.retrieve !== "function") {
+      throw new TypeError("contextRetriever must implement retrieve()");
+    }
     if (!generalAgentCompetencyFramework || typeof generalAgentCompetencyFramework.buildSystemInstructions !== "function" ||
         typeof generalAgentCompetencyFramework.getStatus !== "function") {
       throw new TypeError("generalAgentCompetencyFramework must implement buildSystemInstructions() and getStatus()");
@@ -542,6 +546,7 @@ export class OpenMindGenerativeRuntime {
     this.eventBus = eventBus;
     this.auditLogger = auditLogger || core?.getService?.("auditLogger") || null;
     this.verifyPlanApproval = verifyPlanApproval;
+    this.contextRetriever = contextRetriever;
     this.hostAgent = hostAgent || core?.getService?.("hostAgent") || null;
     this.knowledge = knowledge;
     this.literarySpecialists = knowledge ? new VietnameseLiteratureSpecialistNetwork({
