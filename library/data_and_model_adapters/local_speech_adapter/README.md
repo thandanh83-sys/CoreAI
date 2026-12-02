@@ -11,8 +11,9 @@ This adapter supplies a local-only Whisper.cpp STT function and Piper TTS functi
 
 ## Example
 
-\`\`\`js
-import {createLocalSpeechAdapters} from "./index.js";
+js
+import {createLocalSpeechAdapters, registerLocalSpeechAdapters} from "./index.js";
+import {MediaCapabilityRouter} from "../media_capability_router/index.js";
 
 const speech = createLocalSpeechAdapters({
   whisperExecutable: process.env.OPENMIND_WHISPER_BIN,
@@ -21,13 +22,16 @@ const speech = createLocalSpeechAdapters({
   piperModel: process.env.OPENMIND_PIPER_MODEL
 });
 
+const mediaRouter = new MediaCapabilityRouter({ resolveAsset, storeGeneratedAsset });
+registerLocalSpeechAdapters(mediaRouter, speech);
+
 const transcript = await speech.transcribe({
   content: audioBytes,
   contentType: "audio/wav",
   signal
 });
 const audio = await speech.synthesize({text: "Xin chào OpenMind", signal});
-\`\`\`
+
 
 The caller must enforce tenant authorization before invoking either function. The functions accept bytes/text only, never client-provided paths or commands. Process execution uses shell=false, bounded time/output, temporary directories and cleanup. The adapter does not download binaries/models or expose host paths to clients.
 
