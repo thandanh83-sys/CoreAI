@@ -106,3 +106,5 @@ export function createInMemoryDocumentVectorStore(index){
   async deleteDocument({tenantId,documentId}={}){return this.deleteMany({filter:metadata=>metadata?.tenantId===tenantId&&metadata?.documentId===documentId});}
  };
 }
+
+export {QdrantDocumentVectorStore} from "./qdrant-store.js";
