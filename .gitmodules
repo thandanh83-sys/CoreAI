@@ -366,3 +366,51 @@
 	url = https://github.com/Divyanshu-hash/GitPilot-MCP.git
 	branch = main
 	shallow = true
+
+[submodule "sources/ai-ecosystem/training/olmo-core"]
+	path = sources/ai-ecosystem/training/olmo-core
+	url = https://github.com/allenai/OLMo-core.git
+
+[submodule "sources/ai-ecosystem/training/dolma"]
+	path = sources/ai-ecosystem/training/dolma
+	url = https://github.com/allenai/dolma.git
+
+[submodule "sources/ai-ecosystem/training/amber-train"]
+	path = sources/ai-ecosystem/training/amber-train
+	url = https://github.com/LLM360/amber-train.git
+
+[submodule "sources/ai-ecosystem/training/amber-data-prep"]
+	path = sources/ai-ecosystem/training/amber-data-prep
+	url = https://github.com/LLM360/amber-data-prep.git
+
+[submodule "sources/ai-ecosystem/training/crystalcoder-train"]
+	path = sources/ai-ecosystem/training/crystalcoder-train
+	url = https://github.com/LLM360/crystalcoder-train.git
+
+[submodule "sources/ai-ecosystem/training/crystalcoder-data-prep"]
+	path = sources/ai-ecosystem/training/crystalcoder-data-prep
+	url = https://github.com/LLM360/crystalcoder-data-prep.git
+
+[submodule "sources/ai-ecosystem/training/nanotron"]
+	path = sources/ai-ecosystem/training/nanotron
+	url = https://github.com/huggingface/nanotron.git
+
+[submodule "sources/ai-ecosystem/training/datatrove"]
+	path = sources/ai-ecosystem/training/datatrove
+	url = https://github.com/huggingface/datatrove.git
+
+[submodule "sources/ai-ecosystem/training/trl"]
+	path = sources/ai-ecosystem/training/trl
+	url = https://github.com/huggingface/trl.git
+
+[submodule "sources/ai-ecosystem/training/accelerate"]
+	path = sources/ai-ecosystem/training/accelerate
+	url = https://github.com/huggingface/accelerate.git
+
+[submodule "sources/ai-ecosystem/training/gpt-neox"]
+	path = sources/ai-ecosystem/training/gpt-neox
+	url = https://github.com/EleutherAI/gpt-neox.git
+
+[submodule "sources/ai-ecosystem/training/megatron-lm"]
+	path = sources/ai-ecosystem/training/megatron-lm
+	url = https://github.com/NVIDIA/Megatron-LM.git

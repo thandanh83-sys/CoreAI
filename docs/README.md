@@ -15,6 +15,7 @@ Mục lục tài liệu kiến trúc, HLD, triển khai, governance, kiểm toá
 | [Self-Hosted Assistant Setup](SELF_HOSTED_ASSISTANT_SETUP.md) | Cài đặt OM-0, speech local và memory |
 | [Open LLM Training Ecosystem](OPEN_TRAINING_ECOSYSTEM.md) | Nguồn training code/dữ liệu/checkpoint, phân biệt open training và open weights |
 | [Training Asset Acquisition](../training-assets/README.md) | Cách tải model snapshots, source repositories và datasets tùy chọn |
+| [Pinned Training Sources](../sources/ai-ecosystem/training/README.md) | 12 upstream training/data repositories được pin bằng Git submodule |
 | [Repository Structure](../REPOSITORY_STRUCTURE.md) | Cấu trúc và quyền sở hữu thư mục |
 | [Deployment](../deploy/README.md) | Docker Compose, API và host extensions |
 

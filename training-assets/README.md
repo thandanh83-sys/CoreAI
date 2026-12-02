@@ -19,6 +19,10 @@ This directory defines a **local acquisition workflow** for the research project
 
 This is not a claim that each organization has only one model, or that a selected model exposes all of its original pre-training data. The Hub revision is pinned for repeatability; this fetches files in that revision, not all historical revisions/checkpoints.
 
+## Sources pinned in GitHub
+
+A curated set of 12 current training/data source repositories is now tracked on the OpenMind `main` branch as Git submodules under `sources/ai-ecosystem/training/`. This keeps upstream code at explicit commits without copying large third-party trees into OpenMind's own Git history. See [the source index](../sources/ai-ecosystem/training/README.md) and [source lock](source-lock.json). Initialize those source trees with `git submodule update --init --recursive sources/ai-ecosystem/training`.
+
 ## Setup
 
 From repository root:

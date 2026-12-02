@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "description": "Pinned upstream training source repositories. Git submodule entries in the parent tree are authoritative.",
+  "sources": [
+    {
+      "path": "sources/ai-ecosystem/training/olmo-core",
+      "repository": "https://github.com/allenai/OLMo-core",
+      "commit": "2510b6347c09f4ee93790427deb6aeadf22566c8"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/dolma",
+      "repository": "https://github.com/allenai/dolma",
+      "commit": "669f534823b08d266a8fff01f8a1c916a5a56576"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/amber-train",
+      "repository": "https://github.com/LLM360/amber-train",
+      "commit": "64bc595600324ebb7d6d559af76a8702f0872776"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/amber-data-prep",
+      "repository": "https://github.com/LLM360/amber-data-prep",
+      "commit": "67d914fed9fb692343d5168e5a762ba33e79df1a"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/crystalcoder-train",
+      "repository": "https://github.com/LLM360/crystalcoder-train",
+      "commit": "03efa544085152c3dc54c7d80797046999e78a7b"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/crystalcoder-data-prep",
+      "repository": "https://github.com/LLM360/crystalcoder-data-prep",
+      "commit": "08167bc12f82807039b4c9a6c13d4ad80e78e885"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/nanotron",
+      "repository": "https://github.com/huggingface/nanotron",
+      "commit": "a1d47c7ef0f2442a25871e9d5aa4105313d1c37a"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/datatrove",
+      "repository": "https://github.com/huggingface/datatrove",
+      "commit": "90242a8aae5deba414a84a2eabc13a1141caf773"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/trl",
+      "repository": "https://github.com/huggingface/trl",
+      "commit": "1b8aa524ff8511e35f258e8de1f803acb5897c9b"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/accelerate",
+      "repository": "https://github.com/huggingface/accelerate",
+      "commit": "bcc1fe6c8a53945effd3987caf6ee2069148ae84"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/gpt-neox",
+      "repository": "https://github.com/EleutherAI/gpt-neox",
+      "commit": "1a8424785c9163deafdec6c83f0b79a3eb74c007"
+    },
+    {
+      "path": "sources/ai-ecosystem/training/megatron-lm",
+      "repository": "https://github.com/NVIDIA/Megatron-LM",
+      "commit": "4cd5f80c091830f0c18416349b2a947b8a99b4ba"
+    }
+  ]
+}

@@ -27,6 +27,7 @@ OpenMind là hệ sinh thái AI dạng module. Repository tổ chức foundation
 | [Self-Hosted Assistant Setup](docs/SELF_HOSTED_ASSISTANT_SETUP.md) | Cấu hình OM-0, speech local và memory |
 | [Open LLM Training Ecosystem](docs/OPEN_TRAINING_ECOSYSTEM.md) | OLMo, LLM360, Nanotron, GPT-NeoX và phân biệt training artifacts/open weights |
 | [Training asset acquisition](training-assets/README.md) | Manifest và script tải model snapshots, training sources, dataset tùy chọn |
+| [Pinned training sources](sources/ai-ecosystem/training/README.md) | 12 upstream source repositories được ghim commit bằng Git submodule |
 | [Deployment](deploy/README.md) | Docker Compose, API, OM-0 service và host extensions |
 | [AI resource map](ai/README.md) | Registry Agent, Bot, Skill, Prompt, Expert và AI systems |
 
@@ -70,7 +71,7 @@ Các thành phần nền tảng:
 
 OpenMind có mã nguồn OM-0 và training smoke-test pipeline riêng. OM-0 khởi tạo ngẫu nhiên, không phải checkpoint pretrained thương mại. Xem [hướng dẫn hệ sinh thái training mở](docs/OPEN_TRAINING_ECOSYSTEM.md) để khảo sát các dự án công bố training code, dữ liệu, checkpoint và logs.
 
-Thư mục [training-assets](training-assets/README.md) cung cấp manifest cùng script tải có chọn lọc:
+Thư mục [training-assets](training-assets/README.md) cung cấp manifest cùng script tải có chọn lọc. Các mã nguồn huấn luyện cốt lõi hiện có thêm dưới dạng Git submodule được ghim commit tại [sources/ai-ecosystem/training](sources/ai-ecosystem/training/README.md):
 - Model snapshots đã ghim revision trên Hugging Face.
 - Training/data-preparation frameworks được clone từ repository chính thức; commit thực tế được ghi vào báo cáo.
 - Dataset chỉ tải khi chỉ định tên repo rõ ràng.
