@@ -43,6 +43,7 @@ export function runLocalProcess({command,args,input="",timeoutMs=60000,signal=nu
    finish(null,{exitCode:code,stdout:Buffer.concat(stdout).toString("utf8"),stderr:Buffer.concat(stderr).toString("utf8")});
   });
   signal?.addEventListener("abort",abort,{once:true});
+  if(signal?.aborted){abort();return;}
   child.stdin.end(input);
  });
 }
@@ -94,4 +95,29 @@ export function createLocalSpeechAdapters({
   finally{if(directory)await rm(directory,{recursive:true,force:true}).catch(()=>{});}
  };
  return Object.freeze({transcribe,synthesize,providers:Object.freeze(["whisper.cpp","piper"])});
+}
+
+
+/** Register the local engines with the existing host-owned media router. */
+export function registerLocalSpeechAdapters(mediaRouter,speech,{priority=100}={}){
+ if(!mediaRouter||typeof mediaRouter.register!=="function")throw new TypeError("MediaCapabilityRouter-compatible instance is required");
+ if(!speech||typeof speech.transcribe!=="function"||typeof speech.synthesize!=="function")throw new TypeError("local speech adapters are required");
+ if(!Number.isSafeInteger(priority))throw new TypeError("priority must be a safe integer");
+ const transcriptionId=mediaRouter.register({
+  id:"whisper-cpp-local",mediaTypes:["audio"],operation:"transcribe-audio",priority,enabled:true,
+  handler:async input=>{
+   const result=await speech.transcribe(input);
+   if(!result?.ok||typeof result.text!=="string")throw new Error(result?.code||"WHISPER_TRANSCRIPTION_FAILED");
+   return {text:result.text};
+  }
+ });
+ const synthesisId=mediaRouter.register({
+  id:"piper-local",mediaTypes:["audio"],operation:"synthesize-audio",priority,enabled:true,
+  handler:async input=>{
+   const result=await speech.synthesize(input);
+   if(!result?.ok||!result.content||typeof result.contentType!=="string")throw new Error(result?.code||"PIPER_SYNTHESIS_FAILED");
+   return {content:result.content,contentType:result.contentType};
+  }
+ });
+ return Object.freeze({transcriptionId,synthesisId});
 }
