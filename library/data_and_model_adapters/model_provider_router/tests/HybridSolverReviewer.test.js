@@ -97,7 +97,7 @@ test("factory wires Solver and Reviewer into the real governed UnifiedRuntime", 
     requireReviewer: true
   });
   const result = await built.runtime.handle(envelope, {trustedPrincipal: principal});
-  assert.equal(result.ok, true);
+  assert.equal(result.ok, true, JSON.stringify(result));
   assert.equal(result.output.text, "reviewed final answer");
   assert.equal(built.mode, "deepseek-solver-claude-reviewer");
 });
