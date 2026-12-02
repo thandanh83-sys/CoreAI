@@ -1,43 +1,43 @@
 # Primary General-Agent Competency Training
 
-## Scope and exclusions
+## Scope
 
-This curriculum applies only to the primary general-purpose runtime profile `openmind-primary` in `CATALOG/index.json#master_profiles`. This is the repository's general request path; the current catalog does not register a separate independent general-purpose agent component in `AgentRegistry`.
-
-It does **not** train or alter task bots, specialist agents, specialist Master profiles (Knowledge, Workflow, Quality, Language, Engineering, Models, Multimodal), model weights, or other AI systems. The existing bot curriculum remains separate.
+Curriculum applies to the primary general-purpose profile openmind-primary in CATALOG/index.json#master_profiles. It does not itself train model weights, bots, specialist Masters or other AI systems.
 
 ## Competencies
 
-The primary agent receives ten competency domains: multidisciplinary expertise; synthesis and systems thinking; coordination; information management; safe psychological communication; question answering; reading comprehension; presentation; multilingual language; evidence calibration.
+The primary profile covers multidisciplinary expertise, synthesis, coordination, information management, safe communication, question answering, reading comprehension, presentation, multilingual language and evidence calibration.
 
-Runtime integration is in `library/agent_systems/general_agent_competency_framework/`. Only non-bot `reply()` requests receive these instructions. Requests routed to `UnifiedBotRuntime` keep their separate bot curriculum.
+Runtime integration is in library/agent_systems/general_agent_competency_framework/. This framework changes instructions/assessment; it does not create new model capabilities on its own.
 
-## Generate candidate examples
+## Generate candidate examples offline
 
-The existing teacher pipeline uses only an explicitly configured local loopback Ollama endpoint. Generated samples remain pending review.
+Teacher generation uses the locally trained OM-0 checkpoint, not Ollama or an external teacher API:
 
-```bash
+~~~bash
 python library/foundation_models/teacher_data_pipeline.py generate \
+  --checkpoint artifacts/openmind-om0.pt \
   --prompts library/foundation_models/general_agent_competency_prompts.jsonl \
-  --output training-data/agents/general-agent-teacher-candidates.jsonl \
-  --base-url http://127.0.0.1:11434
-```
+  --output training-data/agents/general-agent-om0-candidates.jsonl
+~~~
 
-Review each sample for factual correctness, reasoning, language quality, privacy, safety, originality and licensing. Only human-approved, provenance-valid examples may enter a training dataset.
+This is experimental self-distillation from the same model family, not an independent stronger teacher. Samples remain pending. Review correctness, unsupported claims, privacy, safety and provenance; approve only examples that pass human review.
 
-## Evaluation and model training
+~~~bash
+python library/foundation_models/teacher_data_pipeline.py review \
+  --input training-data/agents/general-agent-om0-candidates.jsonl \
+  --ids SAMPLE_ID \
+  --decision approved \
+  --reviewed-by LOCAL_REVIEWER
+~~~
 
-Run:
+## Evaluation and training
 
-```bash
+~~~bash
 npm --prefix library/agent_systems test
 python scripts/validate-general-agent-training.py
-```
+~~~
 
-The benchmark contract is `tools/benchmarks/general-agent-competency-regression-suite.json`. Its thresholds are targets, not measured scores. Run held-out evaluation before and after every training experiment.
+Use tools/benchmarks/general-agent-competency-regression-suite.json for held-out evaluation. Its thresholds are targets, not measured scores. OM-0 training requires human-approved, provenance-valid records and a separate validation set. A curriculum or prompt change does not mean model weights were updated.
 
-OM-0 weight training is separate. A curriculum or prompt injection does not change model weights. Claim a trained checkpoint only after an actual training run, dataset hash/provenance capture, validation metrics, held-out benchmark results and checkpoint artifact are recorded. Preserve the previous best checkpoint until regression evaluation passes.
-
-## Psychological safety
-
-This competency covers respectful communication, listening and general non-clinical information only. The agent must not diagnose, prescribe clinical treatment, manipulate users, impersonate a therapist or infer sensitive traits as facts.
+A model is considered trained only after an actual run, checkpoint hash, dataset provenance, hyperparameters, train/validation metrics and held-out benchmark results are recorded.
