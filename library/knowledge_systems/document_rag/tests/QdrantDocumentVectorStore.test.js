@@ -38,7 +38,7 @@ test("Qdrant adapter rejects insecure remote endpoints",()=>{
 test("Qdrant readiness checks collection health and configured embedding dimensions",async()=>{
  const store=new QdrantDocumentVectorStore({
   baseURL:"http://localhost:6333",vectorSize:768,
-  fetchImpl:async()=>response({status:"ok",result:{status:"green",config:{params:{vectors:{size:768}}}}})
+  fetchImpl:async()=>response({status:"ok",result:{status:"green",config:{params:{vectors:{size:768,distance:"Cosine"}}}}})
  });
  assert.equal((await store.healthCheck()).ok,true);
  const mismatch=new QdrantDocumentVectorStore({
