@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive tree API; main snapshot d18a91d0db587ecc6c739377c7df917d2b00671c; 1059 base parent blobs plus the new architecture shard and 64 submodule gitlinks. Complete non-truncated tree; recorded sizes reconciled with the base tree or generated shard.",
+  "generated_from": "GitHub recursive tree API; main snapshot 388d695e715570b19497d81f05fef929a8b30a7e; complete non-truncated tree with 1,060 parent blobs and 64 submodule gitlinks. Every tracked path is mapped; exact blob sizes are reconciled with the current tree.",
   "branch": "main",
-  "snapshot_commit": "d18a91d0db587ecc6c739377c7df917d2b00671c",
+  "snapshot_commit": "388d695e715570b19497d81f05fef929a8b30a7e",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
@@ -142,7 +142,7 @@
     },
     {
       "path": "ai/registry.json",
-      "size": 11307,
+      "size": 12620,
       "mode": "100644"
     },
     {
@@ -332,7 +332,7 @@
     },
     {
       "path": "CATALOG/discovered-components.json",
-      "size": 104929,
+      "size": 105056,
       "mode": "100644"
     },
     {
@@ -347,7 +347,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 424910,
+      "size": 424906,
       "mode": "100644"
     },
     {
@@ -402,7 +402,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map/files/part-011.json",
-      "size": 223096,
+      "size": 223533,
       "mode": "100644"
     },
     {
@@ -442,12 +442,12 @@
     },
     {
       "path": "CATALOG/identity-network.json",
-      "size": 237531,
+      "size": 237532,
       "mode": "100644"
     },
     {
       "path": "CATALOG/index.json",
-      "size": 168788,
+      "size": 168973,
       "mode": "100644"
     },
     {
@@ -912,7 +912,7 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 10702,
+      "size": 11123,
       "mode": "100644"
     },
     {
@@ -962,7 +962,7 @@
     },
     {
       "path": "docs/OPENMIND_REPOSITORY_MAP.md",
-      "size": 20792,
+      "size": 20963,
       "mode": "100644"
     },
     {
@@ -1407,7 +1407,7 @@
     },
     {
       "path": "library/agent_systems/registered_agent_competency_training/component.json",
-      "size": 1025,
+      "size": 1144,
       "mode": "100644"
     },
     {
@@ -1417,7 +1417,7 @@
     },
     {
       "path": "library/agent_systems/registered_agent_competency_training/index.js",
-      "size": 16177,
+      "size": 20968,
       "mode": "100644"
     },
     {
@@ -1427,7 +1427,7 @@
     },
     {
       "path": "library/agent_systems/registered_agent_competency_training/tests/AgentCompetencyTrainingSystem.test.js",
-      "size": 19433,
+      "size": 22048,
       "mode": "100644"
     },
     {
@@ -1437,7 +1437,7 @@
     },
     {
       "path": "library/agent_systems/registry.js",
-      "size": 23962,
+      "size": 24216,
       "mode": "100644"
     },
     {
