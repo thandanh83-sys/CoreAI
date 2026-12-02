@@ -20,7 +20,7 @@ test("full simulation plan covers all 25 registered non-generative targets and t
   assert.equal(plan.targetCount, 25);
   assert.equal(plan.scenarioCount, 20);
   assert.equal(plan.plannedParticipantExecutions, 500);
-  assert.equal(plan.competencyCount, 9);
+  assert.equal(plan.competencyCount, 10);
   assert.equal(plan.simulationOnly, true);
   assert.equal(plan.realModelInference, false);
   assert.ok(plan.targets.every(item => item.curriculumAvailable && item.planAvailable));
@@ -85,7 +85,7 @@ test("simulation isolates a participant exception instead of manufacturing a pas
   const failed = result.records.find(item => item.targetId === "agent:local-knowledge" && item.scenarioId === "qa-direct-01");
   assert.equal(failed.status, "SIMULATION_EXECUTION_ERROR");
   assert.equal(failed.passed, false);
-  assert.equal(result.participantExecutions, 450);
+  assert.equal(result.participantExecutions, 500);
   assert.equal(result.failed, 1);
 });
 

@@ -910,7 +910,7 @@ test("general-agent curriculum is injected only into the primary non-bot reply p
   const runtime = makeRuntime({conversation});
   const status = runtime.getStatus();
   assert.equal(status.generalAgentCompetency.agentId, "openmind-primary");
-  assert.equal(status.generalAgentCompetency.competencyCount, 10);
+  assert.equal(status.generalAgentCompetency.competencyCount, 11);
   await runtime.reply({sessionId:"general-1",message:"Tổng hợp thông tin và giải thích bằng tiếng Việt."});
   assert.match(received[0].systemPrompt, /OPENMIND PRIMARY GENERAL-AGENT COMPETENCY STANDARD/);
   assert.match(received[0].systemPrompt, /Năng lực đọc hiểu/);
