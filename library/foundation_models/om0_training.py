@@ -120,7 +120,7 @@ def _choose_device(requested: str):
 def _sample_batch(tokens, batch_size: int, sequence_length: int, device):
     if tokens.numel() <= sequence_length + 1:
         raise ValueError("Corpus split is too small for the configured sequence length")
-    starts = torch.randint(0, tokens.numel() - sequence_length - 1, (batch_size,))
+    starts = torch.randint(0, tokens.numel() - sequence_length, (batch_size,))
     x = torch.stack([tokens[start:start + sequence_length] for start in starts])
     y = torch.stack([tokens[start + 1:start + sequence_length + 1] for start in starts])
     return x.to(device), y.to(device)
@@ -266,6 +266,7 @@ def train(args) -> dict:
                     "optimizer_state_dict": optimizer.state_dict(),
                     "training": {
                         "steps": step,
+                        "completed_steps": step,
                         "seed": args.seed,
                         "best_validation_loss": best_validation_loss,
                         "initialization": "random",
@@ -316,7 +317,7 @@ def inspect_checkpoint(checkpoint_path: Path, requested_device: str = "auto") ->
             "checkpoint": str(path.resolve()),
             "size_bytes": stat.st_size,
             "device": str(device),
-            "completed_steps": training.get("completed_steps") if isinstance(training, dict) else None,
+            "completed_steps": training.get("completed_steps", training.get("steps")) if isinstance(training, dict) else None,
             "best_validation_loss": training.get("best_validation_loss") if isinstance(training, dict) else None,
             "tokenizer": checkpoint["tokenizer"],
             "schema_version": checkpoint["schema_version"],
