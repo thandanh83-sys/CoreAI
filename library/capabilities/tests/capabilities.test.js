@@ -130,7 +130,7 @@ test("architecture exposes the same expert registry to domain expertise", async 
   });
   assert.equal(result.expertId,"chemistry-basics");
   assert.equal(result.result.answer,"registered");
-  assert.equal(architecture.capabilities.list().length,8);
+  assert.equal(architecture.capabilities.list().length,11);
 });
 
 test("intelligence network assigns stable IDs and connects live entity registries", () => {

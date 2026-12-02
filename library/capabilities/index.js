@@ -52,7 +52,7 @@ export function analyzeLanguageTask({ text, inputLanguage = "auto", outputLangua
   if (typeof preserveTokens !== "boolean") throw new TypeError("preserveTokens must be boolean");
   const input = normalizeLanguageTag(inputLanguage, "inputLanguage", true);
   const output = normalizeLanguageTag(outputLanguage, "outputLanguage", true);
-  const vietnameseMarks = /[ăâđêôơưĂÂĐÊÔƠƯ]/u.test(text);
+  const vietnameseMarks = /[đĐăắằẳẵặâấầẩẫậêếềểễệôốồổỗộơớờởỡợưứừửữự]/u.test(text);
   const tokens = preserveTokens ? [...new Set(text.match(PROTECTED_TOKEN) || [])].slice(0, 200) : [];
   return {
     ok: true, capability: "language", inputLanguage: input,
