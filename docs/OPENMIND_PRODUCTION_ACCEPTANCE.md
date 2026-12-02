@@ -1,68 +1,48 @@
-# OpenMind Generative AI — Production Acceptance
+# OpenMind — Offline AI Runtime Acceptance
 
-**Repository branch:** `main`  
-**Canonical request entrypoint:** `OpenMindGenerativeRuntime.handle()`  
-**Default orchestration engine:** `UnifiedRuntime`  
-**Last CI evidence:** GitHub Actions run 46599138260, commit `21ea07c16a30eb9b1c860125dc846a3dc0d5b241` — all 10 jobs passed.
+## Phạm vi
 
-This document separates repository implementation and automated verification from deployment facts that require the operator's real environment. A green CI run is not a production certification.
+Tiêu chuẩn này kiểm tra inference AI cục bộ, không đánh đồng API ingress của ứng dụng với API inference của nhà cung cấp model.
 
-## 1. Implemented and repository-tested
+## Thay đổi trong repository
 
-| Area | Implementation | Verification |
-|---|---|---|
-| Unified request runtime | `OpenMindGenerativeRuntime` composes the default `UnifiedRuntime` path. New clients use `handle()`; platform compatibility uses `handlePlatformRequest()`. | Generative Runtime and UnifiedRuntime unit tests |
-| Platform profiling | Concrete `PlatformProfiler` runs before ingress inspection and orchestration. | Profiler and request pipeline tests |
-| Ingress security | `IngressSecurityProxy` checks supported sources/intents, synchronous dispatch, tenant policy, request budgets and opaque asset references. | Ingress and runtime tests |
-| Governance and execution | Plan proposals remain non-executable until trusted exact-plan approval; side effects remain behind HostAgent and its capability policies. | HostAgent approved-plan and runtime governance tests |
-| Distributed audit | `PostgresAuditLedger` uses transactional per-scope hash chains, append-only event rows and request correlation. Runtime principal/scope/request identifiers are hashed before audit persistence. | PostgreSQL concurrency/tamper and restricted-role tests |
-| Production audit enforcement | Production host adapter injects the PostgreSQL ledger and enables `requireDistributedAudit`; the request path checks ledger health before processing. | UnifiedRuntime fail-closed tests and production readiness checks |
-| Provider readiness | OpenAI-compatible provider is configured by endpoint/model/credential; readiness verifies the exact configured model rather than treating a configured adapter as connected. | Provider and readiness tests |
-| Multimodal ingress | Authenticated `POST /v1/assets?mediaType=image|audio|document`; PostgreSQL storage is tenant/owner scoped, append-only for runtime, validates allowed media types/signatures/UTF-8, byte budgets and SHA-256. | HTTP upload tests, media store unit tests and PostgreSQL restricted-role integration |
-| Deployment baseline | Docker Compose, separate admin/runtime DB roles, idempotent schema/grant migration, read-only API container, host preflight and health checks. | Deployment-config CI and Docker image build |
+| Hạng mục | Trạng thái trong source |
+|---|---|
+| Canonical inference backend | Native OM-0 checkpoint |
+| Node-to-model transport | Private stdin/stdout pipe, không HTTP |
+| Remote OpenAI-compatible text provider | Disabled |
+| Anthropic/Claude provider | Disabled |
+| Hybrid MoE HTTP inference/server | Disabled |
+| Remote vision/STT/TTS provider | Disabled |
+| Ollama teacher-data HTTP | Removed; teacher pipeline dùng local OM-0 checkpoint |
+| Hugging Face Hub model/dataset fetch | Removed; model/dataset files được cài thủ công |
+| Container model server | Removed; checkpoint mount trực tiếp vào generative-api |
+| API key/model URL env | Rejected by runtime/preflight |
+| Trained OM-0 checkpoint in Git | Not present |
 
-## 2. What a successful CI run proves
+## Điều kiện kiểm thử trên máy đích
 
-The latest verified run completed all 10 jobs successfully:
+1. Cài Node.js, Python, PyTorch và mọi local binary/model asset cần dùng.
+2. Huấn luyện checkpoint OM-0 từ corpus có quyền sử dụng; lưu hash và metrics.
+3. Cấu hình OPENMIND_CHECKPOINT_PATH, OPENMIND_PYTHON và OPENMIND_DEVICE.
+4. Xóa API key, model URL, model server token và mọi cấu hình provider bên ngoài.
+5. Ngắt Internet hoàn toàn và restart máy/ứng dụng.
+6. Chạy ai:health và ai:ask; xác nhận worker nạp đúng checkpoint và trả lời.
+7. Kiểm tra conversation memory, persistent memory và dữ liệu đã lưu sau restart.
+8. Kiểm tra local speech nếu bật; vision chỉ được đánh dấu đạt khi có local backend và test thực tế.
+9. Quan sát network egress của tiến trình Node/Python; xác nhận không có kết nối ra dịch vụ AI.
 
-- JavaScript and local bridge tests
-- Python tests
-- GDScript catalog validation
-- Platform registry validation
-- Proxy catalog validation
-- Expanded capability validation
-- Integrated ecosystem validation
-- OM-0 model runtime tests
-- PostgreSQL audit integration
-- Deployment configuration, database role, media asset and container checks
+## Điều kiện production riêng
 
-See the [verified GitHub Actions run](https://github.com/thandanh83-sys/OpenMind/actions/runs/46599138260).
+Ứng dụng vẫn có lớp HTTP ingress cho giao diện web. Host authentication, approval, database, execution adapters, TLS, backup và monitoring là các thành phần ứng dụng/bảo mật riêng. Nếu chúng dùng OIDC hoặc approval service bên ngoài thì toàn bộ sản phẩm chưa air-gapped, dù model inference không gọi ra ngoài. Muốn air-gap hoàn toàn phải cung cấp auth/approval/storage local, đồng thời giữ fail-closed và kiểm thử security.
 
-## 3. Required external acceptance gates
+## Chưa được tuyên bố hoàn tất
 
-These cannot be truthfully marked complete from repository access alone.
+- Chưa có checkpoint OM-0 được train và benchmark chứng minh chất lượng.
+- Chưa chạy thử nghiệm offline trên máy người dùng.
+- Chưa chứng minh không có egress bằng packet/process monitoring.
+- Vision local chưa hoàn tất; speech phụ thuộc binary/model cài thủ công.
+- Chat history của GenerativeConversation mặc định là RAM-only; cần xác minh persistent memory adapter.
+- CI sau các commit mới cần chạy và phải đạt trước khi chấp nhận merge/deploy.
 
-1. **Model provider:** set the real HTTPS `OPENMIND_BASE_URL`, exact `OPENMIND_MODEL` and required `OPENMIND_API_KEY`. The live readiness probe must return `modelAvailable: true`.
-2. **Identity provider:** provision the actual OIDC issuer, audience, JWKS endpoint and tenant claim. Test real user and service tokens, expiry, issuer/audience mismatch, revoked keys and tenant isolation.
-3. **Approval service:** provision the real HTTPS approval verifier. Test exact plan digest, principal binding, request/plan correlation, expiry and one-time use. Do not use a dummy verifier or accept boolean approval.
-4. **Execution extensions:** install only reviewed capability handlers with deny-by-default policies. Test read/write scope, approval rejection, handler failure and cancellation against a non-production target.
-5. **Multimodal:** enable `OPENMIND_MEDIA_ENABLED=true`, supply real model credentials and test image/audio/document uploads through the deployed HTTPS route. PDF/video adapters are not included by default.
-6. **Live deployment:** execute `deploy/scripts/preflight-production.sh` and `deploy/scripts/deploy-production.sh` on the actual host with the real protected env file, Caddy config, firewall and DNS. Verify both loopback and public HTTPS readiness.
-7. **Independent security acceptance:** run an external penetration test/DAST, dependency review, rate-limit/load test, backup restore drill and operational monitoring review. CI does not substitute for these.
-8. **Operations:** define off-host audit backups, database encryption/backup policy, media retention and administrative purge policy. Runtime database credentials cannot rewrite/delete audit events or media assets; administrative retention is a separate controlled operation.
-
-## 4. Known intentional boundaries
-
-- The application profiler and ingress proxy are request-level controls, not a network firewall or WAF.
-- The model provider router does not replay failed generation requests automatically; fallback must be explicitly designed and configured to avoid duplicate provider charges.
-- Default multimodal support covers PNG/JPEG/WebP/GIF, MPEG/WAV/OGG/WebM and UTF-8 text/Markdown/CSV/JSON. PDF parsing and video frame extraction require separately reviewed adapters.
-- Cross-user media sharing, public asset URLs/CDN delivery and automatic retention deletion are not enabled by default.
-- PostgreSQL hash chains detect changes to recorded rows but are not digital signatures and cannot prevent a database superuser from rewriting all history. Keep off-host backups and independent monitoring.
-- The real OIDC tenant, approval service, provider credentials, production host, WAF and penetration-test results are operator-controlled and were not available to this repository change.
-
-## 5. Release decision
-
-**Repository implementation and CI: verified.**  
-**Live provider, identity, approval, deployment and independent security acceptance: pending operator execution.**
-
-Do not label the system production-certified until every external acceptance gate above has evidence attached to the release record.
+Source code phản ánh thiết kế mục tiêu và các chặn đường API AI. Nó không thay thế kết quả nghiệm thu trên phần cứng/host thực tế.
