@@ -5,8 +5,9 @@ try:
     import torch
 except ImportError:
     torch=None
-from library.foundation_models.hybrid_moe_model import HybridConfig,HybridMoELanguageModel,HYBRID_MODEL_ID
-from library.foundation_models.hybrid_moe_training import save_checkpoint,load_checkpoint,inspect_checkpoint
+from om0_model import ByteTokenizer
+from hybrid_moe_model import HybridConfig,HybridMoELanguageModel,HYBRID_MODEL_ID
+from hybrid_moe_training import save_checkpoint,load_checkpoint,inspect_checkpoint
 
 @unittest.skipIf(torch is None,"PyTorch is not installed in this test environment")
 class HybridMoETests(unittest.TestCase):
