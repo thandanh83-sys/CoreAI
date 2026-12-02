@@ -52,3 +52,15 @@ test("denies unauthorized MCP calls and rejects oversized arguments",async()=>{
  assert.equal((await bridge.call({...base,arguments:{}})).code,"MCP_TOOL_NOT_AUTHORIZED");
  assert.equal((await bridge.call({...base,arguments:{payload:"x".repeat(70000)}})).code,"MCP_ARGUMENTS_TOO_LARGE");
 });
+
+test("enforces a per-request MCP tool-call budget",async()=>{
+ let calls=0;
+ const bridge=new McpToolBridge({
+  transport:{listTools:async()=>[],callTool:async()=>{calls++;return {ok:true};}},
+  authorize:async()=>true,allowedTools:["read_file"],policies:{read_file:{effect:"read"}},maxCallsPerRequest:1
+ });
+ const input={name:"read_file",arguments:{path:"README.md"},principal,scopeId:"tenant-1",requestId:"budget-request-123"};
+ assert.equal((await bridge.call(input)).ok,true);
+ assert.equal((await bridge.call(input)).code,"MCP_REQUEST_TOOL_BUDGET_EXCEEDED");
+ assert.equal(calls,1);
+});
