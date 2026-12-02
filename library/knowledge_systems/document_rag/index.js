@@ -37,7 +37,7 @@ export function chunkDocumentText(text,{chunkSize=1200,overlap=160,maxChunks=200
 export class DocumentRagPipeline{
  constructor({embed,vectorStore,chunkSize=1200,overlap=160,maxChunks=2000,maxQueryLength=4000}={}){
   if(typeof embed!=="function")throw new TypeError("host embedding function is required");
-  if(!isRecord(vectorStore)||typeof vectorStore.upsertMany!=="function"||typeof vectorStore.search!=="function"||typeof vectorStore.deleteMany!=="function"){
+  if(!isRecord(vectorStore)||typeof vectorStore.upsertMany!=="function"||typeof vectorStore.search!=="function"||(typeof vectorStore.deleteMany!=="function"&&typeof vectorStore.deleteDocument!=="function")){
    throw new TypeError("vectorStore must implement upsertMany(), search() and deleteMany()");
   }
   this.embed=embed;this.vectorStore=vectorStore;this.chunkOptions={chunkSize,overlap,maxChunks};this.maxQueryLength=maxQueryLength;
@@ -77,7 +77,7 @@ export class DocumentRagPipeline{
   const vector=Array.isArray(vectors)&&vectors.length===1?vectors[0]:null;
   if(!Array.isArray(vector)||!vector.length||vector.some(value=>!Number.isFinite(value)))return {ok:false,status:"failed",code:"INVALID_QUERY_EMBEDDING"};
   let matches;
-  try{matches=await this.vectorStore.search(vector,{limit,filter:metadata=>metadata?.tenantId===tenantId&&(documentId===null||metadata.documentId===documentId)});}catch{return {ok:false,status:"failed",code:"VECTOR_SEARCH_FAILED"};}
+  try{matches=await this.vectorStore.search(vector,{limit,tenantId,documentId,filter:metadata=>metadata?.tenantId===tenantId&&(documentId===null||metadata.documentId===documentId)});}catch{return {ok:false,status:"failed",code:"VECTOR_SEARCH_FAILED"};}
   if(signal?.aborted)return {ok:false,status:"cancelled",code:"REQUEST_CANCELLED"};
   return {ok:true,status:"completed",tenantId,matches:(Array.isArray(matches)?matches:[]).filter(item=>item?.metadata?.tenantId===tenantId).map(item=>({
    score:item.score,documentId:item.metadata.documentId,title:item.metadata.title,
@@ -87,7 +87,7 @@ export class DocumentRagPipeline{
  }
  async removeDocument({tenantId,documentId}={}){
   if(!safeId(tenantId)||!safeId(documentId))return {ok:false,status:"rejected",code:"INVALID_DOCUMENT_SCOPE"};
-  try{const removed=await this.vectorStore.deleteMany({filter:metadata=>metadata?.tenantId===tenantId&&metadata?.documentId===documentId});return {ok:true,status:"completed",tenantId,documentId,removed:Number.isInteger(removed)?removed:null};}
+  try{const removed=typeof this.vectorStore.deleteDocument==="function"?await this.vectorStore.deleteDocument({tenantId,documentId}):await this.vectorStore.deleteMany({filter:metadata=>metadata?.tenantId===tenantId&&metadata?.documentId===documentId});return {ok:true,status:"completed",tenantId,documentId,removed:Number.isInteger(removed)?removed:null};}
   catch{return {ok:false,status:"failed",code:"VECTOR_STORE_DELETE_FAILED"};}
  }
 }
@@ -98,6 +98,6 @@ export function createInMemoryDocumentVectorStore(index){
  return {
   async upsertMany(records){index.addMany(records);return records.length;},
   async search(vector,{limit=5,filter=null}={}){return index.search(vector,{limit,filter});},
-  async deleteMany({filter}={}){if(typeof filter!=="function")throw new TypeError("delete filter is required");const ids=[];for(const item of index.records?.values?.()||[])if(filter(item.metadata,item.id))ids.push(item.id);ids.forEach(id=>index.remove(id));return ids.length;}
+  async deleteMany({filter}={}){if(typeof filter!=="function")throw new TypeError("delete filter is required");const ids=[];for(const item of index.records?.values?.()||[])if(filter(item.metadata,item.id))ids.push(item.id);ids.forEach(id=>index.remove(id));return ids.length;},\n  async deleteDocument({tenantId,documentId}={}){return this.deleteMany({filter:metadata=>metadata?.tenantId===tenantId&&metadata?.documentId===documentId});}
  };
 }
