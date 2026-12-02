@@ -102,6 +102,7 @@ export function createNativeOM0Provider({
   let startupResolve = null;
   let startupReject = null;
   let startupSettled = false;
+  let startupTimer = null;
   let pending = null;
   let stderrTail = "";
   let sequence = 0;
@@ -109,6 +110,8 @@ export function createNativeOM0Provider({
   let queue = Promise.resolve();
 
   function detachWorker(reason = "Native OM-0 worker stopped") {
+    if (startupTimer) clearTimeout(startupTimer);
+    startupTimer = null;
     const activeChild = child;
     child = null;
     reader?.close();
@@ -131,6 +134,9 @@ export function createNativeOM0Provider({
     try { message = JSON.parse(line); }
     catch {
       const error = providerError("MODEL_PROVIDER_WORKER_PROTOCOL", "Native OM-0 worker returned invalid JSON.");
+      startupSettled = true;
+      if (startupTimer) clearTimeout(startupTimer);
+      startupTimer = null;
       startupReject?.(error);
       pending?.reject(error);
       detachWorker(error.message);
@@ -143,11 +149,15 @@ export function createNativeOM0Provider({
           stderr: stderrTail
         });
         startupSettled = true;
+        if (startupTimer) clearTimeout(startupTimer);
+        startupTimer = null;
         startupReject?.(error);
         detachWorker(error.message);
         return;
       }
       startupSettled = true;
+      if (startupTimer) clearTimeout(startupTimer);
+      startupTimer = null;
       startupResolve?.(message);
       return;
     }
@@ -207,7 +217,7 @@ export function createNativeOM0Provider({
     startupPromise = new Promise((resolve, reject) => {
       startupResolve = resolve;
       startupReject = reject;
-      const timer = setTimeout(() => {
+      startupTimer = setTimeout(() => {
         if (startupSettled) return;
         startupSettled = true;
         const error = providerError("MODEL_PROVIDER_START_TIMEOUT", "Native OM-0 worker did not load its checkpoint before the startup timeout.", {
@@ -219,7 +229,8 @@ export function createNativeOM0Provider({
       const finishStartup = (error) => {
         if (startupSettled) return;
         startupSettled = true;
-        clearTimeout(timer);
+        if (startupTimer) clearTimeout(startupTimer);
+        startupTimer = null;
         reject(error);
         detachWorker(error.message);
       };
@@ -298,6 +309,8 @@ export function createNativeOM0Provider({
 
   const provider = {
     id,
+    localOnly: true,
+    transport: "native-stdio",
     operations: ["generate-text", "generate-plan"],
     capabilities: ["text-generation", "structured-output", "local-inference", "offline-inference"],
     models: [model],
