@@ -102,7 +102,7 @@ class VLMDataAndTrainingTests(unittest.TestCase):
             manifest.write_text("\n".join(json.dumps(x) for x in rows),encoding="utf-8")
             args=Namespace(manifest=str(manifest),image_root=None,output=str(root/"model.pt"),
                 steps=1,image_size=32,patch_size=8,vision_width=32,vision_layers=1,vision_heads=4,
-                context=40,d_model=32,layers=1,heads=4,kv_heads=2,dropout=0.0,batch_size=1,
+                context=128,d_model=32,layers=1,heads=4,kv_heads=2,dropout=0.0,batch_size=1,
                 learning_rate=1e-3,grad_clip=1.0,eval_every=1,seed=7,device="cpu")
             result=train(args)
             self.assertTrue(result["ok"])
