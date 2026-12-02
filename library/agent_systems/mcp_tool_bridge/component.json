@@ -5,12 +5,28 @@
   "name": "MCP Tool Bridge",
   "version": "0.1.0",
   "category": "agent_systems",
-  "description": "Allowlisted MCP tool discovery and policy-gated invocation over a host-owned transport.",
+  "description": "Policy-enforcing MCP stdio client and tool bridge with explicit host allowlists, schemas and approval gates.",
   "enabled": false,
   "entrypoint": "index.js",
   "export": "McpToolBridge",
-  "capabilities": ["mcp-tool-discovery", "read-only-tool-invocation", "approval-gated-write-tools"],
-  "tags": ["host-transport-required", "explicit-tool-allowlist", "default-deny", "write-approval-required", "bounded-requests"],
-  "dependencies": ["nodejs-standard-library", "host-mcp-transport", "host-authorization", "approval-verifier-for-write-tools"],
-  "status": "IMPLEMENTED_HOST_TRANSPORT_REQUIRED"
+  "capabilities": [
+    "mcp-stdio-client-transport",
+    "mcp-tool-discovery",
+    "read-only-tool-invocation",
+    "approval-gated-write-tools"
+  ],
+  "tags": [
+    "host-transport-required",
+    "explicit-tool-allowlist",
+    "default-deny",
+    "write-approval-required",
+    "bounded-requests"
+  ],
+  "dependencies": [
+    "nodejs-standard-library",
+    "host-configured-mcp-server-process",
+    "host-authorization",
+    "approval-verifier-for-write-tools"
+  ],
+  "status": "IMPLEMENTED_HOST_SERVER_CONFIGURATION_REQUIRED"
 }
