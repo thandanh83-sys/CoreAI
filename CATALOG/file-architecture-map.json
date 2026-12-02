@@ -2734,6 +2734,32 @@
         "entity_type": "component"
       },
       {
+        "id": "document-rag",
+        "name": "Document RAG Pipeline",
+        "entity_class": "Module",
+        "type": "knowledge",
+        "category": "knowledge_systems",
+        "enabled": false,
+        "manifest": "library/knowledge_systems/document_rag/component.json",
+        "entrypoint": "library/knowledge_systems/document_rag/index.js",
+        "export": "DocumentRagPipeline",
+        "capabilities": [
+          "document-chunking",
+          "tenant-scoped-vector-retrieval",
+          "source-provenance",
+          "document-deletion"
+        ],
+        "dependencies": [
+          "nodejs-standard-library",
+          "host-embedding-provider",
+          "vector-store-adapter",
+          "optional-qdrant-http-store"
+        ],
+        "status": "IMPLEMENTED_ADAPTERS_REQUIRED",
+        "entity_id": "component:document-rag",
+        "entity_type": "component"
+      },
+      {
         "id": "entity-extractor",
         "name": "Local Alias Entity Extractor",
         "entity_class": "Module",
@@ -3262,6 +3288,29 @@
         "entity_type": "component"
       },
       {
+        "id": "local-speech-adapter",
+        "name": "Local Speech Adapter",
+        "entity_class": "PlatformAdapter",
+        "type": "adapter",
+        "category": "data_and_model_adapters",
+        "enabled": false,
+        "manifest": "library/data_and_model_adapters/local_speech_adapter/component.json",
+        "entrypoint": "library/data_and_model_adapters/local_speech_adapter/index.js",
+        "export": "createLocalSpeechAdapters",
+        "capabilities": [
+          "local-speech-to-text",
+          "local-text-to-speech"
+        ],
+        "dependencies": [
+          "nodejs-standard-library",
+          "whisper.cpp-binary-and-model",
+          "piper-binary-and-voice-model"
+        ],
+        "status": "IMPLEMENTED_HOST_BINARIES_REQUIRED",
+        "entity_id": "component:local-speech-adapter",
+        "entity_type": "component"
+      },
+      {
         "id": "local-text-search",
         "name": "Local Text Search Engine",
         "entity_class": "Module",
@@ -3282,6 +3331,31 @@
         ],
         "status": "CATALOG_ENABLED",
         "entity_id": "component:local-text-search",
+        "entity_type": "component"
+      },
+      {
+        "id": "mcp-tool-bridge",
+        "name": "MCP Tool Bridge",
+        "entity_class": "PlatformAdapter",
+        "type": "adapter",
+        "category": "agent_systems",
+        "enabled": false,
+        "manifest": "library/agent_systems/mcp_tool_bridge/component.json",
+        "entrypoint": "library/agent_systems/mcp_tool_bridge/index.js",
+        "export": "McpToolBridge",
+        "capabilities": [
+          "mcp-tool-discovery",
+          "read-only-tool-invocation",
+          "approval-gated-write-tools"
+        ],
+        "dependencies": [
+          "nodejs-standard-library",
+          "host-mcp-transport",
+          "host-authorization",
+          "approval-verifier-for-write-tools"
+        ],
+        "status": "IMPLEMENTED_HOST_TRANSPORT_REQUIRED",
+        "entity_id": "component:mcp-tool-bridge",
         "entity_type": "component"
       },
       {
