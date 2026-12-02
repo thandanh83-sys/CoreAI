@@ -32,7 +32,7 @@ From the repository root, create a Python virtual environment and install PyTorc
 PowerShell:
 ```powershell
 python -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install torch
 ```
@@ -96,10 +96,10 @@ Example paths (replace them with files that actually exist on your machine):
 
 Windows:
 ```text
-C:\\OpenMind\\bin\\whisper-cli.exe
-C:\\OpenMind\\models\\ggml-base.bin
-C:\\OpenMind\\bin\\piper.exe
-C:\\OpenMind\\models\\vi_VN-voice.onnx
+C:\OpenMind\bin\whisper-cli.exe
+C:\OpenMind\models\ggml-base.bin
+C:\OpenMind\bin\piper.exe
+C:\OpenMind\models\vi_VN-voice.onnx
 ```
 
 Linux:
