@@ -1,3 +1,5 @@
+import {Buffer} from "node:buffer";
+
 const isRecord=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
 const TOOL_NAME=/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/;
 const MAX_ARGUMENT_BYTES=64*1024;
@@ -22,11 +24,14 @@ export class McpToolBridge{
    if(!TOOL_NAME.test(name)||!isRecord(policy)||!["read","write"].includes(policy.effect))throw new TypeError("invalid MCP tool policy: "+name);
    this.policies.set(name,Object.freeze({effect:policy.effect,approvalRequired:policy.effect==="write"||policy.approvalRequired===true}));
   }
-  this.timeoutMs=timeoutMs;this.maxCallsPerRequest=maxCallsPerRequest;this.maxResultBytes=maxResultBytes;
+  this.timeoutMs=timeoutMs;this.maxCallsPerRequest=maxCallsPerRequest;this.maxResultBytes=maxResultBytes;this.callsByRequest=new Map();
  }
  async discover({principal,scopeId,signal=null}={}){
   if(!isRecord(principal)||typeof scopeId!=="string"||!scopeId)return {ok:false,status:"denied",code:"TRUSTED_SCOPE_REQUIRED"};
   if(signal?.aborted)return {ok:false,status:"cancelled",code:"REQUEST_CANCELLED"};
+  let authorized=false;
+  try{authorized=await this.authorize({principal,scopeId,requestId:null,toolName:"mcp.discover",effect:"read"})===true;}catch{authorized=false;}
+  if(!authorized)return {ok:false,status:"denied",code:"MCP_DISCOVERY_NOT_AUTHORIZED"};
   let tools;
   try{tools=await this.transport.listTools({signal});}catch{return {ok:false,status:"unavailable",code:"MCP_DISCOVERY_FAILED"};}
   if(!Array.isArray(tools))return {ok:false,status:"failed",code:"INVALID_MCP_DISCOVERY_RESPONSE"};
@@ -57,6 +62,10 @@ export class McpToolBridge{
    try{approved=await this.verifyApproval({principal,scopeId,requestId,toolName:name,approval})===true;}catch{approved=false;}
    if(!approved)return {ok:false,status:"denied",code:"MCP_APPROVAL_REQUIRED"};
   }
+  const currentCount=this.callsByRequest.get(requestId)||0;
+  if(currentCount>=this.maxCallsPerRequest)return {ok:false,status:"denied",code:"MCP_REQUEST_TOOL_BUDGET_EXCEEDED"};
+  if(this.callsByRequest.size>=10000&&!this.callsByRequest.has(requestId))this.callsByRequest.delete(this.callsByRequest.keys().next().value);
+  this.callsByRequest.set(requestId,currentCount+1);
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),this.timeoutMs);
   const onAbort=()=>controller.abort();
