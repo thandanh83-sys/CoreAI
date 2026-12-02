@@ -7,6 +7,8 @@
 <p align="center">
   <a href="https://thandanh83-sys.github.io/OpenMind/"><strong>MỞ WEBSITE</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://thandanh83-sys.github.io/OpenMind/assistant.html"><strong>MỞ TRỢ LÝ AI</strong></a>
+  &nbsp;·&nbsp;
   <a href="https://github.com/thandanh83-sys/OpenMind"><strong>XEM MÃ NGUỒN</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/thandanh83-sys/OpenMind/actions"><strong>KIỂM TRA CI</strong></a>
@@ -15,6 +17,14 @@
 OpenMind là dự án nghiên cứu và phát triển trí tuệ nhân tạo. Dự án **tổ chức tri thức**, xây dựng các thành phần có hợp đồng rõ ràng và kết nối chúng thành quy trình có thể kiểm tra. Website được thiết kế như một trang giới thiệu gọn, còn repository lưu toàn bộ tài nguyên, mã nguồn và hồ sơ kỹ thuật phía sau.
 
 > **Tư tưởng cốt lõi:** *Nói đúng điều đã làm được, giữ rõ điều chưa triển khai và luôn để lại đường truy ngược về nguồn.*
+
+## Website và AI Workspace
+
+Website giới thiệu vẫn giữ nguyên tại `index.html`. Giao diện trợ lý AI nằm tại [`assistant.html`](assistant.html), dùng API xác thực của `OpenMindGenerativeRuntime`. GitHub Pages chỉ phục vụ tài nguyên tĩnh; để chat thật cần triển khai API backend riêng.
+
+- Giao diện workspace: `css/assistant.css` và `js/assistant.js`.
+- Xác thực phiên: `GET /v1/session`; gửi chat: `POST /v1/requests`.
+- Hướng dẫn cấu hình API/CORS: [`docs/ASSISTANT_WORKSPACE.md`](docs/ASSISTANT_WORKSPACE.md).
 
 ## Hai không gian trên website
 

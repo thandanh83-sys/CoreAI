@@ -1,0 +1,34 @@
+# OpenMind AI Workspace
+
+## Phạm vi
+
+`assistant.html` là giao diện chat tĩnh, dùng chung canonical API của `OpenMindGenerativeRuntime`. Giao diện không tự chạy model trong trình duyệt và không giả lập câu trả lời khi API/model không sẵn sàng.
+
+## Thành phần
+
+- `assistant.html`, `css/assistant.css`, `js/assistant.js`: workspace giao diện tối, responsive, chat text, phiên hội thoại, upload tài liệu/ảnh/âm thanh theo loại máy chủ hỗ trợ.
+- `GET /v1/session`: xác thực qua host adapter và trả principal tối thiểu để frontend gắn đúng actor vào request.
+- `POST /v1/requests`: gửi envelope chuẩn vào `runtime.handle()`.
+- `POST /v1/assets?mediaType=image|audio|document`: upload đã xác thực, trả opaque asset reference.
+- CORS chỉ mở cho origin được liệt kê trong `OPENMIND_ALLOWED_ORIGINS`.
+
+## Cấu hình
+
+1. Triển khai API theo [deploy/README.md](../deploy/README.md). Cần host adapter xác thực thật, audit PostgreSQL, provider/model endpoint hợp lệ và các extension cần thiết.
+2. Đặt `OPENMIND_ALLOWED_ORIGINS` bằng danh sách origin frontend chính xác, phân tách dấu phẩy. Ví dụ GitHub Pages: `https://thandanh83-sys.github.io`. Không thêm dấu `/` cuối.
+3. Trong trang [AI Workspace](../assistant.html), mở Cài đặt, nhập API base URL (ví dụ `https://api.example.com`). Nếu host adapter dùng bearer token, nhập token cho tab hiện tại.
+4. Chọn “Lưu & kết nối”. UI gọi `GET /v1/session` để lấy principal đã xác thực. Sau đó gửi chat qua `POST /v1/requests`.
+
+Token nhập ở UI chỉ được giữ trong bộ nhớ của tab; chỉ API base URL được lưu cục bộ. Credential model luôn ở máy chủ. Nếu API dùng cookie phiên, yêu cầu HTTPS và cấu hình cookie/CORS phù hợp.
+
+## Chạy local
+
+Chạy model server tương thích OpenAI trên máy host theo [AI Generative Runtime](AI_GENERATIVE_RUNTIME.md), sau đó khởi chạy API bằng host adapter thật đã cấu hình. Không dùng dummy authenticator hoặc mock approval để bật production. API hiện không tự động cung cấp danh tính người dùng hoặc quyền thực thi nếu host chưa cấu hình.
+
+## Trạng thái và giới hạn hiện tại
+
+- Conversation memory của generative runtime mặc định là in-memory; lịch sử UI chỉ tồn tại trong tab đang mở.
+- Upload chỉ chấp nhận PNG/JPEG/WebP/GIF, MPEG/WAV/OGG/WebM và plain text/Markdown/CSV/JSON theo API hiện tại. PDF/video không được frontend tuyên bố hỗ trợ.
+- Xử lý ảnh/âm thanh yêu cầu media adapter tương ứng được cấu hình trên host. Có asset storage không đồng nghĩa đã có model vision/transcription.
+- Giao diện chỉ hỗ trợ trả lời hội thoại `generative.reply`; lập kế hoạch và thực thi tác vụ vẫn cần luồng phê duyệt riêng, chưa được bật trong composer.
+- Readiness xanh không thay thế kiểm thử inference thực tế; phải xác minh model/provider thật trên môi trường triển khai.

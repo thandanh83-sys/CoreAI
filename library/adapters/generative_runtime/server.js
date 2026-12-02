@@ -105,7 +105,8 @@ export function createGenerativeApiServer({
   maxBodyBytes = DEFAULT_MAX_BODY_BYTES,
   maxAssetBytes = DEFAULT_MAX_ASSET_BYTES,
   rateLimit = DEFAULT_RATE_LIMIT,
-  clock = () => Date.now()
+  clock = () => Date.now(),
+  allowedOrigins = String(process.env.OPENMIND_ALLOWED_ORIGINS || "").split(",").map(value => value.trim()).filter(Boolean)
 } = {}) {
   if (!runtime || typeof runtime.handle !== "function") throw new TypeError("runtime.handle() is required");
   if (!hostAdapter || typeof hostAdapter.authenticate !== "function") throw new TypeError("hostAdapter.authenticate() is required");
@@ -117,8 +118,34 @@ export function createGenerativeApiServer({
   if (!Number.isSafeInteger(rateLimit) || rateLimit < 1 || rateLimit > 10000) throw new RangeError("rateLimit is invalid");
   if (typeof clock !== "function") throw new TypeError("clock must be a function");
 
+  const allowedOriginSet = new Set(allowedOrigins.map(value => {
+    try { return new URL(value).origin; } catch { return ""; }
+  }).filter(Boolean));
   const buckets = new Map();
   const server = http.createServer(async (request, response) => {
+    const origin = typeof request.headers.origin === "string" ? request.headers.origin : "";
+    const originAllowed = Boolean(origin && allowedOriginSet.has(origin));
+    if (originAllowed) {
+      response.setHeader("access-control-allow-origin", origin);
+      response.setHeader("access-control-allow-credentials", "true");
+      response.setHeader("access-control-allow-methods", "GET, POST, OPTIONS");
+      response.setHeader("access-control-allow-headers", "Authorization, Content-Type, X-File-Name");
+      response.setHeader("access-control-max-age", "600");
+      response.setHeader("vary", "Origin");
+    }
+    if (request.method === "OPTIONS") {
+      if (!originAllowed) return json(response, 403, {ok: false, code: "CORS_ORIGIN_NOT_ALLOWED"});
+      response.writeHead(204, {"cache-control": "no-store"});
+      response.end();
+      return;
+    }
+    if (request.method === "GET" && request.url === "/v1/session") {
+      let principal;
+      try { principal = await hostAdapter.authenticate(request); }
+      catch { return json(response, 401, {ok: false, code: "AUTHENTICATION_FAILED"}); }
+      if (!validPrincipal(principal)) return json(response, 401, {ok: false, code: "AUTHENTICATION_REQUIRED"});
+      return json(response, 200, {ok: true, principal: {type: principal.type, id: principal.id}});
+    }
     if (request.method === "GET" && request.url === "/health/live") {
       return json(response, 200, {ok: true, status: "live"});
     }

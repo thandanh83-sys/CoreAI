@@ -60,6 +60,46 @@ test("passes only host-authenticated principal and plan approval to runtime", as
   });
 });
 
+test("exposes only the authenticated minimal principal through the session endpoint", async () => {
+  const hostAdapter = {
+    async authenticate() {return {type: "user", id: "verified-user", tenantId: "tenant-private"};},
+    async checkReady() {return {ready: true};}
+  };
+  const runtime = {async handle() {return {ok: true};}};
+  await withServer({runtime, hostAdapter}, async base => {
+    const response = await fetch(base + "/v1/session");
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      ok: true, principal: {type: "user", id: "verified-user"}
+    });
+  });
+});
+
+test("allows browser preflight only for explicitly configured origins", async () => {
+  const hostAdapter = {
+    async authenticate() {return {type: "user", id: "user-1"};},
+    async checkReady() {return {ready: true};}
+  };
+  const runtime = {async handle() {return {ok: true};}};
+  await withServer({runtime, hostAdapter, allowedOrigins: ["https://thandanh83-sys.github.io"]}, async base => {
+    const allowed = await fetch(base + "/v1/requests", {
+      method: "OPTIONS",
+      headers: {
+        origin: "https://thandanh83-sys.github.io",
+        "access-control-request-method": "POST",
+        "access-control-request-headers": "authorization,content-type"
+      }
+    });
+    assert.equal(allowed.status, 204);
+    assert.equal(allowed.headers.get("access-control-allow-origin"), "https://thandanh83-sys.github.io");
+    assert.match(allowed.headers.get("access-control-allow-headers"), /Authorization/);
+    const denied = await fetch(base + "/v1/requests", {
+      method: "OPTIONS", headers: {origin: "https://untrusted.example"}
+    });
+    assert.equal(denied.status, 403);
+  });
+});
+
 test("enforces content type, body size and readiness", async () => {
   const hostAdapter = {
     async authenticate() {return {type: "service", id: "svc-1"};},

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="OpenMind AI Workspace — trợ lý AI thống nhất trên nền runtime OpenMind.">
+  <title>OpenMind — AI Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="assets/svg-library/brand-mark-dark.svg">
+  <link rel="stylesheet" href="css/assistant.css">
+  <script type="module" src="js/assistant.js"></script>
+</head>
+<body>
+  <div class="workspace" id="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Thanh bên">
+      <a class="brand" href="index.html" aria-label="OpenMind trang chủ">
+        <span class="brand-mark">O</span><span>openmind</span><span class="brand-beta">AI</span>
+      </a>
+      <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> Cuộc trò chuyện mới</button>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="side-link active" href="assistant.html" aria-current="page"><span class="nav-icon">◈</span> Trợ lý AI</a>
+        <a class="side-link" href="index.html#functions"><span class="nav-icon">▦</span> Năng lực hệ thống</a>
+        <a class="side-link" href="docs/AI_GENERATIVE_RUNTIME.md"><span class="nav-icon">⌘</span> Tài liệu runtime</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="status-dot" id="sidebar-status-dot"></span>
+          <div><strong id="sidebar-status">Chưa kết nối</strong><small id="sidebar-model">Cần cấu hình API</small></div>
+          <button class="quiet-icon" id="open-settings-side" type="button" aria-label="Cài đặt kết nối">⚙</button>
+        </div>
+        <a class="profile-link" href="https://github.com/thandanh83-sys/OpenMind" target="_blank" rel="noopener noreferrer">
+          <span class="profile-avatar">OM</span><span><strong>OpenMind</strong><small>Repository workspace</small></span><span class="external-mark">↗</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Mở thanh bên">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>Trợ lý AI</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="runtime-pill"><span class="status-dot" id="top-status-dot"></span><span id="top-status">Offline</span></span>
+          <button class="top-icon" id="open-settings" type="button" aria-label="Cài đặt" title="Cài đặt">⚙</button>
+        </div>
+      </header>
+
+      <section class="chat-shell" aria-label="Không gian trò chuyện">
+        <div class="conversation" id="conversation" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orb"><span>O</span><i></i></div>
+            <div class="eyebrow">OPENMIND GENERATIVE WORKSPACE</div>
+            <h1>Mở rộng tư duy.<br><span>Đi xa hơn cùng AI.</span></h1>
+            <p>Trợ lý AI kết nối với runtime OpenMind. Hãy bắt đầu bằng một câu hỏi hoặc chọn một gợi ý bên dưới.</p>
+            <div class="suggestion-grid">
+              <button class="suggestion" type="button" data-prompt="Giải thích kiến trúc tổng thể của OpenMind theo từng lớp."><span>⌘</span><strong>Khám phá OpenMind</strong><small>Hiểu kiến trúc và các thành phần</small></button>
+              <button class="suggestion" type="button" data-prompt="Giúp tôi học một chủ đề khó theo từng bước, có ví dụ dễ hiểu."><span>✳</span><strong>Học tập & giải thích</strong><small>Chia nhỏ kiến thức phức tạp</small></button>
+              <button class="suggestion" type="button" data-prompt="Phân tích vấn đề này, nêu các phương án và ưu nhược điểm: "><span>⌁</span><strong>Phân tích vấn đề</strong><small>Lập luận có cấu trúc, rõ giả định</small></button>
+              <button class="suggestion" type="button" data-prompt="Tóm tắt nội dung sau thành các ý chính và kết luận: "><span>▤</span><strong>Tóm tắt nội dung</strong><small>Rút gọn nhưng giữ ý quan trọng</small></button>
+            </div>
+            <div class="welcome-note"><span class="note-dot"></span> Câu trả lời cần model provider đã được cấu hình ở máy chủ.</div>
+          </div>
+          <div class="message-list" id="message-list"></div>
+          <div class="typing-row" id="typing-row" hidden><span></span><span></span><span></span><small>OpenMind đang suy nghĩ</small></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="attachment-list" id="attachment-list" aria-live="polite"></div>
+          <form class="composer" id="composer">
+            <input id="file-input" type="file" hidden accept=".txt,.md,.csv,.json,image/png,image/jpeg,image/webp,image/gif,audio/mpeg,audio/wav,audio/ogg,audio/webm">
+            <button class="composer-tool" id="attach-file" type="button" aria-label="Đính kèm tệp" title="Đính kèm tệp">＋</button>
+            <textarea id="message-input" rows="1" maxlength="12000" placeholder="Nhắn tin cho OpenMind..." aria-label="Nội dung tin nhắn"></textarea>
+            <div class="composer-right">
+              <span class="composer-hint">Enter để gửi · Shift + Enter xuống dòng</span>
+              <button class="send-button" id="send-button" type="submit" aria-label="Gửi tin nhắn"><span>↑</span></button>
+              <button class="stop-button" id="stop-button" type="button" hidden>■</button>
+            </div>
+          </form>
+          <div class="composer-footer"><span>OpenMind có thể mắc lỗi. Hãy kiểm tra thông tin quan trọng.</span><span id="session-label">Phiên làm việc mới</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+  <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="dialog-top"><div><div class="eyebrow">WORKSPACE SETTINGS</div><h2 id="settings-title">Kết nối OpenMind API</h2></div><button class="quiet-icon" value="cancel" aria-label="Đóng">×</button></form>
+    <div class="settings-body">
+      <p class="settings-copy">Giao diện này cần một API OpenMind đã được triển khai và có host adapter xác thực. Địa chỉ API có thể lưu trên thiết bị; token chỉ giữ trong bộ nhớ của tab hiện tại.</p>
+      <label for="api-url">API base URL</label>
+      <input id="api-url" type="url" placeholder="https://api.example.com" autocomplete="url">
+      <label for="api-token">Bearer token <span>(nếu host adapter yêu cầu)</span></label>
+      <input id="api-token" type="password" placeholder="Token phiên — không được lưu lại" autocomplete="off">
+      <div class="settings-tip"><strong>Lưu ý bảo mật</strong><p>Không nhập API key của model ở đây. Credential của model phải được cấu hình phía máy chủ, không gửi tới trình duyệt.</p></div>
+      <div class="settings-actions"><button class="button-secondary" id="disconnect-api" type="button">Ngắt kết nối</button><button class="button-primary" id="save-settings" type="button">Lưu & kết nối</button></div>
+      <div class="settings-feedback" id="settings-feedback" role="status"></div>
+    </div>
+  </dialog>
+</body>
+</html>
