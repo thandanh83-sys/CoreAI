@@ -73,6 +73,7 @@ cp deploy/.env.production.example deploy/.env.production
 - `OPENMIND_BASE_URL`: HTTPS OpenAI-compatible model endpoint reachable from the container.
 - `OPENMIND_MODEL`: exact model ID exposed by that endpoint.
 - `OPENMIND_API_KEY`: provider credential, when required.
+- `OPENMIND_ALLOWED_ORIGINS`: comma-separated exact HTTPS frontend origins for credentialed CORS. Wildcard origins are rejected; leave empty when UI and API share one origin.
 - `OPENMIND_OIDC_ISSUER`, `OPENMIND_OIDC_AUDIENCE`, `OPENMIND_OIDC_JWKS_URL`: exact values from the real IdP.
 - `OPENMIND_APPROVAL_VERIFY_URL`, `OPENMIND_APPROVAL_HEALTH_URL`, `OPENMIND_APPROVAL_VERIFY_TOKEN`: trusted HTTPS approval verification service and its authenticated readiness endpoint.
 - `OPENMIND_CAPABILITY_MODULE`: absolute path to the separately reviewed capability implementation.
