@@ -1276,7 +1276,8 @@
         "list-registered-agent-training-profiles",
         "build-agent-competency-instructions",
         "create-agent-training-plans",
-        "evaluate-agent-competency-checkpoints"
+        "evaluate-agent-competency-checkpoints",
+        "get-approved-agent-skill-prompt-runtime-bundle"
       ],
       "manifest_path": "library/agent_systems/registered_agent_competency_training/component.json"
     },
