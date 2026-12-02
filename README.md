@@ -33,7 +33,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | Đường dẫn | Vai trò |
 |---|---|
 | [`index.html`](index.html) | Khung giao diện và hai màn hình giới thiệu Trang chủ / Chức năng |
-| [`assistant.html`](assistant.html) | Giao diện trợ lý AI dark workspace; cần API host đã cấu hình |
+| [`assistant.html`](assistant.html) | Giao diện trợ lý AI dark workspace; chat, push-to-talk, tệp đính kèm và phát âm thanh từ API host |
 | [`css/assistant.css`](css/assistant.css), [`js/assistant.js`](js/assistant.js) | Giao diện chat responsive và client cho `/v1/requests` |
 | [`js/assistant-config.js`](js/assistant-config.js) | Cấu hình API URL và actor ID không chứa secret |
 | [`css/openmind.css`](css/openmind.css) | Design tokens, theme sáng/tối, bố cục và responsive |
