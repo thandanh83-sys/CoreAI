@@ -51,6 +51,9 @@ export async function createHostAdapter({env = process.env} = {}) {
   const auditLogger = new PostgresAuditLedger({pool});
 
   const mediaEnabled = env.OPENMIND_MEDIA_ENABLED === "true";
+  if (env.OPENMIND_LOCAL_SPEECH_ENABLED === "true" && !mediaEnabled) {
+    throw new Error("OPENMIND_LOCAL_SPEECH_ENABLED requires OPENMIND_MEDIA_ENABLED=true");
+  }
   let mediaRouter = executionHost.mediaRouter || runtimeOptions.mediaRouter || null;
   let mediaAssetStore = null;
   let storeAsset = typeof executionHost.storeAsset === "function" ? args => executionHost.storeAsset(args) : null;
