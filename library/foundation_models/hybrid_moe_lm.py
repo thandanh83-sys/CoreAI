@@ -4,10 +4,8 @@ import argparse,json
 from pathlib import Path
 if __package__:
     from .hybrid_moe_training import train,inspect_checkpoint
-    from .hybrid_moe_server import serve
 else:
     from hybrid_moe_training import train,inspect_checkpoint
-    from hybrid_moe_server import serve
 
 def main():
     p=argparse.ArgumentParser(description="OpenMind Hybrid MoE")
@@ -21,7 +19,6 @@ def main():
     if a.command=="train":
         if a.steps<1 or a.seq_len<8 or a.batch_size<1 or a.eval_every<1: p.error("training limits must be positive")
         print(json.dumps(train(a),ensure_ascii=False,indent=2))
-    elif a.command=="serve": serve(a.checkpoint,a.port,a.device)
     else:
         result=inspect_checkpoint(a.checkpoint,a.device); print(json.dumps(result,ensure_ascii=False,indent=2))
         if not result["ok"]: raise SystemExit(2)
