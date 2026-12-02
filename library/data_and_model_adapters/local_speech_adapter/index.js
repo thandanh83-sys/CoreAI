@@ -1,7 +1,7 @@
 import {spawn} from "node:child_process";
 import {mkdtemp,readFile,writeFile,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join} from "node:path";
+import {join,isAbsolute} from "node:path";
 import {Buffer} from "node:buffer";
 
 const isAbsolutePath=value=>typeof value==="string"&&value.trim()&&(/^(?:[A-Za-z]:[\\/]|\/|\\\\)/).test(value);
@@ -62,6 +62,7 @@ export function createLocalSpeechAdapters({
   if(!isAbsolutePath(value))throw new TypeError(name+" must be an absolute host path");
  }
  if(typeof runProcess!=="function")throw new TypeError("runProcess must be a function");
+ if(typeof tempRoot!=="string"||!isAbsolute(tempRoot))throw new TypeError("tempRoot must be an absolute host path");
  if(!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>600000)throw new RangeError("timeoutMs is invalid");
  if(!Number.isSafeInteger(maxAudioBytes)||maxAudioBytes<1024||!Number.isSafeInteger(maxTextBytes)||maxTextBytes<1||!Number.isSafeInteger(maxOutputBytes)||maxOutputBytes<44)throw new RangeError("speech size limits are invalid");
 
