@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 try:
     import torch
@@ -7,7 +8,7 @@ except ImportError:
     torch=None
 from om0_model import ByteTokenizer
 from hybrid_moe_model import HybridConfig,HybridMoELanguageModel,HYBRID_MODEL_ID
-from hybrid_moe_training import save_checkpoint,load_checkpoint,inspect_checkpoint
+from hybrid_moe_training import save_checkpoint,load_checkpoint,inspect_checkpoint,train
 
 @unittest.skipIf(torch is None,"PyTorch is not installed in this test environment")
 class HybridMoETests(unittest.TestCase):
@@ -31,6 +32,20 @@ class HybridMoETests(unittest.TestCase):
             payload["model_id"]="openmind-om0"
             torch.save(payload,path)
             with self.assertRaises(ValueError): load_checkpoint(path)
+
+    def test_one_step_training_creates_a_resumable_hybrid_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); data=root/"vi"; data.mkdir()
+            (data/"corpus.txt").write_text(("Xin chao OpenMind. Day la du lieu tieng Viet da duoc kiem duyet. " * 30),encoding="utf-8")
+            args=SimpleNamespace(data=str(data),output=str(root/"hybrid.pt"),resume=None,steps=1,seq_len=8,
+                d_model=32,layers=1,heads=4,kv_rank=8,shared_experts=1,experts=2,top_k=1,
+                expert_dim=32,dropout=0.0,seed=7,device="cpu",batch_size=2,lr=1e-3,eval_every=1)
+            result=train(args)
+            self.assertTrue(result["ok"])
+            model,payload=load_checkpoint(root/"hybrid.pt")
+            self.assertEqual(payload["training"]["steps"],1)
+            self.assertEqual(model.config.d_model,32)
+
     def test_invalid_router_dimensions_rejected(self):
         with self.assertRaises(ValueError): HybridConfig(d_model=30,n_heads=4).validate()
         with self.assertRaises(ValueError): HybridConfig(n_routed_experts=2,top_k_experts=3).validate()
