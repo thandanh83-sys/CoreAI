@@ -918,3 +918,16 @@ test("general-agent curriculum is injected only into the primary non-bot reply p
   await runtime.reply({sessionId:"bot-1",message:"Giải bài toán với Study Tutor.",botId:"study-tutor"});
   assert.doesNotMatch(received[1].systemPrompt, /OPENMIND PRIMARY GENERAL-AGENT COMPETENCY STANDARD/);
 });
+
+
+test("canonical generative runtime exposes and runs the native capability runtime", async () => {
+  const runtime = makeRuntime();
+  const status = runtime.getStatus();
+  assert.equal(status.capabilityRuntime.total, 11);
+  assert.equal(status.capabilityRuntime.available, 11);
+  const result = await runtime.runCapabilities([
+    { id: "language-check", capability: "language", input: { text: "Tiếng Việt là ngôn ngữ." } }
+  ]);
+  assert.equal(result.status, "completed");
+  assert.equal(result.results[0].result.capability, "language");
+});

@@ -6,7 +6,8 @@
 
 ## Thành phần hiện có
 
-- `generative-runtime` — điểm vào tạo sinh chung; kết nối provider, Master Council, agent registry, registered task-bot profiles và catalog metadata theo chế độ có kiểm soát.
+- `generative-runtime` — điểm vào tạo sinh chung; kết nối provider, Master Council, agent registry, task-bot profiles và CapabilityRuntime theo chế độ có kiểm soát.
+- `CapabilityRuntime` — chạy 11 năng lực native theo DAG, truyền kết quả có khai báo, giới hạn thời gian và báo lỗi từng nhánh; không tự cấp quyền side effect.
 - `agent-pipeline-orchestrator` — điều phối các stage chuyên biệt do caller định nghĩa.
 - `game-content-qa-agent` — kiểm tra nội dung game theo contract.
 - `host-agent` — kết hợp playbook đã review, handler được cấp quyền và DAG có giới hạn.

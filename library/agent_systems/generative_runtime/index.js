@@ -13,6 +13,7 @@ import { UnifiedRuntime } from "../unified_runtime/index.js";
 import { PlatformProfiler } from "../unified_runtime/platform-profiler.js";
 import { IngressSecurityProxy } from "../unified_runtime/ingress-security-proxy.js";
 import { createOpenMindIntelligenceNetwork } from "../../intelligence_architecture/network.js";
+import { CapabilityRuntime } from "../../capabilities/index.js";
 
 const INPUT_PREPROCESSOR = new TextPreprocessor();
 
@@ -462,7 +463,8 @@ export class OpenMindGenerativeRuntime {
     verifyPlanApproval = null,
     unifiedRuntime = null,
     systemPrompt = DEFAULT_SYSTEM_PROMPT,
-    generalAgentCompetencyFramework = defaultGeneralAgentCompetencyFramework
+    generalAgentCompetencyFramework = defaultGeneralAgentCompetencyFramework,
+    capabilityRuntime = null
   } = {}) {
     if (!isRecord(catalogs)) throw new TypeError("catalogs must be an object");
     if (registry !== null && typeof registry.listCapabilities !== "function") {
@@ -511,6 +513,9 @@ export class OpenMindGenerativeRuntime {
         typeof generalAgentCompetencyFramework.getStatus !== "function") {
       throw new TypeError("generalAgentCompetencyFramework must implement buildSystemInstructions() and getStatus()");
     }
+    if (capabilityRuntime !== null && (typeof capabilityRuntime.run !== "function" || typeof capabilityRuntime.getStatus !== "function")) {
+      throw new TypeError("capabilityRuntime must implement run() and getStatus()");
+    }
     if (typeof systemPrompt !== "string" || !systemPrompt.trim()) {
       throw new TypeError("systemPrompt must be a non-empty string");
     }
@@ -522,6 +527,7 @@ export class OpenMindGenerativeRuntime {
     this.conversation = conversation;
     this.systemPrompt = systemPrompt.trim();
     this.generalAgentCompetencyFramework = generalAgentCompetencyFramework;
+    this.capabilityRuntime = capabilityRuntime || new CapabilityRuntime();
     this.requestValidator = requestValidator;
     this.mediaRouter = mediaRouter;
     this.eventBus = eventBus;
@@ -1054,6 +1060,7 @@ export class OpenMindGenerativeRuntime {
       providers,
       masterCouncilAvailable: Boolean(masterCouncil),
       generalAgentCompetency: this.generalAgentCompetencyFramework.getStatus("openmind-primary"),
+      capabilityRuntime: this.capabilityRuntime.getStatus(),
       masters: masterCouncil?.listMasters?.() || [],
       platformIngress: {
         available: Boolean(this.requestValidator && this.unifiedRuntime),
@@ -1544,6 +1551,13 @@ export class OpenMindGenerativeRuntime {
     };
   }
 
+  async runCapabilities(tasks, options = {}) {
+    if (!this.capabilityRuntime || typeof this.capabilityRuntime.run !== "function") {
+      return { ok: false, status: "unavailable", code: "CAPABILITY_RUNTIME_UNAVAILABLE" };
+    }
+    return this.capabilityRuntime.run(tasks, options);
+  }
+
   async runIndependent(tasks, options = {}) {
     if (!this.masterCouncil || typeof this.masterCouncil.runIndependent !== "function") return {ok:false,status:"unavailable",code:"MULTI_MASTER_COUNCIL_UNAVAILABLE"};
     return this.masterCouncil.runIndependent(tasks, options);
@@ -1669,7 +1683,8 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     verifyPlanApproval: options.verifyPlanApproval || null,
     unifiedRuntime: options.unifiedRuntime || null,
     knowledge,
-    systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT
+    systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT,
+    capabilityRuntime: options.capabilityRuntime || core.getService("capabilityRuntime") || null
   });
 }
 

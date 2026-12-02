@@ -169,3 +169,12 @@ Run the broader repository workflow:
 ```
 
 A passing CI job now includes the real PostgreSQL ledger integration test. It still does not prove the security of the external authentication or execution extensions, production TLS/WAF configuration, live provider credentials, network isolation, disaster recovery or penetration-test results. Run the deployment readiness endpoint only after those extensions are installed.
+
+
+## 9. Native capability execution
+
+The canonical generative runtime exposes a bounded CapabilityRuntime backed by the native capability registry. It can execute dependency layers, bind a completed task's output into a dependent task's input, enforce concurrency and per-task timeout budgets, propagate caller cancellation and preserve partial outcomes.
+
+The default registry exposes eleven bounded capabilities: domain expertise, synthesis, coordination, information management, psychological communication, question answering, reading comprehension, presentation, language-task analysis, evidence calibration and practical-execution planning. Each remains deterministic unless an explicitly registered expert handler or a configured model-backed component is supplied.
+
+The runtime does not turn a plan into authority. Practical execution returns a validated plan only; HostAgent remains the sole boundary for approved external writes, code execution, device actions and other side effects. See [the capability contract](../library/capabilities/README.md).

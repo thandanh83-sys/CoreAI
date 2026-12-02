@@ -256,3 +256,113 @@ test("file identity registry exposes ID, logical owner, provenance, lifecycle an
   assert.equal(registry.getRelationships(path).owner.owner_id,"component:example");
 });
 
+
+
+test("language capability preserves protected literals and reports only conservative language hints", async () => {
+  const registry = createCapabilityRegistry();
+  const result = await registry.execute("language", {
+    text: "Tiếng Việt xử lý 42% dữ liệu qua API.",
+    outputLanguage: "en"
+  });
+  assert.equal(result.conservativeLanguageHint, "vi");
+  assert.ok(result.protectedTokens.includes("42%"));
+  assert.ok(result.protectedTokens.includes("API"));
+  assert.equal(result.translationRequested, false);
+  assert.match(result.limitation, /does not translate/);
+});
+
+test("evidence calibration surfaces conflict and never labels a claim verified", async () => {
+  const registry = createCapabilityRegistry();
+  const result = await registry.execute("evidence-calibration", { claims: [
+    { id: "c1", text: "A test claim", evidence: [
+      { sourceId: "source-a", assessment: "supports" },
+      { sourceId: "source-b", assessment: "contradicts" }
+    ]},
+    { id: "c2", text: "An unsupported claim", evidence: [] }
+  ]});
+  assert.equal(result.claims[0].status, "conflicted");
+  assert.equal(result.claims[0].verified, false);
+  assert.equal(result.claims[1].status, "no_evidence");
+});
+
+test("practical execution only prepares a dependency plan and requires host approval for external effects", async () => {
+  const registry = createCapabilityRegistry();
+  const result = await registry.execute("practical-execution", {
+    goal: "Publish a report",
+    tasks: [{ id: "publish", capability: "document.publish", effect: "external" }]
+  });
+  assert.equal(result.executionPerformed, false);
+  assert.equal(result.externalSideEffectsPerformed, false);
+  assert.equal(result.requiresActionSpecificApproval, true);
+  assert.equal(result.tasks[0].authorization, "host_authorization_and_action_specific_approval_required");
+});
+
+test("capability runtime composes a DAG and binds one capability output into the next", async () => {
+  const { CapabilityRuntime } = await import("../index.js");
+  const runtime = new CapabilityRuntime();
+  const result = await runtime.run([
+    { id: "read", capability: "reading-comprehension", input: {
+      text: "# Topic\n\nA sample sentence. Another sample sentence."
+    }},
+    { id: "answer", capability: "question-answering", dependsOn: ["read"],
+      input: { question: "sample sentence" },
+      bindings: { evidence: { from: "read", path: "openingSentences" } }
+    }
+  ]);
+  assert.equal(result.status, "completed");
+  assert.equal(result.completed, 2);
+  assert.equal(result.results[1].result.status, "answered");
+});
+
+test("capability runtime blocks failed dependencies but continues independent work", async () => {
+  const { CapabilityRuntime } = await import("../index.js");
+  const runtime = new CapabilityRuntime();
+  const result = await runtime.run([
+    { id: "specialist", capability: "domain-expertise", input: { domain: "unknown", task: "review" } },
+    { id: "dependent", capability: "presentation", dependsOn: ["specialist"], input: { content: "must not run" } },
+    { id: "parallel", capability: "language", input: { text: "Tiếng Việt" } }
+  ]);
+  assert.equal(result.status, "partial");
+  assert.equal(result.results[0].status, "unavailable");
+  assert.equal(result.results[1].status, "blocked");
+  assert.equal(result.results[2].status, "completed");
+});
+
+test("capability runtime enforces cycle, binding, timeout, cancellation and stop-on-error boundaries", async () => {
+  const { CapabilityRuntime } = await import("../index.js");
+  const runtime = new CapabilityRuntime();
+  await assert.rejects(() => runtime.run([
+    { id: "a", capability: "language", dependsOn: ["b"], input: {} },
+    { id: "b", capability: "language", dependsOn: ["a"], input: {} }
+  ]), /cycle/);
+  await assert.rejects(() => runtime.run([
+    { id: "a", capability: "language", input: {}, bindings: { text: { from: "missing", path: "" } } }
+  ]), /must depend on binding source/);
+  await assert.rejects(() => runtime.run([
+    { id: "a", capability: "language", input: {}, bindings: { "__proto__.polluted": { from: "b", path: "" } }, dependsOn: ["b"] },
+    { id: "b", capability: "language", input: {} }
+  ]), /invalid binding/);
+
+  const hangingRegistry = {
+    list: () => [{ id: "wait", available: true }],
+    execute: (_id, _input, { signal }) => new Promise(resolve => {
+      signal.addEventListener("abort", () => resolve({ ok: false, status: "cancelled" }), { once: true });
+    })
+  };
+  const timedRuntime = new CapabilityRuntime({ registry: hangingRegistry, timeoutMs: 30 });
+  const timed = await timedRuntime.run([{ id: "wait", capability: "wait", input: {} }]);
+  assert.equal(timed.results[0].status, "timed_out");
+
+  const controller = new AbortController();
+  const cancelRuntime = new CapabilityRuntime({ registry: hangingRegistry, timeoutMs: 1000 });
+  const pending = cancelRuntime.run([{ id: "wait", capability: "wait", input: {} }], { signal: controller.signal });
+  controller.abort();
+  const cancelled = await pending;
+  assert.equal(cancelled.results[0].status, "cancelled");
+
+  const stopped = await runtime.run([
+    { id: "missing", capability: "domain-expertise", input: { domain: "unknown", task: "review" } },
+    { id: "later", capability: "presentation", dependsOn: ["missing"], input: { content: "not run" } }
+  ], { stopOnError: true });
+  assert.equal(stopped.results[1].status, "skipped");
+});
