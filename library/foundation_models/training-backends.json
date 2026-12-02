@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "description": "OpenMind backend roles and compatibility boundaries; registry does not execute upstream code.",
+  "pipelines": {
+    "data_preparation": [
+      "dolma",
+      "datatrove",
+      "amber-data-prep",
+      "crystalcoder-data-prep"
+    ],
+    "pretraining": [
+      "om0-native",
+      "olmo-core",
+      "nanotron",
+      "amber-train",
+      "crystalcoder-train",
+      "gpt-neox",
+      "megatron-lm"
+    ],
+    "post_training": [
+      "trl"
+    ],
+    "distributed_runtime": [
+      "accelerate"
+    ],
+    "evaluation_analysis": [
+      "analysis360"
+    ]
+  },
+  "backends": [
+    {
+      "id": "om0-native",
+      "role": "pretraining",
+      "source_path": null,
+      "repository": null,
+      "model_families": [
+        "openmind-om0-byte"
+      ],
+      "tokenizer_ids": [
+        "openmind-byte-v1"
+      ],
+      "checkpoint_formats": [
+        "openmind-om0-v1"
+      ],
+      "status": "first-party",
+      "notes": "Native byte-level OM-0 trainer; random initialization."
+    },
+    {
+      "id": "olmo-core",
+      "role": "pretraining",
+      "source_path": "sources/ai-ecosystem/training/olmo-core",
+      "repository": "https://github.com/allenai/OLMo-core",
+      "model_families": [
+        "olmo"
+      ],
+      "tokenizer_ids": [
+        "model-defined"
+      ],
+      "checkpoint_formats": [
+        "olmo-core-native"
+      ],
+      "status": "pinned-submodule",
+      "notes": "OLMo training framework; checkpoints are not drop-in OM-0 weights."
+    },
+    {
+      "id": "nanotron",
+      "role": "pretraining",
+      "source_path": "sources/ai-ecosystem/training/nanotron",
+      "repository": "https://github.com/huggingface/nanotron",
+      "model_families": [
+        "nanotron-configured"
+      ],
+      "tokenizer_ids": [
+        "model-defined"
+      ],
+      "checkpoint_formats": [
+        "nanotron-native"
+      ],
+      "status": "pinned-submodule",
+      "notes": "Distributed pretraining framework; model architecture/config must be selected."
+    },
+    {
+      "id": "amber-train",
+      "role": "pretraining",
+      "source_path": "sources/ai-ecosystem/training/amber-train",
+      "repository": "https://github.com/LLM360/amber-train",
+      "model_families": [
+        "llm360-amber"
+      ],
+      "tokenizer_ids": [
+        "amber-defined"
+      ],
+      "checkpoint_formats": [
+        "llm360-amber-native"
+      ],
+      "status": "pinned-submodule",
+      "notes": "LLM360 Amber-specific training implementation."
+    },
+    {
+      "id": "crystalcoder-train",
+      "role": "pretraining",
+      "source_path": "sources/ai-ecosystem/training/crystalcoder-train",
+      "repository": "https://github.com/LLM360/crystalcoder-train",
+      "model_families": [
+        "llm360-crystalcoder"
+      ],
+      "tokenizer_ids": [
+        "crystalcoder-defined"
+      ],
+      "checkpoint_formats": [
+        "llm360-crystalcoder-native"
+      ],
+      "status": "pinned-submodule",
+      "notes": "LLM360 CrystalCoder-specific training implementation."
+    },
+    {
+      "id": "gpt-neox",
+      "role": "pretraining",
+      "source_path": "sources/ai-ecosystem/training/gpt-neox",
+      "repository": "https://github.com/EleutherAI/gpt-neox",
+      "model_families": [
+        "gpt-neox-configured"
+      ],
+      "tokenizer_ids": [
+        "model-defined"
+      ],
+      "checkpoint_formats": [
+        "gpt-neox-native"
+      ],
+      "status": "pinned-submodule",
+      "notes": "GPT-NeoX trainer; conversion/serving compatibility must be explicit."
+    },
+    {
+      "id": "megatron-lm",
+      "role": "pretraining",
+      "source_path": "sources/ai-ecosystem/training/megatron-lm",
+      "repository": "https://github.com/NVIDIA/Megatron-LM",
+      "model_families": [
+        "megatron-configured"
+      ],
+      "tokenizer_ids": [
+        "model-defined"
+      ],
+      "checkpoint_formats": [
+        "megatron-native"
+      ],
+      "status": "pinned-submodule",
+      "notes": "Distributed training stack; verify GPU/software compatibility on host."
+    },
+    {
+      "id": "dolma",
+      "role": "data_preparation",
+      "source_path": "sources/ai-ecosystem/training/dolma",
+      "repository": "https://github.com/allenai/dolma",
+      "model_families": [],
+      "tokenizer_ids": [],
+      "checkpoint_formats": [],
+      "status": "pinned-submodule",
+      "notes": "Data processing toolkit; dataset source terms remain separate."
+    },
+    {
+      "id": "datatrove",
+      "role": "data_preparation",
+      "source_path": "sources/ai-ecosystem/training/datatrove",
+      "repository": "https://github.com/huggingface/datatrove",
+      "model_families": [],
+      "tokenizer_ids": [],
+      "checkpoint_formats": [],
+      "status": "pinned-submodule",
+      "notes": "Large-scale data processing pipelines; verify filters and dataset terms."
+    },
+    {
+      "id": "amber-data-prep",
+      "role": "data_preparation",
+      "source_path": "sources/ai-ecosystem/training/amber-data-prep",
+      "repository": "https://github.com/LLM360/amber-data-prep",
+      "model_families": [],
+      "tokenizer_ids": [],
+      "checkpoint_formats": [],
+      "status": "pinned-submodule",
+      "notes": "Amber dataset preparation pipeline."
+    },
+    {
+      "id": "crystalcoder-data-prep",
+      "role": "data_preparation",
+      "source_path": "sources/ai-ecosystem/training/crystalcoder-data-prep",
+      "repository": "https://github.com/LLM360/crystalcoder-data-prep",
+      "model_families": [],
+      "tokenizer_ids": [],
+      "checkpoint_formats": [],
+      "status": "pinned-submodule",
+      "notes": "CrystalCoder dataset preparation pipeline."
+    },
+    {
+      "id": "trl",
+      "role": "post_training",
+      "source_path": "sources/ai-ecosystem/training/trl",
+      "repository": "https://github.com/huggingface/trl",
+      "model_families": [
+        "transformers-compatible"
+      ],
+      "tokenizer_ids": [
+        "model-defined"
+      ],
+      "checkpoint_formats": [
+        "transformers-compatible"
+      ],
+      "status": "pinned-submodule",
+      "notes": "Post-training/preference optimization, not a general pretraining data engine."
+    },
+    {
+      "id": "accelerate",
+      "role": "distributed_runtime",
+      "source_path": "sources/ai-ecosystem/training/accelerate",
+      "repository": "https://github.com/huggingface/accelerate",
+      "model_families": [],
+      "tokenizer_ids": [],
+      "checkpoint_formats": [],
+      "status": "pinned-submodule",
+      "notes": "Distributed/device launcher helper, not a model architecture."
+    },
+    {
+      "id": "analysis360",
+      "role": "evaluation_analysis",
+      "source_path": null,
+      "repository": "https://github.com/LLM360/Analysis360",
+      "model_families": [],
+      "tokenizer_ids": [],
+      "checkpoint_formats": [],
+      "status": "external-reference",
+      "notes": "In source manifest but not pinned as a submodule."
+    }
+  ],
+  "runtime_contract": {
+    "inference_adapter": "library/data_and_model_adapters/model_provider_router",
+    "accepted_transport": "OpenAI Chat Completions-compatible endpoint",
+    "rule": "Only serve a trained model after a model-specific conversion/serving adapter and contract tests. Training checkpoint formats are not presumed inference-compatible."
+  }
+}

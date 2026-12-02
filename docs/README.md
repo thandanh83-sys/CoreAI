@@ -16,6 +16,7 @@ Mục lục tài liệu kiến trúc, HLD, triển khai, governance, kiểm toá
 | [Open LLM Training Ecosystem](OPEN_TRAINING_ECOSYSTEM.md) | Nguồn training code/dữ liệu/checkpoint, phân biệt open training và open weights |
 | [Training Asset Acquisition](../training-assets/README.md) | Cách tải model snapshots, source repositories và datasets tùy chọn |
 | [Pinned Training Sources](../sources/ai-ecosystem/training/README.md) | 12 upstream training/data repositories được pin bằng Git submodule |
+| [OpenMind Training Integration](OPENMIND_TRAINING_INTEGRATION.md) | Luồng data → pre-training → post-training → inference adapter → toàn hệ thống |
 | [Repository Structure](../REPOSITORY_STRUCTURE.md) | Cấu trúc và quyền sở hữu thư mục |
 | [Deployment](../deploy/README.md) | Docker Compose, API và host extensions |
 

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "olmo-smoke",
+  "data_backend": "dolma",
+  "pretraining_backend": "olmo-core",
+  "post_training_backend": null,
+  "model": {
+    "id": "olmo-small-experiment",
+    "architecture": "olmo",
+    "tokenizer": "olmo-tokenizer-from-model-config",
+    "checkpoint_format": "olmo-core-native"
+  },
+  "dataset": {
+    "path": "training-data/approved-subset",
+    "source": "documented-dataset-source-uri",
+    "license": "verify-exact-dataset-license",
+    "provenance_reviewed": false
+  },
+  "output_dir": "artifacts/training/olmo-smoke"
+}

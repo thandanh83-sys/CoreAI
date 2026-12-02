@@ -22,6 +22,8 @@
     "om0:train": "python -m foundation_models.openmind_lm train --data ../training-data/om0 --output ../artifacts/openmind-om0.pt",
     "om0:serve": "python -m foundation_models.openmind_lm serve --checkpoint ../artifacts/openmind-om0.pt --host-port 8765",
     "om0:status": "python -m foundation_models.openmind_lm status --checkpoint ../artifacts/openmind-om0.pt",
-    "test:assistant-loop": "node --test agent_systems/local_assistant_loop/tests/LocalAssistantLoop.test.js"
+    "test:assistant-loop": "node --test agent_systems/local_assistant_loop/tests/LocalAssistantLoop.test.js",
+    "training:backends": "python foundation_models/training_backend_adapter.py status --repo-root ..",
+    "training:validate": "python foundation_models/training_backend_adapter.py validate --repo-root .. --config ../configs/training/olmo-smoke.json"
   }
 }
