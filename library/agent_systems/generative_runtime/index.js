@@ -13,6 +13,7 @@ import { UnifiedRuntime } from "../unified_runtime/index.js";
 import { PlatformProfiler } from "../unified_runtime/platform-profiler.js";
 import { IngressSecurityProxy } from "../unified_runtime/ingress-security-proxy.js";
 import { createOpenMindIntelligenceNetwork } from "../../intelligence_architecture/network.js";
+import { MultimodalCapabilityRuntime } from "../../multimodal_runtime/index.js";
 
 const INPUT_PREPROCESSOR = new TextPreprocessor();
 
@@ -453,6 +454,7 @@ export class OpenMindGenerativeRuntime {
     botEventBus = null,
     requestValidator = new PlatformRequestValidator(),
     mediaRouter = null,
+    multimodalRuntime = null,
     eventBus = null,
     knowledge = null,
     auditLogger = null,
@@ -489,6 +491,9 @@ export class OpenMindGenerativeRuntime {
     if (mediaRouter !== null && typeof mediaRouter.processAssetPart !== "function") {
       throw new TypeError("mediaRouter must implement processAssetPart()");
     }
+    if (multimodalRuntime !== null && typeof multimodalRuntime.invoke !== "function") {
+      throw new TypeError("multimodalRuntime must implement invoke()");
+    }
     if (eventBus !== null && typeof eventBus.publish !== "function") {
       throw new TypeError("eventBus must implement publish()");
     }
@@ -524,6 +529,7 @@ export class OpenMindGenerativeRuntime {
     this.generalAgentCompetencyFramework = generalAgentCompetencyFramework;
     this.requestValidator = requestValidator;
     this.mediaRouter = mediaRouter;
+    this.multimodalRuntime = multimodalRuntime || new MultimodalCapabilityRuntime();
     this.eventBus = eventBus;
     this.auditLogger = auditLogger || core?.getService?.("auditLogger") || null;
     this.verifyPlanApproval = verifyPlanApproval;
@@ -1512,6 +1518,15 @@ export class OpenMindGenerativeRuntime {
     }
   }
 
+  async invokeMultimodal(options = {}) {
+    if (!this.multimodalRuntime) return {status:"UNAVAILABLE",reason:"Multimodal runtime is not configured"};
+    return this.multimodalRuntime.invoke(options);
+  }
+
+  getMultimodalCapabilities() {
+    return this.multimodalRuntime?.listProviders?.() || [];
+  }
+
   async runLiterarySpecialist(options = {}) {
     if (!this.literarySpecialists) return { ok: false, status: "unavailable", code: "LITERARY_KNOWLEDGE_UNAVAILABLE" };
     return this.literarySpecialists.run(options);
@@ -1661,6 +1676,7 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     botEventBus: options.botEventBus || core.getService("eventBus") || null,
     requestValidator: options.requestValidator || new PlatformRequestValidator(),
     mediaRouter: options.mediaRouter || core.getService("mediaCapabilityRouter") || null,
+    multimodalRuntime: options.multimodalRuntime || core.getService("multimodalCapabilityRuntime") || null,
     eventBus: options.eventBus || core.getService("eventBus") || null,
     auditLogger: options.auditLogger || core.getService("auditLogger") || null,
     requireDistributedAudit: options.requireDistributedAudit === true,
