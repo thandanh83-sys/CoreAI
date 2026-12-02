@@ -21,64 +21,10 @@ function extractTextParts(input) {
  * Build an Anthropic Messages API adapter. The key is read by the host from
  * environment/secret storage and is never returned in public configuration.
  */
-export function createAnthropicMessagesProvider({
-  apiKey,
-  model = "claude-3-5-sonnet-latest",
-  baseURL = "https://api.anthropic.com/v1/messages",
-  timeoutMs = 60000,
-  maxTokens = 2048,
-  fetchImpl = globalThis.fetch
-} = {}) {
-  if (typeof apiKey !== "string" || !apiKey.trim()) throw new TypeError("Anthropic API key is required");
-  if (typeof model !== "string" || !model.trim()) throw new TypeError("Anthropic model is required");
-  const url = new URL(baseURL);
-  if (url.protocol !== "https:" || url.hostname !== "api.anthropic.com" || url.pathname !== "/v1/messages" || url.search || url.hash) {
-    throw new TypeError("Anthropic endpoint must be the official HTTPS Messages API endpoint");
-  }
-  if (!Number.isInteger(timeoutMs) || timeoutMs < 1000 || timeoutMs > 300000) throw new RangeError("timeoutMs is invalid");
-  if (!Number.isInteger(maxTokens) || maxTokens < 1 || maxTokens > 8192) throw new RangeError("maxTokens is invalid");
-  if (typeof fetchImpl !== "function") throw new TypeError("fetchImpl must be a function");
-
-  return Object.freeze({
-    id: "anthropic-claude-reviewer",
-    model,
-    async complete({system, prompt, signal = null} = {}) {
-      if (typeof system !== "string" || typeof prompt !== "string") throw new TypeError("system and prompt must be strings");
-      const controller = new AbortController();
-      const onAbort = () => controller.abort();
-      if (signal?.aborted) controller.abort();
-      else signal?.addEventListener?.("abort", onAbort, {once: true});
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const response = await fetchImpl(url.toString(), {
-          method: "POST",
-          redirect: "error",
-          headers: {
-            "content-type": "application/json",
-            "x-api-key": apiKey,
-            "anthropic-version": "2023-06-01"
-          },
-          body: JSON.stringify({
-            model, max_tokens: maxTokens, system,
-            messages: [{role: "user", content: [{type: "text", text: prompt}]}]
-          }),
-          signal: controller.signal
-        });
-        let payload;
-        try { payload = await response.json(); } catch { throw Object.assign(new Error("Invalid Anthropic response"), {code: "ANTHROPIC_INVALID_RESPONSE"}); }
-        if (!response.ok) throw Object.assign(new Error("Anthropic request failed with HTTP " + response.status), {code: "ANTHROPIC_HTTP_ERROR", status: response.status});
-        const text = Array.isArray(payload.content) ? payload.content.filter(x => x?.type === "text").map(x => x.text).join("\n") : "";
-        if (!text) throw Object.assign(new Error("Anthropic returned no text"), {code: "ANTHROPIC_EMPTY_RESPONSE"});
-        return {text, model: payload.model || model, usage: isRecord(payload.usage) ? payload.usage : null};
-      } catch (error) {
-        if (controller.signal.aborted) throw Object.assign(new Error("Anthropic request aborted or timed out"), {code: "ANTHROPIC_ABORTED"});
-        throw error;
-      } finally {
-        clearTimeout(timer);
-        signal?.removeEventListener?.("abort", onAbort);
-      }
-    }
-  });
+export function createAnthropicMessagesProvider() {
+  const error = new Error("Anthropic/Claude inference is disabled. OpenMind uses only its native local model runtime.");
+  error.code = "EXTERNAL_AI_PROVIDER_DISABLED";
+  throw error;
 }
 
 /**
