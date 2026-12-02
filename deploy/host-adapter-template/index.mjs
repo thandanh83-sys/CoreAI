@@ -105,7 +105,7 @@ export async function createHostAdapter({env = process.env} = {}) {
         piperExecutable: env.OPENMIND_PIPER_BIN,
         piperModel: env.OPENMIND_PIPER_MODEL
       });
-      registerLocalSpeechAdapters(mediaRouter, localSpeech, {priority: 100});
+      registerLocalSpeechAdapters(mediaRouter, localSpeech, {priority: 200});
     }
     runtimeOptions.mediaRouter = mediaRouter;
     if (ragEnabled) {
