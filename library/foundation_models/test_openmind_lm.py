@@ -286,3 +286,44 @@ class OM0ServerLanguageContractTests(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(ValueError):
                     validate_language_tag(value, "output_language")
+
+
+@unittest.skipIf(torch is None, "PyTorch is not installed in this test environment")
+class HybridMoEModelTests(unittest.TestCase):
+    def setUp(self):
+        from om0_hybrid_model import HybridConfig, HybridTransformerLM
+        self.config = HybridConfig(
+            vocab_size=259, max_seq_len=16, d_model=32, n_layers=2, n_heads=4,
+            kv_lora_rank=16, n_shared_experts=1, n_routed_experts=4,
+            top_k_experts=2, expert_dim=64, dropout=0.0,
+        )
+        self.model = HybridTransformerLM(self.config)
+        self.model.eval()
+
+    def test_hybrid_forward_loss_and_backward_are_finite(self):
+        input_ids = torch.randint(0, self.config.vocab_size, (2, 8))
+        logits, loss = self.model(input_ids, input_ids)
+        self.assertEqual(tuple(logits.shape), (2, 8, self.config.vocab_size))
+        self.assertTrue(torch.isfinite(loss).item())
+        loss.backward()
+        self.assertIsNotNone(self.model.token_embedding.weight.grad)
+        self.assertGreater(self.model.parameter_count(), 0)
+
+    def test_hybrid_attention_is_causal(self):
+        first = torch.tensor([[10, 11, 12, 13, 14, 15]])
+        changed_future = torch.tensor([[10, 11, 12, 99, 98, 97]])
+        first_logits, _ = self.model(first)
+        changed_logits, _ = self.model(changed_future)
+        torch.testing.assert_close(first_logits[:, :3, :], changed_logits[:, :3, :])
+
+    def test_hybrid_generation_and_argument_validation(self):
+        prompt = torch.tensor([[257, 65, 66]])
+        output = self.model.generate(prompt, max_new_tokens=2, temperature=0, eos_token_id=None)
+        self.assertEqual(tuple(output.shape), (1, 5))
+        with self.assertRaisesRegex(ValueError, "temperature"):
+            self.model.generate(prompt, temperature=-1)
+
+    def test_hybrid_config_rejects_invalid_top_k(self):
+        from om0_hybrid_model import HybridConfig
+        with self.assertRaisesRegex(ValueError, "top_k_experts"):
+            HybridConfig(n_routed_experts=4, top_k_experts=5).validate()
