@@ -92,3 +92,21 @@ test("requires append-only least-privilege asset table access", async () => {
   const store = new PostgresMediaAssetStore({pool: fakePool()});
   assert.equal((await store.healthCheck()).ok, true);
 });
+
+test("retrieves generated audio only for the same tenant and owner", async () => {
+  const pool = fakePool();
+  const store = new PostgresMediaAssetStore({pool});
+  const audio = Buffer.alloc(44);
+  audio.write("RIFF", 0);
+  audio.write("WAVE", 8);
+  const saved = await store.storeAsset({
+    content: audio, mediaType: "audio", contentType: "audio/wav", principal
+  });
+  const result = await store.getAsset({assetId: saved.assetId, principal});
+  assert.equal(result.assetId, saved.assetId);
+  assert.equal(result.contentType, "audio/wav");
+  assert.equal(result.sha256, saved.sha256);
+  assert.deepEqual(result.content, audio);
+  assert.equal(await store.getAsset({assetId: saved.assetId, principal: {...principal, tenantId:"tenant-b"}}), null);
+  assert.equal(await store.getAsset({assetId: saved.assetId, principal: {...principal, id:"another-user"}}), null);
+});
