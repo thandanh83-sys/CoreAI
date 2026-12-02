@@ -345,5 +345,5 @@ class OM0ServerAuthenticationTests(unittest.TestCase):
         from om0_server import serve
         args = SimpleNamespace(host="0.0.0.0", host_port=8765, device="cpu", checkpoint="missing.pt")
         with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaisesRegex(RuntimeError, "TOKEN is required"):
+            with self.assertRaisesRegex(RuntimeError, "TOKEN with at least 32 characters is required"):
                 serve(args)
