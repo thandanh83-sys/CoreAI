@@ -9,8 +9,25 @@
   "enabled": false,
   "entrypoint": "index.js",
   "export": "DocumentRagPipeline",
-  "capabilities": ["document-chunking", "tenant-scoped-vector-retrieval", "source-provenance", "document-deletion"],
-  "tags": ["embedding-provider-required", "vector-store-required", "no-model-download", "no-implicit-persistence"],
-  "dependencies": ["nodejs-standard-library", "host-embedding-provider", "vector-store-adapter", "optional-qdrant-http-store"],
+  "capabilities": [
+    "tenant-scoped-document-chunking",
+    "host-embedding-provider",
+    "qdrant-vector-search",
+    "runtime-context-retrieval",
+    "media-asset-ingestion",
+    "source-provenance"
+  ],
+  "tags": [
+    "embedding-provider-required",
+    "vector-store-required",
+    "no-model-download",
+    "no-implicit-persistence"
+  ],
+  "dependencies": [
+    "nodejs-standard-library",
+    "host-embedding-provider",
+    "vector-store-adapter",
+    "optional-qdrant-http-store"
+  ],
   "status": "IMPLEMENTED_ADAPTERS_REQUIRED"
 }
