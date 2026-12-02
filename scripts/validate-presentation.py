@@ -125,7 +125,7 @@ def main():
     for relative in assistant_parser.local_files:
         if relative and not (ROOT / relative).resolve().is_file():
             errors.append(f"assistant.html: missing local file {relative}")
-    if re.search(r"<img\\b", assistant_source, flags=re.I):
+    if re.search(r"<img\b", assistant_source, flags=re.I):
         errors.append("assistant.html: use CSS/SVG artwork instead of raster image elements")
     for required_id in {"messages", "message-input", "send-button", "settings-dialog"}:
         if required_id not in assistant_parser.ids:
