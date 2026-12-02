@@ -158,3 +158,17 @@ This verifies the repository's CPU test path. It does not prove a deployed provi
 - Do not change HTML, CSS or other presentation files during internal-runtime work unless explicitly requested.
 - Keep credentials, virtual environments, private datasets and model checkpoints out of Git.
 - Report each feature as implemented, integrated, runtime-tested or production-deployed according to the evidence actually available.
+
+
+## 10. Current local-only inference update — 2026-12-02
+
+This section supersedes the historical OM-0/provider description in section 5 for the current `main` branch.
+
+- The canonical text runtime now loads the local OM-0 checkpoint through `native-om0-provider.js` and `om0_worker.py`, using a private process stdio pipe rather than HTTP.
+- OpenAI-compatible text/HTTP, Anthropic, Hybrid MoE HTTP, remote multimodal adapters, and the local model HTTP gateway now fail closed. The OM-0 HTTP server has been retired.
+- The Ollama teacher endpoint has been removed. Teacher candidates can be generated only by a locally trained OM-0 checkpoint and remain pending human review.
+- Hugging Face Hub model/dataset downloading has been removed from the training asset helper. Model and dataset files must be installed locally after license/provenance checks.
+- The separate `om0-model` Docker service has been removed. The application container mounts the checkpoint directly and uses a local Python/PyTorch worker.
+- The `teacher_models` catalog now contains only the OpenMind-owned local checkpoint profile.
+
+**Remaining evidence gaps:** no trained OM-0 checkpoint is tracked in Git; no user-machine air-gap or zero-egress test has been performed here; vision inference is not yet implemented/verified as a local model path; speech requires local binaries and weights; and OIDC/approval/database integrations can still require network access in the wider application deployment. A green source test run would not close these environment-specific gaps.
