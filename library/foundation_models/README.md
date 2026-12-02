@@ -110,3 +110,25 @@ The resume command restores the checkpoint's architecture configuration. It inte
 The repository tracks the small subject-separated starter corpus under `training-data/om0/`. It does not track OM-0 checkpoints (.pt/.pth), private datasets or completed user training runs. A real run requires a local Python environment with PyTorch. Expand the starter corpus with accurate, properly licensed material before drawing conclusions about model quality.
 
 CI runs the full OM-0 test suite in a dedicated job that installs the CPU PyTorch wheel. This makes model-forward, backward, generation and training-data tests execute instead of silently skipping when PyTorch is absent from the generic Python job.
+
+
+## Experimental Hybrid Transformer + MoE architecture
+
+`om0_hybrid_model.py` adds a second, isolated architecture experiment inspired by the supplied Hybrid Transformer design:
+
+- RMSNorm and RoPE positional rotation.
+- Causal scaled-dot-product attention.
+- MLA-inspired low-rank latent K/V factorization.
+- SwiGLU feed-forward experts.
+- Always-on shared experts plus top-k routed experts.
+- Router load-balancing loss and router z-loss.
+- Residual Transformer blocks and tied input/output embeddings.
+- Greedy or temperature/top-k autoregressive generation.
+
+The default vocabulary size is 259 so the model can use the existing OM-0 byte-token IDs. The architecture is native OpenMind code; it does not load DeepSeek weights or claim to reproduce the full DeepSeek MLA implementation. In particular, this first version does not implement an inference KV cache, expert parallelism, distributed training or capacity-based token dropping.
+
+### Current integration boundary
+
+This is deliberately an additive experiment, not a replacement for the stable `OpenMindDecoderLM` path. The existing `om0_training.py`, checkpoint schema, `om0_server.py` and provider-router defaults continue to use the original OM-0 model. The Hybrid model currently has forward, loss, backward and generation coverage in `test_openmind_lm.py`, but it is **not yet connected to a training CLI, checkpoint loader or HTTP serving endpoint**. It must not be advertised as a trained or runtime-ready model until those paths and their tests are implemented.
+
+The JavaScript Unified Generative Runtime remains the application orchestrator for Agents, Bots, Masters, Experts, Skills, Prompts, knowledge and governance. A model architecture is only a foundation-model implementation; it does not replace those registries or grant Agent execution permissions.
