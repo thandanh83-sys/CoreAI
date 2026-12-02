@@ -4,7 +4,6 @@ import {pathToFileURL} from "node:url";
 import {PostgresAuditLedger} from "/opt/openmind/library/governance/audit_logger/postgres-ledger.js";
 import {PostgresMediaAssetStore} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/postgres-asset-store.js";
 import {MediaCapabilityRouter} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/index.js";
-import {createOpenAICompatibleMediaAdapters} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/openai-compatible-media-adapters.js";
 import {registerLocalSpeechAdapters} from "/opt/openmind/library/data_and_model_adapters/local_speech_runtime/index.js";
 import {IngressSecurityProxy} from "/opt/openmind/library/agent_systems/unified_runtime/ingress-security-proxy.js";
 
@@ -73,19 +72,7 @@ export async function createHostAdapter({env = process.env} = {}) {
         typeof mediaRouter.processAssetPart !== "function" || typeof mediaRouter.synthesizeAudio !== "function") {
       throw new Error("media adapters enabled but the supplied MediaCapabilityRouter contract is incomplete");
     }
-    const mediaAdapters = createOpenAICompatibleMediaAdapters({
-      baseURL: env.OPENMIND_BASE_URL,
-      apiKey: env.OPENMIND_API_KEY || null,
-      visionModel: env.OPENMIND_VISION_MODEL || "gpt-4o-mini",
-      transcriptionModel: env.OPENMIND_TRANSCRIPTION_MODEL || "whisper-1",
-      speechModel: env.OPENMIND_SPEECH_MODEL || "gpt-4o-mini-tts",
-      speechVoice: env.OPENMIND_SPEECH_VOICE || "alloy",
-      maxAssetBytes: Number(env.OPENMIND_MEDIA_MAX_ASSET_BYTES || 20 * 1024 * 1024)
-    });
-    for (const adapter of Object.values(mediaAdapters)) {
-      if (!mediaRouter.list().some(item => item.id === adapter.id)) mediaRouter.register(adapter);
-    }
-
+    // Only locally installed processors may be registered below. Remote AI media endpoints are disabled.
     const localSpeechConfig = {
       whisperExecutable: env.OPENMIND_WHISPER_EXECUTABLE || "",
       whisperModelPath: env.OPENMIND_WHISPER_MODEL_PATH || "",
