@@ -115,7 +115,8 @@ function addMessage(role, text, {typing=false}={}) {
   return article;
 }
 function renderPlainText(container, text) {
-  const blocks = String(text || "").replace(/\r/g,"").split(/\n{2,}/);
+  const blocks = String(text || "").replace(/\r/g,"").split(/
+{2,}/);
   for (const block of blocks) {
     const p = document.createElement("p");
     p.textContent = block;
@@ -259,7 +260,8 @@ async function uploadAttachment(file) {
     elements.attachment.value = "";
   }
 }
-\nfunction preferredAudioMimeType() {
+
+function preferredAudioMimeType() {
   if (!window.MediaRecorder) return "";
   return ["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/ogg"]
     .find(type => MediaRecorder.isTypeSupported(type)) || "";
@@ -343,7 +345,8 @@ async function toggleVoiceRecording() {
     elements.voiceStatus.textContent = "Không thể truy cập micro. Kiểm tra quyền trình duyệt.";
   }
 }
-\nfunction resizeInput() {
+
+function resizeInput() {
   elements.input.style.height = "auto";
   elements.input.style.height = Math.min(elements.input.scrollHeight,180) + "px";
   elements.send.disabled = busy || !elements.input.value.trim();
