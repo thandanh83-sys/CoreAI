@@ -109,12 +109,12 @@ function addMessage(role, content, extra = {}) {
   renderMessages();
 }
 function mapFileType(file) {
-  const type = (file.type || "").toLowerCase();
+  const type = (file.type || "").toLowerCase().split(";")[0];
   if (["image/png", "image/jpeg", "image/webp", "image/gif"].includes(type)) return "image";
-  if (["audio/mpeg", "audio/wav", "audio/x-wav", "audio/ogg", "audio/webm"].includes(type)) return "audio";
+  if (["audio/mpeg", "audio/wav", "audio/x-wav", "audio/ogg", "audio/webm", "audio/mp4"].includes(type)) return "audio";
   if (["text/plain", "text/markdown", "text/csv", "application/json"].includes(type)) return "document";
   const extension = file.name.split(".").pop().toLowerCase();
-  if (["txt", "md", "csv", "json"].includes(extension)) return "document";
+  if (["txt", "md", "csv", "json", "m4a"].includes(extension)) return "document";
   throw new Error("Định dạng chưa được hỗ trợ: " + file.name);
 }
 function renderAttachments() {
