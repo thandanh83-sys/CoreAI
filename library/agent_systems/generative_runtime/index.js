@@ -1699,6 +1699,7 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     ingressSecurityProxy: options.ingressSecurityProxy || null,
     verifyPlanApproval: options.verifyPlanApproval || null,
     unifiedRuntime: options.unifiedRuntime || null,
+    contextRetriever: options.contextRetriever || null,
     knowledge,
     systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT,
     capabilityRuntime: options.capabilityRuntime || core.getService("capabilityRuntime") || null
