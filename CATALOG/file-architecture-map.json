@@ -3344,17 +3344,18 @@
         "entrypoint": "library/agent_systems/mcp_tool_bridge/index.js",
         "export": "McpToolBridge",
         "capabilities": [
+          "mcp-stdio-client-transport",
           "mcp-tool-discovery",
           "read-only-tool-invocation",
           "approval-gated-write-tools"
         ],
         "dependencies": [
           "nodejs-standard-library",
-          "host-mcp-transport",
+          "host-configured-mcp-server-process",
           "host-authorization",
           "approval-verifier-for-write-tools"
         ],
-        "status": "IMPLEMENTED_HOST_TRANSPORT_REQUIRED",
+        "status": "IMPLEMENTED_HOST_SERVER_CONFIGURATION_REQUIRED",
         "entity_id": "component:mcp-tool-bridge",
         "entity_type": "component"
       },
