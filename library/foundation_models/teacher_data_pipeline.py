@@ -108,7 +108,7 @@ def _generate_local_answer(model, tokenizer, torch_module, prompt: str, *, max_t
         "System:\n" + SYSTEM_INSTRUCTION + "\nUser:\n" + prompt.strip() + "\nAssistant:\n"
     )
     prompt_ids = tokenizer.encode(prompt_text, add_bos=True, add_eos=False)
-    input_ids = torch_module.tensor([prompt_ids], dtype=torch_module.long)
+    input_ids = torch_module.tensor([prompt_ids], dtype=torch_module.long, device=next(model.parameters()).device)
     with torch_module.inference_mode():
         output = model.generate(
             input_ids,
