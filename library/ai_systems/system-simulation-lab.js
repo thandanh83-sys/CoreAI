@@ -119,7 +119,9 @@ export class OpenMindSystemSimulationLab {
           return this.simulator({
             target: structuredClone(target),
             scenario: structuredClone(payload.scenario),
-            priorResults: structuredClone(payload.priorResults || []),
+            priorResults: Object.entries(payload)
+              .filter(([key]) => key.startsWith("participant_"))
+              .map(([participantKey, result]) => ({ participantKey, result: structuredClone(result) })),
             task: payload.task
           });
         }
@@ -129,16 +131,23 @@ export class OpenMindSystemSimulationLab {
     for (const scenario of this.scenarios) {
       const ordered = targets.slice();
       const chunks = [];
-      for (let i = 0; i < ordered.length; i += concurrency) chunks.push(ordered.slice(i, i + concurrency));
+      if (scenario.competency === "collaboration") {
+        chunks.push(ordered);
+      } else {
+        for (let i = 0; i < ordered.length; i += concurrency) chunks.push(ordered.slice(i, i + concurrency));
+      }
       const caseResults = [];
       for (const chunk of chunks) {
-        const stages = chunk.map(target => ({
+        const stages = chunk.map((target, index) => ({
           id: scenario.id + "::" + target.id,
           intent: "simulation.participant",
           agentKey: target.key,
+          ...(scenario.competency === "collaboration" ? { outputKey: "participant_" + index } : {}),
           payload: { scenario, task: { prompt: scenario.prompt, competency: scenario.competency } }
         }));
-        const batch = await pipeline.runPipeline(stages, { scenarioId: scenario.id }, { mode: "parallel" });
+        const batch = await pipeline.runPipeline(stages, { scenarioId: scenario.id }, {
+          mode: scenario.competency === "collaboration" ? "sequential" : "parallel"
+        });
         for (let i = 0; i < batch.results.length; i += 1) {
           const stage = batch.results[i], target = chunk[i];
           const output = stage.result;

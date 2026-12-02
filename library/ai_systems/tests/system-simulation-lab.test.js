@@ -28,12 +28,20 @@ test("full simulation plan covers all 25 registered non-generative targets and n
 
 test("virtual suite runs every registered target through every scenario and reconciles each case", async () => {
   let calls = 0;
+  let maxHandoffContext = 0;
   const lab = new OpenMindSystemSimulationLab({
-    simulator: async input => { calls += 1; return goodSimulator(input); },
+    simulator: async input => {
+      calls += 1;
+      if (input.scenario.competency === "collaboration") {
+        maxHandoffContext = Math.max(maxHandoffContext, input.priorResults.length);
+      }
+      return goodSimulator(input);
+    },
     clock: () => new Date("2026-12-02T12:00:00.000Z")
   });
   const result = await lab.run({ concurrency: 4 });
   assert.equal(calls, 450);
+  assert.equal(maxHandoffContext, 24, "collaboration case must pass prior participant outputs through the pipeline");
   assert.equal(result.status, "SIMULATION_PASS");
   assert.equal(result.participantExecutions, 450);
   assert.equal(result.expectedParticipantExecutions, 450);
