@@ -6,14 +6,14 @@ This page explains the top-level repository layout. The complete machine-readabl
 
 | Metric | Count |
 |---|---:|
-| Tracked file blobs | 1,035 |
+| Tracked file blobs | 1,060 |
 | Pinned submodule references | 64 |
-| Files plus submodule references | 1,099 |
-| Recursive Git tree entries | 1,485 |
-| Per-file architecture shards | 13 |
+| Files plus submodule references | 1,124 |
+| Recursive Git tree entries | 1,515 |
+| Per-file architecture shards | 15 |
 | Git tree truncated | No |
 
-**Snapshot base:** `72f84565f5cfe4ef084662786291721625bec3fe` · **Branch:** `main` · **Verified:** 2026-12-01. The inventory covers the parent repository only and was checked against the complete `72f8456` main tree. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
+**Snapshot base:** `d18a91d0db587ecc6c739377c7df917d2b00671c` · **Branch:** `main` · **Verified:** 2026-12-02. The inventory covers the parent repository only and was checked against the complete `d18a91d` main tree. A submodule is represented by one pinned Git reference; its internal files are not expanded into the parent path list.
 
 ## Repository layout
 
@@ -38,10 +38,10 @@ This page explains the top-level repository layout. The complete machine-readabl
 ## Largest top-level areas
 
 | Root path | Files |
-| `library/` | 376 |
+| `library/` | 386 |
 | `sources/` | 350 |
-| `docs/` | 61 |
-| `CATALOG/` | 35 |
+| `docs/` | 65 |
+| `CATALOG/` | 46 |
 | `assets/` | 32 |
 | `deploy/` | 26 |
 | `prompts/` | 31 |
@@ -55,7 +55,7 @@ This page explains the top-level repository layout. The complete machine-readabl
 | `configs/` | 11 |
 | `training-data/` | 9 |
 | `pages/` | 5 |
-| `tools/` | 5 |
+| `tools/` | 6 |
 
 ## How to inspect
 

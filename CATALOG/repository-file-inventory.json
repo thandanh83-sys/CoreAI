@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_from": "GitHub recursive tree API; main snapshot 6c5062542554d1d9f97b94416bbcdafc946f95ea; complete, non-truncated tree. Inventory covers all 1,046 parent blobs and 64 submodule gitlinks; every recorded blob size is checked against the tree response.",
+  "generated_from": "GitHub recursive tree API; main snapshot d18a91d0db587ecc6c739377c7df917d2b00671c; 1059 base parent blobs plus the new architecture shard and 64 submodule gitlinks. Complete non-truncated tree; recorded sizes reconciled with the base tree or generated shard.",
   "branch": "main",
-  "snapshot_commit": "6c5062542554d1d9f97b94416bbcdafc946f95ea",
+  "snapshot_commit": "d18a91d0db587ecc6c739377c7df917d2b00671c",
   "counted_parent_repository_only": true,
   "tree_truncated": false,
   "counts": {
-    "tree_entries": 1498,
-    "tracked_blobs": 1046,
+    "tree_entries": 1515,
+    "tracked_blobs": 1060,
     "submodule_gitlinks": 64,
-    "tracked_entries": 1110
+    "tracked_entries": 1124
   },
   "top_level_file_counts": {
     ".github": 1,
@@ -19,17 +19,17 @@
     "agents": 4,
     "ai": 2,
     "assets": 32,
-    "CATALOG": 45,
+    "CATALOG": 46,
     "configs": 11,
     "css": 1,
     "deploy": 26,
-    "docs": 61,
+    "docs": 65,
     "experiments": 13,
     "experts": 2,
     "index.html": 1,
     "js": 1,
     "knowledge": 1,
-    "library": 378,
+    "library": 386,
     "pages": 5,
     "playbooks": 2,
     "prompts": 31,
@@ -39,14 +39,14 @@
     "scripts": 18,
     "skills": 30,
     "sources": 350,
-    "tools": 5,
+    "tools": 6,
     "training-data": 9
   },
   "library_file_counts_by_domain": {
     "(root)": 3,
     "adapters": 15,
-    "agent_systems": 66,
-    "ai_systems": 2,
+    "agent_systems": 68,
+    "ai_systems": 8,
     "capabilities": 11,
     "conversation_systems": 8,
     "core_systems": 33,
@@ -142,7 +142,7 @@
     },
     {
       "path": "ai/registry.json",
-      "size": 9672,
+      "size": 11307,
       "mode": "100644"
     },
     {
@@ -347,7 +347,7 @@
     },
     {
       "path": "CATALOG/file-architecture-map.json",
-      "size": 421853,
+      "size": 424910,
       "mode": "100644"
     },
     {
@@ -421,6 +421,11 @@
       "mode": "100644"
     },
     {
+      "path": "CATALOG/file-architecture-map/files/part-015.json",
+      "size": 31697,
+      "mode": "100644"
+    },
+    {
       "path": "CATALOG/future-agent-roles.json",
       "size": 106469,
       "mode": "100644"
@@ -437,7 +442,7 @@
     },
     {
       "path": "CATALOG/identity-network.json",
-      "size": 237532,
+      "size": 237531,
       "mode": "100644"
     },
     {
@@ -732,7 +737,7 @@
     },
     {
       "path": "docs/AGENT_COMPETENCY_TRAINING.md",
-      "size": 3823,
+      "size": 5234,
       "mode": "100644"
     },
     {
@@ -803,6 +808,11 @@
     {
       "path": "docs/EXPERIENCE_ARCHIVE.md",
       "size": 3210,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/FULL_NON_GENERATIVE_TRAINING_BATCH.md",
+      "size": 3397,
       "mode": "100644"
     },
     {
@@ -881,6 +891,11 @@
       "mode": "100644"
     },
     {
+      "path": "docs/NON_GENERATIVE_TRAINING_EXECUTION.md",
+      "size": 6814,
+      "mode": "100644"
+    },
+    {
       "path": "docs/OM1_ARCHITECTURE_REFERENCE.md",
       "size": 5198,
       "mode": "100644"
@@ -897,12 +912,17 @@
     },
     {
       "path": "docs/OPENMIND_FILE_ARCHITECTURE.md",
-      "size": 10658,
+      "size": 10702,
       "mode": "100644"
     },
     {
       "path": "docs/OPENMIND_FILE_INVENTORY.md",
       "size": 3725,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/OPENMIND_FULL_SYSTEM_VIRTUAL_SIMULATION.md",
+      "size": 2780,
       "mode": "100644"
     },
     {
@@ -997,7 +1017,7 @@
     },
     {
       "path": "docs/REGISTERED_AGENT_COMPETENCY_TRAINING.md",
-      "size": 4345,
+      "size": 5447,
       "mode": "100644"
     },
     {
@@ -1008,6 +1028,11 @@
     {
       "path": "docs/SKILL_FORGE.md",
       "size": 2853,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/TASK_BOT_COMPETENCY_TRAINING.md",
+      "size": 2451,
       "mode": "100644"
     },
     {
@@ -1192,7 +1217,7 @@
     },
     {
       "path": "library/agent_systems/agent_competency_framework/competency-curriculum.json",
-      "size": 25615,
+      "size": 27396,
       "mode": "100644"
     },
     {
@@ -1202,7 +1227,7 @@
     },
     {
       "path": "library/agent_systems/agent_competency_framework/tests/AgentCompetencyFramework.test.js",
-      "size": 3271,
+      "size": 3338,
       "mode": "100644"
     },
     {
@@ -1217,7 +1242,7 @@
     },
     {
       "path": "library/agent_systems/agent_pipeline_orchestrator/tests/AgentPipelineOrchestrator.test.js",
-      "size": 39209,
+      "size": 39590,
       "mode": "100644"
     },
     {
@@ -1242,7 +1267,7 @@
     },
     {
       "path": "library/agent_systems/general_agent_competency_framework/curriculum.json",
-      "size": 10517,
+      "size": 12295,
       "mode": "100644"
     },
     {
@@ -1252,7 +1277,7 @@
     },
     {
       "path": "library/agent_systems/general_agent_competency_framework/tests/GeneralAgentCompetencyFramework.test.js",
-      "size": 1775,
+      "size": 1797,
       "mode": "100644"
     },
     {
@@ -1387,12 +1412,12 @@
     },
     {
       "path": "library/agent_systems/registered_agent_competency_training/curriculum.json",
-      "size": 18142,
+      "size": 19920,
       "mode": "100644"
     },
     {
       "path": "library/agent_systems/registered_agent_competency_training/index.js",
-      "size": 15542,
+      "size": 16177,
       "mode": "100644"
     },
     {
@@ -1402,7 +1427,7 @@
     },
     {
       "path": "library/agent_systems/registered_agent_competency_training/tests/AgentCompetencyTrainingSystem.test.js",
-      "size": 9555,
+      "size": 19433,
       "mode": "100644"
     },
     {
@@ -1412,7 +1437,17 @@
     },
     {
       "path": "library/agent_systems/registry.js",
-      "size": 22270,
+      "size": 23962,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/task_bot_competency_training/index.js",
+      "size": 12492,
+      "mode": "100644"
+    },
+    {
+      "path": "library/agent_systems/task_bot_competency_training/tests/TaskBotCompetencyTraining.test.js",
+      "size": 4793,
       "mode": "100644"
     },
     {
@@ -1442,7 +1477,7 @@
     },
     {
       "path": "library/agent_systems/unified_bot_runtime/index.js",
-      "size": 42383,
+      "size": 43554,
       "mode": "100644"
     },
     {
@@ -1522,12 +1557,42 @@
     },
     {
       "path": "library/ai_systems/index.js",
-      "size": 3991,
+      "size": 49491,
       "mode": "100644"
     },
     {
       "path": "library/ai_systems/README.md",
-      "size": 613,
+      "size": 4862,
+      "mode": "100644"
+    },
+    {
+      "path": "library/ai_systems/system-simulation-lab.js",
+      "size": 17544,
+      "mode": "100644"
+    },
+    {
+      "path": "library/ai_systems/tests/system-simulation-lab.test.js",
+      "size": 4639,
+      "mode": "100644"
+    },
+    {
+      "path": "library/ai_systems/tests/training-batch.test.js",
+      "size": 12890,
+      "mode": "100644"
+    },
+    {
+      "path": "library/ai_systems/tests/training-execution.test.js",
+      "size": 8162,
+      "mode": "100644"
+    },
+    {
+      "path": "library/ai_systems/training-batch.js",
+      "size": 11592,
+      "mode": "100644"
+    },
+    {
+      "path": "library/ai_systems/training-execution.js",
+      "size": 29122,
       "mode": "100644"
     },
     {
@@ -1982,12 +2047,12 @@
     },
     {
       "path": "library/foundation_models/agent_competency_prompts.jsonl",
-      "size": 5501,
+      "size": 5776,
       "mode": "100644"
     },
     {
       "path": "library/foundation_models/general_agent_competency_prompts.jsonl",
-      "size": 5468,
+      "size": 6055,
       "mode": "100644"
     },
     {
@@ -3157,17 +3222,17 @@
     },
     {
       "path": "prompts/task-bots/document-analyst/task-bot-prompt-document-analyst.md",
-      "size": 1050,
+      "size": 1730,
       "mode": "100644"
     },
     {
       "path": "prompts/task-bots/multimodal-observer/task-bot-prompt-multimodal-observer.md",
-      "size": 1053,
+      "size": 1698,
       "mode": "100644"
     },
     {
       "path": "prompts/task-bots/project-coordinator/task-bot-prompt-project-coordinator.md",
-      "size": 1063,
+      "size": 1790,
       "mode": "100644"
     },
     {
@@ -3187,7 +3252,7 @@
     },
     {
       "path": "prompts/task-bots/study-tutor/task-bot-prompt-study-tutor.md",
-      "size": 1000,
+      "size": 1796,
       "mode": "100644"
     },
     {
@@ -3267,7 +3332,7 @@
     },
     {
       "path": "scripts/validate-agent-competency-training.py",
-      "size": 3236,
+      "size": 3262,
       "mode": "100644"
     },
     {
@@ -3332,7 +3397,7 @@
     },
     {
       "path": "scripts/validate-general-agent-training.py",
-      "size": 3537,
+      "size": 3559,
       "mode": "100644"
     },
     {
@@ -3467,17 +3532,17 @@
     },
     {
       "path": "skills/task-bots/document-analyst/task-bot-skill-document-analyst.md",
-      "size": 2488,
+      "size": 3154,
       "mode": "100644"
     },
     {
       "path": "skills/task-bots/multimodal-observer/task-bot-skill-multimodal-observer.md",
-      "size": 2512,
+      "size": 3141,
       "mode": "100644"
     },
     {
       "path": "skills/task-bots/project-coordinator/task-bot-skill-project-coordinator.md",
-      "size": 2503,
+      "size": 3208,
       "mode": "100644"
     },
     {
@@ -3497,7 +3562,7 @@
     },
     {
       "path": "skills/task-bots/study-tutor/task-bot-skill-study-tutor.md",
-      "size": 2461,
+      "size": 3204,
       "mode": "100644"
     },
     {
@@ -5257,7 +5322,7 @@
     },
     {
       "path": "tools/benchmarks/agent-competency-regression-suite.json",
-      "size": 4884,
+      "size": 5171,
       "mode": "100644"
     },
     {
@@ -5267,7 +5332,7 @@
     },
     {
       "path": "tools/benchmarks/general-agent-competency-regression-suite.json",
-      "size": 2929,
+      "size": 3199,
       "mode": "100644"
     },
     {
@@ -5277,7 +5342,12 @@
     },
     {
       "path": "tools/benchmarks/registered-agent-competency-regression-suite.json",
-      "size": 25729,
+      "size": 27617,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/benchmarks/task-bot-competency-benchmark-suite.json",
+      "size": 77183,
       "mode": "100644"
     },
     {

@@ -1,0 +1,875 @@
+[
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-015.json",
+    "path": "CATALOG/file-architecture-map/files/part-015.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": "MetadataCatalog",
+    "component_id": null,
+    "domain": "architecture-metadata",
+    "role": "supplemental-per-file-architecture-map-shard",
+    "lifecycle_state": "REVIEW_REQUIRED",
+    "input_contract": [
+      "Per-file architecture records for newly added repository files."
+    ],
+    "output_contract": [
+      "A supplemental architecture-map shard containing stable file identities, logical ownership, provenance and dependency assessments."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Reference or resource metadata only; no implicit runtime registration."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "DOCUMENTATION_REVIEW_PENDING",
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:docs/FULL_NON_GENERATIVE_TRAINING_BATCH.md",
+    "path": "docs/FULL_NON_GENERATIVE_TRAINING_BATCH.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": "Documentation",
+    "component_id": null,
+    "domain": "architecture-documentation",
+    "role": "training-execution-and-evaluation-guide",
+    "lifecycle_state": "DOCUMENTED_RESOURCE",
+    "input_contract": [
+      "Repository architecture, training execution and simulation contracts."
+    ],
+    "output_contract": [
+      "Human-readable design constraints, scope, lifecycle and verification guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Reference or resource metadata only; no implicit runtime registration."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "DOCUMENTATION_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "documentation",
+      "owner_path": "docs/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_DOCUMENTATION",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/ai_systems/training-batch.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:docs/NON_GENERATIVE_TRAINING_EXECUTION.md",
+    "path": "docs/NON_GENERATIVE_TRAINING_EXECUTION.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": "Documentation",
+    "component_id": null,
+    "domain": "architecture-documentation",
+    "role": "training-execution-and-evaluation-guide",
+    "lifecycle_state": "DOCUMENTED_RESOURCE",
+    "input_contract": [
+      "Repository architecture, training execution and simulation contracts."
+    ],
+    "output_contract": [
+      "Human-readable design constraints, scope, lifecycle and verification guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Reference or resource metadata only; no implicit runtime registration."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "DOCUMENTATION_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "documentation",
+      "owner_path": "docs/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_DOCUMENTATION",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/ai_systems/training-execution.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_FULL_SYSTEM_VIRTUAL_SIMULATION.md",
+    "path": "docs/OPENMIND_FULL_SYSTEM_VIRTUAL_SIMULATION.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": "Documentation",
+    "component_id": null,
+    "domain": "architecture-documentation",
+    "role": "full-system-virtual-simulation-design",
+    "lifecycle_state": "DOCUMENTED_RESOURCE",
+    "input_contract": [
+      "Repository architecture, training execution and simulation contracts."
+    ],
+    "output_contract": [
+      "Human-readable design constraints, scope, lifecycle and verification guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Reference or resource metadata only; no implicit runtime registration."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "DOCUMENTATION_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "documentation",
+      "owner_path": "docs/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_DOCUMENTATION",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/ai_systems/system-simulation-lab.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:docs/TASK_BOT_COMPETENCY_TRAINING.md",
+    "path": "docs/TASK_BOT_COMPETENCY_TRAINING.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": "Documentation",
+    "component_id": null,
+    "domain": "architecture-documentation",
+    "role": "training-execution-and-evaluation-guide",
+    "lifecycle_state": "DOCUMENTED_RESOURCE",
+    "input_contract": [
+      "Repository architecture, training execution and simulation contracts."
+    ],
+    "output_contract": [
+      "Human-readable design constraints, scope, lifecycle and verification guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Reference or resource metadata only; no implicit runtime registration."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "DOCUMENTATION_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "documentation",
+      "owner_path": "docs/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_DOCUMENTATION",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/agent_systems/task_bot_competency_training/index.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/task_bot_competency_training/index.js",
+    "path": "library/agent_systems/task_bot_competency_training/index.js",
+    "entity_class": "Module",
+    "owner_entity_class": "Module",
+    "component_id": null,
+    "domain": "agent-systems",
+    "role": "task-bot-competency-training-and-held-out-evaluation",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "Task Bot ID, AgentCompetencyFramework profile, Skill/Prompt registry and benchmark suite."
+    ],
+    "output_contract": [
+      "Per-Bot competency plan, coverage report, behavioral checkpoint evaluation and bounded guidance; no model-weight training."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "library/agent_systems/agent_competency_framework/index.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "agents/bots/registry.json"
+        },
+        {
+          "target_type": "file",
+          "target_id": "agents/bots/skill-prompt-registry.json"
+        },
+        {
+          "target_type": "file",
+          "target_id": "tools/benchmarks/task-bot-competency-benchmark-suite.json"
+        }
+      ],
+      "rule": "Declared source/test/data relationship; direct imports remain unverified."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/task_bot_competency_training",
+      "owner_ids": [
+        "directory:library/agent_systems/task_bot_competency_training"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/task_bot_competency_training/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/agent_systems/agent_competency_framework/index.js",
+        "agents/bots/registry.json",
+        "agents/bots/skill-prompt-registry.json",
+        "tools/benchmarks/task-bot-competency-benchmark-suite.json"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "file:library/agent_systems/agent_competency_framework/index.js",
+        "file:agents/bots/registry.json",
+        "file:agents/bots/skill-prompt-registry.json",
+        "file:tools/benchmarks/task-bot-competency-benchmark-suite.json"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/task_bot_competency_training/tests/TaskBotCompetencyTraining.test.js",
+    "path": "library/agent_systems/task_bot_competency_training/tests/TaskBotCompetencyTraining.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "Module",
+    "component_id": null,
+    "domain": "agent-systems",
+    "role": "task-bot-competency-training-regression-tests",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "TaskBotCompetencyTrainingSystem, benchmark fixtures and UnifiedBotRuntime."
+    ],
+    "output_contract": [
+      "Regression assertions for nine Bot profiles, shared/specialty coverage, evidence gates and runtime guidance injection."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "library/agent_systems/task_bot_competency_training/index.js"
+        }
+      ],
+      "rule": "Declared source/test/data relationship; direct imports remain unverified."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/task_bot_competency_training/tests",
+      "owner_ids": [
+        "directory:library/agent_systems/task_bot_competency_training/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/task_bot_competency_training/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/agent_systems/task_bot_competency_training/index.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "file:library/agent_systems/task_bot_competency_training/index.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/ai_systems/system-simulation-lab.js",
+    "path": "library/ai_systems/system-simulation-lab.js",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "non-generative-ai",
+    "role": "multi-agent-competency-virtual-simulation-lab",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "Registered competency targets, bounded simulation scenarios and an explicitly injected virtual participant simulator."
+    ],
+    "output_contract": [
+      "Simulation plan, per-participant results, evidence summary and failure-aware aggregate report; no generative model execution."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "library/agent_systems/agent_pipeline_orchestrator/index.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "library/ai_systems/index.js"
+        }
+      ],
+      "rule": "Declared source/test/data relationship; direct imports remain unverified."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/ai_systems",
+      "owner_ids": [
+        "directory:library/ai_systems"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/ai_systems/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/agent_systems/agent_pipeline_orchestrator/index.js",
+        "library/ai_systems/index.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "file:library/agent_systems/agent_pipeline_orchestrator/index.js",
+        "file:library/ai_systems/index.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/ai_systems/tests/system-simulation-lab.test.js",
+    "path": "library/ai_systems/tests/system-simulation-lab.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "non-generative-ai",
+    "role": "regression-tests-system-simulation-lab",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "Local AI training/simulation implementation and deterministic test fixtures."
+    ],
+    "output_contract": [
+      "Assertions for bounded execution, evaluation behavior, evidence handling and error paths."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "library/ai_systems/system-simulation-lab.js"
+        }
+      ],
+      "rule": "Declared source/test/data relationship; direct imports remain unverified."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/ai_systems/tests",
+      "owner_ids": [
+        "directory:library/ai_systems/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/ai_systems/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/ai_systems/system-simulation-lab.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "file:library/ai_systems/system-simulation-lab.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/ai_systems/tests/training-batch.test.js",
+    "path": "library/ai_systems/tests/training-batch.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "non-generative-ai",
+    "role": "regression-tests-training-batch",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "Local AI training/simulation implementation and deterministic test fixtures."
+    ],
+    "output_contract": [
+      "Assertions for bounded execution, evaluation behavior, evidence handling and error paths."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "library/ai_systems/training-batch.js"
+        }
+      ],
+      "rule": "Declared source/test/data relationship; direct imports remain unverified."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/ai_systems/tests",
+      "owner_ids": [
+        "directory:library/ai_systems/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/ai_systems/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/ai_systems/training-batch.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "file:library/ai_systems/training-batch.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/ai_systems/tests/training-execution.test.js",
+    "path": "library/ai_systems/tests/training-execution.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "non-generative-ai",
+    "role": "regression-tests-training-execution",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "Local AI training/simulation implementation and deterministic test fixtures."
+    ],
+    "output_contract": [
+      "Assertions for bounded execution, evaluation behavior, evidence handling and error paths."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "library/ai_systems/training-execution.js"
+        }
+      ],
+      "rule": "Declared source/test/data relationship; direct imports remain unverified."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/ai_systems/tests",
+      "owner_ids": [
+        "directory:library/ai_systems/tests"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/ai_systems/tests/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/ai_systems/training-execution.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "file:library/ai_systems/training-execution.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/ai_systems/training-batch.js",
+    "path": "library/ai_systems/training-batch.js",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "non-generative-ai",
+    "role": "non-generative-ai-training-batch-orchestrator",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "Approved dataset evidence, registered non-generative AI targets and training execution runner."
+    ],
+    "output_contract": [
+      "A bounded training batch plan and per-target evaluation/checkpoint outcomes; no fabricated data or automatic promotion."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "library/ai_systems/index.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "library/ai_systems/training-execution.js"
+        }
+      ],
+      "rule": "Declared source/test/data relationship; direct imports remain unverified."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/ai_systems",
+      "owner_ids": [
+        "directory:library/ai_systems"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/ai_systems/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/ai_systems/index.js",
+        "library/ai_systems/training-execution.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "file:library/ai_systems/index.js",
+        "file:library/ai_systems/training-execution.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/ai_systems/training-execution.js",
+    "path": "library/ai_systems/training-execution.js",
+    "entity_class": "AI",
+    "owner_entity_class": "AI",
+    "component_id": null,
+    "domain": "non-generative-ai",
+    "role": "local-non-generative-algorithm-training-and-held-out-evaluation",
+    "lifecycle_state": "IMPLEMENTED",
+    "input_contract": [
+      "Approved, provenance-recorded datasets and explicit target-specific training options."
+    ],
+    "output_contract": [
+      "Local algorithm fit/update results, held-out metrics, fingerprints and evaluation evidence; does not train generative weights."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "library/machine_learning/naive_bayes_text_classifier/index.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "library/machine_learning/knn_classifier/index.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "library/machine_learning/decision_tree_classifier/index.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "library/machine_learning/kmeans_clustering/index.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "library/machine_learning/collaborative_filtering_recommender/index.js"
+        },
+        {
+          "target_type": "file",
+          "target_id": "library/machine_learning/q_learning_agent/index.js"
+        }
+      ],
+      "rule": "Declared source/test/data relationship; direct imports remain unverified."
+    },
+    "evidence_level": "CODE_INSPECTED",
+    "io_evidence": "SOURCE_AND_TEST_ADDED",
+    "content_review": "IMPLEMENTATION_ADDED_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/ai_systems",
+      "owner_ids": [
+        "directory:library/ai_systems"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/ai_systems/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/machine_learning/",
+        "library/specialized_ai/"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "file:library/machine_learning/naive_bayes_text_classifier/index.js",
+        "file:library/machine_learning/knn_classifier/index.js",
+        "file:library/machine_learning/decision_tree_classifier/index.js",
+        "file:library/machine_learning/kmeans_clustering/index.js",
+        "file:library/machine_learning/collaborative_filtering_recommender/index.js",
+        "file:library/machine_learning/q_learning_agent/index.js"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:tools/benchmarks/task-bot-competency-benchmark-suite.json",
+    "path": "tools/benchmarks/task-bot-competency-benchmark-suite.json",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "non-generative-ai",
+    "role": "task-bot-competency-benchmark-dataset",
+    "lifecycle_state": "REVIEW_REQUIRED",
+    "input_contract": [
+      "Nine registered Task Bot profiles and competency assessment specifications."
+    ],
+    "output_contract": [
+      "Versioned assessment cases, competency coverage and held-out evaluation requirements."
+    ],
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "file",
+          "target_id": "library/agent_systems/task_bot_competency_training/index.js"
+        }
+      ],
+      "rule": "Declared source/test/data relationship; direct imports remain unverified."
+    },
+    "evidence_level": "AUTHORED_GUIDANCE",
+    "io_evidence": "RESOURCE_CONTRACT",
+    "content_review": "BENCHMARK_REVIEW_PENDING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:tools/benchmarks",
+      "owner_ids": [
+        "directory:tools/benchmarks"
+      ],
+      "owner_type": "tooling",
+      "owner_path": "tools/benchmarks/",
+      "basis": "DIRECTORY_SCOPE_OWNER",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_BENCHMARK_RESOURCE",
+      "evidence": "SOURCE_CREATED_IN_PARENT_REPOSITORY",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [
+        "library/agent_systems/task_bot_competency_training/index.js"
+      ],
+      "source_verification": "SOURCE_PATHS_INSPECTED"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "file:library/agent_systems/task_bot_competency_training/index.js"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  }
+]

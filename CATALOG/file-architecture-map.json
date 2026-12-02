@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "branch": "main",
-  "source_snapshot_commit": "6c5062542554d1d9f97b94416bbcdafc946f95ea",
-  "generated_from": "GitHub recursive tree API; main snapshot 6c5062542554d1d9f97b94416bbcdafc946f95ea; 1,046 parent blobs and 64 submodule gitlinks. Complete non-truncated tree; inventory reconciled with exact blob sizes. Repository-wide exact-blob audit is recorded in CATALOG/duplicates.json. Direct imports remain unverified.",
+  "source_snapshot_commit": "d18a91d0db587ecc6c739377c7df917d2b00671c",
+  "generated_from": "GitHub recursive tree API; main snapshot d18a91d0db587ecc6c739377c7df917d2b00671c; 1059 parent blobs and 64 submodule gitlinks. Complete non-truncated tree; inventory reconciled with exact blob sizes. Direct imports remain unverified.",
   "coverage": {
     "tree_truncated": false,
-    "tracked_file_paths": 1046,
-    "architecture_records": 1046,
+    "tracked_file_paths": 1060,
+    "architecture_records": 1060,
     "submodule_gitlinks": 64,
-    "owner_records": 1046,
-    "provenance_records": 1046,
-    "dependency_assessment_records": 1046,
+    "owner_records": 1060,
+    "provenance_records": 1060,
+    "dependency_assessment_records": 1060,
     "manifest_dependency_records": 237,
-    "static_import_scan_required": 326,
+    "static_import_scan_required": 334,
     "static_imports_verified": 0
   },
   "policy": {
@@ -27,22 +27,22 @@
     "dependencies": "Manifest-declared dependencies and composability relations are separately recorded. Direct source imports are not verified until a static import scan is completed."
   },
   "summary": {
-    "file_count": 1046,
+    "file_count": 1060,
     "files_by_entity_class": {
-      "TestBenchmark": 102,
+      "TestBenchmark": 107,
       "Configuration": 24,
       "SourceReference": 351,
-      "MetadataCatalog": 45,
+      "MetadataCatalog": 46,
       "Agent": 12,
       "ArchitectureMetadata": 9,
       "Platform": 1,
       "Proxy": 2,
-      "Documentation": 128,
+      "Documentation": 132,
       "Bot": 1,
       "Asset": 31,
       "UI": 8,
-      "Module": 73,
-      "AI": 20,
+      "Module": 74,
+      "AI": 23,
       "Unknown": 1,
       "SchemaRule": 82,
       "PlatformAdapter": 12,
@@ -61,7 +61,7 @@
     "platform_entries": 200,
     "proxy_entries": 200,
     "submodules": 64,
-    "files_needing_content_review": 206,
+    "files_needing_content_review": 219,
     "duplicate_audit_status": "AUDITED_NO_ACTIVE_COMPONENT_DUPLICATES_WITH_RETAINED_EXACT_BLOB_MATCHES",
     "manifest_dependency_edges": 37,
     "generated_candidate_hypotheses": 1900,
@@ -4975,8 +4975,8 @@
   ],
   "file_shards": {
     "format": "JSON array",
-    "count": 1046,
-    "shard_count": 14,
+    "count": 1060,
+    "shard_count": 15,
     "records_per_shard": 160,
     "strategy": "Unique per-file records. Existing task-bot Skill/Prompt records, cleanup audit, identity runtime files, and universal identity network catalog are preserved.",
     "shards": [
@@ -5063,13 +5063,19 @@
         "count": 3,
         "first_path": "CATALOG/file-architecture-map/files/part-014.json",
         "last_path": "library/core_systems/tests/IdentityRuntime.test.js"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-015.json",
+        "count": 14,
+        "first_path": "CATALOG/file-architecture-map/files/part-015.json",
+        "last_path": "tools/benchmarks/task-bot-competency-benchmark-suite.json"
       }
     ]
   },
   "stable_identity_ledger": {
     "schema_version": 1,
     "policy": "Stable IDs are assigned once and retained across file renames/moves. For a rename, update the record path and legacy file_id but preserve stable_id.",
-    "count": 1046,
+    "count": 1060,
     "records": [
       {
         "path": ".github/workflows/openmind-checks.yml",
@@ -10300,6 +10306,76 @@
         "path": "CATALOG/file-architecture-map/files/part-014.json",
         "file_id": "om-file:CATALOG/file-architecture-map/files/part-014.json",
         "stable_id": "OM-FILE-001046"
+      },
+      {
+        "path": "CATALOG/file-architecture-map/files/part-015.json",
+        "file_id": "om-file:CATALOG/file-architecture-map/files/part-015.json",
+        "stable_id": "OM-FILE-001047"
+      },
+      {
+        "path": "docs/FULL_NON_GENERATIVE_TRAINING_BATCH.md",
+        "file_id": "om-file:docs/FULL_NON_GENERATIVE_TRAINING_BATCH.md",
+        "stable_id": "OM-FILE-001048"
+      },
+      {
+        "path": "docs/NON_GENERATIVE_TRAINING_EXECUTION.md",
+        "file_id": "om-file:docs/NON_GENERATIVE_TRAINING_EXECUTION.md",
+        "stable_id": "OM-FILE-001049"
+      },
+      {
+        "path": "docs/OPENMIND_FULL_SYSTEM_VIRTUAL_SIMULATION.md",
+        "file_id": "om-file:docs/OPENMIND_FULL_SYSTEM_VIRTUAL_SIMULATION.md",
+        "stable_id": "OM-FILE-001050"
+      },
+      {
+        "path": "docs/TASK_BOT_COMPETENCY_TRAINING.md",
+        "file_id": "om-file:docs/TASK_BOT_COMPETENCY_TRAINING.md",
+        "stable_id": "OM-FILE-001051"
+      },
+      {
+        "path": "library/agent_systems/task_bot_competency_training/index.js",
+        "file_id": "om-file:library/agent_systems/task_bot_competency_training/index.js",
+        "stable_id": "OM-FILE-001052"
+      },
+      {
+        "path": "library/agent_systems/task_bot_competency_training/tests/TaskBotCompetencyTraining.test.js",
+        "file_id": "om-file:library/agent_systems/task_bot_competency_training/tests/TaskBotCompetencyTraining.test.js",
+        "stable_id": "OM-FILE-001053"
+      },
+      {
+        "path": "library/ai_systems/system-simulation-lab.js",
+        "file_id": "om-file:library/ai_systems/system-simulation-lab.js",
+        "stable_id": "OM-FILE-001054"
+      },
+      {
+        "path": "library/ai_systems/tests/system-simulation-lab.test.js",
+        "file_id": "om-file:library/ai_systems/tests/system-simulation-lab.test.js",
+        "stable_id": "OM-FILE-001055"
+      },
+      {
+        "path": "library/ai_systems/tests/training-batch.test.js",
+        "file_id": "om-file:library/ai_systems/tests/training-batch.test.js",
+        "stable_id": "OM-FILE-001056"
+      },
+      {
+        "path": "library/ai_systems/tests/training-execution.test.js",
+        "file_id": "om-file:library/ai_systems/tests/training-execution.test.js",
+        "stable_id": "OM-FILE-001057"
+      },
+      {
+        "path": "library/ai_systems/training-batch.js",
+        "file_id": "om-file:library/ai_systems/training-batch.js",
+        "stable_id": "OM-FILE-001058"
+      },
+      {
+        "path": "library/ai_systems/training-execution.js",
+        "file_id": "om-file:library/ai_systems/training-execution.js",
+        "stable_id": "OM-FILE-001059"
+      },
+      {
+        "path": "tools/benchmarks/task-bot-competency-benchmark-suite.json",
+        "file_id": "om-file:tools/benchmarks/task-bot-competency-benchmark-suite.json",
+        "stable_id": "OM-FILE-001060"
       }
     ]
   }

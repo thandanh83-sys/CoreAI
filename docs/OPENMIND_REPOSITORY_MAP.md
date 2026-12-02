@@ -1,6 +1,6 @@
 # OpenMind — Repository Map
 
-> **Branch:** `main` · **Snapshot base:** `a80a5f698f6da235d5f532e23d0e68b8cc909f74` · **Generated:** 2026-12-01  
+> **Branch:** `main` · **Snapshot base:** `d18a91d0db587ecc6c739377c7df917d2b00671c` · **Generated:** 2026-12-02  
 > Bản đồ tổng thể này giúp lần từ cấu trúc thư mục đến request flow, registry, runtime, dữ liệu và trạng thái triển khai. Đây là bản đồ repository, không khẳng định mọi thành phần đã được kết nối hoặc đang chạy production.
 
 ## 1. Bức tranh tổng thể
@@ -161,7 +161,7 @@ Các điểm vào:
 | Future Agent role catalog | 200 | Role metadata; không tự được đăng ký |
 | Expanded capability catalog | 200 | Capability reference; không phải toàn bộ implementation |
 
-Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các tree index riêng hiện ghi nhận 159,481 tree entries, gồm 136,164 file paths và 23,317 directories; các file bên trong repository con không được tính vào inventory 1,043 tệp của parent. Đây là tree indexing, chưa phải full content/security review.
+Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các tree index riêng hiện ghi nhận 159,481 tree entries, gồm 136,164 file paths và 23,317 directories; các file bên trong repository con không được tính vào inventory 1,060 tệp của parent. Đây là tree indexing, chưa phải full content/security review.
 
 ## 7. Provider, multimodal, model và audit
 
@@ -195,7 +195,7 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các tree 
 
 | Metric | Giá trị |
 |---|---:|
-| Parent-repository file blobs | 1,043 |
+| Parent-repository file blobs | 1,060 |
 | Submodule gitlinks | 64 |
 | Tracked files + submodule gitlinks | 1,107 |
 | Recursive tree entries | 1,495 |
@@ -209,7 +209,7 @@ Parent Git tree ghi nhận **64 submodule gitlink** trong `sources/`. Các tree 
 
 **Quy tắc bảo trì:** sau khi thêm/xóa/di chuyển file, build lại inventory và architecture shards trên đúng Git tree; không sửa tổng số thủ công. Blueprint, source-only, draft resource và production runtime phải được phân loại riêng.
 
-Per-file catalog hiện có owner logic, provenance và dependency assessment cho đủ 1,043 file records. Owner không tuyên bố người chịu trách nhiệm khi repo chưa khai báo; provenance nguồn upstream chỉ được xác định từ manifest; dependency assessment phân biệt declared dependencies với composability. 324 file code chưa có manifest dependency metadata được gắn cờ cần quét import; chưa có direct-import scan được xác nhận.
+Per-file catalog hiện có owner logic, provenance và dependency assessment cho đủ 1,060 file records. Owner không tuyên bố người chịu trách nhiệm khi repo chưa khai báo; provenance nguồn upstream chỉ được xác định từ manifest; dependency assessment phân biệt declared dependencies với composability. 324 file code chưa có manifest dependency metadata được gắn cờ cần quét import; chưa có direct-import scan được xác nhận.
 
 Library test review: aggregate suite `library/capabilities/tests/capabilities.test.js` trực tiếp kiểm tra tám shared capabilities, `ExpertRegistry`, `NonGenerativeAIRegistry` và `IntelligenceNetworkRegistry`. Thiếu test folder đặt cạnh một số module không có nghĩa chúng chưa được test; dedicated module-local test coverage vẫn là hạng mục riêng cần nâng cấp.
 
@@ -226,4 +226,4 @@ Library test review: aggregate suite `library/capabilities/tests/capabilities.te
 - `experts/` là discovery surface cho domain experts dùng chung. ExpertRegistry và handler vẫn ở `library/expert_systems/`; shared capabilities vẫn ở `library/capabilities/`.
 - `ai/registry.json` chỉ nối các registry gốc. Không dùng nó làm nơi chứa tất cả prompt, skill hoặc code.
 
-Snapshot đã đối chiếu với `main` tại commit `72f8456`: **1.035 parent blobs**, **64 submodule gitlinks**, **1.099 tracked entries**, **1.485 recursive tree entries** và **13 architecture shards**. Submodule internals không nằm trong số file parent repository.
+Snapshot đã đối chiếu với `main` tại commit `72f8456`: **1.035 parent blobs**, **64 submodule gitlinks**, **1.099 tracked entries**, **1.485 recursive tree entries** và **15 architecture shards**. Submodule internals không nằm trong số file parent repository.
