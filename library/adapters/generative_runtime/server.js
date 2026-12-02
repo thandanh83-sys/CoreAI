@@ -1,5 +1,5 @@
 import http from "node:http";
-import {randomUUID} from "node:crypto";
+import {randomUUID,createHash} from "node:crypto";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {createOpenMindGenerativeRuntime} from "../../agent_systems/generative_runtime/index.js";
@@ -188,8 +188,10 @@ export function createGenerativeApiServer({
       }
     }
     const isAssetUpload = request.method === "POST" && routeUrl.pathname === "/v1/assets";
+    const isAssetRead = request.method === "GET" && routeUrl.search === "" &&
+      /^\/v1\/assets\/[a-f0-9-]{36}$/i.test(routeUrl.pathname);
     const isRequest = request.method === "POST" && routeUrl.pathname === "/v1/requests" && routeUrl.search === "";
-    if (!isAssetUpload && !isRequest) {
+    if (!isAssetUpload && !isAssetRead && !isRequest) {
       return json(response, 404, {ok: false, code: "ROUTE_NOT_FOUND"});
     }
 
@@ -213,6 +215,49 @@ export function createGenerativeApiServer({
       return json(response, 401, {ok: false, code: "AUTHENTICATION_FAILED"});
     }
     if (!validPrincipal(principal)) return json(response, 401, {ok: false, code: "AUTHENTICATION_REQUIRED"});
+
+    if (isAssetRead) {
+      if (typeof hostAdapter.getAsset !== "function") {
+        return json(response, 503, {ok: false, code: "MEDIA_ASSET_RETRIEVAL_UNAVAILABLE"});
+      }
+      const assetId = routeUrl.pathname.slice("/v1/assets/".length);
+      let stored;
+      try {
+        stored = await hostAdapter.getAsset({
+          assetId,
+          principal,
+          requestId: randomUUID().toLowerCase()
+        });
+      } catch {
+        return json(response, 404, {ok: false, code: "MEDIA_ASSET_NOT_FOUND"});
+      }
+      if (!stored || stored.assetId !== assetId || !UPLOAD_TYPES[stored.mediaType] ||
+          !UPLOAD_TYPES[stored.mediaType].has(String(stored.contentType || "").toLowerCase()) ||
+          typeof stored.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(stored.sha256)) {
+        return json(response, 404, {ok: false, code: "MEDIA_ASSET_NOT_FOUND"});
+      }
+      const content = Buffer.isBuffer(stored.content)
+        ? stored.content
+        : stored.content instanceof Uint8Array ? Buffer.from(stored.content) : null;
+      if (!content || content.length < 1 || content.length > maxAssetBytes) {
+        return json(response, 503, {ok: false, code: "MEDIA_ASSET_STORAGE_INVALID"});
+      }
+      const digest = createHash("sha256").update(content).digest("hex");
+      if (digest !== stored.sha256) {
+        return json(response, 503, {ok: false, code: "MEDIA_ASSET_INTEGRITY_FAILED"});
+      }
+      const inline = stored.mediaType === "audio" || stored.mediaType === "image";
+      response.writeHead(200, {
+        "content-type": stored.contentType,
+        "content-length": content.length,
+        "cache-control": "private, no-store",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "no-referrer",
+        "content-security-policy": "default-src 'none'; sandbox",
+        "content-disposition": inline ? "inline" : "attachment"
+      });
+      return response.end(content);
+    }
 
     if (isAssetUpload) {
       if (typeof hostAdapter.storeAsset !== "function") {
