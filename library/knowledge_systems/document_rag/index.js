@@ -122,3 +122,72 @@ export function createInMemoryDocumentVectorStore(index){
 }
 
 export {QdrantDocumentVectorStore} from "./qdrant-store.js";
+
+
+/** Stable, non-reversible tenant key shared by document ingestion and retrieval. */
+export function documentTenantKey(principal){
+ const scope=principal?.scopeId||principal?.tenantId||principal?.id;
+ if(typeof scope!=="string"||!scope.trim())throw new TypeError("trusted tenant scope is required");
+ return digest("openmind-document-rag-tenant\0"+scope);
+}
+
+/** Convert indexed document chunks into bounded context for UnifiedRuntime. */
+export function createDocumentRagContextRetriever(rag,{
+ limit=5,minScore=0.2,maxContextChars=12000,shouldRetrieve=()=>true
+}={}){
+ if(!rag||typeof rag.search!=="function")throw new TypeError("DocumentRagPipeline-compatible instance is required");
+ if(!Number.isInteger(limit)||limit<1||limit>20)throw new RangeError("limit is invalid");
+ if(minScore!==null&&(!Number.isFinite(minScore)||minScore<0||minScore>1))throw new RangeError("minScore is invalid");
+ if(!Number.isInteger(maxContextChars)||maxContextChars<512||maxContextChars>50000)throw new RangeError("maxContextChars is invalid");
+ if(typeof shouldRetrieve!=="function")throw new TypeError("shouldRetrieve must be a function");
+ return Object.freeze({
+  async retrieve({query,principal,signal=null}={}){
+   if(typeof query!=="string"||!query.trim())return {ok:true,matches:[]};
+   if(!isRecord(principal))return {ok:false,status:"denied",code:"RAG_TRUSTED_PRINCIPAL_REQUIRED"};
+   let allowed=false;
+   try{allowed=await shouldRetrieve({query,principal})!==false;}catch{return {ok:false,status:"failed",code:"RAG_RETRIEVAL_POLICY_FAILED"};}
+   if(!allowed)return {ok:true,matches:[]};
+   let tenantId;
+   try{tenantId=documentTenantKey(principal);}catch{return {ok:false,status:"denied",code:"RAG_TENANT_SCOPE_REQUIRED"};}
+   const result=await rag.search({tenantId,query,limit,signal});
+   if(!result?.ok)return {ok:false,status:result?.status||"failed",code:result?.code||"RAG_SEARCH_FAILED"};
+   let remaining=maxContextChars;
+   const matches=[];
+   for(const item of result.matches||[]){
+    if(minScore!==null&&Number.isFinite(item.score)&&item.score<minScore)continue;
+    if(typeof item.text!=="string"||!item.text.trim()||remaining<=0)continue;
+    const text=item.text.slice(0,remaining);
+    remaining-=text.length;
+    matches.push({
+     score:item.score,title:item.title,sourceUri:item.sourceUri,
+     documentId:item.documentId,chunkIndex:item.chunkIndex,text,
+     contentDigest:item.contentDigest
+    });
+   }
+   return {ok:true,matches};
+  }
+ });
+}
+
+/** Ingest a tenant-owned uploaded document after the existing media router extracts text. */
+export function createMediaAssetRagIngestor({rag,mediaRouter}={}){
+ if(!rag||typeof rag.ingest!=="function")throw new TypeError("DocumentRagPipeline-compatible instance is required");
+ if(!mediaRouter||typeof mediaRouter.processAssetPart!=="function")throw new TypeError("MediaCapabilityRouter-compatible instance is required");
+ return async function ingestDocument({asset,principal,requestId,title=null,sourceUri=null,signal=null}={}){
+  if(!isRecord(asset)||asset.type!=="asset_ref"||asset.mediaType!=="document"||typeof asset.assetId!=="string"){
+   return {ok:false,status:"rejected",code:"RAG_DOCUMENT_ASSET_REQUIRED"};
+  }
+  if(!isRecord(principal)||typeof requestId!=="string"||!requestId.trim())return {ok:false,status:"denied",code:"RAG_TRUSTED_REQUEST_REQUIRED"};
+  let tenantId;
+  try{tenantId=documentTenantKey(principal);}catch{return {ok:false,status:"denied",code:"RAG_TENANT_SCOPE_REQUIRED"};}
+  const extracted=await mediaRouter.processAssetPart({part:asset,principal,requestId,signal});
+  if(!extracted?.ok||typeof extracted.text!=="string")return {ok:false,status:extracted?.status||"failed",code:extracted?.code||"RAG_DOCUMENT_EXTRACTION_FAILED"};
+  return rag.ingest({
+   tenantId,documentId:asset.assetId,
+   title:typeof title==="string"&&title.trim()?title:("Tài liệu "+asset.assetId),
+   text:extracted.text,
+   sourceUri:typeof sourceUri==="string"?sourceUri:("asset://"+asset.assetId),
+   signal
+  });
+};
+}
