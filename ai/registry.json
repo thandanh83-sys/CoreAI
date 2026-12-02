@@ -23,9 +23,34 @@
       "note": "Agent source implementations remain in existing component directories under library/agent_systems for import and manifest compatibility. agents/ is the discovery surface during staged migration.",
       "competency_pair_lifecycle": {
         "registry": "library/agent_systems/registered_agent_competency_training/skill-prompt-registry.json",
-        "runtime_api": "library/agent_systems/registry.js",
+        "runtime_api": "library/agent_systems/registry.js#AgentRegistry.getAgentRuntimeBundle",
         "status": "DRAFT_REVIEW_REQUIRED",
-        "note": "Registry API exposes bundle and checkpoint access. Draft guidance is not verified training or trained model weights."
+        "note": "The AgentRegistry exposes draft authoring bundles separately from getAgentRuntimeBundle(). The runtime bundle fails closed until the registry and each Skill/Prompt frontmatter are approved; this is guidance loading, not model-weight training.",
+        "runtime_loader": "library/agent_systems/registered_agent_competency_training/index.js#AgentCompetencyTrainingSystem.getApprovedRuntimeBundle",
+        "dispatch_payload": "library/agent_systems/registry.js#AgentRegistry.dispatch -> payload.competencyTraining.skillPromptBundle",
+        "activation_gate": {
+          "registry_status": [
+            "APPROVED",
+            "ACTIVE",
+            "PUBLISHED"
+          ],
+          "entry_status": [
+            "APPROVED",
+            "ACTIVE",
+            "PUBLISHED"
+          ],
+          "frontmatter_checks": [
+            "id",
+            "kind",
+            "scope",
+            "agent_keys",
+            "competency_id",
+            "module_id when specialty",
+            "Skill.prompt_id and Prompt.skill_id cross-reference"
+          ],
+          "current_registry_status": "DRAFT_REVIEW_REQUIRED",
+          "behavior": "Draft pairs remain discoverable but are not read into runtime. Approved pairs with matching registry and frontmatter are attached to the Agent handler payload as subordinate guidance; they do not grant tools, permissions or execution authority."
+        }
       }
     },
     "bots": {

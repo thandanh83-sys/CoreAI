@@ -3028,7 +3028,9 @@
       "Caller arguments and explicit dependencies; exact API schema requires entrypoint and test review."
     ],
     "output_contract": [
-      "Module implementation/export declared by source code; registry presence alone does not prove runtime availability."
+      "Agent competency curriculum and evidence-gated checkpoint API.",
+      "Approval-gated Skill/Prompt runtime bundle with registry status, two-way IDs, kind, scope, Agent keys and competency frontmatter verification.",
+      "Only approved guidance is attached to AgentRegistry handler payload; no model-weight training or execution permissions."
     ],
     "composability": {
       "composable_with": [],
@@ -3036,7 +3038,7 @@
     },
     "evidence_level": "PATH_ONLY",
     "io_evidence": "PATH_DERIVED_CONTRACT",
-    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "content_review": "APPROVAL_GATED_SKILL_PROMPT_RUNTIME_LOADER_IMPLEMENTED_REVIEW_REQUIRED",
     "review_required": true,
     "owner": {
       "owner_id": "directory:library/agent_systems/registered_agent_competency_training",
@@ -3080,7 +3082,8 @@
       "Controlled test fixtures, mocks, expected values and assertions."
     ],
     "output_contract": [
-      "Pass/fail regression observations; not a runtime capability."
+      "Regression assertions for curriculum, Agent Skill/Prompt pair integrity and competency evidence gates.",
+      "Tests for draft fail-closed behavior, approved frontmatter loading and AgentRegistry handler-payload injection."
     ],
     "composability": {
       "composable_with": [],

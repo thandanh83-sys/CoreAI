@@ -34,7 +34,7 @@ flowchart TB
   CONV <--> PROVIDER
   UR <--> KNOW
   UR <--> MEDIA
-  AG -. "draft guidance; host must load" .-> SKILLS
+  AG -->|"approved-only bundle in Agent handler payload"| SKILLS
   BOT --> CONV
   GR --> RESULT["Answer or declarative plan"]
   RESULT --> GATE["Policy + approval verification"]
@@ -134,7 +134,7 @@ Các điểm vào:
 - `agents/registry.json`: trỏ đến catalog Agent có thẩm quyền.
 - `experts/registry.json`: trỏ đến các chuyên gia dùng chung và capability nền.
 - `library/agent_systems/registry.js`: facade tra cứu Agent và competency bundle.
-- `library/agent_systems/registered_agent_competency_training/`: curriculum, registry, API và tests.
+- `library/agent_systems/registered_agent_competency_training/`: curriculum, registry, approval-gated Skill/Prompt loader, API và tests.
 - `skills/agent-competencies/`: nội dung Skill của Agent thành phần.
 - `prompts/agent-competencies/`: Prompt ghép một-một với Skill Agent.
 - `skills/task-bots/<bot-id>/`: Skill riêng theo task bot.

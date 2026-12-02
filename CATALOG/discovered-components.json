@@ -2070,7 +2070,7 @@
       "name": "Registered Agent Competency Training System",
       "version": "1.0.0",
       "category": "agent_systems",
-      "description": "Shared competency curriculum, per-agent specialty modules, operational guidance and evidence-gated checkpoint evaluation for registered non-bot agents.",
+      "description": "Shared competency curriculum, per-agent specialty modules, evidence-gated checkpoint evaluation and approval-gated Skill/Prompt runtime loading for registered non-bot Agents.",
       "enabled": true,
       "entrypoint": "index.js",
       "export": "AgentCompetencyTrainingSystem",
@@ -2078,7 +2078,8 @@
         "list-registered-agent-training-profiles",
         "build-agent-competency-instructions",
         "create-agent-training-plans",
-        "evaluate-agent-competency-checkpoints"
+        "evaluate-agent-competency-checkpoints",
+        "get-approved-agent-skill-prompt-runtime-bundle"
       ],
       "keywords": [
         "agent training",
@@ -2092,7 +2093,8 @@
         "bot-excluded",
         "provider-independent",
         "evidence-gated",
-        "no-model-weight-training-claim"
+        "no-model-weight-training-claim",
+        "approval-gated-skill-prompt-loader"
       ],
       "dependencies": [
         "nodejs-standard-library"
