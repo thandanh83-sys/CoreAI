@@ -132,3 +132,35 @@ The default vocabulary size is 259 so the model can use the existing OM-0 byte-t
 This is deliberately an additive experiment, not a replacement for the stable `OpenMindDecoderLM` path. The existing `om0_training.py`, checkpoint schema, `om0_server.py` and provider-router defaults continue to use the original OM-0 model. The Hybrid model currently has forward, loss, backward and generation coverage in `test_openmind_lm.py`, but it is **not yet connected to a training CLI, checkpoint loader or HTTP serving endpoint**. It must not be advertised as a trained or runtime-ready model until those paths and their tests are implemented.
 
 The JavaScript Unified Generative Runtime remains the application orchestrator for Agents, Bots, Masters, Experts, Skills, Prompts, knowledge and governance. A model architecture is only a foundation-model implementation; it does not replace those registries or grant Agent execution permissions.
+
+
+## OpenMind Vision-Language Model (VLM)
+
+OpenMind VLM is a native image-conditioned model, separate from the text-only OM-0 checkpoint. It combines a trainable Vision Transformer patch encoder, a learned vision-to-language projection, modality embeddings and the OM-0 causal decoder. Visual patch tokens are prepended to the text sequence, allowing the decoder to attend to image context while generating text.
+
+The VLM is randomly initialized and loads no third-party weights. It is an experimental architecture, not a claim of pretrained visual understanding. Real training requires PyTorch, Pillow and a reviewed local image/text JSONL manifest. Approved rows require `review_status: "approved"`, `reviewed_by`, `license`, relative `image`, `prompt`, `response` and `split` (`train` or `validation`). Pending/rejected rows are not trained; image paths escaping the dataset root are rejected.
+
+Example manifest row:
+
+```json
+{"review_status":"approved","reviewed_by":"dataset-reviewer","license":"CC-BY-4.0","image":"images/example.jpg","prompt":"Mô tả nội dung ảnh.","response":"Ảnh thể hiện ...","split":"train"}
+```
+
+Train from random initialization:
+
+```bash
+python -m pip install torch pillow
+python library/foundation_models/openmind_vlm.py train \
+  --manifest /path/to/approved-image-text.jsonl --image-root /path/to/dataset \
+  --output artifacts/openmind-vlm.pt --steps 1000 --device auto
+```
+
+Validate a saved checkpoint and run image-conditioned generation:
+
+```bash
+python library/foundation_models/openmind_vlm.py status --checkpoint artifacts/openmind-vlm.pt
+python library/foundation_models/openmind_vlm.py generate --checkpoint artifacts/openmind-vlm.pt \
+  --image /path/to/image.jpg --prompt "Hãy mô tả những gì nhìn thấy trong ảnh."
+```
+
+Production integration continues to use `MultimodalAdapterRegistry` as the security boundary. The host must resolve scoped asset IDs, authorize `process-image`, and install an image handler that invokes a loaded VLM checkpoint. Untrusted callers do not supply arbitrary filesystem paths or URLs to the model. This source change does not create a trained checkpoint or claim production deployment.
