@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "local-speech-adapter",
+  "type": "adapter",
+  "name": "Local Speech Adapter",
+  "version": "0.1.0",
+  "category": "data_and_model_adapters",
+  "description": "Local Whisper.cpp transcription and Piper speech synthesis through host-installed binaries and models.",
+  "enabled": false,
+  "entrypoint": "index.js",
+  "export": "createLocalSpeechAdapters",
+  "capabilities": ["local-speech-to-text", "local-text-to-speech"],
+  "tags": ["local-process-only", "no-shell", "host-installed-models-required", "bounded-process-time", "temporary-assets-cleaned"],
+  "dependencies": ["nodejs-standard-library", "whisper.cpp-binary-and-model", "piper-binary-and-voice-model"],
+  "status": "IMPLEMENTED_HOST_BINARIES_REQUIRED"
+}
