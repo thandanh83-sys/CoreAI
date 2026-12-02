@@ -23,8 +23,8 @@ def serve(checkpoint,port=8770,device="auto"):
             self.send_response(status); self.send_header("Content-Type","application/json; charset=utf-8")
             self.send_header("Content-Length",str(len(raw))); self.send_header("Connection","close"); self.end_headers(); self.wfile.write(raw)
         def do_GET(self):
-            if self.path=="/health": return self.send_json(200,{"ok":True,"model":"openmind-hybrid-moe","device":str(dev)})
-            if self.path=="/v1/models": return self.send_json(200,{"object":"list","data":[{"id":"openmind-hybrid-moe","object":"model","owned_by":"openmind"}]})
+            if self.path=="/health": return self.send_json(200,{"ok":True,"model":"openmind-om0-hybrid-moe","device":str(dev)})
+            if self.path=="/v1/models": return self.send_json(200,{"object":"list","data":[{"id":"openmind-om0-hybrid-moe","object":"model","owned_by":"openmind"}]})
             return self.send_json(404,{"error":{"message":"Not found"}})
         def do_POST(self):
             if self.path!="/v1/chat/completions": return self.send_json(404,{"error":{"message":"Not found"}})
@@ -49,7 +49,7 @@ def serve(checkpoint,port=8770,device="auto"):
                 if isinstance(temperature,bool) or not isinstance(temperature,(int,float)) or not 0<=temperature<=2: temperature=.8
                 output=model.generate(input_ids,max_new_tokens=limit,temperature=float(temperature),top_k=40)
                 answer=tokenizer.decode(output[0,len(ids):].tolist())
-                return self.send_json(200,{"id":"openmind-hybrid","object":"chat.completion","model":"openmind-hybrid-moe",
+                return self.send_json(200,{"id":"openmind-hybrid","object":"chat.completion","model":"openmind-om0-hybrid-moe",
                   "choices":[{"index":0,"message":{"role":"assistant","content":answer},"finish_reason":"stop"}],
                   "usage":{"prompt_tokens":len(ids),"completion_tokens":int(output.size(1)-len(ids))}})
             except (ValueError,TypeError,UnicodeDecodeError,json.JSONDecodeError) as exc:
