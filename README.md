@@ -24,6 +24,7 @@ Website giới thiệu vẫn giữ nguyên tại `index.html`. Giao diện trợ
 
 - Giao diện workspace: `css/assistant.css` và `js/assistant.js`.
 - Xác thực phiên: `GET /v1/session`; gửi chat: `POST /v1/requests`.
+- Local voice adapters: `library/data_and_model_adapters/local_speech_runtime/` (whisper.cpp + Piper, opt-in).
 - Hướng dẫn cấu hình API/CORS: [`docs/ASSISTANT_WORKSPACE.md`](docs/ASSISTANT_WORKSPACE.md).
 
 ## Hai không gian trên website

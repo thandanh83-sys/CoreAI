@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "local-speech-runtime",
+  "type": "adapter",
+  "name": "Local Speech Runtime",
+  "version": "0.1.0",
+  "category": "data_and_model_adapters",
+  "description": "Opt-in local whisper.cpp speech recognition and Piper speech synthesis adapters for the canonical media capability router.",
+  "enabled": false,
+  "entrypoint": "index.js",
+  "export": "createLocalSpeechAdapters",
+  "capabilities": [
+    "local-audio-transcription",
+    "local-audio-synthesis",
+    "bounded-local-process-execution"
+  ],
+  "keywords": [
+    "whisper.cpp",
+    "piper",
+    "local speech recognition",
+    "local text to speech",
+    "offline audio"
+  ],
+  "tags": [
+    "opt-in",
+    "local-only",
+    "no-shell",
+    "no-model-download",
+    "absolute-paths-required",
+    "bounded-timeout",
+    "bounded-output",
+    "host-media-router"
+  ],
+  "dependencies": [
+    "nodejs-standard-library",
+    "host-installed-whisper-cpp",
+    "host-installed-piper"
+  ],
+  "status": "IMPLEMENTED_OPT_IN_LOCAL_BINARIES_AND_MODELS_REQUIRED",
+  "notes": "This component does not bundle binaries or model weights. Host must install trusted executables and model files, then explicitly register the adapters with MediaCapabilityRouter."
+}

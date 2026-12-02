@@ -5,6 +5,7 @@ import {PostgresAuditLedger} from "/opt/openmind/library/governance/audit_logger
 import {PostgresMediaAssetStore} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/postgres-asset-store.js";
 import {MediaCapabilityRouter} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/index.js";
 import {createOpenAICompatibleMediaAdapters} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/openai-compatible-media-adapters.js";
+import {registerLocalSpeechAdapters} from "/opt/openmind/library/data_and_model_adapters/local_speech_runtime/index.js";
 import {IngressSecurityProxy} from "/opt/openmind/library/agent_systems/unified_runtime/ingress-security-proxy.js";
 
 async function loadRequiredModule(path, label) {
@@ -83,6 +84,27 @@ export async function createHostAdapter({env = process.env} = {}) {
     });
     for (const adapter of Object.values(mediaAdapters)) {
       if (!mediaRouter.list().some(item => item.id === adapter.id)) mediaRouter.register(adapter);
+    }
+
+    const localSpeechConfig = {
+      whisperExecutable: env.OPENMIND_WHISPER_EXECUTABLE || "",
+      whisperModelPath: env.OPENMIND_WHISPER_MODEL_PATH || "",
+      piperExecutable: env.OPENMIND_PIPER_EXECUTABLE || "",
+      piperModelPath: env.OPENMIND_PIPER_MODEL_PATH || ""
+    };
+    const localSpeechValues = Object.values(localSpeechConfig);
+    if (localSpeechValues.some(Boolean)) {
+      if (!localSpeechValues.every(Boolean)) {
+        throw new Error("Local speech requires OPENMIND_WHISPER_EXECUTABLE, OPENMIND_WHISPER_MODEL_PATH, OPENMIND_PIPER_EXECUTABLE and OPENMIND_PIPER_MODEL_PATH together");
+      }
+      const localAdapters = registerLocalSpeechAdapters(mediaRouter, {
+        ...localSpeechConfig,
+        timeoutMs: Number(env.OPENMIND_LOCAL_SPEECH_TIMEOUT_MS || 120000),
+        maxAssetBytes: Number(env.OPENMIND_MEDIA_MAX_ASSET_BYTES || 20 * 1024 * 1024)
+      });
+      for (const adapter of Object.values(localAdapters)) {
+        if (!mediaRouter.list().some(item => item.id === adapter.id)) mediaRouter.register(adapter);
+      }
     }
     runtimeOptions.mediaRouter = mediaRouter;
   } else if (mediaRouter) {

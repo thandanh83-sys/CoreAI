@@ -21,6 +21,25 @@
 
 Token nhập ở UI chỉ được giữ trong bộ nhớ của tab; chỉ API base URL được lưu cục bộ. Credential model luôn ở máy chủ. Nếu API dùng cookie phiên, yêu cầu HTTPS và cấu hình cookie/CORS phù hợp.
 
+## Voice local với whisper.cpp và Piper
+
+OpenMind có adapter local tại [`library/data_and_model_adapters/local_speech_runtime/`](../library/data_and_model_adapters/local_speech_runtime/). Adapter đăng ký vào `MediaCapabilityRouter` hiện có, không tạo một pipeline hội thoại riêng.
+
+1. Cài whisper.cpp và Piper trên máy/container API bằng quy trình quản lý phần mềm của bạn; tự xác minh nguồn binary, checksum và license.
+2. Đặt các biến `OPENMIND_WHISPER_EXECUTABLE`, `OPENMIND_WHISPER_MODEL_PATH`, `OPENMIND_PIPER_EXECUTABLE`, `OPENMIND_PIPER_MODEL_PATH` trong môi trường host. Các đường dẫn phải là đường dẫn tuyệt đối bên trong container API.
+3. Giữ `OPENMIND_MEDIA_ENABLED=true` và cấu hình asset storage. Nếu đặt một trong bốn biến local speech thì phải đặt đủ cả bốn; host adapter sẽ từ chối cấu hình thiếu.
+4. Khởi động lại API và chạy thử audio end-to-end. Adapter local được ưu tiên hơn adapter tương thích OpenAI cho tác vụ STT/TTS.
+
+Adapter gọi executable trực tiếp, không dùng shell, không tự tải model, giới hạn kích thước và thời gian xử lý, dùng thư mục tạm riêng và xóa dữ liệu tạm sau mỗi lần gọi. Chỉ host được tin cậy mới được cấu hình executable/model path; tuyệt đối không nhận các đường dẫn này từ request của trình duyệt.
+
+Tích hợp này cung cấp local STT và local TTS ở tầng media. Nó **không** tự cài binary/model, không triển khai wake word/openWakeWord, và không khiến LLM tự động chạy local. Muốn toàn bộ hội thoại không rời máy chủ, cần cấu hình thêm model LLM local trong Model Provider Router.
+
+Chạy riêng bộ kiểm thử adapter:
+
+```bash
+npm --prefix library run test:speech
+```
+
 ## Chạy local
 
 Chạy model server tương thích OpenAI trên máy host theo [AI Generative Runtime](AI_GENERATIVE_RUNTIME.md), sau đó khởi chạy API bằng host adapter thật đã cấu hình. Không dùng dummy authenticator hoặc mock approval để bật production. API hiện không tự động cung cấp danh tính người dùng hoặc quyền thực thi nếu host chưa cấu hình.

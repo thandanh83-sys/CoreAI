@@ -17,6 +17,7 @@
     "gateway:start": "node adapters/model_gateway/server.js",
     "hybrid:train": "python -m foundation_models.hybrid_moe_lm train",
     "hybrid:serve": "python -m foundation_models.hybrid_moe_lm serve",
-    "hybrid:status": "python -m foundation_models.hybrid_moe_lm status"
+    "hybrid:status": "python -m foundation_models.hybrid_moe_lm status",
+    "test:speech": "node --test data_and_model_adapters/local_speech_runtime/tests/LocalSpeechRuntime.test.js"
   }
 }
