@@ -23,17 +23,12 @@ def choose_device(name="auto"):
     return torch.device(name)
 
 def load_corpus(path):
-    root=Path(path)
-    if not root.exists(): raise FileNotFoundError("Training corpus not found: "+str(root))
-    files=[root] if root.is_file() else sorted(root.rglob("*.txt"))
-    files=[p for p in files if p.suffix.lower()==".txt"]
-    if not files: raise ValueError("Provide reviewed UTF-8 .txt files; JSONL is not accepted by this initial trainer")
-    tok=ByteTokenizer(); ids=[]
-    for file in files:
-        text=file.read_text(encoding="utf-8")
-        if text.strip(): ids.extend(tok.encode(text))
-    if len(ids)<64: raise ValueError("Corpus too small: at least 64 byte tokens required")
-    return ids
+    """Reuse OM-0's provenance-checked corpus reader and byte tokenizer."""
+    if __package__:
+        from .om0_training import _read_corpus
+    else:
+        from om0_training import _read_corpus
+    return _read_corpus(Path(path), ByteTokenizer())
 
 def save_checkpoint(path,model,optimizer,config,step,best_loss,seed):
     path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
@@ -54,6 +49,7 @@ def load_checkpoint(path,device="cpu"):
     if not isinstance(payload,dict) or payload.get("schema_version")!=HYBRID_CHECKPOINT_SCHEMA or payload.get("model_id")!=HYBRID_MODEL_ID or payload.get("tokenizer")!=HYBRID_TOKENIZER_ID:
         raise ValueError("Not a supported OpenMind Hybrid MoE checkpoint")
     cfg=HybridConfig(**payload["model_config"]).validate()
+    if cfg.vocab_size != ByteTokenizer.VOCAB_SIZE: raise ValueError("Hybrid checkpoint tokenizer vocabulary mismatch")
     model=HybridMoELanguageModel(cfg).to(device); model.load_state_dict(payload["state_dict"],strict=True); model.eval()
     return model,payload
 
