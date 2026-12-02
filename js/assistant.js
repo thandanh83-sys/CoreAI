@@ -122,6 +122,18 @@ function renderPlainText(container, text) {
     container.append(p);
   }
 }
+function attachAudioPlayer(article, asset) {
+  if (!asset || asset.type !== "asset_ref" || asset.mediaType !== "audio" || typeof asset.assetId !== "string") return;
+  const content = article.querySelector(".message-content");
+  if (!content) return;
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.preload = "none";
+  audio.crossOrigin = "use-credentials";
+  audio.src = endpoint("/v1/assets/" + encodeURIComponent(asset.assetId));
+  audio.setAttribute("aria-label", "Phát câu trả lời bằng giọng nói");
+  content.append(audio);
+}
 function extractAnswer(data) {
   const candidates = [
     data?.message, data?.output?.message, data?.output?.response?.message,
@@ -161,7 +173,7 @@ function friendlyError(data, status) {
   };
   return messages[code] || ("Yêu cầu thất bại (" + status + " · " + code + "). Kiểm tra log phía máy chủ.");
 }
-async function sendMessage(rawText, inputParts = null) {
+async function sendMessage(rawText, inputParts = null, outputFormat = "text") {
   const message = String(rawText || "").trim();
   if (!message || busy) return;
   if (!settings.actorId) {
@@ -194,7 +206,7 @@ async function sendMessage(rawText, inputParts = null) {
     task:{mode:"sync",description:message,intent:"generative.reply",priority:"normal"},
     input:{parts:inputParts || [{type:"text",text:message,language:"vi"}],language:"vi"},
     context:{locale:"vi-VN",timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,channel:"openmind-web-assistant"},
-    output:{format:"text",locale:"auto"}
+    output:{format:outputFormat,locale:"auto"}
   };
   try {
     const response = await fetch(endpoint("/v1/requests"),{
@@ -209,7 +221,8 @@ async function sendMessage(rawText, inputParts = null) {
       addMessage("assistant",friendlyError(data,response.status));
     } else {
       const answer = extractAnswer(data);
-      addMessage("assistant",answer || "Máy chủ đã nhận yêu cầu nhưng không trả về trường nội dung mà giao diện nhận diện được. Mã yêu cầu: "+requestId);
+      const assistantMessage = addMessage("assistant",answer || "Máy chủ đã nhận yêu cầu nhưng không trả về trường nội dung mà giao diện nhận diện được. Mã yêu cầu: "+requestId);
+      if (outputFormat === "audio" && data.generatedAudio) attachAudioPlayer(assistantMessage, data.generatedAudio);
     }
   } catch (error) {
     pending.remove();
