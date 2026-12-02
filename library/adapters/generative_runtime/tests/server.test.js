@@ -306,3 +306,35 @@ test("rejects wildcard and non-origin CORS configuration", () => {
   assert.throws(() => createGenerativeApiServer({runtime, hostAdapter, allowedOrigins: ["*"]}), TypeError);
   assert.throws(() => createGenerativeApiServer({runtime, hostAdapter, allowedOrigins: ["https://example.com/path"]}), TypeError);
 });
+
+test("indexes uploaded documents when the host enables a document ingestor", async () => {
+  const assetId = "00000000-0000-4000-8000-000000000002";
+  let ingested = null;
+  const hostAdapter = {
+    async authenticate() {return {type: "user", id: "user-1", tenantId: "tenant-1"};},
+    async storeAsset({fileName, mediaType}) {
+      assert.equal(mediaType, "document");
+      return {assetId, mediaType, sha256: "a".repeat(64), fileName};
+    },
+    async ingestDocument(input) {
+      ingested = input;
+      return {ok: true, status: "completed", chunkCount: 2};
+    },
+    async checkReady() {return {ready: true};}
+  };
+  const runtime = {async handle() {return {ok: true};}};
+  await withServer({runtime, hostAdapter}, async base => {
+    const response = await fetch(base + "/v1/assets?mediaType=document", {
+      method: "POST",
+      headers: {"content-type": "text/plain", "x-file-name": "notes.txt"},
+      body: "OpenMind document body"
+    });
+    const data = await response.json();
+    assert.equal(response.status, 201);
+    assert.equal(data.asset.fileName, "notes.txt");
+    assert.equal(data.ingestion.ok, true);
+    assert.equal(ingested.asset.assetId, assetId);
+    assert.equal(ingested.fileName, "notes.txt");
+    assert.equal(ingested.principal.tenantId, "tenant-1");
+  });
+});
