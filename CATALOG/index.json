@@ -4699,7 +4699,8 @@
       "dependencies": [
         "nodejs-standard-library",
         "host-embedding-provider",
-        "vector-store-adapter"
+        "vector-store-adapter",
+        "optional-qdrant-http-store"
       ],
       "status": "IMPLEMENTED_ADAPTERS_REQUIRED",
       "manifest_path": "library/knowledge_systems/document_rag/component.json",
