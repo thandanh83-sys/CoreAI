@@ -124,6 +124,23 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
     name:"OpenMind Generative Runtime",status:"INSTANTIATED",available:true,
     source:"library/agent_systems/generative_runtime/"
   });
+  const multimodal = runtime.multimodalRuntime || null;
+  add("runtime","openmind-multimodal-capability-runtime",{
+    name:"OpenMind Multimodal Capability Runtime",
+    status:multimodal ? "INSTANTIATED" : "NOT_CONFIGURED",
+    available:Boolean(multimodal),source:"library/multimodal_runtime/"
+  });
+  edge("runtime:openmind-generative-runtime","runtime:openmind-multimodal-capability-runtime","uses");
+  for (const provider of multimodal?.listProviders?.() || []) {
+    add("modality_provider",provider.id,{
+      name:provider.id,status:provider.enabled ? "REGISTERED" : "DISABLED",
+      available:provider.enabled,source:provider.source,
+      description:provider.modality,
+      metadata:{modality:provider.modality,operations:provider.operations,requiresApproval:provider.requiresApproval}
+    });
+    edge("runtime:openmind-multimodal-capability-runtime","modality_provider:"+provider.id,"registers");
+  }
+
   add("runtime","openmind-unified-bot-runtime",{
     name:"Unified Bot Runtime",status:runtime.botRuntime ? "INSTANTIATED" : "NOT_CONFIGURED",
     available:Boolean(runtime.botRuntime),source:"library/agent_systems/unified_bot_runtime/"
