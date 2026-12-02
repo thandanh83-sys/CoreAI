@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {createGenerativeApiServer} from "../server.js";
 import {FederatedHttpTransportHub} from "../../../core_systems/identity_message_bus.js";
 
@@ -219,5 +220,56 @@ test("returns unavailable when federation ingress has no configured transport hu
     });
     assert.equal(response.status,503);
     assert.equal((await response.json()).code,"FEDERATION_TRANSPORT_UNAVAILABLE");
+  });
+});
+
+test("retrieves authenticated audio assets with integrity verification", async () => {
+  const assetId = "00000000-0000-4000-8000-000000000001";
+  const audio = Buffer.alloc(44);
+  audio.write("RIFF", 0);
+  audio.write("WAVE", 8);
+  const sha256 = createHash("sha256").update(audio).digest("hex");
+  let received = null;
+  const hostAdapter = {
+    async authenticate() {return {type: "user", id: "user-1", tenantId: "tenant-1"};},
+    async getAsset(input) {
+      received = input;
+      return {assetId, mediaType: "audio", contentType: "audio/wav", content: audio, sha256};
+    },
+    async checkReady() {return {ready: true};}
+  };
+  const runtime = {async handle() {return {ok: true};}};
+  await withServer({runtime, hostAdapter}, async base => {
+    const response = await fetch(base + "/v1/assets/" + assetId);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "audio/wav");
+    assert.equal(response.headers.get("cache-control"), "private, no-store");
+    assert.equal(response.headers.get("content-disposition"), "inline");
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), audio);
+    assert.equal(received.assetId, assetId);
+    assert.equal(received.principal.tenantId, "tenant-1");
+  });
+});
+
+test("asset retrieval fails closed when host storage is unavailable or integrity fails", async () => {
+  const assetId = "00000000-0000-4000-8000-000000000001";
+  const runtime = {async handle() {return {ok: true};}};
+  const unavailable = {
+    async authenticate() {return {type: "user", id: "user-1", tenantId: "tenant-1"};},
+    async checkReady() {return {ready: true};}
+  };
+  await withServer({runtime, hostAdapter: unavailable}, async base => {
+    assert.equal((await fetch(base + "/v1/assets/" + assetId)).status, 503);
+  });
+  const invalid = {
+    ...unavailable,
+    async getAsset() {
+      return {assetId, mediaType: "audio", contentType: "audio/wav", content: Buffer.from("bad"), sha256: "0".repeat(64)};
+    }
+  };
+  await withServer({runtime, hostAdapter: invalid}, async base => {
+    const response = await fetch(base + "/v1/assets/" + assetId);
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).code, "MEDIA_ASSET_INTEGRITY_FAILED");
   });
 });
