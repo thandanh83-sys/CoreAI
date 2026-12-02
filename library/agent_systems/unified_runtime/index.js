@@ -193,8 +193,10 @@ export class UnifiedRuntime {
         synthesis = await this.contextRanker.synthesize({
           ...request, plan, specialist: normalizeResult(specialist), agents: normalizeResult(agents), round
         });
-      } catch {
-        return this._safeFailure("INTELLIGENCE_STAGE_FAILED", "intelligence", requestId);
+      } catch (error) {
+        return this._safeFailure("INTELLIGENCE_STAGE_FAILED", "intelligence", requestId, {
+          causeCode: typeof error?.code === "string" ? error.code : (error?.name || "UNKNOWN")
+        });
       }
 
       try {
