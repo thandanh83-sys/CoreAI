@@ -1,0 +1,104 @@
+import {createHash} from "node:crypto";
+
+const isRecord=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
+const safeId=value=>typeof value==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(value);
+const digest=value=>createHash("sha256").update(value).digest("hex");
+
+/** Split plain text into bounded, overlapping chunks without losing source offsets. */
+export function chunkDocumentText(text,{chunkSize=1200,overlap=160,maxChunks=2000}={}){
+ if(typeof text!=="string"||!text.trim())throw new TypeError("document text is required");
+ if(text.length>2_000_000)throw new RangeError("document text exceeds the 2 MB character budget");
+ if(!Number.isInteger(chunkSize)||chunkSize<128||chunkSize>10000)throw new RangeError("chunkSize must be between 128 and 10000");
+ if(!Number.isInteger(overlap)||overlap<0||overlap>=chunkSize)throw new RangeError("overlap must be smaller than chunkSize");
+ if(!Number.isInteger(maxChunks)||maxChunks<1||maxChunks>10000)throw new RangeError("maxChunks is invalid");
+ const normalized=text.replace(/\r\n?/g,"\n").trim();
+ const chunks=[];
+ let start=0;
+ while(start<normalized.length){
+  let end=Math.min(start+chunkSize,normalized.length);
+  if(end<normalized.length){
+   const boundary=normalized.lastIndexOf("\n",end);
+   const sentence=normalized.lastIndexOf(". ",end);
+   const split=Math.max(boundary,sentence);
+   if(split>start+Math.floor(chunkSize*0.55))end=split+1;
+  }
+  const content=normalized.slice(start,end).trim();
+  if(content)chunks.push({text:content,start,end});
+  if(chunks.length>maxChunks)throw new RangeError("document produces too many chunks");
+  if(end>=normalized.length)break;
+  start=Math.max(start+1,end-overlap);
+ }
+ return chunks;
+}
+
+/**
+ * Tenant-scoped retrieval pipeline. The embedder and vector store are injected;
+ * this module never downloads models, opens files, or silently persists data.
+ */
+export class DocumentRagPipeline{
+ constructor({embed,vectorStore,chunkSize=1200,overlap=160,maxChunks=2000,maxQueryLength=4000}={}){
+  if(typeof embed!=="function")throw new TypeError("host embedding function is required");
+  if(!isRecord(vectorStore)||typeof vectorStore.upsertMany!=="function"||typeof vectorStore.search!=="function"||typeof vectorStore.deleteMany!=="function"){
+   throw new TypeError("vectorStore must implement upsertMany(), search() and deleteMany()");
+  }
+  this.embed=embed;this.vectorStore=vectorStore;this.chunkOptions={chunkSize,overlap,maxChunks};this.maxQueryLength=maxQueryLength;
+ }
+ async ingest({tenantId,documentId,title,text,sourceUri=null,signal=null}={}){
+  if(!safeId(tenantId)||!safeId(documentId))return {ok:false,status:"rejected",code:"INVALID_DOCUMENT_SCOPE"};
+  if(typeof title!=="string"||!title.trim()||title.length>512)return {ok:false,status:"rejected",code:"INVALID_DOCUMENT_TITLE"};
+  if(sourceUri!==null&&(typeof sourceUri!=="string"||sourceUri.length>2048))return {ok:false,status:"rejected",code:"INVALID_SOURCE_URI"};
+  if(signal?.aborted)return {ok:false,status:"cancelled",code:"REQUEST_CANCELLED"};
+  let chunks;
+  try{chunks=chunkDocumentText(text,this.chunkOptions);}catch(error){return {ok:false,status:"rejected",code:"INVALID_DOCUMENT_TEXT",message:error.message};}
+  let vectors;
+  try{vectors=await this.embed(chunks.map(item=>item.text),{tenantId,documentId,signal});}catch{return {ok:false,status:"failed",code:"EMBEDDING_FAILED"};}
+  if(signal?.aborted)return {ok:false,status:"cancelled",code:"REQUEST_CANCELLED"};
+  if(!Array.isArray(vectors)||vectors.length!==chunks.length||vectors.some(vector=>!Array.isArray(vector)||!vector.length||vector.some(value=>!Number.isFinite(value)))){
+   return {ok:false,status:"failed",code:"INVALID_EMBEDDING_OUTPUT"};
+  }
+  const records=chunks.map((chunk,index)=>{
+   const id=digest(tenantId+"\\0"+documentId+"\\0"+index+"\\0"+chunk.text);
+   return {id,vector:vectors[index],metadata:{
+    tenantId,documentId,title:title.trim(),sourceUri,chunkIndex:index,
+    startOffset:chunk.start,endOffset:chunk.end,text:chunk.text,
+    contentDigest:digest(chunk.text)
+   }};
+  });
+  try{await this.vectorStore.upsertMany(records);}catch{return {ok:false,status:"failed",code:"VECTOR_STORE_WRITE_FAILED"};}
+  return {ok:true,status:"completed",tenantId,documentId,chunkCount:records.length,contentDigest:digest(chunks.map(item=>item.text).join("\\n"))};
+ }
+ async search({tenantId,query,limit=5,documentId=null,signal=null}={}){
+  if(!safeId(tenantId))return {ok:false,status:"rejected",code:"INVALID_DOCUMENT_SCOPE"};
+  if(typeof query!=="string"||!query.trim()||query.length>this.maxQueryLength)return {ok:false,status:"rejected",code:"INVALID_SEARCH_QUERY"};
+  if(!Number.isInteger(limit)||limit<1||limit>20)return {ok:false,status:"rejected",code:"INVALID_SEARCH_LIMIT"};
+  if(documentId!==null&&!safeId(documentId))return {ok:false,status:"rejected",code:"INVALID_DOCUMENT_ID"};
+  if(signal?.aborted)return {ok:false,status:"cancelled",code:"REQUEST_CANCELLED"};
+  let vectors;
+  try{vectors=await this.embed([query.trim()],{tenantId,query:true,signal});}catch{return {ok:false,status:"failed",code:"QUERY_EMBEDDING_FAILED"};}
+  const vector=Array.isArray(vectors)&&vectors.length===1?vectors[0]:null;
+  if(!Array.isArray(vector)||!vector.length||vector.some(value=>!Number.isFinite(value)))return {ok:false,status:"failed",code:"INVALID_QUERY_EMBEDDING"};
+  let matches;
+  try{matches=await this.vectorStore.search(vector,{limit,filter:metadata=>metadata?.tenantId===tenantId&&(documentId===null||metadata.documentId===documentId)});}catch{return {ok:false,status:"failed",code:"VECTOR_SEARCH_FAILED"};}
+  if(signal?.aborted)return {ok:false,status:"cancelled",code:"REQUEST_CANCELLED"};
+  return {ok:true,status:"completed",tenantId,matches:(Array.isArray(matches)?matches:[]).filter(item=>item?.metadata?.tenantId===tenantId).map(item=>({
+   score:item.score,documentId:item.metadata.documentId,title:item.metadata.title,
+   sourceUri:item.metadata.sourceUri,chunkIndex:item.metadata.chunkIndex,
+   text:item.metadata.text,contentDigest:item.metadata.contentDigest
+  }))};
+ }
+ async removeDocument({tenantId,documentId}={}){
+  if(!safeId(tenantId)||!safeId(documentId))return {ok:false,status:"rejected",code:"INVALID_DOCUMENT_SCOPE"};
+  try{const removed=await this.vectorStore.deleteMany({filter:metadata=>metadata?.tenantId===tenantId&&metadata?.documentId===documentId});return {ok:true,status:"completed",tenantId,documentId,removed:Number.isInteger(removed)?removed:null};}
+  catch{return {ok:false,status:"failed",code:"VECTOR_STORE_DELETE_FAILED"};}
+ }
+}
+
+/** Adapter for the repository's VectorSimilarityIndex. It remains in-memory. */
+export function createInMemoryDocumentVectorStore(index){
+ if(!index||typeof index.addMany!=="function"||typeof index.search!=="function"||typeof index.remove!=="function")throw new TypeError("VectorSimilarityIndex-compatible index is required");
+ return {
+  async upsertMany(records){index.addMany(records);return records.length;},
+  async search(vector,{limit=5,filter=null}={}){return index.search(vector,{limit,filter});},
+  async deleteMany({filter}={}){if(typeof filter!=="function")throw new TypeError("delete filter is required");const ids=[];for(const item of index.records?.values?.()||[])if(filter(item.metadata,item.id))ids.push(item.id);ids.forEach(id=>index.remove(id));return ids.length;}
+ };
+}
