@@ -5,6 +5,8 @@ import { runOpenMindCLI } from "./cli.js";
 
 export { ModelProviderRouter } from "./router.js";
 export { createOpenAICompatibleProvider } from "./openai-compatible-provider.js";
+export { createHybridMoEProvider } from "./hybrid-moe-provider.js";
+export { createAnthropicMessagesProvider, createHybridSolverReviewer } from "./hybrid_solver_reviewer.js";
 export { GenerativeAI } from "./generative-ai.js";
 export { GenerativeConversation } from "./generative-conversation.js";
 export { resolveOpenMindRuntimeConfig, createOpenMindRuntime } from "./runtime.js";

@@ -54,6 +54,10 @@ OM-0 được quản lý riêng tại [`foundation_models/openmind_lm.py`](found
 
 Trọng số teacher tải bằng Ollama; corpus sinh ra nằm trong `training-data/`; checkpoint OM-0 nằm trong `artifacts/`. Các dữ liệu và trọng số này không thuộc Git. OM-0 dùng tokenizer byte và kiến trúc riêng, vì vậy không thể nạp trực tiếp checkpoint Qwen3 vào OM-0; Qwen3 chỉ là teacher tạo ví dụ văn bản đã qua review.
 
+## Hybrid MoE experimental language model
+
+Xem [HYBRID_MOE.md](foundation_models/HYBRID_MOE.md) để huấn luyện, lưu/khôi phục checkpoint riêng, chạy inference server và đăng ký provider. Hybrid MoE không thay thế hoặc ghi đè OM-0. Chỉ được đánh dấu đã huấn luyện sau khi có checkpoint thực tế và kết quả benchmark.
+
 ## Ranh giới runtime
 
 - Loader executable hiện hỗ trợ JavaScript/ESM đã review.

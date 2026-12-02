@@ -14,6 +14,9 @@
     "ai:plan": "node data_and_model_adapters/model_provider_router/index.js plan",
     "ai:health": "node data_and_model_adapters/model_provider_router/index.js health",
     "ai:gateway": "node adapters/model_gateway/server.js",
-    "gateway:start": "node adapters/model_gateway/server.js"
+    "gateway:start": "node adapters/model_gateway/server.js",
+    "hybrid:train": "python -m foundation_models.hybrid_moe_lm train",
+    "hybrid:serve": "python -m foundation_models.hybrid_moe_lm serve",
+    "hybrid:status": "python -m foundation_models.hybrid_moe_lm status"
   }
 }
