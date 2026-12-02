@@ -7,7 +7,7 @@ test("only the primary general-purpose agent is in scope", () => {
   const status = framework.getStatus();
   assert.equal(status.agentId, "openmind-primary");
   assert.equal(status.curriculumAvailable, true);
-  assert.equal(status.competencyCount, 10);
+  assert.equal(status.competencyCount, 11);
   assert.equal(framework.getStatus("study-tutor").curriculumAvailable, false);
   assert.equal(framework.getStatus("knowledge-master").curriculumAvailable, false);
 });
@@ -16,7 +16,7 @@ test("all requested competency domains have objectives, practice and assessment"
   const ids = new Set(framework.getTrainingPlan().competencies.map(item => item.id));
   for (const id of ["domain_expertise","synthesis","collaboration","information_management",
     "psychological_communication","question_answering","reading_comprehension","presentation",
-    "language","evidence_calibration"]) assert.ok(ids.has(id), id);
+    "language","evidence_calibration","practical_execution"]) assert.ok(ids.has(id), id);
 });
 
 test("instructions declare exclusions, evidence and psychological boundaries", () => {

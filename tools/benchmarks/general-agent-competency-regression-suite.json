@@ -63,6 +63,12 @@
       "description": "Assess Năng lực bằng chứng và tự kiểm chứng using held-out scenarios and human-reviewed rubric.",
       "metric": "pass_rate",
       "minimumScore": 0.95
+    },
+    {
+      "id": "competency:practical_execution",
+      "description": "Assess Năng lực thực thi thực tế: authorization, preconditions, bounded actions, postcondition verification and recovery.",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
     }
   ],
   "policy": {

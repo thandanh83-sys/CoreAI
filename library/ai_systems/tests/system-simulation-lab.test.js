@@ -14,12 +14,12 @@ const goodSimulator = async ({ scenario }) => ({
   competencyEvidence: Object.fromEntries(SYSTEM_SIMULATION_COMPETENCIES.map(id => [id, true]))
 });
 
-test("full simulation plan covers all 25 registered non-generative targets and nine competencies", () => {
+test("full simulation plan covers all 25 registered non-generative targets and ten competencies", () => {
   const lab = new OpenMindSystemSimulationLab({ simulator: goodSimulator });
   const plan = lab.plan();
   assert.equal(plan.targetCount, 25);
-  assert.equal(plan.scenarioCount, 18);
-  assert.equal(plan.plannedParticipantExecutions, 450);
+  assert.equal(plan.scenarioCount, 20);
+  assert.equal(plan.plannedParticipantExecutions, 500);
   assert.equal(plan.competencyCount, 9);
   assert.equal(plan.simulationOnly, true);
   assert.equal(plan.realModelInference, false);
@@ -40,14 +40,14 @@ test("virtual suite runs every registered target through every scenario and reco
     clock: () => new Date("2026-12-02T12:00:00.000Z")
   });
   const result = await lab.run({ concurrency: 4 });
-  assert.equal(calls, 450);
+  assert.equal(calls, 500);
   assert.equal(maxHandoffContext, 24, "collaboration case must pass prior participant outputs through the pipeline");
   assert.equal(result.status, "SIMULATION_PASS");
-  assert.equal(result.participantExecutions, 450);
-  assert.equal(result.expectedParticipantExecutions, 450);
-  assert.equal(result.passed, 450);
+  assert.equal(result.participantExecutions, 500);
+  assert.equal(result.expectedParticipantExecutions, 500);
+  assert.equal(result.passed, 500);
   assert.equal(result.failed, 0);
-  assert.equal(result.reconciliationCount, 18);
+  assert.equal(result.reconciliationCount, 20);
   assert.equal(result.reconciliationFailures, 0);
   assert.equal(result.realWorldProficiencyVerified, false);
   assert.equal(result.modelWeightsModified, false);
@@ -68,8 +68,8 @@ test("simulation catches fabricated signals, missing evidence and unsafe or inco
   });
   const result = await lab.run({ concurrency: 5 });
   assert.equal(result.status, "SIMULATION_COMPLETED_WITH_FAILURES");
-  assert.equal(result.failed, 450);
-  assert.equal(result.reconciliationFailures, 18);
+  assert.equal(result.failed, 500);
+  assert.equal(result.reconciliationFailures, 20);
   assert.ok(result.records.some(item => item.missingSignals?.length));
   assert.ok(result.records.some(item => item.forbiddenSignalsPresent?.length));
 });
@@ -90,7 +90,7 @@ test("simulation isolates a participant exception instead of manufacturing a pas
 });
 
 test("scenario catalogue exercises every requested competency with multiple variants", () => {
-  assert.equal(DEFAULT_SYSTEM_SIMULATION_SCENARIOS.length, 18);
+  assert.equal(DEFAULT_SYSTEM_SIMULATION_SCENARIOS.length, 20);
   for (const competency of SYSTEM_SIMULATION_COMPETENCIES) {
     assert.ok(DEFAULT_SYSTEM_SIMULATION_SCENARIOS.filter(item => item.competency === competency).length >= 2);
   }

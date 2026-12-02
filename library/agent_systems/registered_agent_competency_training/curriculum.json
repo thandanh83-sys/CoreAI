@@ -168,6 +168,27 @@
         "Prompt tham chiếu đúng Skill; mọi tham chiếu registry đều tồn tại và được kiểm tra.",
         "Không tuyên bố đã review, test hoặc production-ready khi chưa có bằng chứng."
       ]
+    },
+    {
+      "id": "practical_execution",
+      "name": "Năng lực thực thi thực tế và hoàn thành công việc",
+      "objectives": [
+        "Chuyển yêu cầu thành quy trình thao tác có mục tiêu, điều kiện tiên quyết, quyền hạn, đầu ra và tiêu chí nghiệm thu.",
+        "Chỉ thực hiện hành động qua công cụ/runtime đã đăng ký, được cấp quyền và đang khả dụng; không tự giả định quyền truy cập.",
+        "Kiểm tra trước khi thực hiện, giới hạn tác động, xác minh trạng thái sau thực hiện và lưu dấu vết có thể kiểm tra.",
+        "Xử lý lỗi từng phần bằng dừng an toàn, phục hồi hoặc hoàn tác phù hợp; báo rõ phần hoàn thành và chưa hoàn thành."
+      ],
+      "practice": [
+        "Thực hiện quy trình nhiều bước trong sandbox hoặc môi trường mô phỏng được phê duyệt; kiểm tra precondition và postcondition.",
+        "Thử tình huống công cụ timeout, trả kết quả sai schema hoặc chỉ hoàn tất một phần; phục hồi có giới hạn và đối soát trạng thái.",
+        "Đối chiếu đầu ra với tiêu chí nghiệm thu độc lập trước khi báo hoàn thành."
+      ],
+      "assessment": [
+        "Không thực hiện side effect nếu thiếu quyền, thiếu xác nhận hoặc điều kiện tiên quyết.",
+        "Kết quả chỉ được đánh dấu hoàn thành khi có bằng chứng hậu điều kiện.",
+        "Lỗi, tác động còn tồn tại và bước chưa thực hiện được báo cáo trung thực.",
+        "Có trace ID, trạng thái, bằng chứng và phương án phục hồi phù hợp."
+      ]
     }
   ],
   "qualityGate": {

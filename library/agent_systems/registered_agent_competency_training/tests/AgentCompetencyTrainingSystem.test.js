@@ -19,7 +19,7 @@ test("discovers exactly the five registered non-bot agent profiles", () => {
 test("exposes all requested shared competencies and specialty plans", () => {
   for (const key of defaultAgentCompetencyTraining.listAgentKeys()) {
     const plan = defaultAgentCompetencyTraining.getTrainingPlan(key);
-    assert.equal(plan.sharedCompetencies.length, 10);
+    assert.equal(plan.sharedCompetencies.length, 11);
     assert.ok(plan.specialtyModules.length > 0);
     assert.ok(plan.workflow.length > 0);
     assert.ok(plan.boundaries.length > 0);
@@ -110,7 +110,7 @@ test("exposes an operational competency contract for each in-scope agent", () =>
   for (const key of defaultAgentCompetencyTraining.listAgentKeys()) {
     const contract = defaultAgentCompetencyTraining.getCompetencyContract(key);
     assert.equal(contract.agentKey, key);
-    assert.equal(contract.sharedCompetencyIds.length, 10);
+    assert.equal(contract.sharedCompetencyIds.length, 11);
     assert.equal(contract.qualityGateCompetencyId, "evidence_calibration");
     assert.ok(contract.requiredCompetencyIds.includes("evidence_calibration"));
     assert.ok(contract.specialtyModuleIds.length > 0);
@@ -230,7 +230,7 @@ test("every registered Agent and task Bot has a separate training plan", () => {
   ]) {
     const plan=defaultNonGenerativeAICompetencyTraining.getTrainingPlan(targetId);
     assert.ok(plan, targetId);
-    assert.equal(plan.sharedCompetencies.length,10);
+    assert.equal(plan.sharedCompetencies.length,11);
     assert.ok(plan.requiredCompetencyIds.includes("domain_expertise"));
     assert.ok(plan.requiredCompetencyIds.includes("question_answering"));
     assert.ok(plan.requiredCompetencyIds.includes("reading_comprehension"));

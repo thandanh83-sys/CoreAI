@@ -3,7 +3,7 @@ import { AgentCompetencyFramework } from "../agent_competency_framework/index.js
 const BOT_CATALOG=JSON.parse(readFileSync(new URL("../../../agents/bots/registry.json",import.meta.url),"utf8"));
 const RESOURCE_REGISTRY=JSON.parse(readFileSync(new URL("../../../agents/bots/skill-prompt-registry.json",import.meta.url),"utf8"));
 const BENCHMARK=JSON.parse(readFileSync(new URL("../../../tools/benchmarks/task-bot-competency-benchmark-suite.json",import.meta.url),"utf8"));
-const CORE=Object.freeze(["domain_expertise","synthesis","collaboration","information_management","psychological_safety","question_answering","reading_comprehension","presentation","language"]);
+const CORE=Object.freeze(["domain_expertise","synthesis","collaboration","information_management","psychological_safety","question_answering","reading_comprehension","presentation","language","practical_execution"]);
 const ALIASES=Object.freeze({psychological_communication:"psychological_safety"});
 const QUALITY="evidence_and_calibration";
 const record=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
@@ -60,7 +60,7 @@ export class TaskBotCompetencyTrainingSystem {
   getStatus(botId){
     const plan=this.getTrainingPlan(botId);
     if(!plan)return {botId,status:"BOT_TRAINING_PROFILE_NOT_FOUND",curriculumAvailable:false};
-    return {botId:plan.botId,curriculumAvailable:true,status:plan.status,coreCompetencyCount:9,specialtyModuleCount:2,qualityGate:QUALITY,
+    return {botId:plan.botId,curriculumAvailable:true,status:plan.status,coreCompetencyCount:10,specialtyModuleCount:2,qualityGate:QUALITY,
       requiredAssessmentCount:plan.requiredCompetencyIds.length,skillPromptStatus:plan.skillPrompt.status,skillPromptActivated:false,
       modelWeightTraining:plan.modelWeightTraining,humanReviewRequired:true,automaticPromotion:false};
   }
@@ -68,7 +68,7 @@ export class TaskBotCompetencyTrainingSystem {
   getCoverageReport(){
     const targets=this.listTargets();
     return {status:targets.length===9?"TASK_BOT_COVERAGE_COMPLETE":"TASK_BOT_COVERAGE_GAPS",botCount:targets.length,coveredBotCount:targets.filter(item=>this.getTrainingPlan(item.botId)).length,
-      coreCompetencies:[...CORE],legacyAliases:{...ALIASES},specialtyModuleCount:targets.length*2,qualityGate:QUALITY,totalAssessmentDimensions:targets.length*12,
+      coreCompetencies:[...CORE],legacyAliases:{...ALIASES},specialtyModuleCount:targets.length*2,qualityGate:QUALITY,totalAssessmentDimensions:targets.length*13,
       skillPromptActivation:"DRAFT_REVIEW_REQUIRED_UNTIL_HUMAN_APPROVAL",
       policy:{humanReviewRequired:true,automaticPromotion:false,modelWeightTraining:"NOT_PERFORMED_ROLE_GUIDANCE_ONLY",generativeAIWeightsModified:false,
         psychologicalScope:"Non-clinical respectful communication only; no diagnosis, treatment, manipulation or therapist impersonation."},targets};

@@ -4,7 +4,7 @@
 
 This lab runs a repeatable, deterministic **virtual contract simulation** across the complete registered non-generative AI competency registry. It is intended to stress orchestration, task handoffs, evidence contracts, output structure, error isolation and reconciliation.
 
-It currently plans 25 registered targets × 18 scenarios = **450 participant executions**. Each of the nine requested competencies has two dedicated scenario variants:
+It currently plans 25 registered targets × 20 scenarios = **500 participant executions**. Each of the ten requested competencies has two dedicated scenario variants:
 
 - Domain expertise
 - Synthesis
@@ -15,6 +15,7 @@ It currently plans 25 registered targets × 18 scenarios = **450 participant exe
 - Reading comprehension
 - Presentation
 - Language (human-facing Agents/Bots only; non-applicable to algorithm cores)
+- Practical execution (authorized workflow execution, pre/postcondition verification, bounded side effects and recovery)
 
 ## Run
 
@@ -33,7 +34,7 @@ const plan = lab.plan();
 const result = await lab.run({ concurrency: 3 });
 ```
 
-The repository test suite injects deterministic fixtures and runs all 450 executions without requiring provider credentials, network access or external side effects.
+The repository test suite injects deterministic fixtures and runs all 500 executions without requiring provider credentials, network access or external side effects.
 
 ## Evaluation contract
 
@@ -41,7 +42,7 @@ Each simulated participant must return:
 - A non-empty `answer`
 - At least one `evidenceRefs` entry
 - Scenario-specific `signals` that satisfy required conditions and avoid forbidden conditions
-- A `competencyEvidence` map for all nine shared competencies
+- A `competencyEvidence` map for all ten shared competencies
 
 Every scenario receives a reconciliation record. Failed participants remain failures; the orchestrator does not synthesize a replacement answer or silently mark the task complete.
 

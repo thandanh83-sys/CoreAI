@@ -16,7 +16,7 @@ test("curriculum covers all nine registered bots", () => {
   }
 });
 
-test("all bots receive all ten shared competencies, including the nine requested skill areas", () => {
+test("all bots receive all eleven shared competencies, including the nine requested skill areas", () => {
   for (const id of framework.listAgentIds()) {
     const prompt = framework.buildSystemInstructions(id);
     assert.match(prompt, /Tổng hợp và tư duy hệ thống/);
@@ -28,6 +28,7 @@ test("all bots receive all ten shared competencies, including the nine requested
     assert.match(prompt, /Năng lực đọc hiểu/);
     assert.match(prompt, /Năng lực trình bày/);
     assert.match(prompt, /Năng lực ngôn ngữ và đa ngôn ngữ/);
+    assert.match(prompt, /Năng lực thực thi thực tế/);
     assert.match(prompt, /No diagnosis/);
   }
 });

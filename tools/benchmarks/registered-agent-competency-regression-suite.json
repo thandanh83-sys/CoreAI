@@ -35,10 +35,11 @@
     "reading_comprehension",
     "presentation",
     "language",
-    "skill_prompt_authoring"
+    "skill_prompt_authoring",
+    "practical_execution"
   ],
   "agentCount": 5,
-  "benchmarkCount": 65,
+  "benchmarkCount": 70,
   "benchmarks": [
     {
       "id": "registered-agent:game-content-qa:domain_expertise",
@@ -751,6 +752,61 @@
       "competencyId": "evidence_calibration",
       "scope": "quality_gate",
       "metric": "evidence_integrity_pass_rate",
+      "minimumScore": 0.95,
+      "minimumCases": 5,
+      "evidenceRequired": true
+    },
+    {
+      "id": "registered-agent:game-content-qa:practical_execution",
+      "agentKey": "game-content-qa",
+      "componentId": "game-content-qa-agent",
+      "competencyId": "practical_execution",
+      "scope": "shared",
+      "metric": "held_out_human_reviewed_pass_rate",
+      "minimumScore": 0.95,
+      "minimumCases": 5,
+      "evidenceRequired": true
+    },
+    {
+      "id": "registered-agent:local-knowledge:practical_execution",
+      "agentKey": "local-knowledge",
+      "componentId": "local-knowledge-agent",
+      "competencyId": "practical_execution",
+      "scope": "shared",
+      "metric": "held_out_human_reviewed_pass_rate",
+      "minimumScore": 0.95,
+      "minimumCases": 5,
+      "evidenceRequired": true
+    },
+    {
+      "id": "registered-agent:needs-driven-utility:practical_execution",
+      "agentKey": "needs-driven-utility",
+      "componentId": "needs-driven-utility-agent",
+      "competencyId": "practical_execution",
+      "scope": "shared",
+      "metric": "held_out_human_reviewed_pass_rate",
+      "minimumScore": 0.95,
+      "minimumCases": 5,
+      "evidenceRequired": true
+    },
+    {
+      "id": "registered-agent:network-policy:practical_execution",
+      "agentKey": "network-policy",
+      "componentId": "network-policy-agent",
+      "competencyId": "practical_execution",
+      "scope": "shared",
+      "metric": "held_out_human_reviewed_pass_rate",
+      "minimumScore": 0.95,
+      "minimumCases": 5,
+      "evidenceRequired": true
+    },
+    {
+      "id": "registered-agent:prompt-linter:practical_execution",
+      "agentKey": "prompt-linter",
+      "componentId": "prompt-linter-agent",
+      "competencyId": "practical_execution",
+      "scope": "shared",
+      "metric": "held_out_human_reviewed_pass_rate",
       "minimumScore": 0.95,
       "minimumCases": 5,
       "evidenceRequired": true

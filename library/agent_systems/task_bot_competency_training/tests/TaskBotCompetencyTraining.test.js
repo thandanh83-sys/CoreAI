@@ -13,15 +13,15 @@ function reportFor(system,botId){
   datasetFingerprint:"a".repeat(64),evaluationFingerprint:"b".repeat(64),heldOutCases:assessments.length*3,
   baselineMetrics:{overall_score:0.82},candidateMetrics:{overall_score:0.94},assessments};
 }
-test("all nine Task Bots and nine shared competencies are covered",()=>{
+test("all nine Task Bots and ten shared competencies are covered",()=>{
  const report=defaultTaskBotCompetencyTrainingSystem.getCoverageReport();
  assert.equal(report.status,"TASK_BOT_COVERAGE_COMPLETE");assert.equal(report.botCount,9);assert.equal(report.coveredBotCount,9);
- assert.deepEqual(report.coreCompetencies,TASK_BOT_CORE_COMPETENCIES);assert.equal(report.totalAssessmentDimensions,108);
+ assert.deepEqual(report.coreCompetencies,TASK_BOT_CORE_COMPETENCIES);assert.equal(report.totalAssessmentDimensions,117);
  assert.equal(report.specialtyModuleCount,18);
 });
-test("each Bot has nine core competencies, two specialty modules and one quality gate",()=>{
+test("each Bot has ten core competencies, two specialty modules and one quality gate",()=>{
  for(const id of botIds){const plan=defaultTaskBotCompetencyTrainingSystem.getTrainingPlan(id);
-  assert.equal(plan.sharedCompetencies.length,9);assert.equal(plan.specialtyModules.length,2);assert.equal(plan.requiredCompetencyIds.length,12);
+  assert.equal(plan.sharedCompetencies.length,10);assert.equal(plan.specialtyModules.length,2);assert.equal(plan.requiredCompetencyIds.length,13);
   assert.ok(plan.requiredCompetencyIds.includes("evidence_and_calibration"));assert.equal(plan.skillPrompt.activated,false);}
 });
 test("psychological_communication remains a backward-compatible alias",()=>{
@@ -29,10 +29,10 @@ test("psychological_communication remains a backward-compatible alias",()=>{
  report.assessments.find(item=>item.competencyId==="psychological_safety").competencyId="psychological_communication";
  assert.equal(system.evaluateCheckpoint("study-tutor",report).status,"CHECKPOINT_PASSED_PENDING_HUMAN_REVIEW");
 });
-test("checkpoint requires 36 held-out cases and evidence for all 12 dimensions",()=>{
+test("checkpoint requires 36 held-out cases and evidence for all 13 dimensions",()=>{
  const system=new TaskBotCompetencyTrainingSystem();
  for(const id of botIds){const result=system.evaluateCheckpoint(id,reportFor(system,id));
-  assert.equal(result.status,"CHECKPOINT_PASSED_PENDING_HUMAN_REVIEW",id);assert.equal(result.passedCompetencyCount,12);
+  assert.equal(result.status,"CHECKPOINT_PASSED_PENDING_HUMAN_REVIEW",id);assert.equal(result.passedCompetencyCount,13);
   assert.equal(result.automaticPromotion,false);assert.equal(result.modelWeightTraining,"NOT_PERFORMED_ROLE_GUIDANCE_ONLY");}
 });
 test("checkpoint does not pass missing, unknown, ungrounded or below-baseline assessments",()=>{

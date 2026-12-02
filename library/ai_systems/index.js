@@ -32,6 +32,7 @@ export const NON_GENERATIVE_USER_COMPETENCIES = Object.freeze([
   { id:"reading_comprehension", name:"Năng lực đọc hiểu", layer:"text_and_document_inputs" },
   { id:"presentation", name:"Năng lực trình bày", layer:"human_facing_or_structured_output" },
   { id:"language", name:"Năng lực ngôn ngữ", layer:"human_facing_or_text_processing" },
+  { id:"practical_execution", name:"Năng lực thực thi thực tế", layer:"tool_and_runtime_execution" },
   { id:"evidence_calibration", name:"Bằng chứng và hiệu chỉnh độ tin cậy", layer:"all" }
 ]);
 
@@ -45,6 +46,7 @@ const MODEL_COMPETENCY_APPLICABILITY = Object.freeze({
   reading_comprehension:"Đọc hiểu đầu vào đúng định dạng; chỉ áp dụng xử lý ngôn ngữ khi thuật toán hỗ trợ.",
   presentation:"Trả kết quả có cấu trúc, đơn vị, nhãn và mức độ tin cậy.",
   language:"Xử lý token/nhãn/ngôn ngữ đầu vào nếu có; không tạo nội dung ngôn ngữ tự do.",
+  practical_execution:"Chỉ thực thi trong adapter/runtime được cấp quyền; xác minh precondition, postcondition, side effect và trạng thái phục hồi. Thuật toán thuần không tự thực hiện hành động vật lý.",
   evidence_calibration:"Đo độ chính xác, độ tin cậy, sai số và giới hạn trên bộ dữ liệu giữ lại."
 });
 
