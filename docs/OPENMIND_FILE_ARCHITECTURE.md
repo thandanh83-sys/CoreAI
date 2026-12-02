@@ -1,6 +1,6 @@
 # OpenMind — Per-file Architecture Map
 
-**Branch:** `main` · **Snapshot base:** `f2b1f3ab91028d831e07144bc4611ffd99ed3a79` · **Verified:** 2026-12-02  
+**Branch:** `main` · **Snapshot base:** `822a3804a14c544472f8203e5de1341c38833fd3` · **Verified:** 2026-12-02  
 **Coverage:** **1,060 tracked parent-repository file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
 ## Purpose
@@ -72,7 +72,9 @@ Runtime participants use separate identity namespaces: registered agents retain 
 
 Permission data is deliberately separate from identity metadata. The host may inject `resolveIdentityPermissions` and `authorizeIdentityAction` when constructing the Master network; `getPermissions()` reads the host's effective permission view and `checkPermission()` asks the host authorization callback. Without a permission resolver, permission lookup reports unavailable; without a positive authorization result, actions are denied. Knowing a stable file ID or participant ID never grants execution authority.
 
-Agent Skill/Prompt loading is also approval-gated: `AgentRegistry.getAgentRuntimeBundle()` exposes only registry- and frontmatter-approved pairs, and `AgentRegistry.dispatch()` attaches that bundle at `payload.competencyTraining.skillPromptBundle`. The current Agent registry remains `DRAFT_REVIEW_REQUIRED`, so no draft contents are loaded. This is subordinate guidance, not model-weight training or execution authority.\n\nThe same service exposes `sendMessage()`, `sendTask()`, and `registerTaskHandler()`. Task delivery is checked before sending and again at the receiving participant. Task handlers must be explicitly registered with an allowed message type; file existence alone never registers a worker. It also exposes `planAcrossDomains()` and `runIndependentTasks()` as permission-checked Master Council operations.
+Agent Skill/Prompt loading is also approval-gated: `AgentRegistry.getAgentRuntimeBundle()` exposes only registry- and frontmatter-approved pairs, and `AgentRegistry.dispatch()` attaches that bundle at `payload.competencyTraining.skillPromptBundle`. The current Agent registry remains `DRAFT_REVIEW_REQUIRED`, so no draft contents are loaded. This is subordinate guidance, not model-weight training or execution authority.
+
+The same service exposes `sendMessage()`, `sendTask()`, and `registerTaskHandler()`. Task delivery is checked before sending and again at the receiving participant. Task handlers must be explicitly registered with an allowed message type; file existence alone never registers a worker. It also exposes `planAcrossDomains()` and `runIndependentTasks()` as permission-checked Master Council operations.
 
 `IdentityMessageBus` reuses the existing `RequestResponseBus` over a bounded in-process transport. It validates registration, message types, payload size and timeouts. The optional `PostgresIdentityMessageQueue` adds persistent outbox records, `FOR UPDATE SKIP LOCKED` worker leases, lease-expiry recovery, bounded retries and dead-letter handling. Callers must explicitly use `enqueueDurable()` and a supervised worker must invoke `processDurableQueue()`; request delivery is at-least-once and consumers must deduplicate by `traceId`. `FederatedHttpTransportHub` adds signed peer authentication, replay-bounded HTTP delivery and a Fetch-compatible ingress handler. Production still requires host-injected PostgreSQL credentials, peer secrets/allowlists, HTTPS mounting and worker supervision.
 
