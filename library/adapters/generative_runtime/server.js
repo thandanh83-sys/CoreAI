@@ -105,6 +105,7 @@ export function createGenerativeApiServer({
   maxBodyBytes = DEFAULT_MAX_BODY_BYTES,
   maxAssetBytes = DEFAULT_MAX_ASSET_BYTES,
   rateLimit = DEFAULT_RATE_LIMIT,
+  allowedOrigins = [],
   clock = () => Date.now()
 } = {}) {
   if (!runtime || typeof runtime.handle !== "function") throw new TypeError("runtime.handle() is required");
@@ -115,10 +116,40 @@ export function createGenerativeApiServer({
   }
   if (!Number.isSafeInteger(maxAssetBytes) || maxAssetBytes < 1024 || maxAssetBytes > 64 * 1024 * 1024) throw new RangeError("maxAssetBytes must be between 1024 and 67108864");
   if (!Number.isSafeInteger(rateLimit) || rateLimit < 1 || rateLimit > 10000) throw new RangeError("rateLimit is invalid");
+  if (!Array.isArray(allowedOrigins)) throw new TypeError("allowedOrigins must be an array of exact origins");
+  const originSet = new Set(allowedOrigins.map(origin => {
+    if (typeof origin !== "string" || !origin.trim()) throw new TypeError("allowedOrigins entries must be non-empty origins");
+    const parsed = new URL(origin);
+    if (!["http:", "https:"].includes(parsed.protocol) || parsed.origin !== origin || origin === "null") {
+      throw new TypeError("allowedOrigins entries must be exact HTTP(S) origins without paths");
+    }
+    return origin;
+  }));
   if (typeof clock !== "function") throw new TypeError("clock must be a function");
 
   const buckets = new Map();
   const server = http.createServer(async (request, response) => {
+    const origin = request.headers.origin;
+    if (origin) {
+      if (!originSet.has(origin)) return json(response, 403, {ok: false, code: "CORS_ORIGIN_NOT_ALLOWED"});
+      response.setHeader("access-control-allow-origin", origin);
+      response.setHeader("access-control-allow-credentials", "true");
+      response.setHeader("access-control-expose-headers", "content-type,content-length,content-disposition");
+      response.setHeader("vary", "Origin");
+    }
+    if (request.method === "OPTIONS") {
+      const allowedPath = request.url === "/v1/requests" || request.url === "/v1/assets" ||
+        /^\/v1\/assets\/[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(request.url || "");
+      if (!origin || !allowedPath) return json(response, 404, {ok: false, code: "CORS_PREFLIGHT_ROUTE_NOT_FOUND"});
+      response.writeHead(204, {
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-headers": "content-type, accept, x-file-name",
+        "access-control-max-age": "600",
+        "cache-control": "no-store",
+        "vary": "Origin"
+      });
+      return response.end();
+    }
     if (request.method === "GET" && request.url === "/health/live") {
       return json(response, 200, {ok: true, status: "live"});
     }
@@ -343,7 +374,8 @@ async function main() {
   if (typeof hostAdapter?.initialize === "function") await hostAdapter.initialize();
   const runtimeOptions = hostAdapter.runtimeOptions || {};
   const runtime = await createOpenMindGenerativeRuntime(runtimeOptions);
-  const server = createGenerativeApiServer({runtime, hostAdapter, maxAssetBytes: Number(process.env.OPENMIND_MEDIA_MAX_ASSET_BYTES || DEFAULT_MAX_ASSET_BYTES)});
+  const allowedOrigins = String(process.env.OPENMIND_ALLOWED_ORIGINS || "").split(",").map(value => value.trim()).filter(Boolean);
+  const server = createGenerativeApiServer({runtime, hostAdapter, maxAssetBytes: Number(process.env.OPENMIND_MEDIA_MAX_ASSET_BYTES || DEFAULT_MAX_ASSET_BYTES), allowedOrigins});
   const port = Number(process.env.PORT || 8080);
   const host = process.env.HOST || "127.0.0.1";
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT is invalid");
