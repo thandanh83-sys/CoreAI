@@ -52,7 +52,7 @@ export class UnifiedRuntime {
     Object.assign(this, {
       requestValidator, platformProfiler, ingressSecurityProxy, metaOrchestrator,
       specialistAI, agentBotDispatcher, contextRanker, governanceGate, hostAgent,
-      multimodalProcessor, outputEgress, auditLogger, requireDistributedAudit, clock, maxFeedbackRounds
+      multimodalProcessor, contextRetriever, outputEgress, auditLogger, requireDistributedAudit, clock, maxFeedbackRounds
     });
   }
 
