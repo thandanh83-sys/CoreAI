@@ -292,7 +292,10 @@ test("allows credentialed CORS only for exact configured origins", async () => {
     assert.match(preflight.headers.get("access-control-allow-methods"), /POST/);
     const health = await fetch(base + "/health/live", {headers: {origin}});
     assert.equal(health.headers.get("access-control-allow-origin"), origin);
-    const denied = await fetch(base + "/health/live", {headers: {origin: "https://evil.example"}});
+    const simpleCrossOrigin = await fetch(base + "/health/live", {headers: {origin: "https://evil.example"}});
+    assert.equal(simpleCrossOrigin.status, 200);
+    assert.equal(simpleCrossOrigin.headers.get("access-control-allow-origin"), null);
+    const denied = await fetch(base + "/v1/requests", {method:"OPTIONS",headers:{origin:"https://evil.example","access-control-request-method":"POST"}});
     assert.equal(denied.status, 403);
   });
 });
