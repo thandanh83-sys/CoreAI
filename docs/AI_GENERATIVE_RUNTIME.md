@@ -245,3 +245,13 @@ Các đường dẫn cục bộ training-data/ và artifacts/, cùng tệp trọ
 ## Generative Runtime hợp nhất
 
 Điểm vào thống nhất mới là [OpenMind Generative Unification](OPENMIND_GENERATIVE_UNIFICATION.md), với module library/agent_systems/generative_runtime/. Runtime nối provider, Master Council, AgentRegistry, bot blueprints và metadata catalogs; không thực thi source-only references và không đánh dấu platform/proxy chưa triển khai là tích hợp thật.
+
+## Authenticated media assets and voice output
+
+The hardened HTTP adapter supports authenticated raw uploads at POST /v1/assets?mediaType=image|audio|document, authenticated asset retrieval at GET /v1/assets/{assetId}, and request dispatch at POST /v1/requests. Asset IDs must be canonical UUIDs. Retrieval passes the host-authenticated principal to hostAdapter.getAsset(); the host store must enforce both tenant and owner scope. The adapter validates the returned media type, content type, size and SHA-256 before streaming bytes with private/no-store and nosniff headers.
+
+The built-in PostgresMediaAssetStore implements getAsset() using the same tenant/owner scope as resolveAsset(). Custom stores must implement storeAsset() and getAsset() against the same access-control boundary. Never implement getAsset() as a global lookup by asset ID alone.
+
+For the web voice path, the browser uploads a recording, the runtime processes the asset through MediaCapabilityRouter, and an audio output request invokes the registered synthesize-audio adapter. The generated audio asset is returned as an asset_ref and played through the authenticated GET route. LocalSpeechAdapter can register Whisper.cpp and Piper; the host must install models, enable media, and explicitly enable local speech.
+
+Credentialed CORS is opt-in through exact OPENMIND_ALLOWED_ORIGINS values. Wildcard origins are rejected. Same-origin requests continue to work without a CORS allowlist; cross-origin browser clients require a configured exact origin. CORS is not authentication: every request still requires host authentication and tenant/owner authorization.
