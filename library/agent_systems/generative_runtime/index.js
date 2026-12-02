@@ -1658,34 +1658,45 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     throw new Error("Only OpenMind native stdio model providers are permitted.");
   }
 
-  if (!masterCouncil && !hasExistingRouter && !providers && options.useEnvironmentProvider !== false) {
-    const { resolveOpenMindRuntimeConfig } = await import("../../data_and_model_adapters/model_provider_router/runtime.js");
-    const { createNativeOM0Provider } = await import("../../data_and_model_adapters/model_provider_router/native-om0-provider.js");
-    resolvedConfig = resolveOpenMindRuntimeConfig(options.environment || process.env);
-    selectedModel = resolvedConfig.model;
-    nativeProvider = createNativeOM0Provider({
-      ...resolvedConfig,
-      ...(options.nativeProviderOptions || {})
-    });
-    providers = [nativeProvider];
-  }
-
   if (!masterCouncil) {
-    masterCouncil = await createOpenMindMasterNetwork({
-      ...(options.masterOptions || {}),
-      registry,
-      core,
-      ...(options.identityRegistry ? {identityRegistry: options.identityRegistry} : {}),
-      ...(options.messageBus ? {messageBus: options.messageBus} : {}),
-      ...(options.transportHub ? {transportHub: options.transportHub} : {}),
-      ...(options.maxParallelMasters !== undefined ? {maxParallelMasters: options.maxParallelMasters} : {}),
-      ...(options.modelProviderRouter ? { modelProviderRouter: options.modelProviderRouter } : {}),
-      ...(providers ? { providers } : {}),
-      ...(selectedModel ? { model: selectedModel } : {})
-    });
+    const { resolveOpenMindRuntimeConfig } = await import("../../data_and_model_adapters/model_provider_router/runtime.js");
+    resolvedConfig = resolveOpenMindRuntimeConfig(options.environment || process.env);
+    selectedModel = options.model || resolvedConfig.model;
+    if (selectedModel !== "openmind-om0") {
+      throw new Error("Only the local OpenMind OM-0 model is supported.");
+    }
+
+    if (!hasExistingRouter && !providers && options.useEnvironmentProvider !== false) {
+      const { createNativeOM0Provider } = await import("../../data_and_model_adapters/model_provider_router/native-om0-provider.js");
+      nativeProvider = createNativeOM0Provider({
+        ...resolvedConfig,
+        ...(options.nativeProviderOptions || {})
+      });
+      providers = [nativeProvider];
+    }
+
+    try {
+      masterCouncil = await createOpenMindMasterNetwork({
+        ...(options.masterOptions || {}),
+        registry,
+        core,
+        ...(options.identityRegistry ? {identityRegistry: options.identityRegistry} : {}),
+        ...(options.messageBus ? {messageBus: options.messageBus} : {}),
+        ...(options.transportHub ? {transportHub: options.transportHub} : {}),
+        ...(options.maxParallelMasters !== undefined ? {maxParallelMasters: options.maxParallelMasters} : {}),
+        ...(options.modelProviderRouter ? { modelProviderRouter: options.modelProviderRouter } : {}),
+        ...(providers ? { providers } : {}),
+        ...(selectedModel ? { model: selectedModel } : {})
+      });
+    } catch (error) {
+      if (nativeProvider) await nativeProvider.close();
+      throw error;
+    }
   }
 
-  const runtime = new OpenMindGenerativeRuntime({
+  let runtime;
+  try {
+    runtime = new OpenMindGenerativeRuntime({
     catalogs,
     registry,
     componentRegistry,
@@ -1710,8 +1721,12 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     knowledge,
     systemPrompt: options.systemPrompt || DEFAULT_SYSTEM_PROMPT,
     capabilityRuntime: options.capabilityRuntime || core.getService("capabilityRuntime") || null
-  });
-  runtime.modelProviderBackend = resolvedConfig?.backend || "injected-local-provider";
+    });
+  } catch (error) {
+    if (nativeProvider) await nativeProvider.close();
+    throw error;
+  }
+  runtime.modelProviderBackend = resolvedConfig?.backend || (hasExistingRouter ? "injected-local-router" : "injected-local-provider");
   runtime.modelNetworkAccess = false;
   runtime.close = async () => {
     if (nativeProvider) await nativeProvider.close();
