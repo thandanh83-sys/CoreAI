@@ -25,6 +25,7 @@ OpenMind là hệ sinh thái AI dạng module. Repository tổ chức foundation
 | [Generative AI Architecture](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc runtime tạo sinh hợp nhất |
 | [Unified Runtime HLD](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | Luồng request, policy, audit và execution |
 | [Self-Hosted Assistant Setup](docs/SELF_HOSTED_ASSISTANT_SETUP.md) | Cấu hình OM-0, speech local và memory |
+| [Open LLM Training Ecosystem](docs/OPEN_TRAINING_ECOSYSTEM.md) | OLMo, LLM360, Nanotron, GPT-NeoX và phân biệt training artifacts/open weights |
 | [Deployment](deploy/README.md) | Docker Compose, API, OM-0 service và host extensions |
 | [AI resource map](ai/README.md) | Registry Agent, Bot, Skill, Prompt, Expert và AI systems |
 
@@ -63,6 +64,12 @@ Các thành phần nền tảng:
 - `assistant.html` là AI Workspace.
 - GitHub Pages chỉ phục vụ tài nguyên tĩnh. Chat thật cần Generative API backend được triển khai và cấu hình.
 - API ingress sử dụng session/authentication và request contract; không tin identity do client tự khai báo.
+
+## Huấn luyện và dữ liệu
+
+OpenMind có mã nguồn OM-0 và training smoke-test pipeline riêng. OM-0 khởi tạo ngẫu nhiên, không phải checkpoint pretrained thương mại. Xem [hướng dẫn hệ sinh thái training mở](docs/OPEN_TRAINING_ECOSYSTEM.md) để khảo sát các dự án công bố training code, dữ liệu, checkpoint và logs như OLMo/OLMo-core, LLM360, Nanotron và GPT-NeoX.
+
+Không coi “open weights” là đồng nghĩa với “mở toàn bộ quy trình huấn luyện”. Trước khi dùng bất kỳ corpus, tokenizer, checkpoint hay framework nào, phải xác minh license và provenance của từng thành phần. Các dự án bên ngoài trong tài liệu hiện là tài liệu tham khảo; không có nghĩa chúng đã được tích hợp vào runtime OpenMind.
 
 ## Chạy kiểm thử
 
