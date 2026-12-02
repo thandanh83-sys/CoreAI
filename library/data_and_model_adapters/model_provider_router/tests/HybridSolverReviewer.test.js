@@ -51,27 +51,12 @@ test("review is explicitly skipped or fails closed according to configuration", 
   );
 });
 
-test("Anthropic adapter sends the official Messages API shape and extracts text", async () => {
-  let captured;
-  const provider = createAnthropicMessagesProvider({
-    apiKey: "test-key",
-    model: "claude-test",
-    fetchImpl: async (url, init) => {
-      captured = {url, init, body: JSON.parse(init.body)};
-      return {ok: true, json: async () => ({model: "claude-test", content: [{type: "text", text: "Reviewed"}], usage: {input_tokens: 3}})};
-    }
-  });
-  const result = await provider.complete({system: "Review safely", prompt: "Draft"});
-  assert.equal(result.text, "Reviewed");
-  assert.equal(captured.url, "https://api.anthropic.com/v1/messages");
-  assert.equal(captured.init.headers["x-api-key"], "test-key");
-  assert.equal(captured.body.messages[0].content[0].text, "Draft");
+test("Anthropic and Claude provider factory fails closed", () => {
+  assert.throws(
+    () => createAnthropicMessagesProvider(),
+    error => error.code === "EXTERNAL_AI_PROVIDER_DISABLED"
+  );
 });
-
-test("Anthropic adapter rejects non-official or non-HTTPS endpoints", () => {
-  assert.throws(() => createAnthropicMessagesProvider({apiKey: "x", baseURL: "http://example.com/v1/messages"}), /official HTTPS/);
-});
-
 
 test("factory wires Solver and Reviewer into the real governed UnifiedRuntime", async () => {
   const {createHybridUnifiedRuntime} = await import("../../../agent_systems/unified_runtime/hybrid-runtime.js");
