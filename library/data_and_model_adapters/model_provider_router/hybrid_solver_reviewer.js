@@ -99,7 +99,9 @@ export function createHybridSolverReviewer({
 
   return Object.freeze({
     async evaluate(args = {}) {
-      const request = args.request || args;\n      const plan = args.plan;\n      const round = args.round ?? 0;
+      const request = args.request || args;
+      const plan = args.plan;
+      const round = args.round ?? 0;
       const trusted = {
         intent: request.goal?.intent || "general-task",
         goal: request.goal?.text || "",
@@ -131,7 +133,11 @@ export function createHybridSolverReviewer({
     },
 
     async synthesize(args = {}) {
-      const request = args.request || args;\n      const plan = args.plan;\n      const specialist = args.specialist;\n      const agents = args.agents;\n      const round = args.round ?? 0;
+      const request = args.request || args;
+      const plan = args.plan;
+      const specialist = args.specialist;
+      const agents = args.agents;
+      const round = args.round ?? 0;
       const draft = typeof specialist?.draft === "string" ? specialist.draft : "";
       const agentProposals = agents ?? {};
       const untrustedInput = extractTextParts(request.input).slice(0, maxInputChars);
