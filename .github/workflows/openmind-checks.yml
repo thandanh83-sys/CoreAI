@@ -23,6 +23,10 @@ jobs:
           python-version: "3.12"
       - name: Validate GitHub Pages HTML and CSS
         run: python scripts/validate-presentation.py
+      - name: Check assistant client JavaScript syntax
+        run: |
+          node --check js/assistant.js
+          node --check js/assistant-config.js
       - name: Run separated intelligence architecture tests
         run: node --test library/capabilities/tests/capabilities.test.js
       - name: Validate the universal system manifest and identity namespaces
