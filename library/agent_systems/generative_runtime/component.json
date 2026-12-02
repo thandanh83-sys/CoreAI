@@ -5,7 +5,7 @@
   "name": "Unified Generative Runtime",
   "version": "0.1.0",
   "category": "agent_systems",
-  "description": "Canonical OpenMind generative-AI application entrypoint. Composes authenticated platform ingress, Master Council orchestration, provider-backed generation, live specialist agents, bounded task bots, knowledge retrieval, catalog grounding, approval-gated HostAgent execution, response normalization and lifecycle telemetry.",
+  "description": "Canonical OpenMind generative application runtime. Uses the first-party native OM-0 checkpoint through a private local Python/PyTorch stdio worker; model-provider HTTP and hosted inference are disabled. Composes authenticated application ingress, Master Council orchestration, live specialist agents, bounded task bots, local knowledge retrieval, approval-gated HostAgent execution, response normalization and lifecycle telemetry.",
   "enabled": true,
   "entrypoint": "index.js",
   "export": "OpenMindGenerativeRuntime",
@@ -31,14 +31,15 @@
     "multi-agent",
     "task bots",
     "platform registry",
-    "proxy capability catalog",
     "ai metadata",
     "grounded generation",
     "master council",
-    "agent orchestration"
+    "agent orchestration",
+    "native OM-0",
+    "local inference",
+    "offline model runtime"
   ],
   "tags": [
-    "provider-neutral",
     "catalog-grounded",
     "read-only-reference-index",
     "approval-gated-execution",
@@ -47,7 +48,11 @@
     "five-layer-runtime",
     "host-authentication-required",
     "hostagent-side-effect-boundary",
-    "bounded-agent-collaboration"
+    "bounded-agent-collaboration",
+    "native-om0-only",
+    "private-stdio-inference",
+    "no-model-http",
+    "no-hosted-ai-provider"
   ],
   "dependencies": [
     "model-provider-router",
