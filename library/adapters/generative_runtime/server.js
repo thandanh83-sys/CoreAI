@@ -323,10 +323,20 @@ export function createGenerativeApiServer({
             typeof stored.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(stored.sha256)) {
           return json(response, 503, {ok: false, code: "MEDIA_ASSET_STORAGE_FAILED"});
         }
-        return json(response, 201, {
-          ok: true,
-          asset: {type: "asset_ref", assetId: stored.assetId, mediaType, sha256: stored.sha256}
-        });
+        const asset = {type: "asset_ref", assetId: stored.assetId, mediaType, sha256: stored.sha256,
+          ...(typeof stored.fileName === "string" ? {fileName: stored.fileName} : {})};
+        let ingestion = null;
+        if (mediaType === "document" && typeof hostAdapter.ingestDocument === "function") {
+          try {
+            ingestion = await hostAdapter.ingestDocument({
+              asset, principal, fileName: stored.fileName || request.headers["x-file-name"] || null,
+              requestId: randomUUID().toLowerCase()
+            });
+          } catch {
+            ingestion = {ok: false, status: "failed", code: "DOCUMENT_INGESTION_FAILED"};
+          }
+        }
+        return json(response, 201, {ok: true, asset, ...(ingestion ? {ingestion} : {})});
       } catch {
         return json(response, 400, {ok: false, code: "MEDIA_ASSET_REJECTED"});
       }
