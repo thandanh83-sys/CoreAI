@@ -4,7 +4,7 @@ A policy boundary around a host-configured MCP server. The repository includes a
 
 ## Security model
 
-- The host supplies listTools and callTool; this module never starts arbitrary processes or connects to arbitrary URLs.
+- The built-in stdio transport implements listTools and callTool for a host-configured process. The host still chooses the executable, arguments, environment and working directory; the model cannot choose them.
 - A tool is visible only when both allowedTools and a local policy entry permit it.
 - Tool descriptions returned by MCP are untrusted metadata. The input schema shown to the assistant comes from the trusted local policy.
 - Arguments are checked against the local schema, bounded to 64 KiB and rejected when unknown fields are supplied.
