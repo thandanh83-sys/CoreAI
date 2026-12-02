@@ -178,7 +178,6 @@ jobs:
           OPENMIND_HOST_ADAPTER_DIR: /tmp/openmind-host-adapter
           OPENMIND_EXTENSION_DIR: /tmp/openmind-extensions
           OPENMIND_OM0_CHECKPOINT_DIR: /tmp/openmind-models
-          OPENMIND_MODEL_SERVER_TOKEN: ci-internal-model-token-012345678901234567890
         run: docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml config --quiet
       - name: Verify database bootstrap and least-privilege runtime role
         env:
@@ -187,7 +186,6 @@ jobs:
           OPENMIND_HOST_ADAPTER_DIR: /tmp/openmind-host-adapter
           OPENMIND_EXTENSION_DIR: /tmp/openmind-extensions
           OPENMIND_OM0_CHECKPOINT_DIR: /tmp/openmind-models
-          OPENMIND_MODEL_SERVER_TOKEN: ci-internal-model-token-012345678901234567890
         run: |
           docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml up -d postgres
           for attempt in $(seq 1 30); do
@@ -217,7 +215,6 @@ jobs:
           OPENMIND_HOST_ADAPTER_DIR: /tmp/openmind-host-adapter
           OPENMIND_EXTENSION_DIR: /tmp/openmind-extensions
           OPENMIND_OM0_CHECKPOINT_DIR: /tmp/openmind-models
-          OPENMIND_MODEL_SERVER_TOKEN: ci-internal-model-token-012345678901234567890
         run: docker compose -f deploy/compose.yaml -f deploy/compose.ci.yaml down -v
       - name: Validate production extension JavaScript and shell scripts
         run: |
