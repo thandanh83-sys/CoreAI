@@ -605,7 +605,8 @@ test("factory composes the real catalog with injected generation and governance 
   assert.equal(status.providerConnectivity, "NOT_PROBED");
   assert.ok(runtime.intelligenceNetwork);
   assert.equal(runtime.intelligenceNetwork.summary().byType.bot, 9);
-  // Includes OM-0 plus the separately catalogued, disabled Hybrid MoE training scaffold.\n  assert.equal(runtime.intelligenceNetwork.summary().byType.generative_model, 2);
+  // Includes OM-0 plus the separately catalogued, disabled Hybrid MoE training scaffold.
+  assert.equal(runtime.intelligenceNetwork.summary().byType.generative_model, 2);
   assert.equal(core.getService("openmind.intelligenceNetwork"), runtime.intelligenceNetwork);
   assert.ok(runtime.intelligenceNetwork.get("bot:study-tutor"));
 
