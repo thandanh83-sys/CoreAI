@@ -154,7 +154,7 @@ export function createDocumentRagContextRetriever(rag,{
    let remaining=maxContextChars;
    const matches=[];
    for(const item of result.matches||[]){
-    if(minScore!==null&&Number.isFinite(item.score)&&item.score<minScore)continue;
+    if(!Number.isFinite(item.score)||(minScore!==null&&item.score<minScore))continue;
     if(typeof item.text!=="string"||!item.text.trim()||remaining<=0)continue;
     const text=item.text.slice(0,remaining);
     remaining-=text.length;
