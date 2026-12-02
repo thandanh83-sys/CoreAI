@@ -126,9 +126,9 @@ export {QdrantDocumentVectorStore} from "./qdrant-store.js";
 
 /** Stable, non-reversible tenant key shared by document ingestion and retrieval. */
 export function documentTenantKey(principal){
- const scope=principal?.scopeId||principal?.tenantId||principal?.id;
+ const scope=principal?.tenantId||principal?.scopeId||principal?.id;
  if(typeof scope!=="string"||!scope.trim())throw new TypeError("trusted tenant scope is required");
- return digest("openmind-document-rag-tenant\0"+scope);
+ return digest(String(scope));
 }
 
 /** Convert indexed document chunks into bounded context for UnifiedRuntime. */
