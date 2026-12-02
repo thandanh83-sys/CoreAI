@@ -17,6 +17,9 @@ function requireText(value, name, max) {
   return value.trim();
 }
 function normalizeGenerated(result) {
+  if (result && typeof result === "object" && result.ok === false) {
+    throw Object.assign(new Error("Local model generation failed"), {code: result.code || "ASSISTANT_MODEL_FAILED"});
+  }
   const text = typeof result === "string" ? result : result?.text ?? result?.content;
   if (typeof text !== "string" || !text.trim()) {
     throw Object.assign(new Error("Local model returned an empty response"), {code: "ASSISTANT_EMPTY_MODEL_RESPONSE"});
@@ -138,3 +141,17 @@ export function createLocalAssistantLoop({
   });
 }
 export default createLocalAssistantLoop;
+
+/**
+ * Compose the loop with OpenMind's canonical native runtime. The host still
+ * supplies authenticated scope IDs and any local speech/memory adapters.
+ */
+export async function createOpenMindLocalAssistant({runtimeOptions = {}, ...loopOptions} = {}) {
+  const {createOpenMindRuntime} = await import("../../data_and_model_adapters/model_provider_router/runtime.js");
+  const runtime = await createOpenMindRuntime(runtimeOptions);
+  const assistant = createLocalAssistantLoop({
+    ...loopOptions,
+    generate: ({messages, signal, model}) => runtime.generativeAI.generate({messages, signal, model})
+  });
+  return Object.freeze({assistant, runtime});
+}

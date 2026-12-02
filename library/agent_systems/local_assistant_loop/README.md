@@ -39,7 +39,7 @@ Use `createUnifiedMemoryAdapter(new UnifiedMemory({filePath: ...}))` to adapt Op
 
 ```js
 import {UnifiedMemory} from "../../memory_systems/unified_memory/index.js";
-import {createUnifiedMemoryAdapter, createLocalAssistantLoop} from "./index.js";
+import {createUnifiedMemoryAdapter, createOpenMindLocalAssistant} from "./index.js";
 import {createLocalSpeechAdapters} from "../../data_and_model_adapters/local_speech_runtime/index.js";
 
 const memory = createUnifiedMemoryAdapter(new UnifiedMemory({
@@ -52,9 +52,8 @@ const speech = createLocalSpeechAdapters({
   piperModelPath: "/opt/openmind/models/vi_VN-model.onnx"
 });
 
-// generate must be bound to the canonical local OM-0 runtime by the host.
-const assistant = createLocalAssistantLoop({
-  generate: ({messages, signal}) => generativeAI.generate(messages, {signal}),
+const {assistant, runtime} = await createOpenMindLocalAssistant({
+  runtimeOptions: {},
   transcription: speech.transcription,
   synthesis: speech.synthesis,
   memory
