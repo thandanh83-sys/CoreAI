@@ -4,7 +4,7 @@ import {Buffer} from "node:buffer";
 
 const isRecord=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
 const BASE_ENV_KEYS=["PATH","HOME","TMPDIR","TMP","TEMP","SystemRoot","WINDIR"];
-const DENIED_ENV_KEYS=new Set(["NODE_OPTIONS","NODE_PATH","LD_PRELOAD","DYLD_INSERT_LIBRARIES","PYTHONHOME"]);
+const DENIED_ENV_KEYS=new Set(["NODE_OPTIONS","NODE_PATH","LD_PRELOAD","DYLD_INSERT_LIBRARIES","PYTHONHOME","PYTHONPATH","PERL5OPT","RUBYOPT","BASH_ENV","ENV"]);
 
 function buildEnvironment(extra={}){
  if(!isRecord(extra))throw new TypeError("MCP server env must be an object");
@@ -105,7 +105,9 @@ export class McpStdioTransport{
   const id=this.nextId++,key=String(id);
   return new Promise((resolve,reject)=>{
    const timer=setTimeout(()=>{
+    const pending=this.pending.get(key);
     this.pending.delete(key);
+    pending?.signal?.removeEventListener("abort",pending.abort);
     const error=new Error("MCP request timed out");error.code="MCP_REQUEST_TIMEOUT";reject(error);
    },this.requestTimeoutMs);
    const abort=()=>{
@@ -115,6 +117,7 @@ export class McpStdioTransport{
    };
    this.pending.set(key,{resolve,reject,timer,signal,abort});
    signal?.addEventListener("abort",abort,{once:true});
+   if(signal?.aborted){abort();return;}
    try{this._write({jsonrpc:"2.0",id,method,params});}
    catch(error){this.pending.delete(key);clearTimeout(timer);signal?.removeEventListener("abort",abort);reject(error);}
   });
@@ -133,6 +136,7 @@ export class McpStdioTransport{
     clientInfo:{name:this.clientName,version:this.clientVersion}
    },signal);
    if(!isRecord(result)||typeof result.protocolVersion!=="string"||!isRecord(result.serverInfo))throw Object.assign(new Error("invalid MCP initialize response"),{code:"MCP_INITIALIZE_INVALID_RESPONSE"});
+   if(result.protocolVersion!==this.protocolVersion)throw Object.assign(new Error("MCP protocol version negotiation failed"),{code:"MCP_PROTOCOL_VERSION_UNSUPPORTED"});
    this.serverProtocolVersion=result.protocolVersion;
    this.serverCapabilities=isRecord(result.capabilities)?result.capabilities:{};
    this.serverInfo=result.serverInfo;
