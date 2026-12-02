@@ -930,4 +930,6 @@ test("canonical generative runtime exposes and runs the native capability runtim
   ]);
   assert.equal(result.status, "completed");
   assert.equal(result.results[0].result.capability, "language");
+  assert.equal(status.systemDeclaration.manifestId, "openmind-universal-system-manifest");
+  assert.equal(status.systemDeclaration.byType.system, 1);
 });

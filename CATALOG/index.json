@@ -5074,5 +5074,6 @@
       "models",
       "multimodal"
     ]
-  }
+  },
+  "system_manifest": "CATALOG/system-manifest.json"
 }

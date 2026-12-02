@@ -32,3 +32,8 @@ Mỗi agent phải khai báo identity/capability trong manifest, có test cho bo
 ### Kết nối tạo sinh
 
 Dùng createOpenMindGenerativeRuntime() từ generative_runtime/index.js để gọi reply, search, plan hoặc run. Bot profiles vẫn được kiểm tra theo capability đang nạp; plan và run vẫn chịu governance/approval. Xem [hướng dẫn hợp nhất](../../../docs/OPENMIND_GENERATIVE_UNIFICATION.md).
+
+
+### Khai báo toàn hệ thống
+
+Toàn bộ định danh và quan hệ được tập hợp trong [Universal System Manifest](../../../CATALOG/system-manifest.json). Đồ thị runtime được dựng từ registry chuẩn và quan sát trạng thái thật; các Bot blueprint, Skill/Prompt đang chờ review, source submodule và adapter chưa triển khai luôn giữ trạng thái riêng, không bị coi là worker đang chạy.

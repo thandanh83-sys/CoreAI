@@ -178,3 +178,14 @@ The canonical generative runtime exposes a bounded CapabilityRuntime backed by t
 The default registry exposes eleven bounded capabilities: domain expertise, synthesis, coordination, information management, psychological communication, question answering, reading comprehension, presentation, language-task analysis, evidence calibration and practical-execution planning. Each remains deterministic unless an explicitly registered expert handler or a configured model-backed component is supplied.
 
 The runtime does not turn a plan into authority. Practical execution returns a validated plan only; HostAgent remains the sole boundary for approved external writes, code execution, device actions and other side effects. See [the capability contract](../library/capabilities/README.md).
+
+
+## 10. Universal System Manifest and complete identity graph
+
+`CATALOG/system-manifest.json` is the canonical declaration of OpenMind's identity namespaces, authoritative source registries, system layers, relationship vocabulary, lifecycle states and authority boundaries. It does not duplicate component, agent, bot, model or source records: those remain in their existing authoritative registries.
+
+`createOpenMindIntelligenceNetwork()` materializes a typed graph from the declared registries and runtime observations. The graph includes registered components, Masters, Cores, Agents, Bots, Skill/Prompt pairs, experts, capabilities, non-generative AI, ML algorithms, model and teacher references, competency curricula, training profiles, platforms, proxy catalogs, future proposals, source repositories, historical modules, submodule gitlinks, and — when the host FileIdentityRegistry is loaded — every parent-repository file stable identity.
+
+Only services and message-bus participants actually observed in the host Core / IdentityMessageBus are marked configured or registered. A static declaration, file identity, manifest, proposal, Skill or Prompt never grants execution authority. Submodule content remains reference-only; only HostAgent may mediate authorized side effects.
+
+The runtime exposes `intelligenceNetwork.getSystemManifest()`, `intelligenceNetwork.declarationSummary()`, and the `systemDeclaration` status field. The graph's file coverage is explicitly marked as live-ledger-backed or declaration-only.

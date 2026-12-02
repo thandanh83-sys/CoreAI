@@ -30,7 +30,16 @@ const DEFAULT_CATALOG_PATHS = Object.freeze({
   botRegistry: "agents/bots/registry.json",
   agentsCatalog: "CATALOG/agents.json",
   historicalModules: "CATALOG/modules.json",
-  categories: "CATALOG/categories.json"
+  categories: "CATALOG/categories.json",
+  systemManifest: "CATALOG/system-manifest.json",
+  identityNetwork: "CATALOG/identity-network.json",
+  botSkillPromptRegistry: "agents/bots/skill-prompt-registry.json",
+  expertsRegistry: "experts/registry.json",
+  machineLearningRegistry: "library/machine_learning/registry.json",
+  generalAgentCurriculum: "library/agent_systems/general_agent_competency_framework/curriculum.json",
+  agentCompetencyCurriculum: "library/agent_systems/agent_competency_framework/competency-curriculum.json",
+  registeredAgentCurriculum: "library/agent_systems/registered_agent_competency_training/curriculum.json",
+  gdscriptModules: "CATALOG/gdscript-support-modules.json"
 });
 
 const DEFAULT_SYSTEM_PROMPT = [
@@ -557,12 +566,13 @@ export class OpenMindGenerativeRuntime {
     this.ingressSecurityProxy = ingressSecurityProxy || new IngressSecurityProxy();
     this.requireDistributedAudit = requireDistributedAudit === true;
     this.unifiedRuntime = unifiedRuntime || this._createUnifiedRuntime();
+    // Register task-bot participants before taking the canonical identity-graph snapshot.
+    this.botMessageRegistrationReport = this._registerBotMessageParticipants();
     this.intelligenceNetwork = createOpenMindIntelligenceNetwork({runtime:this});
     if (this.core?.registerService) {
       const existingNetwork = this.core.getService?.("openmind.intelligenceNetwork");
       this.core.registerService("openmind.intelligenceNetwork",this.intelligenceNetwork,{replace:Boolean(existingNetwork)});
     }
-    this.botMessageRegistrationReport = this._registerBotMessageParticipants();
   }
 
   _registerBotMessageParticipants() {
@@ -1061,6 +1071,7 @@ export class OpenMindGenerativeRuntime {
       masterCouncilAvailable: Boolean(masterCouncil),
       generalAgentCompetency: this.generalAgentCompetencyFramework.getStatus("openmind-primary"),
       capabilityRuntime: this.capabilityRuntime.getStatus(),
+      systemDeclaration: this.intelligenceNetwork?.declarationSummary?.() || null,
       masters: masterCouncil?.listMasters?.() || [],
       platformIngress: {
         available: Boolean(this.requestValidator && this.unifiedRuntime),
@@ -1571,7 +1582,7 @@ export class OpenMindGenerativeRuntime {
   getIdentitySnapshot() {
     const fileRegistry=this.core?.getService?.("fileIdentityRegistry")||null;
     const messageBus=this.core?.getService?.("identityMessageBus")||this.masterCouncil?.messageBus||null;
-    return {fileRegistry:fileRegistry?.getSummary?.()||{loaded:false,fileCount:0},masters:this.masterCouncil?.listMasters?.()||[],participants:messageBus?.listParticipants?.()||[]};
+    return {fileRegistry:fileRegistry?.getSummary?.()||{loaded:false,fileCount:0},masters:this.masterCouncil?.listMasters?.()||[],participants:messageBus?.listParticipants?.()||[],systemDeclaration:this.intelligenceNetwork?.declarationSummary?.()||null};
   }
 
   async plan(goal, { botId = null, retrievalLimit = 8, ...options } = {}) {

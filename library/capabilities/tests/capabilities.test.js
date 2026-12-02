@@ -366,3 +366,132 @@ test("capability runtime enforces cycle, binding, timeout, cancellation and stop
   ], { stopOnError: true });
   assert.equal(stopped.results[1].status, "skipped");
 });
+
+
+test("system declaration graph covers files, submodules, training, Skills/Prompts and runtime participants", () => {
+  const fileRecord = {
+    file_id:"om-file:library/agent_systems/example/index.js",
+    stable_id:"OM-FILE-000001",
+    path:"library/agent_systems/example/index.js",
+    entity_class:"Agent",
+    domain:"agent_systems",
+    role:"Example agent implementation",
+    lifecycle_state:"ACTIVE",
+    component_id:"agent-a-component",
+    owner:{owner_id:"component:agent-a-component",owner_ids:["component:agent-a-component"]},
+    provenance:{origin_kind:"NATIVE_COMPONENT"},
+    composability:{composable_with:[{target_type:"component",target_id:"component-a"}]},
+    review_required:false
+  };
+  const messageBus = {
+    listParticipants:() => [{
+      id:"bot:bot-a",role:"task-bot",domain:"research",
+      fileId:fileRecord.file_id,allowedTypes:["bot.message"],eventTypes:["bot.broadcast"]
+    }]
+  };
+  const runtime = {
+    catalogs:{
+      index:{
+        runtime_components:[
+          {id:"agent-a-component",type:"agent",agent_key:"agent-a",name:"Agent A"},
+          {id:"component-a",type:"system",name:"Reusable component"}
+        ],
+        models:[{id:"om0",name:"OM-0",status:"TRAINING_SCAFFOLD"}],
+        teacher_models:[],
+        master_profiles:[{id:"primary",role:"primary",core_id:"root"}],
+        core_profiles:[{id:"root",role:"root"}]
+      },
+      botRegistry:{bots:[{
+        id:"bot-a",name:"Bot A",
+        native_composition:{component_ids:["component-a"],registered_agent_ids:["agent-a-component"]}
+      }]},
+      botSkillPromptRegistry:{status:"DRAFT_REVIEW_REQUIRED",entries:[{
+        botId:"bot-a",skillId:"skill-a",promptId:"prompt-a",
+        skillPath:"skills/task-bots/bot-a/skill-a.md",
+        promptPath:"prompts/task-bots/bot-a/prompt-a.md",
+        status:"draft-review-required"
+      }]},
+      machineLearningRegistry:{
+        machine_learning_modules:["knn-classifier"],
+        related_modules:{vector_similarity_index:"library/knowledge_systems/vector_similarity_index/"}
+      },
+      identityNetwork:{submodules:[{
+        id:"om-submodule:sources/example",
+        path:"sources/example",
+        name:"Example source",
+        pinned_commit:"0123456789abcdef",
+        content_review_status:"TREE_INDEXED_CONTENT_PENDING",
+        tree_inventory:{entry_count:4,file_count:3}
+      }]},
+      systemManifest:{schema_version:1,id:"openmind-universal-system-manifest",name:"OpenMind",status:"DECLARED"},
+      generalAgentCurriculum:{
+        id:"primary-curriculum",status:"TRAINING_DATA_PENDING",
+        competencies:[{id:"synthesis",name:"Synthesis",objectives:["Compare evidence"],assessment:["Evidence trace"]}]
+      },
+      agentCompetencyCurriculum:{
+        id:"task-bot-curriculum",status:"TRAINING_DATA_PENDING",
+        sharedCompetencies:[{id:"collaboration",name:"Collaboration",objectives:["Delegate safely"],assessment:["Handoff"]}],
+        agents:{"bot-a":{specialty:"Research",modules:[{id:"source-review",objectives:["Review sources"],assessment:["Trace sources"]}]}}
+      },
+      registeredAgentCurriculum:{
+        id:"registered-agent-curriculum",status:"TRAINING_DATA_PENDING",
+        sharedCompetencies:[{id:"domain_expertise",name:"Domain expertise",objectives:["Use known methods"],assessment:["Check method"]}],
+        agents:{"agent-a":{specialty:"QA",modules:[{id:"qa-review",objectives:["Review"],assessment:["Pass criteria"]}]}}
+      },
+      expandedCapabilities:{capabilities:[{id:"future-vision",name:"Future vision",status:"NOT_IMPLEMENTED"}]},
+      futureAgentRoles:{roles:[{id:"future-video-agent",name:"Video Agent",implementation_status:"PROPOSED_ROLE_NOT_IMPLEMENTED"}]},
+      historicalModules:{modules:[{id:"old-retriever",name:"Old retriever",status:"SOURCE_ONLY"}]},
+      repositories:[{id:"example-repo",repository:"owner/example",status:"ARCHIVE_ONLY"}],
+      metadataFields:{fields:[{key:"ai.hub.id",type:"string",classification:"internal"}]},
+      integratedEcosystem:{catalogs:[{id:"platforms",title:"Platform catalog",activation_state:"REFERENCE_ONLY"}]},
+      gdscriptModules:{modules:[{id:"godot-helper",name:"Godot helper",status:"CATALOG_ONLY"}]},
+      platforms:{modules:[]},
+      proxyTypes:{modules:[]}
+    },
+    registry:{
+      getAllAgentKeys:() => ["agent-a"],
+      agents:{"agent-a":{name:"Agent A",capabilities:{inspect:"inspect"}}},
+      getAgent:() => ({})
+    },
+    componentRegistry:{
+      get:id => ["agent-a-component","component-a"].includes(id) ? {enabled:true,instance:{}} : null
+    },
+    botRuntime:{getBotStatus:() => ({id:"bot-a",status:"PARTIALLY_AVAILABLE",canExecuteTask:true})},
+    listBots:() => [{id:"bot-a",status:"PARTIALLY_AVAILABLE",canExecuteTask:true}],
+    core:{
+      getService:name => name==="fileIdentityRegistry" ? {
+        loaded:true,
+        list:() => [fileRecord]
+      } : name==="identityMessageBus" ? messageBus : null,
+      listServices:() => new Map([["identityMessageBus",messageBus]])
+    },
+    masterCouncil:{messageBus}
+  };
+  const network=createOpenMindIntelligenceNetwork({runtime});
+  assert.equal(network.get("system:openmind").metadata.manifestId,"openmind-universal-system-manifest");
+  assert.ok(network.get("file:om-file-000001"));
+  assert.ok(network.get("submodule:sources-example"));
+  assert.ok(network.get("skill:skill-a"));
+  assert.ok(network.get("prompt:prompt-a"));
+  assert.ok(network.get("skill_prompt_pair:bot-a"));
+  assert.ok(network.get("training_framework:primary-curriculum"));
+  assert.ok(network.get("training_profile:task-bot-bot-a"));
+  assert.ok(network.get("training_module:task-bot-bot-a.source-review"));
+  assert.ok(network.get("ml_algorithm:knn-classifier"));
+  assert.ok(network.get("catalog_capability:future-vision"));
+  assert.ok(network.get("future_agent_role:future-video-agent"));
+  assert.ok(network.get("historical_module:old-retriever"));
+  assert.ok(network.get("source_repository:example-repo"));
+  assert.ok(network.get("metadata_field:ai.hub.id"));
+  assert.ok(network.get("integrated_catalog:platforms"));
+  assert.ok(network.get("gdscript_module:godot-helper"));
+  assert.ok(network.get("participant:bot-bot-a"));
+  assert.ok(network.listEdges({from:"bot:bot-a",to:"skill:skill-a",relation:"has_skill"}).length);
+  assert.ok(network.listEdges({from:"participant:bot-bot-a",to:"bot:bot-a",relation:"represents"}).length);
+  assert.ok(network.listEdges({from:"file:om-file-000001",to:"component:agent-a-component",relation:"belongs_to"}).length);
+  assert.ok(network.listEdges({from:"system:openmind",to:"file:om-file-000001",relation:"declares"}).length);
+  const declaration=network.getSystemManifest();
+  assert.equal(declaration.summary.declaredFileIdentities,1);
+  assert.equal(declaration.summary.submoduleGitlinks,1);
+  assert.equal(declaration.summary.botSkillPromptPairs,1);
+});

@@ -35,7 +35,8 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`css/openmind.css`](css/openmind.css) | Design tokens, theme sáng/tối, bố cục và responsive |
 | [`js/main.js`](js/main.js) | Chuyển màn hình, menu, theme và trạng thái điều hướng |
 | [`assets/svg-library/`](assets/svg-library/README.md) | Thư viện SVG dùng chung, phẳng, có registry nguồn |
-| [`library/`](library/README.md) | Component và agent manifest được registry nhận diện |\n| [`CapabilityRuntime`](library/capabilities/README.md) | 11 năng lực nền hợp nhất, chạy DAG có giới hạn, có kiểm soát lỗi và bàn giao HostAgent |
+| [`library/`](library/README.md) | Component và agent manifest được registry nhận diện |
+| [`CapabilityRuntime`](library/capabilities/README.md) | 11 năng lực nền hợp nhất, chạy DAG có giới hạn, có kiểm soát lỗi và bàn giao HostAgent |
 | [`library/foundation_models/openmind_lm.py`](library/foundation_models/openmind_lm.py) | CLI OM-0 và lớp tương thích ngược |
 | [`library/foundation_models/om0_model.py`](library/foundation_models/om0_model.py) | Tokenizer, cấu hình và kiến trúc Transformer OM-0 |
 | [`library/foundation_models/om0_training.py`](library/foundation_models/om0_training.py) | Đọc corpus, kiểm tra dữ liệu, huấn luyện và checkpoint |
@@ -51,6 +52,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`library/machine_learning/`](library/machine_learning/README.md) | Bayesian, KNN, Decision Tree, Probability Averaging Ensemble, K-Means, Q-Learning và recommender |
 | [`sources/`](sources/README.md) | Snapshot, submodule và tư liệu upstream để nghiên cứu |
 | [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
+| [`CATALOG/system-manifest.json`](CATALOG/system-manifest.json) | Bản khai báo toàn hệ thống, namespace, nguồn chuẩn, lớp runtime, quyền hạn và vòng đời |
 | [`docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md`](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc tổng thể AI tạo sinh OpenMind: một entrypoint, 5 lớp, model, agent, bot, tri thức, governance và execution |
 | [`docs/OPENMIND_UNIFIED_RUNTIME_HLD.md`](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | HLD chi tiết cho Unified Runtime: stage 0–7, control/data/feedback flow, contracts và roadmap P0–P7 |
 | [`docs/`](docs/README.md) | Mục lục tài liệu: kiến trúc, audit, governance, review nguồn và lộ trình |

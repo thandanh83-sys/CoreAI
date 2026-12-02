@@ -25,6 +25,8 @@ jobs:
         run: python scripts/validate-presentation.py
       - name: Run separated intelligence architecture tests
         run: node --test library/capabilities/tests/capabilities.test.js
+      - name: Validate the universal system manifest and identity namespaces
+        run: node scripts/validate-system-manifest.mjs
       - name: Run JavaScript and local Python bridge tests
         run: npm --prefix library test
       - name: Run agent subsystem package tests
