@@ -71,7 +71,6 @@ export class QdrantDocumentVectorStore{
   const result=await this.request("/collections/"+encodeURIComponent(this.collection)+"/points/delete?wait=true",{
    body:{filter:{must:[{key:"tenantId",match:{value:tenantId}},{key:"documentId",match:{value:documentId}}]}},signal
   });
-  const count=result?.operation_id!==undefined?null:null;
-  return Number.isInteger(count)?count:null;
+  return null;
  }
 }
