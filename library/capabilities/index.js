@@ -16,7 +16,7 @@ export const CAPABILITY_IDS = Object.freeze([
 
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const BCP47 = /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/u;
-const PROTECTED_TOKEN = /https?:\/\/[^\s]+|www\.[^\s]+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\x60[^\x60]+\x60|\b[A-Z][A-Z0-9_-]{2,}\b|\b\d+(?:[.,]\d+)?(?:%|°[CF])?\b/gu;
+const PROTECTED_TOKEN = /https?:\/\/[^\s]+|www\.[^\s]+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\x60[^\x60]+\x60|\b[A-Z][A-Z0-9_-]{2,}\b|\b\d+(?:[.,]\d+)?(?:%|°[CF])?(?=$|[^\p{L}\p{N}_])/gu;
 const FORBIDDEN_PATH_SEGMENTS = new Set(["__proto__", "prototype", "constructor"]);
 const TASK_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/u;
 const TIMEOUT = Symbol("capability-timeout");
