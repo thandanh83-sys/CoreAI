@@ -71,3 +71,33 @@ test("Anthropic adapter sends the official Messages API shape and extracts text"
 test("Anthropic adapter rejects non-official or non-HTTPS endpoints", () => {
   assert.throws(() => createAnthropicMessagesProvider({apiKey: "x", baseURL: "http://example.com/v1/messages"}), /official HTTPS/);
 });
+
+
+test("factory wires Solver and Reviewer into the real governed UnifiedRuntime", async () => {
+  const {createHybridUnifiedRuntime} = await import("../../../agent_systems/unified_runtime/hybrid-runtime.js");
+  const principal = {type: "user", id: "u1", scopeId: "s1"};
+  const envelope = {
+    requestId: "hybrid-1", source: "web",
+    task: {mode: "sync", intent: "generative.reply", description: "Answer safely"},
+    input: {parts: [{type: "text", text: "Question"}]}
+  };
+  const built = createHybridUnifiedRuntime({
+    runtimeDependencies: {
+      requestValidator: {assertAuthenticatedPrincipal: (_e, p) => p},
+      platformProfiler: {profile: async () => ({ok: true})},
+      ingressSecurityProxy: {inspect: async () => ({allowed: true})},
+      metaOrchestrator: {plan: async () => ({ok: true, action: "respond", plan: {action: "respond"}})},
+      agentBotDispatcher: {evaluate: async () => ({proposals: []})},
+      governanceGate: {evaluate: async () => ({decision: "allow"})},
+      outputEgress: {process: async ({synthesis}) => ({text: synthesis.text})},
+      auditLogger: {record: async () => {}}
+    },
+    solver: {complete: async () => ({text: "solver draft"})},
+    reviewer: {complete: async () => ({text: "reviewed final answer"})},
+    requireReviewer: true
+  });
+  const result = await built.runtime.handle(envelope, {trustedPrincipal: principal});
+  assert.equal(result.ok, true);
+  assert.equal(result.output.text, "reviewed final answer");
+  assert.equal(built.mode, "deepseek-solver-claude-reviewer");
+});
