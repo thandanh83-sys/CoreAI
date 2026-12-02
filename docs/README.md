@@ -14,12 +14,13 @@ Mục lục tài liệu kiến trúc, HLD, triển khai, governance, kiểm toá
 | [Unified Runtime HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md) | Request flow, policy, audit và execution |
 | [Self-Hosted Assistant Setup](SELF_HOSTED_ASSISTANT_SETUP.md) | Cài đặt OM-0, speech local và memory |
 | [Open LLM Training Ecosystem](OPEN_TRAINING_ECOSYSTEM.md) | Nguồn training code/dữ liệu/checkpoint, phân biệt open training và open weights |
+| [Training Asset Acquisition](../training-assets/README.md) | Cách tải model snapshots, source repositories và datasets tùy chọn |
 | [Repository Structure](../REPOSITORY_STRUCTURE.md) | Cấu trúc và quyền sở hữu thư mục |
 | [Deployment](../deploy/README.md) | Docker Compose, API và host extensions |
 
 ## Phạm vi và cách dùng
 
-Ưu tiên tài liệu kiến trúc Generative AI, Unified Runtime HLD, repository map, deployment và self-host guide làm nguồn điều hướng. Tài liệu hệ sinh thái training là danh mục nghiên cứu; các framework bên ngoài chưa được coi là dependency hoặc tích hợp mặc định của OpenMind.
+Ưu tiên tài liệu kiến trúc Generative AI, Unified Runtime HLD, repository map, deployment và self-host guide làm nguồn điều hướng. Tài liệu hệ sinh thái training là danh mục nghiên cứu; các framework bên ngoài chưa được coi là dependency hoặc tích hợp mặc định của OpenMind. Quy trình acquisition lưu file nhị phân ngoài Git và không tự động tải dataset.
 
 ## Trạng thái và nguyên tắc vận hành
 
@@ -31,6 +32,7 @@ Từ repository root, chạy các kiểm thử phù hợp với component và m�
 
 ```bash
 npm --prefix library test
+python -m py_compile tools/fetch_open_training_assets.py
 ```
 
 Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.
