@@ -12,9 +12,9 @@ Install PyTorch in the local Python environment using the official PyTorch insta
 
 ## Prepare data
 
-Create a private local directory containing UTF-8 `.txt` files with text you wrote, own, or have permission to use. Review the data for accuracy, personal information, secrets, harmful content and licensing before training. Keep datasets and checkpoints outside Git; `training-data/` and `artifacts/` are local runtime data.
+Create a private local directory containing UTF-8 `.txt` files and/or teacher `.jsonl` records. Text files must be written, owned, or licensed for use. JSONL records are accepted only through OM-0's existing provenance-checked reader: samples must be marked `approved`, include `reviewed_by`, and match an enabled local teacher in `CATALOG/index.json`. Review accuracy, personal information, secrets, harmful content and licensing before training. Keep datasets and checkpoints outside Git; `training-data/` and `artifacts/` are local runtime data.
 
-The initial trainer accepts reviewed plain-text files only. It does not claim to have validated arbitrary web data or automatically curate Vietnamese corpora. Use Vietnamese examples with clear spelling, punctuation, diverse topics and correct answers; keep a separate held-out validation split.
+This reuses the existing approved teacher-data pipeline; it does not claim to automatically curate Vietnamese corpora or validate arbitrary web data. Use Vietnamese examples with clear spelling, punctuation, diverse topics and correct answers; keep a separate held-out validation split.
 
 ## Train
 
