@@ -152,17 +152,17 @@ function makeRuntime({ conversation = null, masterCouncil = null, eventBus = nul
 
 test("native generative runtime rejects legacy model URLs and API keys before initialization", async () => {
   await assert.rejects(
-    createOpenMindGenerativeRuntime({ openAICompatible: { baseURL: "https://api.example.test/v1" } }),
+    createOpenMindGenerativeRuntime({ catalogs: makeCatalogs(), knowledge: {}, openAICompatible: { baseURL: "https://api.example.test/v1" } }),
     /OpenAI-compatible HTTP inference is disabled/
   );
   await assert.rejects(
-    createOpenMindGenerativeRuntime({
+    createOpenMindGenerativeRuntime({ catalogs: makeCatalogs(), knowledge: {},
       environment: { OPENMIND_API_KEY: "secret" }
     }),
     /External or HTTP model configuration is disabled/
   );
   await assert.rejects(
-    createOpenMindGenerativeRuntime({
+    createOpenMindGenerativeRuntime({ catalogs: makeCatalogs(), knowledge: {},
       environment: { OPENMIND_BASE_URL: "http://127.0.0.1:8765/v1" }
     }),
     /External or HTTP model configuration is disabled/
