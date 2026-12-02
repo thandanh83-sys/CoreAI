@@ -1,0 +1,273 @@
+const config = window.OPENMIND_CONFIG || {};
+const $ = selector => document.querySelector(selector);
+const elements = {
+  messages: $("#messages"), welcome: $("#welcome"), scroll: $("#chat-scroll"),
+  input: $("#message-input"), send: $("#send-button"), apiUrl: $("#api-url"),
+  actorId: $("#actor-id"), dialog: $("#settings-dialog"), feedback: $("#settings-feedback"),
+  status: $("#sidebar-status"), detail: $("#sidebar-detail"), dot: $("#sidebar-dot"),
+  model: $("#model-label"), pulse: $(".pulse-dot"), sidebar: $("#sidebar"),
+  scrim: $("#sidebar-scrim")
+};
+const SETTINGS_KEY = "openmind-assistant-settings";
+const SESSION_KEY = "openmind-assistant-session";
+const HISTORY_KEY = "openmind-assistant-history";
+let busy = false;
+let abortController = null;
+let settings = loadSettings();
+let sessionId = getSessionId();
+
+function loadSettings() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"); } catch {}
+  return {
+    apiBaseUrl: String(saved.apiBaseUrl ?? config.apiBaseUrl ?? "").trim().replace(/\/$/, ""),
+    actorId: String(saved.actorId ?? config.actor?.id ?? "").trim()
+  };
+}
+function getSessionId() {
+  try {
+    const current = sessionStorage.getItem(SESSION_KEY);
+    if (current) return current;
+    const next = crypto.randomUUID();
+    sessionStorage.setItem(SESSION_KEY, next);
+    return next;
+  } catch { return crypto.randomUUID(); }
+}
+function saveSettings() {
+  settings = {apiBaseUrl: elements.apiUrl.value.trim().replace(/\/$/, ""), actorId: elements.actorId.value.trim()};
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  elements.feedback.textContent = "Đã lưu cấu hình. Đang kiểm tra kết nối…";
+  elements.feedback.classList.remove("error");
+  checkHealth();
+}
+function endpoint(path) {
+  const base = settings.apiBaseUrl || window.location.origin;
+  return base + path;
+}
+function setConnection(ready, label, detail) {
+  elements.status.textContent = label;
+  elements.detail.textContent = detail;
+  elements.dot.classList.toggle("ready", ready);
+  elements.pulse.classList.toggle("ready", ready);
+  elements.model.textContent = ready ? "Runtime sẵn sàng" : "OpenMind Runtime";
+}
+async function checkHealth() {
+  if (!settings.apiBaseUrl && location.hostname.endsWith("github.io")) {
+    setConnection(false, "Chưa kết nối", "Cần cấu hình API riêng");
+    return false;
+  }
+  try {
+    const response = await fetch(endpoint("/health/ready"), {method:"GET", credentials:"include", headers:{accept:"application/json"}});
+    const data = await response.json().catch(() => ({}));
+    const ready = response.ok && data.ok === true;
+    setConnection(ready, ready ? "Đã kết nối" : "Máy chủ chưa sẵn sàng", ready ? "Runtime và host đã sẵn sàng" : "Kiểm tra model, audit và host adapter");
+    if (elements.dialog.open) {
+      elements.feedback.textContent = ready ? "Kết nối thành công." : "Máy chủ phản hồi nhưng chưa sẵn sàng.";
+      elements.feedback.classList.toggle("error", !ready);
+    }
+    return ready;
+  } catch {
+    setConnection(false, "Chưa kết nối", "Không thể truy cập API");
+    if (elements.dialog.open) {
+      elements.feedback.textContent = "Không thể kết nối. Kiểm tra URL, máy chủ và CORS.";
+      elements.feedback.classList.add("error");
+    }
+    return false;
+  }
+}
+function showWelcome(show) {
+  elements.welcome.hidden = !show;
+}
+function scrollToBottom() {
+  requestAnimationFrame(() => { elements.scroll.scrollTop = elements.scroll.scrollHeight; });
+}
+function addMessage(role, text, {typing=false}={}) {
+  showWelcome(false);
+  const article = document.createElement("article");
+  article.className = "message " + role;
+  const avatar = document.createElement("div");
+  avatar.className = "message-avatar";
+  avatar.textContent = role === "assistant" ? "OM" : "BẠN";
+  const body = document.createElement("div");
+  body.className = "message-body";
+  const meta = document.createElement("div");
+  meta.className = "message-meta";
+  const name = document.createElement("span");
+  name.textContent = role === "assistant" ? "OpenMind" : "Bạn";
+  const time = document.createElement("time");
+  time.textContent = new Intl.DateTimeFormat("vi-VN",{hour:"2-digit",minute:"2-digit"}).format(new Date());
+  meta.append(name,time);
+  const content = document.createElement("div");
+  content.className = "message-content";
+  if (typing) {
+    content.innerHTML = '<span class="typing" aria-label="Đang suy nghĩ"><span></span><span></span><span></span></span>';
+    article.dataset.typing = "true";
+  } else {
+    renderPlainText(content, text);
+  }
+  body.append(meta,content);
+  article.append(avatar,body);
+  elements.messages.append(article);
+  scrollToBottom();
+  return article;
+}
+function renderPlainText(container, text) {
+  const blocks = String(text || "").replace(/\r/g,"").split(/\n{2,}/);
+  for (const block of blocks) {
+    const p = document.createElement("p");
+    p.textContent = block;
+    container.append(p);
+  }
+}
+function extractAnswer(data) {
+  const candidates = [
+    data?.message, data?.output?.message, data?.output?.response?.message,
+    data?.response?.message, data?.output?.response?.output?.answer,
+    data?.output?.answer, data?.output?.response?.output?.text
+  ];
+  return candidates.find(value => typeof value === "string" && value.trim()) || "";
+}
+function persistHistory() {
+  try {
+    const snapshot = [...elements.messages.querySelectorAll(".message")].map(node => ({
+      role: node.classList.contains("user") ? "user" : "assistant",
+      text: node.querySelector(".message-content")?.innerText || ""
+    })).filter(item => item.text);
+    sessionStorage.setItem(HISTORY_KEY, JSON.stringify(snapshot));
+  } catch {}
+}
+function restoreHistory() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(HISTORY_KEY) || "[]");
+    for (const item of saved) if (item && ["user","assistant"].includes(item.role) && typeof item.text === "string") addMessage(item.role,item.text);
+  } catch {}
+  if (elements.messages.children.length) showWelcome(false);
+}
+function friendlyError(data, status) {
+  const code = data?.code || "REQUEST_FAILED";
+  const messages = {
+    AUTHENTICATION_REQUIRED: "Máy chủ chưa xác thực phiên đăng nhập. Hãy đăng nhập tại host hoặc cấu hình cookie phiên.",
+    AUTHENTICATION_FAILED: "Xác thực thất bại. Kiểm tra phiên đăng nhập.",
+    ACTOR_MISMATCH: "ID người dùng trong cài đặt không khớp tài khoản đã xác thực.",
+    GENERATIVE_CONVERSATION_UNAVAILABLE: "Runtime chưa có dịch vụ hội thoại hoặc model provider khả dụng.",
+    AUDIT_UNAVAILABLE: "Dịch vụ audit chưa sẵn sàng; yêu cầu bị chặn an toàn.",
+    INVALID_JSON: "Máy chủ không nhận được JSON hợp lệ.",
+    REQUEST_TOO_LARGE: "Yêu cầu vượt giới hạn kích thước.",
+    RATE_LIMITED: "Đã gửi quá nhiều yêu cầu. Hãy chờ một chút.",
+    REQUEST_DISPATCH_FAILED: "Máy chủ không thể xử lý yêu cầu."
+  };
+  return messages[code] || ("Yêu cầu thất bại (" + status + " · " + code + "). Kiểm tra log phía máy chủ.");
+}
+async function sendMessage(rawText) {
+  const message = String(rawText || "").trim();
+  if (!message || busy) return;
+  if (!settings.actorId) {
+    elements.dialog.showModal();
+    elements.feedback.textContent = "Nhập ID principal đã được máy chủ xác thực trước khi gửi.";
+    elements.feedback.classList.add("error");
+    return;
+  }
+  busy = true;
+  elements.send.disabled = true;
+  elements.input.value = "";
+  resizeInput();
+  addMessage("user",message);
+  const pending = addMessage("assistant","",{typing:true});
+  abortController = new AbortController();
+  const timeout = window.setTimeout(() => abortController?.abort(), 90000);
+  const requestId = crypto.randomUUID();
+  const payload = {
+    schemaVersion:"1.0",
+    requestId,
+    idempotencyKey:requestId,
+    source:"web",
+    createdAt:new Date().toISOString(),
+    deadlineAt:new Date(Date.now()+90000).toISOString(),
+    actor:{type:"user",id:settings.actorId},
+    session:{sessionId,conversationId:sessionId,appVersion:"assistant-web-v1"},
+    task:{mode:"sync",description:message,intent:"generative.reply",priority:"normal"},
+    input:{parts:[{type:"text",text:message,language:"vi"}],language:"vi"},
+    context:{locale:"vi-VN",timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,channel:"openmind-web-assistant"},
+    output:{format:"text",locale:"auto"}
+  };
+  try {
+    const response = await fetch(endpoint("/v1/requests"),{
+      method:"POST",credentials:"include",signal:abortController.signal,
+      headers:{"content-type":"application/json","accept":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    pending.remove();
+    if (!response.ok || data.ok === false) {
+      addMessage("assistant",friendlyError(data,response.status));
+    } else {
+      const answer = extractAnswer(data);
+      addMessage("assistant",answer || "Máy chủ đã nhận yêu cầu nhưng không trả về trường nội dung mà giao diện nhận diện được. Mã yêu cầu: "+requestId);
+    }
+  } catch (error) {
+    pending.remove();
+    addMessage("assistant",error?.name === "AbortError" ? "Yêu cầu đã hết thời gian chờ hoặc bị hủy." : "Không thể kết nối máy chủ. Kiểm tra API URL, CORS và trạng thái host.");
+  } finally {
+    window.clearTimeout(timeout);
+    abortController = null;
+    busy = false;
+    elements.send.disabled = !elements.input.value.trim();
+    persistHistory();
+    elements.input.focus();
+  }
+}
+function resizeInput() {
+  elements.input.style.height = "auto";
+  elements.input.style.height = Math.min(elements.input.scrollHeight,180) + "px";
+  elements.send.disabled = busy || !elements.input.value.trim();
+}
+function newChat() {
+  if (busy) abortController?.abort();
+  sessionId = crypto.randomUUID();
+  try { sessionStorage.setItem(SESSION_KEY,sessionId); sessionStorage.removeItem(HISTORY_KEY); } catch {}
+  elements.messages.replaceChildren();
+  showWelcome(true);
+  elements.input.value = "";
+  resizeInput();
+  closeSidebar();
+}
+function openSettings() {
+  elements.apiUrl.value = settings.apiBaseUrl;
+  elements.actorId.value = settings.actorId;
+  elements.feedback.textContent = "";
+  elements.feedback.classList.remove("error");
+  elements.dialog.showModal();
+}
+function closeSidebar() {
+  elements.sidebar.classList.remove("open");
+  elements.scrim.hidden = true;
+}
+$("#save-settings").addEventListener("click", event => {
+  event.preventDefault();
+  saveSettings();
+});
+$("#open-settings").addEventListener("click",openSettings);
+$("#top-settings").addEventListener("click",openSettings);
+$("#new-chat").addEventListener("click",newChat);
+$("#send-button").addEventListener("click",() => sendMessage(elements.input.value));
+elements.input.addEventListener("input",resizeInput);
+elements.input.addEventListener("keydown",event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    sendMessage(elements.input.value);
+  }
+});
+document.querySelectorAll(".suggestion").forEach(button => button.addEventListener("click",() => {
+  elements.input.value = button.dataset.prompt || "";
+  resizeInput();
+  elements.input.focus();
+}));
+$("#mobile-menu").addEventListener("click",() => {elements.sidebar.classList.add("open");elements.scrim.hidden=false;});
+elements.scrim.addEventListener("click",closeSidebar);
+document.addEventListener("click",event => {
+  const copy = event.target.closest("[data-copy]");
+  if (copy) navigator.clipboard?.writeText(copy.dataset.copy || "").then(() => {copy.textContent="Đã chép";});
+});
+restoreHistory();
+checkHealth();
+resizeInput();
