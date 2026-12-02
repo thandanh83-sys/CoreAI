@@ -6,7 +6,7 @@ const elements = {
   actorId: $("#actor-id"), dialog: $("#settings-dialog"), feedback: $("#settings-feedback"),
   status: $("#sidebar-status"), detail: $("#sidebar-detail"), dot: $("#sidebar-dot"),
   model: $("#model-label"), pulse: $(".pulse-dot"), sidebar: $("#sidebar"),
-  scrim: $("#sidebar-scrim")
+  scrim: $("#sidebar-scrim"), voice: $("#voice-button"), voiceLabel: $("#voice-label"), voiceStatus: $("#voice-status")
 };
 const SETTINGS_KEY = "openmind-assistant-settings";
 const SESSION_KEY = "openmind-assistant-session";
@@ -15,6 +15,9 @@ let busy = false;
 let abortController = null;
 let settings = loadSettings();
 let sessionId = getSessionId();
+let mediaRecorder = null;
+let recordingStream = null;
+let recordingChunks = [];
 
 function loadSettings() {
   let saved = {};
@@ -158,7 +161,7 @@ function friendlyError(data, status) {
   };
   return messages[code] || ("Yêu cầu thất bại (" + status + " · " + code + "). Kiểm tra log phía máy chủ.");
 }
-async function sendMessage(rawText) {
+async function sendMessage(rawText, inputParts = null) {
   const message = String(rawText || "").trim();
   if (!message || busy) return;
   if (!settings.actorId) {
@@ -186,7 +189,7 @@ async function sendMessage(rawText) {
     actor:{type:"user",id:settings.actorId},
     session:{sessionId,conversationId:sessionId,appVersion:"assistant-web-v1"},
     task:{mode:"sync",description:message,intent:"generative.reply",priority:"normal"},
-    input:{parts:[{type:"text",text:message,language:"vi"}],language:"vi"},
+    input:{parts:inputParts || [{type:"text",text:message,language:"vi"}],language:"vi"},
     context:{locale:"vi-VN",timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,channel:"openmind-web-assistant"},
     output:{format:"text",locale:"auto"}
   };
@@ -216,7 +219,92 @@ async function sendMessage(rawText) {
     elements.input.focus();
   }
 }
-function resizeInput() {
+
+function preferredAudioMimeType() {
+  if (!window.MediaRecorder) return "";
+  return ["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/ogg"]
+    .find(type => MediaRecorder.isTypeSupported(type)) || "";
+}
+async function uploadVoiceRecording(blob, mimeType) {
+  if (!blob || !blob.size) {
+    elements.voiceStatus.textContent = "Không thu được âm thanh";
+    return;
+  }
+  if (blob.size > 20 * 1024 * 1024) {
+    elements.voiceStatus.textContent = "Bản ghi vượt giới hạn 20 MB";
+    return;
+  }
+  elements.voiceStatus.textContent = "Đang gửi âm thanh…";
+  try {
+    const contentType = (mimeType || blob.type || "audio/webm").split(";")[0];
+    const upload = await fetch(endpoint("/v1/assets?mediaType=audio"), {
+      method: "POST", credentials: "include",
+      headers: {"content-type": contentType, "x-file-name": "openmind-voice.webm", "accept": "application/json"},
+      body: blob
+    });
+    const stored = await upload.json().catch(() => ({}));
+    if (!upload.ok || stored.ok !== true || !stored.asset) {
+      elements.voiceStatus.textContent = friendlyError(stored, upload.status);
+      return;
+    }
+    elements.voiceStatus.textContent = "Đang xử lý giọng nói…";
+    const instruction = "Hãy phiên âm chính xác nội dung bản ghi âm bằng ngôn ngữ người nói, sau đó trả lời yêu cầu trong bản ghi. Nếu không nghe rõ, hãy nêu rõ phần không chắc chắn.";
+    await sendMessage("Tin nhắn thoại", [
+      {type: "text", text: instruction, language: "vi"},
+      stored.asset
+    ]);
+    elements.voiceStatus.textContent = "Đã gửi";
+  } catch {
+    elements.voiceStatus.textContent = "Không thể tải âm thanh lên máy chủ";
+  }
+}
+async function toggleVoiceRecording() {
+  if (mediaRecorder && mediaRecorder.state === "recording") {
+    mediaRecorder.stop();
+    elements.voice?.setAttribute("aria-pressed", "false");
+    elements.voiceLabel.textContent = "Nói với OpenMind";
+    elements.voiceStatus.textContent = "Đang hoàn tất bản ghi…";
+    return;
+  }
+  if (!settings.actorId) {
+    elements.dialog.showModal();
+    elements.feedback.textContent = "Cấu hình API và phiên đăng nhập trước khi ghi âm.";
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    elements.voiceStatus.textContent = "Trình duyệt không hỗ trợ ghi âm";
+    return;
+  }
+  const mimeType = preferredAudioMimeType();
+  if (!mimeType) {
+    elements.voiceStatus.textContent = "Không có định dạng âm thanh được hỗ trợ";
+    return;
+  }
+  try {
+    recordingStream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
+    recordingChunks = [];
+    mediaRecorder = new MediaRecorder(recordingStream, {mimeType});
+    mediaRecorder.addEventListener("dataavailable", event => {
+      if (event.data?.size) recordingChunks.push(event.data);
+    });
+    mediaRecorder.addEventListener("stop", () => {
+      const recording = new Blob(recordingChunks, {type: mimeType});
+      recordingChunks = [];
+      recordingStream?.getTracks().forEach(track => track.stop());
+      recordingStream = null;
+      void uploadVoiceRecording(recording, mimeType);
+    }, {once: true});
+    mediaRecorder.start();
+    elements.voice.setAttribute("aria-pressed", "true");
+    elements.voiceLabel.textContent = "Dừng ghi âm";
+    elements.voiceStatus.textContent = "Đang ghi âm…";
+  } catch {
+    recordingStream?.getTracks().forEach(track => track.stop());
+    recordingStream = null;
+    elements.voiceStatus.textContent = "Không thể truy cập micro. Kiểm tra quyền trình duyệt.";
+  }
+}
+\nfunction resizeInput() {
   elements.input.style.height = "auto";
   elements.input.style.height = Math.min(elements.input.scrollHeight,180) + "px";
   elements.send.disabled = busy || !elements.input.value.trim();
@@ -250,6 +338,8 @@ $("#open-settings").addEventListener("click",openSettings);
 $("#top-settings").addEventListener("click",openSettings);
 $("#new-chat").addEventListener("click",newChat);
 $("#send-button").addEventListener("click",() => sendMessage(elements.input.value));
+elements.voice?.addEventListener("click",toggleVoiceRecording);
+window.addEventListener("pagehide",() => recordingStream?.getTracks().forEach(track => track.stop()));
 elements.input.addEventListener("input",resizeInput);
 elements.input.addEventListener("keydown",event => {
   if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
