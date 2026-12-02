@@ -40,7 +40,7 @@ Do not add a second assistant ROOT loop beside UnifiedRuntime. Extend the existi
 
 ### Document RAG
 
-- DocumentRagPipeline chunks already-extracted text, calls an injected embedding function, stores tenant/document metadata and returns ranked source passages.
+- DocumentRagPipeline chunks extracted text, calls an injected embedding function, stores tenant/document metadata and returns ranked source passages. The host template can ingest uploaded documents into Qdrant and inject retrieval into UnifiedRuntime as untrusted evidence.
 - QdrantDocumentVectorStore provides durable Qdrant HTTP upsert/search/delete with tenant and document filters.
 - VectorSimilarityIndex remains the in-memory development/test adapter.
 - The host must provision a Qdrant collection with the embedding model's vector dimension and protect credentials. Document parsing, malware scanning and ingestion authorization remain host responsibilities.
@@ -57,7 +57,7 @@ Do not add a second assistant ROOT loop beside UnifiedRuntime. Extend the existi
 
 1. A production host adapter wired with real identity, provider, PostgreSQL, media and approval dependencies.
 2. A persistent authenticated conversation-thread API and user-controlled memory retention/export/deletion workflow.
-3. A configured embedding model, Qdrant collection, document ingestion worker and RAG quality evaluation.
+3. A production embedding provider and Qdrant collection, plus RAG quality evaluation, retention controls and document deletion UX.
 4. Host-configured MCP server processes, reviewed file/search tool allowlists and a separate sandbox for any system or write actions.
 5. Local Whisper.cpp/Piper binaries and model weights installed and evaluated on the target host; wake-word detection is not implemented.
 6. Local Whisper/Piper model quality, throughput, privacy and licensing acceptance on the target host; the synthesis and authenticated playback route are wired but remain disabled until configured.
