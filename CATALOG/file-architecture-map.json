@@ -3357,7 +3357,14 @@
         ],
         "status": "IMPLEMENTED_HOST_SERVER_CONFIGURATION_REQUIRED",
         "entity_id": "component:mcp-tool-bridge",
-        "entity_type": "component"
+        "entity_type": "component",
+        "tags": [
+          "explicit-tool-allowlist",
+          "default-deny",
+          "write-approval-required",
+          "bounded-requests",
+          "host-server-config-required"
+        ]
       },
       {
         "id": "model-provider-router",
