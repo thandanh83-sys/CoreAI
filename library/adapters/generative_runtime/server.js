@@ -138,8 +138,10 @@ export function createGenerativeApiServer({
       response.setHeader("vary", "Origin");
     }
     if (request.method === "OPTIONS") {
-      const allowedPath = request.url === "/v1/requests" || request.url === "/v1/assets" ||
-        /^\/v1\/assets\/[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(request.url || "");
+      const preflightUrl = new URL(request.url || "/", "http://localhost");
+      const allowedPath = (preflightUrl.pathname === "/v1/requests" && preflightUrl.search === "") ||
+        preflightUrl.pathname === "/v1/assets" ||
+        /^\/v1\/assets\/[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(preflightUrl.pathname);
       if (!origin || !allowedPath) return json(response, 404, {ok: false, code: "CORS_PREFLIGHT_ROUTE_NOT_FOUND"});
       response.writeHead(204, {
         "access-control-allow-methods": "GET, POST, OPTIONS",
