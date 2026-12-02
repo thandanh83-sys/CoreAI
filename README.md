@@ -16,14 +16,14 @@ OpenMind là dự án nghiên cứu và phát triển trí tuệ nhân tạo. D�
 
 > **Tư tưởng cốt lõi:** *Nói đúng điều đã làm được, giữ rõ điều chưa triển khai và luôn để lại đường truy ngược về nguồn.*
 
-## Hai không gian trên website
+## Ba không gian trên website
 
 | Màn hình | Nội dung |
 |---|---|
 | **Trang chủ** | Giới thiệu OpenMind, thông điệp dự án, chỉ số component và agent manifest hiện được hiển thị. |
-| **Chức năng** | Sáu nhóm năng lực: tác tử & điều phối; prompt & hợp đồng; tri thức & bộ nhớ; kết nối mô hình; thư viện thành phần; kiểm định & an toàn. |
+| **Chức năng** | Sáu nhóm năng lực: tác tử & điều phối; prompt & hợp đồng; tri thức & bộ nhớ; kết nối mô hình; thư viện thành phần; kiểm định & an toàn. |\n| **Trợ lý AI** | Không gian chat riêng tại `assistant.html`, kết nối tới Generative Runtime qua API do host cấu hình. |
 
-Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướng theo hash và bố cục responsive. Typography của website dùng *Times New Roman*; hệ màu xoay quanh sắc xanh, nền sáng và nền xanh đêm. Không có trang tài liệu thứ ba được nhúng vào giao diện chính: hai màn hình trên là toàn bộ luồng điều hướng của website.
+Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướng theo hash và bố cục responsive. Typography của website dùng *Times New Roman*; hệ màu xoay quanh sắc xanh, nền sáng và nền xanh đêm. Trang chủ và Chức năng là hai màn hình giới thiệu; Trợ lý AI là trang làm việc riêng. GitHub Pages chỉ phục vụ giao diện tĩnh, không tự chạy model hay API.
 
 ## Bản đồ tài nguyên
 
@@ -31,7 +31,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 
 | Đường dẫn | Vai trò |
 |---|---|
-| [`index.html`](index.html) | Khung giao diện và hai màn hình Trang chủ / Chức năng |
+| [`index.html`](index.html) | Khung giao diện và hai màn hình giới thiệu Trang chủ / Chức năng |\n| [`assistant.html`](assistant.html) | Giao diện trợ lý AI dark workspace; cần API host đã cấu hình |\n| [`css/assistant.css`](css/assistant.css), [`js/assistant.js`](js/assistant.js) | Giao diện chat responsive và client cho `/v1/requests` |\n| [`js/assistant-config.js`](js/assistant-config.js) | Cấu hình API URL và actor ID không chứa secret |
 | [`css/openmind.css`](css/openmind.css) | Design tokens, theme sáng/tối, bố cục và responsive |
 | [`js/main.js`](js/main.js) | Chuyển màn hình, menu, theme và trạng thái điều hướng |
 | [`assets/svg-library/`](assets/svg-library/README.md) | Thư viện SVG dùng chung, phẳng, có registry nguồn |
@@ -53,7 +53,7 @@ Giao diện có **chế độ sáng/tối**, menu thả xuống, điều hướn
 | [`sources/`](sources/README.md) | Snapshot, submodule và tư liệu upstream để nghiên cứu |
 | [`CATALOG/`](CATALOG/index.json) | Catalog component, agent, nền tảng, dependency và khoảng trống |
 | [`CATALOG/system-manifest.json`](CATALOG/system-manifest.json) | Bản khai báo toàn hệ thống, namespace, nguồn chuẩn, lớp runtime, quyền hạn và vòng đời |
-| [`docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md`](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc tổng thể AI tạo sinh OpenMind: một entrypoint, 5 lớp, model, agent, bot, tri thức, governance và execution |
+| [`docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md`](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc tổng thể AI tạo sinh OpenMind: một entrypoint, 5 lớp, model, agent, bot, tri thức, governance và execution |\n| [`docs/OPENMIND_ASSISTANT_PRODUCT_BLUEPRINT.md`](docs/OPENMIND_ASSISTANT_PRODUCT_BLUEPRINT.md) | Audit baseline, phân lớp sản phẩm và lộ trình phát triển trợ lý AI P0–P7 |
 | [`docs/OPENMIND_UNIFIED_RUNTIME_HLD.md`](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | HLD chi tiết cho Unified Runtime: stage 0–7, control/data/feedback flow, contracts và roadmap P0–P7 |
 | [`docs/`](docs/README.md) | Mục lục tài liệu: kiến trúc, audit, governance, review nguồn và lộ trình |
 | [`configs/`](configs/README.md) | Profile cấu hình mẫu và ranh giới vận hành |
