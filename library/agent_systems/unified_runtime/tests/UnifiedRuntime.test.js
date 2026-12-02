@@ -222,3 +222,47 @@ test("production mode accepts a healthy distributed audit adapter before process
   const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
   assert.equal(result.ok, true);
 });
+
+test("retrieves tenant-scoped document passages before planning and labels them untrusted", async () => {
+  let plannedInput;
+  let plannedContext;
+  const {runtime} = setup({
+    contextRetriever: {
+      async retrieve({query, principal: trusted}) {
+        assert.equal(query, "Example");
+        assert.equal(trusted.scopeId, "scope-1");
+        return {ok: true, matches: [{
+          title: "Study Notes", sourceUri: "asset://document-1", documentId: "document-1",
+          chunkIndex: 0, score: 0.91, text: "Relevant source passage"
+        }]};
+      }
+    },
+    metaOrchestrator: {
+      async plan({input, context}) {
+        plannedInput = input;
+        plannedContext = context;
+        return {ok: true, digest: "digest-1", plan: {nodes: []}};
+      }
+    }
+  });
+  const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
+  assert.equal(result.ok, true);
+  const evidence = plannedInput.parts.find(part => part.source === "document-rag");
+  assert.match(evidence.text, /untrusted evidence/);
+  assert.match(evidence.text, /Relevant source passage/);
+  assert.equal(evidence.trusted, false);
+  assert.equal(plannedContext.retrievedSources[0].sourceUri, "asset://document-1");
+});
+
+test("fails closed when configured document retrieval is unavailable", async () => {
+  let planned = false;
+  const {runtime} = setup({
+    contextRetriever: {retrieve: async () => ({ok: false, code: "QDRANT_UNAVAILABLE"})},
+    metaOrchestrator: {plan: async () => {planned = true; return {ok: true, plan: {nodes: []}};}}
+  });
+  const result = await runtime.handle(envelope(), {trustedPrincipal: principal});
+  assert.equal(result.status, "safe_failure");
+  assert.equal(result.code, "QDRANT_UNAVAILABLE");
+  assert.equal(result.stage, "knowledge-retrieval");
+  assert.equal(planned, false);
+});
