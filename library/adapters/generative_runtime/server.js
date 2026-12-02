@@ -130,8 +130,7 @@ export function createGenerativeApiServer({
   const buckets = new Map();
   const server = http.createServer(async (request, response) => {
     const origin = request.headers.origin;
-    if (origin) {
-      if (!originSet.has(origin)) return json(response, 403, {ok: false, code: "CORS_ORIGIN_NOT_ALLOWED"});
+    if (origin && originSet.has(origin)) {
       response.setHeader("access-control-allow-origin", origin);
       response.setHeader("access-control-allow-credentials", "true");
       response.setHeader("access-control-expose-headers", "content-type,content-length,content-disposition");
@@ -142,7 +141,8 @@ export function createGenerativeApiServer({
       const allowedPath = (preflightUrl.pathname === "/v1/requests" && preflightUrl.search === "") ||
         preflightUrl.pathname === "/v1/assets" ||
         /^\/v1\/assets\/[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(preflightUrl.pathname);
-      if (!origin || !allowedPath) return json(response, 404, {ok: false, code: "CORS_PREFLIGHT_ROUTE_NOT_FOUND"});
+      if (!origin || !originSet.has(origin)) return json(response, 403, {ok: false, code: "CORS_ORIGIN_NOT_ALLOWED"});
+      if (!allowedPath) return json(response, 404, {ok: false, code: "CORS_PREFLIGHT_ROUTE_NOT_FOUND"});
       response.writeHead(204, {
         "access-control-allow-methods": "GET, POST, OPTIONS",
         "access-control-allow-headers": "content-type, accept, x-file-name",
