@@ -146,7 +146,7 @@ export async function createHostAdapter({env = process.env} = {}) {
       return getAsset(input);
     },
     async ingestDocument(input) {
-      if (!ragEnabled || typeof ingestDocument !== "function") return {ok: false, status: "unavailable", code: "DOCUMENT_RAG_DISABLED"};
+      if (!ragEnabled || typeof ingestDocument !== "function") return null;
       return ingestDocument(input);
     },
     runtimeOptions: {
