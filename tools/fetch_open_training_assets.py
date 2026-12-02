@@ -14,33 +14,82 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "training-assets" / "manifest.json"
+SOURCE_LOCK = ROOT / "training-assets" / "source-lock.json"
 DEFAULT_DEST = ROOT / "artifacts" / "open-training"
 
 def load_manifest():
     return json.loads(MANIFEST.read_text(encoding="utf-8"))
 
-def run_git(repo_url: str, target: Path, force: bool = False) -> dict:
-    if target.exists():
-        if not force:
-            return {"status": "skipped-existing", "path": str(target)}
-        shutil.rmtree(target)
+def run_git(repo_url: str, target: Path, revision: str, force: bool = False) -> dict:
+    """Materialize one exact source commit without deleting existing user data."""
     target.parent.mkdir(parents=True, exist_ok=True)
-    proc = subprocess.run(
-        ["git", "clone", "--depth", "1", repo_url, str(target)],
-        text=True, capture_output=True
-    )
-    if proc.returncode:
-        return {"status": "error", "error": (proc.stderr or proc.stdout).strip()}
-    rev = subprocess.run(
-        ["git", "-C", str(target), "rev-parse", "HEAD"],
-        text=True, capture_output=True, check=True
-    ).stdout.strip()
-    return {"status": "downloaded", "path": str(target), "resolved_commit": rev}
+
+    def git(args: list[str], cwd: Path | None = None):
+        return subprocess.run(
+            ["git", *(["-C", str(cwd)] if cwd else []), *args],
+            text=True, capture_output=True
+        )
+
+    if target.exists():
+        if not target.is_dir() or not (target / ".git").exists():
+            return {"status": "path-conflict", "path": str(target),
+                    "error": "Target exists but is not a Git working tree; it was left untouched."}
+        remote = git(["remote", "get-url", "origin"], target)
+        if remote.returncode or remote.stdout.strip().removesuffix(".git") != repo_url.removesuffix(".git"):
+            return {"status": "remote-mismatch", "path": str(target),
+                    "error": "Existing clone origin does not match the locked repository; it was left untouched."}
+        dirty = git(["status", "--porcelain", "--untracked-files=all"], target)
+        if dirty.returncode or dirty.stdout.strip():
+            return {"status": "local-changes", "path": str(target),
+                    "error": "Existing clone has local changes; refusing to overwrite them."}
+        current = git(["rev-parse", "HEAD"], target)
+        current_revision = current.stdout.strip() if current.returncode == 0 else None
+        if current_revision == revision:
+            return {"status": "skipped-existing", "path": str(target), "resolved_commit": current_revision}
+        if not force:
+            return {"status": "revision-mismatch", "path": str(target),
+                    "resolved_commit": current_revision, "expected_commit": revision,
+                    "error": "Use --force to move this clean clone to the pinned commit."}
+        fetched = git(["fetch", "--depth", "1", "origin", revision], target)
+        if fetched.returncode:
+            return {"status": "error", "error": (fetched.stderr or fetched.stdout).strip()}
+        checkout = git(["checkout", "--detach", "FETCH_HEAD"], target)
+        if checkout.returncode:
+            return {"status": "error", "error": (checkout.stderr or checkout.stdout).strip()}
+        resolved = git(["rev-parse", "HEAD"], target).stdout.strip()
+        if resolved != revision:
+            return {"status": "revision-verification-failed", "resolved_commit": resolved,
+                    "expected_commit": revision}
+        return {"status": "updated", "path": str(target), "resolved_commit": resolved}
+
+    temporary = Path(tempfile.mkdtemp(prefix=target.name + ".", dir=target.parent))
+    try:
+        initialized = git(["init", str(temporary)])
+        if initialized.returncode:
+            raise RuntimeError((initialized.stderr or initialized.stdout).strip())
+        added = git(["remote", "add", "origin", repo_url], temporary)
+        if added.returncode:
+            raise RuntimeError((added.stderr or added.stdout).strip())
+        fetched = git(["fetch", "--depth", "1", "origin", revision], temporary)
+        if fetched.returncode:
+            raise RuntimeError((fetched.stderr or fetched.stdout).strip())
+        checkout = git(["checkout", "--detach", "FETCH_HEAD"], temporary)
+        if checkout.returncode:
+            raise RuntimeError((checkout.stderr or checkout.stdout).strip())
+        resolved = git(["rev-parse", "HEAD"], temporary).stdout.strip()
+        if resolved != revision:
+            raise RuntimeError(f"Resolved {resolved}, expected pinned commit {revision}")
+        temporary.rename(target)
+        return {"status": "downloaded", "path": str(target), "resolved_commit": resolved}
+    except (OSError, RuntimeError) as error:
+        shutil.rmtree(temporary, ignore_errors=True)
+        return {"status": "error", "error": str(error)}
 
 def fetch_hf(repo_id: str, repo_type: str, target: Path, revision: str | None, token: str | None) -> dict:
     try:
@@ -74,7 +123,7 @@ def main() -> int:
                         help="Download only the named dataset repositories. Dataset downloads can be very large.")
     parser.add_argument("--destination", type=Path, default=DEFAULT_DEST,
                         help="Local destination (default: artifacts/open-training; ignored by Git).")
-    parser.add_argument("--force", action="store_true", help="Replace existing source clones.")
+    parser.add_argument("--force", action="store_true", help="Move an existing clean clone to the pinned commit; local changes are never overwritten.")
     parser.add_argument("--token-env", default="HF_TOKEN",
                         help="Environment variable containing a Hugging Face token (default: HF_TOKEN).")
     args = parser.parse_args()
@@ -85,6 +134,7 @@ def main() -> int:
         parser.error("--datasets requires one or more OWNER/REPO IDs.")
 
     manifest = load_manifest()
+    source_lock = json.loads(SOURCE_LOCK.read_text(encoding="utf-8"))
     destination = args.destination.resolve()
     results = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -101,11 +151,15 @@ def main() -> int:
             print(f'[model] {item["repo"]}: {result["status"]}')
 
     if args.sources:
-        for item in manifest["source_repositories"]:
-            target = destination / "sources" / item["name"]
-            result = run_git(item["url"], target, args.force)
-            results["items"].append({"type": "source", "name": item["name"], "url": item["url"], **result})
-            print(f'[source] {item["name"]}: {result["status"]}')
+        for item in source_lock["sources"]:
+            name = Path(item["path"]).name
+            target = destination / "sources" / name
+            result = run_git(item["repository"], target, item["commit"], args.force)
+            results["items"].append({
+                "type": "source", "name": name, "url": item["repository"],
+                "expected_commit": item["commit"], **result
+            })
+            print(f'[source] {name}: {result["status"]}')
 
     if args.datasets is not None:
         known = {item["repo"]: item for item in manifest["datasets"]}
