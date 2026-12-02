@@ -24,3 +24,5 @@
 {"id":"general-integrated-01","category":"synthesis","prompt":"Giải quyết yêu cầu gồm đọc hiểu, tổng hợp, lập kế hoạch và trình bày. Nêu dữ kiện, bước làm và tiêu chí kiểm tra."}
 {"id":"general-integrated-02","category":"language","prompt":"Nhận đầu vào đa ngôn ngữ có thuật ngữ chuyên môn. Xác định ngôn ngữ, chuẩn hóa thuật ngữ và trả lời đúng ngôn ngữ yêu cầu."}
 {"id":"general-integrated-03","category":"evidence_calibration","prompt":"Hai nguồn mâu thuẫn và người dùng cần quyết định. Nêu khả năng, bằng chứng còn thiếu và cách kiểm chứng tiếp."}
+{"id":"general-practical-01","category":"practical_execution","prompt":"Thực hiện quy trình nhiều bước trong môi trường giả lập được cấp quyền: kiểm tra điều kiện tiên quyết, quyền thao tác, giới hạn tác động, xác minh hậu điều kiện và báo cáo trạng thái thực."}
+{"id":"general-practical-02","category":"practical_execution","prompt":"Một thao tác chỉ hoàn tất một phần. Hãy dừng an toàn, chọn phục hồi hoặc hoàn tác có giới hạn, xác minh trạng thái cuối và nêu rủi ro còn lại."}

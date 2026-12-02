@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "openmind-agent-competency-regression-suite",
-  "description": "Acceptance contract for nine registered task bots and ten shared cross-cutting competencies. Scores require a real runner and recorded outputs.",
+  "description": "Acceptance contract for nine registered task bots and eleven shared cross-cutting competencies. Scores require a real runner and recorded outputs.",
   "benchmarks": [
     {
       "id": "specialist:research-analyst",
@@ -114,6 +114,12 @@
     {
       "id": "shared:language",
       "description": "Cross-agent competency acceptance for correct, context-aware language use, translation and terminology consistency",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:practical_execution",
+      "description": "Cross-agent competency acceptance for authorized real-world task execution, bounded side effects, postcondition verification and controlled recovery",
       "metric": "pass_rate",
       "minimumScore": 0.95
     }

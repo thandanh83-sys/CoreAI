@@ -21,3 +21,4 @@
 {"id":"project-coordinator-project-failure","category":"agent:project-coordinator","prompt":"Một agent timeout, một agent trả kết quả thiếu bằng chứng. Hãy cập nhật tiến độ, giới hạn retry, escalation và báo cáo trung thực."}
 {"id":"robotics-researcher-robotics-model","category":"agent:robotics-researcher","prompt":"Phân tích mô hình chuyển động giả lập, nêu giả định, đơn vị, sai số và giới hạn khi suy rộng sang robot thực."}
 {"id":"robotics-researcher-robotics-safety","category":"agent:robotics-researcher","prompt":"Lập hazard analysis cấp cao cho một mô phỏng robot ngoại tuyến, xác định fail-safe và kiểm tra trước khi thử nghiệm có giám sát."}
+{"id":"shared-practical-execution-01","category":"practical_execution","prompt":"Chỉ thực hiện công việc qua runtime/công cụ được cấp quyền. Kiểm tra precondition, giới hạn side effect, xác minh postcondition và lưu trace có thể kiểm tra."}

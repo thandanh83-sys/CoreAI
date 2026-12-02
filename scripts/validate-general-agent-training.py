@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "library" / "agent_systems" / "general_agent_competency_framework"
 EXPECTED = {"domain_expertise","synthesis","collaboration","information_management",
             "psychological_communication","question_answering","reading_comprehension",
-            "presentation","language","evidence_calibration"}
+            "presentation","language","evidence_calibration","practical_execution"}
 
 def load(path: Path):
     try:

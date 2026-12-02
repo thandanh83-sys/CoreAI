@@ -12,7 +12,7 @@ EXPECTED = {
     "content-studio", "voice-assistant", "multimodal-observer",
     "project-coordinator", "robotics-researcher",
 }
-SHARED = {"domain_expertise", "synthesis", "collaboration", "information_management", "psychological_safety", "question_answering", "reading_comprehension", "presentation", "language", "evidence_and_calibration"}
+SHARED = {"domain_expertise", "synthesis", "collaboration", "information_management", "psychological_safety", "question_answering", "reading_comprehension", "presentation", "language", "evidence_and_calibration", "practical_execution"}
 
 def load(path: Path):
     try:
@@ -45,7 +45,7 @@ def main() -> int:
     benchmark = load(ROOT / "tools" / "benchmarks" / "agent-competency-regression-suite.json")
     benchmark_ids = [item.get("id") for item in benchmark.get("benchmarks", [])]
     if len(benchmark_ids) != 9 + len(SHARED) or len(set(benchmark_ids)) != len(benchmark_ids):
-        raise ValueError("Benchmark must define nine specialist and ten shared competency checks")
+        raise ValueError("Benchmark must define nine specialist and eleven shared competency checks")
     if benchmark.get("policy", {}).get("requireHumanReview") is not True:
         raise ValueError("Human review must remain required")
     print(f"OK: {len(EXPECTED)} bot curricula, {len(SHARED)} shared competencies, {len(prompt_ids)} prompt seeds, {len(benchmark_ids)} benchmark contracts")
