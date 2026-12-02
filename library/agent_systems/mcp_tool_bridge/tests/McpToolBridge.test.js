@@ -1,0 +1,54 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {McpToolBridge} from "../index.js";
+
+const principal={type:"user",id:"user-1",tenantId:"tenant-1"};
+
+test("discovery only exposes explicitly allowlisted tools with local policies",async()=>{
+ const bridge=new McpToolBridge({
+  transport:{listTools:async()=>[{name:"read_file",description:"Read a file"},{name:"delete_file",description:"Delete"},{name:"unreviewed",description:"Unknown"}],callTool:async()=>({})},
+  authorize:async()=>true,allowedTools:["read_file","delete_file"],
+  policies:{read_file:{effect:"read"},delete_file:{effect:"write"}}
+ });
+ const result=await bridge.discover({principal,scopeId:"tenant-1"});
+ assert.deepEqual(result.tools.map(item=>item.name),["read_file","delete_file"]);
+ assert.equal(result.tools[1].approvalRequired,true);
+});
+
+test("read calls are authorized and write calls fail closed without approval verifier",async()=>{
+ let calls=0;
+ const bridge=new McpToolBridge({
+  transport:{listTools:async()=>[],callTool:async()=>{calls++;return {content:[{type:"text",text:"ok"}]};}},
+  authorize:async()=>true,allowedTools:["read_file","delete_file"],
+  policies:{read_file:{effect:"read"},delete_file:{effect:"write"}}
+ });
+ const read=await bridge.call({name:"read_file",arguments:{path:"README.md"},principal,scopeId:"tenant-1",requestId:"req-12345678"});
+ assert.equal(read.ok,true);
+ const write=await bridge.call({name:"delete_file",arguments:{path:"README.md"},principal,scopeId:"tenant-1",requestId:"req-12345678"});
+ assert.equal(write.code,"MCP_APPROVAL_VERIFIER_UNAVAILABLE");
+ assert.equal(calls,1);
+});
+
+test("write call requires explicit approval and authorization; unknown tools are denied",async()=>{
+ let approved=false;
+ const bridge=new McpToolBridge({
+  transport:{listTools:async()=>[],callTool:async()=>({ok:true})},
+  authorize:async()=>true,verifyApproval:async()=>approved,
+  allowedTools:["write_file"],policies:{write_file:{effect:"write"}}
+ });
+ const input={name:"write_file",arguments:{path:"note.txt"},principal,scopeId:"tenant-1",requestId:"req-12345678"};
+ assert.equal((await bridge.call(input)).code,"MCP_APPROVAL_REQUIRED");
+ approved=true;
+ assert.equal((await bridge.call(input)).ok,true);
+ assert.equal((await bridge.call({...input,name:"run_shell"})).code,"MCP_TOOL_NOT_ALLOWLISTED");
+});
+
+test("denies unauthorized MCP calls and rejects oversized arguments",async()=>{
+ const bridge=new McpToolBridge({
+  transport:{listTools:async()=>[],callTool:async()=>({})},
+  authorize:async()=>false,allowedTools:["read_file"],policies:{read_file:{effect:"read"}}
+ });
+ const base={name:"read_file",principal,scopeId:"tenant-1",requestId:"req-12345678"};
+ assert.equal((await bridge.call({...base,arguments:{}})).code,"MCP_TOOL_NOT_AUTHORIZED");
+ assert.equal((await bridge.call({...base,arguments:{payload:"x".repeat(70000)}})).code,"MCP_ARGUMENTS_TOO_LARGE");
+});
