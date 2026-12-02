@@ -273,6 +273,11 @@ async function uploadAttachment(file) {
       elements.voiceStatus.textContent = friendlyError(stored, upload.status);
       return;
     }
+    if (mediaType === "document" && stored.ingestion && stored.ingestion.ok !== true) {
+      elements.voiceStatus.textContent = "Tệp đã tải lên nhưng chưa được lập chỉ mục: " + (stored.ingestion.code || "RAG_UNAVAILABLE");
+    } else if (mediaType === "document" && stored.ingestion?.ok === true) {
+      elements.voiceStatus.textContent = "Đã thêm tài liệu vào kho tri thức…";
+    }
     const instruction = mediaType === "image"
       ? "Hãy phân tích hình ảnh người dùng gửi. Chỉ mô tả điều có thể quan sát và nêu rõ điểm không chắc chắn."
       : "Hãy đọc và phân tích tài liệu người dùng gửi. Trích dẫn tên tài liệu và các đoạn nội dung liên quan khi có thể.";
