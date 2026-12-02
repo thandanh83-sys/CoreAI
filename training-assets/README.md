@@ -5,7 +5,7 @@ This directory defines a **local acquisition workflow** for the research project
 ## What is downloaded
 
 - Selected model repositories from Hugging Face, pinned to the manifest revisions.
-- Training/framework source repositories from their official GitHub URLs, cloned at the current default branch when the command runs. The resolved Git commit is recorded in the report.
+- The 12 training/data-preparation source repositories listed in `source-lock.json`, fetched at their exact pinned Git commits. The resolved commit is checked against the lock before the source is accepted.
 - Datasets only when individually requested by repository ID.
 
 **This workflow does not put binary weights, checkpoints, datasets or cloned third-party source trees into Git.** Downloads go under `artifacts/open-training/`, which is Git-ignored.
@@ -73,7 +73,7 @@ artifacts/open-training/
   download-report.json
 ```
 
-Override it with `--destination /path/to/storage`. Existing source clones are skipped; pass `--force` to replace them. Each run writes a report with status, local path and resolved revision/commit. Failed repositories are reported individually and the process exits non-zero if any item failed.
+Override it with `--destination /path/to/storage`. Existing source clones at the expected commit are skipped. A mismatched clone is only moved to the pinned commit with `--force` when its origin matches and its working tree is clean. Local modifications, unrelated folders and remote mismatches are never deleted or overwritten. Each run writes a report with status, local path and resolved revision/commit. Failed repositories are reported individually and the process exits non-zero if any item failed.
 
 ## License and compatibility rules
 
