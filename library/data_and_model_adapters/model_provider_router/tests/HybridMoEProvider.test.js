@@ -14,32 +14,32 @@ test("Hybrid MoE provider registers and routes generation through the router",as
   let request;
   const provider=createHybridMoEProvider({fetchImpl:async(url,init)=>{
     request={url,body:JSON.parse(init.body)};
-    return {ok:true,json:async()=>({model:"openmind-hybrid-moe",choices:[{message:{content:"Xin chào"},finish_reason:"stop"}],usage:{prompt_tokens:2,completion_tokens:2}})};
+    return {ok:true,json:async()=>({model:"openmind-om0-hybrid-moe",choices:[{message:{content:"Xin chào"},finish_reason:"stop"}],usage:{prompt_tokens:2,completion_tokens:2}})};
   }});
   const router=new ModelProviderRouter({providers:[provider]});
-  const result=await router.invoke({prompt:"Hello",systemPrompt:"Reply Vietnamese"},{operation:"generate-text",model:"openmind-hybrid-moe",requiredCapabilities:["text-generation"]});
-  assert.equal(result.ok,true); assert.equal(result.providerId,"openmind-hybrid-moe");
+  const result=await router.invoke({prompt:"Hello",systemPrompt:"Reply Vietnamese"},{operation:"generate-text",model:"openmind-om0-hybrid-moe",requiredCapabilities:["text-generation"]});
+  assert.equal(result.ok,true); assert.equal(result.providerId,"openmind-om0-hybrid-moe");
   assert.equal(result.result.text,"Xin chào"); assert.equal(request.url,"http://127.0.0.1:8770/v1/chat/completions");
-  assert.equal(request.body.model,"openmind-hybrid-moe");
+  assert.equal(request.body.model,"openmind-om0-hybrid-moe");
 });
 
 test("Hybrid MoE provider health check reports the registered model",async()=>{
- const provider=createHybridMoEProvider({fetchImpl:async()=>({ok:true,json:async()=>({data:[{id:"openmind-hybrid-moe"}]})})});
+ const provider=createHybridMoEProvider({fetchImpl:async()=>({ok:true,json:async()=>({data:[{id:"openmind-om0-hybrid-moe"}]})})});
  const result=await provider.healthCheck();
  assert.equal(result.ok,true); assert.equal(result.modelAvailable,true);
 });
 
 
 test("GenerativeAI consumes Hybrid MoE through the registered ModelProviderRouter",async()=>{
- const provider=createHybridMoEProvider({fetchImpl:async()=>({ok:true,json:async()=>({model:"openmind-hybrid-moe",choices:[{message:{content:"Kết quả từ Hybrid"}}]})})});
+ const provider=createHybridMoEProvider({fetchImpl:async()=>({ok:true,json:async()=>({model:"openmind-om0-hybrid-moe",choices:[{message:{content:"Kết quả từ Hybrid"}}]})})});
  const router=new ModelProviderRouter({providers:[provider]});
- const ai=new GenerativeAI({router,model:"openmind-hybrid-moe"});
+ const ai=new GenerativeAI({router,model:"openmind-om0-hybrid-moe"});
  const result=await ai.generate({prompt:"Xin chào"});
- assert.equal(result.ok,true); assert.equal(result.providerId,"openmind-hybrid-moe"); assert.equal(result.text,"Kết quả từ Hybrid");
+ assert.equal(result.ok,true); assert.equal(result.providerId,"openmind-om0-hybrid-moe"); assert.equal(result.text,"Kết quả từ Hybrid");
 });
 
 test("runtime config selects Hybrid only when explicitly enabled",()=>{
  const standard=resolveOpenMindRuntimeConfig({}); assert.equal(standard.hybridMoE,false);
  const hybrid=resolveOpenMindRuntimeConfig({OPENMIND_HYBRID_MOE:"true"});
- assert.equal(hybrid.hybridMoE,true); assert.equal(hybrid.model,"openmind-hybrid-moe"); assert.equal(hybrid.baseURL,"http://127.0.0.1:8770/v1");
+ assert.equal(hybrid.hybridMoE,true); assert.equal(hybrid.model,"openmind-om0-hybrid-moe"); assert.equal(hybrid.baseURL,"http://127.0.0.1:8770/v1");
 });
