@@ -6,6 +6,7 @@ import {PostgresMediaAssetStore} from "/opt/openmind/library/data_and_model_adap
 import {MediaCapabilityRouter} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/index.js";
 import {createOpenAICompatibleMediaAdapters} from "/opt/openmind/library/data_and_model_adapters/media_capability_router/openai-compatible-media-adapters.js";
 import {createLocalSpeechAdapters, registerLocalSpeechAdapters} from "/opt/openmind/library/data_and_model_adapters/local_speech_adapter/index.js";
+import {DocumentRagPipeline, QdrantDocumentVectorStore, createDocumentRagContextRetriever, createMediaAssetRagIngestor} from "/opt/openmind/library/knowledge_systems/document_rag/index.js";
 import {IngressSecurityProxy} from "/opt/openmind/library/agent_systems/unified_runtime/ingress-security-proxy.js";
 
 async function loadRequiredModule(path, label) {
@@ -51,11 +52,18 @@ export async function createHostAdapter({env = process.env} = {}) {
   const auditLogger = new PostgresAuditLedger({pool});
 
   const mediaEnabled = env.OPENMIND_MEDIA_ENABLED === "true";
+  const ragEnabled = env.OPENMIND_RAG_ENABLED === "true";
+  if (ragEnabled && (!mediaEnabled || typeof executionHost.embedDocuments !== "function")) {
+    throw new Error("OPENMIND_RAG_ENABLED requires media storage and executionHost.embedDocuments()");
+  }
   if (env.OPENMIND_LOCAL_SPEECH_ENABLED === "true" && !mediaEnabled) {
     throw new Error("OPENMIND_LOCAL_SPEECH_ENABLED requires OPENMIND_MEDIA_ENABLED=true");
   }
   let mediaRouter = executionHost.mediaRouter || runtimeOptions.mediaRouter || null;
   let mediaAssetStore = null;
+  let documentRag = null;
+  let qdrantStore = null;
+  let ingestDocument = null;
   let storeAsset = typeof executionHost.storeAsset === "function" ? args => executionHost.storeAsset(args) : null;
   let getAsset = typeof executionHost.getAsset === "function" ? args => executionHost.getAsset(args) : null;
   if (mediaEnabled) {
@@ -100,6 +108,20 @@ export async function createHostAdapter({env = process.env} = {}) {
       registerLocalSpeechAdapters(mediaRouter, localSpeech, {priority: 100});
     }
     runtimeOptions.mediaRouter = mediaRouter;
+    if (ragEnabled) {
+      qdrantStore = new QdrantDocumentVectorStore({
+        baseURL: env.OPENMIND_QDRANT_URL,
+        collection: env.OPENMIND_QDRANT_COLLECTION || "openmind_documents",
+        apiKey: env.OPENMIND_QDRANT_API_KEY || null,
+        vectorSize: env.OPENMIND_EMBEDDING_DIMENSIONS ? Number(env.OPENMIND_EMBEDDING_DIMENSIONS) : null
+      });
+      documentRag = new DocumentRagPipeline({
+        embed: (texts, context) => executionHost.embedDocuments(texts, context),
+        vectorStore: qdrantStore
+      });
+      runtimeOptions.contextRetriever = createDocumentRagContextRetriever(documentRag);
+      ingestDocument = createMediaAssetRagIngestor({rag: documentRag, mediaRouter});
+    }
   } else if (mediaRouter) {
     runtimeOptions.mediaRouter = mediaRouter;
   }
@@ -123,6 +145,10 @@ export async function createHostAdapter({env = process.env} = {}) {
       if (!mediaEnabled || typeof getAsset !== "function") return null;
       return getAsset(input);
     },
+    async ingestDocument(input) {
+      if (!ragEnabled || typeof ingestDocument !== "function") return {ok: false, status: "unavailable", code: "DOCUMENT_RAG_DISABLED"};
+      return ingestDocument(input);
+    },
     runtimeOptions: {
       ...runtimeOptions,
       auditLogger,
@@ -143,6 +169,7 @@ export async function createHostAdapter({env = process.env} = {}) {
           mediaAssetStore ? await mediaAssetStore.healthCheck() :
           typeof executionHost.checkMediaStorage === "function" ? await executionHost.checkMediaStorage() :
           {ok: false, code: "MEDIA_ASSET_STORAGE_HEALTH_CHECK_REQUIRED"};
+        const ragReady = !ragEnabled ? {ok: true} : await qdrantStore.healthCheck();
         const runtimeReady = await runtime.checkReadiness({
           probeProviders: true,
           requireAudit: true,
@@ -152,12 +179,13 @@ export async function createHostAdapter({env = process.env} = {}) {
         });
         return {
           ready: ledgerReady.ok === true && identityReady.ok === true &&
-            executionReady.ok === true && mediaReady.ok === true && runtimeReady.ok === true,
+            executionReady.ok === true && mediaReady.ok === true && ragReady.ok === true && runtimeReady.ok === true,
           checks: {
             distributedAudit: ledgerReady.ok === true,
             identityProvider: identityReady.ok === true,
             executionExtensions: executionReady.ok === true,
             multimodalAssetStore: mediaReady.ok === true,
+            documentRag: ragReady.ok === true,
             runtime: runtimeReady.ok === true
           }
         };
