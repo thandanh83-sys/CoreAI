@@ -114,7 +114,7 @@ CI runs the full OM-0 test suite in a dedicated job that installs the CPU PyTorc
 
 ## Experimental Hybrid Transformer + MoE architecture
 
-`om0_hybrid_model.py` adds a second, isolated architecture experiment inspired by the supplied Hybrid Transformer design:
+`hybrid_moe_model.py` adds a second, isolated architecture experiment inspired by the supplied Hybrid Transformer design:
 
 - RMSNorm and RoPE positional rotation.
 - Causal scaled-dot-product attention.
@@ -129,7 +129,7 @@ The default vocabulary size is 259 so the model can use the existing OM-0 byte-t
 
 ### Current integration boundary
 
-This is deliberately an additive experiment, not a replacement for the stable `OpenMindDecoderLM` path. The existing `om0_training.py`, checkpoint schema, `om0_server.py` and provider-router defaults continue to use the original OM-0 model. The Hybrid model currently has forward, loss, backward and generation coverage in `test_openmind_lm.py`, but it is **not yet connected to a training CLI, checkpoint loader or HTTP serving endpoint**. It must not be advertised as a trained or runtime-ready model until those paths and their tests are implemented.
+This is deliberately an additive experiment, not a replacement for the stable `OpenMindDecoderLM` path. Hybrid has a separate CLI (`hybrid_moe_lm.py`), training/checkpoint lifecycle (`hybrid_moe_training.py`), loopback inference server (`hybrid_moe_server.py`) and provider adapter (`model_provider_router/hybrid-moe-provider.js`). `ModelProviderRouter` and `GenerativeAI` have adapter-level tests, and `createOpenMindRuntime()` can register the Hybrid provider when `OPENMIND_HYBRID_MOE=true`. The default runtime remains unchanged unless explicitly configured. This proves a local integration path, not a completed end-to-end production deployment or a trained model.
 
 The JavaScript Unified Generative Runtime remains the application orchestrator for Agents, Bots, Masters, Experts, Skills, Prompts, knowledge and governance. A model architecture is only a foundation-model implementation; it does not replace those registries or grant Agent execution permissions.
 
