@@ -2,7 +2,7 @@
 
 ## Model boundary
 
-Hybrid MoE is a separate experimental decoder-only model with model ID `openmind-hybrid-moe`, byte tokenizer ID `openmind-byte-v1`, and checkpoint schema 1. It does not load, modify, convert or overwrite OM-0 checkpoints. OM-0 remains unchanged.
+Hybrid MoE is a separate experimental decoder-only model with model ID `openmind-om0-hybrid-moe`, byte tokenizer ID `openmind-byte-v1`, and checkpoint schema 1. It does not load, modify, convert or overwrite OM-0 checkpoints. OM-0 remains unchanged.
 
 The implementation includes RMSNorm, RoPE, low-rank latent KV projection (MLA-inspired; K/V are expanded for attention and a compressed latent KV cache is **not** implemented), SwiGLU shared experts, top-k routed experts and a load-balancing auxiliary loss. It is a small research model, not a reproduction of DeepSeek-V3/R1 and not a merge of Claude/DeepSeek weights.
 
@@ -54,7 +54,7 @@ import {createHybridMoEProvider} from "../data_and_model_adapters/model_provider
 const router = new ModelProviderRouter({providers:[createHybridMoEProvider()]});
 const generated = await router.invoke(
   {systemPrompt:"Answer in Vietnamese.",prompt:"Giải thích mạng nơ-ron."},
-  {operation:"generate-text",model:"openmind-hybrid-moe",requiredCapabilities:["text-generation"]}
+  {operation:"generate-text",model:"openmind-om0-hybrid-moe",requiredCapabilities:["text-generation"]}
 );
 ```
 
