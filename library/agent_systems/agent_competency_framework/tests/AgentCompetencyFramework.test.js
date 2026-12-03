@@ -46,17 +46,10 @@ test("framework rejects malformed curricula and invalid instruction limits", () 
   assert.throws(() => framework.getProfile(" "), /botId/);
 });
 
-test("UnifiedBotRuntime injects competency guidance into real model requests", async () => {
-  let captured = "";
-  const runtime = new UnifiedBotRuntime({
-    bots:[{id:"study-tutor",name:"Study Tutor",mission:"Teach clearly.",roles:["teacher"],workflow:["explain"]}],
-    competencyFramework:framework,
-    conversation:{reply:async ({systemPrompt}) => { captured = systemPrompt; return {ok:true,message:"Đã giải thích."}; }}
-  });
-  const status = runtime.getBotStatus("study-tutor");
-  assert.equal(status.competencyTraining.status, "CURRICULUM_READY_TRAINING_NOT_VERIFIED");
-  const result = await runtime.run({botId:"study-tutor",input:{question:"Giải thích phương trình bậc nhất."}});
-  assert.equal(result.ok, true);
-  assert.match(captured, /OPENMIND COMPETENCY CURRICULUM/);
-  assert.match(captured, /Giải thích theo bước/);
+test("bot competency curriculum is reference material and cannot start a bot runtime", () => {
+  assert.match(framework.buildSystemInstructions("study-tutor"), /Giải thích theo bước/);
+  assert.throws(
+    () => new UnifiedBotRuntime({ bots: [{ id: "study-tutor" }], competencyFramework: framework }),
+    error => error?.code === "SINGLE_INTELLIGENCE_ONLY"
+  );
 });
