@@ -94,6 +94,6 @@ npm --prefix library test
 python -m unittest discover -s library/foundation_models -p 'test_*.py' -v
 ~~~
 
-Bài nghiệm thu offline phải chạy trên máy đã cài dependency và checkpoint thật: ngắt mạng, khởi động lại ứng dụng, chạy ai:health và ai:ask, kiểm tra history/memory đã lưu, kiểm tra STT/TTS local nếu bật, sau đó giám sát egress. Kiểm thử code không tự chứng minh môi trường người dùng không phát sinh lưu lượng mạng. Nghiệm thu hiện tại chỉ áp dụng cho luồng văn bản; không chạy hoặc bật kiểm thử STT/TTS, vision hay video khi các modality này vẫn ở trạng thái FROZEN.
+Bài nghiệm thu offline phải chạy trên máy đã cài dependency và checkpoint thật: ngắt mạng, khởi động lại ứng dụng, chạy ai:health và ai:ask, kiểm tra history/memory đã lưu, sau đó giám sát egress. Không kiểm thử hoặc bật STT/TTS, vision hay video vì các modality này đang FROZEN. Kiểm thử code không tự chứng minh môi trường người dùng không phát sinh lưu lượng mạng.
 
-**Trạng thái trung thực:** mã runtime và đường đi nội bộ đã được chuyển sang local stdio; repository không có checkpoint OM-0 đã huấn luyện, chưa chứng minh chất lượng hội thoại, vision local hoặc bài thử nghiệm ngắt Internet trên máy đích.
+**Trạng thái trung thực:** mã runtime và đường đi nội bộ đã được chuyển sang local stdio; repository không có checkpoint OM-0 đã huấn luyện, chưa chứng minh chất lượng hội thoại hoặc bài thử nghiệm ngắt Internet trên máy đích. VLM và speech entrypoints đã bị khóa, không thuộc runtime hiện tại.
