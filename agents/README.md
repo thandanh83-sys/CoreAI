@@ -1,29 +1,27 @@
-# Agents
+# Agents and Task-Bot References
 
-> OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
+> OpenMind · One intelligence core · Text-only runtime
 
-## Tổng quan
+## Scope
 
-Danh mục task bot và tài nguyên agent; chín bot profile được khai báo trong `agents/bots/registry.json` và được UnifiedBotRuntime quản lý.
+The `agents/` tree contains identity and capability metadata. The nine entries in `agents/bots/registry.json` are **reference-only task-bot profiles**; they are not nine running assistants.
 
-## Phạm vi và cách dùng
+Agent implementations may provide bounded deterministic functions or data to the one OpenMind core. They must not create independent model sessions, provider clients, bot-to-bot delegation or separate user-facing answers.
 
-Registry chỉ mô tả identity, mission và capability. Skill/Prompt là tài nguyên riêng. READY chỉ nói handler có thể nhận task; không chứng minh mọi adapter hoặc tool đã được cài.
+## Task-bot lifecycle
 
-## Liên kết và tích hợp
+- `UnifiedBotRuntime` is disabled in `CATALOG/index.json` and its component manifest.
+- Direct construction is rejected with `SINGLE_INTELLIGENCE_ONLY`.
+- Bot Skill/Prompt files remain available as reference and evaluation material only.
+- Explicit `botId` routing is rejected by the canonical runtime.
+- Audio, image and video profiles are frozen and cannot be enabled in the current scope.
 
-Runtime: `library/agent_systems/unified_bot_runtime/`; map Skill/Prompt: `agents/bots/skill-prompt-registry.json`; kiến trúc: `docs/OPENMIND_UNIFIED_RUNTIME_HLD.md`.
+## Canonical implementation
 
-## Trạng thái và nguyên tắc vận hành
+- One generative core: `library/agent_systems/generative_runtime/`
+- One Master: `createOpenMindMaster()`
+- One model: local `openmind-om0`
+- Deterministic tools: `library/capabilities/`, knowledge and memory components
+- Side effects: host authorization, policy, approval and HostAgent mediation
 
-Tool side effect, shell, repository write và external integration phải qua host authorization, sandbox và approval.
-
-## Kiểm tra
-
-Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
-
-```bash
-npm --prefix library test
-```
-
-Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.
+Run `npm --prefix library test` from the repository root. Tests establish code behavior, not model quality or production deployment.
