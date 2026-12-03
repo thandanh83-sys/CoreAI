@@ -31,14 +31,7 @@ function fixture({ authorize = async () => false } = {}) {
     request: async args => ({ ok: true, status: "delivered", payload: args.payload }),
     register: participant => participant
   };
-  const masterCouncil = {
-    resolveAll: () => [{ id: "master:knowledge", domain: "knowledge" }, { id: "master:quality", domain: "quality" }],
-    resolve: () => ({ id: "master:knowledge", domain: "knowledge" }),
-    listMasters: () => [{ id: "master:knowledge", domain: "knowledge" }, { id: "master:quality", domain: "quality" }],
-    planTogether: async goal => ({ ok: true, mode: "parallel-domain-planning", goal }),
-    runIndependent: async tasks => ({ ok: true, mode: "independent-master-execution", tasks })
-  };
-  return { runtime: new OpenMindIdentityRuntime({ identityRegistry, messageBus, masterCouncil, authorize }), participants };
+  return { runtime: new OpenMindIdentityRuntime({ identityRegistry, messageBus, authorize }), participants };
 }
 
 test("resolves stable file identity and its declared relationships", () => {
@@ -82,25 +75,36 @@ test("sends messages only after host authorization", async () => {
   assert.deepEqual(result.payload, { task: "lookup" });
 });
 
-test("parallel planning requires authorization and delegates to matched Masters", async () => {
-  const denied = fixture();
-  assert.equal((await denied.runtime.planAcrossDomains({
-    principal: { id: "user-1" }, goal: "research and review"
-  })).code, "PARALLEL_MASTER_PERMISSION_DENIED");
 
-  const allowed = fixture({ authorize: async ({ action }) => action === "master.plan.parallel" });
-  const result = await allowed.runtime.planAcrossDomains({
-    principal: { id: "user-1" }, goal: "research and review"
+
+test("legacy cross-Master operations fail closed without consulting host authorization", async () => {
+  let authorizationCalls = 0;
+  const { runtime } = fixture({
+    authorize: async () => { authorizationCalls += 1; return true; }
   });
-  assert.equal(result.mode, "parallel-domain-planning");
+  const parallel = await runtime.planAcrossDomains({
+    principal: { id: "user-1" },
+    goal: "research and review"
+  });
+  const independent = await runtime.runIndependentTasks({
+    principal: { id: "user-1" },
+    tasks: [{ id: "task-1", goal: "research" }]
+  });
+  assert.equal(parallel.code, "SINGLE_INTELLIGENCE_ONLY");
+  assert.equal(independent.code, "SINGLE_INTELLIGENCE_ONLY");
+  assert.equal(authorizationCalls, 0);
 });
 
-test("independent task execution requires authorization and propagates principal", async () => {
-  const { runtime } = fixture({ authorize: async ({ action }) => action === "master.task.delegate" });
-  const result = await runtime.runIndependentTasks({
-    principal: { id: "user-1" },
-    tasks: [{ id: "research", goal: "search", masterId: "master:knowledge" }]
-  });
-  assert.equal(result.mode, "independent-master-execution");
-  assert.equal(result.tasks[0].options.principal.id, "user-1");
+test("identity runtime rejects injected Master Council objects", () => {
+  const { runtime } = fixture();
+  const identityRegistry = runtime.identityRegistry;
+  const messageBus = runtime.messageBus;
+  assert.throws(
+    () => new OpenMindIdentityRuntime({
+      identityRegistry,
+      messageBus,
+      masterCouncil: { listMasters() {}, planTogether() {}, runIndependent() {} }
+    }),
+    error => error?.code === "SINGLE_INTELLIGENCE_ONLY"
+  );
 });
