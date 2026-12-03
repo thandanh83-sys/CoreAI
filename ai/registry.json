@@ -59,9 +59,9 @@
       "runtime": "library/agent_systems/unified_bot_runtime/index.js",
       "skills_root": "skills/task-bots/",
       "count": 9,
-      "lifecycle": "REGISTERED_WITH_LIVE_CAPABILITY_GATES_NOT_PRODUCTION_READINESS",
+      "lifecycle": "REFERENCE_ONLY_NO_RUNTIME_EXECUTION",
       "prompts_root": "prompts/task-bots/",
-      "skill_prompt_loader": "library/agent_systems/unified_bot_runtime/index.js#TaskBotSkillPromptLoader",
+      "skill_prompt_loader": "reference-only-not-loaded-into-runtime",
       "skill_prompt_activation_gate": {
         "registry_and_entry_status": [
           "APPROVED",
@@ -75,8 +75,10 @@
           "skill_id/prompt_id cross-reference"
         ],
         "current_registry_status": "DRAFT_REVIEW_REQUIRED",
-        "behavior": "Draft pairs are discoverable but are not read into a generation system prompt. Only a fully approved pair with matching frontmatter is injected as subordinate guidance; it cannot grant tools, permissions or execution authority."
-      }
+        "behavior": "Task-bot Skill/Prompt pairs remain research and evaluation references only. They are not loaded into a task-bot runtime and do not create separate assistants, sessions or model calls."
+      },
+      "runtime_status": "FROZEN_REFERENCE_ONLY",
+      "note": "Nine task-bot profiles, Skill and Prompt files are retained as reference/evaluation material. UnifiedBotRuntime is disabled and rejects construction with SINGLE_INTELLIGENCE_ONLY; no task-bot sessions, model clients or per-bot prompts are active."
     },
     "skills": {
       "root": "skills/",
