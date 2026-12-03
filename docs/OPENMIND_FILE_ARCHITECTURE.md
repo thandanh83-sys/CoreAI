@@ -1,5 +1,7 @@
 # OpenMind — Per-file Architecture Map
 
+> **Runtime scope note (2026-12-03):** This is a file-identity and inventory catalog, not an activation map. The canonical AI runtime is one `OpenMindMaster` with one OM-0 text model. Master Council/network code and task-bot modules are legacy reference code only; task-bot execution is disabled. Audio, image and video are FROZEN. File IDs and catalog entries never imply an active runtime participant.
+
 **Branch:** `main` · **Snapshot base:** `822a3804a14c544472f8203e5de1341c38833fd3` · **Verified:** 2026-12-02  
 **Coverage:** **1,060 tracked parent-repository file records** and **64 separately pinned submodule references**. The parent Git tree was complete and not truncated.
 
