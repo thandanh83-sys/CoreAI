@@ -337,6 +337,9 @@ export async function createOpenMindMaster(options = {}) {
   }
 
   let router = providedRouter || core.getService("modelProviderRouter");
+  if (!router && configuredProviders.length === 0) {
+    throw new Error("A single native openmind-om0 provider is required; a model-less Master is not a valid runtime.");
+  }
   if (router && configuredProviders.length) {
     throw new Error("Supply the existing canonical OM-0 router or its provider, not both.");
   }
