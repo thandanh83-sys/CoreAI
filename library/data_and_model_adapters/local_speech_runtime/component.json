@@ -36,6 +36,6 @@
     "host-installed-whisper-cpp",
     "host-installed-piper"
   ],
-  "status": "IMPLEMENTED_OPT_IN_LOCAL_BINARIES_AND_MODELS_REQUIRED",
-  "notes": "This component does not bundle binaries or model weights. Host must install trusted executables and model files, then explicitly register the adapters with MediaCapabilityRouter."
+  "status": "FROZEN_NOT_IN_SCOPE",
+  "notes": "Frozen by the current text-only product scope. Do not install binaries/models or register these adapters. Retained as reference code only; reactivation requires a separate architecture decision."
 }
