@@ -12,6 +12,19 @@ export class GenerativeConversation {
     if (!Number.isInteger(maxSessions) || maxSessions < 1 || maxSessions > 10000) throw new RangeError("maxSessions must be between 1 and 10000");
     if (!Number.isInteger(maxMessageChars) || maxMessageChars < 100 || maxMessageChars > 1000000) throw new RangeError("maxMessageChars must be between 100 and 1000000");
     this.generativeAI = generativeAI;
+    const registeredProviders = typeof generativeAI.router?.list === "function"
+      ? generativeAI.router.list({enabledOnly: false})
+      : null;
+    this.localOnly = Array.isArray(registeredProviders) &&
+      registeredProviders.length > 0 &&
+      registeredProviders.every(provider =>
+        provider?.localOnly === true &&
+        provider?.transport === "native-stdio" &&
+        Array.isArray(provider?.models) &&
+        provider.models.length > 0 &&
+        provider.models.every(model => model === "openmind-om0")
+      );
+    this.transport = this.localOnly ? "native-stdio" : "unverified";
     this.systemPrompt = systemPrompt.trim();
     this.maxHistoryMessages = maxHistoryMessages - (maxHistoryMessages % 2);
     this.maxSessions = maxSessions;
