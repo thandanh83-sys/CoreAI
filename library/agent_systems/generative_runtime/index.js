@@ -1479,7 +1479,7 @@ export class OpenMindGenerativeRuntime {
         message: "Task-bot selection is disabled; planning belongs to the one OpenMind core." };
     }
     if (!this.masterCouncil) {
-      return { ok: false, status: "unavailable", code: "MASTER_COUNCIL_UNAVAILABLE" };
+      return { ok: false, status: "unavailable", code: "OPENMIND_MASTER_UNAVAILABLE" };
     }
     const prepared = this._prepareGoal(goal, { botId, retrievalLimit });
     const result = await this.masterCouncil.plan(prepared.goal, options);
@@ -1498,7 +1498,7 @@ export class OpenMindGenerativeRuntime {
         message: "Task-bot selection is disabled; execution belongs to the one OpenMind core." };
     }
     if (!this.masterCouncil) {
-      return { ok: false, status: "unavailable", code: "MASTER_COUNCIL_UNAVAILABLE" };
+      return { ok: false, status: "unavailable", code: "OPENMIND_MASTER_UNAVAILABLE" };
     }
     const prepared = this._prepareGoal(goal, { botId, retrievalLimit });
     const result = await this.masterCouncil.run(prepared.goal, options);
