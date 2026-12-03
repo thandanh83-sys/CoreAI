@@ -94,13 +94,13 @@ export async function createOpenMindRuntime(options = {}) {
     maxTokens: nativeProviderOptions.maxTokens ?? config.maxTokens
   });
 
-  const [{ createOpenMindMasterNetwork, AgentRegistry }, { openMindCore }] = await Promise.all([
+  const [{ createOpenMindMaster, AgentRegistry }, { openMindCore }] = await Promise.all([
     import("../../agent_systems/registry.js"),
     import("../../core_systems/component_registry.js")
   ]);
   const selectedCore = core || openMindCore;
   const selectedRegistry = registry || AgentRegistry;
-  const master = await createOpenMindMasterNetwork({
+  const master = await createOpenMindMaster({
     registry: selectedRegistry, core: selectedCore, model: selectedModel, providers: [provider]
   });
 
