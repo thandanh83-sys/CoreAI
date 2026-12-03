@@ -70,6 +70,11 @@ export class OpenMindMaster {
   timeoutMs=0
  }={}) {
   if(typeof id!=="string"||!id.trim())throw new TypeError("master id is required");
+  if(id.trim()!=="openmind-master") {
+   const error=new Error("Only one canonical OpenMindMaster identity is permitted.");
+   error.code="SINGLE_INTELLIGENCE_ONLY";
+   throw error;
+  }
   if(capabilityCategories!==null&&(!Array.isArray(capabilityCategories)||!capabilityCategories.every(x=>typeof x==="string"&&x.trim())))throw new TypeError("capabilityCategories must be null or strings");
   if(capabilityPatterns!==null&&(!Array.isArray(capabilityPatterns)||!capabilityPatterns.every(x=>typeof x==="string"&&x.trim())))throw new TypeError("capabilityPatterns must be null or strings");
   if(!registry||typeof registry.listCapabilities!=="function"||typeof registry.dispatch!=="function") {
