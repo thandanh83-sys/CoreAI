@@ -1,14 +1,14 @@
 const CAPABILITIES = Object.freeze([
-  { id: "vision-understanding", domain: "vision", inputs: ["image"], outputs: ["description", "visual_qa"], providers: ["deepseek-vl2", "qwen-vl", "llava"], status: "adapter_required" },
-  { id: "document-ocr", domain: "document", inputs: ["image", "pdf", "document"], outputs: ["text", "layout", "tables", "math"], providers: ["deepseek-ocr", "paddleocr", "transformers-ocr"], status: "adapter_required" },
-  { id: "image-generation", domain: "image_generation", inputs: ["text"], outputs: ["image"], providers: ["janus-pro", "diffusers"], status: "adapter_required" },
-  { id: "code-intelligence", domain: "code", inputs: ["text", "repository"], outputs: ["code", "patch", "tests"], providers: ["openmind-native-om0", "deepseek-coder"], status: "adapter_required" },
-  { id: "formal-mathematics", domain: "formal_math", inputs: ["text", "lean"], outputs: ["lean_proof", "verification"], providers: ["deepseek-prover", "lean4"], status: "adapter_required" },
-  { id: "semantic-retrieval", domain: "retrieval", inputs: ["text", "image"], outputs: ["embedding", "ranked_results"], providers: ["sentence-transformers", "bge", "voyage-compatible"], status: "adapter_required" },
-  { id: "speech-recognition", domain: "speech", inputs: ["audio"], outputs: ["transcript"], providers: ["whisper", "transformers-asr"], status: "adapter_required" },
-  { id: "speech-synthesis", domain: "speech", inputs: ["text"], outputs: ["audio"], providers: ["piper", "transformers-tts"], status: "adapter_required" },
-  { id: "video-understanding", domain: "video", inputs: ["video"], outputs: ["transcript", "events", "summary"], providers: ["video-frame-sampler", "omni-model"], status: "adapter_required" },
-  { id: "computer-use", domain: "computer_use", inputs: ["screenshot", "task"], outputs: ["proposed_actions"], providers: ["vision-agent", "mcp"], status: "approval_required" }
+  { id: "vision-understanding", domain: "vision", inputs: ["image"], outputs: ["description", "visual_qa"], providers: [], status: "frozen" },
+  { id: "document-ocr", domain: "document", inputs: ["image", "pdf", "document"], outputs: ["text", "layout", "tables", "math"], providers: [], status: "frozen" },
+  { id: "image-generation", domain: "image_generation", inputs: ["text"], outputs: ["image"], providers: [], status: "frozen" },
+  { id: "code-intelligence", domain: "code", inputs: ["text", "repository"], outputs: ["code", "patch", "tests"], providers: ["openmind-native-om0"], status: "adapter_required" },
+  { id: "formal-mathematics", domain: "formal_math", inputs: ["text", "lean"], outputs: ["lean_proof", "verification"], providers: ["lean4"], status: "adapter_required" },
+  { id: "semantic-retrieval", domain: "retrieval", inputs: ["text", "image"], outputs: ["embedding", "ranked_results"], providers: [], status: "frozen" },
+  { id: "speech-recognition", domain: "speech", inputs: ["audio"], outputs: ["transcript"], providers: [], status: "frozen" },
+  { id: "speech-synthesis", domain: "speech", inputs: ["text"], outputs: ["audio"], providers: [], status: "frozen" },
+  { id: "video-understanding", domain: "video", inputs: ["video"], outputs: ["transcript", "events", "summary"], providers: [], status: "frozen" },
+  { id: "computer-use", domain: "computer_use", inputs: ["screenshot", "task"], outputs: ["proposed_actions"], providers: [], status: "frozen" }
 ]);
 
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -47,7 +47,9 @@ export class MultimodalCapabilityCatalog {
     }
     if (this.providers.has(id)) throw new Error("provider already registered: " + id);
     for (const capabilityId of capabilities) {
-      if (!this.get(capabilityId)) throw new Error("unknown capability: " + capabilityId);
+      const capability = this.get(capabilityId);
+      if (!capability) throw new Error("unknown capability: " + capabilityId);
+      if (capability.status === "frozen") throw new Error("capability is frozen: " + capabilityId);
     }
     this.providers.set(id, Object.freeze({ id, capabilities: [...capabilities], invoke }));
     return { id, capabilities: [...capabilities] };
@@ -63,6 +65,9 @@ export class MultimodalCapabilityCatalog {
   async invoke({ capabilityId, providerId, input, context = {} } = {}) {
     const capability = this.get(capabilityId);
     if (!capability) return { ok: false, status: "rejected", code: "UNKNOWN_CAPABILITY" };
+    if (capability.status === "frozen") {
+      return { ok: false, status: "unsupported", code: "CAPABILITY_FROZEN", capabilityId };
+    }
     const provider = this.providers.get(providerId);
     if (!provider || !provider.capabilities.includes(capabilityId)) {
       return { ok: false, status: "unsupported", code: "CAPABILITY_PROVIDER_UNAVAILABLE", capabilityId, providerId: providerId || null };
