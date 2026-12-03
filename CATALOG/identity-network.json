@@ -32,7 +32,7 @@
     "service_id": "identityRuntime",
     "implementation_file_id": "om-file:library/core_systems/identity_runtime.js",
     "class": "OpenMindIdentityRuntime",
-    "registered_by": "createOpenMindMaster() in library/agent_systems/registry.js; no independent Master network",
+    "registered_by": "Host-owned construction only; no automatic Master-network registration.",
     "identity_lookup": [
       "identify(reference)",
       "resolveIdentity(reference)",
@@ -209,9 +209,9 @@
       "built-in persistent permission store; permission resolution and authorization remain host-injected"
     ],
     "runtime_registration": {
-      "masters": "ONE_OPENMIND_MASTER_IS_COMPOSED_DIRECTLY; NO_MASTER_MESSAGE_BUS_PARTICIPANT",
-      "agents": "OPTIONAL_HOST_REGISTERED_DETERMINISTIC_CAPABILITY_HANDLERS; NOT_INDEPENDENT_AI_SESSIONS",
-      "bots": "REFERENCE_ONLY; NO_BOT_EXECUTION_PARTICIPANTS_OR_BOT_RUN_MESSAGES"
+      "masters": "Exactly one OpenMindMaster is composed by createOpenMindMaster(); no Master message-bus participant or promotion lifecycle.",
+      "agents": "Host-registered deterministic handlers may receive bounded messages; no independent AI session.",
+      "bots": "Reference-only. No bot execution participants, bot.run requests or per-bot model sessions."
     },
     "self_identification": {
       "api": "FileIdentityRegistry.identifySelf(import.meta.url); stableIdForPath(); getByStableId()",
@@ -6941,5 +6941,6 @@
     "internal_tree_entry_count": 159481,
     "tree_truncated_count": 0
   },
-  "master_count": 1
+  "master_count": 1,
+  "registered_by": "No Master network. The single OpenMindMaster is created by createOpenMindMaster(); OpenMindIdentityRuntime is a separate host-owned identity/message service when explicitly configured."
 }
