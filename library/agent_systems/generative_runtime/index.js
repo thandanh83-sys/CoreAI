@@ -1554,6 +1554,13 @@ export class OpenMindGenerativeRuntime {
     return this.plan(goal, options);
   }
 
+  async runCapabilities(tasks, options = {}) {
+    if (!this.capabilityRuntime || typeof this.capabilityRuntime.run !== "function") {
+      return { ok: false, status: "unavailable", code: "CAPABILITY_RUNTIME_UNAVAILABLE" };
+    }
+    return this.capabilityRuntime.run(tasks, options);
+  }
+
   async runIndependent() {
     return { ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
       message: "Independent master execution is disabled; one OpenMind core owns the task." };
