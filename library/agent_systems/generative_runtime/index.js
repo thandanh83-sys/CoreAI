@@ -1719,6 +1719,9 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     }
   }
 
+  const resolvedConversation = options.conversation || core.getService("generativeConversation") || null;
+  if (resolvedConversation) requireNativeAdapter(resolvedConversation, "Resolved conversation");
+
   let runtime;
   try {
     runtime = new OpenMindGenerativeRuntime({
