@@ -1015,7 +1015,7 @@ export class OpenMindGenerativeRuntime {
           stages: ["specialist-ai", "agents-and-bots", "knowledge-retrieval", "generation", "context-synthesis"],
           status: "IMPLEMENTED_WITH_LIMITS",
           components: ["GenerativeConversation", "ModelProviderRouter", "UnifiedBotRuntime", "VietnameseLiteratureSpecialistNetwork", "VietnameseLiteratureKnowledge", "ResponseNormalizer"],
-          limits: ["provider availability depends on configured endpoint, model and credentials", "catalog search is not vector retrieval", "PDF/video and non-default modalities need additional reviewed adapters"]
+          limits: ["only the native OpenMind OM-0 checkpoint over private stdio is permitted; readiness depends on the local checkpoint and Python/PyTorch runtime", "catalog search is not vector retrieval", "PDF/video and non-default modalities need additional reviewed local adapters"]
         },
         {
           id: "governance-execution",
