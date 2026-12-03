@@ -9,8 +9,8 @@ This document preserves a historical implementation sequence. It distinguishes p
 OpenMind currently has a canonical local text inference path through one OpenMindMaster and one native OM-0 provider. The model is not yet a trained general-purpose checkpoint. Production API Gateway, authentication, durable workflow supervision, shared database, mobile clients and approval services remain separate host/deployment work and are not evidence of additional AI models.
 
 Read this roadmap together with:
-- [Unified Runtime Architecture HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md) — normative five-layer request lifecycle, execution boundary, audit model, contracts and P0–P7 target.
-- [Master Architecture Map & Development Direction](OPENMIND_RUNTIME_ARCHITECTURE.md) — bản đồ toàn hệ sinh thái, quy ước mũi tên và bản ghi nhớ định hướng.
+- [Single Intelligence Architecture](SINGLE_INTELLIGENCE_ARCHITECTURE.md) — normative single-core, single-model and text-only product scope.
+- [Unified Runtime Architecture HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md) and [Runtime Architecture](OPENMIND_RUNTIME_ARCHITECTURE.md) — historical proposals only; do not use their multi-agent diagrams as active designs.
 - [OpenMind Learning Path](OPENMIND_LEARNING_PATH.md) — recommended reading order and map of extension catalogs.
 - [Unified Multi-platform AI Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md)
 - [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md)
