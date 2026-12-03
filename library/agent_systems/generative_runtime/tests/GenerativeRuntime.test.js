@@ -371,15 +371,31 @@ test("registers task bots on the shared identity bus and gates execution to Mast
   assert.equal(calls[1].options.input.messages.length,1);
 });
 
-test("runtime exposes independent bot dispatch and collaboration APIs", async () => {
+test("single-intelligence runtime disables independent bots and master collaboration", async () => {
   const runtime = makeRuntime();
   const status = runtime.getStatus();
   assert.equal(status.botRuntime.total, 1);
   assert.equal(status.botRuntime.ready, 0);
   assert.equal(status.botRuntime.partiallyAvailable, 1);
-  const result = await runtime.runBot({ text: "Tạo dàn ý" }, { botId: "study-tutor" });
-  assert.equal(result.ok, false);
-  assert.equal(result.code, "BOT_CAPABILITY_UNAVAILABLE");
+  for (const result of await Promise.all([
+    runtime.runBot({ text: "Tạo dàn ý" }, { botId: "study-tutor" }),
+    runtime.collaborateBots({}),
+    runtime.runProject({}),
+    runtime.runIndependent([]),
+    runtime.sendMasterMessage("secondary-master", {})
+  ])) {
+    assert.equal(result.ok, false);
+    assert.equal(result.code, "SINGLE_INTELLIGENCE_ONLY");
+  }
+  let planned = null;
+  runtime.masterCouncil = {
+    async plan(goal, options) { planned = { goal, options }; return { ok: true, status: "planned_not_started" }; },
+    async run() { return { ok: true }; }
+  };
+  const result = await runtime.planCollaboratively("one shared plan", { retrievalLimit: 3 });
+  assert.equal(result.ok, true);
+  assert.equal(planned.goal.text, "one shared plan");
+  assert.equal(planned.options.retrievalLimit, 3);
 });
 
 test("platform ingress authenticates the actor before dispatching generation", async () => {
