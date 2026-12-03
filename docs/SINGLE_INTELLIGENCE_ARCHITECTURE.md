@@ -22,7 +22,7 @@ The following are tools and data services owned by the same intelligence core. T
 | Mathematics and science | Execute exact calculations and validated procedures | Deterministic algorithms and numerical libraries |
 | Programming | Inspect, generate and test code | The same OM-0 model plus sandboxed developer tools |
 | Prompt evaluation | Apply rubrics, identify defects and propose revisions | The same OM-0 model plus deterministic validators |
-| Image/audio/video | Decode, normalize and encode modality data | Non-generative codecs and processors until one native multimodal model exists |
+| Audio/image/video | Không thuộc phạm vi AI hiện tại | **FROZEN** — không nhận diện, sinh, phân tích, định tuyến hoặc gọi model/adapter riêng |
 | Tool execution | Perform authorized local actions | Capability handlers behind policy, approval and audit |
 | Safety and governance | Enforce boundaries and validate actions | Deterministic policy code; never a second AI decision-maker |
 
@@ -69,11 +69,19 @@ Every user request enters the same runtime. The core may call several determinis
 9. No network AI endpoint, API key or hosted inference service is accepted.
 10. Training, evaluation and inference remain separate lifecycle stages. A training script does not prove model capability.
 
-## 5. Multimodal requirement
+## 5. Modality scope — frozen
 
-The current OM-0 checkpoint interface is text-only. Speech adapters such as Whisper/Piper and future vision-language models would be additional learned models, which conflicts with the strict one-model requirement.
+The current product scope is **text-only**. Audio, image and video are explicitly frozen because the current OM-0 runtime cannot support them reliably as one intelligence core.
 
-To satisfy one-AI multimodality, the long-term foundation model must be upgraded to a single native multimodal architecture and a single compatible checkpoint that can process text, image, audio and video representations. Until then, OpenMind must label those modalities unavailable or offer only deterministic file decoding; it must not silently route them to separate AI models.
+While frozen, OpenMind must not:
+- accept audio/image/video as AI input or claim to understand their contents;
+- provide speech recognition, speech synthesis, image understanding, image generation or video analysis;
+- register or invoke Whisper, Piper, VLM, video-frame, image-generation or other modality-specific model/provider adapters;
+- create new modality APIs, workers, services, model IDs or background pipelines.
+
+Existing registries, adapter code, experiments and catalog entries are reference material only. They remain disabled and are not product capabilities. A file upload or a valid asset reference does not make a modality supported. Requests requiring these modalities must return a clear unsupported/frozen result rather than being routed to another model.
+
+Reopening this scope requires a separate architecture decision. The guardrail remains one AI: any future multimodal capability must be native to the same core/checkpoint, not delegated to independent specialist models or APIs.
 
 ## 6. Current implementation changes
 
@@ -88,8 +96,7 @@ The runtime still has deterministic registries, capability modules and governanc
 - No trained general-purpose OM-0 checkpoint is committed in this repository.
 - The default OM-0 configuration is a small byte-level text model with a short context window; it is not yet suitable for the full intended workload.
 - No benchmark evidence establishes ChatGPT/Gemini-level capability.
-- Native image understanding is not integrated end-to-end.
-- Speech adapters require separately installed binaries and model files; they are not part of the strict single-model target.
+- Audio, image and video are intentionally frozen and are not current product capabilities.
 - The current memory subsystem is not proof of complete, durable, cross-session personal memory.
 - A passing unit test or CI workflow proves code behavior under test, not general intelligence or air-gapped operation on every host.
 
@@ -103,6 +110,7 @@ The single-intelligence design is complete only when all of the following are de
 - Automated tests reject multiple model IDs, secondary providers, external inference transports and bot-to-bot model execution.
 - Prompt evaluation and all imported workflows call the same core.
 - The single model passes held-out Vietnamese and multilingual benchmarks, reasoning tests, coding tests, structured-output tests and adversarial safety tests.
+- Audio/image/video remain disabled unless a separate scope decision reopens them; no modality readiness is implied by catalog metadata.
 - A real offline test with outbound network blocked passes after local assets and dependencies are installed.
 - Model quality claims are based on recorded benchmark results, not architecture declarations.
 
