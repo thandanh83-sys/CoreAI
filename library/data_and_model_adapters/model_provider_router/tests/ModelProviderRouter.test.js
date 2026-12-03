@@ -215,3 +215,64 @@ test("OpenMind CLI help does not require a model server or network", async () =>
   assert.match(help, /No model HTTP server/);
   assert.doesNotMatch(help, /OPENMIND_API_KEY|OPENMIND_BASE_URL|Ollama/);
 });
+
+
+test("canonical OM-0 router locks provider registration and removal", async () => {
+  const router = new ModelProviderRouter({
+    providers: [{
+      id: "openmind-native-om0",
+      operations: ["generate-text", "generate-plan"],
+      capabilities: ["text-generation"],
+      models: ["openmind-om0"],
+      localOnly: true,
+      transport: "native-stdio",
+      invoke: async () => "local"
+    }]
+  });
+  assert.equal(router.isLocked, false);
+  assert.equal(router.lockToSingleNativeOM0(), router);
+  assert.equal(router.isLocked, true);
+  assert.throws(
+    () => router.register({
+      id: "second-model",
+      operations: ["generate-text"],
+      capabilities: ["text-generation"],
+      models: ["other-model"],
+      localOnly: true,
+      transport: "native-stdio",
+      invoke: async () => "blocked"
+    }),
+    error => error?.code === "MODEL_PROVIDER_ROUTER_LOCKED"
+  );
+  assert.throws(
+    () => router.unregister("openmind-native-om0"),
+    error => error?.code === "MODEL_PROVIDER_ROUTER_LOCKED"
+  );
+  assert.deepEqual(router.list({ enabledOnly: false }).map(item => item.id), ["openmind-native-om0"]);
+});
+
+test("canonical OM-0 lock rejects multi-provider and external routers", () => {
+  const providers = [
+    {
+      id: "openmind-native-om0",
+      operations: ["generate-text"],
+      capabilities: ["text-generation"],
+      models: ["openmind-om0"],
+      localOnly: true,
+      transport: "native-stdio",
+      invoke: async () => "local"
+    },
+    {
+      id: "external-model",
+      operations: ["generate-text"],
+      capabilities: ["text-generation"],
+      models: ["external"],
+      localOnly: false,
+      transport: "https",
+      invoke: async () => "remote"
+    }
+  ];
+  const router = new ModelProviderRouter({ providers });
+  assert.throws(() => router.lockToSingleNativeOM0(), /exactly one enabled native OM-0 provider/);
+  assert.equal(router.isLocked, false);
+});
