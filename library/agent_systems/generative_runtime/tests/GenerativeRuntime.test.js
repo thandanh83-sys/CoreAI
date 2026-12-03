@@ -306,7 +306,7 @@ test("model, teacher and historical module references remain non-executable", ()
 test("reply and plan fail truthfully when generation services are absent", async () => {
   const runtime = makeRuntime();
   assert.equal((await runtime.reply({ sessionId: "s", message: "Xin chào" })).code, "GENERATIVE_CONVERSATION_UNAVAILABLE");
-  assert.equal((await runtime.plan("Lập kế hoạch")).code, "MASTER_COUNCIL_UNAVAILABLE");
+  assert.equal((await runtime.plan("Lập kế hoạch")).code, "OPENMIND_MASTER_UNAVAILABLE");
 });
 
 test("reply detects input language and carries an explicit output-language contract", async()=>{
