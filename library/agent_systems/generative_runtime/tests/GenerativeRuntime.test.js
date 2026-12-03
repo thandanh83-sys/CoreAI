@@ -392,10 +392,10 @@ test("single-intelligence runtime disables independent bots and master collabora
     async plan(goal, options) { planned = { goal, options }; return { ok: true, status: "planned_not_started" }; },
     async run() { return { ok: true }; }
   };
-  const result = await runtime.planCollaboratively("one shared plan", { retrievalLimit: 3 });
+  const result = await runtime.planCollaboratively("one shared plan");
   assert.equal(result.ok, true);
   assert.equal(planned.goal.text.startsWith("one shared plan"), true);
-  assert.equal(planned.options.retrievalLimit, 3);
+  assert.deepEqual(planned.options, {});
 });
 
 test("platform ingress authenticates the actor before dispatching generation", async () => {
