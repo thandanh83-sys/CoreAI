@@ -81,3 +81,13 @@ test("training asset helper never downloads hosted model or dataset assets", asy
   assert.match(source, /network_operations.*git source fetch/s);
   assert.match(source, /--verify-local/);
 });
+
+test("canonical runtimes compose one OpenMind master, not a multi-master network", async () => {
+  const generative = await readFile(path.join(REPOSITORY_ROOT, "library/agent_systems/generative_runtime/index.js"), "utf8");
+  const nativeRuntime = await readFile(path.join(REPOSITORY_ROOT, "library/data_and_model_adapters/model_provider_router/runtime.js"), "utf8");
+  assert.match(generative, /createOpenMindMaster\(/);
+  assert.doesNotMatch(generative, /createOpenMindMasterNetwork/);
+  assert.match(nativeRuntime, /createOpenMindMaster\(/);
+  assert.doesNotMatch(nativeRuntime, /createOpenMindMasterNetwork/);
+  assert.match(generative, /SINGLE_INTELLIGENCE_ONLY/);
+});
