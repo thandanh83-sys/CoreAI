@@ -1005,17 +1005,17 @@ export class OpenMindGenerativeRuntime {
         },
         {
           id: "orchestration",
-          stages: ["platform-profile", "intent-routing", "meta-orchestration"],
+          stages: ["single-core-planning", "capability-selection", "context-retrieval"],
           status: this.masterCouncil && this.registry ? "IMPLEMENTED_WITH_LIMITS" : "PARTIAL",
-          components: ["OpenMindMasterCouncil", "AgentRegistry", "catalog retrieval", "Core service registry"],
-          limits: ["routing uses registered profiles and capabilities", "distributed scheduling is not implied"]
+          components: ["one OpenMindMaster", "AgentRegistry capability tools", "catalog retrieval", "Core service registry"],
+          limits: ["exactly one primary intelligence core owns planning and synthesis", "registered capabilities are tools, not independent AI workers", "distributed scheduling is not implied"]
         },
         {
           id: "intelligence-collaboration",
-          stages: ["specialist-ai", "agents-and-bots", "knowledge-retrieval", "generation", "context-synthesis"],
+          stages: ["single-model-reasoning", "knowledge-retrieval", "capability-tool-use", "context-synthesis"],
           status: "IMPLEMENTED_WITH_LIMITS",
-          components: ["GenerativeConversation", "ModelProviderRouter", "UnifiedBotRuntime", "VietnameseLiteratureSpecialistNetwork", "VietnameseLiteratureKnowledge", "ResponseNormalizer"],
-          limits: ["only the native OpenMind OM-0 checkpoint over private stdio is permitted; readiness depends on the local checkpoint and Python/PyTorch runtime", "catalog search is not vector retrieval", "PDF/video and non-default modalities need additional reviewed local adapters"]
+          components: ["one OM-0 GenerativeConversation", "one GenerativeAI service", "one native OM-0 ModelProviderRouter", "deterministic knowledge and capability tools", "ResponseNormalizer"],
+          limits: ["only one native OM-0 provider over private stdio is permitted; readiness depends on a trained local checkpoint and Python/PyTorch runtime", "capability handlers must not create independent model clients", "catalog search is not vector retrieval", "native multimodal reasoning is not yet implemented"]
         },
         {
           id: "governance-execution",
@@ -1033,10 +1033,10 @@ export class OpenMindGenerativeRuntime {
         }
       ],
       crossCutting: {
-        capabilityRegistry: "AgentRegistry + component registry + read-only catalogs",
+        capabilityRegistry: "AgentRegistry capability tools + component registry + read-only catalogs; no independent generative agents",
         sharedContext: "request-scoped context, knowledge evidence and Core run context",
         audit: this.auditLogger?.constructor?.name === "PostgresAuditLedger" ? "shared PostgreSQL transactional hash-chain ledger" : this.auditLogger ? "local or host-injected audit adapter; not accepted as distributed production audit" : "not configured; execution fails closed",
-        orchestration: "UnifiedRuntime is the default authenticated request pipeline",
+        orchestration: "One OpenMindMaster and UnifiedRuntime are the default authenticated request pipeline",
         executionBoundary: "HostAgent"
       }
     };
