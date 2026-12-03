@@ -106,6 +106,10 @@ function makeCatalogs() {
 }
 
 function makeRuntime({ conversation = null, masterCouncil = null, eventBus = null, mediaRouter = null, hostAgent = null, auditLogger = null, verifyPlanApproval = null, platformProfiler = null, ingressSecurityProxy = null, core = null, botRuntime = null } = {}) {
+  if (masterCouncil) {
+    masterCouncil.id = "openmind-master";
+    masterCouncil.singleIntelligenceCore = true;
+  }
   const component = {
     id: "local-knowledge-agent",
     type: "agent",
@@ -239,7 +243,7 @@ test("Master and Core profiles are both searchable", () => {
   assert.equal(core[0].status, "CORE_ROUTING_PROFILE");
 });
 
-test("reply adds a selected bot and read-only catalog evidence to the generation context", async () => {
+test("explicit bot selection is rejected and normal text still uses the shared conversation", async () => {
   let received = null;
   const conversation = {
     async reply(request) {
@@ -248,34 +252,35 @@ test("reply adds a selected bot and read-only catalog evidence to the generation
     }
   };
   const runtime = makeRuntime({ conversation });
-  const result = await runtime.reply({
+  const rejected = await runtime.reply({
     sessionId: "session-1",
     message: "Tôi cần học toán với Study Tutor.",
     botId: "study-tutor"
   });
+  assert.equal(rejected.ok, false);
+  assert.equal(rejected.code, "SINGLE_INTELLIGENCE_ONLY");
+  assert.equal(received, null);
+  const result = await runtime.reply({
+    sessionId: "session-2",
+    message: "Tôi cần học toán."
+  });
   assert.equal(result.ok, true);
-  assert.equal(result.bot.id, "study-tutor");
-  assert.match(received.systemPrompt, /NATIVE_RUNTIME_COMPOSITION|Runtime catalog context/);
-  assert.match(received.systemPrompt, /llm-inference-proxy|Ollama|Study Tutor/);
+  assert.match(received.systemPrompt, /Runtime catalog context/);
+  assert.match(received.systemPrompt, /OPENMIND PRIMARY GENERAL-AGENT COMPETENCY STANDARD/);
 });
 
-test("plan delegates only to the Master Council and attaches bot context", async () => {
-  let receivedGoal = null;
+test("planning rejects bot routing and keeps one canonical planner", async () => {
+  let planCalls = 0;
   const masterCouncil = {
-    async plan(goal) {
-      receivedGoal = goal;
-      return { ok: true, status: "planned_not_started", plan: { nodes: [] } };
-    },
+    async plan() { planCalls += 1; return { ok: true, status: "planned_not_started", plan: { nodes: [] } }; },
     async run() { return { ok: false, status: "approval_required" }; }
   };
   const runtime = makeRuntime({ masterCouncil });
   const result = await runtime.plan("Hãy giúp tôi học toán.", { botId: "study-tutor" });
-  assert.equal(result.ok, true);
-  assert.equal(result.selectedBot.id, "study-tutor");
-  assert.equal(receivedGoal.openmind_runtime_context.selectedBot.id, "study-tutor");
-  assert.match(receivedGoal.text, /Only capabilities in the live AgentRegistry/);
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "SINGLE_INTELLIGENCE_ONLY");
+  assert.equal(planCalls, 0);
 });
-
 
 test("runtime status distinguishes configured providers from proven connectivity", () => {
   const runtime = makeRuntime();
@@ -330,53 +335,45 @@ test("automatic output language follows the detected input language", async()=>{
 });
 
 
-test("explicit bot requests do not report a successful answer without a model or matching local capability", async () => {
+test("explicit task-bot requests are disabled by the single-intelligence runtime", async () => {
   const runtime = makeRuntime();
-  const result = await runtime.reply({ sessionId: "bot-session", message: "Giải thích định luật Newton", botId: "study-tutor" });
+  const result = await runtime.reply({
+    sessionId: "bot-session",
+    message: "Giải thích định luật Newton",
+    botId: "study-tutor"
+  });
   assert.equal(result.ok, false);
-  assert.equal(result.code, "BOT_CAPABILITY_UNAVAILABLE");
-  assert.equal(result.bot.id, "study-tutor");
+  assert.equal(result.code, "SINGLE_INTELLIGENCE_ONLY");
 });
 
-test("registers task bots on the shared identity bus and gates execution to Masters",async()=>{
-  const participants=new Map();
-  const bus={
-    listParticipants:()=>[...participants.values()].map(item=>({id:item.id})),
-    register:record=>{participants.set(record.id,record);return {id:record.id};}
+test("task-bot identities are never registered on the shared identity bus", () => {
+  const participants = new Map();
+  const bus = {
+    listParticipants: () => [...participants.values()].map(item => ({ id: item.id })),
+    register: record => { participants.set(record.id, record); return { id: record.id }; }
   };
-  const identities={loaded:true,fileIdForPath:path=>path==="library/agent_systems/unified_bot_runtime/index.js"?"om-file:"+path:null};
-  const calls=[];
-  const botRuntime={
-    listBots:()=>[{id:"study-tutor",domain:"education"}],
-    getBotStatus:id=>({id,status:"PARTIALLY_AVAILABLE"}),
-    receiveMessage:message=>{calls.push({kind:"message",message});return {ok:true,...message};},
-    getMessages:()=>[{from:"om-master:openmind-primary",content:"prior instruction"}],
-    run:async options=>{calls.push({kind:"run",options});return {ok:true,botId:options.botId};}
+  const identities = {
+    loaded: true,
+    fileIdForPath: path => path === "library/agent_systems/unified_bot_runtime/index.js" ? "om-file:" + path : null
   };
-  const services=new Map([["identityMessageBus",bus],["fileIdentityRegistry",identities]]);
-  const core={getService:id=>services.get(id)||null,registerService:(id,value)=>services.set(id,value)};
-  const runtime=makeRuntime({core,botRuntime});
-  assert.equal(runtime.botMessageRegistrationReport.status,"registered");
-  assert.deepEqual(runtime.botMessageRegistrationReport.registered.map(item=>item.botId),["bot:study-tutor"]);
-  const participant=participants.get("bot:study-tutor");
-  const described=await participant.handler({type:"bot.describe",from:"om-master:openmind-primary",fromRole:"master-primary",traceId:"describe-1",payload:{}});
-  assert.equal(described.id,"study-tutor");
-  const denied=await participant.handler({type:"bot.run",from:"agent:local-knowledge",fromRole:"specialist-agent",traceId:"run-denied",payload:{input:{question:"test"}}});
-  assert.equal(denied.code,"BOT_RUN_REQUIRES_MASTER");
-  const message=await participant.handler({type:"bot.message",from:"om-master:openmind-primary",fromRole:"master-primary",traceId:"message-1",payload:{content:"Solve this task"}});
-  assert.equal(message.ok,true);
-  const result=await participant.handler({type:"bot.run",from:"om-master:openmind-primary",fromRole:"master-primary",traceId:"run-1",payload:{input:{question:"Explain"}}});
-  assert.equal(result.ok,true);
-  assert.equal(calls[0].kind,"message");
-  assert.equal(calls[1].options.input.messages.length,1);
+  const services = new Map([["identityMessageBus", bus], ["fileIdentityRegistry", identities]]);
+  const core = { getService: id => services.get(id) || null, registerService: (id, value) => services.set(id, value) };
+  const runtime = makeRuntime({ core });
+  assert.equal(runtime.botMessageRegistrationReport.status, "disabled_single_intelligence");
+  assert.deepEqual(runtime.botMessageRegistrationReport.registered, []);
+  assert.equal(participants.size, 0);
+  assert.throws(
+    () => makeRuntime({ core, botRuntime: { async run() { return { ok: true }; } } }),
+    error => error?.code === "SINGLE_INTELLIGENCE_ONLY"
+  );
 });
 
-test("single-intelligence runtime disables independent bots and master collaboration", async () => {
+test("single-intelligence runtime disables bots and delegates planning to one Master", async () => {
   const runtime = makeRuntime();
   const status = runtime.getStatus();
-  assert.equal(status.botRuntime.total, 1);
+  assert.equal(status.botRuntime.total, 9);
   assert.equal(status.botRuntime.ready, 0);
-  assert.equal(status.botRuntime.partiallyAvailable, 1);
+  assert.equal(status.botRuntime.status, "FROZEN_REFERENCE_ONLY");
   for (const result of await Promise.all([
     runtime.runBot({ text: "Tạo dàn ý" }, { botId: "study-tutor" }),
     runtime.collaborateBots({}),
@@ -389,6 +386,8 @@ test("single-intelligence runtime disables independent bots and master collabora
   }
   let planned = null;
   runtime.masterCouncil = {
+    id: "openmind-master",
+    singleIntelligenceCore: true,
     async plan(goal, options) { planned = { goal, options }; return { ok: true, status: "planned_not_started" }; },
     async run() { return { ok: true }; }
   };
@@ -477,84 +476,22 @@ test("platform ingress refuses media until a modality adapter is explicitly conn
   assert.equal(result.code, "MODALITY_ADAPTER_UNAVAILABLE");
 });
 
-test("platform ingress routes asset references through an explicitly injected media adapter", async () => {
-  let mediaCalls = 0;
-  let receivedMessage = "";
-  const runtime = makeRuntime({
-    mediaRouter: {
-      async processAssetPart({ part, principal, requestId }) {
-        mediaCalls += 1;
-        assert.equal(part.mediaType, "audio");
-        assert.equal(principal.id, "user-1");
-        assert.equal(requestId, "request-media-0001");
-        return { ok: true, status: "completed", text: "Nội dung lời nói đã được chuyển thành văn bản." };
-      }
-    },
-    conversation: {
-      async reply({ message }) {
-        receivedMessage = message;
-        return { ok: true, status: "completed", message: "Đã tiếp nhận nội dung âm thanh." };
-      }
-    }
-  });
-  const envelope = {
-    schemaVersion: "1.0",
-    requestId: "request-media-0001",
-    source: "web",
-    createdAt: new Date().toISOString(),
-    actor: { type: "user", id: "user-1" },
-    task: { mode: "sync", description: "Chuyển lời nói thành văn bản", intent: "generative.reply" },
-    input: {
-      parts: [
-        { type: "text", text: "Tóm tắt nội dung sau:" },
-        { type: "asset_ref", assetId: "audio-asset-1", mediaType: "audio" }
-      ]
-    }
-  };
-  const result = await runtime.handlePlatformRequest(envelope, {
-    principal: { type: "user", id: "user-1", scopeId: "user-1" }
-  });
-  assert.equal(result.ok, true);
-  assert.equal(mediaCalls, 1);
-  assert.match(receivedMessage, /Nội dung lời nói đã được chuyển thành văn bản/);
+test("media adapter injection is rejected while audio is frozen", () => {
+  assert.throws(
+    () => makeRuntime({
+      mediaRouter: { async processAssetPart() { return { ok: true, text: "unsupported" }; } }
+    }),
+    error => error?.code === "MEDIA_CAPABILITIES_FROZEN"
+  );
 });
 
-test("platform ingress returns an audio asset reference only after approved synthesis and storage", async () => {
-  let synthesisInput = null;
-  const runtime = makeRuntime({
-    mediaRouter: {
-      async processAssetPart() { return { ok: false, code: "unused" }; },
-      async synthesizeAudio(input) {
-        synthesisInput = input;
-        return {
-          ok: true,
-          status: "completed",
-          asset: { type: "asset_ref", assetId: "speech-asset-1", mediaType: "audio", sha256: "a".repeat(64) }
-        };
-      }
-    },
-    conversation: {
-      async reply() { return { ok: true, status: "completed", message: "Xin chào." }; }
-    }
-  });
-  const envelope = {
-    schemaVersion: "1.0",
-    requestId: "request-audio-0001",
-    source: "web",
-    createdAt: new Date().toISOString(),
-    actor: { type: "user", id: "user-1" },
-    task: { mode: "sync", description: "Đọc câu trả lời", intent: "generative.reply" },
-    input: { parts: [{ type: "text", text: "Xin chào" }] },
-    output: { format: "audio", locale: "vi" }
-  };
-  const result = await runtime.handlePlatformRequest(envelope, {
-    principal: { type: "user", id: "user-1", scopeId: "user-1" }
-  });
-  assert.equal(result.ok, true);
-  assert.equal(result.generatedAudio.assetId, "speech-asset-1");
-  assert.equal(result.outputFormat, "audio");
-  assert.equal(synthesisInput.text, "Xin chào.");
-  assert.equal(synthesisInput.principal.id, "user-1");
+test("audio output cannot be enabled by injecting a synthesis adapter", () => {
+  assert.throws(
+    () => makeRuntime({
+      mediaRouter: { async processAssetPart() { return { ok: true, text: "unsupported" }; } }
+    }),
+    error => error?.code === "MEDIA_CAPABILITIES_FROZEN"
+  );
 });
 
 test("platform conversation sessions are isolated by authenticated principal", async () => {
@@ -904,39 +841,19 @@ test("unified execute rejects a modified plan whose digest no longer matches", a
   assert.equal(executed, false);
 });
 
-test("production readiness requires complete multimodal adapters and host asset storage when enabled", async () => {
-  const conversation = {async reply() {return {ok: true, status: "completed", message: "ready"};}};
-  const withoutMedia = makeRuntime({conversation});
-  const missing = await withoutMedia.checkReadiness({
+test("readiness cannot activate frozen media, even when an adapter is supplied", async () => {
+  const conversation = { async reply() { return { ok: true, status: "completed", message: "ready" }; } };
+  const runtime = makeRuntime({ conversation });
+  const missing = await runtime.checkReadiness({
     probeProviders: false, requireAudit: false, requireExecutionHost: false, requireMultimodal: true
   });
   assert.equal(missing.ok, false);
   assert.equal(missing.checks.multimodal, false);
-
-  const operations = [
-    ["image", "describe-image"],
-    ["audio", "transcribe-audio"],
-    ["audio", "synthesize-audio"],
-    ["document", "extract-document"]
-  ];
-  const mediaRouter = {
-    resolveAsset: async () => ({}),
-    storeGeneratedAsset: async () => ({}),
-    async processAssetPart() {return {ok: true, text: "processed"};},
-    async synthesizeAudio() {return {ok: true, asset: {assetId: "asset-1"}};},
-    list() {return operations.map(([mediaType, operation], index) => ({
-      id: "adapter-" + index, mediaTypes: [mediaType], operation, enabled: true
-    }));}
-  };
-  const withMedia = makeRuntime({conversation, mediaRouter});
-  const ready = await withMedia.checkReadiness({
-    probeProviders: false, requireAudit: false, requireExecutionHost: false, requireMultimodal: true
-  });
-  assert.equal(ready.ok, true);
-  assert.equal(ready.checks.multimodalStorage, true);
-  assert.deepEqual(ready.checks.multimodalOperations, []);
+  assert.throws(
+    () => makeRuntime({ conversation, mediaRouter: { async processAssetPart() { return { ok: true }; } } }),
+    error => error?.code === "MEDIA_CAPABILITIES_FROZEN"
+  );
 });
-
 
 test("readiness rejects audit adapters without a working health check", async () => {
   const conversation = {async reply() {return {ok: true, status: "completed", message: "ready"};}};
@@ -967,20 +884,27 @@ test("production readiness distinguishes local audit from shared distributed aud
 });
 
 
-test("general-agent curriculum is injected only into the primary non-bot reply path", async () => {
+test("general-agent curriculum is injected into the only supported text reply path", async () => {
   const received = [];
-  const conversation = { async reply(request) { received.push(request); return {ok:true,status:"completed",message:"Đã trả lời."}; } };
-  const runtime = makeRuntime({conversation});
+  const conversation = {
+    async reply(request) {
+      received.push(request);
+      return { ok: true, status: "completed", message: "Đã trả lời." };
+    }
+  };
+  const runtime = makeRuntime({ conversation });
   const status = runtime.getStatus();
   assert.equal(status.generalAgentCompetency.agentId, "openmind-primary");
   assert.equal(status.generalAgentCompetency.competencyCount, 11);
-  await runtime.reply({sessionId:"general-1",message:"Tổng hợp thông tin và giải thích bằng tiếng Việt."});
+  await runtime.reply({ sessionId: "general-1", message: "Tổng hợp thông tin và giải thích bằng tiếng Việt." });
   assert.match(received[0].systemPrompt, /OPENMIND PRIMARY GENERAL-AGENT COMPETENCY STANDARD/);
   assert.match(received[0].systemPrompt, /Năng lực đọc hiểu/);
-  await runtime.reply({sessionId:"bot-1",message:"Giải bài toán với Study Tutor.",botId:"study-tutor"});
-  assert.doesNotMatch(received[1].systemPrompt, /OPENMIND PRIMARY GENERAL-AGENT COMPETENCY STANDARD/);
+  const botReply = await runtime.reply({
+    sessionId: "bot-1", message: "Giải bài toán với Study Tutor.", botId: "study-tutor"
+  });
+  assert.equal(botReply.code, "SINGLE_INTELLIGENCE_ONLY");
+  assert.equal(received.length, 1);
 });
-
 
 test("canonical generative runtime exposes and runs the native capability runtime", async () => {
   const runtime = makeRuntime();
