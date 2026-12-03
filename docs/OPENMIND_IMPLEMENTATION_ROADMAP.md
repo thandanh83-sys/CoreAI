@@ -1,10 +1,12 @@
-# OpenMind Implementation Roadmap
+# OpenMind Implementation Roadmap — Historical Reference
+
+> **Status: superseded for active runtime decisions (2026-12-03).** The current product is one text-only AI core, one local OM-0 model and deterministic tools. Audio, image, video, task-bot execution, specialist Masters, external inference providers and model fallback are not active roadmap items. Use [Single Intelligence Architecture](SINGLE_INTELLIGENCE_ARCHITECTURE.md) and [OpenMind Repository Map](OPENMIND_REPOSITORY_MAP.md) for the current design. The phases below remain planning history/reference material and must not be read as permission to reintroduce multi-agent or multi-model execution.
 
 ## Purpose and status
 
-This document turns the target architecture into an implementation sequence. It distinguishes existing library capabilities from services that still need to be built.
+This document preserves a historical implementation sequence. It distinguishes past proposals from current code and does not define the canonical runtime.
 
-OpenMind is currently a Node.js/ESM component and research foundation. It is **not yet** a deployed multi-platform AI service: there is no verified API Gateway, authentication service, durable distributed workflow supervisor, shared database, live model-provider adapter, mobile client adapter, or approval service.
+OpenMind currently has a canonical local text inference path through one OpenMindMaster and one native OM-0 provider. The model is not yet a trained general-purpose checkpoint. Production API Gateway, authentication, durable workflow supervision, shared database, mobile clients and approval services remain separate host/deployment work and are not evidence of additional AI models.
 
 Read this roadmap together with:
 - [Unified Runtime Architecture HLD](OPENMIND_UNIFIED_RUNTIME_HLD.md) — normative five-layer request lifecycle, execution boundary, audit model, contracts and P0–P7 target.
@@ -18,12 +20,12 @@ Read this roadmap together with:
 
 ## Architecture principles
 
-1. **Contracts before services.** Keep request, response, task, event, error, identity and tool contracts versioned and independently testable.
-2. **One backend; thin clients.** Web, iOS, Android and CLI submit the same request envelope. Do not place provider credentials or AI orchestration logic in clients.
-3. **Reuse existing components by their actual scope.** A planner is not a supervisor; a component registry is not a gateway; lexical retrieval is not vector RAG.
-4. **Default deny for side effects.** Tools, external writes, source discovery, code execution and dependency installation remain disabled until they have explicit policies and host-side controls.
-5. **Provider-neutral core.** Provider SDKs and network calls belong in optional adapters injected by a trusted host.
-6. **Incremental deployment.** Build a local MVP first. Add distributed services only when durability, concurrency, tenancy or scale requirements justify them.
+1. **One intelligence core.** All generative reasoning uses the one local OM-0 model and shared context.
+2. **Thin clients.** Web, CLI and future clients submit the same authenticated text request contract; clients do not contain model credentials or alternate inference paths.
+3. **Deterministic tools.** Registries and capability handlers provide data or bounded operations, not separate AI personas or model calls.
+4. **Default deny for side effects.** External writes, code execution and dependency installation require explicit host policy, authorization and approval.
+5. **Local inference only.** The active model route is locked to the single native OM-0 provider; no external provider, model ensemble or fallback is permitted.
+6. **Incremental deployment.** Validate the local text runtime and model quality before expanding application services.
 
 ## Current capability baseline
 
@@ -33,7 +35,7 @@ Read this roadmap together with:
 | Routing | Intent classifier, registry, `AgentPipelineOrchestrator` | End-to-end ingress/session/context service |
 | Planning | `TaskPlaybookPlanner` selects reviewed playbooks | Additional curated playbooks; no free-form model planner today |
 | Workflow execution | `WorkflowGraphEngine` supports supplied DAG execution | Durable jobs, leases, distributed recovery and operational supervisor |
-| Model selection | `ModelProviderRouter` chooses caller-injected adapters; ExternalAgentAdapter is a read-only protocol boundary | Concrete provider adapter, controlled network transport, secret isolation and model runtime |
+| Model inference | One local OM-0 provider via native stdio; router is locked to that provider | Train and evaluate OM-0; verify checkpoint integrity, local resource use and offline behavior |
 | Retrieval | Local lexical search, KnowledgeGraph, UnifiedMemory exact-field fact ledger | Ingestion lifecycle, source trust, embeddings/vector search and retrieval evaluation |
 | Persistence | JSON content/cache, `VersionedStateStore`, ExperienceArchive and UnifiedMemory local provenance ledger | Shared transactional store, object storage, cross-device sessions and distributed memory |
 | Governance | ScopeRouter, SafetyInvariantChecker, AuditLogger, signed goal-contract schema, HostAgent authorization preflight | Trusted signature verifier, approval service, DLP/redaction lifecycle, external oversight and remote immutable audit |
@@ -49,9 +51,9 @@ The canonical five-layer design and stage numbering are defined in [Unified Runt
 | **P1 — Core Runtime** | Local vertical slice: request → route → candidate → synthesis → validated output; minimum default-deny, timeout and audit controls | Phases 1–2 | One request is traceable end-to-end; no side effect can bypass HostAgent |
 | **P2 — Trust & Governance** | Policy, RBAC/AuthZ, approval binding, HostAgent mediation, redaction and adversarial tests | Phase 5 plus required P1 safeguards | Negative tests prove unauthorized/unapproved actions never invoke handlers |
 | **P3 — Knowledge & Memory** | Ingestion, retrieval, source provenance, memory scope/lifecycle, retention and deletion | Phase 3 | Evidence resolves to versioned sources; scope and lifecycle tests pass |
-| **P4 — Provider & Client** | Concrete provider adapters, eligible fallback, thin Web/CLI clients and host-side credentials | Phase 4 | Success, unavailable, timeout, cancellation and malformed-response paths are tested |
+| **P4 — Native OM-0 & Clients** | One local OM-0 provider, locked routing, and thin Web/CLI clients | Phase 4 (re-scoped) | Success, unavailable, timeout, cancellation and malformed-response paths are tested; no external provider or fallback |
 | **P5 — Operations & Durability** | Metrics, traces, health, backup/recovery, persistence and load testing | Phase 6 | Recovery and operational procedures are repeatable and documented |
-| **P6 — Multi-platform & Collaboration** | Mobile/client adapters, tenant isolation and bounded multi-agent collaboration | Extend Phases 1–2 after local runtime is stable | Shared contracts work across clients within hop/time/concurrency/permission budgets |
+| **P6 — Multi-platform Clients** | Future mobile/client adapters and tenant isolation while preserving one shared AI core | Deferred until the local text runtime is stable | All clients use the same single OM-0 core; no multi-agent or multi-model collaboration |
 | **P7 — Controlled Evolution** | Benchmarks, evaluator, SkillForge review lifecycle and capability promotion | Phase 6 follow-up | No capability is activated without evidence, regression/security tests and explicit approval |
 
 **Safety sequencing:** P1 must already include minimum default-deny, trusted principal binding, permission checks, bounded timeout/cancellation and mandatory audit hooks. P2 strengthens and proves Governance; it is not permission to postpone safety until after side-effect code exists.
@@ -228,7 +230,7 @@ The runner must itself be sandboxed by the host. EvolutionEngine cannot generate
 | OpenAI Agents SDK (Python) | Agent contracts, handoffs, guardrails, sessions and tracing patterns | Do not import the Python SDK into the Node.js/ESM runtime |
 | OpenAI Python SDK | Optional future API adapter contract and transport behavior | Keep SDK-specific transport and credentials outside provider-neutral OpenMind components |
 | OpenAI Cookbook | Evaluation, security review, tracing and workflow examples | Examples are selective references with per-example dependencies, not one installable runtime package |
-| gpt-oss | Optional open-weight inference backend research | No model weights are stored in this repository; verify model-specific usage terms before deployment |
+| gpt-oss | Historical open-weight model research reference only | Not an active inference backend; canonical runtime uses local OM-0 only |
 | OpenAI.fm | TTS request flow, voice catalog and browser UX reference | The demo is not a OpenMind speech runtime or provider adapter |
 
 Pinned upstream commits, tree indexes and license notices are maintained in `docs/OPENAI_SOURCE_REVIEW.md`, `docs/IMPORT_STATUS.md`, `sources/research-source-indexes/` and `docs/THIRD_PARTY_NOTICES.md`.
