@@ -4,23 +4,15 @@
 
 ## Tổng quan
 
-Catalog task-level cho vision, OCR, image generation, code, math, retrieval, speech, video và computer use.
+Catalog metadata được giữ lại làm tài liệu tham chiếu; không phải danh sách năng lực sản phẩm đã bật.
 
-## Phạm vi và cách dùng
+## Phạm vi hiện tại
 
-Catalog là metadata/discovery; chỉ provider đăng ký tường minh mới callable.
-
-## Liên kết và tích hợp
-
-Dùng cùng MultimodalAdapterRegistry cho bytes/asset mediation và ModelProviderRouter cho text model.
-
-## Trạng thái và nguyên tắc vận hành
-
-Computer-use output là đề xuất; cần approval và host controls. Không suy availability từ model name.
+Audio, image, video, OCR dựa trên ảnh và computer-use dựa trên screenshot đang **FROZEN**. Các capability này không được đăng ký provider, không được invoke và không được quảng bá là sẵn sàng. Các capability văn bản còn lại cũng chỉ hoạt động khi có implementation và kiểm thử riêng.
 
 ## Kiểm tra
 
-Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài:
 
 ```bash
 npm --prefix library test
