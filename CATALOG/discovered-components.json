@@ -3,7 +3,7 @@
   "generated_by": "library/scripts/build-catalog.js",
   "source_of_truth": "CATALOG/index.json#runtime_components",
   "component_count": 69,
-  "enabled_count": 68,
+  "enabled_count": 67,
   "components": [
     {
       "schema_version": 1,
@@ -2561,18 +2561,13 @@
       "name": "Unified Bot Runtime",
       "version": "1.0.0",
       "category": "agent_systems",
-      "description": "Catalog-backed execution runtime for the nine OpenMind task bots. Routes only registered local agent capabilities, configured text generation, actual modality adapters and HostAgent-governed side effects; missing dependencies return explicit unavailable results.",
-      "enabled": true,
+      "description": "Legacy task-bot executor retained as reference code only. Bot profiles are metadata; the canonical runtime uses one OpenMindMaster and deterministic capability tools.",
+      "enabled": false,
       "entrypoint": "index.js",
       "export": "UnifiedBotRuntime",
       "capabilities": [
-        "register-and-inspect-catalog-bots",
-        "dispatch-only-declared-agent-capabilities",
-        "execute-configured-model-conversations",
-        "execute-configured-modality-adapters",
-        "bound-bot-collaboration-and-delegation",
-        "enforce-task-timeouts-and-retries",
-        "route-side-effects-through-host-agent"
+        "reference-task-bot-profiles",
+        "legacy-compatibility-only"
       ],
       "keywords": [
         "unified bot runtime",
@@ -2589,14 +2584,18 @@
         "no-synthetic-fallback-success",
         "provider-aware",
         "modality-aware",
-        "host-agent-governed"
+        "host-agent-governed",
+        "frozen",
+        "reference-only",
+        "single-intelligence-only"
       ],
       "dependencies": [
         "nodejs-standard-library"
       ],
       "manifest_path": "library/agent_systems/unified_bot_runtime/component.json",
       "component_path": "library/agent_systems/unified_bot_runtime",
-      "entrypoint_path": "library/agent_systems/unified_bot_runtime/index.js"
+      "entrypoint_path": "library/agent_systems/unified_bot_runtime/index.js",
+      "status": "FROZEN_NOT_IN_SCOPE"
     },
     {
       "schema_version": 1,
