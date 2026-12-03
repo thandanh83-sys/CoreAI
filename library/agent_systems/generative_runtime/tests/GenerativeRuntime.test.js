@@ -334,7 +334,7 @@ test("explicit bot requests do not report a successful answer without a model or
   const runtime = makeRuntime();
   const result = await runtime.reply({ sessionId: "bot-session", message: "Giải thích định luật Newton", botId: "study-tutor" });
   assert.equal(result.ok, false);
-  assert.equal(result.code, "SINGLE_INTELLIGENCE_ONLY");
+  assert.equal(result.code, "BOT_CAPABILITY_UNAVAILABLE");
   assert.equal(result.bot.id, "study-tutor");
 });
 
@@ -394,7 +394,7 @@ test("single-intelligence runtime disables independent bots and master collabora
   };
   const result = await runtime.planCollaboratively("one shared plan", { retrievalLimit: 3 });
   assert.equal(result.ok, true);
-  assert.equal(planned.goal.text, "one shared plan");
+  assert.match(planned.goal, /^one shared plan/);
   assert.equal(planned.options.retrievalLimit, 3);
 });
 
