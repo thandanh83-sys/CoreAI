@@ -1,13 +1,13 @@
 # OPENMIND — Unified Runtime Architecture HLD
 
-> **Status:** Target architecture / HLD baseline  
+> **Status:** Superseded historical HLD — reference only  
 > **Branch baseline:** `main` · **Reviewed:** 2026-12-01  
-> **Implementation rule:** This document is a historical target-architecture reference. It is not the canonical single-intelligence design; use [Single Intelligence Architecture](SINGLE_INTELLIGENCE_ARCHITECTURE.md) for current decisions. A diagram node is not evidence of a deployed service.
+> **Normative design:** [Single Intelligence Architecture](SINGLE_INTELLIGENCE_ARCHITECTURE.md). The five-layer collaboration diagrams and workflow below record an earlier target proposal; do not implement or activate their specialist-agent, multi-Master or media-routing paths under the current scope. A diagram node is not evidence of an active service.
 > **Scope update (2026-12-03):** Audio, image and video capabilities are FROZEN and must not be enabled or implemented in the current scope.
 
 ## 1. Architecture decision
 
-OpenMind is a **governed, collaborative AI runtime** organized around five responsibility layers. It is not a free-running mesh of agents.
+This historical proposal described a governed runtime with multiple collaboration roles. That design is superseded: the current application runtime uses one OpenMindMaster, one OM-0 model and deterministic tools.
 
 1. **Request & Security** — receive, validate, authenticate at the host boundary, bind a trusted principal, sanitize and classify input.
 2. **Orchestration** — inspect available runtime capabilities, select a bounded execution path, dispatch work and enforce hop/deadline/cancellation budgets.
@@ -259,7 +259,7 @@ The following mapping reflects code/docs inspected on `main`; it is not a claim 
 | P3 — Knowledge & Memory | ingestion, retrieval, provenance, memory lifecycle and quality evaluation | evidence can be traced to scoped sources; retention/deletion tests pass |
 | P4 — Provider & Client | concrete provider transport, explicit fallback, Web/CLI adapters and host-managed credentials | success, unavailable, timeout, cancellation and malformed provider responses are tested |
 | P5 — Operations & Durability | monitoring, tracing, persistence, backup, restore, recovery and load tests | operational failure/recovery behavior is measured and documented |
-| P6 — Multi-platform & Collaboration | thin mobile/web clients and bounded multi-agent collaboration | clients share contracts; agents stay within resource and permission budgets |
+| P6 — Multi-platform Clients (deferred) | thin mobile/web clients using the same single OpenMindMaster | clients share contracts and one model context; independent agents or models are not activated |
 | P7 — Controlled Evolution | benchmark, evaluator, SkillForge proposal/review and capability release process | no capability is activated without review, tests and explicit approval |
 
 P1 includes the minimum safety baseline; P2 strengthens and independently verifies it. Do not postpone default-deny, trusted principal binding, timeout, cancellation or audit requirements until after side-effect code exists.
