@@ -12,7 +12,7 @@
   <a href="https://github.com/thandanh83-sys/OpenMind/actions">CI</a>
 </p>
 
-OpenMind là hệ sinh thái AI dạng module. Repository tổ chức foundation model, model routing, agent/bot orchestration, deterministic capabilities, knowledge, memory, multimodal adapters, governance và giao diện web trong các miền có hợp đồng riêng.
+OpenMind được định hướng là **một AI duy nhất với một bộ não trung tâm**. Model OM-0 chịu trách nhiệm hiểu, suy luận, lập kế hoạch và tạo câu trả lời. Knowledge, memory, tính toán, tìm kiếm, kiểm tra và thực thi chỉ là capability/tool dùng chung; không phải các AI, bot hay mô hình độc lập.
 
 > **Nguyên tắc:** chỉ mô tả năng lực là sẵn sàng khi implementation, dependency, quyền truy cập và kiểm thử tương ứng đã được xác minh.
 
@@ -35,7 +35,7 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 |---|---|
 | [Cấu trúc repository](REPOSITORY_STRUCTURE.md) | Quy ước thư mục và quyền sở hữu |
 | [Tài liệu tổng hợp](docs/README.md) | Mục lục kiến trúc, vận hành, governance và nghiên cứu |
-| [Generative AI Architecture](docs/OPENMIND_GENERATIVE_AI_ARCHITECTURE.md) | Kiến trúc runtime tạo sinh hợp nhất |
+| [Single Intelligence Architecture](docs/SINGLE_INTELLIGENCE_ARCHITECTURE.md) | Một AI core, một model, nhiều capability dạng công cụ |
 | [Unified Runtime HLD](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | Luồng request, policy, audit và execution |
 | [Self-Hosted Assistant Setup](docs/SELF_HOSTED_ASSISTANT_SETUP.md) | Cấu hình OM-0, speech local và memory |
 | [Open LLM Training Ecosystem](docs/OPEN_TRAINING_ECOSYSTEM.md) | OLMo, LLM360, Nanotron, GPT-NeoX và phân biệt training artifacts/open weights |
@@ -48,26 +48,32 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 ## Kiến trúc ở mức cao
 
 ```text
-Web / CLI / API
-      |
-Authenticated platform ingress
-      |
-Generative Runtime
-      |
-Unified Runtime
-  |       |        |
-Agents  Capabilities  Knowledge / Memory
-      |
-Governance + approval
-      |
-HostAgent (side effects only)
-      |
-Audited output
+Web / CLI / Local API
+          |
+  One authenticated ingress
+          |
+     OPENMIND CORE
+          |
+  One shared context + memory
+          |
+   One OM-0 inference runtime
+          |
+   Single reasoning / planner
+          |
+   Deterministic capabilities
+    |       |       |       |
+ Knowledge Memory Compute Local I/O
+          |
+  Validation / policy / approval
+          |
+     One final response
 ```
+
+Các agent/bot registry cũ được xem là metadata và capability handlers. Canonical runtime không khởi chạy Master Council, secondary AI, bot collaboration, model ensemble hoặc model fallback. Xem [Single Intelligence Architecture](docs/SINGLE_INTELLIGENCE_ARCHITECTURE.md).
 
 Các thành phần nền tảng:
 
-- **OM-0:** mô hình decoder-only byte-level do OpenMind triển khai; khởi tạo ngẫu nhiên và cần huấn luyện bằng corpus được phép sử dụng.
+- **OM-0:** mô hình decoder-only byte-level duy nhất được phép dùng trong canonical runtime; hiện khởi tạo ngẫu nhiên và cần checkpoint đã huấn luyện, đánh giá.
 - **ModelProviderRouter:** chọn provider/adapter được host inject; không tự tạo client hoặc lấy credential.
 - **Local Speech Runtime:** adapter opt-in cho whisper.cpp (STT) và Piper (TTS); host phải cài binary và model.
 - **UnifiedMemory:** fact ledger có provenance, scope và sự kiện retract/supersede. Local Assistant adapter hiện dùng lexical recall, không phải vector semantic search.
