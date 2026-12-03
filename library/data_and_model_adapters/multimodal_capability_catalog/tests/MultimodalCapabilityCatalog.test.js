@@ -2,10 +2,21 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { MultimodalCapabilityCatalog } from "../index.js";
 
-test("catalog exposes capability descriptors without claiming providers are installed", () => {
+test("media capabilities are frozen and cannot register providers", async () => {
   const catalog = new MultimodalCapabilityCatalog();
-  assert.equal(catalog.get("document-ocr").status, "adapter_required");
-  assert.deepEqual(catalog.availableProviders("document-ocr"), []);
+  const frozenIds = [
+    "vision-understanding", "document-ocr", "image-generation",
+    "semantic-retrieval", "speech-recognition", "speech-synthesis",
+    "video-understanding", "computer-use"
+  ];
+  for (const id of frozenIds) {
+    assert.equal(catalog.get(id).status, "frozen");
+    assert.deepEqual(catalog.availableProviders(id), []);
+    assert.throws(() => catalog.registerProvider({
+      id: "provider-" + id, capabilities: [id], invoke: async () => ({})
+    }), /capability is frozen/);
+    assert.equal((await catalog.invoke({ capabilityId: id, providerId: "provider-" + id })).code, "CAPABILITY_FROZEN");
+  }
   assert.equal(catalog.list({ domain: "vision" }).length, 1);
 });
 
@@ -14,25 +25,26 @@ test("provider can only register capabilities declared in the catalog", () => {
   assert.throws(() => catalog.registerProvider({ id: "bad", capabilities: ["not-real"], invoke: async () => ({}) }), /unknown capability/);
 });
 
-test("dispatches only through a registered provider mapped to the requested capability", async () => {
+test("text capability dispatch still requires a registered matching provider", async () => {
   const catalog = new MultimodalCapabilityCatalog();
-  catalog.registerProvider({ id: "local-ocr", capabilities: ["document-ocr"], invoke: async ({ input }) => ({ text: input }) });
-  assert.deepEqual(await catalog.invoke({ capabilityId: "document-ocr", providerId: "local-ocr", input: "scan" }), {
-    ok: true, status: "completed", capabilityId: "document-ocr", providerId: "local-ocr", output: { text: "scan" }
+  catalog.registerProvider({ id: "om0-code", capabilities: ["code-intelligence"], invoke: async ({ input }) => ({ code: input }) });
+  assert.deepEqual(await catalog.invoke({ capabilityId: "code-intelligence", providerId: "om0-code", input: "print(1)" }), {
+    ok: true, status: "completed", capabilityId: "code-intelligence", providerId: "om0-code", output: { code: "print(1)" }
   });
-  assert.equal((await catalog.invoke({ capabilityId: "image-generation", providerId: "local-ocr", input: "prompt" })).code, "CAPABILITY_PROVIDER_UNAVAILABLE");
+  assert.equal((await catalog.invoke({ capabilityId: "formal-mathematics", providerId: "om0-code", input: "proof" })).code, "CAPABILITY_PROVIDER_UNAVAILABLE");
 });
 
-test("computer-use actions require explicit approval", async () => {
+test("frozen screenshot-based computer-use cannot be enabled by approval", async () => {
   const catalog = new MultimodalCapabilityCatalog();
-  catalog.registerProvider({ id: "gui-agent", capabilities: ["computer-use"], invoke: async () => ({ actions: [] }) });
-  assert.equal((await catalog.invoke({ capabilityId: "computer-use", providerId: "gui-agent", input: {} })).code, "HUMAN_APPROVAL_REQUIRED");
-  assert.equal((await catalog.invoke({ capabilityId: "computer-use", providerId: "gui-agent", input: {}, context: { approved: true } })).ok, true);
+  assert.throws(() => catalog.registerProvider({
+    id: "gui-agent", capabilities: ["computer-use"], invoke: async () => ({ actions: [] })
+  }), /capability is frozen/);
+  assert.equal((await catalog.invoke({ capabilityId: "computer-use", providerId: "gui-agent", input: {}, context: { approved: true } })).code, "CAPABILITY_FROZEN");
 });
 
 test("unknown capabilities and provider failures return structured failures", async () => {
   const catalog = new MultimodalCapabilityCatalog();
   assert.equal((await catalog.invoke({ capabilityId: "missing", providerId: "x" })).code, "UNKNOWN_CAPABILITY");
-  catalog.registerProvider({ id: "broken", capabilities: ["speech-recognition"], invoke: async () => { throw new Error("offline"); } });
-  assert.equal((await catalog.invoke({ capabilityId: "speech-recognition", providerId: "broken", input: {} })).code, "CAPABILITY_PROVIDER_FAILED");
+  catalog.registerProvider({ id: "broken", capabilities: ["code-intelligence"], invoke: async () => { throw new Error("offline"); } });
+  assert.equal((await catalog.invoke({ capabilityId: "code-intelligence", providerId: "broken", input: {} })).code, "CAPABILITY_PROVIDER_FAILED");
 });
