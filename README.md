@@ -37,7 +37,7 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 | [Tài liệu tổng hợp](docs/README.md) | Mục lục kiến trúc, vận hành, governance và nghiên cứu |
 | [Single Intelligence Architecture](docs/SINGLE_INTELLIGENCE_ARCHITECTURE.md) | Một AI core, một model, nhiều capability dạng công cụ |
 | [Unified Runtime HLD](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | Luồng request, policy, audit và execution |
-| [Self-Hosted Assistant Setup](docs/SELF_HOSTED_ASSISTANT_SETUP.md) | Cấu hình OM-0, speech local và memory |
+| [Self-Hosted Assistant Setup](docs/SELF_HOSTED_ASSISTANT_SETUP.md) | Cấu hình OM-0, memory và runtime văn bản |
 | [Open LLM Training Ecosystem](docs/OPEN_TRAINING_ECOSYSTEM.md) | OLMo, LLM360, Nanotron, GPT-NeoX và phân biệt training artifacts/open weights |
 | [Training asset acquisition](training-assets/README.md) | Manifest và script tải model snapshots, training sources, dataset tùy chọn |
 | [Pinned training sources](sources/ai-ecosystem/training/README.md) | 12 upstream source repositories được ghim commit bằng Git submodule |
@@ -75,7 +75,7 @@ Các thành phần nền tảng:
 
 - **OM-0:** mô hình decoder-only byte-level duy nhất được phép dùng trong canonical runtime; hiện khởi tạo ngẫu nhiên và cần checkpoint đã huấn luyện, đánh giá.
 - **ModelProviderRouter:** chọn provider/adapter được host inject; không tự tạo client hoặc lấy credential.
-- **Local Speech Runtime:** adapter opt-in cho whisper.cpp (STT) và Piper (TTS); host phải cài binary và model.
+- **Phạm vi hiện tại:** chỉ xử lý văn bản. Âm thanh, hình ảnh và video đang **FROZEN**; không bật adapter, model hoặc pipeline cho các modality này.
 - **UnifiedMemory:** fact ledger có provenance, scope và sự kiện retract/supersede. Local Assistant adapter hiện dùng lexical recall, không phải vector semantic search.
 - **CapabilityRuntime:** thực thi các capability đã đăng ký theo DAG có giới hạn; không tự cấp quyền side effect.
 - **Governance / HostAgent:** kiểm tra policy, approval và audit trước khi thực hiện hành động có tác động bên ngoài.
@@ -119,9 +119,8 @@ Các kiểm thử chuyên biệt và kiểm tra Python được ghi trong README
 | External model weights | Có manifest và downloader; cần tải về máy lưu trữ, chấp thuận license/gating và kiểm tra dung lượng |
 | External training frameworks | Có script clone; chưa được nối vào runtime hoặc pipeline huấn luyện OM-0 |
 | Datasets | Tải theo lựa chọn rõ ràng; license và nguồn dữ liệu thành phần cần được rà soát |
-| STT/TTS | Có adapter; binary, voice/model files và quyền sử dụng do host cung cấp |
+| Audio / image / video | **FROZEN** — chưa thuộc phạm vi triển khai hiện tại; mã thử nghiệm nếu có vẫn không hoạt động trong runtime chuẩn |
 | Memory | Có UnifiedMemory; local assistant retrieval là lexical, không phải embedding search |
-| Multimodal | Registry/router có contract; từng modality cần processor thực tế được đăng ký |
 | Tool execution | Chỉ qua HostAgent, authorization, approval và audit của host |
 | Website AI Workspace | Frontend tĩnh; cần backend để chat thực tế |
 
