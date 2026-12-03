@@ -80,10 +80,10 @@ python library/foundation_models/teacher_data_pipeline.py generate \
 
 Mọi mẫu bắt đầu ở trạng thái pending. Người duyệt phải kiểm tra độ đúng, nguồn, quyền sử dụng, dữ liệu cá nhân và an toàn trước khi phê duyệt. OM-0 chỉ đọc các dòng approved có reviewer và provenance/hash hợp lệ.
 
-## 5. Ranh giới multimodal, memory và agent
+## 5. Phạm vi modality, memory và agent
 
-- **Speech:** local whisper.cpp/Piper adapters có thể đăng ký khi binary và model file được cài trên máy. Chưa tự tải tài nguyên.
-- **Vision:** có VLM OM-0 thử nghiệm và CLI train/generate riêng (openmind_vlm.py), nhưng chưa có media-router adapter nối vào ứng dụng, chưa có checkpoint được huấn luyện và chưa vượt test offline end-to-end. Không xem vision trong app là đã sẵn sàng.
+- **Text:** modality duy nhất nằm trong phạm vi runtime hiện tại.
+- **Audio / image / video:** **FROZEN**. Không đăng ký adapter, cài model phụ, tạo API hay thực thi pipeline cho các modality này. Mã nguồn thử nghiệm chỉ được giữ làm tài liệu/tham chiếu và không được mô tả là tính năng sẵn sàng.
 - **Memory:** conversation history mặc định của GenerativeConversation nằm trong RAM; bộ nhớ bền vững là thành phần riêng, cần kiểm tra adapter/storage đang đăng ký.
 - **Agent actions:** model chỉ tạo nội dung/kế hoạch đề xuất. Quyền thực thi vẫn thuộc HostAgent, policy, authorization và approval.
 
@@ -94,6 +94,6 @@ npm --prefix library test
 python -m unittest discover -s library/foundation_models -p 'test_*.py' -v
 ~~~
 
-Bài nghiệm thu offline phải chạy trên máy đã cài dependency và checkpoint thật: ngắt mạng, khởi động lại ứng dụng, chạy ai:health và ai:ask, kiểm tra history/memory đã lưu, kiểm tra STT/TTS local nếu bật, sau đó giám sát egress. Kiểm thử code không tự chứng minh môi trường người dùng không phát sinh lưu lượng mạng.
+Bài nghiệm thu offline phải chạy trên máy đã cài dependency và checkpoint thật: ngắt mạng, khởi động lại ứng dụng, chạy ai:health và ai:ask, kiểm tra history/memory đã lưu, kiểm tra STT/TTS local nếu bật, sau đó giám sát egress. Kiểm thử code không tự chứng minh môi trường người dùng không phát sinh lưu lượng mạng. Nghiệm thu hiện tại chỉ áp dụng cho luồng văn bản; không chạy hoặc bật kiểm thử STT/TTS, vision hay video khi các modality này vẫn ở trạng thái FROZEN.
 
 **Trạng thái trung thực:** mã runtime và đường đi nội bộ đã được chuyển sang local stdio; repository không có checkpoint OM-0 đã huấn luyện, chưa chứng minh chất lượng hội thoại, vision local hoặc bài thử nghiệm ngắt Internet trên máy đích.
