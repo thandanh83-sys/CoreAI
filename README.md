@@ -74,7 +74,7 @@ Các agent/bot registry cũ được xem là metadata và capability handlers. C
 Các thành phần nền tảng:
 
 - **OM-0:** mô hình decoder-only byte-level duy nhất được phép dùng trong canonical runtime; hiện khởi tạo ngẫu nhiên và cần checkpoint đã huấn luyện, đánh giá.
-- **ModelProviderRouter:** chọn provider/adapter được host inject; không tự tạo client hoặc lấy credential.
+- **ModelProviderRouter:** bị khóa vào đúng một provider native OM-0 qua stdio; không có provider AI thay thế hoặc fallback.
 - **Phạm vi hiện tại:** chỉ xử lý văn bản. Âm thanh, hình ảnh và video đang **FROZEN**; không bật adapter, model hoặc pipeline cho các modality này.
 - **UnifiedMemory:** fact ledger có provenance, scope và sự kiện retract/supersede. Local Assistant adapter hiện dùng lexical recall, không phải vector semantic search.
 - **CapabilityRuntime:** thực thi các capability đã đăng ký theo DAG có giới hạn; không tự cấp quyền side effect.
