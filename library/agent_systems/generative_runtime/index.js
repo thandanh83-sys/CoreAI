@@ -4,7 +4,6 @@ import { resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TextPreprocessor } from "../../input_processing/text_preprocessor/index.js";
 import { normalizeResponse } from "../../output_processing/response_normalizer/index.js";
-import { UnifiedBotRuntime } from "../unified_bot_runtime/index.js";
 import { defaultGeneralAgentCompetencyFramework } from "../general_agent_competency_framework/index.js";
 import { VietnameseLiteratureKnowledge } from "../../knowledge_systems/vietnamese_literature/index.js";
 import { VietnameseLiteratureSpecialistNetwork } from "../../knowledge_systems/vietnamese_literature/specialists.js";
@@ -485,20 +484,28 @@ export class OpenMindGenerativeRuntime {
     if (core !== null && typeof core.getService !== "function") {
       throw new TypeError("core must implement getService()");
     }
-    if (masterCouncil !== null && (typeof masterCouncil.plan !== "function" || typeof masterCouncil.run !== "function")) {
-      throw new TypeError("masterCouncil must implement plan() and run()");
+    if (masterCouncil !== null &&
+        (typeof masterCouncil.plan !== "function" || typeof masterCouncil.run !== "function" ||
+         masterCouncil.singleIntelligenceCore !== true || masterCouncil.id !== "openmind-master")) {
+      const error = new Error("Only the canonical single OpenMindMaster may be injected.");
+      error.code = "SINGLE_INTELLIGENCE_ONLY";
+      throw error;
     }
     if (conversation !== null && typeof conversation.reply !== "function") {
       throw new TypeError("conversation must implement reply()");
     }
-    if (botRuntime !== null && typeof botRuntime.run !== "function") {
-      throw new TypeError("botRuntime must implement run()");
+    if (botRuntime !== null) {
+      const error = new Error("Task-bot execution is frozen; use the single OpenMindMaster and deterministic capabilities.");
+      error.code = "SINGLE_INTELLIGENCE_ONLY";
+      throw error;
     }
     if (requestValidator !== null && typeof requestValidator.assertAuthenticatedPrincipal !== "function") {
       throw new TypeError("requestValidator must implement assertAuthenticatedPrincipal()");
     }
-    if (mediaRouter !== null && typeof mediaRouter.processAssetPart !== "function") {
-      throw new TypeError("mediaRouter must implement processAssetPart()");
+    if (mediaRouter !== null) {
+      const error = new Error("Audio, image and video processing are frozen and cannot be injected.");
+      error.code = "MEDIA_CAPABILITIES_FROZEN";
+      throw error;
     }
     if (eventBus !== null && typeof eventBus.publish !== "function") {
       throw new TypeError("eventBus must implement publish()");
@@ -548,25 +555,13 @@ export class OpenMindGenerativeRuntime {
       knowledge,
       conversation: this._conversation()
     }) : null;
-    this.botRuntime = botRuntime || new UnifiedBotRuntime({
-      bots: asArray(catalogs.botRegistry?.bots),
-      conversation: this._conversation(),
-      knowledge,
-      registry,
-      componentRegistry,
-      core,
-      hostAgent: this.hostAgent,
-      principalResolver,
-      tools: botTools,
-      policy: botPolicy,
-      eventBus: botEventBus
-    });
+    this.botRuntime = null;
     this.records = buildCatalogRecords(catalogs, componentRegistry, registry);
     this.platformProfiler = platformProfiler || new PlatformProfiler();
     this.ingressSecurityProxy = ingressSecurityProxy || new IngressSecurityProxy();
     this.requireDistributedAudit = requireDistributedAudit === true;
     this.unifiedRuntime = unifiedRuntime || this._createUnifiedRuntime();
-    // Register task-bot participants before taking the canonical identity-graph snapshot.
+    // Bot profiles remain catalog metadata; no bot execution identities are registered.
     this.botMessageRegistrationReport = this._registerBotMessageParticipants();
     this.intelligenceNetwork = createOpenMindIntelligenceNetwork({runtime:this});
     if (this.core?.registerService) {
@@ -576,79 +571,15 @@ export class OpenMindGenerativeRuntime {
   }
 
   _registerBotMessageParticipants() {
-    const report = {status:"not_configured",registered:[],skipped:[],errors:[]};
-    const bus = this.core?.getService?.("identityMessageBus");
-    const identities = this.core?.getService?.("fileIdentityRegistry");
-    if (!bus || typeof bus.register !== "function" || !identities?.loaded ||
-        typeof identities.fileIdForPath !== "function" || typeof this.botRuntime?.listBots !== "function") {
-      return report;
-    }
-    const fileId = identities.fileIdForPath("library/agent_systems/unified_bot_runtime/index.js");
-    const stableFileId = identities.get?.(fileId)?.stable_id || identities.stableIdForPath?.(fileId) || null;
-    if (!fileId) {
-      report.status = "degraded";
-      report.errors.push({code:"BOT_RUNTIME_FILE_IDENTITY_MISSING"});
-      return report;
-    }
-    const registered = new Set((typeof bus.listParticipants === "function" ? bus.listParticipants() : []).map(item => item.id));
-    for (const profile of this.botRuntime.listBots()) {
-      const botId = profile?.id;
-      if (typeof botId !== "string" || !botId.trim()) {
-        report.skipped.push({reason:"bot runtime returned an invalid profile"});
-        continue;
-      }
-      const participantId = "bot:" + botId;
-      if (registered.has(participantId)) {
-        report.skipped.push({botId:participantId,reason:"already registered"});
-        continue;
-      }
-      try {
-        bus.register({
-          id:participantId,fileId,role:"task-bot",domain:profile.domain || "general",
-          allowedTypes:["bot.describe","bot.message","bot.run"],eventTypes:["bot.broadcast"],
-          handler:async envelope => {
-            const payload = envelope.payload && typeof envelope.payload === "object" && !Array.isArray(envelope.payload)
-              ? envelope.payload : {};
-            if (envelope.type === "bot.describe") return {...this.botRuntime.getBotStatus(botId),stableFileId};
-            if (envelope.type === "bot.message" || envelope.type === "bot.broadcast") {
-              if (!["master-","specialist-agent","task-bot"].some(prefix => String(envelope.fromRole || "").startsWith(prefix))) {
-                return {ok:false,status:"rejected",code:"BOT_MESSAGE_SENDER_NOT_ALLOWED"};
-              }
-              if (typeof this.botRuntime.receiveMessage !== "function") {
-                return {ok:false,status:"unavailable",code:"BOT_INBOX_UNAVAILABLE"};
-              }
-              return this.botRuntime.receiveMessage({
-                from:envelope.from,fromFileId:envelope.fromFileId,fromStableFileId:envelope.fromStableFileId,
-                to:botId,taskId:payload.taskId || envelope.traceId,content:payload.content ?? payload.text ?? ""
-              });
-            }
-            if (envelope.type === "bot.run") {
-              if (!String(envelope.fromRole || "").startsWith("master-")) {
-                return {ok:false,status:"rejected",code:"BOT_RUN_REQUIRES_MASTER"};
-              }
-              const input = typeof payload.input === "string"
-                ? {text:payload.input}
-                : (payload.input && typeof payload.input === "object" && !Array.isArray(payload.input) ? {...payload.input} : null);
-              if (!input) return {ok:false,status:"rejected",code:"BOT_RUN_INPUT_REQUIRED"};
-              input.messages = this.botRuntime.getMessages?.({botId,limit:20}) || [];
-              return this.botRuntime.run({
-                botId,input,sessionId:payload.sessionId || null,
-                parentTaskId:payload.parentTaskId || envelope.traceId,
-                delegationDepth:Number.isInteger(payload.delegationDepth) ? payload.delegationDepth : 0,
-                timeoutMs:payload.timeoutMs
-              });
-            }
-            return {ok:false,status:"rejected",code:"BOT_MESSAGE_TYPE_UNSUPPORTED"};
-          }
-        });
-        registered.add(participantId);
-        report.registered.push({botId:participantId,fileId,stableFileId});
-      } catch (error) {
-        report.errors.push({botId:participantId,error:error instanceof Error ? error.message : String(error)});
-      }
-    }
-    report.status = report.errors.length ? (report.registered.length ? "partial" : "failed") : "registered";
-    return report;
+    return {
+      status: "disabled_single_intelligence",
+      registered: [],
+      skipped: asArray(this.catalogs.botRegistry?.bots).map(bot => ({
+        botId: bot?.id || null,
+        reason: "reference_only"
+      })),
+      errors: []
+    };
   }
 
   _createUnifiedRuntime() {
@@ -757,12 +688,10 @@ export class OpenMindGenerativeRuntime {
         }
       },
       agentBotDispatcher: {
-        async evaluate(request) {
-          const text = textFromInput(request.input);
-          const bot = text ? runtime.resolveBot(text) : null;
+        async evaluate() {
           return {
-            status: "proposal-only",
-            selectedBot: bot ? {id: bot.id, name: bot.name, status: bot.status} : null,
+            status: "reference-only",
+            selectedBot: null,
             liveCapabilities: runtime.registry?.listCapabilities?.().map(item => ({
               capability: item.capability,
               agentKey: item.agentKey
@@ -915,21 +844,19 @@ export class OpenMindGenerativeRuntime {
       componentRegistry: this.componentRegistry,
       conversationConfigured
     });
-    const executable = this.botRuntime?.getBotStatus?.(bot.id);
-    return executable ? {
+    return {
       ...composition,
-      ...executable,
-      entityId:"bot:"+bot.id,
-      entityType:"bot",
-      compositionStatus: composition.status,
-      status: executable.status,
-      canExecutePlan: Boolean(this.masterCouncil) && executable.canExecuteTask,
-      capabilityGaps: [
-        ...composition.capabilityGaps,
-        ...(executable.capabilityGaps || []),
-        ...(executable.limitation ? [executable.limitation] : [])
-      ]
-    } : {...composition,entityId:"bot:"+bot.id,entityType:"bot"};
+      entityId: "bot:" + bot.id,
+      entityType: "bot_blueprint",
+      status: "BLUEPRINT_ONLY_NOT_RUNTIME",
+      available: false,
+      executionEnabled: false,
+      canExecuteTask: false,
+      canExecutePlan: false,
+      activeCapabilities: [],
+      declaredCapabilities: asArray(bot.native_composition?.component_ids),
+      capabilityGaps: [...composition.capabilityGaps, "Task-bot runtime is frozen by the single-intelligence architecture."]
+    };
   }
 
   listBots() {
@@ -1242,18 +1169,21 @@ export class OpenMindGenerativeRuntime {
     outputLanguage = "auto",
     inputLanguage = null
   } = {}) {
+    if (typeof message !== "string" || !message.trim()) throw new TypeError("message must be a non-empty string");
+    if (botId !== null) {
+      return { ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+        message: "Explicit task-bot execution is disabled; all text requests use the one OpenMind core." };
+    }
     const conversation = this._conversation();
-    if (!conversation && !botId) {
+    if (!conversation) {
       return { ok: false, status: "unavailable", code: "GENERATIVE_CONVERSATION_UNAVAILABLE" };
     }
-    if (typeof message !== "string" || !message.trim()) throw new TypeError("message must be a non-empty string");
     if (typeof includeCatalogContext !== "boolean") throw new TypeError("includeCatalogContext must be boolean");
     if (typeof outputLanguage !== "string" || !(outputLanguage === "auto" || /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/u.test(outputLanguage)) || outputLanguage.length > 35) {
       throw new TypeError("outputLanguage must be 'auto' or a BCP-47 language tag");
     }
     const input = INPUT_PREPROCESSOR.preprocess(message, { languageHint: inputLanguage });
-    const bot = botId ? this.getBotStatus(botId) : this.resolveBot(message);
-    if (botId && !bot) return { ok: false, status: "not_found", code: "BOT_PROFILE_NOT_FOUND" };
+    const bot = null;
     const references = includeCatalogContext ? this.search(message, { limit: retrievalLimit }) : [];
     const context = {
       selectedBot: bot ? {
@@ -1283,34 +1213,8 @@ export class OpenMindGenerativeRuntime {
       "When referring to platform, proxy, bot or source integration status, preserve the status labels and cite the sourcePath in your response.",
       "A blueprint-only bot is not an active autonomous agent. A missing or proposed adapter must not be described as integrated.",
       "Do not infer that a capability is usable just because it appears in a catalog.",
-      ...(!botId ? [this.generalAgentCompetencyFramework.buildSystemInstructions("openmind-primary")] : [])
+      this.generalAgentCompetencyFramework.buildSystemInstructions("openmind-primary")
     ].filter(Boolean).join("\n\n");
-    if (botId) {
-      const botResult = await this.botRuntime.run({
-        botId,
-        input: { text: message.trim(), inputLanguage: input.language, outputLanguage },
-        sessionId,
-        signal,
-        systemPrompt
-      });
-      const answer = botResult.answer || botResult.message || "";
-      const output = answer ? normalizeResponse({ ok: botResult.ok, message: answer }, {
-        inputLanguage: input.language,
-        outputLanguage: outputLanguage === "auto" ? null : outputLanguage
-      }) : null;
-      return {
-        ...botResult,
-        message: answer,
-        output,
-        language: {
-          input: { language: input.language, script: input.languageScript, confidence: input.languageConfidence, source: input.languageSource },
-          requestedOutput: outputLanguage === "auto" ? "match-input" : outputLanguage,
-          detectedOutput: output?.outputLanguage || null
-        },
-        bot: bot ? { id: bot.id, name: bot.name, status: this.getBotStatus(bot.id)?.status || bot.status } : null,
-        catalogReferences: references.map(item => ({ id: item.id, kind: item.kind, status: item.status, sourcePath: item.sourcePath }))
-      };
-    }
     const result = await conversation.reply({
       sessionId,
       message: message.trim(),
@@ -1578,6 +1482,10 @@ export class OpenMindGenerativeRuntime {
   }
 
   async plan(goal, { botId = null, retrievalLimit = 8, ...options } = {}) {
+    if (botId !== null) {
+      return { ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+        message: "Task-bot selection is disabled; planning belongs to the one OpenMind core." };
+    }
     if (!this.masterCouncil) {
       return { ok: false, status: "unavailable", code: "MASTER_COUNCIL_UNAVAILABLE" };
     }
@@ -1593,6 +1501,10 @@ export class OpenMindGenerativeRuntime {
   }
 
   async run(goal, { botId = null, retrievalLimit = 8, ...options } = {}) {
+    if (botId !== null) {
+      return { ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+        message: "Task-bot selection is disabled; execution belongs to the one OpenMind core." };
+    }
     if (!this.masterCouncil) {
       return { ok: false, status: "unavailable", code: "MASTER_COUNCIL_UNAVAILABLE" };
     }
