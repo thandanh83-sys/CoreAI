@@ -545,7 +545,9 @@ export class OpenMindGenerativeRuntime {
     this.generalAgentCompetencyFramework = generalAgentCompetencyFramework;
     this.capabilityRuntime = capabilityRuntime || new CapabilityRuntime();
     this.requestValidator = requestValidator;
-    this.mediaRouter = mediaRouter;
+    Object.defineProperty(this, "mediaRouter", {
+      value: null, enumerable: true, writable: false, configurable: false
+    });
     this.eventBus = eventBus;
     this.auditLogger = auditLogger || core?.getService?.("auditLogger") || null;
     this.verifyPlanApproval = verifyPlanApproval;
@@ -555,7 +557,9 @@ export class OpenMindGenerativeRuntime {
       knowledge,
       conversation: this._conversation()
     }) : null;
-    this.botRuntime = null;
+    Object.defineProperty(this, "botRuntime", {
+      value: null, enumerable: true, writable: false, configurable: false
+    });
     this.records = buildCatalogRecords(catalogs, componentRegistry, registry);
     this.platformProfiler = platformProfiler || new PlatformProfiler();
     this.ingressSecurityProxy = ingressSecurityProxy || new IngressSecurityProxy();
@@ -925,10 +929,10 @@ export class OpenMindGenerativeRuntime {
       layers: [
         {
           id: "request-security",
-          stages: ["request-preflight", "trusted-principal-binding", "media-ingress"],
+          stages: ["request-preflight", "trusted-principal-binding", "text-ingress"],
           status: this.requestValidator && this.platformProfiler && this.ingressSecurityProxy ? "IMPLEMENTED_WITH_LIMITS" : "UNAVAILABLE",
-          components: ["PlatformRequestValidator", "PlatformProfiler", "IngressSecurityProxy", "MediaCapabilityRouter"],
-          limits: ["host authentication is external", "async dispatch requires a queue adapter", "network firewall and general egress proxy are not provided here"]
+          components: ["PlatformRequestValidator", "PlatformProfiler", "IngressSecurityProxy"],
+          limits: ["audio, image and video are frozen", "host authentication is external", "async dispatch requires a queue adapter", "network firewall and general egress proxy are not provided here"]
         },
         {
           id: "orchestration",
@@ -942,7 +946,7 @@ export class OpenMindGenerativeRuntime {
           stages: ["single-model-reasoning", "knowledge-retrieval", "capability-tool-use", "context-synthesis"],
           status: "IMPLEMENTED_WITH_LIMITS",
           components: ["one OM-0 GenerativeConversation", "one GenerativeAI service", "one native OM-0 ModelProviderRouter", "deterministic knowledge and capability tools", "ResponseNormalizer"],
-          limits: ["only one native OM-0 provider over private stdio is permitted; readiness depends on a trained local checkpoint and Python/PyTorch runtime", "capability handlers must not create independent model clients", "catalog search is not vector retrieval", "native multimodal reasoning is not yet implemented"]
+          limits: ["only one native OM-0 provider over private stdio is permitted; readiness depends on a trained local checkpoint and Python/PyTorch runtime", "capability handlers must not create independent model clients", "catalog search is not vector retrieval", "audio, image and video are frozen and unsupported"]
         },
         {
           id: "governance-execution",
@@ -1023,7 +1027,7 @@ export class OpenMindGenerativeRuntime {
         status: "CATALOG_ONLY_NOT_DEPLOYED",
         catalog: "CATALOG/proxy-types.json"
       },
-      botRuntime: this.botRuntime?.getStatus?.() || { ready: false, total: 0 },
+      botRuntime: { status: "FROZEN_REFERENCE_ONLY", ready: 0, total: asArray(this.catalogs.botRegistry?.bots).length },
       knowledge: this.knowledge?.getStatus?.() || { ready: false },
       literarySpecialists: this.literarySpecialists?.list?.() || [],
       catalog: this.getCatalogSummary()
@@ -1522,6 +1526,21 @@ export class OpenMindGenerativeRuntime {
 
 export async function createOpenMindGenerativeRuntime(options = {}) {
   if (!isRecord(options)) throw new TypeError("options must be an object");
+  if (options.masterCouncil !== undefined && options.masterCouncil !== null) {
+    const error = new Error("Injecting a Master Council or secondary orchestrator is disabled.");
+    error.code = "SINGLE_INTELLIGENCE_ONLY";
+    throw error;
+  }
+  if (options.botRuntime !== undefined && options.botRuntime !== null) {
+    const error = new Error("Task-bot runtime injection is frozen.");
+    error.code = "SINGLE_INTELLIGENCE_ONLY";
+    throw error;
+  }
+  if (options.mediaRouter !== undefined && options.mediaRouter !== null) {
+    const error = new Error("Audio, image and video processing are frozen.");
+    error.code = "MEDIA_CAPABILITIES_FROZEN";
+    throw error;
+  }
   const repositoryRoot = resolve(options.repositoryRoot || REPOSITORY_ROOT);
   const catalogs = options.catalogs || await loadOpenMindCatalogs({
     repositoryRoot,
