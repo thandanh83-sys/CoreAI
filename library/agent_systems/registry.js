@@ -314,7 +314,8 @@ export async function createOpenMindMaster(options = {}) {
     throw new Error("Only OpenMind native stdio model providers are allowed; external and HTTP AI providers are disabled.");
   }
   if (providedRouter) {
-    if (typeof providedRouter.list !== "function" || typeof providedRouter.invoke !== "function") {
+    if (typeof providedRouter.list !== "function" || typeof providedRouter.invoke !== "function" ||
+        typeof providedRouter.lockToSingleNativeOM0 !== "function") {
       throw new TypeError("modelProviderRouter must implement list() and invoke()");
     }
     const existing = providedRouter.list({enabledOnly:false});
@@ -340,7 +341,8 @@ export async function createOpenMindMaster(options = {}) {
     throw new Error("Supply the existing canonical OM-0 router or its provider, not both.");
   }
   if (router) {
-    if (typeof router.list !== "function" || typeof router.invoke !== "function") {
+    if (typeof router.list !== "function" || typeof router.invoke !== "function" ||
+        typeof router.lockToSingleNativeOM0 !== "function") {
       throw new TypeError("modelProviderRouter must implement list() and invoke()");
     }
     const registered = router.list({enabledOnly:false});
@@ -366,7 +368,10 @@ export async function createOpenMindMaster(options = {}) {
 
   const selectedModel = model || "openmind-om0";
   if (router) {
-    if (typeof router.invoke !== "function") throw new TypeError("modelProviderRouter must implement invoke()");
+    if (typeof router.invoke !== "function" || typeof router.lockToSingleNativeOM0 !== "function") {
+      throw new TypeError("modelProviderRouter must implement invoke() and lockToSingleNativeOM0()");
+    }
+    router.lockToSingleNativeOM0();
     core.registerService("modelProviderRouter",router,{
       replace:core.getService("modelProviderRouter") !== null
     });
