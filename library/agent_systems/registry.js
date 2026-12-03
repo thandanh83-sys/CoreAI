@@ -1,16 +1,7 @@
-import { resolve } from "node:path";
-import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import { componentRegistry, openMindCore } from "../core_systems/component_registry.js";
-import { FileIdentityRegistry } from "../core_systems/file_identity_registry.js";
-import { IdentityMessageBus } from "../core_systems/identity_message_bus.js";
-import { OpenMindIdentityRuntime } from "../core_systems/identity_runtime.js";
 import { defaultAgentCompetencyTraining } from "./registered_agent_competency_training/index.js";
 import { defaultNonGenerativeAICompetencyTraining } from "../ai_systems/index.js";
 
-const libraryRoot = resolve(fileURLToPath(new URL("..",import.meta.url)));
-const repositoryRoot = resolve(libraryRoot,"..");
-const catalogIndexPath = resolve(repositoryRoot,"CATALOG/index.json");
 export const ComponentRegistry = componentRegistry;
 export const AgentMap = Object.create(null);
 
@@ -355,74 +346,11 @@ export async function dispatchDetectedIntent(text,payload={}) {
  * Builds a primary Master and catalog-defined specialist Masters.
  * Profiles describe routing policy only; agent identities are resolved live from the index.
  */
-export async function createOpenMindMasterNetwork(options = {}) {
-  if(!options||typeof options!=="object"||Array.isArray(options))throw new TypeError("options must be an object");
-  const {masterProfiles:providedProfiles=null,catalogIndexPath:catalogPath=catalogIndexPath,core=openMindCore,
-   identityRegistry:providedIdentityRegistry=null,messageBus:providedMessageBus=null,transportHub:providedTransportHub=null,
-   durableQueue:providedDurableQueue=null,maxParallelMasters:providedMaxParallelMasters=null,
-   authorizeIdentityAction=async()=>false,resolveIdentityPermissions=null,...masterOptions}=options;
-  const index=JSON.parse(await readFile(catalogPath,"utf8")),profiles=providedProfiles||index.master_profiles;
-  if(!Array.isArray(profiles)||!profiles.length)throw new Error("CATALOG/index.json must define master_profiles");
-  const primaryProfiles=profiles.filter(profile=>profile?.role==="primary");
-  if(primaryProfiles.length!==1)throw new Error("Master network requires exactly one primary profile");
-  let identityRegistry=providedIdentityRegistry||core.getService("fileIdentityRegistry");
-  if(!identityRegistry)identityRegistry=new FileIdentityRegistry({repositoryRoot});
-  if(typeof identityRegistry.get!=="function"||typeof identityRegistry.load!=="function")throw new TypeError("identityRegistry must implement get() and load()");
-  if(identityRegistry.loaded!==true)await identityRegistry.load();
-  componentRegistry.setIdentityRegistry(identityRegistry);
-  const registeredIdentityRegistry=core.getService("fileIdentityRegistry");
-  if(registeredIdentityRegistry!==identityRegistry)core.registerService("fileIdentityRegistry",identityRegistry,{replace:Boolean(registeredIdentityRegistry)});
-  if(providedDurableQueue&&typeof providedDurableQueue.initialize==="function"&&providedDurableQueue.initialized!==true)await providedDurableQueue.initialize();
-  const existingMessageBus=core.getService("identityMessageBus");
-  const messageBus=providedMessageBus||new IdentityMessageBus({
-   identityRegistry,transportHub:providedTransportHub||undefined,durableQueue:providedDurableQueue||undefined
-  });
-  if(providedDurableQueue&&messageBus.durableQueue!==providedDurableQueue)throw new Error("Provided Message Bus is not connected to the requested durable queue");
-  if(existingMessageBus!==messageBus) {
-    core.registerService("identityMessageBus",messageBus,{replace:Boolean(existingMessageBus)});
-  }
-  if(providedDurableQueue){
-   const existingQueue=core.getService("durableMessageQueue");
-   if(existingQueue!==providedDurableQueue)core.registerService("durableMessageQueue",providedDurableQueue,{replace:Boolean(existingQueue)});
-  }
-  const activeTransportHub=messageBus.transportHub||providedTransportHub;
-  if(activeTransportHub&&typeof activeTransportHub.handleHttpRequest==="function"){
-   const existingFederationHub=core.getService("federatedHttpTransportHub");
-   if(existingFederationHub!==activeTransportHub)core.registerService("federatedHttpTransportHub",activeTransportHub,{replace:Boolean(existingFederationHub)});
-  }
-  const createProfileMaster=(profile,selectedCore,extra={})=>createOpenMindMaster({...masterOptions,...extra,core:selectedCore,id:profile.id,capabilityPatterns:profile.capability_patterns||[],capabilityCategories:profile.capability_categories||null});
-  const {OpenMindMasterCouncil}=await import("./agent_pipeline_orchestrator/index.js");
-  const primary=await createProfileMaster(primaryProfiles[0],core);
-  const council=new OpenMindMasterCouncil({primary,id:"openmind-master-council",messageBus,identityRegistry,maxParallelMasters:providedMaxParallelMasters??index.master_council?.max_parallel_masters??3});
-  const sharedRouter=core.getService("modelProviderRouter");
-  for(const profile of profiles.filter(item=>item.role==="specialist"||item.role==="secondary")){
-   if(typeof profile.id!=="string"||!profile.id.trim())throw new TypeError("Every secondary Master requires an id");
-   const childCore=profile.core_id&&typeof core.createChildCore==="function"?core.createChildCore({id:profile.core_id}):core;
-   const master=await createProfileMaster(profile,childCore,{...masterOptions,providers:[],openAICompatible:null,modelProviderRouter:sharedRouter});
-   council.register(master,{id:profile.id,role:"secondary",priority:profile.priority??0,keywords:profile.keywords||[],domain:profile.domain||profile.id.replace(/-master$/,""),
-    fileId:"om-file:library/agent_systems/agent_pipeline_orchestrator/index.js"});
-  }
-  // Bind every currently registered Agent to the bus. Future AgentRegistry.register()
-  // calls automatically join this same bus after passing the manifest and identity checks.
-  const participantReport=AgentRegistry.bindMessageBus({messageBus,identityRegistry});
-  council.agentRegistrationReport=participantReport;
-  const identityRuntime=new OpenMindIdentityRuntime({
-   identityRegistry,messageBus,masterCouncil:council,
-   authorize:authorizeIdentityAction,
-   resolvePermissions:resolveIdentityPermissions
-  });
-  const existingIdentityRuntime=core.getService("identityRuntime");
-  if(existingIdentityRuntime!==identityRuntime)core.registerService("identityRuntime",identityRuntime,{replace:Boolean(existingIdentityRuntime)});
-  council.identityRuntime=identityRuntime;
-  const trainingServiceId="openmind.nonGenerativeAICompetencyTraining";
-  const existingTrainingService=core.getService(trainingServiceId);
-  if(existingTrainingService!==defaultNonGenerativeAICompetencyTraining) {
-   core.registerService(trainingServiceId,defaultNonGenerativeAICompetencyTraining,{replace:Boolean(existingTrainingService)});
-  }
-  council.nonGenerativeAICompetencyTraining=defaultNonGenerativeAICompetencyTraining;
-  return council;
-}
-/**
+export async function createOpenMindMasterNetwork() {
+  const error = new Error("Independent Master networks are disabled. OpenMind uses one OpenMindMaster.");
+  error.code = "SINGLE_INTELLIGENCE_ONLY";
+  throw error;
+}/**
  * Compose a primary Master and specialist Masters from CATALOG/index.json.
  * Child Cores inherit shared services while allowing domain-local overrides.
  */
