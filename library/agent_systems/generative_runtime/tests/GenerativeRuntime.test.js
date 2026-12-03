@@ -169,6 +169,29 @@ test("native generative runtime rejects legacy model URLs and API keys before in
   );
 });
 
+test("factory rejects unverified injected inference and orchestration adapters", async () => {
+  const catalogs = makeCatalogs();
+  const knowledge = {};
+  const externalCouncil = { async plan() {}, async run() {} };
+  const externalConversation = { async reply() {} };
+  await assert.rejects(
+    createOpenMindGenerativeRuntime({ catalogs, knowledge, masterCouncil: externalCouncil }),
+    /must explicitly declare localOnly=true and transport=native-stdio/
+  );
+  await assert.rejects(
+    createOpenMindGenerativeRuntime({ catalogs, knowledge, conversation: externalConversation }),
+    /must explicitly declare localOnly=true and transport=native-stdio/
+  );
+  await assert.rejects(
+    createOpenMindGenerativeRuntime({
+      catalogs,
+      knowledge,
+      modelProviderRouter: { list: () => [{ localOnly: false, transport: "https", models: ["remote-model"] }] }
+    }),
+    /Every registered model provider must be OpenMind local OM-0 over native stdio/
+  );
+});
+
 test("unified search preserves the distinction between support and deployed proxy", () => {
   const runtime = makeRuntime();
   const result = runtime.search("llm inference proxy");
@@ -589,11 +612,15 @@ test("factory composes the real catalog with injected generation and governance 
     createRunContext(options = {}) { return { ...options, core: this }; }
   };
   const conversation = {
+    localOnly: true,
+    transport: "native-stdio",
     async reply() {
       return { ok: true, status: "completed", message: "Factory composition verified." };
     }
   };
   const masterCouncil = {
+    localOnly: true,
+    transport: "native-stdio",
     async plan() { return { ok: true, status: "planned_not_started", plan: { nodes: [] } }; },
     async run() { return { ok: false, status: "approval_required" }; },
     listMasters() { return [{ id: "test-primary", role: "primary" }]; }
