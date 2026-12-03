@@ -148,8 +148,8 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
     source:"library/agent_systems/generative_runtime/"
   });
   add("runtime","openmind-unified-bot-runtime",{
-    name:"Unified Bot Runtime",status:runtime.botRuntime ? "INSTANTIATED" : "NOT_CONFIGURED",
-    available:Boolean(runtime.botRuntime),source:"library/agent_systems/unified_bot_runtime/"
+    name:"Unified Bot Runtime",status:"FROZEN_REFERENCE_ONLY",
+    available:false,source:"library/agent_systems/unified_bot_runtime/"
   });
   add("runtime","openmind-agent-registry",{
     name:"Agent Registry",status:registry ? "CONNECTED" : "NOT_CONFIGURED",
@@ -159,7 +159,6 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
     name:"Component Registry",status:componentRegistry ? "CONNECTED" : "NOT_CONFIGURED",
     available:Boolean(componentRegistry),source:"library/core_systems/component_registry.js"
   });
-  edge("runtime:openmind-generative-runtime","runtime:openmind-unified-bot-runtime","owns");
   edge("runtime:openmind-generative-runtime","runtime:openmind-agent-registry","uses");
   edge("runtime:openmind-generative-runtime","runtime:openmind-component-registry","uses");
 
@@ -232,21 +231,20 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
     if (component?.id) edge("agent:"+key,"component:"+component.id,"implemented_by");
   }
 
-  const liveBotStatuses = new Map(asArray(runtime.listBots?.()).map(bot => [bot.id,bot]));
+  const liveBotStatuses = new Map();
   const botBlueprints = asArray(catalogs.botRegistry?.bots);
   for (const bot of botBlueprints) {
     if (!bot || typeof bot.id !== "string") continue;
-    const live = liveBotStatuses.get(bot.id) || runtime.botRuntime?.getBotStatus?.(bot.id) || null;
-    const status = live?.status || (runtime.botRuntime ? "REGISTERED_NOT_PROBED" : "BLUEPRINT_ONLY");
+    const live = liveBotStatuses.get(bot.id) || null;
+    const status = "FROZEN_REFERENCE_ONLY";
     add("bot",bot.id,{
-      name:bot.name || bot.id,status,available:live?.canExecuteTask === true || live?.status === "READY",
+      name:bot.name || bot.id,status,available:false,
       source:"agents/bots/registry.json",
       description:bot.mission || bot.domain || "",
       metadata:{entityId:entityId("bot",bot.id),handlerId:bot.native_composition?.handler_id || bot.id,
         runtimeId:bot.native_composition?.runtime_id || null,executionModes:asArray(bot.native_composition?.execution_modes)}
     });
     const runtimeId = bot.native_composition?.runtime_id;
-    if (runtimeId === "openmind-unified-bot-runtime") edge("bot:"+bot.id,"runtime:openmind-unified-bot-runtime","runs_on");
     for (const componentId of asArray(bot.native_composition?.component_ids)) {
       edge("bot:"+bot.id,"component:"+componentId,"composed_from");
     }
@@ -255,9 +253,7 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
       if (agentKey) edge("bot:"+bot.id,"agent:"+agentKey,"delegates_to");
       if (componentById.has(registeredId)) edge("bot:"+bot.id,"component:"+registeredId,"uses_component");
     }
-    if (asArray(bot.native_composition?.execution_modes).includes("generative")) {
-      edge("bot:"+bot.id,"runtime:openmind-generative-runtime","may_use");
-    }
+    // Bot composition edges are descriptive metadata only; no bot execution route exists.
   }
 
   const experts = expertRegistry || new ExpertRegistry();
@@ -628,7 +624,7 @@ export function createOpenMindIntelligenceNetwork({runtime,aiRegistry=null,exper
     graph,
     aiRegistry:ai,
     agentRegistry:registry,
-    botRuntime:runtime.botRuntime || null,
+    botRuntime:null,
     expertRegistry:experts,
     capabilityRegistry:capabilities,
     warnings:Object.freeze(warnings),
