@@ -20,6 +20,8 @@ function normalizeProvider(provider, index) {
     models: Object.freeze(models),
     priority,
     enabled,
+    localOnly: provider.localOnly === true,
+    transport: typeof provider.transport === "string" ? provider.transport : null,
     healthCheck: typeof provider.healthCheck === "function" ? provider.healthCheck : null,
     invoke: provider.invoke
   });
@@ -32,7 +34,9 @@ function publicProvider(provider) {
     capabilities: [...provider.capabilities],
     models: [...provider.models],
     priority: provider.priority,
-    enabled: provider.enabled
+    enabled: provider.enabled,
+    localOnly: provider.localOnly,
+    transport: provider.transport
   };
 }
 
