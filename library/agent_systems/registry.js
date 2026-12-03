@@ -278,13 +278,16 @@ export async function createOpenMindMaster(options = {}) {
     throw new TypeError("core must implement run contexts and shared services");
   }
 
-  const [{OpenMindMaster,OpenMindMasterCouncil},{GenerativePlanCreator},{ModelProviderRouter,GenerativeAI,GenerativeConversation}] = await Promise.all([
+  const [{OpenMindMaster},{GenerativePlanCreator},{ModelProviderRouter,GenerativeAI,GenerativeConversation}] = await Promise.all([
     import("./agent_pipeline_orchestrator/index.js"),
     import("./task_playbook_planner/index.js"),
     import("../data_and_model_adapters/model_provider_router/index.js")
   ]);
 
   if (providers !== null && !Array.isArray(providers)) throw new TypeError("providers must be an array");
+  if (model !== null && model !== "openmind-om0") {
+    throw new Error("Only the canonical openmind-om0 model is permitted.");
+  }
   if (openAICompatible !== null) {
     throw new Error("OpenAI-compatible HTTP inference is disabled; use the native OpenMind OM-0 runtime.");
   }
@@ -294,11 +297,27 @@ export async function createOpenMindMaster(options = {}) {
   if (providers?.some(provider => provider?.localOnly !== true || provider?.transport !== "native-stdio")) {
     throw new Error("Only OpenMind native stdio model providers are allowed; external and HTTP AI providers are disabled.");
   }
-  if (providedRouter && typeof providedRouter.list === "function" &&
-      providedRouter.list({enabledOnly:false}).some(provider => provider.id !== "openmind-native-om0")) {
-    throw new Error("Only the native openmind-om0 provider may be registered in the canonical runtime.");
+  if (providedRouter) {
+    if (typeof providedRouter.list !== "function" || typeof providedRouter.invoke !== "function") {
+      throw new TypeError("modelProviderRouter must implement list() and invoke()");
+    }
+    const existing = providedRouter.list({enabledOnly:false});
+    if (!Array.isArray(existing) || existing.length !== 1 ||
+        existing[0]?.id !== "openmind-native-om0" ||
+        existing[0]?.localOnly !== true || existing[0]?.transport !== "native-stdio" ||
+        !Array.isArray(existing[0]?.models) || existing[0].models.length !== 1 ||
+        existing[0].models[0] !== "openmind-om0") {
+      throw new Error("The canonical runtime requires exactly one native stdio OM-0 provider.");
+    }
   }
   const configuredProviders = [...(providers || [])];
+  if (providers !== null && (configuredProviders.length !== 1 ||
+      configuredProviders[0]?.id !== "openmind-native-om0" ||
+      configuredProviders[0]?.localOnly !== true || configuredProviders[0]?.transport !== "native-stdio" ||
+      !Array.isArray(configuredProviders[0]?.models) || configuredProviders[0].models.length !== 1 ||
+      configuredProviders[0].models[0] !== "openmind-om0")) {
+    throw new Error("The canonical runtime requires exactly one native stdio OM-0 provider.");
+  }
 
   let router = providedRouter || core.getService("modelProviderRouter");
   if (!router && configuredProviders.length) router = new ModelProviderRouter({providers:configuredProviders});
@@ -343,14 +362,11 @@ export async function dispatchDetectedIntent(text,payload={}) {
 
 
 /**
- * Builds a primary Master and catalog-defined specialist Masters.
- * Profiles describe routing policy only; agent identities are resolved live from the index.
+ * Deprecated compatibility entrypoint. Independent Master networks are disabled.
+ * Use createOpenMindMaster() to obtain the single canonical intelligence core.
  */
 export async function createOpenMindMasterNetwork() {
   const error = new Error("Independent Master networks are disabled. OpenMind uses one OpenMindMaster.");
   error.code = "SINGLE_INTELLIGENCE_ONLY";
   throw error;
-}/**
- * Compose a primary Master and specialist Masters from CATALOG/index.json.
- * Child Cores inherit shared services while allowing domain-local overrides.
- */
+}
