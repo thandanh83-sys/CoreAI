@@ -8,12 +8,12 @@ Các route HTTP như GET /v1/session, POST /v1/requests và POST /v1/assets là 
 
 ## Thành phần
 
-- assistant.html, css/assistant.css, js/assistant.js: giao diện chat và upload.
+- assistant.html, css/assistant.css, js/assistant.js: giao diện chat; file upload không đồng nghĩa với khả năng phân tích nội dung.
 - OpenMindGenerativeRuntime: nhận envelope từ ứng dụng, áp dụng host auth/governance rồi gọi GenerativeAI.
 - native-om0-provider.js: tạo worker cục bộ với Python/PyTorch và checkpoint trên máy.
 - UnifiedMemory: bộ nhớ bền vững tách biệt; phải cấu hình storage và scope.
-- local_speech_runtime: adapters tùy chọn whisper.cpp/Piper.
-- Remote vision/STT/TTS adapters và model HTTP gateway: đã bị vô hiệu hóa.
+- Audio/image/video adapters và các thử nghiệm liên quan: **FROZEN**, không được đăng ký trong runtime chuẩn.
+- Model HTTP gateway và remote media inference: bị vô hiệu hóa.
 
 ## Cấu hình
 
@@ -24,7 +24,7 @@ Các route HTTP như GET /v1/session, POST /v1/requests và POST /v1/assets là 
 
 ## Media
 
-Tải tệp không đồng nghĩa model hiểu được tệp đó. Text document processing chỉ khả dụng nếu pipeline local tương ứng được đăng ký. STT/TTS cần whisper.cpp/Piper và model file đã cài. Remote media inference đã bị khóa; vision local chưa có bài kiểm thử hoàn chỉnh nên không được quảng bá là sẵn sàng.
+Phạm vi sản phẩm hiện tại là text-only. Audio, image và video đang **FROZEN**: không nhận diện, tổng hợp, phân tích hoặc định tuyến chúng tới adapter/model riêng. Tải tệp hoặc gửi asset reference không có nghĩa OM-0 hiểu được nội dung tệp. Yêu cầu phụ thuộc các modality này phải được trả về là chưa hỗ trợ.
 
 ## Memory và riêng tư
 
@@ -32,4 +32,4 @@ Chat history mặc định của GenerativeConversation là RAM-only; nó không
 
 ## Giới hạn
 
-Giao diện web vẫn cần kết nối tới backend ứng dụng; đây là kết nối tới dịch vụ OpenMind do chủ hệ thống quản lý. Nếu mục tiêu là một ứng dụng desktop/offline hoàn toàn, cần đóng gói backend/runtime cùng máy và dùng loopback hoặc IPC riêng cho giao diện. Hiện tại chưa có bằng chứng rằng tất cả adapters, storage, auth và vision đã vượt qua kiểm thử air-gap trên máy đích.
+Giao diện web vẫn cần kết nối tới backend ứng dụng; đây là kết nối tới dịch vụ OpenMind do chủ hệ thống quản lý. Nếu mục tiêu là một ứng dụng desktop/offline hoàn toàn, cần đóng gói backend/runtime cùng máy và dùng loopback hoặc IPC riêng cho giao diện. Hiện tại chưa có bằng chứng rằng tất cả adapters, storage và auth đã vượt qua kiểm thử air-gap trên máy đích. Audio/image/video nằm ngoài phạm vi và đang bị đóng băng.
