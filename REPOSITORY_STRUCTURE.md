@@ -94,6 +94,6 @@ OpenMind/
 - Nine task-bot Skill files and nine Prompt files are retained as reference/evaluation material. Their pairings remain recorded in `agents/bots/skill-prompt-registry.json`.
 - The non-bot Agent competency program has its own Skill/Prompt registry under `library/agent_systems/registered_agent_competency_training/`.
 - The shared Expert registry currently points to an implemented Vietnamese-literature specialist adapter. Other domains must not be labelled operational until their handlers and tests exist.
-- Voice, multimodal and robotics capabilities remain subject to their adapter, provider, host-permission and offline-simulation boundaries.
+- Audio, image and video are FROZEN and outside the current runtime. Robotics remains reference/research-only and cannot control physical devices.
 
 This layout deliberately separates discovery, reusable instructions, shared expertise and executable code. Future moves should be small, reference-aware and CI-verified.
