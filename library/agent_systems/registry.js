@@ -1,6 +1,14 @@
 import { componentRegistry, openMindCore } from "../core_systems/component_registry.js";
 import { defaultAgentCompetencyTraining } from "./registered_agent_competency_training/index.js";
 import { defaultNonGenerativeAICompetencyTraining } from "../ai_systems/index.js";
+import { resolve } from "node:path";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { FileIdentityRegistry } from "../core_systems/file_identity_registry.js";
+
+const libraryRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const repositoryRoot = resolve(libraryRoot, "..");
+const catalogIndexPath = resolve(repositoryRoot, "CATALOG/index.json");
 
 export const ComponentRegistry = componentRegistry;
 export const AgentMap = Object.create(null);
@@ -320,6 +328,26 @@ export async function createOpenMindMaster(options = {}) {
   }
 
   let router = providedRouter || core.getService("modelProviderRouter");
+  if (router) {
+    if (typeof router.list !== "function" || typeof router.invoke !== "function") {
+      throw new TypeError("modelProviderRouter must implement list() and invoke()");
+    }
+    const registered = router.list({enabledOnly:false});
+    if (!Array.isArray(registered) || registered.length !== 1 ||
+        registered[0]?.id !== "openmind-native-om0" ||
+        registered[0]?.localOnly !== true ||
+        registered[0]?.transport !== "native-stdio" ||
+        !Array.isArray(registered[0]?.models) ||
+        registered[0].models.length !== 1 ||
+        registered[0].models[0] !== "openmind-om0") {
+      throw new Error("The single-intelligence runtime requires exactly one native local OM-0 provider; alternate providers are disabled.");
+    }
+  }
+  if (masterOptions.id !== undefined && masterOptions.id !== "openmind-master") {
+    const error = new Error("Only the canonical openmind-master identity is permitted.");
+    error.code = "SINGLE_INTELLIGENCE_ONLY";
+    throw error;
+  }
   if (!router && configuredProviders.length) router = new ModelProviderRouter({providers:configuredProviders});
   else if (router && configuredProviders.length) {
     if (typeof router.register !== "function") throw new TypeError("modelProviderRouter must implement register() to add providers");
