@@ -82,6 +82,7 @@ export class OpenMindMaster {
   if(typeof verifyPlanApproval!=="function")throw new TypeError("verifyPlanApproval must be a function");
   if(verifyApproval!==null&&typeof verifyApproval!=="function")throw new TypeError("verifyApproval must be a function or null");
   this.id=id.trim();
+  this.singleIntelligenceCore = true;
   this.registry=registry;
   this.core=core;
   this.capabilityCategories=capabilityCategories===null?null:new Set(capabilityCategories.map(x=>x.trim()));
