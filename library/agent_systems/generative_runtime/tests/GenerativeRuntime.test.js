@@ -188,7 +188,7 @@ test("factory rejects unverified injected inference and orchestration adapters",
       knowledge,
       modelProviderRouter: { list: () => [{ localOnly: false, transport: "https", models: ["remote-model"] }] }
     }),
-    /Every registered model provider must be OpenMind local OM-0 over native stdio/
+    /single-intelligence runtime requires exactly one local native-stdio provider/
   );
 });
 
