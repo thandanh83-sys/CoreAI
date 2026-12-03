@@ -15,6 +15,9 @@ const byteLength=value=>Buffer.isBuffer(value)?value.length:value instanceof Uin
  */
 export class MultimodalAdapterRegistry{
   constructor({assetResolver,authorize,handlers={},speechSynthesis=null,assetWriter=null,maxAssetBytes=20*1024*1024,maxOutputBytes=20*1024*1024}={}){
+    const error = new Error("Audio, image and video processing are frozen in the current OpenMind text-only runtime.");
+    error.code = "MEDIA_CAPABILITIES_FROZEN";
+    throw error;
     if(typeof assetResolver!=="function")throw new TypeError("host assetResolver is required");
     if(typeof authorize!=="function")throw new TypeError("host authorization callback is required");
     if(!isRecord(handlers))throw new TypeError("handlers must be a media-type map");
@@ -105,54 +108,19 @@ function encodeMonoFloat32Wav(samples,sampleRate){
 }
 
 /** Configure a Transformers.js ASR pipeline as a transcript-producing audio handler. */
-export function createTransformersSpeechRecognition(adapter){
-  if(!adapter||typeof adapter.run!=="function"||adapter.task!=="automatic-speech-recognition"){
-    throw new TypeError("a TransformersJSPipelineAdapter configured for automatic-speech-recognition is required");
-  }
-  return async ({bytes,signal=null}={})=>{
-    if(!(bytes instanceof Uint8Array))throw new TypeError("audio bytes must be a Uint8Array");
-    if(signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
-    const output=await adapter.run(bytes,signal?{signal}:{});
-    if(signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
-    const candidate=Array.isArray(output)?output[0]:output;
-    const transcript=typeof candidate==="string"?candidate:candidate?.text;
-    if(typeof transcript!=="string")throw new TypeError("ASR pipeline returned no transcript text");
-    return {transcript};
-  };
+export function createTransformersSpeechRecognition() {
+  const error = new Error("Speech recognition is frozen in the current OpenMind text-only runtime.");
+  error.code = "MEDIA_CAPABILITIES_FROZEN";
+  throw error;
 }
-
-/** Convert a host-created Transformers.js text-to-audio pipeline into WAV assets. */
-export function createTransformersSpeechSynthesis(adapter,{optionsForRequest=()=>({})}={}){
-  if(!adapter||typeof adapter.run!=="function"||adapter.task!=="text-to-audio"){
-    throw new TypeError("a TransformersJSPipelineAdapter configured for text-to-audio is required");
-  }
-  if(typeof optionsForRequest!=="function")throw new TypeError("optionsForRequest must be a function");
-  return async ({text,voice=null,signal=null}={})=>{
-    if(typeof text!=="string"||!text.trim())throw new TypeError("speech text is required");
-    if(signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
-    const options=optionsForRequest({voice,signal});
-    if(!isRecord(options))throw new TypeError("speech generation options must be an object");
-    const output=await adapter.run(text,{...options,...(signal?{signal}:{})});
-    if(signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
-    if(isRecord(output)&&output.bytes instanceof Uint8Array&&typeof output.mimeType==="string"){
-      return {bytes:output.bytes,mimeType:output.mimeType};
-    }
-    const audio=output?.audio;
-    const sampleRate=output?.sampling_rate??output?.samplingRate;
-    return {bytes:encodeMonoFloat32Wav(audio,sampleRate),mimeType:"audio/wav"};
-  };
+export function createTransformersSpeechSynthesis() {
+  const error = new Error("Speech synthesis is frozen in the current OpenMind text-only runtime.");
+  error.code = "MEDIA_CAPABILITIES_FROZEN";
+  throw error;
 }
-
-/** Wrap a host-created Transformers.js pipeline as an explicit modality handler. */
-export function createTransformersModalityHandler(adapter,{inputMapper=value=>value,outputMapper=value=>value}={}){
-  if(!adapter||typeof adapter.run!=="function"||typeof inputMapper!=="function"||typeof outputMapper!=="function")throw new TypeError("adapter and mapper functions are required");
-  return async context=>{
-    if(context.signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
-    const input=inputMapper(context);
-    const output=await adapter.run(input,context.signal?{signal:context.signal}:{});
-    if(context.signal?.aborted)throw Object.assign(new Error("aborted"),{name:"AbortError"});
-    return outputMapper(output);
-  };
+export function createTransformersModalityHandler() {
+  const error = new Error("Image, audio and video modality handlers are frozen in the current OpenMind text-only runtime.");
+  error.code = "MEDIA_CAPABILITIES_FROZEN";
+  throw error;
 }
-
 export default MultimodalAdapterRegistry;
