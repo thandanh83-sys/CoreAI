@@ -2,7 +2,8 @@
 
 > **Status:** Target architecture / HLD baseline  
 > **Branch baseline:** `main` · **Reviewed:** 2026-12-01  
-> **Implementation rule:** This document describes the target request lifecycle. A component is marked implemented only where repository code and tests support that claim. A diagram node is not evidence of a deployed service.
+> **Implementation rule:** This document is a historical target-architecture reference. It is not the canonical single-intelligence design; use [Single Intelligence Architecture](SINGLE_INTELLIGENCE_ARCHITECTURE.md) for current decisions. A diagram node is not evidence of a deployed service.
+> **Scope update (2026-12-03):** Audio, image and video capabilities are FROZEN and must not be enabled or implemented in the current scope.
 
 ## 1. Architecture decision
 
@@ -325,11 +326,9 @@ the process; no model gateway token or upstream model URL is configured.
 
 `PlatformAdapterRegistry` and `createStandardPlatformAdapterRegistry()` provide standard ingress slots for Web, iOS, Android, CLI and Automation. Each source requires its own host-injected authenticator. `UnifiedRuntime.handlePlatformRequest()` is the direct adapter contract. The registry does not implement platform identity providers, mobile SDKs or token issuance; those remain host integrations.
 
-### Voice and multimodal assets
+### Audio, image and video — frozen
 
-`MultimodalAdapterRegistry` routes scoped asset references to explicitly injected image, audio, video, PDF and document handlers. It checks principal scope, asset ID, media type, byte limits and any supplied SHA-256 against actual bytes. Per-modality authorization is required. `UnifiedRuntime` processes asset references before planning and returns safe failure when a handler is missing or unavailable.
-
-`TransformersJSPipelineAdapter` can supply image-classification, automatic-speech-recognition and text-to-audio pipelines when the host installs Transformers.js and supplies approved model factories. This is an adapter seam, not a bundled model runtime. Video, PDF and general document extraction still require separately installed handlers. Speech output additionally requires a host-scoped asset writer.
+The media-routing design below is retained only as historical/reference material. Audio, image and video are **FROZEN** in the current product scope. Do not register modality handlers, install Transformers.js media pipelines, expose media inference endpoints or route assets to specialist models. The canonical runtime currently accepts text-only AI requests. This document must not be used as approval to activate the earlier media design.
 
 ### Verification boundary
 
