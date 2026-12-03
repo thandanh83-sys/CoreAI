@@ -1486,31 +1486,6 @@
       "manifest_path": "library/input_processing/text_preprocessor/component.json"
     },
     {
-      "id": "unified-bot-runtime",
-      "type": "system",
-      "name": "Unified Bot Runtime",
-      "category": "agent_systems",
-      "keywords": [
-        "unified bot runtime",
-        "task bot registry",
-        "agent dispatch",
-        "capability gating",
-        "bounded delegation",
-        "host agent",
-        "runtime readiness"
-      ],
-      "capabilities": [
-        "register-and-inspect-catalog-bots",
-        "dispatch-only-declared-agent-capabilities",
-        "execute-configured-model-conversations",
-        "execute-configured-modality-adapters",
-        "bound-bot-collaboration-and-delegation",
-        "enforce-task-timeouts-and-retries",
-        "route-side-effects-through-host-agent"
-      ],
-      "manifest_path": "library/agent_systems/unified_bot_runtime/component.json"
-    },
-    {
       "id": "unified-memory",
       "type": "system",
       "name": "Provenance-Aware Unified Memory Ledger",
@@ -4270,18 +4245,13 @@
       "name": "Unified Bot Runtime",
       "version": "1.0.0",
       "category": "agent_systems",
-      "description": "Catalog-backed execution runtime for the nine OpenMind task bots. Routes only registered local agent capabilities, configured text generation, actual modality adapters and HostAgent-governed side effects; missing dependencies return explicit unavailable results.",
-      "enabled": true,
+      "description": "Legacy task-bot executor retained as reference code only. Bot profiles are metadata; the canonical runtime uses one OpenMindMaster and deterministic capability tools.",
+      "enabled": false,
       "entrypoint": "index.js",
       "export": "UnifiedBotRuntime",
       "capabilities": [
-        "register-and-inspect-catalog-bots",
-        "dispatch-only-declared-agent-capabilities",
-        "execute-configured-model-conversations",
-        "execute-configured-modality-adapters",
-        "bound-bot-collaboration-and-delegation",
-        "enforce-task-timeouts-and-retries",
-        "route-side-effects-through-host-agent"
+        "reference-task-bot-profiles",
+        "legacy-compatibility-only"
       ],
       "keywords": [
         "unified bot runtime",
@@ -4298,14 +4268,18 @@
         "no-synthetic-fallback-success",
         "provider-aware",
         "modality-aware",
-        "host-agent-governed"
+        "host-agent-governed",
+        "frozen",
+        "reference-only",
+        "single-intelligence-only"
       ],
       "dependencies": [
         "nodejs-standard-library"
       ],
       "manifest_path": "library/agent_systems/unified_bot_runtime/component.json",
       "component_path": "library/agent_systems/unified_bot_runtime",
-      "entrypoint_path": "library/agent_systems/unified_bot_runtime/index.js"
+      "entrypoint_path": "library/agent_systems/unified_bot_runtime/index.js",
+      "status": "FROZEN_NOT_IN_SCOPE"
     },
     {
       "schema_version": 1,
@@ -4610,7 +4584,7 @@
   ],
   "master_profiles": [
     {
-      "id": "openmind-primary",
+      "id": "openmind-master",
       "role": "primary",
       "priority": 0,
       "core_id": "openmind-core",
@@ -4618,240 +4592,7 @@
       "capability_patterns": [],
       "tier": "primary",
       "domain": "global",
-      "collaboration_scope": "global-coordination-and-final-reconciliation"
-    },
-    {
-      "id": "knowledge-master",
-      "role": "specialist",
-      "priority": 60,
-      "core_id": "knowledge-core",
-      "keywords": [
-        "tìm kiếm",
-        "tra cứu",
-        "kiến thức",
-        "nguồn",
-        "tài liệu",
-        "research",
-        "lookup",
-        "retrieval",
-        "knowledge",
-        "source"
-      ],
-      "capability_patterns": [
-        "search",
-        "knowledge",
-        "retrieve",
-        "grounded",
-        "lookup",
-        "query",
-        "entity"
-      ],
-      "tier": "secondary",
-      "domain": "knowledge",
-      "collaboration_scope": "retrieval-evidence-and-source-grounding"
-    },
-    {
-      "id": "workflow-master",
-      "role": "specialist",
-      "priority": 50,
-      "core_id": "workflow-core",
-      "keywords": [
-        "điều phối",
-        "tác tử",
-        "agent",
-        "quy trình",
-        "workflow",
-        "lập kế hoạch",
-        "kế hoạch",
-        "chạy tác vụ",
-        "orchestration",
-        "delegate"
-      ],
-      "capability_patterns": [
-        "dispatch",
-        "workflow",
-        "plan",
-        "schedule",
-        "orchestrat",
-        "task",
-        "execute",
-        "pipeline",
-        "action"
-      ],
-      "tier": "secondary",
-      "domain": "workflow",
-      "collaboration_scope": "task-decomposition-dispatch-and-workflow-planning"
-    },
-    {
-      "id": "quality-master",
-      "role": "specialist",
-      "priority": 40,
-      "core_id": "quality-core",
-      "keywords": [
-        "kiểm tra",
-        "đánh giá",
-        "xác thực",
-        "chất lượng",
-        "an toàn",
-        "validate",
-        "audit",
-        "review",
-        "quality"
-      ],
-      "capability_patterns": [
-        "validate",
-        "verify",
-        "audit",
-        "check",
-        "safety",
-        "integrity",
-        "quality",
-        "review"
-      ],
-      "tier": "secondary",
-      "domain": "quality",
-      "collaboration_scope": "validation-audit-and-policy-review"
-    },
-    {
-      "id": "language-master",
-      "role": "specialist",
-      "priority": 30,
-      "core_id": "language-core",
-      "keywords": [
-        "viết",
-        "văn học",
-        "dịch",
-        "biên tập",
-        "ngôn ngữ",
-        "tiếng việt",
-        "sáng tác",
-        "writing",
-        "translation",
-        "literature"
-      ],
-      "capability_patterns": [
-        "poetry",
-        "literature",
-        "text",
-        "language",
-        "translation",
-        "conversation",
-        "dialogue",
-        "generate",
-        "content"
-      ],
-      "tier": "secondary",
-      "domain": "language",
-      "collaboration_scope": "language-generation-editing-and-localization"
-    },
-    {
-      "id": "engineering-master",
-      "role": "specialist",
-      "priority": 55,
-      "core_id": "engineering-core",
-      "keywords": [
-        "lập trình",
-        "code",
-        "mã nguồn",
-        "sửa lỗi",
-        "repository",
-        "software",
-        "engineering",
-        "debug",
-        "refactor",
-        "kiến trúc phần mềm"
-      ],
-      "capability_patterns": [
-        "code",
-        "software",
-        "engineering",
-        "repository",
-        "debug",
-        "test",
-        "refactor",
-        "programming"
-      ],
-      "tier": "secondary",
-      "domain": "engineering",
-      "collaboration_scope": "software-architecture-code-review-and-engineering-quality",
-      "capability_categories": [
-        "agent_systems",
-        "prompt_engineering",
-        "validation_and_safety",
-        "core_systems"
-      ]
-    },
-    {
-      "id": "model-master",
-      "role": "specialist",
-      "priority": 45,
-      "core_id": "model-core",
-      "keywords": [
-        "mô hình",
-        "model",
-        "OM-0",
-        "huấn luyện",
-        "training",
-        "inference",
-        "tokenizer",
-        "provider",
-        "LLM"
-      ],
-      "capability_patterns": [
-        "model",
-        "training",
-        "inference",
-        "token",
-        "provider",
-        "generation",
-        "foundation"
-      ],
-      "tier": "secondary",
-      "domain": "models",
-      "collaboration_scope": "foundation-models-training-inference-and-provider-routing",
-      "capability_categories": [
-        "foundation_models",
-        "data_and_model_adapters",
-        "machine_learning"
-      ]
-    },
-    {
-      "id": "multimodal-master",
-      "role": "specialist",
-      "priority": 35,
-      "core_id": "multimodal-core",
-      "keywords": [
-        "hình ảnh",
-        "âm thanh",
-        "video",
-        "giọng nói",
-        "đa phương thức",
-        "multimodal",
-        "image",
-        "audio",
-        "video",
-        "voice",
-        "vision",
-        "document"
-      ],
-      "capability_patterns": [
-        "media",
-        "image",
-        "audio",
-        "video",
-        "voice",
-        "multimodal",
-        "document",
-        "vision"
-      ],
-      "tier": "secondary",
-      "domain": "multimodal",
-      "collaboration_scope": "media-ingestion-perception-and-multimodal-adapters",
-      "capability_categories": [
-        "data_and_model_adapters",
-        "input_processing",
-        "output_processing"
-      ]
+      "collaboration_scope": "single-global-intelligence-core"
     }
   ],
   "core_profiles": [
@@ -4860,48 +4601,6 @@
       "role": "root",
       "service_scope": "shared",
       "registry_source": "CATALOG/index.json#runtime_components"
-    },
-    {
-      "id": "knowledge-core",
-      "role": "child",
-      "parent": "openmind-core",
-      "service_scope": "inherit-with-local-overrides"
-    },
-    {
-      "id": "workflow-core",
-      "role": "child",
-      "parent": "openmind-core",
-      "service_scope": "inherit-with-local-overrides"
-    },
-    {
-      "id": "quality-core",
-      "role": "child",
-      "parent": "openmind-core",
-      "service_scope": "inherit-with-local-overrides"
-    },
-    {
-      "id": "language-core",
-      "role": "child",
-      "parent": "openmind-core",
-      "service_scope": "inherit-with-local-overrides"
-    },
-    {
-      "id": "engineering-core",
-      "role": "child",
-      "parent": "openmind-core",
-      "service_scope": "inherit-with-local-overrides"
-    },
-    {
-      "id": "model-core",
-      "role": "child",
-      "parent": "openmind-core",
-      "service_scope": "inherit-with-local-overrides"
-    },
-    {
-      "id": "multimodal-core",
-      "role": "child",
-      "parent": "openmind-core",
-      "service_scope": "inherit-with-local-overrides"
     }
   ],
   "models": [
@@ -4991,24 +4690,5 @@
     }
   ],
   "bot_registry": "agents/bots/registry.json",
-  "master_council": {
-    "strategy": "PRIMARY_CONDUCTOR_WITH_DOMAIN_SECONDARIES",
-    "max_parallel_masters": 3,
-    "plan_mode": "PARALLEL_FOR_MATCHED_DOMAINS",
-    "execution_mode": "INDEPENDENT_APPROVED_TASKS",
-    "failure_policy": "PRESERVE_PARTIAL_RESULTS_AND_ISOLATE_FAILURES",
-    "authority_boundary": "Every Master must use OpenMindMaster plan verification, capability policy, authorization and HostAgent. Message routing does not grant execution authority.",
-    "primary_master_count": 1,
-    "secondary_master_count": 7,
-    "secondary_domains": [
-      "knowledge",
-      "workflow",
-      "quality",
-      "language",
-      "engineering",
-      "models",
-      "multimodal"
-    ]
-  },
   "system_manifest": "CATALOG/system-manifest.json"
 }
