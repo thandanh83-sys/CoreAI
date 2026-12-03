@@ -37,11 +37,12 @@ Teacher data có thể được tạo từ OM-0 local và luôn ở trạng thá
 
 ## Trạng thái
 
+- Current product scope is text-only. Image/VLM and audio entrypoints are frozen; the VLM CLI/model loader/training functions and local speech adapters reject execution with `MEDIA_CAPABILITIES_FROZEN`.
 - Chưa có checkpoint OM-0 đã huấn luyện được commit.
 - Chưa có benchmark đủ căn cứ để gọi model là production-quality.
 - Không tương thích trực tiếp với weights/tokenizer Qwen/GPT.
 - PyTorch được dùng như thư viện tính toán/autograd; không cung cấp pretrained weights.
-- Vision local chưa được nối và nghiệm thu. Speech cần local whisper.cpp/Piper binaries và model files.
+- Image/VLM source files and audio adapter source remain reference-only. Their direct model construction, training/inference CLI, speech adapter creation and registration entrypoints are disabled with `MEDIA_CAPABILITIES_FROZEN`.
 
 ## Kiểm thử
 
