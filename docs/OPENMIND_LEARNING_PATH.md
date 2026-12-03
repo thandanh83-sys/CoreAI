@@ -21,6 +21,8 @@ OpenMind hiện là **nền tảng nghiên cứu và thư viện component Node.
 
 **Điểm kỹ thuật cần nhớ:** phần lớn logic hiện có là component deterministic/provider-independent. Chưa xác minh có API Gateway production, dịch vụ authentication, durable distributed workflow supervisor, shared database, live model-provider adapter, vector database, multimodal ingestion service hoặc mobile client adapter đang hoạt động. ModelProviderRouter chọn adapter do host inject; nó không tự gọi API mô hình.
 
+**Phạm vi hiện tại:** OpenMind chỉ phát triển luồng AI văn bản. Âm thanh, hình ảnh và video đang **FROZEN**; mọi dòng roadmap/catalog về các modality này chỉ là tài liệu tham chiếu và không phải hạng mục triển khai hiện tại.
+
 ## 2. Thứ tự đọc khuyến nghị
 
 ### Bước 0 — Hiểu ranh giới repository
@@ -114,7 +116,7 @@ Chỉ chọn **một nhánh** cho mỗi mục tiêu phát triển:
 | Agent orchestration / multi-agent | `HostAgent`, `TaskPlaybookPlanner`, `WorkflowGraphEngine` | [Platform Agent Roadmap](PLATFORM_AGENT_ROADMAP.md), 21 vai trò mục tiêu |
 | Knowledge / RAG / memory | `LocalTextSearch`, `KnowledgeGraph`, `UnifiedMemory`, `ExperienceArchive` | Knowledge, Search & Advanced Memory trong expanded capabilities; chỉ sau đó mới đánh giá embeddings/reranking |
 | Prompt quality / grounding | `AgentContractBuilder`, Prompt Linter, `SourceSpanAligner` | [Prompt Quality Source Review](PROMPT_QUALITY_SOURCE_REVIEW.md), benchmark và evaluation contracts |
-| Multimodal ingestion | `DocumentChunker`, `SourceSpanAligner`, `ExtractionPassMerger` | Multimodal group trong expanded capabilities; hiện chưa có pipeline image/audio/video/PDF end-to-end |
+| Multimodal ingestion | FROZEN — không triển khai trong phạm vi hiện tại | Audio/image/video không thuộc roadmap active; chỉ xem xét lại bằng quyết định phạm vi riêng |
 | Godot / GDScript | [GDScript architecture](GDSCRIPT_MODULE_ARCHITECTURE.md) | 200 helper catalog; chọn các helper cần thiết cho game/runtime riêng |
 | Provider / platform integration | `ModelProviderRouter`, external adapter contract | [Unified Platform Architecture](UNIFIED_AI_PLATFORM_ARCHITECTURE.md), platform registry, config và provider terms |
 | Gateway / network policy | [Proxy Architecture](PROXY_ARCHITECTURE.md), `NetworkPolicyAgent` | Chỉ một API gateway/reverse proxy hợp lệ sau identity, allowlist, secrets, audit và security review |
