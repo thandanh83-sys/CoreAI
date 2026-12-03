@@ -394,7 +394,7 @@ test("single-intelligence runtime disables independent bots and master collabora
   };
   const result = await runtime.planCollaboratively("one shared plan", { retrievalLimit: 3 });
   assert.equal(result.ok, true);
-  assert.match(planned.goal, /^one shared plan/);
+  assert.equal(planned.goal.text.startsWith("one shared plan"), true);
   assert.equal(planned.options.retrievalLimit, 3);
 });
 
