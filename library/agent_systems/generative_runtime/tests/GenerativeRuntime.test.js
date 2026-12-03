@@ -9,7 +9,7 @@ function makeCatalogs() {
       runtime_components: [
         { id: "local-knowledge-agent", name: "Local Knowledge Agent", type: "agent", category: "agent_systems", enabled: true, capabilities: ["search-local-knowledge"] }
       ],
-      master_profiles: [{ id: "openmind-primary" }],
+      master_profiles: [{ id: "openmind-master" }],
       core_profiles: [{ id: "openmind-core" }]
     },
     botRegistry: {
@@ -180,7 +180,7 @@ test("factory rejects unverified injected inference and orchestration adapters",
   const externalConversation = { async reply() {} };
   await assert.rejects(
     createOpenMindGenerativeRuntime({ catalogs, knowledge, masterCouncil: externalCouncil }),
-    /must explicitly declare localOnly=true and transport=native-stdio/
+    /SINGLE_INTELLIGENCE_ONLY|Injecting a Master Council/
   );
   await assert.rejects(
     createOpenMindGenerativeRuntime({ catalogs, knowledge, conversation: externalConversation }),
@@ -207,13 +207,15 @@ test("unified search preserves the distinction between support and deployed prox
 test("bot status resolves only declared and actually loaded agent components", () => {
   const runtime = makeRuntime();
   const bot = runtime.getBotStatus("study-tutor");
-  assert.equal(bot.status, "PARTIALLY_AVAILABLE");
-  assert.equal(bot.compositionStatus, "PARTIAL_RUNTIME_COMPOSITION");
+  assert.equal(bot.status, "BLUEPRINT_ONLY_NOT_RUNTIME");
+  assert.equal(bot.entityType, "bot_blueprint");
+  assert.equal(bot.available, false);
+  assert.equal(bot.executionEnabled, false);
   assert.deepEqual(bot.loadedComponents, ["local-knowledge-agent"]);
-  assert.deepEqual(bot.activeCapabilities.map(item => item.capability), ["search-local-knowledge"]);
+  assert.deepEqual(bot.activeCapabilities, []);
   assert.deepEqual(bot.missingComponents, ["missing-math-solver"]);
   assert.equal(bot.canExecutePlan, false);
-  assert.equal(bot.canExecuteTask, true);
+  assert.equal(bot.canExecuteTask, false);
 });
 
 test("catalog summary covers bot, platform, proxy and metadata inventories", () => {
@@ -221,7 +223,8 @@ test("catalog summary covers bot, platform, proxy and metadata inventories", () 
   const summary = runtime.getCatalogSummary();
   assert.equal(summary.bots.total, 1);
   assert.equal(summary.bots.ready, 0);
-  assert.equal(summary.bots.partiallyAvailable, 1);
+  assert.equal(summary.bots.partiallyAvailable, 0);
+  assert.equal(summary.bots.blueprintOnly, 1);
   assert.equal(summary.proxies.total, 1);
   assert.equal(summary.platforms.total, 1);
   assert.equal(summary.metadataFields, 1);
@@ -236,9 +239,9 @@ test("catalog summary covers bot, platform, proxy and metadata inventories", () 
 
 test("Master and Core profiles are both searchable", () => {
   const runtime = makeRuntime();
-  const master = runtime.search("openmind primary", { kinds: ["master_profile"] });
+  const master = runtime.search("openmind master", { kinds: ["master_profile"] });
   const core = runtime.search("openmind core", { kinds: ["core_profile"] });
-  assert.equal(master[0].id, "openmind-primary");
+  assert.equal(master[0].id, "openmind-master");
   assert.equal(core[0].id, "openmind-core");
   assert.equal(core[0].status, "CORE_ROUTING_PROFILE");
 });
