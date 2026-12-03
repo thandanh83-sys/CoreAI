@@ -97,7 +97,7 @@ function makeCatalogs() {
       runtime_components: [
         { id: "local-knowledge-agent", name: "Local Knowledge Agent", type: "agent", category: "agent_systems", enabled: true, capabilities: ["search-local-knowledge"] }
       ],
-      master_profiles: [{ id: "openmind-primary" }],
+      master_profiles: [{ id: "openmind-master" }],
       core_profiles: [{ id: "openmind-core" }],
       models: [{ id: "openmind-om0", name: "OpenMind OM-0", status: "TRAINING_SCAFFOLD", capabilities: ["local-text-generation"] }],
       teacher_models: [{ id: "qwen3-0.6b", name: "Qwen3-0.6B", provider: "ollama-local", model_tag: "qwen3:0.6b", parameters: "0.6B", weight_license: "Apache-2.0" }]
@@ -374,7 +374,7 @@ test("task-bot identities are never registered on the shared identity bus", () =
 test("single-intelligence runtime disables bots and delegates planning to one Master", async () => {
   const runtime = makeRuntime();
   const status = runtime.getStatus();
-  assert.equal(status.botRuntime.total, 9);
+  assert.equal(status.botRuntime.total, 1);
   assert.equal(status.botRuntime.ready, 0);
   assert.equal(status.botRuntime.status, "FROZEN_REFERENCE_ONLY");
   for (const result of await Promise.all([
@@ -388,13 +388,18 @@ test("single-intelligence runtime disables bots and delegates planning to one Ma
     assert.equal(result.code, "SINGLE_INTELLIGENCE_ONLY");
   }
   let planned = null;
-  runtime.masterCouncil = {
+  const masterCouncil = {
     id: "openmind-master",
     singleIntelligenceCore: true,
     async plan(goal, options) { planned = { goal, options }; return { ok: true, status: "planned_not_started" }; },
     async run() { return { ok: true }; }
   };
-  const result = await runtime.planCollaboratively("one shared plan");
+  const plannedRuntime = makeRuntime({ masterCouncil });
+  assert.throws(
+    () => { runtime.masterCouncil = masterCouncil; },
+    TypeError
+  );
+  const result = await plannedRuntime.planCollaboratively("one shared plan");
   assert.equal(result.ok, true);
   assert.equal(planned.goal.text.startsWith("one shared plan"), true);
   assert.deepEqual(planned.options, {});
@@ -546,81 +551,38 @@ test("platform ingress rejects asynchronous dispatch until a queue adapter exist
 });
 
 
-test("factory composes the real catalog with injected generation and governance services", async () => {
-  const registry = {
-    listCapabilities() { return []; },
-    getAllAgentKeys() { return []; },
-    getAgent() { return null; },
-    async dispatch() { throw new Error("No live capability is registered in this isolated factory test."); }
-  };
-  const componentRegistry = {
-    get() { return null; },
-    list() { return []; }
-  };
-  const services = new Map();
-  const core = {
-    getService(name) { return services.get(name) || null; },
-    registerService(name,service,{replace=false}={}) {
-      if (services.has(name) && !replace) throw new Error("Shared service already exists: " + name);
-      services.set(name,service);
-      return this;
-    },
-    createRunContext(options = {}) { return { ...options, core: this }; }
+test("factory rejects attempts to replace its single OM-0 model or conversation", async () => {
+  const masterCouncil = {
+    localOnly: true,
+    transport: "native-stdio",
+    id: "openmind-master",
+    singleIntelligenceCore: true,
+    async plan() { return { ok: true }; },
+    async run() { return { ok: true }; }
   };
   const conversation = {
     localOnly: true,
     transport: "native-stdio",
-    async reply() {
-      return { ok: true, status: "completed", message: "Factory composition verified." };
-    }
+    async reply() { return { ok: true, message: "must not be used" }; }
   };
-  const masterCouncil = {
-    localOnly: true,
-    transport: "native-stdio",
-    async plan() { return { ok: true, status: "planned_not_started", plan: { nodes: [] } }; },
-    async run() { return { ok: false, status: "approval_required" }; },
-    listMasters() { return [{ id: "test-primary", role: "primary" }]; }
-  };
-  const knowledge = {
-    getStatus() { return { ready: true, source: "injected-test-fixture" }; },
-    buildContext() { return { results: [] }; }
-  };
-
-  const runtime = await createOpenMindGenerativeRuntime({
-    registry,
-    componentRegistry,
-    core,
-    masterCouncil,
-    conversation,
-    knowledge,
-    useEnvironmentProvider: false
-  });
-  const status = runtime.getStatus();
-
-  assert.equal(status.runtime, "openmind-generative-runtime");
-  assert.equal(status.system, "openmind-generative-ai");
-  assert.equal(status.generationConfigured, true);
-  assert.equal(status.masterCouncilAvailable, true);
-  assert.equal(status.catalog.runtimeComponents, 69);
-  assert.equal(status.catalog.bots.total, 9);
-  assert.equal(status.networkProxy.available, false);
-  assert.equal(status.providerConnectivity, "NOT_PROBED");
-  assert.ok(runtime.intelligenceNetwork);
-  assert.equal(runtime.intelligenceNetwork.summary().byType.bot, 9);
-  // Includes OM-0 plus the separately catalogued, disabled Hybrid MoE training scaffold.
-  assert.equal(runtime.intelligenceNetwork.summary().byType.generative_model, 2);
-  assert.equal(core.getService("openmind.intelligenceNetwork"), runtime.intelligenceNetwork);
-  assert.ok(runtime.intelligenceNetwork.get("bot:study-tutor"));
-
-  const result = await runtime.reply({
-    sessionId: "factory-test-session",
-    message: "Kiểm tra runtime hợp nhất."
-  });
-  assert.equal(result.ok, true);
-  assert.equal(result.output.answer, "Factory composition verified.");
+  await assert.rejects(
+    () => createOpenMindGenerativeRuntime({
+      catalogs: makeCatalogs(),
+      knowledge: {},
+      masterCouncil
+    }),
+    error => error?.code === "SINGLE_INTELLIGENCE_ONLY"
+  );
+  await assert.rejects(
+    () => createOpenMindGenerativeRuntime({
+      catalogs: makeCatalogs(),
+      knowledge: {},
+      conversation,
+      useEnvironmentProvider: false
+    }),
+    error => error?.code === "SINGLE_INTELLIGENCE_ONLY"
+  );
 });
-
-
 test("exposes one generative AI entrypoint with the five unified responsibility layers", () => {
   const runtime = makeRuntime();
   const status = runtime.getStatus();
