@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "openmind-universal-identity-network-v1",
-  "status": "MULTI_MASTER_LOCAL_MESH_WITH_AUTOMATIC_AGENT_REGISTRATION_AND_SIGNED_FEDERATION_ADAPTER",
+  "status": "SINGLE_INTELLIGENCE_ONE_MASTER_TEXT_ONLY_MEDIA_FROZEN",
   "source_of_truth": {
     "file_identity_map": "CATALOG/file-architecture-map.json",
     "master_profiles": "CATALOG/index.json#master_profiles",
@@ -12,7 +12,7 @@
   "identity_namespaces": {
     "file": "om-file:<canonical-repository-relative-path>",
     "agent": "agent:<registered-agent-key>",
-    "master": "om-master:<master-profile-id>",
+    "master": "om-master:openmind-master (single runtime instance)",
     "bot": "bot:<bot-blueprint-id>",
     "submodule": "om-submodule:<canonical-submodule-path>",
     "stable_file": "OM-FILE-<six-digit-persistent-sequence>"
@@ -32,7 +32,7 @@
     "service_id": "identityRuntime",
     "implementation_file_id": "om-file:library/core_systems/identity_runtime.js",
     "class": "OpenMindIdentityRuntime",
-    "registered_by": "createOpenMindMasterNetwork() on OpenMindCore",
+    "registered_by": "createOpenMindMaster() in library/agent_systems/registry.js; no independent Master network",
     "identity_lookup": [
       "identify(reference)",
       "resolveIdentity(reference)",
@@ -52,160 +52,31 @@
       "receive": "registerTaskHandler({id,fileId,role,domain,allowedTypes,handler})",
       "authorization": "SENDER_AND_RECEIVER_POLICY_CHECKS; recipient message-type allowlist still applies"
     },
-    "master_api": {
-      "parallel_planning": "planAcrossDomains({principal,goal,maxMasters,context})",
-      "independent_execution": "runIndependentTasks({principal,tasks,maxConcurrency,context})"
+    "single_master_api": {
+      "planning": "OpenMindMaster.plan(goal)",
+      "execution": "OpenMindMaster.run(goal)",
+      "secondary_master_operations": "DISABLED_SINGLE_INTELLIGENCE_ONLY"
     }
   },
   "masters": [
     {
-      "id": "om-master:openmind-primary",
-      "profile_id": "openmind-primary",
+      "id": "om-master:openmind-master",
+      "profile_id": "openmind-master",
       "tier": "primary",
-      "role": "global-conductor",
+      "role": "single-intelligence-core",
       "domain": "global",
       "core_id": "openmind-core",
       "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
       "configuration_file_id": "om-file:CATALOG/index.json",
       "responsibilities": [
-        "accept the global goal and own the top-level coordination boundary",
-        "route requests to matching domain Masters",
-        "coordinate bounded parallel planning",
-        "collect partial results and per-domain status",
-        "dispatch independent approved tasks and preserve partial failures",
-        "reconcile successful secondary-domain proposals into one global plan draft"
+        "understand text requests and own the full reasoning lifecycle",
+        "plan, validate and synthesize responses through one OM-0 model",
+        "use deterministic capabilities as tools in the shared context"
       ],
       "must_not": [
-        "execute every specialist task itself",
-        "bypass HostAgent or capability authorization",
-        "grant permissions through messaging"
-      ],
-      "planned_responsibilities": [
-        "semantic cross-domain conflict resolution",
-        "semantic cross-domain conflict resolution and final answer synthesis"
-      ],
-      "construction_file_id": "om-file:library/agent_systems/registry.js"
-    },
-    {
-      "id": "om-master:knowledge-master",
-      "profile_id": "knowledge-master",
-      "tier": "secondary",
-      "role": "domain-master",
-      "domain": "knowledge",
-      "core_id": "knowledge-core",
-      "priority": 60,
-      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "configuration_file_id": "om-file:CATALOG/index.json",
-      "responsibilities": [
-        "retrieval",
-        "source grounding",
-        "evidence and provenance",
-        "knowledge graph and memory coordination"
-      ],
-      "construction_file_id": "om-file:library/agent_systems/registry.js"
-    },
-    {
-      "id": "om-master:workflow-master",
-      "profile_id": "workflow-master",
-      "tier": "secondary",
-      "role": "domain-master",
-      "domain": "workflow",
-      "core_id": "workflow-core",
-      "priority": 50,
-      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "configuration_file_id": "om-file:CATALOG/index.json",
-      "responsibilities": [
-        "task decomposition",
-        "workflow planning",
-        "dispatch and scheduling",
-        "dependency and retry coordination"
-      ],
-      "construction_file_id": "om-file:library/agent_systems/registry.js"
-    },
-    {
-      "id": "om-master:quality-master",
-      "profile_id": "quality-master",
-      "tier": "secondary",
-      "role": "domain-master",
-      "domain": "quality",
-      "core_id": "quality-core",
-      "priority": 40,
-      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "configuration_file_id": "om-file:CATALOG/index.json",
-      "responsibilities": [
-        "validation and verification",
-        "quality review",
-        "safety and policy checks",
-        "audit and regression evidence"
-      ],
-      "construction_file_id": "om-file:library/agent_systems/registry.js"
-    },
-    {
-      "id": "om-master:language-master",
-      "profile_id": "language-master",
-      "tier": "secondary",
-      "role": "domain-master",
-      "domain": "language",
-      "core_id": "language-core",
-      "priority": 30,
-      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "configuration_file_id": "om-file:CATALOG/index.json",
-      "responsibilities": [
-        "language generation",
-        "editing and localization",
-        "dialogue and literature tasks",
-        "response clarity and normalization"
-      ],
-      "construction_file_id": "om-file:library/agent_systems/registry.js"
-    },
-    {
-      "id": "om-master:engineering-master",
-      "profile_id": "engineering-master",
-      "tier": "secondary",
-      "role": "domain-master",
-      "domain": "engineering",
-      "core_id": "engineering-core",
-      "priority": 55,
-      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "configuration_file_id": "om-file:CATALOG/index.json",
-      "responsibilities": [
-        "software architecture and repository analysis",
-        "implementation planning and code review",
-        "test strategy and engineering quality"
-      ],
-      "construction_file_id": "om-file:library/agent_systems/registry.js"
-    },
-    {
-      "id": "om-master:model-master",
-      "profile_id": "model-master",
-      "tier": "secondary",
-      "role": "domain-master",
-      "domain": "models",
-      "core_id": "model-core",
-      "priority": 45,
-      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "configuration_file_id": "om-file:CATALOG/index.json",
-      "responsibilities": [
-        "foundation-model architecture and lifecycle",
-        "training data, evaluation and checkpoint workflow",
-        "inference and provider integration"
-      ],
-      "construction_file_id": "om-file:library/agent_systems/registry.js"
-    },
-    {
-      "id": "om-master:multimodal-master",
-      "profile_id": "multimodal-master",
-      "tier": "secondary",
-      "role": "domain-master",
-      "domain": "multimodal",
-      "core_id": "multimodal-core",
-      "priority": 35,
-      "implementation_file_id": "om-file:library/agent_systems/agent_pipeline_orchestrator/index.js",
-      "configuration_file_id": "om-file:CATALOG/index.json",
-      "responsibilities": [
-        "image, audio, video and document input routing",
-        "multimodal adapter readiness and output validation",
-        "media-specific capability composition"
+        "create secondary Masters, independent bot sessions or specialist AI personas",
+        "route requests to another model, provider or hosted inference API",
+        "perform writes or external side effects without HostAgent policy and approval"
       ],
       "construction_file_id": "om-file:library/agent_systems/registry.js"
     }
@@ -306,21 +177,12 @@
     "transport_dependency_file_id": "om-file:library/core_systems/request_response_bus/index.js",
     "current_transport": "IN_PROCESS_MEMORY_HUB",
     "request_types": [
-      "master.describe",
-      "master.plan",
-      "master.run",
-      "master.message",
       "agent.describe",
       "agent.message",
-      "bot.describe",
-      "bot.message",
-      "bot.run",
       "identity.task"
     ],
     "event_types": [
-      "master.broadcast",
-      "agent.broadcast",
-      "bot.broadcast"
+      "agent.broadcast"
     ],
     "guarantees": [
       "explicit participant registration",
@@ -347,9 +209,9 @@
       "built-in persistent permission store; permission resolution and authorization remain host-injected"
     ],
     "runtime_registration": {
-      "masters": "REGISTERED_AS_IDENTITY_MESSAGE_BUS_PARTICIPANTS",
-      "agents": "AUTOMATICALLY_REGISTERED_WHEN_CREATE_OPENMIND_MASTER_NETWORK_BUILDS_THE_COUNCIL",
-      "bots": "AUTOMATICALLY_REGISTERED_BY_OPENMIND_GENERATIVE_RUNTIME_WHEN_SHARED_IDENTITY_BUS_AND_FILE_IDENTITY_REGISTRY_ARE_AVAILABLE; BOT_RUN_IS_MASTER_ONLY; MESSAGE_INBOX_IS_BOUNDED"
+      "masters": "ONE_OPENMIND_MASTER_IS_COMPOSED_DIRECTLY; NO_MASTER_MESSAGE_BUS_PARTICIPANT",
+      "agents": "OPTIONAL_HOST_REGISTERED_DETERMINISTIC_CAPABILITY_HANDLERS; NOT_INDEPENDENT_AI_SESSIONS",
+      "bots": "REFERENCE_ONLY; NO_BOT_EXECUTION_PARTICIPANTS_OR_BOT_RUN_MESSAGES"
     },
     "self_identification": {
       "api": "FileIdentityRegistry.identifySelf(import.meta.url); stableIdForPath(); getByStableId()",
@@ -390,43 +252,20 @@
         "a worker must invoke processDurableQueue()",
         "consumers must deduplicate by traceId",
         "broadcast consumer acknowledgement is not durable"
-      ]
+      ],
+      "deployment_requirement": "Host services may initialize a durable message queue for approved deterministic participant messages; this is not a multi-Master or bot inference mechanism."
     }
   },
   "orchestration": {
-    "strategy": "PRIMARY_CONDUCTOR_WITH_DOMAIN_SECONDARIES",
-    "max_parallel_masters": 3,
-    "planning": "COUNCIL_PLAN_AUTO_FANS_OUT_TO_MATCHED_DOMAINS_THEN_PRIMARY_RECONCILIATION; BOUNDED_BY_MAX_PARALLEL_MASTERS",
-    "execution": "SINGLE_DOMAIN_RUN_OR_EXPLICIT_INDEPENDENT_APPROVED_TASKS; MULTI_DOMAIN_RUN_REQUIRES_TASK_DECOMPOSITION",
-    "failure_policy": "PRESERVE_PARTIAL_RESULTS_AND_ISOLATE_FAILURES",
-    "authority_boundary": "Every Master must pass plan verification, capability policy, authorization and HostAgent. Identity and message delivery never grant execution permission.",
-    "primary_reconciliation": "ENABLED_AFTER_SUCCESSFUL_SECONDARY_PROPOSALS; RETURNS_A_PLAN_DRAFT_ONLY",
-    "secondary_master_count": 7,
-    "secondary_domains": [
-      "knowledge",
-      "workflow",
-      "quality",
-      "language",
-      "engineering",
-      "models",
-      "multimodal"
-    ],
-    "master_failover": {
-      "mode": "HOST_SUPERVISED",
-      "api": "OpenMindMasterCouncil.promoteBestAvailable({isHealthy,exclude,reason})",
-      "manual_api": "OpenMindMasterCouncil.promoteMaster(masterId,{expectedPrimaryId,reason})",
-      "behavior": [
-        "one active primary at a time",
-        "re-registers Master participant roles on promotion",
-        "reparents secondary Masters to the promoted primary",
-        "rejects stale promotion attempts using expectedPrimaryId"
-      ],
-      "constraints": [
-        "health probes must be supplied by the host",
-        "promotion is not automatic without a supervisor",
-        "in-flight requests during promotion may time out and should be retried with idempotent trace IDs"
-      ]
-    }
+    "strategy": "SINGLE_INTELLIGENCE_CORE",
+    "max_parallel_masters": 1,
+    "planning": "ONE_OPENMIND_MASTER_USES_THE_SHARED_OM0_MODEL_AND_CONTEXT",
+    "execution": "ONE_MASTER_COORDINATES_DETERMINISTIC_CAPABILITY_TOOLS; SIDE_EFFECTS_REQUIRE_HOSTAGENT_APPROVAL",
+    "failure_policy": "FAIL_CLOSED_WITH_EXPLICIT_UNAVAILABLE_STATUS",
+    "authority_boundary": "The single core proposes; deterministic policy and HostAgent authorize side effects.",
+    "primary_reconciliation": "NOT_APPLICABLE_SINGLE_CORE",
+    "secondary_master_count": 0,
+    "secondary_domains": []
   },
   "coverage": {
     "parent_repository_files": 1083,
@@ -7101,5 +6940,6 @@
     "internal_directory_count": 23317,
     "internal_tree_entry_count": 159481,
     "tree_truncated_count": 0
-  }
+  },
+  "master_count": 1
 }
