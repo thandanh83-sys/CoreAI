@@ -16,7 +16,7 @@ Danh sách này mô tả **21 vai trò mục tiêu** trong sáu nhóm; không ph
 | Vai trò | Trạng thái | Nền tảng hiện có / phần còn thiếu |
 |---|---|---|
 | Intent & Context Router | PARTIAL | Intent Classifier, AgentRegistry, AgentPipelineOrchestrator; chưa có gateway/session context đa thiết bị |
-| Multimodal Normalizer | NOT_IMPLEMENTED | Chưa có pipeline chung cho image/audio/video/PDF |
+| Multimodal Normalizer | FROZEN | Image/audio/video pipeline không thuộc phạm vi triển khai hiện tại |
 | Session & Device Sync | NOT_IMPLEMENTED | BroadcastChannel transport không phải cross-device service |
 
 ## 2. Planning & Orchestration
@@ -77,7 +77,7 @@ Danh sách này mô tả **21 vai trò mục tiêu** trong sáu nhóm; không ph
 2. **Platform backend:** API gateway, identity/permissions, task/session storage, asset upload và event delivery.
 3. **Provider/model layer:** provider-neutral interfaces, quotas, telemetry, retry/fallback policy và budget.
 4. **Mobile:** iOS/Android client gọi cùng API, upload asset reference và nhận task updates.
-5. **Expansion:** multimodal ingestion, scheduled discovery, embeddings/reranking, approval gate, client action bridge.
+5. **Expansion:** scheduled discovery, embeddings/reranking cho văn bản, approval gate và client action bridge. Multimodal ingestion đang FROZEN, không thuộc giai đoạn hiện tại.
 
 ## Điều kiện chuyển một vai trò sang ACTIVE
 
