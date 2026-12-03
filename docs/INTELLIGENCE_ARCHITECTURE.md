@@ -1,40 +1,30 @@
 # OpenMind Intelligence Architecture
 
-## Separate entity types
+## Core decision
 
-| Type | Responsibility | Existing implementation boundary |
-|---|---|---|
-| Non-generative AI | Classification, prediction, clustering, recommendation and other bounded AI methods | `library/machine_learning/`; indexed by `library/ai_systems/` |
-| Agent | Pursue a goal through bounded planning, delegation and tool use | `library/agent_systems/` |
-| Bot | Automate a defined interaction or workflow with lifecycle and policy gates | `agents/bots/registry.json` and `library/agent_systems/unified_bot_runtime/` |
-| Expert | Provide an executable handler for a named knowledge domain | `library/expert_systems/` |
-| Capability | Perform one reusable function with a narrow contract | `library/capabilities/` |
+OpenMind is one text-oriented AI system, not a collection of independent agents, bots or specialist models.
 
-Generative models are intentionally excluded from the non-generative AI registry. They remain in the existing generative runtime and model-provider router.
+- **Generative intelligence:** one local `openmind-om0` model inside one `OpenMindMaster`.
+- **Capabilities:** deterministic operations with narrow inputs/outputs, such as calculations, retrieval, validation and approved local tools.
+- **Knowledge and memory:** data services used by the same core; they do not create their own model sessions.
+- **Skills and Prompts:** instruction/reference material, not autonomous workers.
+- **Agent and bot profiles:** metadata or deterministic tool descriptions only. Task-bot execution is frozen.
 
-In `NON_GENERATIVE_AI_TYPES`, `expert_system` means an AI technique based on explicit domain rules and inference. An `expert` entity means a registered domain specialist handler. These are different concepts and must not be merged.
+## Capability rules
 
-## Eight independent capabilities
+1. Only the canonical OM-0 model may perform generative reasoning in the runtime.
+2. No secondary Master, bot session, specialist AI, model ensemble or model fallback is permitted.
+3. Multiple deterministic tools may be called for one request; their outputs return to the same shared context and one core.
+4. Tools cannot create model clients, separate conversations or user-facing final answers.
+5. Tool outputs are evidence/results, not permission. Side effects require host authorization, approval and HostAgent mediation.
+6. Missing or disabled capabilities return explicit unavailable/unsupported results.
 
-1. Domain expertise: delegates only to a registered domain expert.
-2. Synthesis: combines supplied evidence and reports conflicting values.
-3. Coordination: validates task dependencies and creates a bounded plan; it does not execute tasks.
-4. Information management: stores and retrieves tenant-scoped records with versions.
-5. Psychological understanding: detects explicit communication wording cues and offers response guidance; it is not a diagnosis.
-6. Question answering: extracts relevant supplied evidence and returns unknown when evidence is insufficient.
-7. Reading comprehension: extracts document structure, sentences and terms; it does not claim semantic verification.
-8. Presentation: formats supplied content without changing its factual meaning.
+## Frozen modalities
 
-## Separation rules
+Audio, image and video are **FROZEN**. No speech recognition/synthesis, image understanding/generation, image OCR or video analysis is active or may be enabled through separate adapters. Existing modality registries and experiments are reference-only.
 
-- An Agent may call capabilities; it is not itself a capability.
-- A Bot may use an Agent, but its workflow identity and lifecycle remain separate.
-- An Expert is registered only when an executable domain handler exists.
-- AI methods are tools or algorithms, not automatically agents or bots.
-- Synthesis does not replace domain expertise; coordination does not execute; presentation does not create facts.
-- Missing providers, adapters, evidence or expert handlers must produce an explicit unavailable/unknown result.
-- These modules are deterministic foundations. They do not imply production deployment or general-purpose understanding.
+## Readiness
 
-## Current integration boundary
+OM-0 currently has source code and a training pipeline, but no trained general-purpose checkpoint in the repository. One-core architecture does not mean the model is already capable of every task. Quality claims require trained weights, held-out Vietnamese/multilingual benchmarks, coding/reasoning evaluation, safety tests and offline deployment verification.
 
-The registries remain separate and preserve their existing runtime contracts. `OpenMindGenerativeRuntime` now constructs `intelligenceNetwork` after its catalogs, AgentRegistry, ComponentRegistry and UnifiedBotRuntime are initialized, then exposes it through OpenMindCore as `openmind.intelligenceNetwork`. The graph assigns namespaced IDs and records only relationships explicitly declared by registries or manifests. This is a discovery and relationship layer: it does not rewrite all nine bot handlers to invoke every capability, and it does not imply that catalog-only models, platforms or proxies are installed or available. See [INTELLIGENCE_NETWORK.md](INTELLIGENCE_NETWORK.md) for IDs, edge semantics and status meanings.
+See [Single Intelligence Architecture](SINGLE_INTELLIGENCE_ARCHITECTURE.md) for the normative design.
