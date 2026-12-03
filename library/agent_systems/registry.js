@@ -299,8 +299,16 @@ export async function createOpenMindMaster(options = {}) {
   if (openAICompatible !== null) {
     throw new Error("OpenAI-compatible HTTP inference is disabled; use the native OpenMind OM-0 runtime.");
   }
+  if (providedPlanCreator !== null || generate !== null) {
+    throw new Error("Custom generation callbacks and planners are disabled; all generative reasoning must use the native OM-0 model.");
+  }
   if (!conversationOptions || typeof conversationOptions !== "object" || Array.isArray(conversationOptions)) {
     throw new TypeError("conversationOptions must be an object");
+  }
+  for (const key of ["generativeAI", "model", "provider", "router"]) {
+    if (Object.prototype.hasOwnProperty.call(conversationOptions, key)) {
+      throw new Error("conversationOptions cannot override the canonical OM-0 inference service: " + key);
+    }
   }
   if (providers?.some(provider => provider?.localOnly !== true || provider?.transport !== "native-stdio")) {
     throw new Error("Only OpenMind native stdio model providers are allowed; external and HTTP AI providers are disabled.");
@@ -328,6 +336,9 @@ export async function createOpenMindMaster(options = {}) {
   }
 
   let router = providedRouter || core.getService("modelProviderRouter");
+  if (router && configuredProviders.length) {
+    throw new Error("Supply the existing canonical OM-0 router or its provider, not both.");
+  }
   if (router) {
     if (typeof router.list !== "function" || typeof router.invoke !== "function") {
       throw new TypeError("modelProviderRouter must implement list() and invoke()");
@@ -350,8 +361,7 @@ export async function createOpenMindMaster(options = {}) {
   }
   if (!router && configuredProviders.length) router = new ModelProviderRouter({providers:configuredProviders});
   else if (router && configuredProviders.length) {
-    if (typeof router.register !== "function") throw new TypeError("modelProviderRouter must implement register() to add providers");
-    configuredProviders.forEach(provider => router.register(provider));
+    throw new Error("Additional model providers are disabled in the single-intelligence runtime.");
   }
 
   const selectedModel = model || "openmind-om0";
