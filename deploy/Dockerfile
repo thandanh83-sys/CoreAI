@@ -15,7 +15,7 @@ RUN apt-get update \
 
 WORKDIR /opt/openmind
 RUN python3 -m venv /opt/openmind/.venv \
-    && /opt/openmind/.venv/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+    && /opt/openmind/.venv/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple torch
 
 COPY CATALOG ./CATALOG
 COPY agents ./agents
