@@ -1,39 +1,34 @@
-# OpenMind Task-Bot Runtime
+# Task-Bot Profiles — Reference Only
 
-**Status:** Nine bot handlers are registered in the unified runtime.
+**Status: FROZEN.** OpenMind no longer runs independent task bots.
 
-## Bot lineup
+Nine profiles remain in `agents/bots/registry.json` as historical role descriptions and research references. Their Skill and Prompt files are retained as documentation and training/evaluation material; they are not executable bot sessions.
 
-| Bot | Runtime behavior | Current boundary |
-|---|---|---|
-| Research Analyst | Local knowledge retrieval, evidence-oriented synthesis | General web search needs an approved connector |
-| Study Tutor | Learning intake, local knowledge context, generative tutoring | Advanced solving requires a configured model |
-| Software Engineer | Read-only code inspection and review markers | Writes, shell and test execution require sandbox tools and approval |
-| Document Analyst | Text ingestion and analysis | PDF/DOCX/OCR parsing requires format adapters |
-| Content Studio | Outline generation and generative drafting | Model required for full prose generation |
-| Voice Assistant | FROZEN — blueprint/reference only | Audio capture, ASR and TTS are outside current text-only scope |
-| Multimodal Observer | FROZEN — blueprint/reference only | Image/video/audio perception is outside current text-only scope |
-| Project Coordinator | Task decomposition and bounded bot delegation | Parallelism and delegation are capped |
-| Robotics Researcher | Offline architecture and simulation planning | No physical device control |
-
-## Shared architecture
+## Current architecture
 
 ```text
-Client / API
-  -> OpenMindGenerativeRuntime
-  -> Master Council / UnifiedBotRuntime
-  -> Bot handler + shared task context
-  -> AgentRegistry / Knowledge / ModelProviderRouter
-  -> Policy + audit + output normalization
+Text request
+    |
+OpenMindGenerativeRuntime
+    |
+One OpenMindMaster
+    |
+One OM-0 text model + shared context
+    |
+Deterministic capabilities / knowledge / memory
+    |
+Policy, authorization and approved HostAgent execution
+    |
+One response
 ```
 
-## Runtime guarantees
+## Runtime constraints
 
-- A bot is only registered when a first-party handler exists.
-- Each run has a task ID, lifecycle status, bounded timeout and optional AbortSignal.
-- Bot-to-bot messages and lifecycle events are recorded in the runtime.
-- Delegation is bounded by max parallel bots and max handoffs.
-- Model/provider and modality availability are reported separately from handler readiness.
-- External writes, shell, account actions and physical device control are not granted by default.
+- `UnifiedBotRuntime` is disabled in the component catalog; constructing it returns `SINGLE_INTELLIGENCE_ONLY`.
+- Bot profiles do not create sessions, model clients, message-bus participants, delegated runs or separate final answers.
+- Explicit `botId` selection is rejected with `SINGLE_INTELLIGENCE_ONLY`.
+- Voice Assistant and Multimodal Observer are frozen; audio, image and video are outside current scope.
+- No task bot may invoke a separate generative model or external AI API.
+- Deterministic capability handlers may be used by the single core only through their declared contracts and host policy.
 
-See Unified Intelligence Runtime and the tests under library/agent_systems/unified_bot_runtime/tests/.
+Reopening this area requires a new architecture decision. It must preserve one intelligence core rather than reintroducing independent AIs.
