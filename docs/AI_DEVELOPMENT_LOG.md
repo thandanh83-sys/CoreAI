@@ -1,3 +1,5 @@
+> **Historical development log — not an operational setup guide.** Entries below describe experiments and designs that may have been superseded. Current OpenMind uses one local OM-0 model only. Do not follow legacy Ollama, OpenAI-compatible HTTP, Claude/Gemini, speech, image or video setup examples as current architecture; see [Single Intelligence Architecture](SINGLE_INTELLIGENCE_ARCHITECTURE.md).
+
 ## 2026-11-30 — Tách Candidate Generator theo nhóm quan hệ
 
 - Tách candidate generator thành shared taxonomy/helpers, component-pair builder, bot/agent relation builder và platform/proxy relation builder.
