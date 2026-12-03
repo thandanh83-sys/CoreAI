@@ -184,7 +184,7 @@ test("factory rejects unverified injected inference and orchestration adapters",
   );
   await assert.rejects(
     createOpenMindGenerativeRuntime({ catalogs, knowledge, conversation: externalConversation }),
-    /must explicitly declare localOnly=true and transport=native-stdio/
+    /must explicitly declare localOnly=true and transport=native-stdio|Conversation injection is disabled/
   );
   await assert.rejects(
     createOpenMindGenerativeRuntime({
