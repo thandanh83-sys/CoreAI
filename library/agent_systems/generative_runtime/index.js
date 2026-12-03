@@ -1535,48 +1535,33 @@ export class OpenMindGenerativeRuntime {
     return this.literarySpecialists.run(options);
   }
 
-  async runBot(input, options = {}) {
-    if (!this.botRuntime) return { ok: false, status: "unavailable", code: "BOT_RUNTIME_UNAVAILABLE" };
-    return this.botRuntime.run({ input, ...options });
+  async runBot() {
+    return { ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+      message: "OpenMind uses one intelligence core; bot execution is not a separate runtime path." };
   }
 
-  async collaborateBots(options = {}) {
-    if (!this.botRuntime) return { ok: false, status: "unavailable", code: "BOT_RUNTIME_UNAVAILABLE" };
-    return this.botRuntime.collaborate(options);
+  async collaborateBots() {
+    return { ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+      message: "Independent bot collaboration is disabled; capabilities are tools of the single OpenMind core." };
   }
 
-  async runProject(options = {}) {
-    if (!this.botRuntime) return { ok: false, status: "unavailable", code: "BOT_RUNTIME_UNAVAILABLE" };
-    return this.botRuntime.runProject(options);
+  async runProject() {
+    return { ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+      message: "Project work must be planned and coordinated by the single OpenMind core." };
   }
 
   async planCollaboratively(goal, options = {}) {
-    if (!this.masterCouncil || typeof this.masterCouncil.planTogether !== "function") {
-      return { ok: false, status: "unavailable", code: "MULTI_MASTER_COUNCIL_UNAVAILABLE" };
-    }
-    const prepared = this._prepareGoal(goal, { botId: options.botId || null, retrievalLimit: options.retrievalLimit || 8 });
-    const result = await this.masterCouncil.planTogether(prepared.goal, options);
-    return { ...result,
-      selectedBot: prepared.bot ? { id: prepared.bot.id, name: prepared.bot.name, status: prepared.bot.status } : null,
-      catalogReferences: prepared.references.map(item => ({id:item.id,kind:item.kind,status:item.status,sourcePath:item.sourcePath}))
-    };
+    return this.plan(goal, options);
   }
 
-  async runCapabilities(tasks, options = {}) {
-    if (!this.capabilityRuntime || typeof this.capabilityRuntime.run !== "function") {
-      return { ok: false, status: "unavailable", code: "CAPABILITY_RUNTIME_UNAVAILABLE" };
-    }
-    return this.capabilityRuntime.run(tasks, options);
+  async runIndependent() {
+    return { ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+      message: "Independent master execution is disabled; one OpenMind core owns the task." };
   }
 
-  async runIndependent(tasks, options = {}) {
-    if (!this.masterCouncil || typeof this.masterCouncil.runIndependent !== "function") return {ok:false,status:"unavailable",code:"MULTI_MASTER_COUNCIL_UNAVAILABLE"};
-    return this.masterCouncil.runIndependent(tasks, options);
-  }
-
-  async sendMasterMessage(masterId, payload = {}, options = {}) {
-    if (!this.masterCouncil || typeof this.masterCouncil.sendMessage !== "function") return {ok:false,status:"unavailable",code:"MASTER_COUNCIL_UNAVAILABLE"};
-    return this.masterCouncil.sendMessage(masterId,{...options,payload});
+  async sendMasterMessage() {
+    return { ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+      message: "There are no secondary AI masters in the single-intelligence runtime." };
   }
 
   getIdentitySnapshot() {
@@ -1628,7 +1613,7 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
   });
 
   const [
-    { AgentRegistry: defaultAgentRegistry, createOpenMindMasterNetwork },
+    { AgentRegistry: defaultAgentRegistry, createOpenMindMaster },
     { componentRegistry: defaultComponentRegistry, openMindCore: defaultCore }
   ] = await Promise.all([
     import("../registry.js"),
@@ -1701,14 +1686,10 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     }
 
     try {
-      masterCouncil = await createOpenMindMasterNetwork({
+      masterCouncil = await createOpenMindMaster({
         ...(options.masterOptions || {}),
         registry,
         core,
-        ...(options.identityRegistry ? {identityRegistry: options.identityRegistry} : {}),
-        ...(options.messageBus ? {messageBus: options.messageBus} : {}),
-        ...(options.transportHub ? {transportHub: options.transportHub} : {}),
-        ...(options.maxParallelMasters !== undefined ? {maxParallelMasters: options.maxParallelMasters} : {}),
         ...(options.modelProviderRouter ? { modelProviderRouter: options.modelProviderRouter } : {}),
         ...(providers ? { providers } : {}),
         ...(selectedModel ? { model: selectedModel } : {})
