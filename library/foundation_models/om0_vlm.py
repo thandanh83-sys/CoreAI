@@ -53,10 +53,17 @@ class VLMConfig:
                    vision_layers=value.get("vision_layers", 4),
                    vision_heads=value.get("vision_heads", 4)).validate()
 
+def _media_frozen_error():
+    error = RuntimeError("Image understanding and generation are frozen in the current OpenMind text-only runtime.")
+    error.code = "MEDIA_CAPABILITIES_FROZEN"
+    return error
+
+
 if torch is not None:
     class VisionPatchEncoder(nn.Module):
         """Small Vision Transformer: RGB pixels -> contextualized patch tokens."""
         def __init__(self, config):
+            raise _media_frozen_error()
             super().__init__()
             count = config.visual_token_count
             self.image_size = config.image_size
@@ -85,6 +92,7 @@ if torch is not None:
     class OpenMindVLM(nn.Module):
         """Trainable image-conditioned language model; no external weights are loaded."""
         def __init__(self, config=None):
+            raise _media_frozen_error()
             super().__init__()
             self.config = (config or VLMConfig()).validate()
             decoder = self.config.decoder
@@ -179,7 +187,7 @@ if torch is not None:
 else:
     class VisionPatchEncoder:
         def __init__(self, *args, **kwargs):
-            raise RuntimeError("PyTorch is required for OpenMind VLM")
+            raise _media_frozen_error()
     class OpenMindVLM:
         def __init__(self, *args, **kwargs):
             raise RuntimeError("PyTorch is required for OpenMind VLM")
