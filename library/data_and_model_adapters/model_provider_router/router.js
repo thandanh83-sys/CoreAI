@@ -48,30 +48,61 @@ function publicProvider(provider) {
  * failover. A failed invocation is surfaced to the caller without replay.
  */
 export class ModelProviderRouter {
+  #providers = new Map();
+  #locked = false;
+
   constructor({providers = []} = {}) {
     if (!Array.isArray(providers)) throw new TypeError("providers must be an array");
-    this.providers = new Map();
     providers.forEach((provider, index) => {
       const normalized = normalizeProvider(provider, index);
-      if (this.providers.has(normalized.id)) throw new Error("Duplicate provider id: " + normalized.id);
-      this.providers.set(normalized.id, normalized);
+      if (this.#providers.has(normalized.id)) throw new Error("Duplicate provider id: " + normalized.id);
+      this.#providers.set(normalized.id, normalized);
     });
   }
 
+  get isLocked() {
+    return this.#locked;
+  }
+
+  lockToSingleNativeOM0() {
+    const registered = [...this.#providers.values()];
+    if (registered.length !== 1 ||
+        registered[0].id !== "openmind-native-om0" ||
+        registered[0].localOnly !== true ||
+        registered[0].transport !== "native-stdio" ||
+        registered[0].enabled !== true ||
+        registered[0].models.length !== 1 ||
+        registered[0].models[0] !== "openmind-om0") {
+      throw new Error("ModelProviderRouter can only be locked with exactly one enabled native OM-0 provider.");
+    }
+    this.#locked = true;
+    return this;
+  }
+
   register(provider) {
-    const normalized = normalizeProvider(provider, this.providers.size);
-    if (this.providers.has(normalized.id)) throw new Error("Duplicate provider id: " + normalized.id);
-    this.providers.set(normalized.id, normalized);
+    if (this.#locked) {
+      const error = new Error("ModelProviderRouter is locked to the single native OM-0 provider.");
+      error.code = "MODEL_PROVIDER_ROUTER_LOCKED";
+      throw error;
+    }
+    const normalized = normalizeProvider(provider, this.#providers.size);
+    if (this.#providers.has(normalized.id)) throw new Error("Duplicate provider id: " + normalized.id);
+    this.#providers.set(normalized.id, normalized);
     return normalized.id;
   }
 
   unregister(providerId) {
-    return this.providers.delete(providerId);
+    if (this.#locked) {
+      const error = new Error("ModelProviderRouter is locked to the single native OM-0 provider.");
+      error.code = "MODEL_PROVIDER_ROUTER_LOCKED";
+      throw error;
+    }
+    return this.#providers.delete(providerId);
   }
 
   list({enabledOnly = true} = {}) {
     if (typeof enabledOnly !== "boolean") throw new TypeError("enabledOnly must be boolean");
-    return [...this.providers.values()]
+    return [...this.#providers.values()]
       .filter(provider => !enabledOnly || provider.enabled)
       .sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id))
       .map(publicProvider);
@@ -92,7 +123,7 @@ export class ModelProviderRouter {
       throw new TypeError("preferredProvider must be null or a non-empty string");
     }
 
-    const candidates = [...this.providers.values()].filter(provider => {
+    const candidates = [...this.#providers.values()].filter(provider => {
       if (!provider.enabled || excluded.includes(provider.id)) return false;
       if (!provider.operations.includes(operation.trim())) return false;
       if (model !== null && !provider.models.includes(model.trim())) return false;
@@ -118,7 +149,7 @@ export class ModelProviderRouter {
 
   async probe(providerId, { signal = null } = {}) {
     if (typeof providerId !== "string" || !providerId.trim()) throw new TypeError("providerId is required");
-    const provider = this.providers.get(providerId);
+    const provider = this.#providers.get(providerId);
     if (!provider) return { ok: false, status: "unavailable", code: "PROVIDER_NOT_REGISTERED", providerId };
     if (!provider.enabled) return { ok: false, status: "disabled", code: "PROVIDER_DISABLED", providerId };
     if (typeof provider.healthCheck !== "function") {
@@ -148,7 +179,7 @@ export class ModelProviderRouter {
     }
     const selection = this.resolve(selectionOptions);
     if (!selection.ok) return selection;
-    const adapter = this.providers.get(selection.provider.id);
+    const adapter = this.#providers.get(selection.provider.id);
     const result = await adapter.invoke({
       request,
       operation: selectionOptions.operation,
