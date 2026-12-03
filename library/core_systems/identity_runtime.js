@@ -9,7 +9,6 @@ export class OpenMindIdentityRuntime {
   constructor({
     identityRegistry,
     messageBus,
-    masterCouncil = null,
     authorize = async () => false,
     resolvePermissions = null
   } = {}) {
@@ -23,11 +22,10 @@ export class OpenMindIdentityRuntime {
         typeof messageBus.register !== "function") {
       throw new TypeError("messageBus must provide request(), register() and listParticipants()");
     }
-    if (masterCouncil !== null &&
-        (typeof masterCouncil.listMasters !== "function" ||
-         typeof masterCouncil.planTogether !== "function" ||
-         typeof masterCouncil.runIndependent !== "function")) {
-      throw new TypeError("masterCouncil must provide master coordination methods");
+    if (arguments[0]?.masterCouncil !== undefined && arguments[0]?.masterCouncil !== null) {
+      const error = new Error("Master Council injection is disabled by the single-intelligence architecture.");
+      error.code = "SINGLE_INTELLIGENCE_ONLY";
+      throw error;
     }
     if (typeof authorize !== "function") throw new TypeError("authorize must be a function");
     if (resolvePermissions !== null && typeof resolvePermissions !== "function") {
@@ -35,7 +33,6 @@ export class OpenMindIdentityRuntime {
     }
     this.identityRegistry = identityRegistry;
     this.messageBus = messageBus;
-    this.masterCouncil = masterCouncil;
     this.authorize = authorize;
     this.resolvePermissions = resolvePermissions;
   }
@@ -80,12 +77,6 @@ export class OpenMindIdentityRuntime {
       const fileIdentity = participant.fileId
         ? this.identityRegistry.getMetadata(participant.fileId)
         : null;
-      const master = value.startsWith("om-master:")
-        ? this.masterCouncil?.listMasters().find(item => "om-master:" + item.id === value) || null
-        : null;
-      const domainMaster = !master && participant.domain
-        ? this.masterCouncil?.listMasters().find(item => item.tier === "secondary" && item.domain === participant.domain) || null
-        : null;
       return {
         ok: true,
         kind: "runtime_participant",
@@ -96,19 +87,11 @@ export class OpenMindIdentityRuntime {
           stableFileId: participant.stableFileId || fileIdentity?.stableId || null,
           role: participant.role,
           domain: participant.domain || null,
-          master: master ? {
-            id: master.id,
-            tier: master.tier,
-            parentId: master.parentId,
-            coreId: master.coreId
-          } : null,
           file: fileIdentity
         },
         relationships: {
           implementationFileId: participant.fileId,
-          parentMasterId: master?.parentId || null,
-          domainMasterId: domainMaster ? "om-master:" + domainMaster.id : null,
-          domain: participant.domain || master?.domain || null,
+          domain: participant.domain || null,
           messageTypes: {
             receives: [...(participant.allowedTypes || [])],
             publishes: [...(participant.eventTypes || [])]
@@ -129,7 +112,7 @@ export class OpenMindIdentityRuntime {
       ok: true,
       files: this.identityRegistry.getSummary(),
       participants: this.messageBus.listParticipants(),
-      masters: this.masterCouncil?.listMasters() || [],
+      intelligence: { id: "openmind-master", model: "openmind-om0", mode: "single-core" },
       messaging: this.messageBus.getStatus?.() || { status: "unknown" },
       permissionResolverConfigured: typeof this.resolvePermissions === "function"
     };
@@ -297,42 +280,18 @@ export class OpenMindIdentityRuntime {
     });
   }
 
-  async planAcrossDomains({ principal, goal, maxMasters, context = {} } = {}) {
-    if (!this.masterCouncil) return { ok: false, status: "unavailable", code: "MASTER_COUNCIL_UNAVAILABLE" };
-    const routes = this.masterCouncil.resolveAll(goal, { maxMasters });
-    const allowed = await this._authorize({
-      principal, action: "master.plan.parallel",
-      resource: { masterIds: routes.map(item => item.id), domains: routes.map(item => item.domain) },
-      context
-    });
-    if (!allowed) return { ok: false, status: "denied", code: "PARALLEL_MASTER_PERMISSION_DENIED", routes };
-    return this.masterCouncil.planTogether(goal, { maxMasters });
+  async planAcrossDomains() {
+    return {
+      ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+      message: "Parallel planning across independent Masters is disabled."
+    };
   }
 
-  async runIndependentTasks({ principal, tasks, maxConcurrency, context = {} } = {}) {
-    if (!this.masterCouncil) return { ok: false, status: "unavailable", code: "MASTER_COUNCIL_UNAVAILABLE" };
-    if (!Array.isArray(tasks) || tasks.length === 0) {
-      return { ok: false, status: "rejected", code: "TASKS_REQUIRED" };
-    }
-    const routes = tasks.map(task => {
-      const master = task?.masterId
-        ? this.masterCouncil.listMasters().find(item => item.id === task.masterId)
-        : this.masterCouncil.resolve(task?.goal);
-      return { taskId: task?.id ?? null, masterId: master?.id || null, domain: master?.domain || null };
-    });
-    if (routes.some(item => !item.masterId)) {
-      return { ok: false, status: "rejected", code: "UNKNOWN_TASK_MASTER", routes };
-    }
-    const allowed = await this._authorize({
-      principal, action: "master.task.delegate",
-      resource: { tasks: routes },
-      context
-    });
-    if (!allowed) return { ok: false, status: "denied", code: "MASTER_TASK_PERMISSION_DENIED", routes };
-    return this.masterCouncil.runIndependent(
-      tasks.map(task => ({ ...task, options: { ...(task.options || {}), principal } })),
-      { ...(maxConcurrency ? { maxConcurrency } : {}) }
-    );
+  async runIndependentTasks() {
+    return {
+      ok: false, status: "unsupported", code: "SINGLE_INTELLIGENCE_ONLY",
+      message: "Independent task execution across Masters is disabled."
+    };
   }
 }
 
