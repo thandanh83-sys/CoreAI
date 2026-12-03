@@ -45,11 +45,15 @@ test("checkpoint does not pass missing, unknown, ungrounded or below-baseline as
  const badCases=reportFor(system,"voice-assistant");badCases.assessments[0].caseIds=["fake-1","fake-2","fake-3"];
  assert.equal(system.evaluateCheckpoint("voice-assistant",badCases).results[0].evidenceProvided,false);
 });
-test("all nine Bots get their own specialty instructions through UnifiedBotRuntime",async()=>{
- const bots=botIds.map(id=>({id,name:id,mission:"Training injection test",roles:["specialist"],workflow:["receive","execute","verify","respond"]}));
- let prompt="";
- const runtime=new UnifiedBotRuntime({bots,taskBotResourceLoader:false,conversation:{async reply(args){prompt=args.systemPrompt;return{ok:true,message:"done"};}}});
- for(const id of botIds){const plan=runtime.getBotTrainingPlan(id);const result=await runtime.run({botId:id,input:{text:"Explain this bounded task."}});
-  assert.equal(result.ok,true);assert.ok(prompt.includes("TASK-BOT COMPETENCY TRAINING CONTRACT"));assert.ok(prompt.includes(plan.specialtyModules[0].id));
-  assert.equal(runtime.getBotStatus(id).competencyTraining.status,"CURRICULUM_READY_TRAINING_NOT_VERIFIED");}
+test("bot training plans remain evaluable references while bot execution is frozen",()=>{
+ const system=defaultTaskBotCompetencyTrainingSystem;
+ for(const id of botIds){
+  const plan=system.getTrainingPlan(id);
+  assert.equal(plan.skillPrompt.activated,false);
+  assert.equal(plan.specialtyModules.length,2);
+ }
+ assert.throws(
+  () => new UnifiedBotRuntime({bots:botIds.map(id=>({id}))}),
+  error => error?.code === "SINGLE_INTELLIGENCE_ONLY"
+ );
 });
