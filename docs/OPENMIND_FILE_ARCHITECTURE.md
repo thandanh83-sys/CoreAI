@@ -54,10 +54,10 @@ The validator loads all shards and checks record count, unique legacy path IDs, 
 
 | Registry | Count | Meaning |
 |---|---:|---|
-| Indexed runtime components | 69 | 68 enabled, 1 disabled; declarations, not process counts |
+| Indexed runtime components | 69 | 67 enabled, 2 disabled; declarations, not process counts |
 | Component manifests on disk | 72 | 69 indexed; three adapter manifests remain host-staged/not indexed |
 | Registered Agent manifests | 6 | The competency program applies to 5 non-bot Agents |
-| Task bots | 9 | Registered handlers with capability gates; not proof of production deployment |
+| Task bots | 9 | Historical profile records only; UnifiedBotRuntime is frozen and no bot execution handlers run |
 | Platform references | 200 | Reference catalog, not 200 live adapters |
 | Proxy references | 200 | Reference taxonomy, not 200 live gateways |
 | Submodule pointers | 64 | Pinned repositories; inner trees are outside the parent inventory |
@@ -72,7 +72,7 @@ Identity namespaces are descriptive: host-registered deterministic Agents may us
 
 `OpenMindIdentityRuntime` is a host-owned identity and message service; the canonical OpenMindMaster factory does not build a Master network or register secondary Masters. Its `identify()` / `resolveIdentity()` methods resolve file IDs and explicitly registered participant IDs (`agent:<key>`, `om-master:openmind-master`, or other host-approved participants). Task-bot IDs remain reference metadata and are not registered as execution recipients. Pinned submodules resolve through their `om-submodule:<path>` IDs.
 
-Permission data is deliberately separate from identity metadata. The host may inject `resolveIdentityPermissions` and `authorizeIdentityAction` when constructing the Master network; `getPermissions()` reads the host's effective permission view and `checkPermission()` asks the host authorization callback. Without a permission resolver, permission lookup reports unavailable; without a positive authorization result, actions are denied. Knowing a stable file ID or participant ID never grants execution authority.
+Permission data is deliberately separate from identity metadata. The host may inject `resolveIdentityPermissions` and `authorizeIdentityAction` when constructing the host-owned IdentityRuntime; `getPermissions()` reads the host's effective permission view and `checkPermission()` asks the host authorization callback. Without a permission resolver, permission lookup reports unavailable; without a positive authorization result, actions are denied. Knowing a stable file ID or participant ID never grants execution authority.
 
 Agent Skill/Prompt loading is also approval-gated: `AgentRegistry.getAgentRuntimeBundle()` exposes only registry- and frontmatter-approved pairs, and `AgentRegistry.dispatch()` attaches that bundle at `payload.competencyTraining.skillPromptBundle`. The current Agent registry remains `DRAFT_REVIEW_REQUIRED`, so no draft contents are loaded. This is subordinate guidance, not model-weight training or execution authority.
 
