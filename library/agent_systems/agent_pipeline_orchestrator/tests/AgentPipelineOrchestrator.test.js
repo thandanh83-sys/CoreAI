@@ -118,14 +118,14 @@ test("factory wires indexed agents, provider-backed planning and text generation
  const calls=[];
  const master=await createOpenMindMaster({
   core,
-  model:"test-model",
+  model:"openmind-om0",
   providers:[{
-   id:"test-generator",
+   id:"openmind-native-om0",
    localOnly:true,
    transport:"native-stdio",
    operations:["generate-plan","generate-text"],
    capabilities:["text-generation"],
-   models:["test-model"],
+   models:["openmind-om0"],
    invoke:async({request,operation})=>{
     calls.push(operation);
     if(operation==="generate-plan")return {
@@ -171,7 +171,7 @@ test("native local provider powers chat, generated plans and approved agent disp
   core,
   registry,
   providers:[{
-   id:"local-native-model",localOnly:true,transport:"native-stdio",
+   id:"openmind-native-om0",localOnly:true,transport:"native-stdio",
    operations:["generate-plan","generate-text"],capabilities:["text-generation"],models:["openmind-om0"],
    invoke:async ({operation})=>{
     modelCalls.push(operation);
