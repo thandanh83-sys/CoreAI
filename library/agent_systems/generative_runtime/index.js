@@ -1644,14 +1644,14 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
       throw new Error("Injected modelProviderRouter must expose list() for local-only validation.");
     }
     existingProviders = existingRouter.list({enabledOnly: false});
-    if (!Array.isArray(existingProviders) || existingProviders.some(provider =>
+    if (!Array.isArray(existingProviders) || existingProviders.length > 1 || existingProviders.some(provider =>
       provider?.localOnly !== true ||
       provider?.transport !== "native-stdio" ||
       !Array.isArray(provider?.models) ||
-      provider.models.length === 0 ||
-      provider.models.some(model => model !== "openmind-om0")
+      provider.models.length !== 1 ||
+      provider.models[0] !== "openmind-om0"
     )) {
-      throw new Error("Every registered model provider must be OpenMind local OM-0 over native stdio.");
+      throw new Error("The single-intelligence runtime requires exactly one local native-stdio provider for openmind-om0.");
     }
   }
   const hasExistingRouter = existingProviders.length > 0;
@@ -1663,9 +1663,13 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
   if (options.model && options.model !== "openmind-om0") {
     throw new Error("Only the local OpenMind OM-0 model is supported.");
   }
-  if (providers !== null && (!Array.isArray(providers) ||
-      providers.some(provider => provider?.localOnly !== true || provider?.transport !== "native-stdio"))) {
-    throw new Error("Only OpenMind native stdio model providers are permitted.");
+  if (providers !== null && (!Array.isArray(providers) || providers.length !== 1 ||
+      providers.some(provider => provider?.localOnly !== true ||
+        provider?.transport !== "native-stdio" ||
+        !Array.isArray(provider?.models) ||
+        provider.models.length !== 1 ||
+        provider.models[0] !== "openmind-om0"))) {
+    throw new Error("The single-intelligence runtime requires exactly one native stdio provider for openmind-om0.");
   }
 
   if (!masterCouncil) {
