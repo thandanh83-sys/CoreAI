@@ -1072,7 +1072,7 @@ export class OpenMindGenerativeRuntime {
       generalAgentCompetency: this.generalAgentCompetencyFramework.getStatus("openmind-primary"),
       capabilityRuntime: this.capabilityRuntime.getStatus(),
       systemDeclaration: this.intelligenceNetwork?.declarationSummary?.() || null,
-      masters: masterCouncil?.listMasters?.() || [],
+      masters: masterCouncil ? [{ id: "openmind-master", role: "primary", model: "openmind-om0" }] : [],
       platformIngress: {
         available: Boolean(this.requestValidator && this.unifiedRuntime),
         adapter: this.requestValidator ? "PlatformRequestValidator" : null,
@@ -1567,7 +1567,7 @@ export class OpenMindGenerativeRuntime {
   getIdentitySnapshot() {
     const fileRegistry=this.core?.getService?.("fileIdentityRegistry")||null;
     const messageBus=this.core?.getService?.("identityMessageBus")||this.masterCouncil?.messageBus||null;
-    return {fileRegistry:fileRegistry?.getSummary?.()||{loaded:false,fileCount:0},masters:this.masterCouncil?.listMasters?.()||[],participants:messageBus?.listParticipants?.()||[],systemDeclaration:this.intelligenceNetwork?.declarationSummary?.()||null};
+    return {fileRegistry:fileRegistry?.getSummary?.()||{loaded:false,fileCount:0},masters:this.masterCouncil?[{id:"openmind-master",role:"primary",model:"openmind-om0"}]:[],participants:messageBus?.listParticipants?.()||[],systemDeclaration:this.intelligenceNetwork?.declarationSummary?.()||null};
   }
 
   async plan(goal, { botId = null, retrievalLimit = 8, ...options } = {}) {
