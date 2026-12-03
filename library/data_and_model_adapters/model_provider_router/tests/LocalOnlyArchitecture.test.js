@@ -72,3 +72,12 @@ test("CLI help advertises the native worker and requires no model server", async
   assert.match(output, /No model HTTP server/);
   assert.doesNotMatch(output, /Ollama|OPENMIND_API_KEY|OPENMIND_BASE_URL/);
 });
+
+test("training asset helper never downloads hosted model or dataset assets", async () => {
+  const source = await readFile(path.join(REPOSITORY_ROOT, "tools/fetch_open_training_assets.py"), "utf8");
+  assert.doesNotMatch(source, /huggingface_hub|HfApi|snapshot_download|hf_hub_download|requests\\.|httpx|urlopen|urllib\\.request/i);
+  assert.match(source, /Automatic model\\/dataset downloads are disabled/);
+  assert.match(source, /if args\\.models or args\\.datasets is not None/);
+  assert.match(source, /network_operations.*git source fetch/s);
+  assert.match(source, /--verify-local/);
+});
