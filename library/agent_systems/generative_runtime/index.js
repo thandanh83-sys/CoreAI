@@ -1118,23 +1118,11 @@ export class OpenMindGenerativeRuntime {
     const goalText = [original.text, original.intent, original.description]
       .filter(value => typeof value === "string")
       .join(" ");
-    const bot = botId ? this.getBotStatus(botId) : this.resolveBot(goalText);
+    const bot = null;
     const references = goalText.trim()
       ? this.search(goalText, { limit: retrievalLimit })
       : [];
-    const botContext = bot ? {
-      id: bot.id,
-      name: bot.name,
-      mission: bot.mission,
-      declaredComponents: bot.declaredComponents,
-      loadedComponents: bot.loadedComponents,
-      activeCapabilities: bot.activeCapabilities.map(item => ({
-        capability: item.capability,
-        agentKey: item.agentKey
-      })),
-      status: bot.status,
-      capabilityGaps: bot.capabilityGaps
-    } : null;
+    const botContext = null;
     const referenceContext = references.map(item => ({
       id: item.id,
       kind: item.kind,
