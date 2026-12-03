@@ -5,18 +5,13 @@
   "name": "Unified Bot Runtime",
   "version": "1.0.0",
   "category": "agent_systems",
-  "description": "Catalog-backed execution runtime for the nine OpenMind task bots. Routes only registered local agent capabilities, configured text generation, actual modality adapters and HostAgent-governed side effects; missing dependencies return explicit unavailable results.",
-  "enabled": true,
+  "description": "Retained as legacy reference code only. Task-bot execution is frozen; OpenMind uses one OpenMindMaster with deterministic capability tools.",
+  "enabled": false,
   "entrypoint": "index.js",
   "export": "UnifiedBotRuntime",
   "capabilities": [
-    "register-and-inspect-catalog-bots",
-    "dispatch-only-declared-agent-capabilities",
-    "execute-configured-model-conversations",
-    "execute-configured-modality-adapters",
-    "bound-bot-collaboration-and-delegation",
-    "enforce-task-timeouts-and-retries",
-    "route-side-effects-through-host-agent"
+    "reference-task-bot-profiles",
+    "legacy-compatibility-only"
   ],
   "keywords": [
     "unified bot runtime",
@@ -33,9 +28,13 @@
     "no-synthetic-fallback-success",
     "provider-aware",
     "modality-aware",
-    "host-agent-governed"
+    "host-agent-governed",
+    "frozen",
+    "reference-only",
+    "single-intelligence-only"
   ],
   "dependencies": [
     "nodejs-standard-library"
-  ]
+  ],
+  "status": "FROZEN_NOT_IN_SCOPE"
 }
