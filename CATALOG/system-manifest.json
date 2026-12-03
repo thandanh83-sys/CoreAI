@@ -9,7 +9,7 @@
     "source": "library/agent_systems/generative_runtime/index.js",
     "export": "OpenMindGenerativeRuntime",
     "authenticated_entrypoint": "handle(envelope, options)",
-    "orchestration": "OpenMindMasterCouncil",
+    "orchestration": "OpenMindMaster (single instance)",
     "intelligence_graph": "createOpenMindIntelligenceNetwork",
     "capability_executor": "CapabilityRuntime",
     "execution_boundary": "HostAgent"
@@ -84,9 +84,8 @@
       "name": "Request & Security",
       "responsibilities": [
         "authenticated principal binding",
-        "request validation",
+        "text request validation",
         "input sanitization",
-        "media authorization",
         "scope and trust labels"
       ]
     },
@@ -94,10 +93,9 @@
       "id": "orchestration",
       "name": "Orchestration",
       "responsibilities": [
-        "Master Council routing",
-        "capability discovery",
-        "task decomposition",
-        "workflow dependencies",
+        "single OpenMindMaster planning",
+        "deterministic capability discovery",
+        "bounded workflow dependencies",
         "timeouts and cancellation"
       ]
     },
@@ -105,13 +103,11 @@
       "id": "intelligence-collaboration",
       "name": "Intelligence & Collaboration",
       "responsibilities": [
-        "model inference adapters",
-        "agents and task bots",
-        "domain experts",
+        "one native OM-0 model for text reasoning and generation",
+        "deterministic capability tools",
         "knowledge retrieval",
-        "memory",
-        "multimodal processing",
-        "cross-check and synthesis"
+        "shared memory",
+        "no independent agents, task bots or specialist model calls"
       ]
     },
     {
