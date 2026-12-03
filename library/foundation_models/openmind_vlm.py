@@ -84,21 +84,9 @@ def _generate(args):
     return output
 
 def main(argv=None):
-    args = build_parser().parse_args(argv)
-    if args.command == "train":
-        if min(args.steps, args.image_size, args.patch_size, args.context, args.d_model,
-               args.layers, args.heads, args.kv_heads, args.batch_size, args.eval_every) < 1:
-            raise SystemExit("training dimensions and counts must be positive")
-        if args.learning_rate <= 0 or args.grad_clip <= 0 or not 0 <= args.dropout < 1:
-            raise SystemExit("learning rate and grad clip must be positive; dropout must be in [0,1)")
-        result = args.handler(args)
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-        return result
-    if args.command == "status":
-        return args.handler(args)
-    if min(args.max_new_tokens, args.temperature, args.top_k) < 0:
-        raise SystemExit("generation parameters must be non-negative")
-    return args.handler(args)
+    error = RuntimeError("The OpenMind VLM CLI is frozen; current runtime supports text only.")
+    error.code = "MEDIA_CAPABILITIES_FROZEN"
+    raise error
 
 if __name__ == "__main__":
     main()
