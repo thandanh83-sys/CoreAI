@@ -260,10 +260,6 @@ export class OpenMindMaster {
 }
 
 /**
- * One primary coordinator with any number of keyword-routed specialist Masters.
- * Every Master still validates plans against the live capability registry.
- */
-/**
  * Legacy compatibility symbol. Multi-Master execution is intentionally disabled.
  * All planning and execution must use the single OpenMindMaster instance.
  */
