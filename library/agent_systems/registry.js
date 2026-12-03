@@ -293,27 +293,48 @@ export async function createOpenMindMaster(options = {}) {
     import("../data_and_model_adapters/model_provider_router/index.js")
   ]);
 
-  if (providers !== null && !Array.isArray(providers)) throw new TypeError("providers must be an array");
+  if (providers !== null && (!Array.isArray(providers) || providers.length !== 1)) {
+    throw new TypeError("The single-intelligence runtime accepts exactly one model provider.");
+  }
   if (openAICompatible !== null) {
     throw new Error("OpenAI-compatible HTTP inference is disabled; use the native OpenMind OM-0 runtime.");
   }
   if (!conversationOptions || typeof conversationOptions !== "object" || Array.isArray(conversationOptions)) {
     throw new TypeError("conversationOptions must be an object");
   }
-  if (providers?.some(provider => provider?.localOnly !== true || provider?.transport !== "native-stdio")) {
-    throw new Error("Only OpenMind native stdio model providers are allowed; external and HTTP AI providers are disabled.");
+  if (providers?.some(provider =>
+    provider?.id !== "openmind-native-om0" ||
+    provider?.localOnly !== true ||
+    provider?.transport !== "native-stdio" ||
+    !Array.isArray(provider?.models) ||
+    provider.models.length !== 1 ||
+    provider.models[0] !== "openmind-om0"
+  )) {
+    throw new Error("The single-intelligence runtime accepts only the native openmind-om0 provider.");
   }
-  if (providedRouter && typeof providedRouter.list === "function" &&
-      providedRouter.list({enabledOnly:false}).some(provider => provider.id !== "openmind-native-om0")) {
-    throw new Error("Only the native openmind-om0 provider may be registered in the canonical runtime.");
+  if (providedRouter && typeof providedRouter.list !== "function") {
+    throw new TypeError("The single-intelligence model router must expose list().");
   }
-  const configuredProviders = [...(providers || [])];
 
+  const configuredProviders = [...(providers || [])];
   let router = providedRouter || core.getService("modelProviderRouter");
   if (!router && configuredProviders.length) router = new ModelProviderRouter({providers:configuredProviders});
   else if (router && configuredProviders.length) {
     if (typeof router.register !== "function") throw new TypeError("modelProviderRouter must implement register() to add providers");
     configuredProviders.forEach(provider => router.register(provider));
+  }
+  if (router) {
+    if (typeof router.list !== "function") throw new TypeError("The single-intelligence model router must expose list().");
+    const registered = router.list({enabledOnly:false});
+    if (!Array.isArray(registered) || registered.length !== 1 ||
+        registered[0]?.id !== "openmind-native-om0" ||
+        registered[0]?.localOnly !== true ||
+        registered[0]?.transport !== "native-stdio" ||
+        !Array.isArray(registered[0]?.models) ||
+        registered[0].models.length !== 1 ||
+        registered[0].models[0] !== "openmind-om0") {
+      throw new Error("The single-intelligence runtime requires exactly one native openmind-om0 provider.");
+    }
   }
   const selectedModel = model || "openmind-om0";
   if (router) {
