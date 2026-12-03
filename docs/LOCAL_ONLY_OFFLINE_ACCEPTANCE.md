@@ -13,6 +13,11 @@
   duyệt trước khi đưa vào corpus.
 - Speech, vision, memory và dữ liệu tệp phải dùng asset/binary/model đã cài trên máy.
   Các adapter host không được tự tải model hoặc gửi dữ liệu ra ngoài.
+- `tools/fetch_open_training_assets.py --verify-local` chỉ kiểm kê tệp trên đĩa.
+  `--models` và `--datasets` bị từ chối; không có tải model/dataset qua Hub/API.
+  `--sources` là thao tác Git tùy chọn để lấy source code đã pin, cần Internet và
+  không được gọi trong runtime suy luận. Khi đã cài xong, bài nghiệm thu offline
+  không chạy `--sources`.
 
 ## Kiểm định repository
 
