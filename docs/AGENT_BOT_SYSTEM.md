@@ -11,8 +11,8 @@
 | Software Engineer | Read-only code inspection and review markers | Writes, shell and test execution require sandbox tools and approval |
 | Document Analyst | Text ingestion and analysis | PDF/DOCX/OCR parsing requires format adapters |
 | Content Studio | Outline generation and generative drafting | Model required for full prose generation |
-| Voice Assistant | Text/transcript dialogue | Audio capture, ASR and TTS require adapters |
-| Multimodal Observer | Text observations and generative synthesis | Image/video/audio perception requires adapters |
+| Voice Assistant | FROZEN — blueprint/reference only | Audio capture, ASR and TTS are outside current text-only scope |
+| Multimodal Observer | FROZEN — blueprint/reference only | Image/video/audio perception is outside current text-only scope |
 | Project Coordinator | Task decomposition and bounded bot delegation | Parallelism and delegation are capped |
 | Robotics Researcher | Offline architecture and simulation planning | No physical device control |
 
