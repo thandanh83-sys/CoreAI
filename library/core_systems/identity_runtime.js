@@ -10,7 +10,8 @@ export class OpenMindIdentityRuntime {
     identityRegistry,
     messageBus,
     authorize = async () => false,
-    resolvePermissions = null
+    resolvePermissions = null,
+    masterCouncil = null
   } = {}) {
     if (!identityRegistry || typeof identityRegistry.get !== "function" ||
         typeof identityRegistry.getMetadata !== "function" ||
@@ -22,7 +23,7 @@ export class OpenMindIdentityRuntime {
         typeof messageBus.register !== "function") {
       throw new TypeError("messageBus must provide request(), register() and listParticipants()");
     }
-    if (arguments[0]?.masterCouncil !== undefined && arguments[0]?.masterCouncil !== null) {
+    if (masterCouncil !== null) {
       const error = new Error("Master Council injection is disabled by the single-intelligence architecture.");
       error.code = "SINGLE_INTELLIGENCE_ONLY";
       throw error;
