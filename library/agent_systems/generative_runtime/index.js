@@ -539,8 +539,10 @@ export class OpenMindGenerativeRuntime {
     this.registry = registry;
     this.componentRegistry = componentRegistry;
     this.core = core;
-    this.masterCouncil = masterCouncil;
-    this.conversation = conversation;
+    Object.defineProperties(this, {
+      masterCouncil: { value: masterCouncil, enumerable: true, writable: false, configurable: false },
+      conversation: { value: conversation, enumerable: true, writable: false, configurable: false }
+    });
     this.systemPrompt = systemPrompt.trim();
     this.generalAgentCompetencyFramework = generalAgentCompetencyFramework;
     this.capabilityRuntime = capabilityRuntime || new CapabilityRuntime();
@@ -1519,6 +1521,11 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     error.code = "SINGLE_INTELLIGENCE_ONLY";
     throw error;
   }
+  if (options.conversation !== undefined && options.conversation !== null) {
+    const error = new Error("Conversation injection is disabled; the only conversation must be created from the native OM-0 provider.");
+    error.code = "SINGLE_INTELLIGENCE_ONLY";
+    throw error;
+  }
   if (options.botRuntime !== undefined && options.botRuntime !== null) {
     const error = new Error("Task-bot runtime injection is frozen.");
     error.code = "SINGLE_INTELLIGENCE_ONLY";
@@ -1582,6 +1589,9 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
   }
   const hasExistingRouter = existingProviders.length > 0;
   let providers = options.providers || null;
+  if (!hasExistingRouter && !providers && options.useEnvironmentProvider === false) {
+    throw new Error("A native local OM-0 provider is required; an injected Conversation cannot replace it.");
+  }
   let selectedModel = options.model || null;
   let nativeProvider = null;
   let resolvedConfig = null;
@@ -1630,8 +1640,10 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     }
   }
 
-  const resolvedConversation = options.conversation || core.getService("generativeConversation") || null;
-  if (resolvedConversation) requireNativeAdapter(resolvedConversation, "Resolved conversation");
+  const resolvedConversation = core.getService("generativeConversation") || null;
+  if (resolvedConversation && !hasExistingRouter && !providers) {
+    throw new Error("A generative conversation cannot be used without the canonical OM-0 provider.");
+  }
 
   let runtime;
   try {
@@ -1641,7 +1653,7 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     componentRegistry,
     core,
     masterCouncil,
-    conversation: options.conversation || core.getService("generativeConversation"),
+    conversation: core.getService("generativeConversation"),
     botRuntime: options.botRuntime || null,
     hostAgent: options.hostAgent || core.getService("hostAgent") || null,
     principalResolver: options.principalResolver || null,
