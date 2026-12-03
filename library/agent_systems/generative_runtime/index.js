@@ -1644,7 +1644,32 @@ export async function createOpenMindGenerativeRuntime(options = {}) {
     throw new Error("OpenAI-compatible HTTP inference is disabled; OpenMind uses its native OM-0 checkpoint.");
   }
 
-  const hasExistingRouter = Boolean(options.modelProviderRouter || core.getService("modelProviderRouter"));
+  const requireNativeAdapter = (adapter, name) => {
+    if (!adapter || adapter.localOnly !== true || adapter.transport !== "native-stdio") {
+      throw new Error(name + " must explicitly declare localOnly=true and transport=native-stdio.");
+    }
+  };
+  if (masterCouncil) requireNativeAdapter(masterCouncil, "Injected masterCouncil");
+  if (options.conversation) requireNativeAdapter(options.conversation, "Injected conversation");
+
+  const existingRouter = options.modelProviderRouter || core.getService("modelProviderRouter") || null;
+  let existingProviders = [];
+  if (existingRouter) {
+    if (typeof existingRouter.list !== "function") {
+      throw new Error("Injected modelProviderRouter must expose list() for local-only validation.");
+    }
+    existingProviders = existingRouter.list({enabledOnly: false});
+    if (!Array.isArray(existingProviders) || existingProviders.some(provider =>
+      provider?.localOnly !== true ||
+      provider?.transport !== "native-stdio" ||
+      !Array.isArray(provider?.models) ||
+      provider.models.length === 0 ||
+      provider.models.some(model => model !== "openmind-om0")
+    )) {
+      throw new Error("Every registered model provider must be OpenMind local OM-0 over native stdio.");
+    }
+  }
+  const hasExistingRouter = existingProviders.length > 0;
   let providers = options.providers || null;
   let selectedModel = options.model || null;
   let nativeProvider = null;
