@@ -1,20 +1,22 @@
-"""Frozen local speech adapter entrypoints retained for reference only."""
+const MEDIA_CAPABILITIES_FROZEN = "MEDIA_CAPABILITIES_FROZEN";
 
-def _frozen_error():
-    error = RuntimeError(
-        "Audio processing is frozen in the current OpenMind text-only runtime."
-    )
-    error.code = "MEDIA_CAPABILITIES_FROZEN"
-    return error
+function frozenMediaError() {
+  const error = new Error("Audio processing is frozen in the current OpenMind text-only runtime.");
+  error.code = MEDIA_CAPABILITIES_FROZEN;
+  return error;
+}
 
+/**
+ * Legacy whisper.cpp / Piper entrypoint.
+ * The implementation is intentionally disabled; retain this module path for
+ * stable imports while the audio feature remains frozen.
+ */
+export function createLocalSpeechAdapters() {
+  throw frozenMediaError();
+}
 
-def createLocalSpeechAdapters(*args, **kwargs):
-    raise _frozen_error()
+export function registerLocalSpeechAdapters() {
+  throw frozenMediaError();
+}
 
-
-def registerLocalSpeechAdapters(*args, **kwargs):
-    raise _frozen_error()
-
-
-create_local_speech_adapters = createLocalSpeechAdapters
-register_local_speech_adapters = registerLocalSpeechAdapters
+export default createLocalSpeechAdapters;
