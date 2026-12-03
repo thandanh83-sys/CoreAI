@@ -208,6 +208,10 @@ export class UnifiedBotRuntime {
     hostAgent=null,principalResolver=null,policy=null,eventBus=null,competencyFramework=null,taskBotCompetencyTrainingSystem=null,taskBotResourceLoader=undefined,maxParallel=3,maxDelegations=8,
     maxRetries=1,timeoutMs=DEFAULT_TIMEOUT_MS
   }={}) {
+    const error = new Error("Task-bot execution is frozen by the single-intelligence architecture.");
+    error.code = "SINGLE_INTELLIGENCE_ONLY";
+    throw error;
+
     if (!Array.isArray(bots)) throw new TypeError("bots must be an array");
     if (conversation!==null && typeof conversation.reply!=="function") throw new TypeError("conversation must implement reply()");
     if (!isRecord(tools)) throw new TypeError("tools must be an object");
