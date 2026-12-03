@@ -2,21 +2,13 @@
 
 > OpenMind · Mở rộng tư duy. Kiến tạo AI có cấu trúc.
 
-## Tổng quan
+## Trạng thái
 
-Adapter speech local opt-in: whisper.cpp cho STT và Piper cho TTS.
+**FROZEN — NOT IN SCOPE**
 
-## Phạm vi và cách dùng
+Adapter whisper.cpp/Piper được giữ lại làm mã nguồn tham chiếu. Không cài binary/model, không đăng ký qua MediaCapabilityRouter, không expose API hoặc luồng ghi âm/phát giọng nói trong phạm vi hiện tại. Runtime sản phẩm đang text-only.
 
-Host cài binary/model, cung cấp absolute paths; adapter chạy không shell, giới hạn bytes/time/output và dọn temporary files.
-
-## Liên kết và tích hợp
-
-Đăng ký qua MediaCapabilityRouter và asset flow authenticated tenant-scoped. UI phải yêu cầu thao tác record/submit rõ ràng.
-
-## Trạng thái và nguyên tắc vận hành
-
-Không wake-word detection, không tự tải voice model, chưa ready đến khi end-to-end audio test.
+Chỉ xem xét mở lại bằng một quyết định phạm vi và kiến trúc riêng; không được coi việc adapter tồn tại trong repository là bằng chứng audio đã được hỗ trợ.
 
 ## Kiểm tra
 
