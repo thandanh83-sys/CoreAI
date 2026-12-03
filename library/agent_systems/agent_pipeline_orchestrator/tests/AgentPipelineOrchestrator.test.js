@@ -113,6 +113,14 @@ test("OpenMind Master never executes a generated plan without trusted plan appro
  assert.equal(calls,0);
 });
 
+test("single Master factory rejects model-less construction", async () => {
+ const core=new OpenMindCore();
+ await assert.rejects(
+  () => createOpenMindMaster({core,model:"openmind-om0"}),
+  /A single native openmind-om0 provider is required/
+ );
+});
+
 test("factory wires indexed agents, provider-backed planning and text generation through shared Core", async () => {
  const core=new OpenMindCore();
  const calls=[];
