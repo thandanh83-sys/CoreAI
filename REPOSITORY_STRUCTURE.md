@@ -40,7 +40,7 @@ OpenMind/
 
 ## Stable identities and collaboration
 
-- The historical `CATALOG/file-architecture-map.json#stable_identity_ledger` contains 1,083 stable file identities from a 2026-12-02 snapshot; it does **not** cover every file in the current repository. The live `main` tree has 10,813 file blobs, 2,489 directory entries and 76 submodule gitlinks. See [the current tree audit](docs/CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) and [the inventory status](docs/OPENMIND_FILE_INVENTORY.md).
+- The historical `CATALOG/file-architecture-map.json#stable_identity_ledger` contains 1,083 stable file identities from a 2026-12-02 snapshot; it does **not** cover every file in the current repository. The live `main` tree has 10,815 file blobs, 2,491 directory entries and 76 submodule gitlinks. See [the current tree audit](docs/CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) and [the inventory status](docs/OPENMIND_FILE_INVENTORY.md).
 - `library/core_systems/file_identity_registry.js` loads both the architecture map and stable identity ledger. It resolves files by legacy path ID, stable ID, repository path or module URL. For files already represented in the historical ledger, stable IDs must survive a rename by updating the ledger path while preserving the existing stable ID. New live-tree files need deterministic IDs when the catalog is regenerated. An identity does not grant execution permission.
 - Resource namespaces remain useful for discovery: `agent:<key>`, `bot:<id>`, `expert:<id>`, `component:<id>` and `om-master:openmind-master`. A namespace or file identity is metadata, not an execution grant.
 - The canonical application runtime constructs one `OpenMindMaster` through `createOpenMindMaster()`. `OpenMindMasterCouncil`, `createOpenMindMasterNetwork()`, secondary Masters, multi-Master planning, independent Master execution and Master failover are disabled.
@@ -51,7 +51,7 @@ OpenMind/
 
 ## Live repository status (2026-12-04)
 
-The current recursive tree contains 10,813 file blobs, 2,489 directory entries and 76 submodule gitlinks. Of the file blobs, 9,671 are inside the imported `integrations/HybirdMoE/` project snapshot. That snapshot is mixed: it includes first-party experimental code, imported upstream source, third-party model artifacts, documentation and provenance receipts. File location alone does not establish ownership or runtime eligibility. The generated file inventory and architecture map still describe an older snapshot and must be regenerated together before bulk moves or renames. See [Native Rebuild Policy](docs/OPENMIND_NATIVE_REBUILD_POLICY.md).
+The current recursive tree contains 10,815 file blobs, 2,491 directory entries and 76 submodule gitlinks. Of the file blobs, 9,671 are inside the imported `integrations/HybirdMoE/` project snapshot. That snapshot is mixed: it includes first-party experimental code, imported upstream source, third-party model artifacts, documentation and provenance receipts. File location alone does not establish ownership or runtime eligibility. The generated file inventory and architecture map still describe an older snapshot and must be regenerated together before bulk moves or renames. See [Native Rebuild Policy](docs/OPENMIND_NATIVE_REBUILD_POLICY.md).
 
 ## Other repository domains
 
