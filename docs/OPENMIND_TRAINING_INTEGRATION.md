@@ -45,7 +45,7 @@ Mỗi corpus phải có:
 - Manifest, checksum, ngôn ngữ, ngày tạo và phiên bản.
 - Train/validation/test split độc lập, không rò rỉ dữ liệu đánh giá.
 
-Không dùng dữ liệu riêng tư, dữ liệu lấy từ người dùng, dữ liệu có bản quyền hoặc dataset chỉ truy cập công khai nếu chưa xác minh quyền xử lý và huấn luyện. Không đưa corpus hoặc checkpoint lớn vào Git.
+Không dùng dữ liệu riêng tư, dữ liệu lấy từ người dùng, dữ liệu có bản quyền hoặc dataset chỉ truy cập công khai nếu chưa xác minh quyền xử lý và huấn luyện. Không đưa corpus hoặc checkpoint lớn vào Git. Bộ dữ liệu mẫu hiện tại tại `training-data/om0/` đang ở trạng thái pending-review và bị khóa khỏi huấn luyện.
 
 ## Kiểm tra registry
 
