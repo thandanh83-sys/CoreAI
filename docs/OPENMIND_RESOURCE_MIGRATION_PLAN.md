@@ -51,6 +51,8 @@ The canonical OpenMind runtime must not:
 - Rename third-party model weights, tokenizer files, or derived checkpoints as OpenMind assets.
 - Remove required copyright, license, authorship, or provenance notices.
 
+The automatic upstream import workflow that fetched third-party model checkpoints has been removed. The imported snapshot now has an explicit disposition record at `integrations/HybirdMoE/OPENMIND_RESOURCE_DISPOSITION.md`.
+
 Ordinary numerical libraries (for example, a tensor/autograd framework) are implementation dependencies, not pretrained model providers. Any dependency must be pinned, security-reviewed and compatible with its license. OpenMind-authored architecture and weights remain separate from dependency code.
 
 ## 4. Resource disposition workflow
