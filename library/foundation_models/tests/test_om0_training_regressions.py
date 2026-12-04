@@ -16,7 +16,7 @@ class OM0TrainingUtilityRegressionTests(unittest.TestCase):
         corpus = root / "corpus.txt"
         corpus.write_bytes(content)
         blob_sha = hashlib.sha1(
-            b"blob " + str(len(content)).encode("ascii") + b"\\0" + content
+            b"blob " + str(len(content)).encode("ascii") + b"\0" + content
         ).hexdigest()
         manifest = {
             "schema_version": 1,
