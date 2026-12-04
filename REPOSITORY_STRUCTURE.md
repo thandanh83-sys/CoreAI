@@ -49,7 +49,11 @@ OpenMind/
 - `IdentityMessageBus` and optional durable/federated transports are infrastructure for explicitly host-registered messages. They are not model providers, AI orchestration or an alternate generative execution path.
 - Documentation, prompts, source archives, assets and configuration files remain addressable resources, not autonomous workers.
 
-## Live repository status (2026-12-04)\n\nThe current recursive tree contains 10,786 file blobs, 2,486 directory entries and 76 submodule gitlinks. Of the file blobs, 9,669 are preserved under `integrations/HybirdMoE/`; they are imported upstream material, not native OpenMind modules. The generated file inventory and architecture map still describe an older snapshot and must be regenerated together before bulk moves or renames. Do not interpret the historical stable-ID ledger as complete live-tree coverage.\n\n## Other repository domains
+## Live repository status (2026-12-04)
+
+The current recursive tree contains 10,786 file blobs, 2,486 directory entries and 76 submodule gitlinks. Of the file blobs, 9,669 are preserved under `integrations/HybirdMoE/`; they are imported upstream material, not native OpenMind modules. The generated file inventory and architecture map still describe an older snapshot and must be regenerated together before bulk moves or renames. Do not interpret the historical stable-ID ledger as complete live-tree coverage.
+
+## Other repository domains
 
 | Path | Ownership |
 |---|---|
