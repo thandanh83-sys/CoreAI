@@ -46,6 +46,9 @@ def run(checkpoint: str, requested_device: str) -> int:
     }, ensure_ascii=False), flush=True)
 
     for raw_line in sys.stdin:
+        # Initialize per-line state before parsing. Malformed JSON must produce
+        # a protocol error, not trigger UnboundLocalError in the error handler.
+        request = None
         if len(raw_line.encode("utf-8")) > MAX_LINE_BYTES:
             print(json.dumps({"ok": False, "code": "REQUEST_TOO_LARGE", "error": "request exceeds the 1 MiB limit"}), flush=True)
             continue
