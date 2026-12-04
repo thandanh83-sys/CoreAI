@@ -16,7 +16,8 @@ function normalizeBaseUrl(value) {
 }
 
 function isPublicResultHost(hostname) {
-  const host = hostname.toLowerCase().replace(/^\\[|\\]$/gu, "");
+  const rawHost = hostname.toLowerCase();
+  const host = rawHost.startsWith("[") && rawHost.endsWith("]") ? rawHost.slice(1, -1) : rawHost;
   if (isIP(host)) return false;
   if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
       host.endsWith(".internal") || host.endsWith(".test") || host.endsWith(".invalid")) return false;
