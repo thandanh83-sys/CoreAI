@@ -11,7 +11,7 @@
   <a href="https://github.com/thandanh83-sys/OpenMind/actions">CI / Kiểm thử</a>
 </p>
 
-OpenMind được định hướng là **một AI duy nhất với một bộ não trung tâm**. Model OM-0 chịu trách nhiệm hiểu, suy luận, lập kế hoạch và tạo câu trả lời. Knowledge, memory, tính toán, tìm kiếm, kiểm tra và thực thi chỉ là capability/tool dùng chung; không phải các AI, bot hay mô hình độc lập.
+OpenMind được định hướng là **một AI duy nhất với một bộ não trung tâm**. Tên gọi của bộ não là **Mộc**; mã định danh kỹ thuật `openmind-om0` (OM-0) được giữ để tương thích checkpoint và worker. Mộc chịu trách nhiệm hiểu, suy luận, lập kế hoạch và tạo câu trả lời. Knowledge, memory, tính toán, tìm kiếm, kiểm tra và thực thi chỉ là capability/tool dùng chung; không phải các AI, bot hay mô hình độc lập.
 
 > **Nguyên tắc:** chỉ mô tả năng lực là sẵn sàng khi implementation, dependency, quyền truy cập và kiểm thử tương ứng đã được xác minh.
 
@@ -81,7 +81,7 @@ Các agent/bot registry cũ được xem là metadata và capability handlers. C
 
 Các thành phần nền tảng:
 
-- **OM-0:** mô hình decoder-only byte-level duy nhất được phép dùng trong canonical runtime; hiện khởi tạo ngẫu nhiên và cần checkpoint đã huấn luyện, đánh giá.
+- **Mộc (OM-0):** mô hình decoder-only byte-level duy nhất được phép dùng trong canonical runtime; hiện khởi tạo ngẫu nhiên và cần checkpoint đã huấn luyện, đánh giá.
 - **ModelProviderRouter:** bị khóa vào đúng một provider native OM-0 qua stdio; không có provider AI thay thế hoặc fallback.
 - **Phạm vi hiện tại:** chỉ xử lý văn bản. Âm thanh, hình ảnh và video đang **FROZEN**; không bật adapter, model hoặc pipeline cho các modality này.
 - **UnifiedMemory:** fact ledger có provenance, scope và sự kiện retract/supersede. Local Assistant adapter hiện dùng lexical recall, không phải vector semantic search.
