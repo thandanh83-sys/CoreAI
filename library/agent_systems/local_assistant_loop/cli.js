@@ -35,7 +35,7 @@ export async function runPersonalAssistant({
   try {
     output.write(OPENMIND_ASSISTANT_NAME + " · trợ lý AI cá nhân · chạy local · một bộ não duy nhất\n");
     output.write("Bộ nhớ local: " + memoryPath + "\n");
-    output.write("Lệnh: /search <từ khóa> · /exit\nDữ liệu bộ nhớ được lưu trên máy này.\n\n");
+    output.write("Lệnh: /calc <biểu thức> · /search <từ khóa> · /exit\nDữ liệu bộ nhớ được lưu trên máy này.\n\n");
     while (true) {
       const line = await terminal.question("Bạn: ");
       const message = line.trim();
@@ -46,7 +46,7 @@ export async function runPersonalAssistant({
         if (message.toLocaleLowerCase().startsWith("/calc ")) {
           const expression = message.slice(6).trim();
           const calculation = calculateExpression(expression);
-          output.write("Kết quả: " + calculation.value + "\\n\\n");
+          output.write("Kết quả: " + calculation.value + "\n\n");
         } else if (message.toLocaleLowerCase().startsWith("/search ")) {
           const query = message.slice(8).trim();
           if (!query) {
