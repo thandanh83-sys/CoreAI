@@ -504,6 +504,6 @@ test("calculation capability evaluates deterministic expressions without executi
   const result = await registry.execute("calculation", {expression: "2 + 3 * (4 - 1)"});
   assert.equal(result.ok, true);
   assert.equal(result.value, 11);
-  assert.equal((await registry.execute("calculation", {expression: "1 / 0"})).status, undefined);
+  await assert.rejects(registry.execute("calculation", {expression: "1 / 0"}), /Division by zero/);
   await assert.rejects(registry.execute("calculation", {expression: "process.exit()"}), /Unknown function or constant/);
 });
