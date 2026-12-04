@@ -1,3 +1,5 @@
+> **Stale snapshot warning (2026-12-04):** the metrics below describe the 2026-12-02 baseline and are no longer current after the HybirdMoE import. The latest complete recursive Git-tree audit is [CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md): 10,785 file blobs, 2,486 tree entries, and 76 submodule gitlinks. Use that audit for current repository-wide counts until the generated inventories are rebuilt and validated.
+
 # OpenMind — Repository File Inventory
 
 This page explains the top-level repository layout. The complete machine-readable path list and UTF-8 blob sizes live in [CATALOG/repository-file-inventory.json](../CATALOG/repository-file-inventory.json). Per-file roles, stable IDs, ownership, provenance and dependency metadata live in [CATALOG/file-architecture-map.json](../CATALOG/file-architecture-map.json).
