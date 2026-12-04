@@ -23,6 +23,8 @@ def load_registry(path: Path = REGISTRY_PATH) -> dict[str, Any]:
     return registry
 
 def source_status(backend: dict[str, Any], repo_root: Path) -> str:
+    if backend.get("status") == "reference-only":
+        return "reference-only"
     source_path = backend.get("source_path")
     if source_path is None:
         return "built-in" if backend.get("status") == "first-party" else "external-reference"
@@ -55,6 +57,8 @@ def validate_pipeline(config: dict[str, Any], repo_root: Path, registry: dict[st
             raise ValueError(f"{field} must name a registered backend")
         if by_id[backend_id]["role"] != expected_role:
             raise ValueError(f"{field} backend must have role {expected_role}")
+        if by_id[backend_id].get("status") != "first-party":
+            raise ValueError(f"{field} backend {backend_id} is reference-only and cannot be selected by canonical OpenMind training")
     model, dataset = config.get("model"), config.get("dataset")
     if not isinstance(model, dict) or not isinstance(dataset, dict):
         raise ValueError("model and dataset must be objects")
