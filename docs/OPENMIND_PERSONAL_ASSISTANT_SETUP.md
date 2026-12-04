@@ -131,7 +131,11 @@ Tệp memory là dữ liệu cá nhân, được lưu cục bộ; không commit 
 
 Memory không phải trí nhớ hoàn hảo: truy hồi hiện dùng lexical matching, có thể bỏ sót thông tin và có thể trả lại dữ kiện cũ. Cần có quy trình xem, sửa, retract và backup dữ liệu.
 
-## 7. Công cụ và quyền thực thi
+## 7. Tìm kiếm thông tin trên Internet
+
+OpenMind có capability tìm kiếm qua SearXNG local. Cài Docker và làm theo [Local Web Search](../deploy/search/README.md), sau đó chạy `npm --prefix library run ai:assistant` và nhập `/search <từ khóa>`. Lệnh hiện hiển thị tiêu đề, URL, ngày và trích đoạn từ công cụ tìm kiếm; chưa tự động đưa các trang vào Mộc để tổng hợp vì context window hiện tại của model byte-level còn rất nhỏ. Chỉ gửi truy vấn tìm kiếm rõ ràng; truy vấn sẽ được SearXNG chuyển tới các search engine công khai đã bật. Không gửi mật khẩu, dữ liệu riêng tư hoặc toàn bộ hội thoại vào truy vấn.
+
+## 8. Công cụ và quyền thực thi
 
 Khi bổ sung công cụ, hãy làm theo các nguyên tắc:
 1. Mỗi công cụ là một hàm được đăng ký sẵn, có tên và schema cố định.
@@ -142,7 +146,7 @@ Khi bổ sung công cụ, hãy làm theo các nguyên tắc:
 
 Model chỉ đề xuất kế hoạch. Host giữ quyền quyết định có thực thi hay không.
 
-## 8. Giọng nói
+## 9. Giọng nói
 
 Âm thanh hiện đang FROZEN trong sản phẩm. Chưa cài hoặc đăng ký whisper.cpp/Piper trong runtime chuẩn. Muốn mở lại cần một đợt triển khai riêng:
 - Chọn binary và voice model có license phù hợp, xác minh checksum/provenance.
@@ -153,7 +157,7 @@ Model chỉ đề xuất kế hoạch. Host giữ quyền quyết định có th
 
 Không coi việc có adapter source code hoặc test giả lập là bằng chứng voice đã hoạt động trên máy.
 
-## 9. Nghiệm thu offline
+## 10. Nghiệm thu offline
 
 Sau khi cài dependency và checkpoint:
 1. Ngắt Internet ở cấp hệ điều hành/mạng.
@@ -165,7 +169,7 @@ Sau khi cài dependency và checkpoint:
 
 Không tuyên bố offline-ready chỉ dựa trên unit test. Không có Internet thì tin tức, thời tiết và dữ liệu website không thể tự cập nhật.
 
-## 10. Những việc người vận hành phải hoàn thành
+## 11. Những việc người vận hành phải hoàn thành
 
 - [ ] Cài Git, Node.js và Python/PyTorch tương thích.
 - [ ] Cung cấp thông số CPU, RAM, GPU/VRAM và hệ điều hành để chọn cấu hình huấn luyện hợp lý.
