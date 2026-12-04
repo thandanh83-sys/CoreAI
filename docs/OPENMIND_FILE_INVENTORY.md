@@ -53,7 +53,7 @@ This page explains the repository layout and records the limits of the existing 
 
 ## Identity and runtime interpretation
 
-- The historical architecture-map ledger contains stable identities for 1,060 catalog records. It does not currently cover every blob in the live parent-repository tree.
+- The historical architecture-map ledger contains stable identities for 1,083 catalog records. It does not currently cover every blob in the live parent-repository tree.
 - File identity is descriptive metadata, not an execution capability.
 - A file becomes a runtime participant only when it is explicitly registered with a runtime message bus under an allowlisted role and handler.
 - Submodule gitlinks have their own pinned repository identities. Their internal file paths are reference inventory only; they do not become parent file IDs or executable components.
