@@ -132,7 +132,7 @@ class OM0TrainingUtilityRegressionTests(unittest.TestCase):
                 payload = text.encode("utf-8")
                 (corpus / name).write_bytes(payload)
                 digest = hashlib.sha1(
-                    b"blob " + str(len(payload)).encode("ascii") + b"\\0" + payload
+                    b"blob " + str(len(payload)).encode("ascii") + b"\0" + payload
                 ).hexdigest()
                 records.append({"path": name, "size_bytes": len(payload), "git_blob_sha1": digest})
             manifest = {
