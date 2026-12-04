@@ -103,7 +103,7 @@ Các thành phần nền tảng:
 
 OpenMind có kiến trúc OM-0, tokenizer byte-level, training pipeline và worker suy luận local do dự án tự triển khai. OM-0 hiện khởi tạo ngẫu nhiên; repository chưa có checkpoint đã huấn luyện và đánh giá để phát hành.
 
-Pipeline chuẩn chỉ sử dụng `openmind-native-corpus` và `om0-native`. Không sử dụng API suy luận bên ngoài, không lấy checkpoint của model khác làm trọng số OpenMind và không dùng framework bên ngoài làm backend thực thi. PyTorch chỉ là thư viện tính toán/autograd.
+Pipeline chuẩn chỉ sử dụng `openmind-native-corpus` và `om0-native`. Trainer tách train/validation theo tài liệu nguồn, hỗ trợ gradient accumulation và có lệnh đánh giá checkpoint trên corpus độc lập đã được phê duyệt. Công cụ preflight chỉ đọc thông tin phần cứng, dung lượng đĩa và trạng thái manifest; không tải dữ liệu hoặc khởi tạo trọng số. Không sử dụng API suy luận bên ngoài, không lấy checkpoint của model khác làm trọng số OpenMind và không dùng framework bên ngoài làm backend thực thi. PyTorch chỉ là thư viện tính toán/autograd.
 
 Các repository, framework, dataset và model bên ngoài trong `sources/` hoặc khu vực archive chỉ là tài liệu nghiên cứu. Chúng không phải tài nguyên OpenMind sở hữu, không được tự động tải, huấn luyện hoặc đưa vào runtime. Xem [Native Rebuild Policy](docs/OPENMIND_NATIVE_REBUILD_POLICY.md) và [OpenMind Native Training](docs/OPENMIND_TRAINING_INTEGRATION.md). Mọi nguồn dữ liệu đưa vào huấn luyện phải có license, quyền sử dụng, provenance và kiểm tra quyền riêng tư rõ ràng.
 
