@@ -125,6 +125,15 @@ class LocalTeacherPipelineTests(unittest.TestCase):
         self.assertEqual(args.resume, "artifacts/openmind-om0.pt")
         self.assertIsNone(args.seq_len)
 
+    def test_evaluate_cli_requires_checkpoint_and_corpus(self):
+        from openmind_lm import build_parser
+        args = build_parser().parse_args([
+            "evaluate", "--checkpoint", "model.pt", "--data", "held-out"
+        ])
+        self.assertEqual(args.command, "evaluate")
+        self.assertEqual(args.checkpoint, "model.pt")
+        self.assertEqual(args.data, "held-out")
+
     def test_training_cli_exposes_gradient_accumulation(self):
         from openmind_lm import build_parser
         args = build_parser().parse_args([
