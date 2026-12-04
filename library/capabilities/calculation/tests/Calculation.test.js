@@ -21,7 +21,7 @@ test("rejects invalid expressions, unknown functions and divide-by-zero", () => 
   assert.throws(() => calculateExpression("1 / 0"), /Division by zero/);
   assert.throws(() => calculateExpression("process.exit()"), /Unknown function or constant/);
   assert.throws(() => calculateExpression("1 +"), /Unexpected end/);
-  assert.throws(() => calculateExpression("2 ** 3"), /Unsupported token/);
+  assert.throws(() => calculateExpression("2 @ 3"), /Unsupported token/);
 });
 
 test("enforces input and token limits", () => {
