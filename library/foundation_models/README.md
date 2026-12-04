@@ -6,6 +6,8 @@
 
 OM-0 là decoder-only byte-level language model do OpenMind tự triển khai. Model khởi tạo ngẫu nhiên và chỉ học khi người vận hành thực hiện một lần huấn luyện thật với corpus được phép sử dụng.
 
+OpenMind cũng có một kiến trúc Sparse-MoE nghiên cứu bản địa trong `om0_hybrid_model.py`, với latent KV attention, shared experts và top-k routed experts. Đây chưa phải runtime mặc định; cần benchmark so sánh với OM-0 baseline trước khi hợp nhất vào một kiến trúc phát hành duy nhất.
+
 ## Native inference
 
 OpenMind nạp checkpoint trực tiếp vào worker Python/PyTorch. Node.js giao tiếp qua stdin/stdout pipes; không có HTTP model server, API key, Ollama, OpenAI-compatible provider hoặc dịch vụ inference bên ngoài.
@@ -39,6 +41,8 @@ Teacher data có thể được tạo từ OM-0 local và luôn ở trạng thá
 
 - Current product scope is text-only. Image/VLM and audio entrypoints are frozen; the VLM CLI/model loader/training functions and local speech adapters reject execution with `MEDIA_CAPABILITIES_FROZEN`.
 - Chưa có checkpoint OM-0 đã huấn luyện được commit.
+- Không có model checkpoint bên ngoài nào được phép thay thế trọng số OpenMind.
+- Các model/framework upstream chỉ là tài liệu tham khảo; canonical training pipeline từ chối backend có trạng thái `reference-only`.
 - Chưa có benchmark đủ căn cứ để gọi model là production-quality.
 - Không tương thích trực tiếp với weights/tokenizer Qwen/GPT.
 - PyTorch được dùng như thư viện tính toán/autograd; không cung cấp pretrained weights.
