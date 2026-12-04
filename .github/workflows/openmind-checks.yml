@@ -41,6 +41,8 @@ jobs:
         run: |
           npm --prefix library run catalog:build
           git diff --exit-code -- CATALOG/discovered-components.json CATALOG/discovered-agents.json CATALOG/index.json
+      - name: Validate live repository tree and audit documentation
+        run: node scripts/validate-live-repository-tree.mjs
       - name: Validate complete per-file architecture map
         run: node scripts/validate-file-architecture-map.mjs
       - name: Validate platform example config and contracts
