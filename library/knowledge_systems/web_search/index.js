@@ -67,6 +67,7 @@ export async function searchPublicWeb({
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   let response;
+  let body;
   try {
     response = await fetchImpl(endpoint.href, {
       method: "GET",
@@ -74,17 +75,17 @@ export async function searchPublicWeb({
       redirect: "error",
       signal: controller.signal
     });
+    if (!response || response.ok !== true) {
+      throw new Error("Local web search is unavailable. Start the OpenMind search service and try again.");
+    }
+    const contentType = String(response.headers?.get?.("content-type") || "").toLowerCase();
+    if (!contentType.includes("application/json")) {
+      throw new Error("Local web search returned an unexpected content type.");
+    }
+    body = await response.text();
   } finally {
     clearTimeout(timer);
   }
-  if (!response || response.ok !== true) {
-    throw new Error("Local web search is unavailable. Start the OpenMind search service and try again.");
-  }
-  const contentType = String(response.headers?.get?.("content-type") || "").toLowerCase();
-  if (!contentType.includes("application/json")) {
-    throw new Error("Local web search returned an unexpected content type.");
-  }
-  const body = await response.text();
   if (Buffer.byteLength(body, "utf8") > MAX_RESPONSE_BYTES) {
     throw new RangeError("Local web search response exceeded the 1 MB limit.");
   }
