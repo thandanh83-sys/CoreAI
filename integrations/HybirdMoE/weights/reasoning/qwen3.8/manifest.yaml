@@ -1,0 +1,45 @@
+schema_version: 1
+model_id: Qwen/Qwen3.8-2.4T-A95B
+source_url: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+pinned_hub_revision: 4f885e51d6bbfee5866446d56d3f96f336c39723
+purpose: text-only-general-reasoning-agentic
+role: primary-large-reasoning-model
+model_type: text-generation
+text_only_verified: true
+parameters:
+  total: 2400000000000
+  activated_per_token: 95000000000
+context:
+  native_tokens: 262144
+  extended_tokens: 1010000
+precision: BF16
+snapshot:
+  safetensors_shards: 213
+  total_bytes: 4892365649336
+license:
+  hub_metadata: other
+  license_name: qwen3.8-max
+  review_required: true
+storage:
+  github_main: manifest_only
+  actual_binary_host: official_huggingface_repository
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - chat_template.jinja
+  - merges.txt
+  - vocab.json
+  - special_tokens_map.json
+  - LICENSE
+  - README.md
+notes:
+  - The official Hub model card explicitly says the selected checkpoint is text-only and does not accept multimodal inputs.
+  - Thinking is enabled for every interaction; the card exposes reasoning_effort levels.
+  - Qwen3.8-Max is a separate cloud product surface. Do not mix its vision features with this text-only checkpoint.
+  - 4.89 TB is the inspected Safetensors file total; it has not been downloaded.

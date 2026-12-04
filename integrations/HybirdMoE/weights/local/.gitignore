@@ -1,0 +1,3 @@
+# Local model binaries are excluded from ordinary Git history.
+*
+!.gitignore

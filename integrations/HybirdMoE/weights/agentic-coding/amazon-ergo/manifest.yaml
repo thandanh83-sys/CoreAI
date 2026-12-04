@@ -1,0 +1,42 @@
+schema_version: 1
+model_id: Amazon-FMR/Ergo
+source_url: https://huggingface.co/Amazon-FMR/Ergo
+pinned_hub_revision: 746d7568105afa62f08e88f7632cef007897e1be
+purpose: text-only-coding-agent-and-long-running-software-engineering
+role: primary-coding-agent-model
+model_type: text-generation
+text_only_verified: true
+release_date: 2026-12-01
+parameters:
+  total: 1100000000000
+  activated_per_token: 55000000000
+context_tokens: 1048576
+precision: MXFP4
+snapshot:
+  safetensors_shards: 65
+  total_bytes: 626061868552
+license:
+  hub_metadata: other
+  license_name: Amazon Ergo Open-Weights License
+  review_required: true
+storage:
+  github_main: manifest_only
+  actual_binary_host: official_huggingface_repository
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - special_tokens_map.json
+  - LICENSE.md
+  - README.md
+  - "*.py"
+notes:
+  - The model card explicitly describes this release as text-only.
+  - Model focus is software engineering, coding agents, and long-running agentic workflows.
+  - The release notes recommend agent verification because first-attempt outputs can be incorrect.
+  - Review the full open-weights license and acceptable-use policy before use or redistribution.

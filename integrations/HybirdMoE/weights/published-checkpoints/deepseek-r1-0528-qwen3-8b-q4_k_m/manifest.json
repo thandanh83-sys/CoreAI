@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "model_name": "DeepSeek-R1-0528-Qwen3-8B Q4_K_M",
+  "purpose": "First local reasoning checkpoint for HybirdMoE",
+  "format": "GGUF",
+  "runtime": "llama.cpp",
+  "quantization": "Q4_K_M",
+  "parameter_count": "8B",
+  "context_length_claimed_by_upstream": 131072,
+  "quantized_repository": "lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-GGUF",
+  "quantized_revision": "335076f2c9044728bd2d906527150757e03ba35e",
+  "source_model_repository": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+  "source_model_revision": "6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+  "base_model_repository": "Qwen/Qwen3-8B",
+  "base_model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "license_metadata": "MIT (quantized repo and DeepSeek model card); Qwen3 base license notice retained",
+  "upstream_file": "DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf",
+  "total_bytes": 5027782720,
+  "sha256": "713d3a7a93f306763a6de2b5e9f9350e3aeee3bbfe8c3ee0066b61939feaa332",
+  "part_bytes_limit": 1700000000,
+  "parts": [
+    {
+      "path": "DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf.part-000",
+      "bytes": 1700000000,
+      "sha256": "87dd3fa1d1222b0c333728811c2535b19f5d78b9d4aa4926cf93f03531e11d5c"
+    },
+    {
+      "path": "DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf.part-001",
+      "bytes": 1700000000,
+      "sha256": "f40ebf8c41e77945c61c5ace7d7c2cea2544df7871e9df0771e506b53c7e5c37"
+    },
+    {
+      "path": "DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf.part-002",
+      "bytes": 1627782720,
+      "sha256": "56eb8efd1eb5809b0d099d3ac9eefdbd03b58e3c1fb7e4c18de772228203bdb9"
+    }
+  ],
+  "storage": "Git LFS objects referenced by pointer files in this repository",
+  "inference_api_required": false,
+  "internet_search_note": "Internet search is a separate agent tool integration, not a model-weight capability.",
+  "verification": {
+    "downloaded_from_pinned_revision": true,
+    "source_size_verified": true,
+    "part_sha256_recorded": true,
+    "final_reassembly_sha256_expected": true,
+    "github_actions_run_id": 47246947314,
+    "github_actions_conclusion": "success",
+    "github_main_commit": "3ef58db3377c4660a090fdde99c13b18b1e18a70",
+    "github_lfs_pointer_files_verified": true,
+    "github_lfs_push_succeeded": true,
+    "verified_at": "2026-12-04"
+  },
+  "storage_status": "github_lfs_uploaded"
+}

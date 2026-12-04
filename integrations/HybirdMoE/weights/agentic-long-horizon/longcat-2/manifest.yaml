@@ -1,0 +1,43 @@
+schema_version: 1
+model_id: meituan-longcat/LongCat-2.0
+source_url: https://huggingface.co/meituan-longcat/LongCat-2.0
+pinned_hub_revision: 834bf5ffe3047aa9f6cc7a64a9bc068b146b8274
+purpose: text-only-long-horizon-agentic-coding-and-research
+model_type: text-generation
+text_only_verified: true
+parameters:
+  total: 1600000000000
+  activated_per_token: 48000000000
+context_tokens: 1048576
+precision: BF16
+snapshot:
+  safetensors_shards: 194
+  total_bytes: 3551710592048
+license: MIT
+training_notes:
+  publisher_reported_training_tokens: 35000000000000
+  focus:
+    - text coding
+    - long-horizon agent tasks
+    - long-context text processing
+storage:
+  github_main: manifest_only
+  actual_binary_host: official_huggingface_repository
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - special_tokens_map.json
+  - LICENSE
+  - README.md
+  - "*.py"
+notes:
+  - The official model card describes a text-generation model for coding and agentic workflows.
+  - The publisher reports pretraining on more than 35T tokens and dedicated post-training for coding/agentic tasks.
+  - These are publisher-reported facts, not a locally reproduced training run.
+  - The full BF16 snapshot is 3.55 TB and has not been downloaded.

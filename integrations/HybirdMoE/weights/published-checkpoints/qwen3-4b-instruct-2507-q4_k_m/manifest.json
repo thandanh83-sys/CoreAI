@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "model_name": "Qwen3-4B-Instruct-2507 Q4_K_M",
+  "role": "instruction-following, tool-call routing, coding and general agent controller",
+  "format": "GGUF",
+  "runtime": "llama.cpp",
+  "quantization": "Q4_K_M",
+  "parameters": 4000000000,
+  "native_context_length": 262144,
+  "thinking_mode": "non-thinking-only; use the DeepSeek-R1 checkpoint for explicit reasoning tasks",
+  "tool_calling": "Qwen-Agent; MCP tools can be connected by the agent runtime",
+  "internet_search": "not embedded; connect a web-search tool to the agent runtime",
+  "quantized_repository": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "quantized_revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+  "original_repository": "Qwen/Qwen3-4B-Instruct-2507",
+  "original_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "license": "Apache-2.0",
+  "upstream_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "total_bytes": 2497281120,
+  "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "part_bytes_limit": 1400000000,
+  "parts": [
+    {
+      "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf.part-000",
+      "bytes": 1400000000,
+      "sha256": "e95af068683106d1cb4af140c61cba035322d99c7ade976b24a2a7a40e3e8e99"
+    },
+    {
+      "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf.part-001",
+      "bytes": 1097281120,
+      "sha256": "b70467844af6d6fd7530018fe97c8363cfdc3e1b8c16cba3c6adf7cdf6528f9a"
+    }
+  ],
+  "storage": "Git LFS objects referenced by pointer files in this repository",
+  "hosted_inference_api_required": false,
+  "verification": {
+    "downloaded_from_pinned_revision": true,
+    "source_size_verified": true,
+    "part_sha256_recorded": true,
+    "final_reassembly_sha256_expected": true,
+    "github_actions_run_id": 47247812321,
+    "github_actions_conclusion": "success",
+    "github_main_commit": "7248fb0cc8a7c00a52f314e3cd7648c0af82b5ff",
+    "github_lfs_pointer_files_verified": true,
+    "github_lfs_push_succeeded": true,
+    "verified_at": "2026-12-04"
+  },
+  "storage_status": "github_lfs_uploaded"
+}

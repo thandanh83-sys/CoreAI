@@ -1,0 +1,38 @@
+schema_version: 1
+model_id: zai-org/GLM-5.3
+source_url: https://huggingface.co/zai-org/GLM-5.3
+pinned_hub_revision: ba32f8c19c8738e2c57c71798c601d477a7bf844
+purpose: text-only-coding-reasoning-agent-comparison
+model_type: text-generation
+text_only_verified: true
+parameter_count: not_asserted
+context_tokens: 1000000
+precision: FP8
+snapshot:
+  safetensors_shards: 141
+  total_bytes: 755632050320
+license:
+  hub_metadata: other
+  license_name: GLM-5.3
+  review_required: true
+storage:
+  github_main: manifest_only
+  actual_binary_host: official_huggingface_repository
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - special_tokens_map.json
+  - LICENSE
+  - README.md
+  - "*.py"
+notes:
+  - The model card says GLM-5.3 uses the same base model as GLM-5.2 and the gains come from post-training.
+  - It supports reasoning-effort settings including max.
+  - Review the model-specific LICENSE before use or redistribution.
+  - The selected repository is text-generation; multimodal GLM variants are not included.

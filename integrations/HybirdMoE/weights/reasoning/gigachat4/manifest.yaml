@@ -1,0 +1,51 @@
+schema_version: 1
+model_id: ai-sage/GigaChat4-708B-A41B
+source_url: https://huggingface.co/ai-sage/GigaChat4-708B-A41B
+pinned_hub_revision: 4606462222c96128c055763cebb5285a99c8f0e2
+purpose: text-reasoning-tool-use-general-agent
+role: primary-general-agent-model
+model_type: text-generation
+text_only_verified: true
+parameters:
+  total: 708000000000
+  activated_per_token: 41000000000
+context_tokens: 1048576
+precision: FP8
+snapshot:
+  main_weight_shards: 45
+  main_weight_bytes: 719715125808
+  optional_dflash_drafter_bytes: 6479425008
+  total_safetensors_bytes_including_optional_drafter: 726194550816
+license: MIT
+training_stage: instruction-tuned
+training_capabilities:
+  - instant and reasoning modes
+  - supervised fine-tuning
+  - specialist reinforcement learning for math, coding, tool-use and multi-turn agents
+  - multi-teacher on-policy distillation
+related_base_checkpoint:
+  model_id: ai-sage/GigaChat4-708B-A41B-base
+  revision: c1c3f6869b8fdefd0f3cb1f7bee2eb0416703f2a
+  manifest: weights/pretraining/gigachat4/manifest.yaml
+storage:
+  github_main: manifest_only
+  actual_binary_host: official_huggingface_repository
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - special_tokens_map.json
+  - LICENSE.txt
+  - README.md
+  - "*.py"
+optional_patterns:
+  - dflash_draft/*.safetensors
+notes:
+  - The model card identifies this as the final FP8 instruction-tuned checkpoint.
+  - The optional DFlash drafter is not required for basic text generation; include it only for supported speculative decoding.
+  - The publisher technical report is linked in training/methodology/FRONTIER_TEXT_MODELS_2026-12-04.md.

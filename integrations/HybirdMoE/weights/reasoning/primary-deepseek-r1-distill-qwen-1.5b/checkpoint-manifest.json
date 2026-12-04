@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "model_name": "DeepSeek-R1-Distill-Qwen-1.5B",
+  "upstream_repository": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "upstream_revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "license": "MIT",
+  "format": "safetensors",
+  "original_file": "model.safetensors",
+  "original_bytes": 3554214621,
+  "original_sha256": "58858233513d76b8703e72eed6ce16807b523328188e13329257fb9594462945",
+  "storage": "Git LFS split parts; concatenate in lexical order before loading",
+  "parts": [
+    {
+      "path": "model.safetensors.part-000",
+      "bytes": 1700000000,
+      "sha256": "85909d55347249b7c522796fc50d05542045f06c6d0829e6b999268053f80bf5"
+    },
+    {
+      "path": "model.safetensors.part-001",
+      "bytes": 1700000000,
+      "sha256": "73a60bf20f4f8805c1cb0eee25a724366c7c261f076e52de73ab9a0e5cc25682"
+    },
+    {
+      "path": "model.safetensors.part-002",
+      "bytes": 154214621,
+      "sha256": "d60268044993a474402e23ab47de1e166d5408bb91f5f700c04c78264f2feaff"
+    }
+  ]
+}

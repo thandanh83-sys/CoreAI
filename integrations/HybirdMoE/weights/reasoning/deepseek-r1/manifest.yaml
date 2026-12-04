@@ -1,0 +1,38 @@
+schema_version: 1
+purpose: reasoning
+status: registered_external_only_not_mirrored
+source_project: https://github.com/deepseek-ai/DeepSeek-R1
+architecture:
+  type: Mixture-of-Experts
+  total_parameters: 671000000000
+  activated_parameters_per_token: 37000000000
+  context_length_tokens: 128000
+base_model: deepseek-ai/DeepSeek-V3-Base
+license:
+  hub_license_tag: mit
+  source_repository_license: MIT
+  review_required: true
+  note: Verify the exact model card and underlying base-model terms before copying or redistributing a variant.
+records:
+  - id: deepseek-ai/DeepSeek-R1-Zero
+    role: reasoning-model-trained-with-rl-before-sft
+    source_url: https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero
+    hub_revision: 72234287cbc67dbf474d911359ae32b61a2fdc7e
+    format: safetensors
+    storage_status: external_only
+    sha256_status: not_checked
+  - id: deepseek-ai/DeepSeek-R1
+    role: reasoning-model-with-cold-start-and-post-training-pipeline
+    source_url: https://huggingface.co/deepseek-ai/DeepSeek-R1
+    hub_revision: 56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad
+    format: safetensors
+    storage_status: external_only
+    sha256_status: not_checked
+important:
+  - R1-Zero is documented as reinforcement-learning training applied directly to the base model without a preliminary supervised fine-tuning stage.
+  - R1 adds cold-start data and documents two supervised fine-tuning stages plus two reinforcement-learning stages.
+  - Both are based on DeepSeek-V3-Base according to the official model documentation.
+  - No DeepSeek training run has been reproduced from this repository.
+references:
+  - https://github.com/deepseek-ai/DeepSeek-R1
+  - https://huggingface.co/deepseek-ai/DeepSeek-R1

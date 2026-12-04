@@ -1,0 +1,36 @@
+schema_version: 1
+model_id: inclusionAI/Ling-3.1-flash
+source_url: https://huggingface.co/inclusionAI/Ling-3.1-flash
+pinned_hub_revision: c252f7838ab7192c982ec503f3a32b32bad0bd1f
+purpose: text-only-general-reasoning-search-agent-long-context
+model_type: text-generation
+text_only_verified: true
+architecture: BailingMoeV3ForCausalLM
+parameters:
+  total: 560000000000
+  activated_per_token: 25000000000
+context_tokens: 1000000
+precision: FP8
+snapshot:
+  safetensors_shards: 54
+  total_bytes: 573781078249
+license: MIT
+storage:
+  github_main: manifest_only
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - chat_template.jinja
+  - configuration_bailing_moe_v3.py
+  - modeling_bailing_moe_v3.py
+  - special_tokens_map.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - README.md
+notes:
+  - The publisher card describes general-agent, search, office productivity and software engineering capabilities.
+  - The model is a text-generation causal LM; charts/images in the README are not part of the selected runtime files.

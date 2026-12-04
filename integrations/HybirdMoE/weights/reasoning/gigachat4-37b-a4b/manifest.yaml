@@ -1,0 +1,53 @@
+schema_version: 1
+model_id: ai-sage/GigaChat4-37B-A4B
+source_url: https://huggingface.co/ai-sage/GigaChat4-37B-A4B
+pinned_hub_revision: 1b4ca599016ae8171b67e288811146219c93eea7
+purpose: compact-text-reasoning-tool-use
+role: compact general-purpose agent model
+model_type: text-generation
+text_only_verified: true
+parameters:
+  total: 37000000000
+  activated_per_token: 4000000000
+context_tokens: 1048576
+precision: FP8
+snapshot:
+  main_weight_shards: 3
+  main_weight_bytes: 40037404232
+  optional_dflash_drafter_bytes: 1264809200
+  total_safetensors_bytes_including_drafter: 41302213432
+license:
+  hub_license_name: noncommercial-license-1.0
+  review_required: true
+training:
+  - pretrained and mid-trained with Muon and muP-based scaling
+  - supervised fine-tuning
+  - specialist reinforcement learning for math, coding, tool-use, and multi-turn agents
+  - publisher-reported technical report; dedicated 37B report was not yet linked in the inspected card
+capabilities:
+  - reasoning and instant modes
+  - function and tool calling
+  - math, coding, multilingual and long-document tasks
+storage:
+  github_main: manifest_only
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - chat_template.jinja
+  - configuration_gigachat4.py
+  - modeling_gigachat4.py
+  - LICENSE.txt
+  - README.md
+optional_patterns:
+  - dflash_draft/*.safetensors
+notes:
+  - The selected repository is the final FP8 instruction-tuned checkpoint.
+  - Model-specific noncommercial license terms must be reviewed before use.
+  - The optional DFlash file is for supported speculative decoding only.
+  - Binary weights remain external on Hugging Face.

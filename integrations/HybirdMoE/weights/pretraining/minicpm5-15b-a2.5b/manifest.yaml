@@ -1,0 +1,31 @@
+schema_version: 1
+model_id: openbmb/MiniCPM5-15B-A2.5B-Base
+source_url: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base
+pinned_hub_revision: 88145055cc2c2a0960b3b4fe646053d1b7a3dc9e
+purpose: text-only-base-pretraining
+model_type: text-generation
+text_only_verified: true
+parameters_total: 15000000000
+activated_parameters_per_token: 2500000000
+precision: BF16
+snapshot:
+  safetensors_shards: 7
+  total_bytes: 30006764032
+license: Apache-2.0
+storage:
+  github_main: manifest_only
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - chat_template.jinja
+  - special_tokens_map.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - README.md
+notes:
+  - Base checkpoint corresponding to the MiniCPM5-15B-A2.5B family.
+  - Final, Midtrain, and SFT checkpoints are tracked separately.

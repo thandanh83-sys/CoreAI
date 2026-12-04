@@ -1,0 +1,41 @@
+schema_version: 1
+model_id: deepseek-ai/DeepSeek-V4-Flash-0731
+source_url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731
+pinned_hub_revision: 7872f01b1d1fe23eabc4c98b48bffcef5a386062
+purpose: text-only-efficient-reasoning-agentic
+role: DeepSeek V4 Flash agentic alternative
+model_type: text-generation
+text_only_verified: true
+architecture: DeepseekV4ForCausalLM
+parameter_metadata:
+  safetensors_parameter_total: 304180418494
+  note: Hub parameter metadata; not a publisher-declared total/active parameter pair.
+precision: mixed FP8 with integer embedding/state tensors
+snapshot:
+  safetensors_shards: 48
+  total_bytes: 166886535336
+license: MIT
+capabilities:
+  - adjustable reasoning effort
+  - enhanced agentic tasks
+  - tool-calling inference recipe
+storage:
+  github_main: manifest_only
+  actual_binary_host: official_huggingface_repository
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - LICENSE
+  - README.md
+  - encoding/encoding_dsv4.py
+  - encoding/README.md
+notes:
+  - Retained as a smaller-footprint DeepSeek V4 agentic alternative to V4-Pro.
+  - The card describes this release as the official V4 Flash model superseding the preview.
+  - No local model binaries have been downloaded.

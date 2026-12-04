@@ -1,0 +1,47 @@
+schema_version: 1
+model_id: openbmb/MiniCPM5-15B-A2.5B
+source_url: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B
+pinned_hub_revision: 7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6
+purpose: text-only-compact-reasoning-tool-use-agent
+role: final general-purpose MiniCPM5 agent checkpoint
+model_type: text-generation
+text_only_verified: true
+parameters:
+  total: 15000000000
+  activated_per_token: 2500000000
+context_tokens: 524288
+precision: BF16
+snapshot:
+  safetensors_shards: 6
+  total_bytes: 30006764160
+license: Apache-2.0
+training_stages:
+  - pretraining
+  - mid-training
+  - supervised fine-tuning
+  - reinforcement learning (JustRL-II)
+  - multi-teacher on-policy distillation from 22 specialist teachers
+capabilities:
+  - text reasoning
+  - math and coding
+  - tool calling
+  - local/on-device agents
+  - long context
+storage:
+  github_main: manifest_only
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - chat_template.jinja
+  - special_tokens_map.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - README.md
+notes:
+  - The model card is text-generation and uses AutoTokenizer; only text checkpoint files are selected.
+  - Model card's training recipe and released datasets are registered separately in training and datasets.
+  - No model binary or data corpus is copied to GitHub.

@@ -1,0 +1,43 @@
+schema_version: 1
+model_id: inclusionAI/LingSante-3.1-flash
+source_url: https://huggingface.co/inclusionAI/LingSante-3.1-flash
+pinned_hub_revision: fd356b3ba21ab6835db85b5d834d96e5f0ab6f5f
+purpose: text-only-specialized-medical-reasoning-evidence-search-agent
+model_type: text-generation
+text_only_verified: true
+architecture: BailingMoeV3ForCausalLM
+parameters:
+  total: 560000000000
+  activated_per_token: 25000000000
+context_tokens: 1000000
+precision: FP8
+snapshot:
+  safetensors_shards: 54
+  total_bytes: 573781078199
+license: MIT
+training_stages:
+  - medical and general pretraining
+  - mid-training
+  - supervised fine-tuning
+  - task-specific reinforcement learning
+  - multi-teacher on-policy distillation
+storage:
+  github_main: manifest_only
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - chat_template.jinja
+  - configuration_bailing_moe_v3.py
+  - modeling_bailing_moe_v3.py
+  - special_tokens_map.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - README.md
+notes:
+  - The card describes medical reasoning and evidence-based research workflows.
+  - This manifest records the model as a research checkpoint; it does not establish clinical effectiveness.
+  - The card reports mixed medical/general training, so this is a specialized model, not the general-purpose default.

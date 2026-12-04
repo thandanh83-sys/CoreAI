@@ -1,0 +1,58 @@
+schema_version: 2
+role: deepseek-family-reasoning-agentic-comparison
+model_id: deepseek-ai/DeepSeek-V4-Pro-0813
+source_url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
+pinned_hub_revision: 72e1d3230f6c080a530b0a1d46f8eb4602340597
+purpose: text-reasoning-coding-agentic
+model_type: text-generation
+text_only_verified: true
+architecture:
+  total_parameters: 1600000000000
+  activated_parameters_per_token: 49000000000
+license: MIT
+storage:
+  status: external_only
+  github_main: manifest_only
+  local_download_performed: false
+hub_file_tree:
+  file_count: 92
+  safetensors_shard_count: 66
+  safetensors_total_bytes: 892744322880
+essential_files:
+  - path_pattern: model-*.safetensors
+    role: model_weights
+    shard_count: 66
+    total_bytes: 892744322880
+  - path: model.safetensors.index.json
+    role: shard_index
+    size_bytes: 11651606
+  - path: config.json
+    role: architecture_configuration
+    size_bytes: 1967
+  - path: generation_config.json
+    role: generation_configuration
+    size_bytes: 170
+  - path: tokenizer.json
+    role: tokenizer
+    size_bytes: 6367146
+  - path: tokenizer_config.json
+    role: tokenizer_configuration
+    size_bytes: 801
+  - path: LICENSE
+    role: upstream_license
+    size_bytes: 1084
+  - path: encoding/encoding_dsv4.py
+    role: official_text_prompt_encoding
+    size_bytes: 29001
+  - path: encoding/README.md
+    role: prompt_encoding_documentation
+    size_bytes: 9168
+verification:
+  revision_pinned: true
+  official_hub_tree_inspected: true
+  file_sizes_inspected: true
+  local_download_performed: false
+  per_file_sha256_computed: false
+notes:
+  - Retained as a DeepSeek-family comparison model; not designated the global current primary.
+  - The model has not been downloaded or mirrored into HybirdMoE.

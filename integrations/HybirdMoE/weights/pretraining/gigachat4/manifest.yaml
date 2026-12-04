@@ -1,0 +1,31 @@
+schema_version: 1
+model_id: ai-sage/GigaChat4-708B-A41B-base
+source_url: https://huggingface.co/ai-sage/GigaChat4-708B-A41B-base
+pinned_hub_revision: c1c3f6869b8fdefd0f3cb1f7bee2eb0416703f2a
+purpose: text-only-base-pretraining-research
+model_type: text-generation
+text_only_verified: true
+parameters_total: 708000000000
+precision: BF16
+snapshot:
+  safetensors_shards: 89
+  total_bytes: 1420476771080
+license: MIT
+storage:
+  github_main: manifest_only
+  actual_binary_host: official_huggingface_repository
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - special_tokens_map.json
+  - LICENSE.txt
+  - README.md
+notes:
+  - This is a base model checkpoint, separate from the final FP8 instruction-tuned model.
+  - The snapshot comprises 89 BF16 shards and is approximately 1.42 TB.
+  - The GigaChat 4 technical report documents the publisher's pretraining and post-training methodology.

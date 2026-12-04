@@ -1,0 +1,44 @@
+schema_version: 1
+model_id: ai-sage/GigaChat4-37B-A4B-bf16
+source_url: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16
+pinned_hub_revision: 1d0e8225215d3f23b889c3140a1cd0b1ddb52003
+purpose: compact-text-reasoning-tool-use-higher-precision
+role: BF16 instruction-tuned alternative
+model_type: text-generation
+text_only_verified: true
+parameters:
+  total: 37000000000
+  activated_per_token: 4000000000
+context_tokens: 1048576
+precision: BF16
+snapshot:
+  main_weight_shards: 5
+  main_weight_bytes: 76518148072
+  optional_dflash_drafter_bytes: 1264809200
+  total_safetensors_bytes_including_drafter: 77782957272
+license:
+  hub_license_name: noncommercial-license-1.0
+  review_required: true
+training_stage: final instruction-tuned checkpoint
+storage:
+  github_main: manifest_only
+  local_download_performed: false
+  sha256_computed: false
+essential_patterns:
+  - model-*.safetensors
+  - model.safetensors.index.json
+  - config.json
+  - generation_config.json
+  - tokenizer.json
+  - tokenizer_config.json
+  - chat_template.jinja
+  - configuration_gigachat4.py
+  - modeling_gigachat4.py
+  - LICENSE.txt
+  - README.md
+optional_patterns:
+  - dflash_draft/*.safetensors
+notes:
+  - This is the BF16 counterpart to the FP8 instruction-tuned 37B checkpoint.
+  - Prefer the FP8 version for smaller storage; use BF16 when higher precision is specifically needed.
+  - Model-specific noncommercial license terms must be reviewed before use.
