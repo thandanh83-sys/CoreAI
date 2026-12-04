@@ -34,7 +34,7 @@ function classify(p){
 const head=execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim();
 const raw=execFileSync("git",["ls-tree","-r","-l","--full-tree","HEAD"],{cwd:root,encoding:"utf8",maxBuffer:64*1024*1024});
 const treeRaw=execFileSync("git",["ls-tree","-r","-t","--full-tree","HEAD"],{cwd:root,encoding:"utf8",maxBuffer:64*1024*1024});
-const directoryEntries=treeRaw.split(/\\r?\\n/).filter(line=>/\\stree\\s/.test(line)).length;
+const directoryEntries=treeRaw.split(/\r?\n/).filter(line=>/\stree\s/.test(line)).length;
 const resources=[],submodules=[];
 for(const line of raw.split(/\r?\n/)){
   if(!line) continue;
