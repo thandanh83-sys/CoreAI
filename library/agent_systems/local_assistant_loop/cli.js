@@ -1,0 +1,67 @@
+#!/usr/bin/env node
+import { createInterface } from "node:readline/promises";
+import { homedir } from "node:os";
+import path from "node:path";
+import { UnifiedMemory } from "../../memory_systems/unified_memory/index.js";
+import {
+  createOpenMindLocalAssistant,
+  createUnifiedMemoryAdapter
+} from "./index.js";
+
+function requiredId(value, name) {
+  if (typeof value !== "string" || !/^[a-z0-9][a-z0-9._:-]{0,127}$/.test(value)) {
+    throw new Error(name + " must be a normalized local identifier.");
+  }
+  return value;
+}
+
+export async function runPersonalAssistant({
+  input = process.stdin,
+  output = process.stdout,
+  env = process.env
+} = {}) {
+  const memoryPath = env.OPENMIND_MEMORY_PATH?.trim() ||
+    path.join(homedir(), ".openmind", "memory.json");
+  const scopeId = requiredId(env.OPENMIND_MEMORY_SCOPE || "local-user", "OPENMIND_MEMORY_SCOPE");
+  const actorId = requiredId(env.OPENMIND_MEMORY_ACTOR || "local-user", "OPENMIND_MEMORY_ACTOR");
+  const memory = createUnifiedMemoryAdapter(new UnifiedMemory({ filePath: memoryPath }));
+  const { assistant, runtime } = await createOpenMindLocalAssistant({ memory });
+  const terminal = createInterface({ input, output });
+
+  try {
+    output.write("OpenMind Personal Assistant · OM-0 local · persistent memory enabled\n");
+    output.write("Bộ nhớ local: " + memoryPath + "\n");
+    output.write("Nhập /exit để kết thúc. Dữ liệu được lưu trên máy này.\n\n");
+    while (true) {
+      const line = await terminal.question("Bạn: ");
+      const message = line.trim();
+      if (!message) continue;
+      if (["/exit", "/quit", "exit"].includes(message.toLocaleLowerCase())) break;
+      try {
+        const result = await assistant.processText({
+          text: message,
+          scopeId,
+          actorId
+        });
+        output.write("OpenMind: " + result.text + "\n\n");
+      } catch (error) {
+        output.write("OpenMind error: " + (error?.code || error?.message || "LOCAL_ASSISTANT_FAILED") + "\n\n");
+      }
+    }
+    return { ok: true, memoryPath };
+  } finally {
+    terminal.close();
+    await runtime.close();
+  }
+}
+
+const directExecution = process.argv[1] &&
+  import.meta.url === new URL("file://" + path.resolve(process.argv[1]).replaceAll("\\", "/")).href;
+
+if (directExecution) {
+  runPersonalAssistant().catch(error => {
+    process.stderr.write("OpenMind Personal Assistant failed: " +
+      (error?.code || error?.message || String(error)) + "\n");
+    process.exitCode = 1;
+  });
+}
