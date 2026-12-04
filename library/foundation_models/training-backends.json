@@ -1,33 +1,33 @@
 {
   "schema_version": 1,
-  "description": "OpenMind backend roles and compatibility boundaries; registry does not execute upstream code.",
+  "description": "OpenMind-native training lifecycle. External training projects are catalogued as research references only and cannot be selected by canonical training pipelines.",
   "pipelines": {
     "data_preparation": [
-      "dolma",
-      "datatrove",
-      "amber-data-prep",
-      "crystalcoder-data-prep"
+      "openmind-native-corpus"
     ],
     "pretraining": [
-      "om0-native",
-      "olmo-core",
-      "nanotron",
-      "amber-train",
-      "crystalcoder-train",
-      "gpt-neox",
-      "megatron-lm"
+      "om0-native"
     ],
-    "post_training": [
-      "trl"
-    ],
-    "distributed_runtime": [
-      "accelerate"
-    ],
-    "evaluation_analysis": [
-      "analysis360"
-    ]
+    "post_training": [],
+    "distributed_runtime": [],
+    "evaluation_analysis": []
   },
   "backends": [
+    {
+      "id": "openmind-native-corpus",
+      "role": "data_preparation",
+      "source_path": null,
+      "repository": null,
+      "model_families": [
+        "openmind-om0-byte"
+      ],
+      "tokenizer_ids": [
+        "openmind-byte-v1"
+      ],
+      "checkpoint_formats": [],
+      "status": "first-party",
+      "notes": "Built-in local corpus reader with provenance checks; no remote dataset service or external data API."
+    },
     {
       "id": "om0-native",
       "role": "pretraining",
@@ -59,8 +59,8 @@
       "checkpoint_formats": [
         "olmo-core-native"
       ],
-      "status": "pinned-submodule",
-      "notes": "OLMo training framework; checkpoints are not drop-in OM-0 weights."
+      "status": "reference-only",
+      "notes": "OLMo training framework; checkpoints are not drop-in OM-0 weights. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "nanotron",
@@ -76,8 +76,8 @@
       "checkpoint_formats": [
         "nanotron-native"
       ],
-      "status": "pinned-submodule",
-      "notes": "Distributed pretraining framework; model architecture/config must be selected."
+      "status": "reference-only",
+      "notes": "Distributed pretraining framework; model architecture/config must be selected. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "amber-train",
@@ -93,8 +93,8 @@
       "checkpoint_formats": [
         "llm360-amber-native"
       ],
-      "status": "pinned-submodule",
-      "notes": "LLM360 Amber-specific training implementation."
+      "status": "reference-only",
+      "notes": "LLM360 Amber-specific training implementation. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "crystalcoder-train",
@@ -110,8 +110,8 @@
       "checkpoint_formats": [
         "llm360-crystalcoder-native"
       ],
-      "status": "pinned-submodule",
-      "notes": "LLM360 CrystalCoder-specific training implementation."
+      "status": "reference-only",
+      "notes": "LLM360 CrystalCoder-specific training implementation. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "gpt-neox",
@@ -127,8 +127,8 @@
       "checkpoint_formats": [
         "gpt-neox-native"
       ],
-      "status": "pinned-submodule",
-      "notes": "GPT-NeoX trainer; conversion/serving compatibility must be explicit."
+      "status": "reference-only",
+      "notes": "GPT-NeoX trainer; conversion/serving compatibility must be explicit. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "megatron-lm",
@@ -144,8 +144,8 @@
       "checkpoint_formats": [
         "megatron-native"
       ],
-      "status": "pinned-submodule",
-      "notes": "Distributed training stack; verify GPU/software compatibility on host."
+      "status": "reference-only",
+      "notes": "Distributed training stack; verify GPU/software compatibility on host. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "dolma",
@@ -155,8 +155,8 @@
       "model_families": [],
       "tokenizer_ids": [],
       "checkpoint_formats": [],
-      "status": "pinned-submodule",
-      "notes": "Data processing toolkit; dataset source terms remain separate."
+      "status": "reference-only",
+      "notes": "Data processing toolkit; dataset source terms remain separate. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "datatrove",
@@ -166,8 +166,8 @@
       "model_families": [],
       "tokenizer_ids": [],
       "checkpoint_formats": [],
-      "status": "pinned-submodule",
-      "notes": "Large-scale data processing pipelines; verify filters and dataset terms."
+      "status": "reference-only",
+      "notes": "Large-scale data processing pipelines; verify filters and dataset terms. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "amber-data-prep",
@@ -177,8 +177,8 @@
       "model_families": [],
       "tokenizer_ids": [],
       "checkpoint_formats": [],
-      "status": "pinned-submodule",
-      "notes": "Amber dataset preparation pipeline."
+      "status": "reference-only",
+      "notes": "Amber dataset preparation pipeline. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "crystalcoder-data-prep",
@@ -188,8 +188,8 @@
       "model_families": [],
       "tokenizer_ids": [],
       "checkpoint_formats": [],
-      "status": "pinned-submodule",
-      "notes": "CrystalCoder dataset preparation pipeline."
+      "status": "reference-only",
+      "notes": "CrystalCoder dataset preparation pipeline. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "trl",
@@ -205,8 +205,8 @@
       "checkpoint_formats": [
         "transformers-compatible"
       ],
-      "status": "pinned-submodule",
-      "notes": "Post-training/preference optimization, not a general pretraining data engine."
+      "status": "reference-only",
+      "notes": "Post-training/preference optimization, not a general pretraining data engine. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "accelerate",
@@ -216,8 +216,8 @@
       "model_families": [],
       "tokenizer_ids": [],
       "checkpoint_formats": [],
-      "status": "pinned-submodule",
-      "notes": "Distributed/device launcher helper, not a model architecture."
+      "status": "reference-only",
+      "notes": "Distributed/device launcher helper, not a model architecture. Research reference only; not selectable by canonical OpenMind training pipelines."
     },
     {
       "id": "analysis360",
@@ -227,13 +227,14 @@
       "model_families": [],
       "tokenizer_ids": [],
       "checkpoint_formats": [],
-      "status": "external-reference",
-      "notes": "In source manifest but not pinned as a submodule."
+      "status": "reference-only",
+      "notes": "In source manifest but not pinned as a submodule. Research reference only; not selectable by canonical OpenMind training pipelines."
     }
   ],
   "runtime_contract": {
-    "inference_adapter": "library/data_and_model_adapters/model_provider_router",
-    "accepted_transport": "OpenAI Chat Completions-compatible endpoint",
-    "rule": "Only serve a trained model after a model-specific conversion/serving adapter and contract tests. Training checkpoint formats are not presumed inference-compatible."
+    "inference_adapter": "library/data_and_model_adapters/model_provider_router/native-om0-provider.js",
+    "accepted_transport": "native-stdio",
+    "accepted_model": "openmind-om0",
+    "rule": "Only the OpenMind-authored local checkpoint is accepted. No hosted inference endpoint, API key, external model checkpoint, model gateway or fallback is permitted."
   }
 }
