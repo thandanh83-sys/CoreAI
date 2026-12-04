@@ -6,7 +6,7 @@
 
 Mục lục tài liệu kiến trúc, HLD, triển khai, governance, kiểm toán, lộ trình và nghiên cứu của OpenMind.
 
-## Tài liệu chính
+## Kiểm toán và điều hướng repository\n\n| Tài liệu | Nội dung |\n|---|---|\n| [Current repository structure audit](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) | Số liệu live-tree hiện tại, ranh giới tích hợp và giới hạn của đợt kiểm tra |\n| [Repository structure](../REPOSITORY_STRUCTURE.md) | Quyền sở hữu thư mục và quy tắc tổ chức |\n| [Repository file inventory](OPENMIND_FILE_INVENTORY.md) | Trạng thái catalog và cảnh báo snapshot cũ |\n\n## Tài liệu chính
 
 | Tài liệu | Nội dung |
 |---|---|
