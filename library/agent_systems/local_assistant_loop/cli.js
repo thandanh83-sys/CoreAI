@@ -34,7 +34,7 @@ export async function runPersonalAssistant({
   try {
     output.write(OPENMIND_ASSISTANT_NAME + " · trợ lý AI cá nhân · chạy local · một bộ não duy nhất\n");
     output.write("Bộ nhớ local: " + memoryPath + "\n");
-    output.write("Nhập /exit để kết thúc. Dữ liệu được lưu trên máy này.\n\n");
+    output.write("Lệnh: /search <từ khóa> · /exit\nDữ liệu bộ nhớ được lưu trên máy này.\n\n");
     while (true) {
       const line = await terminal.question("Bạn: ");
       const message = line.trim();
@@ -53,18 +53,15 @@ export async function runPersonalAssistant({
             output.write("Không tìm thấy kết quả phù hợp cho: " + query + "\n\n");
             continue;
           }
-          result = await assistant.processText({
-            text: query,
-            evidence: search.results,
-            scopeId,
-            actorId
-          });
-          output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\n");
-          output.write("Nguồn tham khảo:\n");
-          for (const [index, source] of result.sources.entries()) {
-            output.write("[" + (index + 1) + "] " + source.title + " — " + source.url + "\n");
+          output.write("Kết quả tìm kiếm cho: " + query + "\n");
+          for (const [index, source] of search.results.entries()) {
+            output.write("\n[" + (index + 1) + "] " + (source.title || "Không có tiêu đề") + "\n");
+            output.write(source.url + "\n");
+            if (source.publishedDate) output.write("Ngày: " + source.publishedDate + "\n");
+            if (source.snippet) output.write(source.snippet + "\n");
           }
           output.write("\n");
+
         } else {
           result = await assistant.processText({text: message, scopeId, actorId});
           output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\n\n");
