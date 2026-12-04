@@ -48,6 +48,7 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 | [Local Web Search](deploy/search/README.md) | Tìm kiếm Internet qua SearXNG local, không dùng API AI |
 | [Personal Assistant Setup](docs/OPENMIND_PERSONAL_ASSISTANT_SETUP.md) | Chuẩn bị máy, huấn luyện OM-0, bộ nhớ local và nghiệm thu offline |
 | [OpenMind Native Training](docs/OPENMIND_TRAINING_INTEGRATION.md) | Pipeline huấn luyện bản địa duy nhất của OpenMind |
+| [Training Readiness](docs/OPENMIND_TRAINING_READINESS.md) | Preflight phần cứng, corpus, thiết lập Windows và cổng trước huấn luyện |
 | [Training ecosystem references](docs/OPEN_TRAINING_ECOSYSTEM.md) | Tài liệu nghiên cứu bên ngoài, không phải model/backend của OpenMind |
 | [Local training assets](training-assets/README.md) | Kiểm kê tài nguyên local; không tải model hoặc dataset từ dịch vụ bên ngoài |
 | [Research source archive](sources/ai-ecosystem/training/README.md) | 12 upstream source repositories chỉ dùng làm tài liệu tham khảo, không thuộc runtime |
