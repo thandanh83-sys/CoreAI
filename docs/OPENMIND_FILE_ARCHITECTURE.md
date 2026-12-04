@@ -2,10 +2,10 @@
 
 > **Runtime scope note (2026-12-03):** This is a file-identity and inventory catalog, not an activation map. The canonical AI runtime is one `OpenMindMaster` with one OM-0 text model. Master Council/network code and task-bot modules are legacy reference code only; task-bot execution is disabled. Audio, image and video are FROZEN. File IDs and catalog entries never imply an active runtime participant.
 
-> **Historical snapshot warning (2026-12-04):** this map describes 1,060 records generated from the 2026-12-02 catalog snapshot; it is not a complete index of the current repository. The live `main` tree now contains 10,786 file blobs and 76 submodule gitlinks. The current inventory and architecture map are stale relative to that tree. See [the live-tree audit](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) before relying on repository-wide counts or coverage.
+> **Historical snapshot warning (2026-12-04):** this map describes 1,083 records generated from the 2026-12-02 catalog snapshot; it is not a complete index of the current repository. The live `main` tree now contains 10,786 file blobs and 76 submodule gitlinks. The current inventory and architecture map are stale relative to that tree. See [the live-tree audit](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) before relying on repository-wide counts or coverage.
 
 **Branch:** `main` · **Snapshot base:** `822a3804a14c544472f8203e5de1341c38833fd3` · **Snapshot date:** 2026-12-02  
-**Catalog coverage:** **1,060 file records** and **64 separately pinned submodule references** in that historical snapshot.
+**Catalog coverage:** **1,083 file records** and **64 separately pinned submodule references** in that historical snapshot.
 
 ## Purpose
 
@@ -19,7 +19,7 @@ This catalog assigns every tracked parent-repository file a persistent stable ID
 
 ## Storage layout
 
-The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins, an ordered shard index and a persistent stable-identity ledger. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide and submodule inventory records. Part-014 adds the identity runtime and tests. Part-015 adds the recent training/simulation files and its own shard record.** The historical catalog contains 1,060 unique records across 15 shards. The 64 pinned upstream repositories also have separate tree inventories in `CATALOG/submodules/inventory/part-001.json` through `part-008.json`; these record pinned tree metadata, counts, top-level paths and selected key files, not a completed line-by-line review of every upstream file.
+The manifest contains global policy, summaries, entity registries, I/O profiles, composability profiles, submodule pins, an ordered shard index and a persistent stable-identity ledger. The original sorted shards and supplemental parts 006–011 are preserved. **Part-012 adds the task-Bot Skill/Prompt files and the pairing registry. Part-013 contains the file-identity registry, identity-aware message bus, AI-resource validator, cleanup audit, repository-structure guide and submodule inventory records. Part-014 adds the identity runtime and tests. Part-015 adds the recent training/simulation files and its own shard record.** The historical catalog contains 1,083 unique records across 15 shards. The 64 pinned upstream repositories also have separate tree inventories in `CATALOG/submodules/inventory/part-001.json` through `part-008.json`; these record pinned tree metadata, counts, top-level paths and selected key files, not a completed line-by-line review of every upstream file.
 
 The validator loads all shards and checks record count, unique legacy path IDs, stable-identity ledger coverage and uniqueness, logical owner/provenance/dependency fields, entity classes, required I/O contracts, composability declarations, registry references, submodule pins and exact path equality with the inventory.
 
@@ -28,29 +28,29 @@ The validator loads all shards and checks record count, unique legacy path IDs, 
 | Entity class | Files |
 |---|---:|
 | `SourceReference` | 351 |
-| `Documentation` | 132 |
-| `TestBenchmark` | 107 |
+| `Documentation` | 135 |
+| `TestBenchmark` | 113 |
 | `SchemaRule` | 82 |
-| `Module` | 74 |
-| `MetadataCatalog` | 46 |
+| `Module` | 78 |
+| `MetadataCatalog` | 47 |
 | `PromptTemplate` | 38 |
 | `Core` | 34 |
 | `Asset` | 31 |
-| `Tooling` | 30 |
+| `Tooling` | 31 |
 | `Configuration` | 24 |
 | `KnowledgeData` | 21 |
-| `AI` | 23 |
+| `AI` | 31 |
 | `Playbook` | 20 |
 | `Agent` | 12 |
 | `PlatformAdapter` | 12 |
-| `Skill` | 10 |
+| `Skill` | 1 |
 | `ArchitectureMetadata` | 9 |
 | `UI` | 8 |
 | `Proxy` | 2 |
 | `Platform` | 1 |
 | `Bot` | 1 |
 | `Unknown` | 1 |
-| **Total** | **1,060** |
+| **Total** | **1,083** |
 
 ## Registry snapshot
 
@@ -64,7 +64,7 @@ The validator loads all shards and checks record count, unique legacy path IDs, 
 | Proxy references | 200 | Reference taxonomy, not 200 live gateways |
 | Submodule pointers | 64 | Pinned repositories; inner trees are outside the parent inventory |
 
-**Review state:** 219 parent-repository file records are flagged for content review. Task-bot Skills and Prompts are indexed as separate files with unique IDs and one-to-one links. They remain review-required and do not auto-activate in runtime. Read source, tests and actual consumers before promoting runtime/composability claims.
+**Review state:** 242 parent-repository file records are flagged for content review. Task-bot Skills and Prompts are indexed as separate files with unique IDs and one-to-one links. They remain review-required and do not auto-activate in runtime. Read source, tests and actual consumers before promoting runtime/composability claims.
 
 ## Runtime identity and collaboration
 
@@ -88,11 +88,11 @@ Each record contains `file_id`, exact `path`, `entity_class`, `owner_entity_clas
 
 ## Ownership, provenance and dependency evidence
 
-- **Owner:** all 1,060 catalog records have a logical `owner_id`, owner namespace, scope path and evidence basis. Ownership is derived from component manifests, Agent/Bot Skill-Prompt registries, or a directory/registry boundary. It is not a claim that an individual maintainer has been assigned; `accountable_human_owner` remains `NOT_DECLARED`.
+- **Owner:** all 1,083 catalog records have a logical `owner_id`, owner namespace, scope path and evidence basis. Ownership is derived from component manifests, Agent/Bot Skill-Prompt registries, or a directory/registry boundary. It is not a claim that an individual maintainer has been assigned; `accountable_human_owner` remains `NOT_DECLARED`.
 - **Provenance:** every record has an origin classification and evidence label. The 171 file records carrying an upstream `source_repository`/commit/path are populated from discovered component manifests; that metadata has not been independently re-verified against every upstream commit. Other origin labels are explicitly path/registry classifications.
 - **Dependencies:** 237 file records inherit manifest-declared dependency labels from component manifests. Each record separately lists resolved component references, other dependency labels and composability relations. A composability edge is not treated as an import. **334 code records without a component dependency manifest are flagged `STATIC_IMPORT_SCAN_REQUIRED`; direct imports have not yet been scanned or verified.**
-- **Submodules:** 64 historical Git submodule pointers each have an `om-submodule:<path>` identity with repository URL, tracking branch, pinned commit, logical owner and a `SUBMODULE_PIN_ONLY` dependency status. Their 136,164 internal file paths are catalogued in eight separate submodule tree-index shards, not folded into the parent repository's 1,060-file ID ledger. Tree indexing is not a full code/security review.
-- **Review state:** 219 parent-repository files still require content review. A stable ID or a complete metadata record does not change a draft lifecycle or grant runtime authority.
+- **Submodules:** 64 historical Git submodule pointers each have an `om-submodule:<path>` identity with repository URL, tracking branch, pinned commit, logical owner and a `SUBMODULE_PIN_ONLY` dependency status. Their 136,164 internal file paths are catalogued in eight separate submodule tree-index shards, not folded into the parent repository's 1,083-file ID ledger. Tree indexing is not a full code/security review.
+- **Review state:** 242 parent-repository files still require content review. A stable ID or a complete metadata record does not change a draft lifecycle or grant runtime authority.
 
 ## Cleanup decisions
 
