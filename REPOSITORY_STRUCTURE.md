@@ -40,7 +40,7 @@ OpenMind/
 
 ## Stable identities and collaboration
 
-- Every tracked parent-repository file has a canonical `om-file:<repository-relative-path>` locator plus a persistent `OM-FILE-000001`-style stable identity in `CATALOG/file-architecture-map.json#stable_identity_ledger`. The ledger covers 1,060 parent-repository files; 64 submodules remain separate pinned references.
+- The intended identity model is a canonical `om-file:<repository-relative-path>` locator plus a persistent `OM-FILE-000001`-style stable identity in `CATALOG/file-architecture-map.json#stable_identity_ledger`. **The currently committed identity map and repository inventory are stale:** they describe snapshot `ebb938ed7378198f076e82d30c917295198ef6be` (1,083 blobs and 64 submodule gitlinks), not the audited current `main` tree. Do not use their counts as current totals or perform bulk moves until both catalogs are reconciled against the current tree. Preserve existing stable IDs during that reconciliation.
 - `library/core_systems/file_identity_registry.js` loads both the architecture map and stable identity ledger. It resolves files by legacy path ID, stable ID, repository path or module URL. Stable IDs survive a rename only when the migration updates the ledger path while preserving the existing stable ID. An identity does not grant execution permission.
 - Resource namespaces remain useful for discovery: `agent:<key>`, `bot:<id>`, `expert:<id>`, `component:<id>` and `om-master:openmind-master`. A namespace or file identity is metadata, not an execution grant.
 - The canonical application runtime constructs one `OpenMindMaster` through `createOpenMindMaster()`. `OpenMindMasterCouncil`, `createOpenMindMasterNetwork()`, secondary Masters, multi-Master planning, independent Master execution and Master failover are disabled.
@@ -87,6 +87,12 @@ OpenMind/
 6. Do not move existing implementation paths until imports, component manifests, tests, workflows and deployment references have been checked together.
 7. Do not delete a file based only on its name or age. Check exact duplicates, inbound references, runtime imports, tests, licenses, provenance and catalog records first.
 8. A registry entry, Skill, Prompt or model configuration does not prove that training, provider setup, adapter activation or production deployment has succeeded.
+
+## Current repository inventory (2026-12-04 audit)
+
+The complete GitHub recursive tree for `main` at `1dd294f22d8f6b2da264da3ab05f41d262a51cfe` was not truncated and contained 13,348 entries: 10,786 blobs, 2,486 directories and 76 submodule gitlinks. Of the blobs, 9,669 are under `integrations/`, 351 under `sources/`, and 766 are first-party files outside those two trees. These are path/type metadata counts, not a content review or runtime validation.
+
+See [the staged reorganization plan](docs/REPOSITORY_REORGANIZATION_PLAN.md) for verified ownership boundaries, stale-catalog findings and the migration sequence.
 
 ## Current verified boundaries
 
