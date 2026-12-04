@@ -90,7 +90,22 @@ python library/foundation_models/openmind_lm.py train --data .\path\to\approved-
 If this run causes sustained memory pressure or takes too long, stop it. Do not
 increase model size on the basis of a smoke-test checkpoint.
 
-## 5. What must be completed before serious training
+## 5. Evaluate a checkpoint on held-out data
+
+Prepare a second corpus whose source documents are not present in the training
+corpus. Give it its own approved manifest and keep it out of all training runs:
+
+~~~powershell
+python library/foundation_models/openmind_lm.py evaluate --checkpoint .\artifacts\openmind\om0-final.pt --data .\path\to\held-out-corpus --manifest .\path\to\held-out-corpus\manifest.json --device cpu --output .\training\evaluations\om0-held-out.json
+~~~
+
+The evaluator reports average next-token cross-entropy, perplexity, token count,
+dataset fingerprint, and checkpoint SHA-256. It rejects an evaluation corpus
+whose manifest fingerprint exactly matches the recorded training corpus. That
+check cannot detect paraphrases, copied excerpts, or other semantic overlap;
+source-level deduplication and a genuinely untouched test set are still required.
+
+## 6. What must be completed before serious training
 
 - A corpus with approved rights and privacy review.
 - A tokenizer designed and evaluated for the target languages; the current
@@ -103,7 +118,7 @@ increase model size on the basis of a smoke-test checkpoint.
 - A model card, dataset card, training report, checkpoint SHA-256, and offline
   runtime acceptance evidence.
 
-## 6. Explicitly out of scope
+## 7. Explicitly out of scope
 
 No third-party checkpoint, hosted model API, or external model inference is used
 to create OpenMind weights. External source code and research documents remain
