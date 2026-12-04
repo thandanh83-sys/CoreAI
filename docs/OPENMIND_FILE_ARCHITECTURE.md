@@ -1,5 +1,7 @@
 # OpenMind — Per-file Architecture Map
 
+> **Stale catalog warning (2026-12-04):** the detailed architecture map described below is an older snapshot. The linked `CATALOG/file-architecture-map.json`, its shards, `CATALOG/repository-file-inventory.json` and `CATALOG/identity-network.json` currently cover 1,083 file records and 64 submodule references, while the complete current `main` Git tree contains 10,786 blobs and 76 submodule gitlinks. The map records snapshot `ebb938ed7378198f076e82d30c917295198ef6be`; the current audited tree is `1dd294f22d8f6b2da264da3ab05f41d262a51cfe`. Preserve existing stable IDs, but do not claim full current-tree coverage or use the old counts as current until all three catalogs and their validators are regenerated together.
+
 > **Runtime scope note (2026-12-03):** This is a file-identity and inventory catalog, not an activation map. The canonical AI runtime is one `OpenMindMaster` with one OM-0 text model. Master Council/network code and task-bot modules are legacy reference code only; task-bot execution is disabled. Audio, image and video are FROZEN. File IDs and catalog entries never imply an active runtime participant.
 
 **Branch:** `main` · **Snapshot base:** `822a3804a14c544472f8203e5de1341c38833fd3` · **Verified:** 2026-12-02  
