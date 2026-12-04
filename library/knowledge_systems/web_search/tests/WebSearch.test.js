@@ -69,3 +69,13 @@ test("search validates query and category", async () => {
   await assert.rejects(searchPublicWeb({query: " "}), /query must contain/);
   await assert.rejects(searchPublicWeb({query: "valid", category: "unsafe"}), /Unsupported search category/);
 });
+
+
+test("search rejects restricted query categories before any network request", async () => {
+  let called = false;
+  await assert.rejects(
+    searchPublicWeb({query: "dangerous stunt", fetchImpl: async () => { called = true; return response({results: []}); }}),
+    error => error.code === "SEARCH_QUERY_BLOCKED"
+  );
+  assert.equal(called, false);
+});
