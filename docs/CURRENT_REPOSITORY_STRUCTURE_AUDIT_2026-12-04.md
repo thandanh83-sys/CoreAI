@@ -2,19 +2,19 @@
 
 - Date: 2026-12-04
 - Branch inspected: `main`
-- Tree snapshot commit: `36b94b0afa0a34ba1c29852bcff0fcaad19510ee` (complete live tree before this audit refresh)
+- Tree snapshot commit: `6b1e03a5cae9908767c50e5f904e2a5399785b5e` (complete live tree before this audit refresh)
 - Recursive Git tree: complete; GitHub reported `truncated: false`
 
 ## Verified live-tree inventory
 
 | Entry type | Count |
 |---|---:|
-| File blobs | 10,813 |
-| Directory entries | 2,489 |
+| File blobs | 10,815 |
+| Directory entries | 2,491 |
 | Submodule gitlinks | 76 |
-| **Total recursive entries** | **13,378** |
+| **Total recursive entries** | **13,382** |
 
-Of the 10,813 parent-repository file blobs, 9,671 are under `integrations/HybirdMoE/`. These are preserved imported project files, not 9,671 native OpenMind modules. The remaining 1,142 blobs are outside that integration boundary.
+Of the 10,815 parent-repository file blobs, 9,671 are under `integrations/HybirdMoE/`. These are preserved imported project files, not 9,671 native OpenMind modules. The remaining 1,144 blobs are outside that integration boundary.
 
 The 76 gitlinks are pinned child repositories. Their contents are not ordinary parent-repository blobs and must be inventoried separately. Preserve their paths, URLs, pinned commits and license/provenance metadata unless a dedicated submodule migration updates every consumer.
 
@@ -38,7 +38,7 @@ Counts are grouped by the first path segment in the complete recursive tree. Roo
 | `integrations/` | 9,671 |
 | `js/` | 1 |
 | `knowledge/` | 1 |
-| `library/` | 426 |
+| `library/` | 428 |
 | `pages/` | 5 |
 | `playbooks/` | 2 |
 | `prompts/` | 31 |
@@ -58,7 +58,7 @@ Root-level files: `.gitignore`, `.gitmodules`, `.nojekyll`, `README.md`, `REPOSI
 2. `integrations/HybirdMoE/` is a preserved upstream integration boundary. Its imported projects have independent package conventions, licenses, notices, tests and provenance. Do not normalize or rename their internal paths as if they were OpenMind-owned code.
 3. The exact `HybirdMoE` path is referenced by workflows, receipts, documentation and integration paths. Renaming it requires a coordinated reference migration.
 4. The 76 gitlinks and `.gitmodules` are structural metadata. A path migration must update Git tree entries, `.gitmodules`, CI, manifests and all consumers together.
-5. The generated catalogs are stale relative to the live tree: `CATALOG/repository-file-inventory.json` records an older 1,083-blob/64-gitlink snapshot, while the file-architecture map also records 1,083 file records and 64 gitlinks from that same historical snapshot. The two catalogs are not a complete representation of the current 10,813-blob tree. Do not use their current validation result as proof of live-tree coverage.
+5. The generated catalogs are stale relative to the live tree: `CATALOG/repository-file-inventory.json` records an older 1,083-blob/64-gitlink snapshot, while the file-architecture map also records 1,083 file records and 64 gitlinks from that same historical snapshot. The two catalogs are not a complete representation of the current 10,815-blob tree. Do not use their current validation result as proof of live-tree coverage.
 6. The 15 architecture-map shards and stable-ID ledger are path-sensitive. Regenerate them from the exact live tree, preserve stable IDs for existing paths, and assign new IDs deterministically before any bulk rename.
 7. The imported integration and submodule children have not been reviewed line by line. Their paths and upstream contents must remain intact pending a separate provenance-aware review.
 
@@ -107,6 +107,6 @@ This is an ownership map, not a mandate to move every file. The next safe step i
 
 ## Scope and completion status
 
-This audit verifies every path and entry type in the complete parent Git tree and records the exact top-level blob counts. It also reads selected control-plane, architecture, catalog, import receipt, workflow, model-runtime and repository-guide files. It does **not** claim that all 10,813 blobs have been semantically read, that all 76 submodule child repositories have been reviewed, or that all tests have passed.
+This audit verifies every path and entry type in the complete parent Git tree and records the exact top-level blob counts. It also reads selected control-plane, architecture, catalog, import receipt, workflow, model-runtime and repository-guide files. It does **not** claim that all 10,815 blobs have been semantically read, that all 76 submodule child repositories have been reviewed, or that all tests have passed.
 
 The former root browser chat workspace and its dedicated browser assets were removed in the product-scope commit. No model checkpoint, upstream source archive, submodule gitlink or imported license notice was renamed or deleted. The native OM-0 checkpoint is not present in the repository, and the sample training corpus remains blocked pending provenance, rights and privacy approval.
