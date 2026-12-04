@@ -41,6 +41,7 @@ def run(checkpoint: str, requested_device: str) -> int:
         "type": "ready",
         "ok": True,
         "model": "openmind-om0",
+        "display_name": "Mộc",
         "device": str(device),
         "completed_steps": training.get("completed_steps", training.get("steps")) if isinstance(training, dict) else None
     }, ensure_ascii=False), flush=True)
@@ -85,6 +86,7 @@ def run(checkpoint: str, requested_device: str) -> int:
                 "id": request_id,
                 "ok": True,
                 "model": "openmind-om0",
+                "display_name": "Mộc",
                 "text": answer,
                 "finish_reason": "stop",
                 "usage": {
