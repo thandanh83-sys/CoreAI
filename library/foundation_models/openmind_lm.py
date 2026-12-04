@@ -2,9 +2,11 @@
 """OpenMind OM-0 CLI entrypoint with backwards-compatible public imports."""
 from __future__ import annotations
 import argparse
+import json
+from pathlib import Path
 if __package__:
     from .om0_model import ByteTokenizer, ModelConfig, OpenMindDecoderLM, torch, TOKENIZER_VERSION, CHECKPOINT_SCHEMA_VERSION
-    from .om0_training import _read_teacher_jsonl, _read_corpus, _choose_device, _sample_batch, _estimate_loss, _load_checkpoint_file, train, load_model, generate, inspect_checkpoint
+    from .om0_training import _read_teacher_jsonl, _read_corpus, _choose_device, _sample_batch, _estimate_loss, _load_checkpoint_file, train, load_model, generate, inspect_checkpoint, evaluate_checkpoint
     from .om0_server import serve
 else:
     from om0_model import ByteTokenizer, ModelConfig, OpenMindDecoderLM, torch, TOKENIZER_VERSION, CHECKPOINT_SCHEMA_VERSION
@@ -18,6 +20,22 @@ def checkpoint_status(args):
     if not result["ok"]:
         raise SystemExit(2)
     return result
+
+def evaluate_command(args):
+    result = evaluate_checkpoint(
+        Path(args.checkpoint),
+        Path(args.data),
+        manifest_path=Path(args.manifest) if args.manifest else None,
+        requested_device=args.device,
+    )
+    rendered = json.dumps(result, ensure_ascii=False, indent=2)
+    print(rendered)
+    if args.output:
+        output_path = Path(args.output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(rendered + "\\n", encoding="utf-8")
+    return result
+
 
 def build_parser():
     parser = argparse.ArgumentParser(description="OpenMind OM-0 from-scratch byte-level language model")
@@ -59,6 +77,14 @@ def build_parser():
     generate_parser.add_argument("--top-k", type=int, default=40)
     generate_parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
     generate_parser.set_defaults(handler=generate)
+
+    evaluate_parser = commands.add_parser("evaluate", help="Evaluate a checkpoint on an independent approved corpus")
+    evaluate_parser.add_argument("--checkpoint", required=True)
+    evaluate_parser.add_argument("--data", required=True)
+    evaluate_parser.add_argument("--manifest", help="Dataset manifest; defaults to manifest.json beside the corpus")
+    evaluate_parser.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
+    evaluate_parser.add_argument("--output", help="Optional JSON report path")
+    evaluate_parser.set_defaults(handler=evaluate_command)
 
     # Inference runs in-process through the private stdio worker; no HTTP model server exists.
 
