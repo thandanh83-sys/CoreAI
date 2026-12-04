@@ -85,6 +85,7 @@ Trên macOS/Linux:
 export OPENMIND_PYTHON="$(command -v python)"
 export OPENMIND_CHECKPOINT_PATH="$PWD/artifacts/openmind-om0.pt"
 export OPENMIND_DEVICE=auto
+export OPENMIND_MODEL=moc
 npm --prefix library run ai:health
 npm --prefix library run ai:chat
 ~~~
@@ -95,6 +96,7 @@ Trên Windows PowerShell:
 $env:OPENMIND_PYTHON = (Get-Command python).Source
 $env:OPENMIND_CHECKPOINT_PATH = (Resolve-Path .\artifacts\openmind-om0.pt).Path
 $env:OPENMIND_DEVICE = "auto"
+$env:OPENMIND_MODEL = "moc"
 npm --prefix library run ai:health
 npm --prefix library run ai:chat
 ~~~
