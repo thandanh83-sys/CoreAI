@@ -24,8 +24,8 @@ Thành phần:
 ~~~bash
 python -m pip install torch
 python library/foundation_models/openmind_lm.py train \
-  --data ./training-data/om0 \
-  --manifest ./training-data/om0/manifest.json \
+  --data ./training-data/approved-corpus \
+  --manifest ./training-data/approved-corpus/manifest.json \
   --output ./artifacts/openmind-om0.pt \
   --steps 1000
 
