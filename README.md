@@ -37,6 +37,7 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 | [Native Rebuild Policy](docs/OPENMIND_NATIVE_REBUILD_POLICY.md) | Quy tắc tự chủ mô hình, dữ liệu, mã nguồn và quyền sử dụng tài nguyên |
 | [Resource Migration Plan](docs/OPENMIND_RESOURCE_MIGRATION_PLAN.md) | Kiểm kê và lộ trình chuyển tài nguyên thành hệ thống OpenMind bản địa |
 | [Imported Resource Disposition](integrations/HybirdMoE/OPENMIND_RESOURCE_DISPOSITION.md) | Phân loại tài nguyên nhập khẩu, khóa checkpoint/API bên ngoài khỏi runtime |
+| [Single-Model Runtime Policy](docs/HYBRID_SOLVER_REVIEWER.md) | Chỉ một mô hình OpenMind bản địa; khóa provider và mô hình phụ |
 | [Live Resource Inventory](CATALOG/openmind-live-resource-inventory.json) | Danh mục SHA, kích thước và phân loại toàn bộ tài nguyên tại snapshot |
 | [Inventory Guide](CATALOG/live-resource-inventory/README.md) | Cách đọc và tái tạo danh mục tài nguyên |\n| [Kiểm toán cấu trúc hiện tại](docs/CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) | Số liệu live-tree, ranh giới tích hợp và các bước tổ chức an toàn |
 | [Tài liệu tổng hợp](docs/README.md) | Mục lục kiến trúc, vận hành, governance và nghiên cứu |
