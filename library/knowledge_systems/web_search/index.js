@@ -5,6 +5,21 @@ const ALLOWED_TIME_RANGES = new Set(["", "day", "month", "year"]);
 const MAX_RESULTS = 8;
 const MAX_RESPONSE_BYTES = 1_000_000;
 
+const RESTRICTED_SEARCH_PATTERNS = [
+  /\\b(vũ khí|súng|đạn|dao găm|dao bấm|bom|lựu đạn|chất nổ|firearm|ammunition|switchblade|explosive)\\b/iu,
+  /\\b(ma túy|cần sa|chất gây nghiện|thuốc lá điện tử|vape|nicotine|cocaine|heroin|methamphetamine|marijuana|alcohol|liquor)\\b/iu,
+  /\\b(cờ bạc|đánh bạc|cá cược|đặt cược|casino|sports betting|gambling|bookmaker|prediction market)\\b/iu,
+  /\\b(thử thách nguy hiểm|thử thách gây ngạt|dangerous stunt|choking challenge|blackout challenge)\\b/iu
+];
+
+function assertSearchQueryAllowed(query) {
+  if (RESTRICTED_SEARCH_PATTERNS.some(pattern => pattern.test(query))) {
+    throw Object.assign(new Error("This search topic is not available in the personal assistant."), {
+      code: "SEARCH_QUERY_BLOCKED"
+    });
+  }
+}
+
 function normalizeBaseUrl(value) {
   const url = new URL(value || "http://127.0.0.1:8888");
   const loopback = new Set(["127.0.0.1", "localhost", "::1", "[::1]"]);
@@ -56,6 +71,7 @@ export async function searchPublicWeb({
   if (typeof query !== "string" || !query.trim() || query.trim().length > 500) {
     throw new TypeError("query must contain 1 to 500 characters");
   }
+  assertSearchQueryAllowed(query.trim());
   if (!ALLOWED_CATEGORIES.has(category)) throw new TypeError("Unsupported search category");
   if (!ALLOWED_TIME_RANGES.has(timeRange)) throw new TypeError("Unsupported search time range");
   if (typeof language !== "string" || !/^(all|[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)$/u.test(language)) {
