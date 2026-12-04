@@ -1,4 +1,4 @@
-""""Protocol regressions for the private OM-0 JSON-lines worker."""
+"""Protocol regressions for the private OM-0 JSON-lines worker."""
 import io
 import json
 import sys
@@ -29,13 +29,13 @@ class OM0WorkerProtocolTests(unittest.TestCase):
             om0_worker.build_prompt([{"role": "tool", "content": "not allowed"}])
 
     def test_malformed_json_line_returns_error_and_worker_keeps_running(self):
-        stdin = io.StringIO("{not-json}\\n{\\\"id\\\":\\\"stop-1\\\",\\\"op\\\":\\\"shutdown\\\"}\\n")
+        stdin = io.StringIO("{not-json}\n{\"id\":\"stop-1\",\"op\":\"shutdown\"}\n")
         stdout = io.StringIO()
-        with patch.object(om0_worker, "_choose_device", return_value="cpu"), \\
-             patch.object(om0_worker, "load_model", return_value=(None, {})), \\
-             patch.object(om0_worker.sys, "stdin", stdin), \\
-             patch.object(om0_worker.sys, "stdout", stdout):
-            exit_code = om0_worker.run("unused-checkpoint.pt", "cpu")
+        with patch.object(om0_worker, "_choose_device", return_value="cpu"):
+            with patch.object(om0_worker, "load_model", return_value=(None, {})):
+                with patch.object(om0_worker.sys, "stdin", stdin):
+                    with patch.object(om0_worker.sys, "stdout", stdout):
+                        exit_code = om0_worker.run("unused-checkpoint.pt", "cpu")
 
         lines = [json.loads(line) for line in stdout.getvalue().splitlines()]
         self.assertEqual(exit_code, 0)
