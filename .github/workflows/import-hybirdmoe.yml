@@ -1,10 +1,6 @@
 name: Import all HybirdMoE files and checkpoints into OpenMind main
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/import-hybirdmoe.yml"
   workflow_dispatch:
 
 permissions:
@@ -19,6 +15,17 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     steps:
+      - name: Require read access to the private HybirdMoE repository
+        shell: bash
+        env:
+          HYBIRDMOE_READ_TOKEN: ${{ secrets.HYBIRDMOE_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${HYBIRDMOE_READ_TOKEN}" ]; then
+            echo "::error::Add a rotated, read-only HYBIRDMOE_READ_TOKEN secret in OpenMind Settings > Secrets and variables > Actions, then run this workflow again."
+            exit 1
+          fi
+
       - name: Checkout OpenMind main
         uses: actions/checkout@v4
         with:
@@ -48,6 +55,90 @@ jobs:
           echo "Git LFS objects: $(git -C hybirdmoe-source lfs ls-files --long | wc -l)"
           test "$(git -C hybirdmoe-source lfs ls-files --long | wc -l)" -ge 1
 
+      - name: Materialize the pinned DeepSeek-R1-Distill-Qwen-1.5B submodule
+        shell: bash
+        run: |
+          set -euo pipefail
+          git lfs install
+          gitlink_sha="$(git -C hybirdmoe-source ls-tree HEAD weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b | awk '{print $3}')"
+          test "$gitlink_sha" = "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562"
+
+          git clone https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B deepseek-distill-source
+          git -C deepseek-distill-source checkout "$gitlink_sha"
+          git -C deepseek-distill-source lfs pull
+          git -C deepseek-distill-source lfs fsck --objects
+
+          model_file="deepseek-distill-source/model.safetensors"
+          test "$(stat -c %s "$model_file")" -eq 3554214621
+          model_sha="$(sha256sum "$model_file" | awk '{print $1}')"
+          test "$model_sha" = "719ca20e5bf68c2bf6be60b029d81930e5ae1e4b"
+
+          dest="hybirdmoe-source/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b"
+          mkdir -p "$dest"
+          rsync -a --exclude='.git' --exclude='model.safetensors' deepseek-distill-source/ "$dest"/
+          split -b 1700000000 --numeric-suffixes=0 --suffix-length=3 "$model_file" "$dest/model.safetensors.part-"
+
+          printf '%s\n' 'weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/model.safetensors.part-* filter=lfs diff=lfs merge=lfs -text' >> hybirdmoe-source/.gitattributes
+
+          cat > "$dest/CHECKPOINT_IMPORT.md" <<EOF
+          # DeepSeek-R1-Distill-Qwen-1.5B checkpoint
+
+          - Upstream: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+          - Pinned revision: $gitlink_sha
+          - License: MIT (upstream LICENSE is preserved beside this file)
+          - Original file: model.safetensors
+          - Original bytes: 3554214621
+          - Original SHA-256: $model_sha
+          - Storage: three Git LFS chunks, each below the 2 GB per-object limit.
+
+          Restore from this directory by concatenating the chunks in lexical order:
+
+              cat model.safetensors.part-* > model.safetensors
+              echo "$model_sha  model.safetensors" | sha256sum -c -
+
+          The split files are storage chunks, not independently loadable model shards.
+          EOF
+
+          python - "$dest" "$gitlink_sha" "$model_sha" <<'PY'
+          import hashlib
+          import json
+          import pathlib
+          import sys
+
+          root = pathlib.Path(sys.argv[1])
+          revision, full_sha = sys.argv[2], sys.argv[3]
+          parts = []
+          for path in sorted(root.glob("model.safetensors.part-*")):
+              digest = hashlib.sha256()
+              with path.open("rb") as stream:
+                  for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+                      digest.update(block)
+              parts.append({
+                  "path": path.name,
+                  "bytes": path.stat().st_size,
+                  "sha256": digest.hexdigest(),
+              })
+          manifest = {
+              "schema_version": 1,
+              "model_name": "DeepSeek-R1-Distill-Qwen-1.5B",
+              "upstream_repository": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+              "upstream_revision": revision,
+              "license": "MIT",
+              "format": "safetensors",
+              "original_file": "model.safetensors",
+              "original_bytes": 3554214621,
+              "original_sha256": full_sha,
+              "storage": "Git LFS split parts; concatenate in lexical order before loading",
+              "parts": parts,
+          }
+          (root / "checkpoint-manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+              encoding="utf-8",
+          )
+          if len(parts) != 3 or sum(part["bytes"] for part in parts) != 3554214621:
+              raise SystemExit("Unexpected checkpoint chunk inventory")
+          PY
+
       - name: Copy every tracked source file into OpenMind
         shell: bash
         run: |
@@ -55,37 +146,28 @@ jobs:
           mkdir -p openmind/integrations/HybirdMoE
           rsync -a --delete --exclude='.git' hybirdmoe-source/ openmind/integrations/HybirdMoE/
 
-          gitlink_sha="$(git -C hybirdmoe-source ls-tree HEAD weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b | awk '{print $3}')"
-          if [ -n "$gitlink_sha" ]; then
-            mkdir -p openmind/integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b
-            cat > openmind/integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/UPSTREAM_SUBMODULE_REFERENCE.md <<EOF
-          # Upstream submodule reference
-
-          Original repository: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
-          Pinned commit: ${gitlink_sha}
-
-          The source repository contains a Git submodule pointer at this path, not the
-          referenced model files. The exact upstream reference is preserved here.
-          EOF
-          fi
-
           source_sha="$(git -C hybirdmoe-source rev-parse HEAD)"
           source_count="$(git -C hybirdmoe-source ls-tree -r --name-only HEAD | wc -l | tr -d ' ')"
-          lfs_count="$(git -C hybirdmoe-source lfs ls-files --long | wc -l | tr -d ' ')"
+          source_lfs="$(git -C hybirdmoe-source lfs ls-files --long | wc -l | tr -d ' ')"
           cat > openmind/integrations/HybirdMoE/OPENMIND_IMPORT_RECEIPT.md <<EOF
-          # HybirdMoE import receipt
+          # OpenMind import receipt
 
           - Source: https://github.com/thandanh83-sys/HybirdMoE
           - Source branch: main
           - Source commit: ${source_sha}
-          - Source tracked paths (including gitlink): ${source_count}
-          - Source Git LFS objects: ${lfs_count}
+          - Source tracked paths (including the original submodule gitlink): ${source_count}
+          - Original source Git LFS objects: ${source_lfs}
+          - Additional materialized upstream submodule: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+          - Additional upstream revision: ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562
+          - Additional checkpoint chunks: 3
           - Destination: OpenMind main / integrations/HybirdMoE
 
-          Source files, manifests, documentation, licenses, and provenance records are
-          copied without renaming. Git LFS checkpoint payloads are imported as LFS objects.
-          The upstream submodule pointer is documented separately and is not represented
-          as downloaded model weights.
+          All tracked HybirdMoE files, source manifests, licenses, documentation, and
+          provenance records are copied without renaming. The five original Git LFS
+          checkpoint objects are imported, and the pinned DeepSeek 1.5B submodule is
+          materialized from its exact upstream commit and stored as three verified LFS
+          chunks. This receipt distinguishes source-tracked files from materialized
+          upstream submodule contents.
           EOF
 
       - name: Commit and push import batch 1 — source, runtime, docs and tools
@@ -131,7 +213,7 @@ jobs:
           cd openmind
           git add -A integrations/HybirdMoE/weights
           if ! git diff --cached --quiet; then
-            git commit -m "Import HybirdMoE weights, checkpoint manifests and LFS pointers"
+            git commit -m "Import HybirdMoE weights, manifests and LFS checkpoints"
             git push origin HEAD:main
           fi
 
@@ -143,16 +225,23 @@ jobs:
           imported_count="$(git -C openmind ls-tree -r --name-only HEAD | grep -c '^integrations/HybirdMoE/' || true)"
           source_lfs="$(git -C hybirdmoe-source lfs ls-files --long | wc -l | tr -d ' ')"
           imported_lfs="$(git -C openmind lfs ls-files --long | grep -c 'integrations/HybirdMoE/' || true)"
+          expected_lfs="$((source_lfs + 3))"
           echo "Source tracked paths: $source_count"
           echo "Imported destination paths: $imported_count"
           echo "Source LFS objects: $source_lfs"
+          echo "Expected imported LFS objects: $expected_lfs"
           echo "Imported LFS objects: $imported_lfs"
           test "$imported_count" -ge "$source_count"
-          test "$imported_lfs" -eq "$source_lfs"
+          test "$imported_lfs" -eq "$expected_lfs"
           git -C openmind lfs fsck --objects
           test -f openmind/integrations/HybirdMoE/README.md
           test -f openmind/integrations/HybirdMoE/core/model.py
           test -f openmind/integrations/HybirdMoE/training/README.md
           test -f openmind/integrations/HybirdMoE/weights/published-checkpoints/README.md
           test -f openmind/integrations/HybirdMoE/tools/restore_gguf_checkpoint.py
+          test -f openmind/integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/LICENSE
+          test -f openmind/integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/model.safetensors.part-000
+          test -f openmind/integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/model.safetensors.part-001
+          test -f openmind/integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/model.safetensors.part-002
+          test -f openmind/integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/checkpoint-manifest.json
           test -f openmind/integrations/HybirdMoE/OPENMIND_IMPORT_RECEIPT.md
