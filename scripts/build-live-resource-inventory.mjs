@@ -39,7 +39,7 @@ for(const line of raw.split(/\r?\n/)){
   const match=line.match(/^(\d+)\s+(blob|commit)\s+([0-9a-f]+)\s+(\d+|-)\t(.+)$/);
   if(!match) continue;
   const [,mode,type,sha,size,p]=match;
-  if(p.startsWith(excluded)) continue;
+  if(p.startsWith(excluded)||p==="CATALOG/openmind-live-resource-inventory.json") continue;
   if(type==="commit"){submodules.push([p,sha]);continue;}
   resources.push([p,sha,size==="-"?null:Number(size),mode,classify(p)]);
 }
@@ -63,7 +63,7 @@ const index={
   completeness:{blob_count:resources.length,submodule_pointer_count:submodules.length,total_tracked_file_and_gitlink_entries:resources.length+submodules.length},
   classification_codes:names,classification_counts:counts,
   shard_format:["path","blob_sha","size_bytes","git_mode","classification_code"],
-  excluded_paths:[excluded],shards,submodules
+  excluded_paths:[excluded,"CATALOG/openmind-live-resource-inventory.json"],shards,submodules
 };
 await writeFile(path.join(root,"CATALOG","openmind-live-resource-inventory.json"),JSON.stringify(index,null,2)+"\n","utf8");
 console.log(JSON.stringify({source_commit:head,blobs:resources.length,submodules:submodules.length,counts,shards:shards.length},null,2));
