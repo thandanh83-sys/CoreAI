@@ -25,7 +25,7 @@ The tree contains 76 gitlinks. They are pinned repository references, not ordina
 | `.github/` | 2 | CI and import workflows |
 | `CATALOG/` | 47 | Machine-readable registries, manifests and architecture inventories |
 | `agents/`, `ai/`, `experts/` | 8 | Discovery registries and resource indexes |
-| `assets/`, `css/`, `js/`, `pages/`, HTML entry points | 44 | Website and presentation assets |
+| `assets/`, `css/`, `js/`, `pages/` | 42 | Website and presentation assets |
 | `configs/`, `schemas/` | 24 | Configuration examples and contracts |
 | `deploy/` | 26 | Deployment templates and operational scripts |
 | `docs/` | 72 | Architecture, audits, source reviews and operating guides |
