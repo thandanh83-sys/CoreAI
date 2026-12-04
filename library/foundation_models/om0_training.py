@@ -80,7 +80,7 @@ def _validate_corpus_manifest(data_path: Path, manifest_path: Path | None = None
         payload = file_path.read_bytes()
         expected_size = record.get("size_bytes")
         expected_sha = record.get("git_blob_sha1")
-        actual_sha = hashlib.sha1(b"blob " + str(len(payload)).encode("ascii") + b"\\0" + payload).hexdigest()
+        actual_sha = hashlib.sha1(b"blob " + str(len(payload)).encode("ascii") + b"\0" + payload).hexdigest()
         if expected_size != len(payload) or expected_sha != actual_sha:
             raise ValueError("Dataset file integrity check failed: " + relative)
     if actual_paths != set(declared):
