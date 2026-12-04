@@ -40,8 +40,8 @@ OpenMind/
 
 ## Stable identities and collaboration
 
-- Every tracked parent-repository file has a canonical `om-file:<repository-relative-path>` locator plus a persistent `OM-FILE-000001`-style stable identity in `CATALOG/file-architecture-map.json#stable_identity_ledger`. The ledger covers 1,060 parent-repository files; 64 submodules remain separate pinned references.
-- `library/core_systems/file_identity_registry.js` loads both the architecture map and stable identity ledger. It resolves files by legacy path ID, stable ID, repository path or module URL. Stable IDs survive a rename only when the migration updates the ledger path while preserving the existing stable ID. An identity does not grant execution permission.
+- The historical `CATALOG/file-architecture-map.json#stable_identity_ledger` contains 1,060 stable file identities from a 2026-12-02 snapshot; it does **not** cover every file in the current repository. The live `main` tree has 10,786 file blobs and 76 submodule gitlinks. See [the current tree audit](docs/CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) and [the inventory status](docs/OPENMIND_FILE_INVENTORY.md).
+- `library/core_systems/file_identity_registry.js` loads both the architecture map and stable identity ledger. It resolves files by legacy path ID, stable ID, repository path or module URL. For files already represented in the historical ledger, stable IDs must survive a rename by updating the ledger path while preserving the existing stable ID. New live-tree files need deterministic IDs when the catalog is regenerated. An identity does not grant execution permission.
 - Resource namespaces remain useful for discovery: `agent:<key>`, `bot:<id>`, `expert:<id>`, `component:<id>` and `om-master:openmind-master`. A namespace or file identity is metadata, not an execution grant.
 - The canonical application runtime constructs one `OpenMindMaster` through `createOpenMindMaster()`. `OpenMindMasterCouncil`, `createOpenMindMasterNetwork()`, secondary Masters, multi-Master planning, independent Master execution and Master failover are disabled.
 - The six Agent manifests and nine task-bot profiles remain catalog/reference resources. Task-bot runtime execution is frozen; `UnifiedBotRuntime` is disabled and no bot execution participants are registered by `OpenMindGenerativeRuntime`.
@@ -49,7 +49,7 @@ OpenMind/
 - `IdentityMessageBus` and optional durable/federated transports are infrastructure for explicitly host-registered messages. They are not model providers, AI orchestration or an alternate generative execution path.
 - Documentation, prompts, source archives, assets and configuration files remain addressable resources, not autonomous workers.
 
-## Other repository domains
+## Live repository status (2026-12-04)\n\nThe current recursive tree contains 10,786 file blobs, 2,486 directory entries and 76 submodule gitlinks. Of the file blobs, 9,669 are preserved under `integrations/HybirdMoE/`; they are imported upstream material, not native OpenMind modules. The generated file inventory and architecture map still describe an older snapshot and must be regenerated together before bulk moves or renames. Do not interpret the historical stable-ID ledger as complete live-tree coverage.\n\n## Other repository domains
 
 | Path | Ownership |
 |---|---|
