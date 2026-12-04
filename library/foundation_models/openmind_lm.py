@@ -10,7 +10,7 @@ if __package__:
     from .om0_server import serve
 else:
     from om0_model import ByteTokenizer, ModelConfig, OpenMindDecoderLM, torch, TOKENIZER_VERSION, CHECKPOINT_SCHEMA_VERSION
-    from om0_training import _read_teacher_jsonl, _read_corpus, _choose_device, _sample_batch, _estimate_loss, _load_checkpoint_file, train, load_model, generate, inspect_checkpoint
+    from om0_training import _read_teacher_jsonl, _read_corpus, _choose_device, _sample_batch, _estimate_loss, _load_checkpoint_file, train, load_model, generate, inspect_checkpoint, evaluate_checkpoint
     from om0_server import serve
 
 def checkpoint_status(args):
@@ -33,7 +33,7 @@ def evaluate_command(args):
     if args.output:
         output_path = Path(args.output)
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(rendered + "\\n", encoding="utf-8")
+        output_path.write_text(rendered + "\n", encoding="utf-8")
     return result
 
 
