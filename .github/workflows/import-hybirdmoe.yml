@@ -70,7 +70,11 @@ jobs:
 
           model_file="deepseek-distill-source/model.safetensors"
           test "$(stat -c %s "$model_file")" -eq 3554214621
-          lfs_line="$(git -C deepseek-distill-source lfs ls-files --long | grep 'model.safetensors
+          lfs_line="$(git -C deepseek-distill-source lfs ls-files --long | grep 'model.safetensors$')"
+          expected_sha="$(printf '%s\\n' "$lfs_line" | awk '{print $1}')"
+          test -n "$expected_sha"
+          model_sha="$(sha256sum "$model_file" | awk '{print $1}')"
+          test "$model_sha" = "$expected_sha"
 
           dest="hybirdmoe-source/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b"
           mkdir -p "$dest"
