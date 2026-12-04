@@ -84,5 +84,15 @@
       "content_review": "pending",
       "rights_review": "pending"
     }
+  ],
+  "license": null,
+  "permitted_uses": [],
+  "required_review_fields": [
+    "exact license or written permission",
+    "provenance and source for each file",
+    "privacy review",
+    "model-training permission",
+    "reviewer identity",
+    "review timestamp"
   ]
 }
