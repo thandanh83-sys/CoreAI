@@ -4,26 +4,34 @@
 
 ## Tổng quan
 
-Local assistant loop nối native OM-0 generation, local STT/TTS adapters và scoped UnifiedMemory.
+Local assistant loop nối native OM-0 generation với context và memory adapter do trusted host cung cấp. Hàm createOpenMindLocalAssistant() đã kết nối loop với canonical native runtime; UnifiedMemory có thể được bọc bằng createUnifiedMemoryAdapter().
 
 ## Phạm vi và cách dùng
 
-Text flow: validate identity/scope → lexical memory recall → injected generation → persist exchange. Voice flow thêm host-resolved audio asset, whisper.cpp transcription và Piper synthesis.
+Text flow: validate scope/actor identifiers → lexical memory recall (nếu host cung cấp memory) → native OM-0 generation → persist exchange (nếu host bật memory).
+
+CLI ai:chat hiện dùng GenerativeConversation và giữ history trong RAM của tiến trình. Nó chưa tự động dùng ledger bền vững. Hướng dẫn nối UnifiedMemory và chạy host assistant nằm tại docs/OPENMIND_PERSONAL_ASSISTANT_SETUP.md.
+
+## Giọng nói
+
+Speech input/output đang FROZEN trong canonical runtime. processVoice() là seam thử nghiệm nhận adapter được host inject; các test dùng fake handler để kiểm tra thứ tự STT → generation → TTS. Điều đó không có nghĩa whisper.cpp/Piper đã được cài, đăng ký hoặc hỗ trợ trong sản phẩm. Không bật speech adapter cho đến khi có quyết định mở lại phạm vi, binary/model local đã được kiểm tra license và bài kiểm thử offline.
 
 ## Liên kết và tích hợp
 
-`scopeId`/`actorId` phải lấy từ authenticated host principal. Audio chỉ đi qua asset store tenant-scoped; không nhận arbitrary path.
+scopeId/actorId phải được host lấy từ authenticated principal. Chỉ kiểm tra định dạng ID không chứng minh danh tính. Audio nếu được mở lại phải dùng asset store tenant-scoped; không nhận arbitrary path từ caller.
+
+Loop không thực thi tool, không tự approve plan và không cấp quyền side effect. Mọi hành động phải đi qua host authorization, policy và approval.
 
 ## Trạng thái và nguyên tắc vận hành
 
-Memory adapter hiện lexical, không vector/semantic. Loop không thực thi tool hoặc tự approve plan.
+Memory adapter hiện lexical, không vector/semantic. Không có memory adapter thì loop không lưu trí nhớ bền vững. Không đưa dữ liệu riêng tư vào repository; lưu local memory trong thư mục .openmind/ đã được .gitignore.
 
 ## Kiểm tra
 
-Từ repository root, chạy các kiểm thử phù hợp với component và môi trường đã cài. Với thư viện JavaScript/ESM, bộ kiểm thử tổng hợp là:
+Từ repository root:
 
-```bash
+~~~bash
 npm --prefix library test
-```
+~~~
 
-Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.
+Kiểm thử code không chứng minh model weights, speech assets, host identity provider hoặc deployment đã được cấu hình trên máy đích.
