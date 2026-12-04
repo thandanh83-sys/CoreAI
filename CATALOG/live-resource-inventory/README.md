@@ -10,7 +10,7 @@ This catalog is a complete Git-tree snapshot of tracked blobs and submodule poin
 
 ## Snapshot
 
-- Source commit: `a5a2a076dbd3fe691f32a7b12a421c7e9b33605d`
+- Source commit: `cc8e895c6d21629b09e3cdee9f83f48778d177ca`
 - Tracked blobs: 10,793
 - Submodule pointers: 76
 - Directory entries: 2,487
