@@ -231,12 +231,21 @@ if torch is not None:
             if self.groups > 1:
                 key = key.repeat_interleave(self.groups, dim=1)
                 content = content.repeat_interleave(self.groups, dim=1)
-            scores = torch.matmul(query, key.transpose(-2, -1)) / math.sqrt(self.head_dim)
-            causal = torch.ones(sequence, sequence, device=value.device, dtype=torch.bool).tril()
-            scores = scores.masked_fill(~causal, torch.finfo(scores.dtype).min)
-            weights = self.attention_dropout(torch.softmax(scores, dim=-1))
-            attended = torch.matmul(weights, content).transpose(1, 2).contiguous()
-            attended = attended.view(batch, sequence, width)
+            if hasattr(F, "scaled_dot_product_attention"):
+                attended = F.scaled_dot_product_attention(
+                    query,
+                    key,
+                    content,
+                    dropout_p=self.attention_dropout.p if self.training else 0.0,
+                    is_causal=True,
+                )
+            else:
+                scores = torch.matmul(query, key.transpose(-2, -1)) / math.sqrt(self.head_dim)
+                causal = torch.ones(sequence, sequence, device=value.device, dtype=torch.bool).tril()
+                scores = scores.masked_fill(~causal, torch.finfo(scores.dtype).min)
+                weights = self.attention_dropout(torch.softmax(scores, dim=-1))
+                attended = torch.matmul(weights, content)
+            attended = attended.transpose(1, 2).contiguous().view(batch, sequence, width)
             return self.residual_dropout(self.projection(attended))
 
     class SwiGLU(nn.Module):
