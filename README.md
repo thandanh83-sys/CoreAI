@@ -44,6 +44,7 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 | [Single Intelligence Architecture](docs/SINGLE_INTELLIGENCE_ARCHITECTURE.md) | Một AI core, một model, nhiều capability dạng công cụ |
 | [Unified Runtime HLD](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | Luồng request, policy, audit và execution |
 | [Native local runtime](docs/AI_GENERATIVE_RUNTIME.md) | Cấu hình worker OM-0 và chạy AI cục bộ |
+| [Personal Assistant Setup](docs/OPENMIND_PERSONAL_ASSISTANT_SETUP.md) | Chuẩn bị máy, huấn luyện OM-0, bộ nhớ local và nghiệm thu offline |
 | [OpenMind Native Training](docs/OPENMIND_TRAINING_INTEGRATION.md) | Pipeline huấn luyện bản địa duy nhất của OpenMind |
 | [Training ecosystem references](docs/OPEN_TRAINING_ECOSYSTEM.md) | Tài liệu nghiên cứu bên ngoài, không phải model/backend của OpenMind |
 | [Local training assets](training-assets/README.md) | Kiểm kê tài nguyên local; không tải model hoặc dataset từ dịch vụ bên ngoài |
