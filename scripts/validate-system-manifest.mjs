@@ -113,8 +113,8 @@ if (!Array.isArray(identity.submodules) ||
 }
 
 const capabilityRegistry = createCapabilityRegistry();
-if (CAPABILITY_IDS.length !== 11 || CAPABILITY_IDS.some(id => !capabilityRegistry.has(id))) {
-  fail("all eleven native capabilities must be independently registered");
+if (CAPABILITY_IDS.length !== 12 || CAPABILITY_IDS.some(id => !capabilityRegistry.has(id))) {
+  fail("all twelve native capabilities must be independently registered");
 }
 if (manifest.canonical_runtime?.id !== "runtime:openmind-generative-runtime" ||
     manifest.canonical_runtime?.execution_boundary !== "HostAgent") {
