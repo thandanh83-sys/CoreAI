@@ -7,10 +7,11 @@ import { analyzeCommunicationSignals } from "./psychological_understanding/index
 import { answerFromEvidence } from "./question_answering/index.js";
 import { comprehendText } from "./reading_comprehension/index.js";
 import { presentContent } from "./presentation/index.js";
+import { calculateExpression } from "./calculation/index.js";
 
 export const CAPABILITY_IDS = Object.freeze([
   "domain-expertise", "synthesis", "coordination", "information-management",
-  "psychological-understanding", "question-answering", "reading-comprehension",
+  "psychological-understanding", "question-answering", "reading-comprehension", "calculation",
   "presentation", "language", "evidence-calibration", "practical-execution"
 ]);
 
@@ -354,6 +355,10 @@ export function createCapabilityRegistry({ expertRegistry = new ExpertRegistry()
     ["question-answering", input => answerFromEvidence(input)],
     ["reading-comprehension", input => comprehendText(input)],
     ["presentation", input => presentContent(input)],
+    ["calculation", input => {
+      if (typeof input?.expression !== "string") throw new TypeError("calculation requires an expression string");
+      return calculateExpression(input.expression);
+    }],
     ["language", input => analyzeLanguageTask(input)],
     ["evidence-calibration", input => calibrateEvidence(input)],
     ["practical-execution", input => preparePracticalExecution(input)]
