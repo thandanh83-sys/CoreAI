@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Registry and compatibility checks for OpenMind's pluggable training backends.
+"""Validate the native-only OpenMind training pipeline.
 
-This module never executes upstream training code. It validates pipeline declarations
-and reports whether the corresponding source submodules are checked out.
+Upstream training projects are reference-only. This module never executes them;
+it rejects them when selected by a canonical OpenMind training configuration.
 """
 from __future__ import annotations
 import argparse
