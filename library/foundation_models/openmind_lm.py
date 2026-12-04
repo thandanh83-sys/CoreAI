@@ -24,6 +24,7 @@ def build_parser():
     commands = parser.add_subparsers(dest="command", required=True)
     train_parser = commands.add_parser("train", help="Train OM-0 from random initialization")
     train_parser.add_argument("--data", required=True, help="Owned/licensed .txt corpus or directory containing .txt and human-approved teacher .jsonl files")
+    train_parser.add_argument("--manifest", help="Dataset rights/provenance manifest; defaults to manifest.json beside the corpus")
     train_parser.add_argument("--output", default="artifacts/openmind-om0.pt")
     train_parser.add_argument("--steps", type=int, default=1000, help="Number of additional training steps")
     train_parser.add_argument("--resume", help="Continue from an existing OM-0 checkpoint")
