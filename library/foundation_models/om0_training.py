@@ -331,6 +331,9 @@ def train(args) -> dict:
         + "; train=" + format(train_tokens.numel(), ",")
         + "; validation=" + format(validation_tokens.numel(), ",")
         + "; sequence_length=" + str(sequence_length)
+        + "; batch_size=" + str(args.batch_size)
+        + "; grad_accumulation=" + str(args.grad_accumulation)
+        + "; effective_batch_size=" + str(args.batch_size * args.grad_accumulation)
         + "; source_documents=" + str(len(documents))
         + "; train_documents=" + str(len(train_documents))
         + "; validation_documents=" + str(len(validation_documents))
@@ -341,11 +344,12 @@ def train(args) -> dict:
     )
 
     for step in range(start_step + 1, start_step + args.steps + 1):
-        x, y = _sample_batch(train_tokens, args.batch_size, sequence_length, device)
         model.train()
-        _, loss = model(x, y)
         optimizer.zero_grad(set_to_none=True)
-        loss.backward()
+        for _micro_step in range(args.grad_accumulation):
+            x, y = _sample_batch(train_tokens, args.batch_size, sequence_length, device)
+            _, loss = model(x, y)
+            (loss / args.grad_accumulation).backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
         optimizer.step()
         if step == start_step + 1 or step % args.eval_every == 0 or step == start_step + args.steps:
@@ -383,6 +387,9 @@ def train(args) -> dict:
                         "validation_document_count": len(validation_documents),
                         "split_seed": args.seed,
                         "split_strategy": "document-level-v1",
+                        "micro_batch_size": args.batch_size,
+                        "gradient_accumulation_steps": args.grad_accumulation,
+                        "effective_batch_size": args.batch_size * args.grad_accumulation,
                         "dataset_fingerprint": dataset_fingerprint,
                     },
                 }
