@@ -4,13 +4,13 @@
 
 ## Tổng quan
 
-OM-0 là decoder-only byte-level language model do OpenMind tự triển khai. Model khởi tạo ngẫu nhiên và chỉ học khi người vận hành thực hiện một lần huấn luyện thật với corpus được phép sử dụng.
+Mộc (mã kỹ thuật `openmind-om0`, OM-0) là decoder-only byte-level language model do OpenMind tự triển khai. Model khởi tạo ngẫu nhiên và chỉ học khi người vận hành thực hiện một lần huấn luyện thật với corpus được phép sử dụng.
 
 OpenMind cũng có một kiến trúc Sparse-MoE nghiên cứu bản địa trong `om0_hybrid_model.py`, với latent KV attention, shared experts và top-k routed experts. Đây chưa phải runtime mặc định; cần benchmark so sánh với OM-0 baseline trước khi hợp nhất vào một kiến trúc phát hành duy nhất.
 
 ## Native inference
 
-OpenMind nạp checkpoint trực tiếp vào worker Python/PyTorch. Node.js giao tiếp qua stdin/stdout pipes; không có HTTP model server, API key, Ollama, OpenAI-compatible provider hoặc dịch vụ inference bên ngoài.
+Mộc nạp checkpoint trực tiếp vào worker Python/PyTorch. Node.js giao tiếp qua stdin/stdout pipes; không có HTTP model server, API key, Ollama, OpenAI-compatible provider hoặc dịch vụ inference bên ngoài.
 
 Thành phần:
 - om0_model.py: tokenizer byte-level UTF-8, model và cấu hình.
