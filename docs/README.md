@@ -20,6 +20,16 @@ Mục lục tài liệu kiến trúc, HLD, triển khai, governance, kiểm toá
 | [Repository Structure](../REPOSITORY_STRUCTURE.md) | Cấu trúc và quyền sở hữu thư mục |
 | [Deployment](../deploy/README.md) | Docker Compose, API và host extensions |
 
+## Repository audits and maintenance
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Current repository structure audit](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) | Current Git tree counts, ownership boundaries and content-review findings |
+| [Repository reorganization plan](REPOSITORY_REORGANIZATION_PLAN.md) | Naming rules, migration sequence and protected upstream boundaries |
+| [Repository reorganization audit](REPOSITORY_REORGANIZATION_AUDIT_2026-12-04.md) | Initial tree inventory and reasons to avoid bulk renames |
+| [File inventory](OPENMIND_FILE_INVENTORY.md) | Historical inventory; its catalog snapshot is explicitly marked stale |
+| [Per-file architecture map](OPENMIND_FILE_ARCHITECTURE.md) | Historical stable-ID map; its catalog snapshot is explicitly marked stale |
+
 ## Phạm vi và cách dùng
 
 Ưu tiên tài liệu kiến trúc Generative AI, Unified Runtime HLD, repository map, deployment và self-host guide làm nguồn điều hướng. Tài liệu hệ sinh thái training là danh mục nghiên cứu; các framework bên ngoài chưa được coi là dependency hoặc tích hợp mặc định của OpenMind. Quy trình acquisition lưu file nhị phân ngoài Git và không tự động tải dataset.
