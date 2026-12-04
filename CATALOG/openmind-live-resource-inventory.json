@@ -2,17 +2,16 @@
   "schema_version": 1,
   "repository": "thandanh83-sys/OpenMind",
   "branch": "main",
-  "source_commit": "3d6ce8703d21413ae9d8820d47da6741cada39d2",
+  "source_commit": "db60f8baeb441ca5f6c913c208446b760fd76140",
   "generated_at": "2026-12-04",
   "source": "Complete recursive Git tree snapshot excluding this generated inventory; not a content/license audit.",
   "completeness": {
     "tree_truncated": false,
-    "blob_count": 10790,
+    "blob_count": 10791,
     "submodule_pointer_count": 76,
-    "total_entries": 10866,
     "directory_entries": 2487,
-    "recursive_tree_entries": 13366,
-    "total_blob_and_submodule_entries": 10866
+    "recursive_tree_entries": 13367,
+    "total_blob_and_submodule_entries": 10867
   },
   "classification_codes": [
     "native-model-source",
@@ -41,7 +40,7 @@
     "upstream-research-source": 9160,
     "external-model-artifact-or-manifest": 53,
     "native-model-source": 27,
-    "build-or-maintenance-tool": 27
+    "build-or-maintenance-tool": 28
   },
   "shard_format": [
     "path",
@@ -97,7 +96,7 @@
     },
     {
       "path": "CATALOG/live-resource-inventory/part-11.json",
-      "count": 790
+      "count": 791
     }
   ],
   "submodules": [
