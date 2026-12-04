@@ -215,6 +215,28 @@ class LocalTeacherPipelineTests(unittest.TestCase):
             tokens = _read_corpus(path, ByteTokenizer())
             self.assertGreater(len(tokens), 10)
 
+    def test_teacher_jsonl_rows_remain_independent_split_units(self):
+        from openmind_lm import _read_corpus_documents
+        from teacher_data_pipeline import load_teacher_registry
+        teacher = load_teacher_registry()["openmind-om0"]
+        def sample(identifier, prompt):
+            return {
+                "id": identifier, "prompt": prompt, "response": "Reviewed native response.",
+                "review_status": "approved", "reviewed_by": "test-reviewer",
+                "provenance": {
+                    "source_kind": "openmind-native-checkpoint",
+                    "provider": "openmind-native", "teacher_id": teacher["id"],
+                    "model_tag": teacher["model_tag"], "checkpoint_sha256": "b" * 64,
+                },
+            }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "approved.jsonl"
+            rows = [sample("row-1", "First prompt."), sample("row-2", "Second prompt.")]
+            path.write_text("\n".join(json.dumps(row) for row in rows) + "\n", encoding="utf-8")
+            documents = _read_corpus_documents(path, ByteTokenizer())
+        self.assertEqual(len(documents), 2)
+        self.assertTrue(all("#row-" in name for name, _ in documents))
+
     def test_training_reader_rejects_unknown_teacher_even_when_approved(self):
         from openmind_lm import _read_corpus
         record = {
