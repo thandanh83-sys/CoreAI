@@ -2,7 +2,7 @@
 
 > **Runtime scope note (2026-12-03):** This is a file-identity and inventory catalog, not an activation map. The canonical AI runtime is one `OpenMindMaster` with one OM-0 text model. Master Council/network code and task-bot modules are legacy reference code only; task-bot execution is disabled. Audio, image and video are FROZEN. File IDs and catalog entries never imply an active runtime participant.
 
-> **Historical snapshot warning (2026-12-04):** this map describes 1,083 records generated from the 2026-12-02 catalog snapshot; it is not a complete index of the current repository. The live `main` tree now contains 10,787 file blobs and 76 submodule gitlinks. The current inventory and architecture map are stale relative to that tree. See [the live-tree audit](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) before relying on repository-wide counts or coverage.
+> **Historical snapshot warning (2026-12-04):** this map describes 1,083 records generated from the 2026-12-02 catalog snapshot; it is not a complete index of the current repository. The live `main` tree now contains 10,788 file blobs and 76 submodule gitlinks. The current inventory and architecture map are stale relative to that tree. See [the live-tree audit](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) before relying on repository-wide counts or coverage.
 
 **Branch:** `main` · **Snapshot base:** `822a3804a14c544472f8203e5de1341c38833fd3` · **Snapshot date:** 2026-12-02  
 **Catalog coverage:** **1,083 file records** and **64 separately pinned submodule references** in that historical snapshot.
