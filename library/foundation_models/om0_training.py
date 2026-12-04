@@ -443,8 +443,8 @@ def evaluate_checkpoint(
     with torch.no_grad():
         for _name, document in documents:
             for start in range(0, len(document) - 1, sequence_length):
-                inputs = document[start:start + sequence_length]
                 targets = document[start + 1:start + sequence_length + 1]
+                inputs = document[start:start + len(targets)]
                 if not inputs or not targets:
                     continue
                 input_tensor = torch.tensor([inputs], dtype=torch.long, device=device)
