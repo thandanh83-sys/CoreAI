@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """OM-0 corpus validation, checkpoint management and model training."""
 from __future__ import annotations
+import hashlib
 import json
 import random
 import re
@@ -14,6 +15,77 @@ else:
 def _require_torch():
     if torch is None:
         raise RuntimeError("PyTorch is required. Install it in the local Python environment first.")
+
+
+def _validate_corpus_manifest(data_path: Path, manifest_path: Path | None = None) -> dict:
+    """Require an explicit, integrity-checked rights and privacy review before training."""
+    data_path = data_path.expanduser().resolve()
+    root = data_path if data_path.is_dir() else data_path.parent
+    selected_manifest = Path(manifest_path).expanduser().resolve() if manifest_path else root / "manifest.json"
+    if not selected_manifest.is_file():
+        raise ValueError("Training requires a manifest.json with verified source, license, privacy review and file hashes.")
+    try:
+        manifest = json.loads(selected_manifest.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError("Dataset manifest is unreadable or invalid JSON") from error
+    if not isinstance(manifest, dict) or manifest.get("schema_version") != 1:
+        raise ValueError("Unsupported dataset manifest schema")
+    if manifest.get("training_allowed") is not True:
+        raise ValueError("Dataset manifest does not explicitly allow model training")
+    if manifest.get("provenance_reviewed") is not True or manifest.get("rights_status") != "approved":
+        raise ValueError("Dataset provenance and training rights must be reviewed and approved")
+    if manifest.get("privacy_reviewed") is not True or manifest.get("privacy_review_status") != "approved":
+        raise ValueError("Dataset privacy review must be approved before training")
+    if not isinstance(manifest.get("license"), str) or not manifest["license"].strip():
+        raise ValueError("Dataset manifest must record the exact license or documented permission")
+    permitted = manifest.get("permitted_uses")
+    if not isinstance(permitted, list) or "model-training" not in permitted:
+        raise ValueError("Dataset license/permission must explicitly include model-training")
+    if not isinstance(manifest.get("reviewed_by"), str) or not manifest["reviewed_by"].strip():
+        raise ValueError("Dataset manifest must identify the reviewer")
+    if not isinstance(manifest.get("reviewed_at"), str) or not manifest["reviewed_at"].strip():
+        raise ValueError("Dataset manifest must record the review date")
+
+    if data_path.is_file():
+        selected_files = [data_path]
+    elif data_path.is_dir():
+        selected_files = sorted([*data_path.rglob("*.txt"), *data_path.rglob("*.jsonl")])
+    else:
+        raise FileNotFoundError("Training corpus path does not exist: " + str(data_path))
+    if not selected_files:
+        raise ValueError("No .txt or .jsonl training files found")
+    records = manifest.get("files")
+    if not isinstance(records, list):
+        raise ValueError("Dataset manifest must list every training file")
+    declared = {}
+    for record in records:
+        if not isinstance(record, dict) or not isinstance(record.get("path"), str):
+            raise ValueError("Dataset manifest contains an invalid file record")
+        relative = Path(record["path"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Dataset manifest file paths must stay inside the corpus directory")
+        if relative.as_posix() in declared:
+            raise ValueError("Dataset manifest contains duplicate file paths")
+        declared[relative.as_posix()] = record
+    actual_paths = set()
+    for file_path in selected_files:
+        try:
+            relative = file_path.relative_to(root).as_posix()
+        except ValueError as error:
+            raise ValueError("Training files must remain inside the corpus directory") from error
+        actual_paths.add(relative)
+        record = declared.get(relative)
+        if record is None:
+            raise ValueError("Dataset manifest is missing training file: " + relative)
+        payload = file_path.read_bytes()
+        expected_size = record.get("size_bytes")
+        expected_sha = record.get("git_blob_sha1")
+        actual_sha = hashlib.sha1(b"blob " + str(len(payload)).encode("ascii") + b"\\0" + payload).hexdigest()
+        if expected_size != len(payload) or expected_sha != actual_sha:
+            raise ValueError("Dataset file integrity check failed: " + relative)
+    if actual_paths != set(declared):
+        raise ValueError("Dataset manifest must match the selected training files exactly")
+    return manifest
 
 
 def _read_teacher_jsonl(file_path: Path, tokenizer: ByteTokenizer) -> list[int]:
@@ -177,6 +249,7 @@ def train(args) -> dict:
             dropout=args.dropout,
         ).validate()
 
+    _validate_corpus_manifest(Path(args.data), getattr(args, "manifest", None))
     token_ids = _read_corpus(Path(args.data), ByteTokenizer())
     split = int(len(token_ids) * 0.9)
     train_tokens = torch.tensor(token_ids[:split], dtype=torch.long)
