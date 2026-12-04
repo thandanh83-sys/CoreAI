@@ -9,6 +9,7 @@ import {
   createUnifiedMemoryAdapter
 } from "./index.js";
 import { OPENMIND_ASSISTANT_NAME } from "../../foundation_models/identity.js";
+import { searchPublicWeb } from "../../knowledge_systems/web_search/index.js";
 
 function requiredId(value, name) {
   if (typeof value !== "string" || !/^[a-z0-9][a-z0-9._:-]{0,127}$/.test(value)) {
@@ -40,14 +41,36 @@ export async function runPersonalAssistant({
       if (!message) continue;
       if (["/exit", "/quit", "exit"].includes(message.toLocaleLowerCase())) break;
       try {
-        const result = await assistant.processText({
-          text: message,
-          scopeId,
-          actorId
-        });
-        output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\n\n");
+        let result;
+        if (message.toLocaleLowerCase().startsWith("/search ")) {
+          const query = message.slice(8).trim();
+          if (!query) {
+            output.write("Cú pháp: /search <từ khóa>\\n\\n");
+            continue;
+          }
+          const search = await searchPublicWeb({query, baseUrl: env.OPENMIND_SEARCH_URL});
+          if (!search.results.length) {
+            output.write("Không tìm thấy kết quả phù hợp cho: " + query + "\\n\\n");
+            continue;
+          }
+          result = await assistant.processText({
+            text: query,
+            evidence: search.results,
+            scopeId,
+            actorId
+          });
+          output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\\n");
+          output.write("Nguồn tham khảo:\\n");
+          for (const [index, source] of result.sources.entries()) {
+            output.write("[" + (index + 1) + "] " + source.title + " — " + source.url + "\\n");
+          }
+          output.write("\\n");
+        } else {
+          result = await assistant.processText({text: message, scopeId, actorId});
+          output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\\n\\n");
+        }
       } catch (error) {
-        output.write(OPENMIND_ASSISTANT_NAME + " error: " + (error?.code || error?.message || "LOCAL_ASSISTANT_FAILED") + "\n\n");
+        output.write(OPENMIND_ASSISTANT_NAME + " error: " + (error?.code || error?.message || "LOCAL_ASSISTANT_FAILED") + "\\n\\n");
       }
     }
     return { ok: true, memoryPath };
