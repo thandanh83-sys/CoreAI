@@ -14,7 +14,7 @@
 | Submodule gitlinks | 76 |
 | **Total recursive entries** | **13,384** |
 
-Of the 10,817 parent-repository file blobs, 9,671 are under `integrations/HybirdMoE/`. These are preserved imported project files, not 9,671 native OpenMind modules. The remaining 1,144 blobs are outside that integration boundary.
+Of the 10,817 parent-repository file blobs, 9,671 are under `integrations/HybirdMoE/`. These are preserved imported project files, not 9,671 native OpenMind modules. The remaining 1,146 blobs are outside that integration boundary.
 
 The 76 gitlinks are pinned child repositories. Their contents are not ordinary parent-repository blobs and must be inventoried separately. Preserve their paths, URLs, pinned commits and license/provenance metadata unless a dedicated submodule migration updates every consumer.
 
