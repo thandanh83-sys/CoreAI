@@ -21,6 +21,7 @@
     "om0:status": "python -m foundation_models.openmind_lm status --checkpoint ../artifacts/openmind-om0.pt",
     "test:assistant-loop": "node --test agent_systems/local_assistant_loop/tests/LocalAssistantLoop.test.js",
     "training:backends": "python foundation_models/training_backend_adapter.py status --repo-root ..",
-    "training:validate": "python foundation_models/training_backend_adapter.py validate --repo-root .. --config ../configs/training/olmo-smoke.json"
+    "training:validate": "python foundation_models/training_backend_adapter.py validate --repo-root .. --config ../configs/training/olmo-smoke.json",
+    "ai:assistant": "node agent_systems/local_assistant_loop/cli.js"
   }
 }
