@@ -40,7 +40,7 @@ The earlier first-party experiment at `integrations/HybirdMoE/core/` contains a 
 4. Do not switch the default runtime until the hybrid worker, checkpoint contract, provider, CLI, tests and offline acceptance all work together.
 5. Do not claim the model is trained or capable until a real from-scratch training run and independent evaluation are recorded.
 
-The current runtime remains fail-closed on the local OpenMind checkpoint. This migration plan does not claim that the hybrid model has already replaced the active runtime.
+The current runtime remains fail-closed on the local OpenMind checkpoint. Multi-model Solver/Reviewer composition has also been retired; external provider factories and secondary model orchestration fail closed. See [Single-Model Runtime Policy](HYBRID_SOLVER_REVIEWER.md). This migration plan does not claim that the hybrid model has already replaced the active runtime.
 
 ## 3. External model and API boundary
 
