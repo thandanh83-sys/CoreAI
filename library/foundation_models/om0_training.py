@@ -145,7 +145,8 @@ def _read_teacher_jsonl(file_path: Path, tokenizer: ByteTokenizer) -> list[int]:
 
     return token_ids if approved_count else []
 
-def _read_corpus(data_path: Path, tokenizer: ByteTokenizer) -> list[int]:
+def _read_corpus_documents(data_path: Path, tokenizer: ByteTokenizer) -> list[tuple[str, list[int]]]:
+    """Read each independently sourced file as a separate split unit."""
     if not data_path.exists():
         raise FileNotFoundError(f"Training corpus does not exist: {data_path}")
     if data_path.is_file():
@@ -157,19 +158,25 @@ def _read_corpus(data_path: Path, tokenizer: ByteTokenizer) -> list[int]:
     if not files:
         raise ValueError("No .txt or .jsonl training files found in the supplied corpus directory")
 
-    token_ids: list[int] = []
+    documents: list[tuple[str, list[int]]] = []
     for file_path in files:
         if file_path.suffix.lower() == ".jsonl":
-            token_ids.extend(_read_teacher_jsonl(file_path, tokenizer))
-            continue
-        text = file_path.read_text(encoding="utf-8")
-        if text.strip():
-            token_ids.extend(tokenizer.encode(text))
-    if not token_ids:
+            token_ids = _read_teacher_jsonl(file_path, tokenizer)
+        else:
+            text = file_path.read_text(encoding="utf-8")
+            token_ids = tokenizer.encode(text) if text.strip() else []
+        if token_ids:
+            documents.append((file_path.as_posix(), token_ids))
+    if not documents:
         raise ValueError(
             "No usable training text found. Teacher JSONL rows must be manually reviewed and marked approved."
         )
-    return token_ids
+    return documents
+
+
+def _read_corpus(data_path: Path, tokenizer: ByteTokenizer) -> list[int]:
+    """Compatibility helper returning a flattened stream; training uses document units."""
+    return [token for _, document in _read_corpus_documents(data_path, tokenizer) for token in document]
 
 
 def _choose_device(requested: str):
@@ -249,13 +256,29 @@ def train(args) -> dict:
             dropout=args.dropout,
         ).validate()
 
-    _validate_corpus_manifest(Path(args.data), getattr(args, "manifest", None))
-    token_ids = _read_corpus(Path(args.data), ByteTokenizer())
-    split = int(len(token_ids) * 0.9)
-    train_tokens = torch.tensor(token_ids[:split], dtype=torch.long)
-    validation_tokens = torch.tensor(token_ids[split:], dtype=torch.long)
+    manifest = _validate_corpus_manifest(Path(args.data), getattr(args, "manifest", None))
+    documents = _read_corpus_documents(Path(args.data), ByteTokenizer())
+    if len(documents) < 2:
+        raise ValueError(
+            "Document-level validation requires at least two independent source files. "
+            "Split the corpus into separate source documents; do not split one document "
+            "into random token windows because that leaks source content across validation."
+        )
+    random.Random(args.seed).shuffle(documents)
+    validation_count = max(1, int(round(len(documents) * 0.1)))
+    validation_documents = documents[:validation_count]
+    train_documents = documents[validation_count:]
+    train_ids = [token for _, document in train_documents for token in document]
+    validation_ids = [token for _, document in validation_documents for token in document]
+    token_ids = train_ids + validation_ids
+    train_tokens = torch.tensor(train_ids, dtype=torch.long)
+    validation_tokens = torch.tensor(validation_ids, dtype=torch.long)
     if train_tokens.numel() <= sequence_length + 1 or validation_tokens.numel() <= sequence_length + 1:
-        raise ValueError("Corpus must contain enough tokens for 90% training and 10% validation")
+        raise ValueError(
+            "Train and validation document groups must each contain more than "
+            "sequence_length + 1 byte tokens. Add more independent source documents "
+            "or use a smaller --seq-len."
+        )
 
     if resume_checkpoint is None:
         model = OpenMindDecoderLM(config).to(device)
@@ -302,6 +325,10 @@ def train(args) -> dict:
         + "; train=" + format(train_tokens.numel(), ",")
         + "; validation=" + format(validation_tokens.numel(), ",")
         + "; sequence_length=" + str(sequence_length)
+        + "; source_documents=" + str(len(documents))
+        + "; train_documents=" + str(len(train_documents))
+        + "; validation_documents=" + str(len(validation_documents))
+        + "; dataset_id=" + str(manifest.get("dataset_id", "unspecified"))
         + "; position_embedding=" + config.position_embedding_type
         + "; query_heads=" + str(config.n_heads)
         + "; key_value_heads=" + str(config.effective_kv_heads)
@@ -344,6 +371,12 @@ def train(args) -> dict:
                         "architecture": "om0-rope-gqa" if config.position_embedding_type == "rotary" else "om0-learned-position",
                         "created_by": "OpenMind OM-0",
                         "continued_from": str(args.resume) if args.resume else None,
+                        "dataset_id": manifest.get("dataset_id"),
+                        "source_document_count": len(documents),
+                        "train_document_count": len(train_documents),
+                        "validation_document_count": len(validation_documents),
+                        "split_seed": args.seed,
+                        "split_strategy": "document-level-v1",
                     },
                 }
                 torch.save(checkpoint, output_path)
