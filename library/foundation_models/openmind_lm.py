@@ -40,6 +40,10 @@ def build_parser():
     train_parser.add_argument("--rope-theta", type=float, default=10000.0)
     train_parser.add_argument("--dropout", type=float, default=0.1)
     train_parser.add_argument("--batch-size", type=int, default=16)
+    train_parser.add_argument(
+        "--grad-accumulation", type=int, default=1,
+        help="Micro-batches per optimizer step; increases effective batch size without holding all samples in memory",
+    )
     train_parser.add_argument("--learning-rate", type=float, default=3e-4)
     train_parser.add_argument("--grad-clip", type=float, default=1.0)
     train_parser.add_argument("--eval-every", type=int, default=100)
@@ -67,8 +71,8 @@ def build_parser():
 def main(argv: list[str] | None = None):
     args = build_parser().parse_args(argv)
     if args.command == "train":
-        if args.steps < 1 or args.batch_size < 1 or args.eval_every < 1:
-            raise SystemExit("steps, batch-size and eval-every must be positive")
+        if args.steps < 1 or args.batch_size < 1 or args.grad_accumulation < 1 or args.eval_every < 1:
+            raise SystemExit("steps, batch-size, grad-accumulation and eval-every must be positive")
         if (args.seq_len is not None and args.seq_len < 8) or args.grad_clip <= 0 or args.learning_rate <= 0:
             raise SystemExit("sequence length, grad-clip and learning-rate must be positive")
         if args.kv_heads < 1 or args.heads % args.kv_heads:
