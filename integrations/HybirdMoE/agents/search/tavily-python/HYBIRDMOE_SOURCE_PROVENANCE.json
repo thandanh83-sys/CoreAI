@@ -1,0 +1,9 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_repository": "tavily-ai/tavily-python",
+  "source_commit": "46505f119e6ac0f30d63a4dce0ed9f923705ad97",
+  "source_url": "https://github.com/tavily-ai/tavily-python/tree/46505f119e6ac0f30d63a4dce0ed9f923705ad97",
+  "ownership": "Third-party source copy; original license, attribution, and source identity retained.",
+  "mirrored_files": 30,
+  "contains_external_service_client": true
+}

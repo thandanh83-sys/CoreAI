@@ -1,0 +1,20 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_url": "https://github.com/langchain-ai/langgraph",
+  "source_commit": "8f3d009ae01c640eba5c39c9b52ba1b89069ecdd",
+  "ownership": "third-party-source; not re-licensed as HybirdMoE",
+  "license_and_notice_files": [
+    "LICENSE",
+    "libs/checkpoint-postgres/LICENSE",
+    "libs/checkpoint-sqlite/LICENSE",
+    "libs/checkpoint/LICENSE",
+    "libs/cli/LICENSE",
+    "libs/cli/js-examples/LICENSE",
+    "libs/langgraph/LICENSE",
+    "libs/prebuilt/LICENSE",
+    "libs/sdk-py/LICENSE"
+  ],
+  "git_lfs_pointer_files_not_downloaded": 0,
+  "nested_submodule_gitlinks_not_materialized": {},
+  "working_tree_bytes_excluding_lfs_pointer_files": 14201098
+}

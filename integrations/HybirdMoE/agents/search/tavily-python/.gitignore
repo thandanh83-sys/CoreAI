@@ -1,0 +1,16 @@
+# Build artifacts
+build/
+dist/
+.egg
+*.egg-info/
+
+# Cache
+__pycache__/
+.pytest_cache/
+
+# Other
+.DS_Store
+.env
+venv/
+test_local.py
+test_local_suite.py
