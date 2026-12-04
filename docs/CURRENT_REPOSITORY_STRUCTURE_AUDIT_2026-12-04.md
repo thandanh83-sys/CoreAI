@@ -2,19 +2,19 @@
 
 - Date: 2026-12-04
 - Branch inspected: `main`
-- Tree snapshot commit: `6b1e03a5cae9908767c50e5f904e2a5399785b5e` (complete live tree before this audit refresh)
+- Tree snapshot commit: `073dd7dcf62e1fd54ef5accef67c8b788b95faca` (complete live tree before this audit refresh)
 - Recursive Git tree: complete; GitHub reported `truncated: false`
 
 ## Verified live-tree inventory
 
 | Entry type | Count |
 |---|---:|
-| File blobs | 10,815 |
+| File blobs | 10,817 |
 | Directory entries | 2,491 |
 | Submodule gitlinks | 76 |
-| **Total recursive entries** | **13,382** |
+| **Total recursive entries** | **13,384** |
 
-Of the 10,815 parent-repository file blobs, 9,671 are under `integrations/HybirdMoE/`. These are preserved imported project files, not 9,671 native OpenMind modules. The remaining 1,144 blobs are outside that integration boundary.
+Of the 10,817 parent-repository file blobs, 9,671 are under `integrations/HybirdMoE/`. These are preserved imported project files, not 9,671 native OpenMind modules. The remaining 1,144 blobs are outside that integration boundary.
 
 The 76 gitlinks are pinned child repositories. Their contents are not ordinary parent-repository blobs and must be inventoried separately. Preserve their paths, URLs, pinned commits and license/provenance metadata unless a dedicated submodule migration updates every consumer.
 
@@ -32,13 +32,13 @@ Counts are grouped by the first path segment in the complete recursive tree. Roo
 | `configs/` | 12 |
 | `css/` | 1 |
 | `deploy/` | 30 |
-| `docs/` | 77 |
+| `docs/` | 78 |
 | `experiments/` | 13 |
 | `experts/` | 2 |
 | `integrations/` | 9,671 |
 | `js/` | 1 |
 | `knowledge/` | 1 |
-| `library/` | 428 |
+| `library/` | 429 |
 | `pages/` | 5 |
 | `playbooks/` | 2 |
 | `prompts/` | 31 |
