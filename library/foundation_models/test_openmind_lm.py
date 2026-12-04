@@ -125,6 +125,13 @@ class LocalTeacherPipelineTests(unittest.TestCase):
         self.assertEqual(args.resume, "artifacts/openmind-om0.pt")
         self.assertIsNone(args.seq_len)
 
+    def test_training_cli_exposes_gradient_accumulation(self):
+        from openmind_lm import build_parser
+        args = build_parser().parse_args([
+            "train", "--data", "training-data", "--grad-accumulation", "4"
+        ])
+        self.assertEqual(args.grad_accumulation, 4)
+
     def test_teacher_registry_does_not_expose_remote_teacher_backends(self):
         from teacher_data_pipeline import load_teacher_registry
         teachers = load_teacher_registry()
