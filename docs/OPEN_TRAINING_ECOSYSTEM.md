@@ -2,6 +2,8 @@
 
 > Mục tiêu: phân biệt dự án công khai mã huấn luyện với dự án chỉ phát hành trọng số, đồng thời chọn đúng tài liệu tham khảo cho việc phát triển và huấn luyện OM-0.
 
+> **OpenMind policy:** This page is a research bibliography only. None of the external models, checkpoints, hosted inference APIs, datasets or training frameworks listed here is a canonical OpenMind backend. The active training path is OpenMind-native only; external resources require separate license/security review and must never be represented as OpenMind-owned.
+
 ## Tóm tắt
 
 Không có một nhãn đơn giản nào đủ để kết luận một hệ thống AI là “mở hoàn toàn”. Cần kiểm tra riêng ít nhất sáu thành phần:
