@@ -32,3 +32,6 @@ deploy/host-adapter/index.mjs
 
 # Private local assistant memory and runtime state
 .openmind/
+
+# Local SearXNG secret (never commit)
+deploy/search/.env
