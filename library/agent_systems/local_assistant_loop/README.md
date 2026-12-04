@@ -10,7 +10,7 @@ Local assistant loop nối native OM-0 generation với context và memory adapt
 
 Text flow: validate scope/actor identifiers → lexical memory recall (nếu host cung cấp memory) → native OM-0 generation → persist exchange (nếu host bật memory).
 
-CLI ai:chat hiện dùng GenerativeConversation và giữ history trong RAM của tiến trình. Nó chưa tự động dùng ledger bền vững. Hướng dẫn nối UnifiedMemory và chạy host assistant nằm tại docs/OPENMIND_PERSONAL_ASSISTANT_SETUP.md.
+CLI ai:chat hiện dùng GenerativeConversation và giữ history trong RAM của tiến trình. Lệnh ai:assistant đã nối UnifiedMemory vào loop và lưu ledger cục bộ tại ~/.openmind/memory.json (có thể đổi bằng OPENMIND_MEMORY_PATH). Hướng dẫn nằm tại docs/OPENMIND_PERSONAL_ASSISTANT_SETUP.md.
 
 ## Giọng nói
 
