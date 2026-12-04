@@ -25,6 +25,7 @@ Thành phần:
 python -m pip install torch
 python library/foundation_models/openmind_lm.py train \
   --data ./training-data/om0 \
+  --manifest ./training-data/om0/manifest.json \
   --output ./artifacts/openmind-om0.pt \
   --steps 1000
 
@@ -35,7 +36,7 @@ npm --prefix library run ai:health
 npm --prefix library run ai:chat
 ~~~
 
-Teacher data có thể được tạo từ OM-0 local và luôn ở trạng thái pending-review cho tới khi con người duyệt. Đây là self-distillation nghiên cứu, không phải nguồn teacher độc lập.
+Mọi corpus phải có `manifest.json` khớp hash từng file, quyền huấn luyện và privacy review được phê duyệt. Corpus mẫu hiện tại trong `training-data/om0/` chưa có nguồn/giấy phép được xác minh nên pipeline sẽ từ chối huấn luyện. Teacher data tạo từ OM-0 local cũng phải được duyệt thủ công trước khi dùng. Đây là self-distillation nghiên cứu, không phải nguồn teacher độc lập.
 
 ## Trạng thái
 
