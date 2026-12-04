@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "dataset_id": "openmind-local-educational-corpus",
+  "display_name": "OpenMind Local Educational Corpus",
+  "purpose": [
+    "local smoke tests after rights review",
+    "candidate text-model training only after explicit approval"
+  ],
+  "source_description": "Nine short subject files currently stored in the repository. The repository does not yet document their individual authorship, original sources, licenses, or redistribution rights.",
+  "language_scope": [
+    "Vietnamese",
+    "English"
+  ],
+  "provenance_status": "undocumented",
+  "rights_status": "pending-review",
+  "privacy_review_status": "pending-review",
+  "provenance_reviewed": false,
+  "privacy_reviewed": false,
+  "training_allowed": false,
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "integrity_algorithm": "git-blob-sha1",
+  "files": [
+    {
+      "path": "biology.txt",
+      "size_bytes": 2891,
+      "git_blob_sha1": "9cb771d317370f7604fdb9cc30a3b2b532634cf9",
+      "content_review": "pending",
+      "rights_review": "pending"
+    },
+    {
+      "path": "chemistry.txt",
+      "size_bytes": 2818,
+      "git_blob_sha1": "06d1bedc3b00e2545d8ba11ae37551017f05e3e5",
+      "content_review": "pending",
+      "rights_review": "pending"
+    },
+    {
+      "path": "english.txt",
+      "size_bytes": 2331,
+      "git_blob_sha1": "0031e65fa7776b5221da644c1e57a5877fe8228b",
+      "content_review": "pending",
+      "rights_review": "pending"
+    },
+    {
+      "path": "general_knowledge.txt",
+      "size_bytes": 6975,
+      "git_blob_sha1": "ed130010f156148752c4c8e1fcbab8bb9c98c428",
+      "content_review": "pending",
+      "rights_review": "pending"
+    },
+    {
+      "path": "literature.txt",
+      "size_bytes": 3159,
+      "git_blob_sha1": "183251df8a93754e408df66cb148661d35c661ca",
+      "content_review": "pending",
+      "rights_review": "pending"
+    },
+    {
+      "path": "mathematics.txt",
+      "size_bytes": 2778,
+      "git_blob_sha1": "c4c21e01d7f43e01d06fb3888587519e1b9893c9",
+      "content_review": "pending",
+      "rights_review": "pending"
+    },
+    {
+      "path": "physics.txt",
+      "size_bytes": 3063,
+      "git_blob_sha1": "30093272e576d9b7a0510eca60c7ee3d8d1d16db",
+      "content_review": "pending",
+      "rights_review": "pending"
+    },
+    {
+      "path": "programming.txt",
+      "size_bytes": 2916,
+      "git_blob_sha1": "74eae64c1d0f4405e325aa8a7ec78bf5d695cbfc",
+      "content_review": "pending",
+      "rights_review": "pending"
+    },
+    {
+      "path": "reasoning.txt",
+      "size_bytes": 3191,
+      "git_blob_sha1": "d51ff4b7ed18102776b5c26f368a73003e37fdfd",
+      "content_review": "pending",
+      "rights_review": "pending"
+    }
+  ]
+}
