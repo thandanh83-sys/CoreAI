@@ -257,6 +257,9 @@ def train(args) -> dict:
         ).validate()
 
     manifest = _validate_corpus_manifest(Path(args.data), getattr(args, "manifest", None))
+    dataset_fingerprint = hashlib.sha256(
+        json.dumps(manifest.get("files", []), sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
     documents = _read_corpus_documents(Path(args.data), ByteTokenizer())
     if len(documents) < 2:
         raise ValueError(
@@ -301,6 +304,9 @@ def train(args) -> dict:
             best_validation_loss = float(training_state.get("best_validation_loss", float("inf")))
         except (TypeError, ValueError):
             best_validation_loss = float("inf")
+        if training_state.get("dataset_fingerprint") != dataset_fingerprint:
+            best_validation_loss = float("inf")
+            print("Dataset fingerprint changed or is absent; resetting the previous best validation loss.")
         print(
             "Resuming OM-0 from " + str(args.resume) + " at step " + str(start_step)
             + "; optimizer_state="
@@ -377,6 +383,7 @@ def train(args) -> dict:
                         "validation_document_count": len(validation_documents),
                         "split_seed": args.seed,
                         "split_strategy": "document-level-v1",
+                        "dataset_fingerprint": dataset_fingerprint,
                     },
                 }
                 torch.save(checkpoint, output_path)
