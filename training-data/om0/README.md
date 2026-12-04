@@ -4,7 +4,7 @@ This directory contains nine small Vietnamese/English educational text files cov
 
 ## Current review status
 
-<badge>Not approved for training</badge>
+**Status: NOT APPROVED FOR TRAINING**
 
 The repository does not yet record the author/source and exact license or permission for each file. The files are therefore marked `provenance_status=undocumented`, `rights_status=pending-review`, `privacy_review_status=pending-review` and `training_allowed=false`.
 
