@@ -106,7 +106,7 @@ export async function createOpenMindRuntime(options = {}) {
     conversation: selectedCore.getService("generativeConversation"),
     generativeAI: selectedCore.getService("generativeAI"),
     config: Object.freeze({
-      model: config.model, checkpointPath: config.checkpointPath,
+      model: config.model, modelDisplayName: config.modelDisplayName, checkpointPath: config.checkpointPath,
       pythonExecutable: config.pythonExecutable, device: config.device,
       timeoutMs: config.timeoutMs, maxTokens: config.maxTokens,
       backend: "openmind-native-stdio", networkAccess: false
