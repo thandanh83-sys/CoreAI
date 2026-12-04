@@ -1,3 +1,5 @@
+import {isIP} from "node:net";
+
 const ALLOWED_CATEGORIES = new Set(["general", "news", "science", "it"]);
 const ALLOWED_TIME_RANGES = new Set(["", "day", "month", "year"]);
 const MAX_RESULTS = 8;
@@ -13,12 +15,20 @@ function normalizeBaseUrl(value) {
   return url;
 }
 
+function isPublicResultHost(hostname) {
+  const host = hostname.toLowerCase().replace(/^\\[|\\]$/gu, "");
+  if (isIP(host)) return false;
+  if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") ||
+      host.endsWith(".internal") || host.endsWith(".test") || host.endsWith(".invalid")) return false;
+  return true;
+}
+
 function normalizeResult(item) {
   if (!item || typeof item !== "object") return null;
   let url;
   try { url = new URL(String(item.url || "")); }
   catch { return null; }
-  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) return null;
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || !isPublicResultHost(url.hostname)) return null;
   return {
     title: String(item.title || "").slice(0, 500),
     url: url.href.slice(0, 2000),
