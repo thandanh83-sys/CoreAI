@@ -70,3 +70,26 @@ test("loop refuses missing speech adapters and invalid model output", async () =
   const invalid = createLocalAssistantLoop({generate: async () => ""});
   await assert.rejects(invalid.processText({text: "hi", scopeId: "tenant-a", actorId: "user-a"}), error => error.code === "ASSISTANT_EMPTY_MODEL_RESPONSE");
 });
+
+
+test("untrusted web evidence is passed as evidence, while memory stores only the user's question", async () => {
+  const backing = fakeMemory();
+  const memory = createUnifiedMemoryAdapter(backing);
+  let request;
+  const loop = createLocalAssistantLoop({
+    generate: async value => { request = value; return {text: "Theo nguồn tham khảo."}; },
+    memory
+  });
+  const result = await loop.processText({
+    text: "Tìm thông tin về OpenMind",
+    evidence: [{title: "Tài liệu", url: "https://example.org/docs", snippet: "Nội dung tham khảo"}],
+    scopeId: "tenant-a",
+    actorId: "user-a"
+  });
+  assert.match(request.messages.at(-1).content, /KẾT QUẢ TÌM KIẾM INTERNET/);
+  assert.match(request.messages.at(-1).content, /https:\/\/example\.org\/docs/);
+  assert.equal(backing.facts.length, 1);
+  assert.match(backing.facts[0].value, /Tìm thông tin về OpenMind/);
+  assert.doesNotMatch(backing.facts[0].value, /Nội dung tham khảo/);
+  assert.equal(result.sources.length, 1);
+});
