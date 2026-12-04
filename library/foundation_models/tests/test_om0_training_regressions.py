@@ -1,4 +1,6 @@
 """Regression tests for OM-0 training utilities."""
+import hashlib
+import json
 import sys
 import tempfile
 import unittest
@@ -10,6 +12,79 @@ import om0_training
 
 
 class OM0TrainingUtilityRegressionTests(unittest.TestCase):
+    def _write_approved_manifest(self, root, content=b"OpenMind training sample. " * 40):
+        corpus = root / "corpus.txt"
+        corpus.write_bytes(content)
+        blob_sha = hashlib.sha1(
+            b"blob " + str(len(content)).encode("ascii") + b"\\0" + content
+        ).hexdigest()
+        manifest = {
+            "schema_version": 1,
+            "dataset_id": "test-corpus",
+            "training_allowed": True,
+            "provenance_reviewed": True,
+            "rights_status": "approved",
+            "privacy_reviewed": True,
+            "privacy_review_status": "approved",
+            "license": "Test permission documented for unit test only",
+            "permitted_uses": ["model-training"],
+            "reviewed_by": "unit-test",
+            "reviewed_at": "2026-12-04T00:00:00Z",
+            "files": [{
+                "path": "corpus.txt",
+                "size_bytes": len(content),
+                "git_blob_sha1": blob_sha
+            }]
+        }
+        (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        return corpus
+
+    def test_training_corpus_requires_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "corpus.txt").write_text("sample text", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "requires a manifest.json"):
+                om0_training._validate_corpus_manifest(root)
+
+    def test_pending_rights_manifest_is_not_trainable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "corpus.txt").write_text("sample text", encoding="utf-8")
+            (root / "manifest.json").write_text(json.dumps({
+                "schema_version": 1,
+                "training_allowed": False,
+                "provenance_reviewed": False,
+                "rights_status": "pending-review",
+                "privacy_reviewed": False,
+                "privacy_review_status": "pending-review",
+                "files": []
+            }), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "does not explicitly allow model training"):
+                om0_training._validate_corpus_manifest(root)
+
+    def test_manifest_hash_mismatch_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            corpus = root / "corpus.txt"
+            corpus.write_text("changed after manifest", encoding="utf-8")
+            manifest = {
+                "schema_version": 1, "training_allowed": True,
+                "provenance_reviewed": True, "rights_status": "approved",
+                "privacy_reviewed": True, "privacy_review_status": "approved",
+                "license": "documented permission", "permitted_uses": ["model-training"],
+                "reviewed_by": "reviewer", "reviewed_at": "2026-12-04",
+                "files": [{"path": "corpus.txt", "size_bytes": corpus.stat().st_size, "git_blob_sha1": "0" * 40}]
+            }
+            (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "integrity check failed"):
+                om0_training._validate_corpus_manifest(root)
+
+    def test_approved_manifest_accepts_exact_file_set(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._write_approved_manifest(root)
+            result = om0_training._validate_corpus_manifest(root)
+            self.assertEqual(result["dataset_id"], "test-corpus")
     @unittest.skipIf(om0_training.torch is None, "PyTorch is not installed")
     def test_batch_sampler_includes_last_valid_start(self):
         torch = om0_training.torch
