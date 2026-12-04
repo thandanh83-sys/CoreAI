@@ -10,6 +10,7 @@ import {
 } from "./index.js";
 import { OPENMIND_ASSISTANT_NAME } from "../../foundation_models/identity.js";
 import { searchPublicWeb } from "../../knowledge_systems/web_search/index.js";
+import { calculateExpression } from "../../capabilities/calculation/index.js";
 
 function requiredId(value, name) {
   if (typeof value !== "string" || !/^[a-z0-9][a-z0-9._:-]{0,127}$/.test(value)) {
@@ -42,7 +43,11 @@ export async function runPersonalAssistant({
       if (["/exit", "/quit", "exit"].includes(message.toLocaleLowerCase())) break;
       try {
         let result;
-        if (message.toLocaleLowerCase().startsWith("/search ")) {
+        if (message.toLocaleLowerCase().startsWith("/calc ")) {
+          const expression = message.slice(6).trim();
+          const calculation = calculateExpression(expression);
+          output.write("Kết quả: " + calculation.value + "\\n\\n");
+        } else if (message.toLocaleLowerCase().startsWith("/search ")) {
           const query = message.slice(8).trim();
           if (!query) {
             output.write("Cú pháp: /search <từ khóa>\n\n");
