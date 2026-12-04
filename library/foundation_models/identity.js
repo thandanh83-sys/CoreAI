@@ -18,7 +18,7 @@ export function resolveOpenMindModelId(value) {
   const normalized = value.trim().toLocaleLowerCase("vi-VN");
   const modelId = MODEL_ALIASES.get(normalized);
   if (!modelId) {
-    throw new Error("Only Mộc, the locally installed OpenMind model, is supported by the native runtime.");
+    throw new Error("Only the locally installed OpenMind OM-0 model (Mộc) is supported by the native runtime.");
   }
   return modelId;
 }
