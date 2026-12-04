@@ -45,6 +45,7 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 | [Unified Runtime HLD](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | Luồng request, policy, audit và execution |
 | [Native local runtime](docs/AI_GENERATIVE_RUNTIME.md) | Cấu hình worker OM-0 và chạy AI cục bộ |
 | [Mộc identity decision](docs/OPENMIND_IDENTITY_DECISION.md) | Tên gọi của bộ não duy nhất và quy tắc một model |
+| [Local Web Search](deploy/search/README.md) | Tìm kiếm Internet qua SearXNG local, không dùng API AI |
 | [Personal Assistant Setup](docs/OPENMIND_PERSONAL_ASSISTANT_SETUP.md) | Chuẩn bị máy, huấn luyện OM-0, bộ nhớ local và nghiệm thu offline |
 | [OpenMind Native Training](docs/OPENMIND_TRAINING_INTEGRATION.md) | Pipeline huấn luyện bản địa duy nhất của OpenMind |
 | [Training ecosystem references](docs/OPEN_TRAINING_ECOSYSTEM.md) | Tài liệu nghiên cứu bên ngoài, không phải model/backend của OpenMind |
@@ -94,6 +95,7 @@ Các thành phần nền tảng:
 - OpenMind không cung cấp giao diện chat trên trình duyệt và không phải dịch vụ AI dạng website.
 - `index.html` chỉ là trang thông tin dự án; nó không khởi chạy hoặc gọi mô hình.
 - Giao diện chat web cũ đã được loại khỏi sản phẩm. Luồng sử dụng hiện tại là CLI cục bộ; Node.js khởi chạy worker Python/PyTorch qua pipe riêng khi cần suy luận.
+- Lệnh `/search <từ khóa>` truy vấn SearXNG local để trả kết quả Internet. Đây là tìm kiếm web thông thường, không phải gọi AI API; kết quả hiện được hiển thị trực tiếp, chưa được Mộc tự động tổng hợp trong CLI.
 - Worker chạy như tiến trình nền trong phiên làm việc, không mở cổng model HTTP. Một dịch vụ daemon luôn bật cùng hệ điều hành chưa được triển khai.
 
 ## Huấn luyện và dữ liệu
