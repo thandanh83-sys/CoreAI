@@ -2,6 +2,10 @@ name: Import all HybirdMoE files and checkpoints into OpenMind main
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-hybirdmoe.yml'
 
 permissions:
   contents: write
@@ -15,17 +19,6 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     steps:
-      - name: Require read access to the private HybirdMoE repository
-        shell: bash
-        env:
-          HYBIRDMOE_READ_TOKEN: ${{ secrets.HYBIRDMOE_READ_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -z "$HYBIRDMOE_READ_TOKEN" ]; then
-            echo "::error::Add a rotated, read-only HYBIRDMOE_READ_TOKEN secret in OpenMind Settings > Secrets and variables > Actions, then run this workflow again."
-            exit 1
-          fi
-
       - name: Checkout OpenMind main
         uses: actions/checkout@v4
         with:
@@ -34,12 +27,12 @@ jobs:
           lfs: false
           fetch-depth: 0
 
-      - name: Checkout private HybirdMoE main and download all Git LFS objects
+      - name: Checkout public HybirdMoE main and download all Git LFS objects
         uses: actions/checkout@v4
         with:
           repository: thandanh83-sys/HybirdMoE
           ref: main
-          token: ${{ secrets.HYBIRDMOE_READ_TOKEN }}
+          token: ${{ github.token }}
           path: hybirdmoe-source
           lfs: true
           submodules: false
