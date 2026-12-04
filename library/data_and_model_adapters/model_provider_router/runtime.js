@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createNativeOM0Provider } from "./native-om0-provider.js";
+import { OPENMIND_ASSISTANT_NAME, OPENMIND_MODEL_ID, resolveOpenMindModelId } from "../../foundation_models/identity.js";
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPOSITORY_ROOT = path.resolve(MODULE_DIR, "../../..");
@@ -24,10 +25,7 @@ export function resolveOpenMindRuntimeConfig(env = process.env) {
   if (env.OPENMIND_HYBRID_MOE === "true") {
     throw new Error("Hybrid MoE HTTP inference is disabled. The active inference engine is native OM-0.");
   }
-  const model = nonEmpty(env.OPENMIND_MODEL) ? env.OPENMIND_MODEL.trim() : "openmind-om0";
-  if (model !== "openmind-om0") {
-    throw new Error("Only the locally installed OpenMind OM-0 model is supported by the native runtime.");
-  }
+  const model = resolveOpenMindModelId(env.OPENMIND_MODEL || OPENMIND_MODEL_ID);
   const checkpointPath = path.resolve(
     nonEmpty(env.OPENMIND_CHECKPOINT_PATH) ? env.OPENMIND_CHECKPOINT_PATH.trim() : DEFAULT_CHECKPOINT
   );
@@ -45,7 +43,7 @@ export function resolveOpenMindRuntimeConfig(env = process.env) {
     throw new RangeError("OPENMIND_MAX_TOKENS must be between 1 and 4096.");
   }
   return Object.freeze({
-    model, checkpointPath, pythonExecutable, device, timeoutMs, maxTokens,
+    model, modelDisplayName: OPENMIND_ASSISTANT_NAME, checkpointPath, pythonExecutable, device, timeoutMs, maxTokens,
     backend: "openmind-native-stdio", networkAccess: false
   });
 }
@@ -73,8 +71,7 @@ export async function createOpenMindRuntime(options = {}) {
   }
 
   const defaults = resolveOpenMindRuntimeConfig(env);
-  const selectedModel = model || defaults.model;
-  if (selectedModel !== "openmind-om0") throw new Error("Only openmind-om0 is enabled in the native inference runtime.");
+  const selectedModel = resolveOpenMindModelId(model || defaults.model);
   const config = {
     ...defaults,
     model: selectedModel,
