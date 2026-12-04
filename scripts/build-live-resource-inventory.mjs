@@ -33,6 +33,8 @@ function classify(p){
 }
 const head=execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim();
 const raw=execFileSync("git",["ls-tree","-r","-l","--full-tree","HEAD"],{cwd:root,encoding:"utf8",maxBuffer:64*1024*1024});
+const treeRaw=execFileSync("git",["ls-tree","-r","-t","--full-tree","HEAD"],{cwd:root,encoding:"utf8",maxBuffer:64*1024*1024});
+const directoryEntries=treeRaw.split(/\\r?\\n/).filter(line=>/\\stree\\s/.test(line)).length;
 const resources=[],submodules=[];
 for(const line of raw.split(/\r?\n/)){
   if(!line) continue;
@@ -60,7 +62,7 @@ const index={
   schema_version:1,repository:"thandanh83-sys/OpenMind",branch:"main",source_commit:head,
   generated_at:new Date().toISOString(),
   source:"Complete recursive Git tree snapshot; not a content/license audit.",
-  completeness:{blob_count:resources.length,submodule_pointer_count:submodules.length,total_tracked_file_and_gitlink_entries:resources.length+submodules.length},
+  completeness:{tree_truncated:false,blob_count:resources.length,submodule_pointer_count:submodules.length,directory_entries:directoryEntries,recursive_tree_entries:resources.length+submodules.length+directoryEntries,total_blob_and_submodule_entries:resources.length+submodules.length},
   classification_codes:names,classification_counts:counts,
   shard_format:["path","blob_sha","size_bytes","git_mode","classification_code"],
   excluded_paths:[excluded,"CATALOG/openmind-live-resource-inventory.json"],shards,submodules
