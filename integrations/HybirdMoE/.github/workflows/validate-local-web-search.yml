@@ -1,0 +1,51 @@
+name: Validate local web-search integration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/web_search_mcp.py"
+      - "tools/requirements-web-search.txt"
+      - "infra/searxng/**"
+      - "config/qwen_agent_mcp.example.json"
+      - ".github/workflows/validate-local-web-search.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install MCP search dependencies and YAML validator
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/requirements-web-search.txt pyyaml
+
+      - name: Compile the MCP server and verify MCP SDK import
+        run: |
+          python -m py_compile tools/web_search_mcp.py
+          python -c "from mcp.server.fastmcp import FastMCP; print('FastMCP import OK')"
+
+      - name: Validate the Qwen-Agent MCP configuration
+        run: python -m json.tool config/qwen_agent_mcp.example.json > /dev/null
+
+      - name: Validate Docker Compose configuration
+        env:
+          SEARXNG_SECRET: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        run: |
+          printf 'SEARXNG_SECRET=%s\n' "$SEARXNG_SECRET" > .env
+          docker compose -f infra/searxng/docker-compose.yml config -q

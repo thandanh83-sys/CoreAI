@@ -1,0 +1,32 @@
+schema_version: 1
+dataset_id: openbmb/UltraData-Code
+source_url: https://huggingface.co/datasets/openbmb/UltraData-Code
+pinned_hub_revision: 8ce985cfd4522832c8b986e05968c87fffa0c66a
+purpose: code-and-algorithmic-reasoning-pretraining
+license: Apache-2.0-plus-upstream-component-terms
+modality:
+  - text
+  - tabular
+task_categories:
+  - text-generation
+publisher_reported_scale:
+  l2_tokens: 400000000000
+  l3_tokens: 150000000000
+  programming_languages: 11
+file_tree:
+  pattern: "*.parquet"
+  inspected_files: 1000
+  additional_matches: true
+  lower_bound_bytes: 1084755650731
+  exact_snapshot_total_verified: false
+download:
+  status: not-downloaded
+  patterns:
+    - data/**/*.parquet
+    - README.md
+    - LICENSE
+notes:
+  - Parquet contains structured text/code records; no images, audio or video data selected.
+  - Dataset card describes code curation, algorithmic relevance selection and task-oriented synthesis.
+  - Review component-level and upstream source licenses before use.
+  - File listing was paginated; byte total is a lower bound only.

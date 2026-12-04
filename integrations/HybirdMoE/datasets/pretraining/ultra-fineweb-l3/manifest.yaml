@@ -1,0 +1,28 @@
+schema_version: 1
+dataset_id: openbmb/Ultra-FineWeb-L3
+source_url: https://huggingface.co/datasets/openbmb/Ultra-FineWeb-L3
+pinned_hub_revision: bc3b1ba986fcaef6871b9790a413b16267c2de0f
+purpose: general-text-pretraining-high-quality-web
+license: Apache-2.0
+modality:
+  - text
+task_categories:
+  - text-generation
+publisher_reported_scale:
+  english_tokens: 400000000000
+  chinese_tokens: 200000000000
+file_tree:
+  pattern: "*.parquet"
+  inspected_files: 1000
+  additional_matches: true
+  lower_bound_bytes: 1077127948894
+  exact_snapshot_total_verified: false
+download:
+  status: not-downloaded
+  patterns:
+    - data/**/*.parquet
+    - README.md
+    - LICENSE
+notes:
+  - Dataset card describes L3 refinement using Q&A pair generation and multi-style rewriting.
+  - File listing was paginated; byte total is a lower bound only.

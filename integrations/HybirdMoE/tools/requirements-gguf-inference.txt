@@ -1,0 +1,2 @@
+# Local GGUF inference; install a platform-compatible wheel/build.
+llama-cpp-python>=0.3.8,<0.4

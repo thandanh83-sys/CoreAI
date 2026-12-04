@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hybirdmoe-web-search": {
+      "command": "python",
+      "args": ["tools/web_search_mcp.py"],
+      "env": {
+        "SEARXNG_URL": "http://127.0.0.1:8888"
+      }
+    }
+  }
+}

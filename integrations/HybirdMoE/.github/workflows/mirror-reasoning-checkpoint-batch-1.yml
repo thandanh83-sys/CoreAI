@@ -1,0 +1,53 @@
+name: Mirror selected reasoning checkpoint - batch 1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/mirror-reasoning-checkpoint-batch-1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hybirdmoe-reasoning-checkpoint-batch-1
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout main without downloading LFS objects
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Hugging Face Hub with Xet support
+        run: python -m pip install --upgrade "huggingface_hub[hf_xet]>=0.28"
+
+      - name: Download pinned model, split into Git LFS-safe objects, and hash
+        run: |
+          python tools/mirror_reasoning_checkpoint_batch.py \
+            --output-dir weights/published-checkpoints/deepseek-r1-0528-qwen3-8b-q4_k_m
+
+      - name: Track checkpoint parts with Git LFS
+        shell: bash
+        run: |
+          git lfs install --local
+          git lfs track "weights/published-checkpoints/deepseek-r1-0528-qwen3-8b-q4_k_m/*.part-*"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .gitattributes weights/published-checkpoints/deepseek-r1-0528-qwen3-8b-q4_k_m
+          git lfs ls-files
+          git diff --cached --stat
+          git commit -m "Add DeepSeek R1 Qwen3 8B reasoning checkpoint batch 1"
+          git push origin HEAD:main

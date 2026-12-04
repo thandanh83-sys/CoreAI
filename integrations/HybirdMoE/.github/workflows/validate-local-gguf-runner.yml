@@ -1,0 +1,26 @@
+name: Validate local GGUF runner
+
+on:
+  push:
+    paths:
+      - "tools/run_local_gguf.py"
+      - "tools/requirements-gguf-inference.txt"
+      - ".github/workflows/validate-local-gguf-runner.yml"
+  pull_request:
+    paths:
+      - "tools/run_local_gguf.py"
+      - "tools/requirements-gguf-inference.txt"
+      - ".github/workflows/validate-local-gguf-runner.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile runner
+        run: python -m py_compile tools/run_local_gguf.py
+      - name: Validate CLI without loading model runtime
+        run: python tools/run_local_gguf.py --help

@@ -1,0 +1,15 @@
+{
+  "record_type": "partial-vendored-third-party-source",
+  "source_repository": "zai-org/GLM-5",
+  "source_commit": "83c03d317378f86f0a012f7c4cd48b6243c7e69b",
+  "source_url": "https://github.com/zai-org/GLM-5/tree/83c03d317378f86f0a012f7c4cd48b6243c7e69b",
+  "ownership": "Third-party source; original license, copyright, and attribution remain with the publisher.",
+  "mirrored_files": 21,
+  "total_source_files": 22,
+  "omitted_files": [
+    {
+      "path": "resources/bench_52_lh.png",
+      "reason": "Binary transfer failed through the GitHub connector; not silently represented as present."
+    }
+  ]
+}

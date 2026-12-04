@@ -1,0 +1,53 @@
+name: Mirror tool-use LLM checkpoint - batch 2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/mirror-tooluse-checkpoint-batch-2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hybirdmoe-tooluse-checkpoint-batch-2
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout main without downloading existing LFS objects
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Hugging Face Hub and Xet support
+        run: python -m pip install --upgrade "huggingface_hub[hf_xet]>=0.28"
+
+      - name: Download pinned Qwen3 instruction model and split into LFS-safe parts
+        run: |
+          python tools/mirror_qwen3_agent_checkpoint_batch.py \
+            --output-dir weights/published-checkpoints/qwen3-4b-instruct-2507-q4_k_m
+
+      - name: Upload the binary objects through Git LFS
+        shell: bash
+        run: |
+          git lfs install --local
+          git lfs track "weights/published-checkpoints/qwen3-4b-instruct-2507-q4_k_m/*.part-*"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .gitattributes weights/published-checkpoints/qwen3-4b-instruct-2507-q4_k_m
+          git lfs ls-files
+          git diff --cached --stat
+          git commit -m "Add Qwen3 4B instruction and tool-use checkpoint batch 2"
+          git push origin HEAD:main

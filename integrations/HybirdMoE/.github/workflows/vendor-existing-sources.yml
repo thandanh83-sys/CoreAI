@@ -1,0 +1,67 @@
+name: Vendor pinned source repositories
+
+on:
+  push:
+    paths:
+      - ".github/workflows/vendor-existing-sources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vendor-pinned-sources-main
+  cancel-in-progress: false
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          submodules: false
+
+      - name: Configure source checkout
+        shell: bash
+        run: |
+          git config --global lfs.skipSmudge true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Materialize the existing pinned code repositories
+        shell: bash
+        env:
+          GIT_LFS_SKIP_SMUDGE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          mapfile -t paths < <(
+            git config -f .gitmodules --get-regexp '^submodule\..*\.path$' |
+            awk '$2 !~ /^weights\// { print $2 }'
+          )
+          if [[ ${#paths[@]} -eq 0 ]]; then
+            echo "No code-source submodules remain."
+            exit 0
+          fi
+
+          args=()
+          for path in "${paths[@]}"; do
+            args+=(--path "$path")
+          done
+
+          python tools/vendor_existing_sources.py --apply "${args[@]}"
+
+      - name: Commit materialized snapshots to main
+        shell: bash
+        run: |
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "No source changes were produced."
+            exit 0
+          fi
+          git add -A
+          git diff --cached --stat
+          git commit -m "Vendor all remaining pinned code sources into main"
+          git push origin HEAD:main

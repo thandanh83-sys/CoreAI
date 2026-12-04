@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-04",
+  "scope": "Text-only training and post-training datasets for causal LLMs. No image, OCR, vision-language, audio, speech or video corpora are selected.",
+  "storage_note": "Entries pin Hugging Face dataset commits and record the inspected file-tree status. Dataset data files are not copied into GitHub.",
+  "datasets": [
+    {
+      "id": "openbmb/Ultra-FineWeb-L3",
+      "purpose": "pretraining-general-high-quality-web-text",
+      "url": "https://huggingface.co/datasets/openbmb/Ultra-FineWeb-L3",
+      "revision": "bc3b1ba986fcaef6871b9790a413b16267c2de0f",
+      "revision_pinned": true,
+      "license": "Apache-2.0; review source dataset lineage and applicable component terms",
+      "modality": [
+        "text"
+      ],
+      "task_categories": [
+        "text-generation"
+      ],
+      "publisher_reported_scale": "400B+ English tokens and 200B+ Chinese tokens",
+      "file_pattern": "data/**/*.parquet",
+      "file_tree_inspection": {
+        "pattern": "*.parquet",
+        "files_inspected": 1000,
+        "additional_matches": true,
+        "lower_bound_bytes": 1077127948894,
+        "exact_snapshot_bytes_verified": false
+      },
+      "download_status": "not-downloaded",
+      "gated": false
+    },
+    {
+      "id": "openbmb/UltraData-Math",
+      "purpose": "pretraining-mathematical-reasoning",
+      "url": "https://huggingface.co/datasets/openbmb/UltraData-Math",
+      "revision": "fe10db8efd35597fd7fcff8ff576b5ec4ea5ff87",
+      "revision_pinned": true,
+      "license": "Apache-2.0; check licenses for upstream data sources",
+      "modality": [
+        "text"
+      ],
+      "task_categories": [
+        "text-generation"
+      ],
+      "publisher_reported_scale": "290B+ tokens: L1 170.5B, L2 33.7B, L3 88B",
+      "file_pattern": "data/**/*.parquet",
+      "file_tree_inspection": {
+        "pattern": "*.parquet",
+        "files_inspected": 1000,
+        "additional_matches": true,
+        "lower_bound_bytes": 242808623088,
+        "exact_snapshot_bytes_verified": false
+      },
+      "download_status": "not-downloaded",
+      "gated": false
+    },
+    {
+      "id": "openbmb/UltraData-Code",
+      "purpose": "pretraining-code-and-algorithmic-reasoning",
+      "url": "https://huggingface.co/datasets/openbmb/UltraData-Code",
+      "revision": "8ce985cfd4522832c8b986e05968c87fffa0c66a",
+      "revision_pinned": true,
+      "license": "Apache-2.0; review source repository and upstream code licenses",
+      "modality": [
+        "text",
+        "tabular"
+      ],
+      "task_categories": [
+        "text-generation"
+      ],
+      "publisher_reported_scale": "L2 approximately 400B tokens; L3 approximately 150B tokens across 11 programming languages",
+      "file_pattern": "data/**/*.parquet",
+      "file_tree_inspection": {
+        "pattern": "*.parquet",
+        "files_inspected": 1000,
+        "additional_matches": true,
+        "lower_bound_bytes": 1084755650731,
+        "exact_snapshot_bytes_verified": false
+      },
+      "download_status": "not-downloaded",
+      "gated": false,
+      "note": "Tabular Parquet packaging holds text/code records; this is not a media dataset."
+    },
+    {
+      "id": "openbmb/UltraData-SFT-2605",
+      "purpose": "supervised-finetuning-core-reasoning-instruction",
+      "url": "https://huggingface.co/datasets/openbmb/UltraData-SFT-2605",
+      "revision": "affda6aca75e7cff78e73f93ad08d4c3b01f097c",
+      "revision_pinned": true,
+      "license": "Apache-2.0; review each upstream query/source dataset license",
+      "modality": [
+        "text"
+      ],
+      "task_categories": [
+        "text-generation",
+        "question-answering"
+      ],
+      "publisher_reported_samples": 15036178,
+      "file_pattern": "data/**/*.jsonl",
+      "file_tree_inspection": {
+        "pattern": "*.jsonl",
+        "files_inspected": 1000,
+        "additional_matches": true,
+        "lower_bound_bytes": 120832610512,
+        "exact_snapshot_bytes_verified": false
+      },
+      "download_status": "not-downloaded",
+      "gated": "auto",
+      "note": "Hugging Face requires access acceptance for this dataset."
+    },
+    {
+      "id": "openbmb/UltraData-SFT-Agent-2609",
+      "purpose": "supervised-finetuning-tool-search-code-agents",
+      "url": "https://huggingface.co/datasets/openbmb/UltraData-SFT-Agent-2609",
+      "revision": "f684cc1a9f3e19f6f4929102cd9b06cc0b895b8a",
+      "revision_pinned": true,
+      "license": "Apache-2.0; review licenses of upstream trajectory source tasks",
+      "modality": [
+        "text"
+      ],
+      "task_categories": [
+        "text-generation",
+        "question-answering"
+      ],
+      "publisher_reported_trajectories": 483661,
+      "publisher_reported_domains": [
+        "General-Agent",
+        "Tool-Use",
+        "Code-Agent",
+        "Search-Agent"
+      ],
+      "file_pattern": "data/**/*.jsonl",
+      "file_tree_inspection": {
+        "pattern": "*.jsonl",
+        "files_inspected": 50,
+        "additional_matches": false,
+        "total_bytes": 54220348808,
+        "exact_snapshot_bytes_verified": true
+      },
+      "download_status": "not-downloaded",
+      "gated": false
+    },
+    {
+      "id": "openbmb/UltraData-RL-2609",
+      "purpose": "reinforcement-learning-verifiable-reasoning",
+      "url": "https://huggingface.co/datasets/openbmb/UltraData-RL-2609",
+      "revision": "e6ecfa733708a4c54b5a98c3ca0fd16fc6923790",
+      "revision_pinned": true,
+      "license": "Apache-2.0 plus applicable source licenses including MIT, CC-BY-4.0 and CC-BY-SA-4.0",
+      "modality": [
+        "text"
+      ],
+      "task_categories": [
+        "text-generation",
+        "question-answering"
+      ],
+      "publisher_reported_samples": 85995,
+      "publisher_reported_domains": [
+        "Math",
+        "Knowledge",
+        "Long-Context",
+        "Code"
+      ],
+      "file_pattern": "data/**/*.jsonl",
+      "file_tree_inspection": {
+        "pattern": "*.jsonl",
+        "files_inspected": 20,
+        "additional_matches": false,
+        "total_bytes": 187631831955,
+        "exact_snapshot_bytes_verified": true
+      },
+      "download_status": "not-downloaded",
+      "gated": false,
+      "note": "The card says image-dependent items were removed. Upstream component licenses remain applicable."
+    }
+  ]
+}

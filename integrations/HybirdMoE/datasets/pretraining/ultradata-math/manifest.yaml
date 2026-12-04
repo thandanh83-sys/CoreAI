@@ -1,0 +1,30 @@
+schema_version: 1
+dataset_id: openbmb/UltraData-Math
+source_url: https://huggingface.co/datasets/openbmb/UltraData-Math
+pinned_hub_revision: fe10db8efd35597fd7fcff8ff576b5ec4ea5ff87
+purpose: mathematical-reasoning-pretraining
+license: Apache-2.0
+modality:
+  - text
+task_categories:
+  - text-generation
+publisher_reported_scale:
+  total_tokens: 290000000000
+  l1_web_tokens: 170500000000
+  l2_quality_selected_tokens: 33700000000
+  l3_refined_tokens: 88000000000
+file_tree:
+  pattern: "*.parquet"
+  inspected_files: 1000
+  additional_matches: true
+  lower_bound_bytes: 242808623088
+  exact_snapshot_total_verified: false
+download:
+  status: not-downloaded
+  patterns:
+    - data/**/*.parquet
+    - README.md
+    - LICENSE
+notes:
+  - Dataset card describes mathematical pretraining data with structured Q&A and multi-style refinements.
+  - File listing was paginated; byte total is a lower bound only.

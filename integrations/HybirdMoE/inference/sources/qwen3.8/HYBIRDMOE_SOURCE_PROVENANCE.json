@@ -1,0 +1,9 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_repository": "QwenLM/Qwen3.8",
+  "source_commit": "2ea10dc725823bf7c3e21ce8557cbe15245132ae",
+  "source_url": "https://github.com/QwenLM/Qwen3.8/tree/2ea10dc725823bf7c3e21ce8557cbe15245132ae",
+  "copyright_and_license": "Third-party source. Original copyright, license and notices remain with their respective owners.",
+  "copied_into": "HybirdMoE/inference/sources/qwen3.8",
+  "mirrored_files": 5
+}

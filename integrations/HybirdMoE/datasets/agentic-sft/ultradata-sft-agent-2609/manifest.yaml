@@ -1,0 +1,32 @@
+schema_version: 1
+dataset_id: openbmb/UltraData-SFT-Agent-2609
+source_url: https://huggingface.co/datasets/openbmb/UltraData-SFT-Agent-2609
+pinned_hub_revision: f684cc1a9f3e19f6f4929102cd9b06cc0b895b8a
+purpose: agent-tool-search-code-sft
+license: Apache-2.0-plus-upstream-source-terms
+modality:
+  - text
+task_categories:
+  - text-generation
+  - question-answering
+publisher_reported_trajectories: 483661
+domains:
+  - General-Agent
+  - Tool-Use
+  - Code-Agent
+  - Search-Agent
+file_tree:
+  pattern: "*.jsonl"
+  files: 50
+  additional_matches: false
+  total_bytes: 54220348808
+  exact_snapshot_total_verified: true
+download:
+  status: not-downloaded
+  patterns:
+    - data/**/*.jsonl
+    - README.md
+    - LICENSE
+notes:
+  - Dataset card describes full trajectories with tool calls, tool returns, environment feedback, errors, retries and final submissions.
+  - It includes search-agent and code-agent trajectories for post-training.

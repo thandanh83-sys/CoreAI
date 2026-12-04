@@ -1,0 +1,33 @@
+schema_version: 1
+dataset_id: openbmb/UltraData-RL-2609
+source_url: https://huggingface.co/datasets/openbmb/UltraData-RL-2609
+pinned_hub_revision: e6ecfa733708a4c54b5a98c3ca0fd16fc6923790
+purpose: verifiable-reward-reasoning-reinforcement-learning
+license: Apache-2.0-plus-upstream-MIT-CC-BY-4.0-and-CC-BY-SA-4.0
+modality:
+  - text
+task_categories:
+  - text-generation
+  - question-answering
+publisher_reported_samples: 85995
+domains:
+  - Math
+  - Knowledge
+  - Long-Context
+  - Code
+file_tree:
+  pattern: "*.jsonl"
+  files: 20
+  additional_matches: false
+  total_bytes: 187631831955
+  exact_snapshot_total_verified: true
+download:
+  status: not-downloaded
+  patterns:
+    - data/**/*.jsonl
+    - README.md
+    - LICENSE
+notes:
+  - Dataset card says it supports MiniCPM5-2B RL and JustRL-II.
+  - The card reports that image-dependent questions were removed during dataset construction.
+  - Upstream component data licenses remain applicable; Apache-2.0 does not replace them.
