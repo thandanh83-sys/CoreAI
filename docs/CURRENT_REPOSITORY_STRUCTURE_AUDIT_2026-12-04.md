@@ -2,19 +2,19 @@
 
 - Date: 2026-12-04
 - Branch inspected: `main`
-- HEAD tree: `18093edd7ce98c15e59a05839bf1baffa01b8c93`
+- HEAD tree: `1dd294f22d8f6b2da264da3ab05f41d262a51cfe`
 - Recursive tree response: complete; GitHub reported `truncated: false`
 
 ## Verified tree inventory
 
 | Entry type | Count |
 |---|---:|
-| File blobs | 10,785 |
+| File blobs | 10,786 |
 | Directories | 2,486 |
 | Submodule gitlinks | 76 |
-| Total recursive entries | 13,347 |
+| Total recursive entries | 13,348 |
 
-The parent tree contains 10,785 file blobs. Of these, 9,669 are under `integrations/HybirdMoE/`; this is a preserved upstream integration snapshot, not 9,669 native OpenMind modules. The other 1,116 blobs are in the OpenMind-owned root areas and supporting source references.
+The parent tree contains 10,786 file blobs. Of these, 9,669 are under `integrations/HybirdMoE/`; this is a preserved upstream integration snapshot, not 9,669 native OpenMind modules. Another 351 blobs are under `sources/`, and 766 first-party blobs are outside both `integrations/` and `sources/`.
 
 The tree contains 76 gitlinks. They are pinned repository references, not ordinary directories whose child files have been copied into the parent tree. Their provenance and path must remain intact unless a submodule migration is explicitly planned.
 
@@ -94,3 +94,19 @@ This target is primarily the existing structure, not a proposal to move every fi
 This audit verifies every path and entry type in the complete Git tree, and inspects the root README, repository structure guide, import receipt, import workflow, CI workflow, inventory and cleanup audit documents. It does **not** claim that the contents of all 10,785 blobs have been semantically reviewed or that all tests have been run.
 
 No source file, checkpoint, gitlink, upstream license or runtime module was deleted or renamed during this audit. This is intentional: a tree-wide rename without a path-reference and build migration would risk breaking the repository.
+
+
+## Content-review findings added 2026-12-04
+
+The following first-party control-plane files have now been read at content level: root `README.md`, `REPOSITORY_STRUCTURE.md`, `.gitignore`, `.gitmodules`, the HybirdMoE import workflow, the main CI workflow, `CATALOG/system-manifest.json`, `CATALOG/index.json`, `CATALOG/file-architecture-map.json`, `CATALOG/repository-file-inventory.json`, `CATALOG/identity-network.json`, `library/package.json`, `library/core_systems/file_identity_registry.js`, `scripts/validate-file-architecture-map.mjs`, and key documentation indexes/audits.
+
+Verified consistency issues:
+
+1. The current Git tree has 76 submodule gitlinks, while `.gitmodules`, `CATALOG/identity-network.json`, `CATALOG/file-architecture-map.json` and `CATALOG/repository-file-inventory.json` still describe 64. The current catalog snapshot is incomplete relative to the current tree.
+2. The file architecture map and inventory still describe snapshot `ebb938ed7378198f076e82d30c917295198ef6be`, with 1,083 file records. The architecture prose document separately claims 1,060 records. These figures must be reconciled, not averaged or silently overwritten.
+3. `FileIdentityRegistry` validates internal consistency between the map, shards and stable identity ledger, but it does not independently enumerate the Git tree. A successful load therefore would not prove that every current file has an identity record.
+4. `validate-file-architecture-map.mjs` checks equality among the map, inventory and identity network, but it likewise does not independently compare them with the live Git tree. A mutually stale set of catalogs can pass those internal equality checks.
+5. `.github/workflows/import-hybirdmoe.yml` still fetches from the separate HybirdMoE repository, downloads Git LFS objects and materializes a pinned model source. This workflow is a continuing external dependency and must be replaced before retiring the source repository.
+6. `README.md` states that canonical inference requires a trained local OM-0 checkpoint and that audio/image/video remain frozen. These readiness statements should remain authoritative over aspirational capability catalogs.
+
+This content review is selective, not a claim that all 10,786 blobs or the contents of all 76 child submodules have been read. The 9,669 imported integration files require their own upstream-aware review; their internal names and paths should be preserved. The 766 first-party files outside `integrations/` and `sources/` are the correct next review boundary for file-by-file ownership, naming and reference analysis.
