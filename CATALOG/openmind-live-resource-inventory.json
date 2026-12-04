@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "thandanh83-sys/OpenMind",
   "branch": "main",
-  "source_commit": "a5a2a076dbd3fe691f32a7b12a421c7e9b33605d",
+  "source_commit": "cc8e895c6d21629b09e3cdee9f83f48778d177ca",
   "generated_at": "2026-12-04",
   "source": "Complete recursive Git tree snapshot excluding this generated inventory; not a content/license audit.",
   "completeness": {
@@ -29,13 +29,13 @@
     "other-resource"
   ],
   "classification_counts": {
-    "configuration-or-manifest": 177,
+    "configuration-or-manifest": 176,
     "other-resource": 22,
     "documentation": 212,
     "project-asset": 32,
     "application-or-tool-source": 167,
     "test-source": 108,
-    "imported-research-resource": 799,
+    "imported-research-resource": 800,
     "first-party-experimental": 8,
     "upstream-research-source": 9160,
     "external-model-artifact-or-manifest": 53,
