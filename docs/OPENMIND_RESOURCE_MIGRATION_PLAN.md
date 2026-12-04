@@ -1,11 +1,11 @@
 # OpenMind Resource Migration Plan
 
 **Target:** one OpenMind product, one locally owned generative runtime, one governed training lifecycle.  
-**Baseline inventory:** `CATALOG/openmind-live-resource-inventory.json` at source commit `cc8e895c6d21629b09e3cdee9f83f48778d177ca`.
+**Baseline inventory:** `CATALOG/openmind-live-resource-inventory.json` at source commit `1139b4e08c5047e78f1e03861f5edede27a3409b`.
 
 ## 1. What is being consolidated
 
-The baseline inventory records 10,793 tracked blobs and 76 submodule pointers. The tree snapshot is complete (`truncated=false`), but its classifications are path-based triage, not a file-by-file authorship or license determination.
+The baseline inventory records 10,794 tracked blobs and 76 submodule pointers. The tree snapshot is complete (`truncated=false`), but its classifications are path-based triage, not a file-by-file authorship or license determination.
 
 | Classification | Count | Migration decision |
 |---|---:|---|
@@ -13,7 +13,7 @@ The baseline inventory records 10,793 tracked blobs and 76 submodule pointers. T
 | First-party experimental | 8 | Review and port useful ideas into the canonical model; preserve experiment history |
 | Upstream research source | 9,160 | Research-only; never copy wholesale or relabel as OpenMind-authored |
 | External model artifact/manifest | 53 | Do not use as OpenMind weights; preserve manifests/licenses as research evidence |
-| Imported research resource | 800 | Review individual provenance, license and ownership before any integration |
+| Imported research resource | 801 | Review individual provenance, license and ownership before any integration |
 | Documentation | 212 | Consolidate OpenMind-authored docs; retain required upstream notices |
 | Test source | 108 | Keep, adapt and execute against the canonical modules |
 | Build/maintenance tool | 28 | Keep only if required and tested |
