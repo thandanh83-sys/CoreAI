@@ -9,7 +9,10 @@
     "tree_truncated": false,
     "blob_count": 10790,
     "submodule_pointer_count": 76,
-    "total_entries": 10866
+    "total_entries": 10866,
+    "directory_entries": 2487,
+    "recursive_tree_entries": 13366,
+    "total_blob_and_submodule_entries": 10866
   },
   "classification_codes": [
     "native-model-source",
