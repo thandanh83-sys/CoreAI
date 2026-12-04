@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "openmind-native-pretraining-template",
+  "data_backend": "openmind-native-corpus",
+  "pretraining_backend": "om0-native",
+  "post_training_backend": null,
+  "model": {
+    "id": "openmind-om0",
+    "architecture": "openmind-om0-byte",
+    "tokenizer": "openmind-byte-v1",
+    "checkpoint_format": "openmind-om0-v1"
+  },
+  "dataset": {
+    "path": "training-data/REPLACE_WITH_REVIEWED_CORPUS",
+    "source": "REPLACE_WITH_VERIFIED_SOURCE_AND_MANIFEST",
+    "license": "REPLACE_WITH_EXACT_LICENSE_AND_PERMITTED_USE",
+    "provenance_reviewed": false
+  },
+  "output_dir": "artifacts/openmind-om0"
+}
