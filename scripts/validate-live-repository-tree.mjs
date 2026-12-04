@@ -55,7 +55,7 @@ const expectedRows = [
 ];
 for (const [label, actual] of expectedRows) {
   const line = audit.split("\n").find(item => item.startsWith("| " + label + " |"));
-  const documented = line ? Number(line.split("|")[2].trim().replaceAll(",", "")) : NaN;
+  const documented = line ? Number(line.split("|")[2].trim().replaceAll("*", "").replaceAll(",", "")) : NaN;
   if (documented !== actual) {
     fail("audit count mismatch for " + label + ": documented=" + documented + ", actual=" + actual);
   }
