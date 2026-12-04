@@ -44,4 +44,4 @@ From a full local clone:
 node scripts/build-live-resource-inventory.mjs
 ```
 
-The generator excludes its own output directory to avoid a self-referential inventory. It does not fetch submodules, download LFS objects, or alter source files.
+The generator excludes its own shard directory and index file to avoid a self-referential inventory. It does not fetch submodules, download LFS objects, or alter source files.
