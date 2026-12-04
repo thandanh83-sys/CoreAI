@@ -17,9 +17,18 @@ const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)
 test("the default runtime is native OM-0 with no network transport", () => {
   const config = resolveOpenMindRuntimeConfig({});
   assert.equal(config.model, "openmind-om0");
+  assert.equal(config.modelDisplayName, "Mộc");
   assert.equal(config.backend, "openmind-native-stdio");
   assert.equal(config.networkAccess, false);
   assert.equal(config.checkpointPath, path.join(REPOSITORY_ROOT, "artifacts", "openmind-om0.pt"));
+});
+
+test("Mộc aliases resolve to the one native model", () => {
+  for (const name of ["Mộc", "mộc", "moc", "om-0", "openmind-om0"]) {
+    const config = resolveOpenMindRuntimeConfig({OPENMIND_MODEL: name});
+    assert.equal(config.model, "openmind-om0");
+    assert.equal(config.modelDisplayName, "Mộc");
+  }
 });
 
 test("API keys, model URLs, alternate models and Hybrid HTTP are rejected", async () => {
