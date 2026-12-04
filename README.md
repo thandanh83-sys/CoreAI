@@ -33,14 +33,16 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 
 | Tài liệu | Mục đích |
 |---|---|
-| [Cấu trúc repository](REPOSITORY_STRUCTURE.md) | Quy ước thư mục và quyền sở hữu |\n| [Kiểm toán cấu trúc hiện tại](docs/CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) | Số liệu live-tree, ranh giới tích hợp và các bước tổ chức an toàn |
+| [Cấu trúc repository](REPOSITORY_STRUCTURE.md) | Quy ước thư mục và quyền sở hữu |
+| [Native Rebuild Policy](docs/OPENMIND_NATIVE_REBUILD_POLICY.md) | Quy tắc tự chủ mô hình, dữ liệu, mã nguồn và quyền sử dụng tài nguyên |\n| [Kiểm toán cấu trúc hiện tại](docs/CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) | Số liệu live-tree, ranh giới tích hợp và các bước tổ chức an toàn |
 | [Tài liệu tổng hợp](docs/README.md) | Mục lục kiến trúc, vận hành, governance và nghiên cứu |
 | [Single Intelligence Architecture](docs/SINGLE_INTELLIGENCE_ARCHITECTURE.md) | Một AI core, một model, nhiều capability dạng công cụ |
 | [Unified Runtime HLD](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | Luồng request, policy, audit và execution |
 | [Self-Hosted Assistant Setup](docs/SELF_HOSTED_ASSISTANT_SETUP.md) | Cấu hình OM-0, memory và runtime văn bản |
-| [Open LLM Training Ecosystem](docs/OPEN_TRAINING_ECOSYSTEM.md) | OLMo, LLM360, Nanotron, GPT-NeoX và phân biệt training artifacts/open weights |
-| [Training asset acquisition](training-assets/README.md) | Manifest và script tải model snapshots, training sources, dataset tùy chọn |
-| [Pinned training sources](sources/ai-ecosystem/training/README.md) | 12 upstream source repositories được ghim commit bằng Git submodule |
+| [OpenMind Native Training](docs/OPENMIND_TRAINING_INTEGRATION.md) | Pipeline huấn luyện bản địa duy nhất của OpenMind |
+| [Training ecosystem references](docs/OPEN_TRAINING_ECOSYSTEM.md) | Tài liệu nghiên cứu bên ngoài, không phải model/backend của OpenMind |
+| [Local training assets](training-assets/README.md) | Kiểm kê tài nguyên local; không tải model hoặc dataset từ dịch vụ bên ngoài |
+| [Research source archive](sources/ai-ecosystem/training/README.md) | 12 upstream source repositories chỉ dùng làm tài liệu tham khảo, không thuộc runtime |
 | [Training integration](docs/OPENMIND_TRAINING_INTEGRATION.md) | Tích hợp backend huấn luyện vào Foundation Models, adapters, agents và governance |
 | [Deployment](deploy/README.md) | Docker Compose, native OM-0 worker, API và host extensions |
 | [AI resource map](ai/README.md) | Registry Agent, Bot, Skill, Prompt, Expert và AI systems |
@@ -89,16 +91,11 @@ Các thành phần nền tảng:
 
 ## Huấn luyện và dữ liệu
 
-OpenMind có mã nguồn OM-0 và training smoke-test pipeline riêng. OM-0 khởi tạo ngẫu nhiên, không phải checkpoint pretrained thương mại. Xem [hướng dẫn hệ sinh thái training mở](docs/OPEN_TRAINING_ECOSYSTEM.md) để khảo sát các dự án công bố training code, dữ liệu, checkpoint và logs.
+OpenMind có kiến trúc OM-0, tokenizer byte-level, training pipeline và worker suy luận local do dự án tự triển khai. OM-0 hiện khởi tạo ngẫu nhiên; repository chưa có checkpoint đã huấn luyện và đánh giá để phát hành.
 
-Thư mục [training-assets](training-assets/README.md) cung cấp manifest cùng script tải có chọn lọc. Các mã nguồn huấn luyện cốt lõi hiện có thêm dưới dạng Git submodule được ghim commit tại [sources/ai-ecosystem/training](sources/ai-ecosystem/training/README.md):
-- Model snapshots đã ghim revision trên Hugging Face.
-- Training/data-preparation frameworks được clone từ repository chính thức; commit thực tế được ghi vào báo cáo.
-- Dataset chỉ tải khi chỉ định tên repo rõ ràng.
+Pipeline chuẩn chỉ sử dụng `openmind-native-corpus` và `om0-native`. Không sử dụng API suy luận bên ngoài, không lấy checkpoint của model khác làm trọng số OpenMind và không dùng framework bên ngoài làm backend thực thi. PyTorch chỉ là thư viện tính toán/autograd.
 
-Các file nhị phân tải về nằm trong `artifacts/open-training/` và được Git ignore. Không có weights/dataset nào được commit vào GitHub. Đây là tập lựa chọn đại diện, không phải toàn bộ lịch sử checkpoint của mọi tổ chức. Dataset lớn như FineWeb/Dolma/Amber/CrystalCoder phải được kiểm tra dung lượng và điều khoản trước khi tải. Llama cần người dùng tự có quyền truy cập và chấp thuận điều khoản của Meta.
-
-Không coi “open weights” là đồng nghĩa với “mở toàn bộ quy trình huấn luyện”. Trước khi dùng bất kỳ corpus, tokenizer, checkpoint hay framework nào, phải xác minh license và provenance của từng thành phần. Các dự án bên ngoài chưa được tự động tích hợp vào runtime OpenMind.
+Các repository, framework, dataset và model bên ngoài trong `sources/` hoặc khu vực archive chỉ là tài liệu nghiên cứu. Chúng không phải tài nguyên OpenMind sở hữu, không được tự động tải, huấn luyện hoặc đưa vào runtime. Xem [Native Rebuild Policy](docs/OPENMIND_NATIVE_REBUILD_POLICY.md) và [OpenMind Native Training](docs/OPENMIND_TRAINING_INTEGRATION.md). Mọi nguồn dữ liệu đưa vào huấn luyện phải có license, quyền sử dụng, provenance và kiểm tra quyền riêng tư rõ ràng.
 
 ## Chạy kiểm thử
 
