@@ -45,12 +45,12 @@ export async function runPersonalAssistant({
         if (message.toLocaleLowerCase().startsWith("/search ")) {
           const query = message.slice(8).trim();
           if (!query) {
-            output.write("Cú pháp: /search <từ khóa>\\n\\n");
+            output.write("Cú pháp: /search <từ khóa>\n\n");
             continue;
           }
           const search = await searchPublicWeb({query, baseUrl: env.OPENMIND_SEARCH_URL});
           if (!search.results.length) {
-            output.write("Không tìm thấy kết quả phù hợp cho: " + query + "\\n\\n");
+            output.write("Không tìm thấy kết quả phù hợp cho: " + query + "\n\n");
             continue;
           }
           result = await assistant.processText({
@@ -59,18 +59,18 @@ export async function runPersonalAssistant({
             scopeId,
             actorId
           });
-          output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\\n");
-          output.write("Nguồn tham khảo:\\n");
+          output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\n");
+          output.write("Nguồn tham khảo:\n");
           for (const [index, source] of result.sources.entries()) {
-            output.write("[" + (index + 1) + "] " + source.title + " — " + source.url + "\\n");
+            output.write("[" + (index + 1) + "] " + source.title + " — " + source.url + "\n");
           }
-          output.write("\\n");
+          output.write("\n");
         } else {
           result = await assistant.processText({text: message, scopeId, actorId});
-          output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\\n\\n");
+          output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\n\n");
         }
       } catch (error) {
-        output.write(OPENMIND_ASSISTANT_NAME + " error: " + (error?.code || error?.message || "LOCAL_ASSISTANT_FAILED") + "\\n\\n");
+        output.write(OPENMIND_ASSISTANT_NAME + " error: " + (error?.code || error?.message || "LOCAL_ASSISTANT_FAILED") + "\n\n");
       }
     }
     return { ok: true, memoryPath };
