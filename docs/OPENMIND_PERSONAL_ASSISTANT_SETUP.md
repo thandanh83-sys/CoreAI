@@ -101,44 +101,33 @@ npm --prefix library run ai:chat
 
 ai:status chỉ đọc cấu hình; ai:health mới thử nạp checkpoint thật. Nếu checkpoint thiếu hoặc không hợp lệ, runtime phải báo unavailable thay vì chuyển sang API bên ngoài.
 
-## 6. Bật bộ nhớ dài hạn qua Local Assistant Loop
+## 6. Chạy Personal Assistant với bộ nhớ dài hạn
 
-CLI ai:chat hiện giữ lịch sử hội thoại trong RAM của tiến trình; không tự động lưu toàn bộ lịch sử sau khi thoát. Để dùng ledger bền vững, host có thể nối UnifiedMemory với loop bằng adapter có sẵn.
-
-Ví dụ file personal-assistant.mjs ở repository root:
-
-~~~js
-import { UnifiedMemory } from "./library/memory_systems/unified_memory/index.js";
-import {
-  createUnifiedMemoryAdapter,
-  createOpenMindLocalAssistant
-} from "./library/agent_systems/local_assistant_loop/index.js";
-
-const memoryStore = new UnifiedMemory({
-  filePath: process.env.OPENMIND_MEMORY_PATH || "./.openmind/memory.json"
-});
-const memory = createUnifiedMemoryAdapter(memoryStore);
-const { assistant, runtime } = await createOpenMindLocalAssistant({ memory });
-
-try {
-  const result = await assistant.processText({
-    text: "Xin chào, hãy giới thiệu khả năng hiện tại của bạn.",
-    scopeId: "local-user",
-    actorId: "local-user"
-  });
-  process.stdout.write(result.text + "\n");
-} finally {
-  await runtime.close();
-}
-~~~
-
-Chạy:
+CLI ai:chat mặc định chỉ giữ lịch sử trong RAM của tiến trình. Để dùng ledger bền vững, repository có lệnh riêng đã nối UnifiedMemory với Local Assistant Loop:
 
 ~~~bash
-node personal-assistant.mjs
+npm --prefix library run ai:assistant
 ~~~
 
-Tệp memory là dữ liệu cá nhân, được lưu cục bộ; không commit hoặc chia sẻ nó. .openmind/ đã được đưa vào .gitignore. scopeId và actorId trong ví dụ chỉ phù hợp cho một người dùng local; ứng dụng nhiều người dùng phải lấy chúng từ host principal đã xác thực, không lấy từ nội dung model hoặc request không đáng tin.
+Mặc định, dữ liệu bộ nhớ được lưu tại thư mục người dùng: ~/.openmind/memory.json. Có thể đổi đường dẫn và scope/actor local bằng biến môi trường:
+
+~~~bash
+# macOS/Linux
+export OPENMIND_MEMORY_PATH="$HOME/.openmind/memory.json"
+export OPENMIND_MEMORY_SCOPE="local-user"
+export OPENMIND_MEMORY_ACTOR="local-user"
+npm --prefix library run ai:assistant
+~~~
+
+~~~powershell
+# Windows PowerShell
+$env:OPENMIND_MEMORY_PATH = "$HOME\.openmind\memory.json"
+$env:OPENMIND_MEMORY_SCOPE = "local-user"
+$env:OPENMIND_MEMORY_ACTOR = "local-user"
+npm --prefix library run ai:assistant
+~~~
+
+Tệp memory là dữ liệu cá nhân, được lưu cục bộ; không commit hoặc chia sẻ nó. Trong ví dụ một người dùng, scope/actor mặc định là local-user. Ứng dụng nhiều người dùng phải lấy chúng từ host principal đã xác thực, không lấy từ nội dung model hoặc request không đáng tin.
 
 Memory không phải trí nhớ hoàn hảo: truy hồi hiện dùng lexical matching, có thể bỏ sót thông tin và có thể trả lại dữ kiện cũ. Cần có quy trình xem, sửa, retract và backup dữ liệu.
 
