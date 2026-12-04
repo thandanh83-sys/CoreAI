@@ -3,6 +3,7 @@
 from __future__ import annotations
 import hashlib
 import json
+import math
 import random
 import re
 from dataclasses import asdict
@@ -412,6 +413,66 @@ def load_model(checkpoint_path: Path, device):
     model.load_state_dict(checkpoint["state_dict"], strict=True)
     model.eval()
     return model, checkpoint
+
+def evaluate_checkpoint(
+    checkpoint_path: Path,
+    data_path: Path,
+    *,
+    manifest_path: Path | None = None,
+    requested_device: str = "auto",
+) -> dict:
+    """Evaluate a checkpoint on an independently approved corpus."""
+    manifest = _validate_corpus_manifest(data_path, manifest_path)
+    dataset_fingerprint = hashlib.sha256(
+        json.dumps(manifest.get("files", []), sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    device = _choose_device(requested_device)
+    model, checkpoint = load_model(checkpoint_path, device)
+    training_state = checkpoint.get("training", {})
+    training_fingerprint = (
+        training_state.get("dataset_fingerprint") if isinstance(training_state, dict) else None
+    )
+    if training_fingerprint and training_fingerprint == dataset_fingerprint:
+        raise ValueError("Evaluation corpus fingerprint matches the training corpus; use a separate held-out corpus.")
+
+    documents = _read_corpus_documents(Path(data_path), ByteTokenizer())
+    sequence_length = model.config.max_seq_len
+    negative_log_likelihood = 0.0
+    target_tokens = 0
+    model.eval()
+    with torch.no_grad():
+        for _name, document in documents:
+            for start in range(0, len(document) - 1, sequence_length):
+                inputs = document[start:start + sequence_length]
+                targets = document[start + 1:start + sequence_length + 1]
+                if not inputs or not targets:
+                    continue
+                input_tensor = torch.tensor([inputs], dtype=torch.long, device=device)
+                target_tensor = torch.tensor([targets], dtype=torch.long, device=device)
+                _, loss = model(input_tensor, target_tensor)
+                count = len(targets)
+                negative_log_likelihood += float(loss.item()) * count
+                target_tokens += count
+
+    if target_tokens == 0:
+        raise ValueError("Evaluation corpus contains no next-token targets.")
+    average_loss = negative_log_likelihood / target_tokens
+    checkpoint_digest = hashlib.sha256(Path(checkpoint_path).read_bytes()).hexdigest()
+    return {
+        "ok": True,
+        "model_id": checkpoint["model_id"],
+        "checkpoint_sha256": checkpoint_digest,
+        "dataset_id": manifest.get("dataset_id"),
+        "dataset_fingerprint": dataset_fingerprint,
+        "documents_evaluated": len(documents),
+        "target_tokens": target_tokens,
+        "average_cross_entropy": average_loss,
+        "perplexity": math.exp(average_loss) if average_loss < 700 else None,
+        "device": str(device),
+        "training_dataset_fingerprint_present": bool(training_fingerprint),
+        "note": "Keep this held-out corpus untouched by training and model selection.",
+    }
+
 
 def inspect_checkpoint(checkpoint_path: Path, requested_device: str = "auto") -> dict:
     """Validate a real checkpoint and its strict model weights without generating text."""
