@@ -216,7 +216,7 @@ class LocalTeacherPipelineTests(unittest.TestCase):
             self.assertGreater(len(tokens), 10)
 
     def test_teacher_jsonl_rows_remain_independent_split_units(self):
-        from openmind_lm import _read_corpus_documents
+        from om0_training import _read_corpus_documents
         from teacher_data_pipeline import load_teacher_registry
         teacher = load_teacher_registry()["openmind-om0"]
         def sample(identifier, prompt):
