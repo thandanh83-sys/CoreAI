@@ -33,7 +33,7 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 
 | Tài liệu | Mục đích |
 |---|---|
-| [Cấu trúc repository](REPOSITORY_STRUCTURE.md) | Quy ước thư mục và quyền sở hữu |
+| [Cấu trúc repository](REPOSITORY_STRUCTURE.md) | Quy ước thư mục và quyền sở hữu |\n| [Kiểm toán cấu trúc hiện tại](docs/CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) | Số liệu live-tree, ranh giới tích hợp và các bước tổ chức an toàn |
 | [Tài liệu tổng hợp](docs/README.md) | Mục lục kiến trúc, vận hành, governance và nghiên cứu |
 | [Single Intelligence Architecture](docs/SINGLE_INTELLIGENCE_ARCHITECTURE.md) | Một AI core, một model, nhiều capability dạng công cụ |
 | [Unified Runtime HLD](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | Luồng request, policy, audit và execution |
