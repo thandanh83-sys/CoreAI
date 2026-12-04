@@ -8,6 +8,7 @@ import {
   createOpenMindLocalAssistant,
   createUnifiedMemoryAdapter
 } from "./index.js";
+import { OPENMIND_ASSISTANT_NAME } from "../../foundation_models/identity.js";
 
 function requiredId(value, name) {
   if (typeof value !== "string" || !/^[a-z0-9][a-z0-9._:-]{0,127}$/.test(value)) {
@@ -30,7 +31,7 @@ export async function runPersonalAssistant({
   const terminal = createInterface({ input, output });
 
   try {
-    output.write("OpenMind Personal Assistant · OM-0 local · persistent memory enabled\n");
+    output.write(OPENMIND_ASSISTANT_NAME + " · trợ lý AI cá nhân · chạy local · một bộ não duy nhất\n");
     output.write("Bộ nhớ local: " + memoryPath + "\n");
     output.write("Nhập /exit để kết thúc. Dữ liệu được lưu trên máy này.\n\n");
     while (true) {
@@ -44,9 +45,9 @@ export async function runPersonalAssistant({
           scopeId,
           actorId
         });
-        output.write("OpenMind: " + result.text + "\n\n");
+        output.write(OPENMIND_ASSISTANT_NAME + ": " + result.text + "\n\n");
       } catch (error) {
-        output.write("OpenMind error: " + (error?.code || error?.message || "LOCAL_ASSISTANT_FAILED") + "\n\n");
+        output.write(OPENMIND_ASSISTANT_NAME + " error: " + (error?.code || error?.message || "LOCAL_ASSISTANT_FAILED") + "\n\n");
       }
     }
     return { ok: true, memoryPath };
@@ -61,7 +62,7 @@ const directExecution = process.argv[1] &&
 
 if (directExecution) {
   runPersonalAssistant().catch(error => {
-    process.stderr.write("OpenMind Personal Assistant failed: " +
+    process.stderr.write(OPENMIND_ASSISTANT_NAME + " Personal Assistant failed: " +
       (error?.code || error?.message || String(error)) + "\n");
     process.exitCode = 1;
   });
