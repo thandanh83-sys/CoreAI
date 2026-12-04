@@ -95,7 +95,7 @@ Các thành phần nền tảng:
 - OpenMind không cung cấp giao diện chat trên trình duyệt và không phải dịch vụ AI dạng website.
 - `index.html` chỉ là trang thông tin dự án; nó không khởi chạy hoặc gọi mô hình.
 - Giao diện chat web cũ đã được loại khỏi sản phẩm. Luồng sử dụng hiện tại là CLI cục bộ; Node.js khởi chạy worker Python/PyTorch qua pipe riêng khi cần suy luận.
-- Lệnh `/search <từ khóa>` truy vấn SearXNG local để trả kết quả Internet. Đây là tìm kiếm web thông thường, không phải gọi AI API; kết quả hiện được hiển thị trực tiếp, chưa được Mộc tự động tổng hợp trong CLI.
+- Lệnh `/calc <biểu thức>` dùng bộ tính toán xác định; lệnh `/search <từ khóa>` truy vấn SearXNG local để trả kết quả Internet. Đây là tìm kiếm web thông thường, không phải gọi AI API; kết quả hiện được hiển thị trực tiếp, chưa được Mộc tự động tổng hợp trong CLI.
 - Worker chạy như tiến trình nền trong phiên làm việc, không mở cổng model HTTP. Một dịch vụ daemon luôn bật cùng hệ điều hành chưa được triển khai.
 
 ## Huấn luyện và dữ liệu
