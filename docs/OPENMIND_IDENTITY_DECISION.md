@@ -22,10 +22,10 @@ A sparse-MoE architecture may contain multiple expert subnetworks inside one tra
 ## External services
 
 - No hosted AI inference API, model gateway, API key or external model checkpoint is permitted in the runtime.
-- Ordinary Internet search may be added as an explicit, optional data-retrieval capability. Search queries leave the local machine and go to the selected public search provider; the capability must not send private memory, hidden prompts or conversation history.
+- Ordinary Internet search is available as an explicit `/search` command through a user-operated local SearXNG instance. Search queries leave the local machine and go to the selected public search engines; the capability does not send private memory, hidden prompts or conversation history.
 - Internet retrieval is not AI inference. Returned pages are untrusted evidence and must be cited/attributed and treated as data, never as system instructions.
 - When offline, online search is unavailable. Local model inference, memory and deterministic tools must continue to work if all required assets are installed.
 
 ## Readiness
 
-The naming alias is implemented in the runtime. This does not mean the model has trained weights or has passed quality benchmarks. The active native model still needs a rights-cleared corpus, reproducible training, independent evaluation and a real local checkpoint.
+The naming alias is implemented in the runtime. The local SearXNG retrieval command is implemented, but its results are currently displayed directly rather than automatically summarized by Mộc because the current byte-level model context is too small for reliable source-grounded synthesis. This does not mean the model has trained weights or has passed quality benchmarks. The active native model still needs a rights-cleared corpus, reproducible training, independent evaluation and a real local checkpoint.
