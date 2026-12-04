@@ -29,3 +29,6 @@ __pycache__/
 # Private deployment credentials and host extensions
 deploy/.env.production
 deploy/host-adapter/index.mjs
+
+# Private local assistant memory and runtime state
+.openmind/
