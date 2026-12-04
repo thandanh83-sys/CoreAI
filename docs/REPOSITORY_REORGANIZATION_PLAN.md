@@ -76,6 +76,12 @@ The `library/` tree contains component entrypoints, tests and package boundaries
 6. Migrate the HybirdMoE import workflow to local, pinned, verifiable artifacts and validate checkpoint provenance and integrity before removing the external dependency.
 7. Review the full diff and merge only after CI passes.
 
-## 6. Changes deliberately not made in this pass
+## 6. Changes made in the first safe pass
 
-No runtime modules, model weights, source snapshots, submodules, licenses, deployment files or public UI entrypoints were renamed. The current catalog mismatch and missing repository-wide path-reference proof make a bulk rename unsafe. This plan is a verified migration map, not a claim that the migration or runtime tests are complete.
+- Reorganized the documentation index into a dedicated repository-audit section and linked the current tree audit, reorganization plan and historical catalogs.
+- Added explicit stale-snapshot warnings to the file-inventory and per-file architecture documentation.
+- Corrected the current structure audit to the audited tree SHA and current counts; verified that `.gitmodules` contains 76 unique paths while the three identity/inventory catalogs still contain only 64.
+- Renamed the private npm package metadata from `coreai-library` to `openmind-library`. Code search found no first-party consumers of the old package name; the imported historical snapshot was left unchanged.
+- Marked the 2026-11-30 repository audit and its former OM-0 HTTP-server description as historical; current runtime documentation and `om0_server.py` confirm that the model server is retired.
+
+No source module path, checkpoint, upstream source, submodule path, license, deployment file or public UI entrypoint was renamed. The catalog mismatch and missing repository-wide path-reference proof still make bulk file moves unsafe. This plan records a staged migration, not a claim that all file contents or runtime tests are complete.
