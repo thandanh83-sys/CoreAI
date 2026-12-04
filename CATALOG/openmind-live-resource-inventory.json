@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "repository": "thandanh83-sys/OpenMind",
+  "branch": "main",
+  "source_commit": "b99d05059014ec1c8e3c92af105c19cc67a24528",
+  "generated_at": "2026-12-04",
+  "source": "Complete recursive Git tree snapshot; not a content/license audit.",
+  "completeness": {
+    "tree_truncated": false,
+    "blob_count": 10788,
+    "submodule_pointer_count": 76,
+    "total_entries": 13350
+  },
+  "classification_codes": [
+    "native-model-source",
+    "first-party-experimental",
+    "upstream-research-source",
+    "external-model-artifact-or-manifest",
+    "imported-research-resource",
+    "documentation",
+    "test-source",
+    "build-or-maintenance-tool",
+    "project-asset",
+    "media-or-binary-asset",
+    "configuration-or-manifest",
+    "application-or-tool-source",
+    "other-resource"
+  ],
+  "classification_counts": {
+    "configuration-or-manifest": 176,
+    "other-resource": 22,
+    "documentation": 210,
+    "project-asset": 32,
+    "application-or-tool-source": 167,
+    "test-source": 108,
+    "imported-research-resource": 799,
+    "first-party-experimental": 8,
+    "upstream-research-source": 9160,
+    "external-model-artifact-or-manifest": 53,
+    "native-model-source": 27,
+    "build-or-maintenance-tool": 26
+  },
+  "shard_format": [
+    "path",
+    "blob_sha",
+    "size_bytes",
+    "git_mode",
+    "classification_code"
+  ],
+  "shards": [
+    {
+      "path": "CATALOG/live-resource-inventory/part-01.json",
+      "count": 1000,
+      "commit_sha": "632e58c3981f90b651a9394dc08ab6b2bc39a4d8"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-02.json",
+      "count": 1000,
+      "commit_sha": "e7eb12c4857967fbfcd561106b29dcd0590bdaf6"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-03.json",
+      "count": 1000,
+      "commit_sha": "afe3cf746fa06587c64e0d75ebd423efc1a76934"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-04.json",
+      "count": 1000,
+      "commit_sha": "e56cdedd242fed6a34846a7f42e6bb3c00103349"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-05.json",
+      "count": 1000,
+      "commit_sha": "d0ed6cf064907b0bcc5dd8d2144232bb783171cd"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-06.json",
+      "count": 1000,
+      "commit_sha": "6828a48890cadb58c734b2baf6e830f60fec38ea"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-07.json",
+      "count": 1000,
+      "commit_sha": "cccd4c226a5143f109d46d0824e1df08231b444d"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-08.json",
+      "count": 1000,
+      "commit_sha": "998a08083efa6fe33093ec8e4754ed446f5ea86d"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-09.json",
+      "count": 1000,
+      "commit_sha": "0ec63d4b1ee4eb8f61fafaab9c7c04dcaaf424c6"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-10.json",
+      "count": 1000,
+      "commit_sha": "af2d07bae2d7c59d0efa6adc2bae679f55501ef8"
+    },
+    {
+      "path": "CATALOG/live-resource-inventory/part-11.json",
+      "count": 788,
+      "commit_sha": "5edd2421c877dab9dbdfafe93b30192e27d7002d"
+    }
+  ],
+  "submodules": [
+    [
+      "sources/ai-ecosystem/agent-harness/akincenk-agent-harness",
+      "bfdb35622a7c4ef473698c8087b671ac287628fd"
+    ],
+    [
+      "sources/ai-ecosystem/agent-harness/deepagents",
+      "2ae8232767aac617af3742111fedf45736617473"
+    ],
+    [
+      "sources/ai-ecosystem/agent-harness/gitpilot-mcp",
+      "9ed9f153ba4158a2ad230ee4871b25130da29ffd"
+    ],
+    [
+      "sources/ai-ecosystem/agent-harness/harnessx",
+      "bd93d209ad2bd17150291ad02723159b8d976669"
+    ],
+    [
+      "sources/ai-ecosystem/agent-harness/openharness",
+      "6007fcc371541e3d37fc617965378b532e194698"
+    ],
+    [
+      "sources/ai-ecosystem/agent-harness/oxygent",
+      "546333fdadd6ede4e91e82ee6aa968f236c5174f"
+    ],
+    [
+      "sources/ai-ecosystem/agent-harness/python-agent-harness",
+      "eadd19db3bf4a5f923f58ffa5d7186d59e837658"
+    ],
+    [
+      "sources/ai-ecosystem/agent-harness/selectools",
+      "a0a40224635695476b29ba5383d567f7afc1f1b6"
+    ],
+    [
+      "sources/ai-ecosystem/coding/cwm",
+      "7930e0298bf32aae28cc0e35e18a54c772603364"
+    ],
+    [
+      "sources/ai-ecosystem/coding/deepcode",
+      "c0395516e3bce04890ccbd86d8d0d40a03057796"
+    ],
+    [
+      "sources/ai-ecosystem/coding/mistral-vibe",
+      "fb7511a791f80516a57b06525707215b6a00ebd1"
+    ],
+    [
+      "sources/ai-ecosystem/coding/stable-diffcoder",
+      "ece1ffb526ee44fb6c9f212a8ef118d204cb9145"
+    ],
+    [
+      "sources/ai-ecosystem/coding/starcoder2",
+      "ce2ddd0867d6390f8e1eea7d045b8abf361def4b"
+    ],
+    [
+      "sources/ai-ecosystem/multimodal/interactiveomni",
+      "b64f49fb21af5aeb818ba03211943ae5c0f78ae3"
+    ],
+    [
+      "sources/ai-ecosystem/multimodal/llava-onevision-2",
+      "8fcc665d3ef113eff21df6572f6a2536f98ecd2d"
+    ],
+    [
+      "sources/ai-ecosystem/multimodal/longcat-flash-omni",
+      "f6f1f0fbe40da06b25d08033bd8c6d27f352dff0"
+    ],
+    [
+      "sources/ai-ecosystem/multimodal/ming",
+      "2a0c02ae3130190160c215f89fce7de3005db483"
+    ],
+    [
+      "sources/ai-ecosystem/multimodal/minicpm-o",
+      "c338612890a93889f08be0155c62706c6e4d00ef"
+    ],
+    [
+      "sources/ai-ecosystem/multimodal/qwen2.5-omni",
+      "d8a31ca56c0456b6edfcbcbf4bdbb6ae2200ef42"
+    ],
+    [
+      "sources/ai-ecosystem/multimodal/qwen3-omni",
+      "e4235853125589c789f06a2dd83e9f4126df5e9d"
+    ],
+    [
+      "sources/ai-ecosystem/multimodal/vllm-omni",
+      "3edf4f64367e0729443b7a1e3d9537e2877da013"
+    ],
+    [
+      "sources/ai-ecosystem/orchestration/ai-maestro",
+      "ae38e1a3a99ea9f880ee2594cf37599236f73982"
+    ],
+    [
+      "sources/ai-ecosystem/orchestration/beeai-framework",
+      "04f69e8c00770279e86d20d4ae0cf2b43d2bc4aa"
+    ],
+    [
+      "sources/ai-ecosystem/orchestration/captain-claw",
+      "f474ef64cb8e4f6a1f133c4b0fb6cd1b72245c03"
+    ],
+    [
+      "sources/ai-ecosystem/orchestration/coagent",
+      "a078d1447c4af432c843ce9df6c4e48e070686f4"
+    ],
+    [
+      "sources/ai-ecosystem/orchestration/crewai",
+      "a66cefdb004dac2fa8443ab78ff2aaad7efb1f3f"
+    ],
+    [
+      "sources/ai-ecosystem/orchestration/lightagent",
+      "f8083ab03badffe3331bfc0d35e3ac6dab6812c8"
+    ],
+    [
+      "sources/ai-ecosystem/orchestration/ms-agent",
+      "d23a926182ff3550309d87f1bdf16f1c51e1006c"
+    ],
+    [
+      "sources/ai-ecosystem/orchestration/stirrup",
+      "1a5d5e282a5a7e993f53382bb27da283ab39d6cf"
+    ],
+    [
+      "sources/ai-ecosystem/orchestration/vibex",
+      "1bea7b515424b92c49101c98a368d45da39e898b"
+    ],
+    [
+      "sources/ai-ecosystem/retrieval/deeprepo",
+      "1dcac5dee16b3e7ed26c12721df9ba216883b188"
+    ],
+    [
+      "sources/ai-ecosystem/retrieval/haiku-rag",
+      "43b510c8d201c8fbd522dd869be9a369e158b7f4"
+    ],
+    [
+      "sources/ai-ecosystem/retrieval/leann",
+      "494ef3c473922b4de9d578db26c08c40a7e7d796"
+    ],
+    [
+      "sources/ai-ecosystem/retrieval/lightrag",
+      "9e610ee5809b9d7c7e12641ac597d38e6718cf5a"
+    ],
+    [
+      "sources/ai-ecosystem/retrieval/piragi",
+      "ded1d083c0471b91f44c30cc5a9f7bfb79a4f397"
+    ],
+    [
+      "sources/ai-ecosystem/retrieval/semantixrag",
+      "d289acd58a63178e17faa3a0663a111f35fb7188"
+    ],
+    [
+      "sources/ai-ecosystem/retrieval/vi-rag",
+      "fe75feb1b4b2c0da7af49ee12ad09cb8e5b3b1e4"
+    ],
+    [
+      "sources/ai-ecosystem/robotics/om1",
+      "9262ccbb84ace889184d84a60e80ecec02550ba7"
+    ],
+    [
+      "sources/ai-ecosystem/speech/chatterbox",
+      "ab55923c27757c90cfcc407baa57dc25a7d25217"
+    ],
+    [
+      "sources/ai-ecosystem/speech/fun-asr",
+      "5df2b86c73d19fb9afca24411e4a052d9113e619"
+    ],
+    [
+      "sources/ai-ecosystem/speech/fun-audio-chat",
+      "7000b00511479e6131f43cf724e85b97cb138ee2"
+    ],
+    [
+      "sources/ai-ecosystem/speech/fun-cosyvoice3",
+      "074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc"
+    ],
+    [
+      "sources/ai-ecosystem/speech/moonshine",
+      "d8d8fa29d05ca67441a7719e70099f9f48917a93"
+    ],
+    [
+      "sources/ai-ecosystem/speech/omnilingual-asr",
+      "81f51e224ce9e74b02cc2a3eaf21b2d91d743455"
+    ],
+    [
+      "sources/ai-ecosystem/speech/vibevoice",
+      "16fb2cb1217c9934a886e1948ffb06120caa2df5"
+    ],
+    [
+      "sources/ai-ecosystem/speech/vocal",
+      "c312704d91c38aa884d127afd5ac7f31e18b8177"
+    ],
+    [
+      "sources/ai-ecosystem/speech/voxcpm",
+      "300e4260b509066151d623dc9c0aa922cf82232b"
+    ],
+    [
+      "sources/ai-ecosystem/speech/whisperspeech",
+      "a45964589f0a5c7b8518b2fda1b60e334872c4bd"
+    ],
+    [
+      "sources/ai-ecosystem/training/accelerate",
+      "bcc1fe6c8a53945effd3987caf6ee2069148ae84"
+    ],
+    [
+      "sources/ai-ecosystem/training/amber-data-prep",
+      "67d914fed9fb692343d5168e5a762ba33e79df1a"
+    ],
+    [
+      "sources/ai-ecosystem/training/amber-train",
+      "64bc595600324ebb7d6d559af76a8702f0872776"
+    ],
+    [
+      "sources/ai-ecosystem/training/crystalcoder-data-prep",
+      "08167bc12f82807039b4c9a6c13d4ad80e78e885"
+    ],
+    [
+      "sources/ai-ecosystem/training/crystalcoder-train",
+      "03efa544085152c3dc54c7d80797046999e78a7b"
+    ],
+    [
+      "sources/ai-ecosystem/training/datatrove",
+      "90242a8aae5deba414a84a2eabc13a1141caf773"
+    ],
+    [
+      "sources/ai-ecosystem/training/dolma",
+      "669f534823b08d266a8fff01f8a1c916a5a56576"
+    ],
+    [
+      "sources/ai-ecosystem/training/gpt-neox",
+      "1a8424785c9163deafdec6c83f0b79a3eb74c007"
+    ],
+    [
+      "sources/ai-ecosystem/training/megatron-lm",
+      "4cd5f80c091830f0c18416349b2a947b8a99b4ba"
+    ],
+    [
+      "sources/ai-ecosystem/training/nanotron",
+      "a1d47c7ef0f2442a25871e9d5aa4105313d1c37a"
+    ],
+    [
+      "sources/ai-ecosystem/training/olmo-core",
+      "2510b6347c09f4ee93790427deb6aeadf22566c8"
+    ],
+    [
+      "sources/ai-ecosystem/training/trl",
+      "1b8aa524ff8511e35f258e8de1f803acb5897c9b"
+    ],
+    [
+      "sources/android-platforms/bitwarden-android",
+      "2461e3bc9b0f77778ff963bb011d83e59aff8f31"
+    ],
+    [
+      "sources/android-platforms/owncloud-android",
+      "268c1284e0be4417a4adf01ca4a7785df7e75287"
+    ],
+    [
+      "sources/apple-platforms/duckduckgo-ios",
+      "7b3f6010d27a3a69fe92a2ad698543f2e67c8900"
+    ],
+    [
+      "sources/apple-platforms/home-assistant-ios",
+      "097ab3533c2717004769ec263cb528590a443d8a"
+    ],
+    [
+      "sources/apple-platforms/nextcloud-ios",
+      "aa4acf95d2d15acfc386423ff058e2cc10a3ed58"
+    ],
+    [
+      "sources/claude-code/claude-mem",
+      "ad682a38da4cdbd2076451f595adc7db512a626c"
+    ],
+    [
+      "sources/claude-code/free-claude-code",
+      "e0fdc169e6d07c2e9830572fe2b52950e4ad211e"
+    ],
+    [
+      "sources/claude-code/learn-claude-code",
+      "448c75bb596917ad196cc1fb7558f459c5c50fdd"
+    ],
+    [
+      "sources/deepseek/DeepSeek-Coder",
+      "2f9fd85927c669dae3c0fbb2d607274023af243e"
+    ],
+    [
+      "sources/deepseek/DeepSeek-LLM",
+      "6712a86bfb7dd25c73383c5ad2eb7a8db540258b"
+    ],
+    [
+      "sources/deepseek/DeepSeek-OCR",
+      "09eaf526153e7a01ed16c9dea8c96282aaea29c0"
+    ],
+    [
+      "sources/deepseek/DeepSeek-R1",
+      "0cf78561f1d51c84a21b2190626b21116d5c68bb"
+    ],
+    [
+      "sources/deepseek/DeepSeek-V3",
+      "9b4e9788e4a3a731f7567338ed15d3ec549ce03b"
+    ],
+    [
+      "sources/deepseek/DeepSeek-VL2",
+      "ef9f91e2b6426536b83294c11742c27be66361b1"
+    ],
+    [
+      "sources/deepseek/awesome-deepseek-integration",
+      "172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7"
+    ],
+    [
+      "sources/deepseek/deepseek-harness",
+      "841f76d3c51966375ebed9b25512ebce4ac02079"
+    ]
+  ]
+}
