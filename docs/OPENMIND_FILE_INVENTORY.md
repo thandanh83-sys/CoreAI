@@ -1,10 +1,10 @@
-> **Stale snapshot warning (2026-12-04):** the metrics below describe the 2026-12-02 baseline and are no longer current after the HybirdMoE import. The latest complete recursive Git-tree audit is [CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md): 10,785 file blobs, 2,486 tree entries, and 76 submodule gitlinks. Use that audit for current repository-wide counts until the generated inventories are rebuilt and validated.
+> **Live-tree status (2026-12-04):** the latest complete recursive audit of `main` is [CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md). It verifies 10,786 file blobs, 2,486 directory entries and 76 submodule gitlinks (13,348 total recursive entries). The machine-readable inventory below is a historical 2026-12-02 snapshot (1,083 blobs / 64 gitlinks); the architecture map contains 1,060 records. These catalogs are stale and do not cover the current tree. Treat the live-tree audit as authoritative for current path/count information until both catalogs are regenerated together.
 
 # OpenMind — Repository File Inventory
 
-This page explains the top-level repository layout. The complete machine-readable path list and UTF-8 blob sizes live in [CATALOG/repository-file-inventory.json](../CATALOG/repository-file-inventory.json). Per-file roles, stable IDs, ownership, provenance and dependency metadata live in [CATALOG/file-architecture-map.json](../CATALOG/file-architecture-map.json).
+This page explains the repository layout and records the limits of the existing generated catalog snapshot. It must not be used as proof that every current file has a stable identity or architecture record. The complete machine-readable path list and UTF-8 blob sizes live in [CATALOG/repository-file-inventory.json](../CATALOG/repository-file-inventory.json). Per-file roles, stable IDs, ownership, provenance and dependency metadata live in [CATALOG/file-architecture-map.json](../CATALOG/file-architecture-map.json).
 
-## Verified parent-repository snapshot
+## Historical catalog snapshot — not current coverage
 
 | Metric | Count |
 |---|---:|
@@ -17,7 +17,7 @@ This page explains the top-level repository layout. The complete machine-readabl
 
 **Snapshot base:** `ebb938ed7378198f076e82d30c917295198ef6be` · **Branch:** `main` · **Verified:** 2026-12-02. The inventory covers the parent repository only. Each submodule is represented by one pinned Git reference; its internal files are separate and are not assigned parent-repository file IDs.
 
-## Repository layout
+## Historical repository layout (2026-12-02)\n\nThe per-directory counts in the following table describe the old snapshot only. For current directory counts, use the live-tree audit linked above.\n\n## Repository layout
 
 | Directory or file | Responsibility | Files |
 |---|---|---:|
@@ -53,7 +53,7 @@ This page explains the top-level repository layout. The complete machine-readabl
 
 ## Identity and runtime interpretation
 
-- Every tracked parent-repository blob has one canonical `om-file:<path>` locator and one persistent `OM-FILE-xxxxxx` stable identity.
+- The historical architecture-map ledger contains stable identities for 1,060 catalog records. It does not currently cover every blob in the live parent-repository tree.
 - File identity is descriptive metadata, not an execution capability.
 - A file becomes a runtime participant only when it is explicitly registered with a runtime message bus under an allowlisted role and handler.
 - Submodule gitlinks have their own pinned repository identities. Their internal file paths are reference inventory only; they do not become parent file IDs or executable components.
