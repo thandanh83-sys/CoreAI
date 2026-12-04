@@ -116,6 +116,57 @@ class OM0TrainingUtilityRegressionTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 om0_training._read_corpus_documents(missing, om0_training.ByteTokenizer())
 
+    @unittest.skipIf(om0_training.torch is None, "PyTorch is not installed")
+    def test_held_out_evaluator_reports_loss_and_checkpoint_hash(self):
+        from dataclasses import asdict
+        torch = om0_training.torch
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            corpus = root / "evaluation"
+            corpus.mkdir()
+            records = []
+            for name, text in (
+                ("a.txt", "Independent evaluation text with enough bytes."),
+                ("b.txt", "A second held-out document for model evaluation."),
+            ):
+                payload = text.encode("utf-8")
+                (corpus / name).write_bytes(payload)
+                digest = hashlib.sha1(
+                    b"blob " + str(len(payload)).encode("ascii") + b"\\0" + payload
+                ).hexdigest()
+                records.append({"path": name, "size_bytes": len(payload), "git_blob_sha1": digest})
+            manifest = {
+                "schema_version": 1, "dataset_id": "held-out-test",
+                "training_allowed": True, "provenance_reviewed": True,
+                "rights_status": "approved", "privacy_reviewed": True,
+                "privacy_review_status": "approved", "license": "Unit test permission",
+                "permitted_uses": ["model-training"], "reviewed_by": "unit-test",
+                "reviewed_at": "2026-12-04T00:00:00Z", "files": records,
+            }
+            (corpus / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            config = om0_training.ModelConfig(
+                max_seq_len=8, d_model=16, n_layers=1, n_heads=2,
+                n_kv_heads=1, position_embedding_type="rotary", dropout=0.0,
+            )
+            model = om0_training.OpenMindDecoderLM(config)
+            checkpoint_path = root / "om0-test.pt"
+            torch.save({
+                "schema_version": om0_training.CHECKPOINT_SCHEMA_VERSION,
+                "model_id": "openmind-om0",
+                "model_config": asdict(config),
+                "tokenizer": om0_training.TOKENIZER_VERSION,
+                "state_dict": model.state_dict(),
+                "training": {"dataset_fingerprint": "different-training-dataset"},
+            }, checkpoint_path)
+            report = om0_training.evaluate_checkpoint(
+                checkpoint_path, corpus, requested_device="cpu"
+            )
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["dataset_id"], "held-out-test")
+        self.assertGreater(report["target_tokens"], 0)
+        self.assertGreater(report["perplexity"], 0)
+        self.assertEqual(len(report["checkpoint_sha256"]), 64)
+
     def test_checkpoint_status_reads_legacy_and_current_step_metadata(self):
         checkpoint = {
             "schema_version": 1,
