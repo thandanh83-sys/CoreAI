@@ -91,3 +91,14 @@ test("canonical runtimes compose one OpenMind master, not a multi-master network
   assert.doesNotMatch(nativeRuntime, /createOpenMindMasterNetwork/);
   assert.match(generative, /SINGLE_INTELLIGENCE_ONLY/);
 });
+
+test("the product does not ship a browser chat workspace", async () => {
+  await assert.rejects(
+    readFile(path.join(REPOSITORY_ROOT, "assistant.html"), "utf8"),
+    error => error && error.code === "ENOENT"
+  );
+  const readme = await readFile(path.join(REPOSITORY_ROOT, "README.md"), "utf8");
+  const landingPage = await readFile(path.join(REPOSITORY_ROOT, "index.html"), "utf8");
+  assert.doesNotMatch(readme, /assistant\\.html|AI Workspace/);
+  assert.doesNotMatch(landingPage, /assistant\\.html/);
+});

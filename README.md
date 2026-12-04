@@ -7,9 +7,8 @@
 <p align="center"><em>Mở rộng tư duy. Kiến tạo AI có cấu trúc.</em></p>
 
 <p align="center">
-  <a href="https://thandanh83-sys.github.io/OpenMind/">Website</a> ·
-  <a href="https://thandanh83-sys.github.io/OpenMind/assistant.html">AI Workspace</a> ·
-  <a href="https://github.com/thandanh83-sys/OpenMind/actions">CI</a>
+  <a href="docs/AI_GENERATIVE_RUNTIME.md">Chạy AI cục bộ</a> ·
+  <a href="https://github.com/thandanh83-sys/OpenMind/actions">CI / Kiểm thử</a>
 </p>
 
 OpenMind được định hướng là **một AI duy nhất với một bộ não trung tâm**. Model OM-0 chịu trách nhiệm hiểu, suy luận, lập kế hoạch và tạo câu trả lời. Knowledge, memory, tính toán, tìm kiếm, kiểm tra và thực thi chỉ là capability/tool dùng chung; không phải các AI, bot hay mô hình độc lập.
@@ -39,11 +38,12 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 | [Imported Resource Disposition](integrations/HybirdMoE/OPENMIND_RESOURCE_DISPOSITION.md) | Phân loại tài nguyên nhập khẩu, khóa checkpoint/API bên ngoài khỏi runtime |
 | [Single-Model Runtime Policy](docs/HYBRID_SOLVER_REVIEWER.md) | Chỉ một mô hình OpenMind bản địa; khóa provider và mô hình phụ |
 | [Live Resource Inventory](CATALOG/openmind-live-resource-inventory.json) | Danh mục SHA, kích thước và phân loại toàn bộ tài nguyên tại snapshot |
-| [Inventory Guide](CATALOG/live-resource-inventory/README.md) | Cách đọc và tái tạo danh mục tài nguyên |\n| [Kiểm toán cấu trúc hiện tại](docs/CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) | Số liệu live-tree, ranh giới tích hợp và các bước tổ chức an toàn |
+| [Inventory Guide](CATALOG/live-resource-inventory/README.md) | Cách đọc và tái tạo danh mục tài nguyên |
+| [Kiểm toán cấu trúc hiện tại](docs/CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) | Số liệu live-tree, ranh giới tích hợp và các bước tổ chức an toàn |
 | [Tài liệu tổng hợp](docs/README.md) | Mục lục kiến trúc, vận hành, governance và nghiên cứu |
 | [Single Intelligence Architecture](docs/SINGLE_INTELLIGENCE_ARCHITECTURE.md) | Một AI core, một model, nhiều capability dạng công cụ |
 | [Unified Runtime HLD](docs/OPENMIND_UNIFIED_RUNTIME_HLD.md) | Luồng request, policy, audit và execution |
-| [Self-Hosted Assistant Setup](docs/SELF_HOSTED_ASSISTANT_SETUP.md) | Cấu hình OM-0, memory và runtime văn bản |
+| [Native local runtime](docs/AI_GENERATIVE_RUNTIME.md) | Cấu hình worker OM-0 và chạy AI cục bộ |
 | [OpenMind Native Training](docs/OPENMIND_TRAINING_INTEGRATION.md) | Pipeline huấn luyện bản địa duy nhất của OpenMind |
 | [Training ecosystem references](docs/OPEN_TRAINING_ECOSYSTEM.md) | Tài liệu nghiên cứu bên ngoài, không phải model/backend của OpenMind |
 | [Local training assets](training-assets/README.md) | Kiểm kê tài nguyên local; không tải model hoặc dataset từ dịch vụ bên ngoài |
@@ -55,7 +55,7 @@ Sau khi checkpoint, tokenizer và tài nguyên local được cài đặt, OpenM
 ## Kiến trúc ở mức cao
 
 ```text
-Web / CLI / Local API
+Local CLI / Host Process
           |
   One authenticated ingress
           |
@@ -87,12 +87,12 @@ Các thành phần nền tảng:
 - **CapabilityRuntime:** thực thi các capability đã đăng ký theo DAG có giới hạn; không tự cấp quyền side effect.
 - **Governance / HostAgent:** kiểm tra policy, approval và audit trước khi thực hiện hành động có tác động bên ngoài.
 
-## Giao diện và API
+## Cách sử dụng
 
-- `index.html` là website giới thiệu tĩnh.
-- `assistant.html` là AI Workspace.
-- GitHub Pages chỉ phục vụ tài nguyên tĩnh. Chat thật cần Generative API backend được triển khai và cấu hình.
-- API ingress sử dụng session/authentication và request contract; không tin identity do client tự khai báo.
+- OpenMind không cung cấp giao diện chat trên trình duyệt và không phải dịch vụ AI dạng website.
+- `index.html` chỉ là trang thông tin dự án; nó không khởi chạy hoặc gọi mô hình.
+- Giao diện chat web cũ đã được loại khỏi sản phẩm. Luồng sử dụng hiện tại là CLI cục bộ; Node.js khởi chạy worker Python/PyTorch qua pipe riêng khi cần suy luận.
+- Worker chạy như tiến trình nền trong phiên làm việc, không mở cổng model HTTP. Một dịch vụ daemon luôn bật cùng hệ điều hành chưa được triển khai.
 
 ## Huấn luyện và dữ liệu
 
@@ -118,13 +118,13 @@ Các kiểm thử chuyên biệt và kiểm tra Python được ghi trong README
 | Thành phần | Trạng thái cần hiểu đúng |
 |---|---|
 | OM-0 | Có kiến trúc, training pipeline và native stdio worker local; chất lượng phụ thuộc corpus/checkpoint được huấn luyện và đánh giá |
-| External model weights | Có manifest và downloader; cần tải về máy lưu trữ, chấp thuận license/gating và kiểm tra dung lượng |
+| External model weights | Không được dùng làm trọng số của mô hình OpenMind; chỉ giữ làm tài liệu tham khảo có provenance |
 | External training frameworks | Có script clone; chưa được nối vào runtime hoặc pipeline huấn luyện OM-0 |
 | Datasets | Tải theo lựa chọn rõ ràng; license và nguồn dữ liệu thành phần cần được rà soát |
 | Audio / image / video | **FROZEN** — chưa thuộc phạm vi triển khai hiện tại; mã thử nghiệm nếu có vẫn không hoạt động trong runtime chuẩn |
 | Memory | Có UnifiedMemory; local assistant retrieval là lexical, không phải embedding search |
 | Tool execution | Chỉ qua HostAgent, authorization, approval và audit của host |
-| Website AI Workspace | Frontend tĩnh; cần backend để chat thực tế |
+| Browser chat UI | Đã loại khỏi sản phẩm; OpenMind tập trung vào runtime AI cá nhân chạy cục bộ |
 
 Không commit credentials, private datasets, model weights, voice assets hoặc memory data. Không mở model inference port; runtime native không cần port. Kiểm tra license và provenance của mọi model/binary trước khi sử dụng.
 
