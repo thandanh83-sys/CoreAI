@@ -6,6 +6,8 @@
 
 Mộc (mã kỹ thuật `openmind-om0`, OM-0) là decoder-only byte-level language model do OpenMind tự triển khai. Model khởi tạo ngẫu nhiên và chỉ học khi người vận hành thực hiện một lần huấn luyện thật với corpus được phép sử dụng.
 
+**Giới hạn quan trọng:** cấu hình OM-0 hiện là prototype nhỏ (`d_model=128`, 4 layers, 4 heads, `max_seq_len=256`; CLI huấn luyện mới mặc định sequence length 128). Tokenizer byte-level dùng một token cho mỗi byte UTF-8, nên context tiếng Việt thực tế ngắn hơn số ký tự nhìn thấy. Cấu hình này chưa đủ căn cứ để tuyên bố trợ lý tổng quát có năng lực suy luận mạnh. Cần thiết kế tokenizer/context và huấn luyện lại trước khi đánh giá các mục tiêu code, toán và suy luận.
+
 OpenMind cũng có một kiến trúc Sparse-MoE nghiên cứu bản địa trong `om0_hybrid_model.py`, với latent KV attention, shared experts và top-k routed experts. Đây chưa phải runtime mặc định; cần benchmark so sánh với OM-0 baseline trước khi hợp nhất vào một kiến trúc phát hành duy nhất.
 
 ## Native inference
