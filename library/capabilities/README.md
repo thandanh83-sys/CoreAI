@@ -27,3 +27,8 @@ npm --prefix library test
 ```
 
 Lệnh này kiểm tra code trong repository; không chứng minh model weights, external services, host extensions hoặc deployment đã được cấu hình trên máy đích.
+
+
+## Deterministic calculation
+
+The shared registry includes a bounded arithmetic expression evaluator. It supports arithmetic precedence, parentheses, powers, constants pi/e and a small allowlist of mathematical functions. It never uses eval, Function constructors or a shell. This is a deterministic capability, not a separate AI model.
