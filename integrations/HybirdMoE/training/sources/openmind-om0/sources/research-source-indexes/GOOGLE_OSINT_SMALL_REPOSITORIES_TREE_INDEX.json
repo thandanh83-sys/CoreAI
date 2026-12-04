@@ -1,0 +1,684 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-29",
+  "purpose": "Complete recursive Git tree metadata only; no upstream file payloads are copied.",
+  "summary": {
+    "repository_count": 4,
+    "source_payloads_copied": 0
+  },
+  "repositories": [
+    {
+      "id": "awesome-google-dorks",
+      "repository": "Tobee1406/Awesome-Google-Dorks",
+      "branch": "main",
+      "source_commit": "54d3e4295e10535863f04a31601bc070c4ef7666",
+      "source_commit_date": "2024-07-01T15:19:22Z",
+      "tree_sha": "cbbf3440acc0cb709116b2205f32654cc2f115df",
+      "tree_entries": 2,
+      "blob_count": 2,
+      "tree_count": 0,
+      "blob_bytes": 52499,
+      "entries": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+          "size": 34523
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "584769b77330e0dd3309ff5b30b289b48a5df186",
+          "size": 17976
+        }
+      ]
+    },
+    {
+      "id": "secops-google-dork-collection",
+      "repository": "frknaykc/SecOps-Google-Dork-Collection",
+      "branch": "main",
+      "source_commit": "50424f7174909c3ee609b78c25e99e137b56cf01",
+      "source_commit_date": "2026-11-26T16:59:23Z",
+      "tree_sha": "382a549b009545dda0495850a8ad0be93908e2c9",
+      "tree_entries": 67,
+      "blob_count": 45,
+      "tree_count": 22,
+      "blob_bytes": 3827827,
+      "entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "70cf35b29a565bda0edfd73f5179cd4505e2ea79",
+          "size": 27
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "664718ac397e76a348c03425e49c1d21eca3e440",
+          "size": 131
+        },
+        {
+          "path": "AI-MLOps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "08f0deaa9921bad36d4b1d8544cb7520edb6af4c"
+        },
+        {
+          "path": "AI-MLOps/GoogleDork-AI-MLOps.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bec391a12e05353fce9ca5477304ddf354662ba0",
+          "size": 14910
+        },
+        {
+          "path": "AI-MLOps/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6ca7741f51a3bb88a87a66bb2e47e29d847b3cb7",
+          "size": 7298
+        },
+        {
+          "path": "APIExposure",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d2006320b7f24bafcc369d41274cdd5db3721293"
+        },
+        {
+          "path": "APIExposure/GoogleDork-APIExposure.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7b8c15889ededabb5b80809c2d6c2e2e752addc3",
+          "size": 9250
+        },
+        {
+          "path": "APIExposure/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e86b6a40c15bbe11cb495e7df64b0eef9542569d",
+          "size": 1192
+        },
+        {
+          "path": "Backups",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c2afe99477945381d06d684fa7f5082391e3fb87"
+        },
+        {
+          "path": "Backups/GoogleDork-Backups.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2f6f694d4ac47423ebdb04301193afcf2fecd981",
+          "size": 7792
+        },
+        {
+          "path": "Backups/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2d80e923a41743acc3ab2cc75f2faa5c5ac00da4",
+          "size": 4589
+        },
+        {
+          "path": "CMS",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "eb628ac11023c0f92e8819e660668513767820a5"
+        },
+        {
+          "path": "CMS/GoogleDork-CMS.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "784597e1aacbeb47a810a46eb4c026c8464e17d3",
+          "size": 21434
+        },
+        {
+          "path": "CMS/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a2fa1c4799bea1429dcc35764eb15ce2a8e1d844",
+          "size": 2160
+        },
+        {
+          "path": "CloudServices",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a0ce21402da9cdbce181f6903db887348c55db66"
+        },
+        {
+          "path": "CloudServices/GoogleDork-CloudServices.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "116094b98c5cf8cb8f75b82611b9e0f5405a1a0e",
+          "size": 12497
+        },
+        {
+          "path": "CloudServices/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fcecdc4b534c782a8b4bfdad5ee062c64e1e82e2",
+          "size": 5236
+        },
+        {
+          "path": "Database",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "519f6367eeddd0b966d074149e6900ca6cb4db7d"
+        },
+        {
+          "path": "Database/GoogleDork-Database.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "041ecac44e077d068a572c797cde17fd7d49362f",
+          "size": 12140
+        },
+        {
+          "path": "Database/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "11039b702ce68b444b1d6731cd695002c418c96a",
+          "size": 2066
+        },
+        {
+          "path": "DevOpsCI",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "26cd624ff77e6632c8fc6e23f7300cd39e49d1a5"
+        },
+        {
+          "path": "DevOpsCI/GoogleDork-DevOpsCI.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bbdfdc7151fe1f5746983fceaf498607d2b7e3c1",
+          "size": 15352
+        },
+        {
+          "path": "DevOpsCI/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f3d6bb4c59edd485452f729454a0a95c1a637ed9",
+          "size": 5391
+        },
+        {
+          "path": "ErrorMessages",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4d9c009c8e2d5528df825f807dee534c92ae9d53"
+        },
+        {
+          "path": "ErrorMessages/GoogleDork-ErrorMessages.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2e7f87f6fa7dacb055cac7cfe776d8fb78eb9bd3",
+          "size": 30670
+        },
+        {
+          "path": "ErrorMessages/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "970b834a2a74f3cc85600248def5805c42ff123d",
+          "size": 1928
+        },
+        {
+          "path": "IdentityAccess",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f96332703398d1d4d5ade4b570b33801fbc4dd6b"
+        },
+        {
+          "path": "IdentityAccess/GoogleDork-IdentityAccess.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "226d7486eb4931018bac7ed1e0a6ffa372dd4354",
+          "size": 8606
+        },
+        {
+          "path": "IdentityAccess/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "778900233589b4537fdb19c2dba35eb0da5b5696",
+          "size": 1117
+        },
+        {
+          "path": "IoTDevices",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ed1acde56637a9b14ff7a058bcd2913c7a184209"
+        },
+        {
+          "path": "IoTDevices/GoogleDork-IoTDevices.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "64440c7413e6f2a292b5c0ab7cd3dcce63ece59c",
+          "size": 126046
+        },
+        {
+          "path": "IoTDevices/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a84e3496bc7935b83ac89ee3324b7618d2614b7f",
+          "size": 1793
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d75fa557acf1411b3de465d7273017ad91abd943",
+          "size": 680
+        },
+        {
+          "path": "LoginPages",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "539276d3b44afb47097471f7baa305aea4dc9c09"
+        },
+        {
+          "path": "LoginPages/GoogleDork-LoginPages.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c1d67ede563d07871b7860c697bbdc8556d13f68",
+          "size": 266838
+        },
+        {
+          "path": "LoginPages/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d6e03b35b6808c27f645b8143ac88613254c042",
+          "size": 1711
+        },
+        {
+          "path": "NetworkDevices",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ce58d716f51a01fed8f51f85579909a96e7b3385"
+        },
+        {
+          "path": "NetworkDevices/GoogleDork-NetworkDevices.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6162779ca24501c550107088dcdda6d621208591",
+          "size": 20119
+        },
+        {
+          "path": "NetworkDevices/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "15ceeefc7c09e843537ab72a94bea02a17299ce9",
+          "size": 1887
+        },
+        {
+          "path": "OSINT",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "38c5cf4ea37b2dfd0da5d5ad3e7cdb2980b051f6"
+        },
+        {
+          "path": "OSINT/GoogleDork-OSINT.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ec58325dddf30b9beff2dbdfd5bc88f8a222c38",
+          "size": 5590
+        },
+        {
+          "path": "OSINT/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8a2d140b90b2c5f74ee59a430786970dc8ba2b0a",
+          "size": 4450
+        },
+        {
+          "path": "Public",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "689c7189c5dbf5b2b07d365ca33865ccfd640526"
+        },
+        {
+          "path": "Public/logodork.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6e1516ecc16105e9e6302f05e26b7b80ecdfb2a9",
+          "size": 1128936
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "85762c19bc97b48ec579a7cfd5652af58894db46",
+          "size": 10717
+        },
+        {
+          "path": "Recon",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6df46222214a01d8805aa568e79e33678ff94d53"
+        },
+        {
+          "path": "Recon/GoogleDork-Recon.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5cc480503039744bf6b2a41c30135bd65d7a25fd",
+          "size": 1070796
+        },
+        {
+          "path": "Recon/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b98e282865edaf454227d23dbfa492ac1d1a4be0",
+          "size": 7402
+        },
+        {
+          "path": "SensitiveFiles",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "34c26c6ae4c3757437b556465c848cc5aec4dfbb"
+        },
+        {
+          "path": "SensitiveFiles/GoogleDork-SensitiveFiles.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7730de5506a38aa5e4523424da2ed9b3bffaba33",
+          "size": 445718
+        },
+        {
+          "path": "SensitiveFiles/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f0e988040c53b50faa4631a9c4cfde6bf373c485",
+          "size": 3293
+        },
+        {
+          "path": "ThreatHunting",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "54757848a72e96a18c4a8364825f3a16a2188ba0"
+        },
+        {
+          "path": "ThreatHunting/GoogleDork-ThreatHunting.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "04b2da44e4de4abd60993993e43c5ee5d8bf60c7",
+          "size": 42095
+        },
+        {
+          "path": "ThreatHunting/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "73467adba4bef0da44e0c52f214f527ea1793837",
+          "size": 13495
+        },
+        {
+          "path": "VulnerableServers",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "74aff1442d8e2fba72fabb7248c7ff04ae3062ee"
+        },
+        {
+          "path": "VulnerableServers/GoogleDork-VulnerableServers.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8ba328148f63c6fb04e94e35ea8905af95c2d7a",
+          "size": 437790
+        },
+        {
+          "path": "VulnerableServers/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "29b577f812fa6c2c2ef9445b65f30d4669b237c8",
+          "size": 4763
+        },
+        {
+          "path": "WebServer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "64b998723b575a9f8f5ce84977e2281dcf1b6482"
+        },
+        {
+          "path": "WebServer/GoogleDork-WebServer.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "20a2787b33ddd85a34bb93f56f1ab78ec69299b4",
+          "size": 32189
+        },
+        {
+          "path": "WebServer/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7359d7b584e10e6c25d6e0bbed6889098b55828a",
+          "size": 18803
+        },
+        {
+          "path": "Wiki",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fe6f25f29f12ea6cf1c9b63e7b7a2de78769ef0d"
+        },
+        {
+          "path": "Wiki/GoogleDork-Wiki.csv",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "601d14a107adf776ac592aa470687621abb1e428",
+          "size": 5181
+        },
+        {
+          "path": "Wiki/README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2b910b9169164775bbd70a6062321bac3c39a3f3",
+          "size": 5063
+        },
+        {
+          "path": "scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7e66ebbf15820c0598aa1bcae3a8a26aa9b6cbc1"
+        },
+        {
+          "path": "scripts/validate_collection.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "116e80b6523926b885f1ce79a5b2fdccc2efab04",
+          "size": 5459
+        },
+        {
+          "path": "tests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a8ac257abc49667ac7898667cbaa15a6a1b05bc9"
+        },
+        {
+          "path": "tests/test_validate_collection.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1c854891969d7129d45a3cfa0cc2716dd1e1b044",
+          "size": 3227
+        }
+      ]
+    },
+    {
+      "id": "google-osint-guide",
+      "repository": "Nervi0z/Google-OSINT",
+      "branch": "main",
+      "source_commit": "73547505d745761430fe82d6742473e0b3a9d98b",
+      "source_commit_date": "2026-03-15T18:19:46Z",
+      "tree_sha": "e898f854777d9cfa961eb0a6d7434a38188d5e11",
+      "tree_entries": 16,
+      "blob_count": 11,
+      "tree_count": 5,
+      "blob_bytes": 77723,
+      "entries": [
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ccd3e1f91a4971bfbd17f16dcdc3d5a0d81a2380"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5149ced9f908c7a6a6f2e871313ec845837c8106"
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/add-dork.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d00ee518365f1bce81cd778333e68ab05f6c39b",
+          "size": 558
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "11b8aef8e907b4488555c000d71c7ad79d44119e",
+          "size": 1637
+        },
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f0c54f9c434696f234a71d1ba4d65d324e385174",
+          "size": 1066
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "21aadac842f7cfd48a6b75fd6dd71cb558bbddd2",
+          "size": 10390
+        },
+        {
+          "path": "SECURITY.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "42bf97ef311f61024750ceb4e710bf2608ee9b6d",
+          "size": 648
+        },
+        {
+          "path": "TUTORIAL",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "44830536fdecf1889a295d0837579a8fb15af5ca"
+        },
+        {
+          "path": "TUTORIAL/1_Introduction_Ethics.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "90d4579dd3ba4483b90faff7e9fc9d4199154d1c",
+          "size": 2728
+        },
+        {
+          "path": "TUTORIAL/2_Google_Operators_Dorking.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "55c4ff1415eacb26391281e6f0453b2e9631e72b",
+          "size": 4077
+        },
+        {
+          "path": "TUTORIAL/3_Google_Services_Beyond_Search.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "15c0140c8a47b363b1b2a3e6501cb196ebbca73f",
+          "size": 5750
+        },
+        {
+          "path": "TUTORIAL/4_Practical_Scenarios_Cheatsheet.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b35b84fe83dd3cc579900e49eb0b40d2473a52fd",
+          "size": 5827
+        },
+        {
+          "path": "assets",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "da56f4bc039f4af63009c1e4e5f3bae9fc097e46"
+        },
+        {
+          "path": "assets/google.jpg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4bed6ac33812ac819809ade8b62bc4d9951f5e17",
+          "size": 30196
+        },
+        {
+          "path": "assets/img",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "547e7f2c58a8422b75bffefb1a66a18627c44b76"
+        },
+        {
+          "path": "assets/img/header.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "86f253afaa883ea110cd281f913917c3183b065b",
+          "size": 14846
+        }
+      ]
+    },
+    {
+      "id": "safaribooks-downloader",
+      "repository": "lorenzodifuccia/safaribooks",
+      "branch": "master",
+      "source_commit": "01f4a4e5645c8634f2bfb921b17e818dcad1415b",
+      "source_commit_date": "2025-09-12T21:32:39Z",
+      "tree_sha": "6e99f8113f0e61dde61b915542cf897f7429f16d",
+      "tree_entries": 7,
+      "blob_count": 7,
+      "tree_count": 0,
+      "blob_bytes": 58949,
+      "entries": [
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a21a47df46c34b531d8f134caf81abad9f761404",
+          "size": 104
+        },
+        {
+          "path": "LICENSE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5c93f45654687732c6b9b568186deb766f78a81c",
+          "size": 483
+        },
+        {
+          "path": "Pipfile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1b3557b5a2b06276313352f42137b4d60f01ed5e",
+          "size": 196
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "973121bfd3c8568107003a538e170401156b7750",
+          "size": 10113
+        },
+        {
+          "path": "requirements.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2666c38c9717add959a1f3c01a2b814aab74f3ac",
+          "size": 30
+        },
+        {
+          "path": "retrieve_cookies.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "28ad6695255aed2cf5d4182395e1abe783a1300a",
+          "size": 692
+        },
+        {
+          "path": "safaribooks.py",
+          "mode": "100755",
+          "type": "blob",
+          "sha": "36a272b5880fdaa5ddfc118a292fc5116ae1989e",
+          "size": 47331
+        }
+      ]
+    }
+  ]
+}

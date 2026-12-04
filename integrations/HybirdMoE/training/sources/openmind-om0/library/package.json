@@ -1,0 +1,26 @@
+{
+  "name": "coreai-library",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "catalog:build": "node scripts/build-catalog.js",
+    "ai:status": "node data_and_model_adapters/model_provider_router/index.js status",
+    "ai:chat": "node data_and_model_adapters/model_provider_router/index.js chat",
+    "ai:ask": "node data_and_model_adapters/model_provider_router/index.js ask",
+    "ai:plan": "node data_and_model_adapters/model_provider_router/index.js plan",
+    "ai:health": "node data_and_model_adapters/model_provider_router/index.js health",
+    "test:local-only": "node --test data_and_model_adapters/model_provider_router/tests/LocalOnlyArchitecture.test.js",
+    "hybrid:train": "python -m foundation_models.hybrid_moe_lm train",
+    "hybrid:status": "python -m foundation_models.hybrid_moe_lm status",
+    "test:speech": "node --test data_and_model_adapters/local_speech_runtime/tests/LocalSpeechRuntime.test.js",
+    "om0:train": "python -m foundation_models.openmind_lm train --data ../training-data/om0 --output ../artifacts/openmind-om0.pt",
+    "om0:status": "python -m foundation_models.openmind_lm status --checkpoint ../artifacts/openmind-om0.pt",
+    "test:assistant-loop": "node --test agent_systems/local_assistant_loop/tests/LocalAssistantLoop.test.js",
+    "training:backends": "python foundation_models/training_backend_adapter.py status --repo-root ..",
+    "training:validate": "python foundation_models/training_backend_adapter.py validate --repo-root .. --config ../configs/training/olmo-smoke.json"
+  }
+}

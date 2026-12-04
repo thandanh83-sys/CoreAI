@@ -1,0 +1,31 @@
+# Local Python environments
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+
+# Local training outputs and private datasets
+/artifacts/
+/training-assets/cache/
+*.pt
+*.safetensors
+*.gguf
+
+# Track only the curated OM-0 starter corpus; ignore other local training files.
+/training-data/*
+!/training-data/om0/
+/training-data/om0/*
+!/training-data/om0/mathematics.txt
+!/training-data/om0/physics.txt
+!/training-data/om0/chemistry.txt
+!/training-data/om0/biology.txt
+!/training-data/om0/programming.txt
+!/training-data/om0/literature.txt
+!/training-data/om0/english.txt
+!/training-data/om0/reasoning.txt
+!/training-data/om0/general_knowledge.txt
+
+# Private deployment credentials and host extensions
+deploy/.env.production
+deploy/host-adapter/index.mjs

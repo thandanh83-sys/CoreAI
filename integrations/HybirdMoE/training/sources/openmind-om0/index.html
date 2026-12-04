@@ -1,0 +1,166 @@
+'''
+<!doctype html>
+<html lang="vi" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef6ff" id="theme-color">
+  <script>
+    (() => {
+      let theme = "light";
+      try {
+        const saved = localStorage.getItem("openmind-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+        else if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <meta name="description" content="OpenMind — nghiên cứu, tổ chức tri thức và phát triển các thành phần trí tuệ nhân tạo có cấu trúc.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://thandanh83-sys.github.io/OpenMind/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenMind">
+  <meta property="og:title" content="OpenMind — Trí tuệ nhân tạo có cấu trúc">
+  <meta property="og:description" content="Nghiên cứu, tổ chức tri thức và phát triển các thành phần AI có thể kiểm chứng.">
+  <meta property="og:url" content="https://thandanh83-sys.github.io/OpenMind/">
+  <title>OpenMind — Trí tuệ nhân tạo</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="assets/svg-library/brand-mark-light.svg">
+  <link rel="stylesheet" href="css/openmind.css">
+  <link rel="stylesheet" href="assets/effects/effect-ambient-silk-ribbons.css">
+  <link rel="stylesheet" href="assets/effects/effect-glass-header.css">
+  <link rel="stylesheet" href="assets/effects/effect-menu-fade-scale.css">
+  <link rel="stylesheet" href="assets/effects/effect-scroll-reveal.css">
+  <link rel="stylesheet" href="assets/effects/effect-function-card-lift.css">
+  <link rel="stylesheet" href="assets/effects/effect-primary-button-glow.css">
+  <link rel="stylesheet" href="assets/effects/effect-silk-view-transition.css">
+  <link rel="stylesheet" href="assets/effects/effect-water-ripple.css">
+  <link rel="stylesheet" href="assets/effects/effect-reduced-motion.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua nội dung</a>
+  <svg class="page-atmosphere" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="atmosphereBlue"><stop offset="0" stop-color="var(--blue)" stop-opacity=".18"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="atmosphereLine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--blue)" stop-opacity="0"/><stop offset=".5" stop-color="var(--blue)" stop-opacity=".2"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient>
+    </defs>
+    <circle cx="1190" cy="150" r="370" fill="url(#atmosphereBlue)"/>
+    <circle cx="190" cy="790" r="340" fill="url(#atmosphereBlue)"/>
+    <g fill="none" stroke="url(#atmosphereLine)" stroke-width="1.2">
+      <path d="M-80 500C180 300 340 670 610 500S1090 170 1520 390"/>
+      <ellipse cx="1180" cy="260" rx="280" ry="125" transform="rotate(-22 1180 260)"/>
+      <ellipse cx="230" cy="710" rx="245" ry="105" transform="rotate(19 230 710)"/>
+    </g>
+  </svg>
+  <div class="ambient-ribbons" aria-hidden="true">
+    <span class="ambient-ribbon ambient-ribbon--one"></span>
+    <span class="ambient-ribbon ambient-ribbon--two"></span>
+    <span class="ambient-ribbon ambient-ribbon--three"></span>
+  </div>
+  <header class="app-header">
+    <nav class="topbar" aria-label="Thanh điều hướng chính">
+      <a class="brand-name" href="#home" data-view-link="home" aria-label="OpenMind — Trang chủ">OpenMind</a>
+      <div class="topbar-actions">
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Chuyển chế độ sáng và tối">
+          <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-sun"/></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-moon"/></svg>
+        </button>
+        <div class="menu-anchor">
+          <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="dropdown-menu" title="Mở menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-menu"/></svg>
+          </button>
+          <nav class="menu-dropdown" id="dropdown-menu" aria-label="Menu chính" aria-hidden="true" hidden>
+            <a class="menu-item active" href="#home" data-view-link="home" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-home"/></svg><span>Trang chủ</span>
+            </a>
+            <a class="menu-item" href="#functions" data-view-link="functions">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-functions"/></svg><span>Chức năng</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <div class="menu-overlay" id="menu-overlay" hidden></div>
+  <div class="silk-view-transition" id="view-transition" aria-hidden="true"><span class="silk-view-sweep"></span></div>
+  <main id="main-content" class="app-main">
+    <section class="view view-home active" id="home" data-view="home" aria-labelledby="home-title" aria-hidden="false">
+      <div class="home-layout">
+        <div class="home-copy" data-reveal="rise">
+          
+          <h1 id="home-title">Mở rộng tư duy<br><em>Kiến tạo AI</em> có cấu trúc</h1>
+          <p class="home-description">OpenMind là dự án nghiên cứu và phát triển trí tuệ nhân tạo. Chúng tôi tổ chức tri thức, xây dựng thành phần có hợp đồng rõ ràng và kết nối chúng thành những quy trình có thể kiểm tra.</p>
+          <div class="home-actions">
+            <a class="primary-button" href="assistant.html">Mở trợ lý AI<svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-arrow-right"/></svg></a>
+            <a class="primary-button" href="#functions" data-view-link="functions">Khám phá chức năng<svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-arrow-right"/></svg></a>
+            <a class="secondary-link" href="https://github.com/thandanh83-sys/OpenMind" target="_blank" rel="noopener noreferrer">Mã nguồn OpenMind</a>
+          </div>
+          <div class="home-status" aria-label="Thông tin hiện tại của dự án">
+            <div><strong>63</strong><span>component enabled</span></div>
+            <span class="status-divider" aria-hidden="true"></span>
+            <div><strong>05</strong><span>agent manifests</span></div>
+          </div>
+        </div>
+        <div class="home-art" aria-hidden="true" data-reveal="rise" data-reveal-delay="140">
+          <div class="art-frame"><svg class="ai-network-art" viewBox="0 0 620 560"><use href="assets/svg-library/ai-interface-network-symbols.svg#openmind-ai-network"/></svg></div>
+          
+        </div>
+      </div>
+    </section>
+    <section class="view view-functions" id="functions" data-view="functions" aria-labelledby="functions-title" aria-hidden="true" hidden>
+      <div class="functions-content">
+        <header class="section-intro" data-reveal="rise">
+          
+          <h1 id="functions-title">Tập trung vào <em>AI</em></h1>
+          <p>Những lớp nền tảng đang được xây dựng để nghiên cứu, tổ chức và vận hành các thành phần trí tuệ nhân tạo.</p>
+        </header>
+        <div class="function-grid">
+          <article class="function-card" data-reveal="rise" data-reveal-delay="0">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-agents"/></svg></span>
+            <h2>Tác tử và điều phối</h2>
+            <p>AgentRegistry, HostAgent và WorkflowGraphEngine hỗ trợ đăng ký, điều phối và quản lý các bước tác vụ theo hợp đồng.</p>
+            <span class="function-tag">AGENT SYSTEMS</span>
+          </article>
+          <article class="function-card" data-reveal="rise" data-reveal-delay="60">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-prompt"/></svg></span>
+            <h2>Prompt và hợp đồng</h2>
+            <p>Prompt Linter và Agent Contract Builder giúp chuẩn hóa yêu cầu, cấu trúc đầu vào/đầu ra và kiểm tra chất lượng.</p>
+            <span class="function-tag">PROMPT ENGINEERING</span>
+          </article>
+          <article class="function-card" data-reveal="rise" data-reveal-delay="120">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-knowledge"/></svg></span>
+            <h2>Tri thức và bộ nhớ</h2>
+            <p>LocalTextSearch, KnowledgeGraph và UnifiedMemory tạo nền tảng cho tra cứu cục bộ, quan hệ dữ liệu và bộ nhớ có nguồn gốc.</p>
+            <span class="function-tag">KNOWLEDGE SYSTEMS</span>
+          </article>
+          <article class="function-card" data-reveal="rise" data-reveal-delay="180">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-model"/></svg></span>
+            <h2>Kết nối mô hình</h2>
+            <p>ModelProviderRouter định tuyến tới adapter do bên gọi cung cấp. Provider API client và model runtime cụ thể chưa được tích hợp.</p>
+            <span class="function-tag">MODEL ADAPTERS</span>
+          </article>
+          <article class="function-card" data-reveal="rise" data-reveal-delay="240">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-components"/></svg></span>
+            <h2>Thư viện thành phần</h2>
+            <p>Các component được tổ chức trong thư viện hoạt động, có manifest và trạng thái riêng để tránh nhầm lẫn với mã chỉ lưu trữ tham khảo.</p>
+            <span class="function-tag">63 ENABLED COMPONENTS</span>
+          </article>
+          <article class="function-card" data-reveal="rise" data-reveal-delay="300">
+            <span class="function-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/svg-library/ai-interface-network-symbols.svg#icon-validation"/></svg></span>
+            <h2>Kiểm định và an toàn</h2>
+            <p>Schema, validator, policy và audit hỗ trợ kiểm tra hợp đồng, giới hạn quyền hạn và bằng chứng trước khi tích hợp.</p>
+            <span class="function-tag">VALIDATION & GOVERNANCE</span>
+          </article>
+        </div>
+        <aside class="project-boundary" data-reveal="rise">
+          <strong>Trạng thái được nói đúng theo bằng chứng.</strong>
+          <p>OpenMind hiện có nền tảng component và agent manifest; chưa phải một dịch vụ AI production hoàn chỉnh. Các nguồn upstream trong <code>sources/</code> được lưu để nghiên cứu, không tự động trở thành mã runtime.</p>
+          </aside>
+      </div>
+                                                                                                                                '''
+    </section>
+  </main>
+</body>
+</html>

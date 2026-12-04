@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "openmind-model-gateway",
+  "type": "adapter",
+  "name": "OpenMind Model Gateway",
+  "version": "0.2.0",
+  "category": "adapters",
+  "description": "Retired compatibility boundary. The canonical runtime uses the native OM-0 worker and does not expose a model HTTP gateway.",
+  "enabled": false,
+  "entrypoint": "index.js",
+  "export": "createOpenMindModelGateway",
+  "capabilities": [
+    "retired-model-http-boundary"
+  ],
+  "tags": [
+    "loopback-only",
+    "host-authorization-required",
+    "no-open-proxy",
+    "no-streaming",
+    "host-managed-secrets"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "status": "RETIRED_FAIL_CLOSED"
+}

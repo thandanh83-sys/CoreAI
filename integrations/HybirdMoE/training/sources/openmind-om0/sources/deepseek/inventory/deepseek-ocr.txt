@@ -1,0 +1,29 @@
+# deepseek-ai/DeepSeek-OCR
+# pinned_commit=09eaf526153e7a01ed16c9dea8c96282aaea29c0
+# root_tree=d2b21fd900dd5748c35ac3579eb2cef63e2dc8ee
+# files=24
+# Full paths relative to upstream repository root.
+DeepSeek-OCR-master/DeepSeek-OCR-hf/run_dpsk_ocr.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepencoder/__init__.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepencoder/build_linear.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepencoder/clip_sdpa.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepencoder/sam_vary_sdpa.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/__init__.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/image_process.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/ngram_norepeat.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_eval_batch.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_image.py
+DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_pdf.py
+DeepSeek_OCR_paper.pdf
+LICENSE
+README.md
+assets/badge.svg
+assets/fig1.png
+assets/logo.svg
+assets/show1.jpg
+assets/show2.jpg
+assets/show3.jpg
+assets/show4.jpg
+requirements.txt

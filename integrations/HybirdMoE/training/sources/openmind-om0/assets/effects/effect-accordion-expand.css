@@ -1,0 +1,16 @@
+/* Expand/collapse pattern adapted from Prompt/index.html .accordion-content.
+   Archived for future interfaces; the current OpenMind page has no accordion. */
+.effect-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .3s ease-out;
+}
+.effect-accordion-content.is-open { grid-template-rows: 1fr; }
+.effect-accordion-inner { min-height: 0; overflow: hidden; }
+.effect-accordion-chevron {
+  transition: transform .3s ease, color .3s ease;
+}
+.is-open > .effect-accordion-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .effect-accordion-content, .effect-accordion-chevron { transition: none; }
+}

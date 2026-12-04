@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "id": "openmind-agent-skill-prompt-registry-v1",
+  "version": "1.1.0",
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "scope": {
+    "agentKeys": [
+      "game-content-qa",
+      "local-knowledge",
+      "needs-driven-utility",
+      "network-policy",
+      "prompt-linter"
+    ],
+    "excludedAgentKeys": [
+      "native-bot-capabilities"
+    ],
+    "selectionRule": "Ten shared Skills and two specialty Skills per registered non-bot Agent; each Skill maps one-to-one to one separately stored Prompt file with unique IDs."
+  },
+  "entries": [
+    {
+      "skillId": "skill-agent-shared-domain-expertise-v1",
+      "promptId": "prompt-agent-shared-domain-expertise-v1",
+      "skillPath": "skills/agent-competencies/shared/domain-expertise.md",
+      "promptPath": "prompts/agent-competencies/shared/domain-expertise.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "domain_expertise"
+    },
+    {
+      "skillId": "skill-agent-shared-synthesis-v1",
+      "promptId": "prompt-agent-shared-synthesis-v1",
+      "skillPath": "skills/agent-competencies/shared/synthesis.md",
+      "promptPath": "prompts/agent-competencies/shared/synthesis.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "synthesis"
+    },
+    {
+      "skillId": "skill-agent-shared-collaboration-v1",
+      "promptId": "prompt-agent-shared-collaboration-v1",
+      "skillPath": "skills/agent-competencies/shared/collaboration.md",
+      "promptPath": "prompts/agent-competencies/shared/collaboration.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "collaboration"
+    },
+    {
+      "skillId": "skill-agent-shared-information-management-v1",
+      "promptId": "prompt-agent-shared-information-management-v1",
+      "skillPath": "skills/agent-competencies/shared/information-management.md",
+      "promptPath": "prompts/agent-competencies/shared/information-management.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "information_management"
+    },
+    {
+      "skillId": "skill-agent-shared-psychological-communication-v1",
+      "promptId": "prompt-agent-shared-psychological-communication-v1",
+      "skillPath": "skills/agent-competencies/shared/psychological-communication.md",
+      "promptPath": "prompts/agent-competencies/shared/psychological-communication.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "psychological_communication"
+    },
+    {
+      "skillId": "skill-agent-shared-question-answering-v1",
+      "promptId": "prompt-agent-shared-question-answering-v1",
+      "skillPath": "skills/agent-competencies/shared/question-answering.md",
+      "promptPath": "prompts/agent-competencies/shared/question-answering.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "question_answering"
+    },
+    {
+      "skillId": "skill-agent-shared-reading-comprehension-v1",
+      "promptId": "prompt-agent-shared-reading-comprehension-v1",
+      "skillPath": "skills/agent-competencies/shared/reading-comprehension.md",
+      "promptPath": "prompts/agent-competencies/shared/reading-comprehension.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "reading_comprehension"
+    },
+    {
+      "skillId": "skill-agent-shared-presentation-v1",
+      "promptId": "prompt-agent-shared-presentation-v1",
+      "skillPath": "skills/agent-competencies/shared/presentation.md",
+      "promptPath": "prompts/agent-competencies/shared/presentation.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "presentation"
+    },
+    {
+      "skillId": "skill-agent-shared-language-v1",
+      "promptId": "prompt-agent-shared-language-v1",
+      "skillPath": "skills/agent-competencies/shared/language.md",
+      "promptPath": "prompts/agent-competencies/shared/language.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "language"
+    },
+    {
+      "skillId": "skill-agent-game-content-qa-game-schema-validation-v1",
+      "promptId": "prompt-agent-game-content-qa-game-schema-validation-v1",
+      "skillPath": "skills/agent-competencies/specialists/game-content-qa/game-schema-validation.md",
+      "promptPath": "prompts/agent-competencies/specialists/game-content-qa/game-schema-validation.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "game-content-qa"
+      ],
+      "competencyId": "game_schema_validation",
+      "moduleId": "game_schema_validation"
+    },
+    {
+      "skillId": "skill-agent-game-content-qa-qa-reporting-v1",
+      "promptId": "prompt-agent-game-content-qa-qa-reporting-v1",
+      "skillPath": "skills/agent-competencies/specialists/game-content-qa/qa-reporting.md",
+      "promptPath": "prompts/agent-competencies/specialists/game-content-qa/qa-reporting.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "game-content-qa"
+      ],
+      "competencyId": "qa_reporting",
+      "moduleId": "qa_reporting"
+    },
+    {
+      "skillId": "skill-agent-local-knowledge-retrieval-relevance-v1",
+      "promptId": "prompt-agent-local-knowledge-retrieval-relevance-v1",
+      "skillPath": "skills/agent-competencies/specialists/local-knowledge/retrieval-relevance.md",
+      "promptPath": "prompts/agent-competencies/specialists/local-knowledge/retrieval-relevance.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "local-knowledge"
+      ],
+      "competencyId": "retrieval_relevance",
+      "moduleId": "retrieval_relevance"
+    },
+    {
+      "skillId": "skill-agent-local-knowledge-grounded-qa-v1",
+      "promptId": "prompt-agent-local-knowledge-grounded-qa-v1",
+      "skillPath": "skills/agent-competencies/specialists/local-knowledge/grounded-qa.md",
+      "promptPath": "prompts/agent-competencies/specialists/local-knowledge/grounded-qa.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "local-knowledge"
+      ],
+      "competencyId": "grounded_qa",
+      "moduleId": "grounded_qa"
+    },
+    {
+      "skillId": "skill-agent-needs-driven-utility-utility-modeling-v1",
+      "promptId": "prompt-agent-needs-driven-utility-utility-modeling-v1",
+      "skillPath": "skills/agent-competencies/specialists/needs-driven-utility/utility-modeling.md",
+      "promptPath": "prompts/agent-competencies/specialists/needs-driven-utility/utility-modeling.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "needs-driven-utility"
+      ],
+      "competencyId": "utility_modeling",
+      "moduleId": "utility_modeling"
+    },
+    {
+      "skillId": "skill-agent-needs-driven-utility-state-transition-v1",
+      "promptId": "prompt-agent-needs-driven-utility-state-transition-v1",
+      "skillPath": "skills/agent-competencies/specialists/needs-driven-utility/state-transition.md",
+      "promptPath": "prompts/agent-competencies/specialists/needs-driven-utility/state-transition.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "needs-driven-utility"
+      ],
+      "competencyId": "state_transition",
+      "moduleId": "state_transition"
+    },
+    {
+      "skillId": "skill-agent-network-policy-network-configuration-analysis-v1",
+      "promptId": "prompt-agent-network-policy-network-configuration-analysis-v1",
+      "skillPath": "skills/agent-competencies/specialists/network-policy/network-configuration-analysis.md",
+      "promptPath": "prompts/agent-competencies/specialists/network-policy/network-configuration-analysis.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "network-policy"
+      ],
+      "competencyId": "network_configuration_analysis",
+      "moduleId": "network_configuration_analysis"
+    },
+    {
+      "skillId": "skill-agent-network-policy-security-explanation-v1",
+      "promptId": "prompt-agent-network-policy-security-explanation-v1",
+      "skillPath": "skills/agent-competencies/specialists/network-policy/security-explanation.md",
+      "promptPath": "prompts/agent-competencies/specialists/network-policy/security-explanation.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "network-policy"
+      ],
+      "competencyId": "security_explanation",
+      "moduleId": "security_explanation"
+    },
+    {
+      "skillId": "skill-agent-prompt-linter-prompt-intent-risk-v1",
+      "promptId": "prompt-agent-prompt-linter-prompt-intent-risk-v1",
+      "skillPath": "skills/agent-competencies/specialists/prompt-linter/prompt-intent-risk.md",
+      "promptPath": "prompts/agent-competencies/specialists/prompt-linter/prompt-intent-risk.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "prompt-linter"
+      ],
+      "competencyId": "prompt_intent_and_risk",
+      "moduleId": "prompt_intent_and_risk"
+    },
+    {
+      "skillId": "skill-agent-prompt-linter-rubric-report-validation-v1",
+      "promptId": "prompt-agent-prompt-linter-rubric-report-validation-v1",
+      "skillPath": "skills/agent-competencies/specialists/prompt-linter/rubric-report-validation.md",
+      "promptPath": "prompts/agent-competencies/specialists/prompt-linter/rubric-report-validation.md",
+      "scope": "specialty",
+      "agentKeys": [
+        "prompt-linter"
+      ],
+      "competencyId": "rubric_and_report_validation",
+      "moduleId": "rubric_and_report_validation"
+    },
+    {
+      "skillId": "skill-agent-shared-skill-prompt-authoring-v1",
+      "promptId": "prompt-agent-shared-skill-prompt-authoring-v1",
+      "skillPath": "skills/agent-competencies/shared/skill-prompt-authoring.md",
+      "promptPath": "prompts/agent-competencies/shared/skill-prompt-authoring.md",
+      "scope": "shared",
+      "agentKeys": [
+        "game-content-qa",
+        "local-knowledge",
+        "needs-driven-utility",
+        "network-policy",
+        "prompt-linter"
+      ],
+      "competencyId": "skill_prompt_authoring"
+    }
+  ]
+}

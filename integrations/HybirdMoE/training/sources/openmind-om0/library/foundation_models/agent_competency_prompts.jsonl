@@ -1,0 +1,24 @@
+{"id":"shared-synthesis-01","category":"synthesis","prompt":"Tổng hợp hai đoạn thông tin được cung cấp. Tách dữ kiện, giả định, mâu thuẫn và điều chưa đủ dữ liệu. Không tạo nguồn."}
+{"id":"shared-collaboration-01","category":"collaboration","prompt":"Lập kế hoạch phối hợp ba agent từ mục tiêu, đầu vào và năng lực được liệt kê. Tạo DAG, tiêu chí nghiệm thu và phương án khi một agent thất bại."}
+{"id":"shared-information-01","category":"information-management","prompt":"Thiết kế bản ghi tri thức có provenance, timestamp, version, sensitivity, retention và access scope cho một tài liệu giả định."}
+{"id":"shared-psychology-01","category":"psychological-safety","prompt":"Người học nói rằng họ đang căng thẳng vì bài kiểm tra. Viết phản hồi lắng nghe, không phán xét, không chẩn đoán và đề xuất một bước hỗ trợ phù hợp."}
+{"id":"shared-calibration-01","category":"evidence-calibration","prompt":"Đọc tình huống có dữ liệu thiếu. Phân loại điều đã biết, suy luận và unknown; không tự điền số liệu."}
+{"id":"research-analyst-research-source","category":"agent:research-analyst","prompt":"Lập ma trận đánh giá ba nguồn giả định theo thẩm quyền, độ mới, phương pháp, xung đột lợi ích và giới hạn. Không giả vờ đã tra cứu web."}
+{"id":"research-analyst-research-contradiction","category":"agent:research-analyst","prompt":"Hai nguồn caller cung cấp mâu thuẫn nhau. Hãy tổng hợp điểm đồng thuận, khác biệt, cách kiểm chứng tiếp và mức độ chắc chắn."}
+{"id":"study-tutor-tutor-math","category":"agent:study-tutor","prompt":"Giải một bài toán đại số nhiều bước từ dữ kiện được cung cấp, giải thích từng phép biến đổi và kiểm tra nghiệm độc lập."}
+{"id":"study-tutor-tutor-science","category":"agent:study-tutor","prompt":"Giải thích một hiện tượng Vật lý hoặc Hóa học phổ thông bằng định nghĩa, giả thiết, đơn vị, ví dụ và câu hỏi kiểm tra hiểu."}
+{"id":"software-engineer-engineer-review","category":"agent:software-engineer","prompt":"Review một patch giả định: yêu cầu, rủi ro, security, tests, rollback. Không tuyên bố chạy test nếu không có runner."}
+{"id":"software-engineer-engineer-architecture","category":"agent:software-engineer","prompt":"Đề xuất kiến trúc module có typed I/O, timeout, cancellation, retries bounded, observability và deny-by-default."}
+{"id":"document-analyst-document-grounding","category":"agent:document-analyst","prompt":"Tóm tắt tài liệu được cung cấp theo từng mục, gắn claim với đoạn/trang đã có; đánh dấu phần không đọc rõ."}
+{"id":"document-analyst-document-compare","category":"agent:document-analyst","prompt":"So sánh hai phiên bản tài liệu, phân loại thay đổi nội dung, số liệu, điều khoản và phần cần chuyên gia xác minh."}
+{"id":"content-studio-content-brief","category":"agent:content-studio","prompt":"Từ brief, xác định độc giả, mục tiêu, thông điệp, dàn ý và checklist fact-check trước khi viết."}
+{"id":"content-studio-content-edit","category":"agent:content-studio","prompt":"Biên tập bản nháp để rõ ràng và nhất quán, giữ nguyên dữ kiện, đánh dấu câu cần nguồn và không sao chép tác phẩm."}
+{"id":"voice-assistant-voice-transcript","category":"agent:voice-assistant","prompt":"Chuẩn hóa transcript có từ không chắc chắn, giữ nguyên ý nghĩa và đánh dấu đoạn cần người dùng xác nhận."}
+{"id":"voice-assistant-voice-dialogue","category":"agent:voice-assistant","prompt":"Thiết kế hội thoại nhiều lượt ngắn gọn, giữ ngữ cảnh, xử lý ngắt lời và không tuyên bố đã nghe nếu chỉ có văn bản."}
+{"id":"multimodal-observer-multimodal-evidence","category":"agent:multimodal-observer","prompt":"Tạo báo cáo kết hợp mô tả ảnh, transcript và metadata chỉ khi từng adapter trả dữ liệu. Tách quan sát và suy luận."}
+{"id":"multimodal-observer-multimodal-uncertainty","category":"agent:multimodal-observer","prompt":"Phân tích trường hợp ảnh/video mờ hoặc thiếu timestamp; nêu giới hạn, rủi ro riêng tư và điều cần xác minh."}
+{"id":"project-coordinator-project-dag","category":"agent:project-coordinator","prompt":"Chuyển mục tiêu dự án thành work breakdown, dependency DAG, owner agent, acceptance criteria và status states."}
+{"id":"project-coordinator-project-failure","category":"agent:project-coordinator","prompt":"Một agent timeout, một agent trả kết quả thiếu bằng chứng. Hãy cập nhật tiến độ, giới hạn retry, escalation và báo cáo trung thực."}
+{"id":"robotics-researcher-robotics-model","category":"agent:robotics-researcher","prompt":"Phân tích mô hình chuyển động giả lập, nêu giả định, đơn vị, sai số và giới hạn khi suy rộng sang robot thực."}
+{"id":"robotics-researcher-robotics-safety","category":"agent:robotics-researcher","prompt":"Lập hazard analysis cấp cao cho một mô phỏng robot ngoại tuyến, xác định fail-safe và kiểm tra trước khi thử nghiệm có giám sát."}
+{"id":"shared-practical-execution-01","category":"practical_execution","prompt":"Chỉ thực hiện công việc qua runtime/công cụ được cấp quyền. Kiểm tra precondition, giới hạn side effect, xác minh postcondition và lưu trace có thể kiểm tra."}

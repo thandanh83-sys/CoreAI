@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "probability-averaging-ensemble",
+  "type": "module",
+  "name": "Probability Averaging Ensemble",
+  "version": "1.0.0",
+  "category": "machine_learning",
+  "description": "Combines class-probability outputs from bounded local classifiers with strict class, normalization and failure validation; it does not claim to calibrate the input models.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "ProbabilityAveragingEnsemble",
+  "capabilities": [
+    "combine-classifier-probabilities",
+    "weighted-probability-averaging",
+    "validate-estimator-class-contracts",
+    "fail-closed-on-invalid-probabilities"
+  ],
+  "keywords": [
+    "probability averaging",
+    "soft voting",
+    "ensemble learning",
+    "model composition",
+    "classifier ensemble"
+  ],
+  "tags": [
+    "supervised-learning",
+    "local-only",
+    "provider-independent",
+    "bounded-estimators",
+    "fail-closed"
+  ],
+  "dependencies": [
+    "knn-classifier",
+    "decision-tree-classifier",
+    "nodejs-standard-library"
+  ]
+}

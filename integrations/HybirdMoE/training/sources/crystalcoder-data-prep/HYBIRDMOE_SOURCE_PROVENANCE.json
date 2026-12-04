@@ -1,0 +1,8 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_repository": "LLM360/crystalcoder-data-prep",
+  "source_commit": "08167bc12f82807039b4c9a6c13d4ad80e78e885",
+  "source_url": "https://github.com/LLM360/crystalcoder-data-prep/tree/08167bc12f82807039b4c9a6c13d4ad80e78e885",
+  "ownership": "Third-party source; preserve publisher license and attribution.",
+  "mirrored_files": 13
+}

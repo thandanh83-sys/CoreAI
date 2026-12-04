@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "needs-driven-utility-agent",
+  "type": "agent",
+  "name": "Needs-Driven Utility Agent",
+  "version": "1.0.0",
+  "category": "agent_systems",
+  "description": "A deterministic, provider-independent agent that ranks configurable goals, advances bounded state metrics and applies explicit interaction effects.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "NeedsDrivenUtilityAgent",
+  "agent_key": "needs-driven-utility",
+  "keywords": [
+    "utility AI",
+    "needs agent",
+    "goal prioritization",
+    "local agent",
+    "decision scoring",
+    "offline state"
+  ],
+  "capabilities": [
+    "rank-needs",
+    "decide-next-action",
+    "advance-agent-state",
+    "apply-interaction",
+    "cap-offline-time",
+    "assess-state"
+  ],
+  "tags": [
+    "local-ai",
+    "deterministic",
+    "no-provider",
+    "config-driven"
+  ],
+  "dependencies": [
+    "utility-engine",
+    "state-assessment-engine"
+  ],
+  "source_repository": "https://github.com/thandanh83-sys/Dungeon",
+  "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729"
+}

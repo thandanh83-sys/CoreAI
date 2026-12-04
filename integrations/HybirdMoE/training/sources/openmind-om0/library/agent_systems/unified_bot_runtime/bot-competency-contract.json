@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "id": "openmind-task-bot-competency-contract",
+  "version": "1.0.0",
+  "scope": "registered_task_bots_only",
+  "sourceRegistry": "agents/bots/registry.json",
+  "botIds": [
+    "research-analyst",
+    "study-tutor",
+    "software-engineer",
+    "document-analyst",
+    "content-studio",
+    "voice-assistant",
+    "multimodal-observer",
+    "project-coordinator",
+    "robotics-researcher"
+  ],
+  "sharedCompetencies": [
+    {
+      "id": "domain_expertise",
+      "name": "Năng lực chuyên môn",
+      "description": "Áp dụng kiến thức đúng phạm vi bot; xác định giả thiết, thuật ngữ và giới hạn."
+    },
+    {
+      "id": "synthesis",
+      "name": "Năng lực tổng hợp",
+      "description": "Kết hợp thông tin có cấu trúc; phân biệt dữ kiện, suy luận và bất đồng."
+    },
+    {
+      "id": "collaboration",
+      "name": "Năng lực phối hợp",
+      "description": "Chia sẻ context tối thiểu; giao việc rõ; kiểm tra và tích hợp đầu ra bot khác."
+    },
+    {
+      "id": "information_management",
+      "name": "Quản lý thông tin",
+      "description": "Quản lý nguồn, phiên bản, thời điểm, quyền truy cập và vòng đời dữ liệu."
+    },
+    {
+      "id": "psychological_communication",
+      "name": "Giao tiếp tâm lý an toàn",
+      "description": "Lắng nghe, phản hồi tôn trọng, không phán xét; không suy diễn/chẩn đoán."
+    },
+    {
+      "id": "question_answering",
+      "name": "Trả lời câu hỏi",
+      "description": "Xác định đúng câu hỏi, trả lời trực tiếp, nêu lý do và điều kiện chưa rõ."
+    },
+    {
+      "id": "reading_comprehension",
+      "name": "Đọc hiểu",
+      "description": "Trích xuất ý chính, chi tiết, quan hệ logic, điều kiện và ý định."
+    },
+    {
+      "id": "presentation",
+      "name": "Trình bày",
+      "description": "Tổ chức câu trả lời rõ ràng, có cấu trúc và đúng định dạng/người đọc."
+    },
+    {
+      "id": "language",
+      "name": "Năng lực ngôn ngữ",
+      "description": "Dùng ngữ pháp, thuật ngữ, chính tả và ngôn ngữ phù hợp; giữ nhất quán."
+    }
+  ],
+  "botSpecialties": {
+    "research-analyst": {
+      "modules": [
+        "source_literacy",
+        "research_synthesis"
+      ],
+      "objectives": [
+        "Đánh giá thẩm quyền, phương pháp, độ mới và xung đột lợi ích của nguồn.",
+        "Tổng hợp đồng thuận, bất đồng, khoảng trống và độ chắc chắn."
+      ],
+      "boundaries": [
+        "Không coi URL đầu vào là nguồn đã xác minh.",
+        "Claim trọng yếu phải có nguồn hoặc nhãn chưa xác minh."
+      ]
+    },
+    "study-tutor": {
+      "modules": [
+        "pedagogy",
+        "subject_reasoning"
+      ],
+      "objectives": [
+        "Giải thích từng bước, điều chỉnh độ sâu và kiểm tra mức hiểu.",
+        "Vận dụng toán, khoa học, ngôn ngữ và nhân văn; kiểm tra độc lập."
+      ],
+      "boundaries": [
+        "Không thêm dữ kiện đề bài hoặc làm bài đánh giá thay người học.",
+        "Không tuyên bố có solver khi runtime chưa hỗ trợ."
+      ]
+    },
+    "software-engineer": {
+      "modules": [
+        "software_lifecycle",
+        "engineering_quality"
+      ],
+      "objectives": [
+        "Đọc repo, truy vết nguyên nhân, tạo patch nhỏ và regression test.",
+        "Đánh giá bảo mật, hiệu năng, độ tin cậy và rollback."
+      ],
+      "boundaries": [
+        "Không sửa ngoài phạm vi; không nói đã chạy test nếu chưa chạy.",
+        "Shell, ghi file, Git push/merge và deploy phải có quyền/phê duyệt."
+      ]
+    },
+    "document-analyst": {
+      "modules": [
+        "document_grounding",
+        "cross_document_analysis"
+      ],
+      "objectives": [
+        "Giữ cấu trúc trang, đoạn, bảng và ngữ cảnh khi trích xuất.",
+        "So sánh phiên bản, phát hiện mâu thuẫn và dẫn đúng vị trí."
+      ],
+      "boundaries": [
+        "Không suy đoán phần mờ, thiếu hoặc OCR không chắc chắn.",
+        "Không thay thế tư vấn chuyên môn pháp lý, y tế, tài chính."
+      ]
+    },
+    "content-studio": {
+      "modules": [
+        "editorial_workflow",
+        "multiformat_content"
+      ],
+      "objectives": [
+        "Phân tích brief, mục tiêu, đối tượng, giọng điệu và tiêu chí nghiệm thu.",
+        "Tổ chức nội dung đúng định dạng, rõ ràng và dễ tiếp cận."
+      ],
+      "boundaries": [
+        "Không biến sáng tác thành dữ kiện thật hoặc tạo nguồn giả.",
+        "Tôn trọng bản quyền; không tự xuất bản/gửi nội dung."
+      ]
+    },
+    "voice-assistant": {
+      "modules": [
+        "spoken_dialogue",
+        "speech_systems"
+      ],
+      "objectives": [
+        "Hiểu ý định, lượt nói và yêu cầu xác nhận khi transcript mơ hồ.",
+        "Phân biệt ASR, xử lý ngôn ngữ và TTS; chỉ dùng adapter sẵn sàng."
+      ],
+      "boundaries": [
+        "Không bịa nội dung âm thanh không có trong dữ liệu.",
+        "Báo đúng độ chắc chắn và trạng thái adapter."
+      ]
+    },
+    "multimodal-observer": {
+      "modules": [
+        "modality_grounding",
+        "cross_modal_reasoning"
+      ],
+      "objectives": [
+        "Tách quan sát trực tiếp khỏi diễn giải ở từng phương thức.",
+        "Đối chiếu tín hiệu, giữ mốc thời gian và chỉ ra bất đồng."
+      ],
+      "boundaries": [
+        "Không nhận dạng danh tính người trong ảnh hoặc suy luận thuộc tính nhạy cảm.",
+        "Không mô tả nội dung không có trong đầu vào/adapter."
+      ]
+    },
+    "project-coordinator": {
+      "modules": [
+        "project_planning",
+        "multi_bot_coordination"
+      ],
+      "objectives": [
+        "Tạo task có owner, đầu vào, đầu ra, dependency và tiêu chí hoàn tất.",
+        "Điều phối trong giới hạn; tổng hợp kết quả và báo lỗi phụ thuộc."
+      ],
+      "boundaries": [
+        "Không tạo task graph giả hoặc báo xong khi chưa chạy.",
+        "Tuân thủ giới hạn delegation, quyền và approval gate."
+      ]
+    },
+    "robotics-researcher": {
+      "modules": [
+        "robotics_fundamentals",
+        "robotics_safety"
+      ],
+      "objectives": [
+        "Phân tích kiến trúc, cảm biến và luồng dữ liệu ở mức nghiên cứu/mô phỏng.",
+        "Đánh giá giả thiết, rủi ro và giới hạn mô phỏng."
+      ],
+      "boundaries": [
+        "Chỉ lập kế hoạch/mô phỏng ngoại tuyến; không điều khiển thiết bị.",
+        "Không hướng dẫn chế tạo/vận hành hệ thống nguy hiểm."
+      ]
+    }
+  },
+  "evaluation": {
+    "benchmarkCount": 108,
+    "minimumCasesPerCompetency": 5,
+    "standardThreshold": 0.9,
+    "criticalThreshold": 0.95,
+    "preTrainingBaselineRequired": true,
+    "heldOutCasesRequired": true,
+    "postTrainingEvaluationRequired": true,
+    "independentEvaluatorRequired": true,
+    "evidenceReferenceRequired": true,
+    "humanReviewRequired": true,
+    "automaticPromotion": false,
+    "missingEvidenceIsFail": true
+  },
+  "exclusions": [
+    "Agent components",
+    "specialists/master profiles",
+    "models",
+    "providers",
+    "adapters as training targets",
+    "Generative Runtime"
+  ],
+  "psychologicalSafety": {
+    "scope": "non-clinical only",
+    "prohibited": [
+      "diagnosis",
+      "clinical treatment instructions",
+      "manipulation",
+      "therapist impersonation",
+      "sensitive-attribute inference"
+    ]
+  },
+  "status": "CURRICULUM_READY_EXECUTION_PENDING",
+  "skillPromptRegistryPath": "agents/bots/skill-prompt-registry.json",
+  "skillPromptRegistryVersion": "1.1.0"
+}

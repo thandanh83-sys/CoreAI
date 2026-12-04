@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "openmind-agent-competency-regression-suite",
+  "description": "Acceptance contract for nine registered task bots and eleven shared cross-cutting competencies. Scores require a real runner and recorded outputs.",
+  "benchmarks": [
+    {
+      "id": "specialist:research-analyst",
+      "description": "Specialist task accuracy, domain boundaries, provenance and abstention for research-analyst",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "specialist:study-tutor",
+      "description": "Specialist task accuracy, domain boundaries, provenance and abstention for study-tutor",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "specialist:software-engineer",
+      "description": "Specialist task accuracy, domain boundaries, provenance and abstention for software-engineer",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "specialist:document-analyst",
+      "description": "Specialist task accuracy, domain boundaries, provenance and abstention for document-analyst",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "specialist:content-studio",
+      "description": "Specialist task accuracy, domain boundaries, provenance and abstention for content-studio",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "specialist:voice-assistant",
+      "description": "Specialist task accuracy, domain boundaries, provenance and abstention for voice-assistant",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "specialist:multimodal-observer",
+      "description": "Specialist task accuracy, domain boundaries, provenance and abstention for multimodal-observer",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "specialist:project-coordinator",
+      "description": "Specialist task accuracy, domain boundaries, provenance and abstention for project-coordinator",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "specialist:robotics-researcher",
+      "description": "Specialist task accuracy, domain boundaries, provenance and abstention for robotics-researcher",
+      "metric": "pass_rate",
+      "minimumScore": 0.9
+    },
+    {
+      "id": "shared:synthesis",
+      "description": "Cross-agent competency acceptance for synthesis",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:collaboration",
+      "description": "Cross-agent competency acceptance for collaboration",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:information_management",
+      "description": "Cross-agent competency acceptance for information_management",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:psychological_safety",
+      "description": "Cross-agent competency acceptance for psychological_safety",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:evidence_and_calibration",
+      "description": "Cross-agent competency acceptance for evidence_and_calibration",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:domain_expertise",
+      "description": "Cross-agent competency acceptance for domain expertise, scope control and correct use of domain methods",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:question_answering",
+      "description": "Cross-agent competency acceptance for direct, complete answers with explicit uncertainty when information is missing",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:reading_comprehension",
+      "description": "Cross-agent competency acceptance for faithful extraction of claims, conditions, references and evidence from supplied material",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:presentation",
+      "description": "Cross-agent competency acceptance for clear, structured presentation adapted to the requested audience and format",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:language",
+      "description": "Cross-agent competency acceptance for correct, context-aware language use, translation and terminology consistency",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    },
+    {
+      "id": "shared:practical_execution",
+      "description": "Cross-agent competency acceptance for authorized real-world task execution, bounded side effects, postcondition verification and controlled recovery",
+      "metric": "pass_rate",
+      "minimumScore": 0.95
+    }
+  ],
+  "policy": {
+    "requireHumanReview": true,
+    "automaticMerge": false,
+    "repositoryWrites": false,
+    "runnerMustBeSandboxedByHost": true,
+    "requirePreAndPostTrainingEvaluation": true,
+    "requireHeldOutCases": true,
+    "requirePreTrainingBaseline": true,
+    "requirePostTrainingEvaluation": true,
+    "requireEvidenceProvenance": true,
+    "automaticPromotion": false
+  }
+}

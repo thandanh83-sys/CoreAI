@@ -1,0 +1,13 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_url": "https://github.com/LLM360/crystalcoder-train",
+  "source_commit": "03efa544085152c3dc54c7d80797046999e78a7b",
+  "ownership": "third-party-source; not re-licensed as HybirdMoE",
+  "license_and_notice_files": [
+    "LICENSE",
+    "finetune/Megatron-LM/LICENSE"
+  ],
+  "git_lfs_pointer_files_not_downloaded": 0,
+  "nested_submodule_gitlinks_not_materialized": {},
+  "working_tree_bytes_excluding_lfs_pointer_files": 8193053
+}

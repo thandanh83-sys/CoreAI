@@ -1,0 +1,12 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_url": "https://github.com/huggingface/nanotron",
+  "source_commit": "a1d47c7ef0f2442a25871e9d5aa4105313d1c37a",
+  "ownership": "third-party-source; not re-licensed as HybirdMoE",
+  "license_and_notice_files": [
+    "LICENSE"
+  ],
+  "git_lfs_pointer_files_not_downloaded": 0,
+  "nested_submodule_gitlinks_not_materialized": {},
+  "working_tree_bytes_excluding_lfs_pointer_files": 12441448
+}

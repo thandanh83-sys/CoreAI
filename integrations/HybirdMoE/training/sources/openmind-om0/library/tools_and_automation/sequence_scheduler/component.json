@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "sequence-scheduler",
+  "type": "system",
+  "name": "Sequence Scheduler",
+  "version": "1.0.0",
+  "category": "tools_and_automation",
+  "description": "Runs ordered asynchronous steps with configurable delays, cancellation signals and stale-run protection.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "SequenceScheduler",
+  "capabilities": ["run-async-sequence", "cancel-active-sequence", "delay-between-steps", "guard-sequence-progress"],
+  "keywords": ["sequence scheduler", "wave manager", "async workflow", "cancellation token", "run token"],
+  "dependencies": ["nodejs-standard-library"],
+  "source_repository": "https://github.com/thandanh83-sys/Plants-vs.-Zombies",
+  "source_commit": "712f3f76094d9ad27f3947141a7eac5b6ea0a358",
+  "source_paths": ["sources/game-content-validation/core/WaveManager.gd"]
+}

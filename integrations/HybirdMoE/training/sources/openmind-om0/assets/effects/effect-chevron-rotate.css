@@ -1,0 +1,10 @@
+/* Chevron rotation adapted from van_hien/css/reader.css .chevron-icon.
+   Current OpenMind navigation uses fixed SVG icons and does not need it yet. */
+.effect-chevron {
+  transition: transform .28s ease, color .28s ease;
+}
+[aria-expanded="true"] > .effect-chevron,
+.is-expanded > .effect-chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) { .effect-chevron { transition: none; } }

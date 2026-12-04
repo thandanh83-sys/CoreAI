@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "document-chunker",
+  "type": "module",
+  "name": "Source-Preserving Document Chunker",
+  "version": "1.0.0",
+  "category": "input_processing",
+  "description": "Splits long text into bounded sentence-aware chunks while preserving exact source offsets and optional previous-context windows.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "DocumentChunker",
+  "capabilities": [
+    "split-long-documents",
+    "preserve-source-offsets",
+    "sentence-aware-chunking",
+    "attach-previous-context"
+  ],
+  "keywords": [
+    "document chunking",
+    "text segmentation",
+    "source offsets",
+    "context window",
+    "long documents"
+  ],
+  "tags": [
+    "deterministic",
+    "local-only",
+    "provider-independent"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "source_repository": "https://github.com/google/langextract",
+  "source_commit": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+  "source_paths": [
+    "langextract/chunking.py",
+    "langextract/prompting.py",
+    "tests/chunking_test.py"
+  ]
+}

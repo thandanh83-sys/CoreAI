@@ -1,0 +1,1950 @@
+[
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-008.json",
+    "path": "CATALOG/file-architecture-map/files/part-008.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture-metadata",
+    "role": "supplemental-per-file-architecture-map-shard",
+    "lifecycle_state": "GENERATED_CATALOG",
+    "input_contract": [
+      "Sorted architecture records for supplemental runtime, documentation, capability-fusion files and subject-separated OM-0 starter corpora."
+    ],
+    "output_contract": [
+      "Supplemental JSON shard referenced by the architecture-map manifest."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Catalog metadata only; not executable."
+    },
+    "evidence_level": "GENERATED_ARTIFACT",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "GENERATED_CATALOG_RECORD",
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "CANONICAL_CATALOGS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:docs/OPENMIND_GENERATIVE_UNIFICATION.md",
+    "path": "docs/OPENMIND_GENERATIVE_UNIFICATION.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "documentation",
+    "role": "generative-runtime-architecture",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Verified OpenMind runtime components, agent/bot registry and reference catalog status."
+    ],
+    "output_contract": [
+      "Human-readable unified generation architecture, provider setup and execution boundaries; not executable."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Documentation only; implementation contracts remain in manifests, source and tests."
+    },
+    "evidence_level": "PATH_AND_EXTENSION",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "PATH_OR_ARTIFACT_PROFILE",
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:docs",
+      "owner_ids": [
+        "directory:docs"
+      ],
+      "owner_type": "directory",
+      "owner_path": "docs/",
+      "basis": "DOCUMENTATION_OWNERSHIP",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/bot-candidate-builder.mjs",
+    "path": "experiments/capability-fusion-lab/bot-candidate-builder.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-fusion-lab",
+    "role": "bot-agent-relation-builder",
+    "lifecycle_state": "EXPERIMENTAL_OR_NATIVE_MODULE",
+    "input_contract": [
+      "Validated component, bot, platform and proxy catalog records."
+    ],
+    "output_contract": [
+      "bot-agent-relation-builder"
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Internal experiment builder; compose only through candidate-generator.mjs and preserve the existing report schema."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:experiments",
+      "owner_ids": [
+        "directory:experiments"
+      ],
+      "owner_type": "directory",
+      "owner_path": "experiments/",
+      "basis": "EXPERIMENTS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/candidate-generator-shared.mjs",
+    "path": "experiments/capability-fusion-lab/candidate-generator-shared.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-fusion-lab",
+    "role": "candidate-generator-shared-taxonomy-and-helpers",
+    "lifecycle_state": "EXPERIMENTAL_OR_NATIVE_MODULE",
+    "input_contract": [
+      "Validated component, bot, platform and proxy catalog records."
+    ],
+    "output_contract": [
+      "candidate-generator-shared-taxonomy-and-helpers"
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Internal experiment builder; compose only through candidate-generator.mjs and preserve the existing report schema."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:experiments",
+      "owner_ids": [
+        "directory:experiments"
+      ],
+      "owner_type": "directory",
+      "owner_path": "experiments/",
+      "basis": "EXPERIMENTS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/component-candidate-builder.mjs",
+    "path": "experiments/capability-fusion-lab/component-candidate-builder.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-fusion-lab",
+    "role": "component-pair-candidate-builder",
+    "lifecycle_state": "EXPERIMENTAL_OR_NATIVE_MODULE",
+    "input_contract": [
+      "Validated component, bot, platform and proxy catalog records."
+    ],
+    "output_contract": [
+      "component-pair-candidate-builder"
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Internal experiment builder; compose only through candidate-generator.mjs and preserve the existing report schema."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:experiments",
+      "owner_ids": [
+        "directory:experiments"
+      ],
+      "owner_type": "directory",
+      "owner_path": "experiments/",
+      "basis": "EXPERIMENTS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:experiments/capability-fusion-lab/platform-proxy-candidate-builder.mjs",
+    "path": "experiments/capability-fusion-lab/platform-proxy-candidate-builder.mjs",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "capability-fusion-lab",
+    "role": "platform-proxy-relation-builder",
+    "lifecycle_state": "EXPERIMENTAL_OR_NATIVE_MODULE",
+    "input_contract": [
+      "Validated component, bot, platform and proxy catalog records."
+    ],
+    "output_contract": [
+      "platform-proxy-relation-builder"
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Internal experiment builder; compose only through candidate-generator.mjs and preserve the existing report schema."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "REFACTOR_REQUIRES_POST_CHANGE_CI",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:experiments",
+      "owner_ids": [
+        "directory:experiments"
+      ],
+      "owner_type": "directory",
+      "owner_path": "experiments/",
+      "basis": "EXPERIMENTS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/generative_runtime/component.json",
+    "path": "library/agent_systems/generative_runtime/component.json",
+    "entity_class": "SchemaRule",
+    "owner_entity_class": "Module",
+    "component_id": "generative-runtime",
+    "domain": "agent_systems",
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "host-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "scope-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "safety-invariant-checker",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "COMPONENT_MANIFEST",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "MANIFEST_DECLARED_NOT_FULL_SOURCE_REVIEW",
+    "review_required": false,
+    "role": "component-manifest",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "component.json fields: id, type, version, category, enabled, entrypoint, export, capabilities, dependencies."
+    ],
+    "output_contract": [
+      "Registry declaration for generative-runtime; the manifest does not prove provider connectivity or external platform activation."
+    ],
+    "owner": {
+      "owner_id": "component:generative-runtime",
+      "owner_ids": [
+        "component:generative-runtime"
+      ],
+      "owner_type": "component",
+      "owner_path": "library/agent_systems/generative_runtime",
+      "basis": "DISCOVERED_COMPONENT_MANIFEST",
+      "assignment": "COMPONENT_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_COMPONENT_RESOURCE",
+      "evidence": "DISCOVERED_COMPONENT_MANIFEST",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "MANIFEST_DECLARED",
+      "declaration_source": "CATALOG/discovered-components.json#generative-runtime",
+      "manifest_dependencies": [
+        "model-provider-router",
+        "agent-pipeline-orchestrator",
+        "task-playbook-planner",
+        "host-agent",
+        "local-knowledge-agent",
+        "scope-router",
+        "safety-invariant-checker"
+      ],
+      "resolved_component_dependency_ids": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/generative_runtime/index.js",
+    "path": "library/agent_systems/generative_runtime/index.js",
+    "entity_class": "Module",
+    "owner_entity_class": "Module",
+    "component_id": "generative-runtime",
+    "domain": "agent_systems",
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "host-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "scope-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "safety-invariant-checker",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "SOURCE_AND_TEST_REVIEW",
+    "review_required": false,
+    "role": "component-entrypoint",
+    "lifecycle_state": "DECLARED_ENABLED_NOT_RUNTIME_PROOF",
+    "input_contract": [
+      "Catalog JSON, live ComponentRegistry and AgentRegistry, optional Master Council, generation conversation or provider configuration."
+    ],
+    "output_contract": [
+      "OpenMindGenerativeRuntime with catalog search, bot composition status, provider-backed reply, validated plan delegation and approval-gated run delegation."
+    ],
+    "owner": {
+      "owner_id": "component:generative-runtime",
+      "owner_ids": [
+        "component:generative-runtime"
+      ],
+      "owner_type": "component",
+      "owner_path": "library/agent_systems/generative_runtime",
+      "basis": "DISCOVERED_COMPONENT_MANIFEST",
+      "assignment": "COMPONENT_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_COMPONENT_RESOURCE",
+      "evidence": "DISCOVERED_COMPONENT_MANIFEST",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "MANIFEST_DECLARED",
+      "declaration_source": "CATALOG/discovered-components.json#generative-runtime",
+      "manifest_dependencies": [
+        "model-provider-router",
+        "agent-pipeline-orchestrator",
+        "task-playbook-planner",
+        "host-agent",
+        "local-knowledge-agent",
+        "scope-router",
+        "safety-invariant-checker"
+      ],
+      "resolved_component_dependency_ids": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js",
+    "path": "library/agent_systems/generative_runtime/tests/GenerativeRuntime.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": "Module",
+    "component_id": "generative-runtime",
+    "domain": "agent_systems",
+    "composability": {
+      "composable_with": [
+        {
+          "target_type": "component",
+          "target_id": "model-provider-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "agent-pipeline-orchestrator",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "task-playbook-planner",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "host-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "local-knowledge-agent",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "scope-router",
+          "relation": "DECLARED_DEPENDENCY"
+        },
+        {
+          "target_type": "component",
+          "target_id": "safety-invariant-checker",
+          "relation": "DECLARED_DEPENDENCY"
+        }
+      ],
+      "rule": "Use declared dependencies first; peer/cross-layer fusion needs explicit I/O, scope, timeout and failure contracts."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "SOURCE_AND_TEST_REVIEW",
+    "review_required": false,
+    "role": "component-test-artifact",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Synthetic catalog fixtures, fake provider conversation, fake component registry and fake Master Council."
+    ],
+    "output_contract": [
+      "Regression assertions for catalog search/status, bot composition, model references, provider-state honesty and plan delegation."
+    ],
+    "owner": {
+      "owner_id": "component:generative-runtime",
+      "owner_ids": [
+        "component:generative-runtime"
+      ],
+      "owner_type": "component",
+      "owner_path": "library/agent_systems/generative_runtime",
+      "basis": "DISCOVERED_COMPONENT_MANIFEST",
+      "assignment": "COMPONENT_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_COMPONENT_RESOURCE",
+      "evidence": "DISCOVERED_COMPONENT_MANIFEST",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "MANIFEST_DECLARED",
+      "declaration_source": "CATALOG/discovered-components.json#generative-runtime",
+      "manifest_dependencies": [
+        "model-provider-router",
+        "agent-pipeline-orchestrator",
+        "task-playbook-planner",
+        "host-agent",
+        "local-knowledge-agent",
+        "scope-router",
+        "safety-invariant-checker"
+      ],
+      "resolved_component_dependency_ids": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "component:model-provider-router",
+        "component:agent-pipeline-orchestrator",
+        "component:task-playbook-planner",
+        "component:host-agent",
+        "component:local-knowledge-agent",
+        "component:scope-router",
+        "component:safety-invariant-checker"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:training-data/om0/biology.txt",
+    "path": "training-data/om0/biology.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:training-data/om0/chemistry.txt",
+    "path": "training-data/om0/chemistry.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:training-data/om0/english.txt",
+    "path": "training-data/om0/english.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:training-data/om0/general_knowledge.txt",
+    "path": "training-data/om0/general_knowledge.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:training-data/om0/literature.txt",
+    "path": "training-data/om0/literature.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:training-data/om0/mathematics.txt",
+    "path": "training-data/om0/mathematics.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:training-data/om0/physics.txt",
+    "path": "training-data/om0/physics.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:training-data/om0/programming.txt",
+    "path": "training-data/om0/programming.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:training-data/om0/reasoning.txt",
+    "path": "training-data/om0/reasoning.txt",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "foundation-model-training-data",
+    "role": "om0-subject-starter-corpus",
+    "lifecycle_state": "STARTER_DATA_NEEDS_DOMAIN_REVIEW",
+    "input_contract": [
+      "UTF-8 text with introductory subject concepts and sample question-answer pairs."
+    ],
+    "output_contract": [
+      "Byte-token training examples when read by the OM-0 corpus loader; not a model checkpoint or deployed knowledge service."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Training data only; perform subject/domain review and keep private additions outside the tracked starter corpus."
+    },
+    "evidence_level": "PATH_AND_CONTENT_SAMPLE_REVIEW",
+    "io_evidence": "TEXT_CORPUS_PROFILE",
+    "content_review": "CONTENT_REVIEW_REQUIRED_BEFORE_TRAINING",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:training-data",
+      "owner_ids": [
+        "directory:training-data"
+      ],
+      "owner_type": "directory",
+      "owner_path": "training-data/",
+      "basis": "TRAINING_DATA",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TRAINING_OR_EVALUATION_DATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/unified_bot_runtime/index.js",
+    "path": "library/agent_systems/unified_bot_runtime/index.js",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "agent_systems",
+    "role": "unified-nine-bot-runtime",
+    "lifecycle_state": "RUNTIME_ENABLED",
+    "input_contract": [
+      "Declared runtime dependencies, task envelopes and configured knowledge/provider services."
+    ],
+    "output_contract": [
+      "Runtime service, specialist result or human-readable architecture guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_bot_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_bot_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_bot_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/unified_bot_runtime/tests/UnifiedBotRuntime.test.js",
+    "path": "library/agent_systems/unified_bot_runtime/tests/UnifiedBotRuntime.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "agent_systems",
+    "role": "unified-bot-runtime-regression-tests",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Fixtures, bot task envelopes and assertions."
+    ],
+    "output_contract": [
+      "Pass/fail regression evidence."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_bot_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_bot_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_bot_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/README.md",
+    "path": "library/knowledge_systems/vietnamese_literature/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-knowledge-docs",
+    "lifecycle_state": "DOC_ONLY",
+    "input_contract": [
+      "Declared runtime dependencies, task envelopes and configured knowledge/provider services."
+    ],
+    "output_contract": [
+      "Runtime service, specialist result or human-readable architecture guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/index.js",
+    "path": "library/knowledge_systems/vietnamese_literature/index.js",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-data-hub",
+    "lifecycle_state": "RUNTIME_ENABLED",
+    "input_contract": [
+      "Declared runtime dependencies, task envelopes and configured knowledge/provider services."
+    ],
+    "output_contract": [
+      "Runtime service, specialist result or human-readable architecture guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/specialists.js",
+    "path": "library/knowledge_systems/vietnamese_literature/specialists.js",
+    "entity_class": "Module",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-specialist-network",
+    "lifecycle_state": "RUNTIME_ENABLED",
+    "input_contract": [
+      "Declared runtime dependencies, task envelopes and configured knowledge/provider services."
+    ],
+    "output_contract": [
+      "Runtime service, specialist result or human-readable architecture guidance."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/tests/Specialists.test.js",
+    "path": "library/knowledge_systems/vietnamese_literature/tests/Specialists.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-specialist-tests",
+    "lifecycle_state": "TEST_ARTIFACT",
+    "input_contract": [
+      "Fixtures, bot task envelopes and assertions."
+    ],
+    "output_contract": [
+      "Pass/fail regression evidence."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "RUNTIME_SOURCE_REVIEW",
+    "review_required": false,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/authors.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/authors.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-authors",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/works.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/works.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-works",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/genres.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/genres.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-genres",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/genre-dictionary.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/genre-dictionary.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-genre-dictionary",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/quotes.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/quotes.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-quotes",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/theory.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/theory.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-theory",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/contemplative-prompts.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/contemplative-prompts.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-contemplative-prompts",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/symbols.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/symbols.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-symbols",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/allusions.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/allusions.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-allusions",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/knowledge_systems/vietnamese_literature/data/han-viet.json",
+    "path": "library/knowledge_systems/vietnamese_literature/data/han-viet.json",
+    "entity_class": "KnowledgeData",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "knowledge_systems",
+    "role": "vietnamese-literature-han-viet",
+    "lifecycle_state": "IMPORTED_LOCAL_KNOWLEDGE",
+    "input_contract": [
+      "UTF-8 JSON records imported into the OpenMind Vietnamese literature knowledge hub."
+    ],
+    "output_contract": [
+      "Structured local knowledge records; not a model checkpoint."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Use UnifiedBotRuntime and VietnameseLiteratureKnowledge contracts; external actions remain policy-gated."
+    },
+    "evidence_level": "CODE_AND_TEST",
+    "io_evidence": "RUNTIME_IMPORT_REVIEW",
+    "content_review": "IMPORTED_CONTENT_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/knowledge_systems/vietnamese_literature",
+      "owner_ids": [
+        "directory:library/knowledge_systems/vietnamese_literature"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/knowledge_systems/vietnamese_literature/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  }
+]

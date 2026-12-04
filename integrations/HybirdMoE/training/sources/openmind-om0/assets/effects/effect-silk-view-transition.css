@@ -1,0 +1,51 @@
+/* Short silk-like page sweep adapted from van_hien/css/layouts.css
+   .silk-transition-overlay. Re-colored and shortened for two-view navigation. */
+.silk-view-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  contain: strict;
+}
+.silk-view-sweep {
+  position: absolute;
+  top: -55%;
+  left: -115%;
+  width: 64%;
+  height: 210%;
+  transform: skewX(-18deg);
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, .1) 28%,
+    rgba(135, 194, 246, .24) 50%,
+    rgba(255, 255, 255, .34) 62%,
+    transparent 100%
+  );
+  filter: blur(5px);
+}
+.silk-view-transition.is-active {
+  visibility: visible;
+  animation: openmind-silk-veil .62s ease-in-out both;
+}
+.silk-view-transition.is-active .silk-view-sweep {
+  animation: openmind-silk-sweep .62s cubic-bezier(.2,.75,.2,1) both;
+}
+@keyframes openmind-silk-veil {
+  0%, 100% { opacity: 0; }
+  16%, 78% { opacity: 1; }
+}
+@keyframes openmind-silk-sweep {
+  from { left: -115%; }
+  to { left: 155%; }
+}
+:root[data-theme="dark"] .silk-view-sweep {
+  background: linear-gradient(110deg, transparent, rgba(72, 145, 219, .2), rgba(225, 242, 255, .12), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .silk-view-transition { display: none !important; animation: none !important; }
+  .silk-view-sweep { animation: none !important; }
+}

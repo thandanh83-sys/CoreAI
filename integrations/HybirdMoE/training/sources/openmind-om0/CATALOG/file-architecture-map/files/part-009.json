@@ -1,0 +1,224 @@
+[
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-009.json",
+    "path": "CATALOG/file-architecture-map/files/part-009.json",
+    "entity_class": "MetadataCatalog",
+    "domain": "architecture-metadata",
+    "role": "supplemental-per-file-architecture-map-shard",
+    "lifecycle_state": "GENERATED_CATALOG",
+    "input_contract": [
+      "Sorted architecture records for native bot capability agent source, manifest and tests."
+    ],
+    "output_contract": [
+      "Supplemental JSON shard referenced by the architecture-map manifest."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Catalog metadata only; not executable."
+    },
+    "evidence_level": "GENERATED_ARTIFACT",
+    "io_evidence": "ARTIFACT_PROFILE",
+    "content_review": "GENERATED_CATALOG_RECORD",
+    "review_required": false,
+    "owner_entity_class": null,
+    "component_id": null,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "CANONICAL_CATALOGS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/native_bot_capability_agent/component.json",
+    "path": "library/agent_systems/native_bot_capability_agent/component.json",
+    "entity_class": "Agent",
+    "domain": "agent_systems",
+    "role": "native-bot-capability-agent-manifest",
+    "lifecycle_state": "CATALOG_ENABLED",
+    "input_contract": [
+      "Manifest metadata for bounded local capabilities."
+    ],
+    "output_contract": [
+      "AgentRegistry component descriptor."
+    ],
+    "composability": {
+      "composable_with": [
+        "library/agent_systems/native_bot_capability_agent/index.js"
+      ],
+      "rule": "Load only through CATALOG/index.json and validate manifest dependencies."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "MANIFEST_CONTRACT",
+    "content_review": "REQUIRES_POST_CHANGE_CI",
+    "review_required": true,
+    "owner_entity_class": null,
+    "component_id": "native-bot-capability-agent",
+    "owner": {
+      "owner_id": "component:native-bot-capability-agent",
+      "owner_ids": [
+        "component:native-bot-capability-agent"
+      ],
+      "owner_type": "component",
+      "owner_path": "library/agent_systems/native_bot_capability_agent",
+      "basis": "DISCOVERED_COMPONENT_MANIFEST",
+      "assignment": "COMPONENT_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_COMPONENT_RESOURCE",
+      "evidence": "DISCOVERED_COMPONENT_MANIFEST",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "MANIFEST_DECLARED",
+      "declaration_source": "CATALOG/discovered-components.json#native-bot-capability-agent",
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "undefined:undefined"
+      ],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/native_bot_capability_agent/index.js",
+    "path": "library/agent_systems/native_bot_capability_agent/index.js",
+    "entity_class": "Agent",
+    "domain": "agent_systems",
+    "role": "native-bot-capability-agent",
+    "lifecycle_state": "RUNTIME_ENABLED",
+    "input_contract": [
+      "Bounded caller-provided structured task payloads."
+    ],
+    "output_contract": [
+      "Deterministic local results with explicit capability limitations."
+    ],
+    "composability": {
+      "composable_with": [
+        "library/agent_systems/unified_bot_runtime/index.js",
+        "library/agent_systems/registry.js"
+      ],
+      "rule": "Read-only local computation only; no network, model, file writes, shell or physical device control."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "CODE_AND_TEST_PROFILE",
+    "content_review": "REQUIRES_POST_CHANGE_CI",
+    "review_required": true,
+    "owner_entity_class": null,
+    "component_id": "native-bot-capability-agent",
+    "owner": {
+      "owner_id": "component:native-bot-capability-agent",
+      "owner_ids": [
+        "component:native-bot-capability-agent"
+      ],
+      "owner_type": "component",
+      "owner_path": "library/agent_systems/native_bot_capability_agent",
+      "basis": "DISCOVERED_COMPONENT_MANIFEST",
+      "assignment": "COMPONENT_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_COMPONENT_RESOURCE",
+      "evidence": "DISCOVERED_COMPONENT_MANIFEST",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "MANIFEST_DECLARED",
+      "declaration_source": "CATALOG/discovered-components.json#native-bot-capability-agent",
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "undefined:undefined",
+        "undefined:undefined"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/native_bot_capability_agent/tests/NativeBotCapabilityAgent.test.js",
+    "path": "library/agent_systems/native_bot_capability_agent/tests/NativeBotCapabilityAgent.test.js",
+    "entity_class": "TestBenchmark",
+    "domain": "agent_systems",
+    "role": "native-bot-capability-agent-tests",
+    "lifecycle_state": "TESTS",
+    "input_contract": [
+      "Representative valid and invalid inputs for all native capabilities."
+    ],
+    "output_contract": [
+      "Assertions for arithmetic, static code review, text analysis, task graph validation and offline simulation."
+    ],
+    "composability": {
+      "composable_with": [
+        "library/agent_systems/native_bot_capability_agent/index.js"
+      ],
+      "rule": "Run with Node.js built-in test runner."
+    },
+    "evidence_level": "SOURCE_AND_TEST_REVIEW",
+    "io_evidence": "TEST_PROFILE",
+    "content_review": "REQUIRES_POST_CHANGE_CI",
+    "review_required": true,
+    "owner_entity_class": null,
+    "component_id": "native-bot-capability-agent",
+    "owner": {
+      "owner_id": "component:native-bot-capability-agent",
+      "owner_ids": [
+        "component:native-bot-capability-agent"
+      ],
+      "owner_type": "component",
+      "owner_path": "library/agent_systems/native_bot_capability_agent",
+      "basis": "DISCOVERED_COMPONENT_MANIFEST",
+      "assignment": "COMPONENT_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_COMPONENT_RESOURCE",
+      "evidence": "DISCOVERED_COMPONENT_MANIFEST",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "MANIFEST_DECLARED",
+      "declaration_source": "CATALOG/discovered-components.json#native-bot-capability-agent",
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [
+        "undefined:undefined"
+      ],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_url": "https://github.com/allenai/dolma",
+  "source_commit": "669f534823b08d266a8fff01f8a1c916a5a56576",
+  "ownership": "third-party-source; not re-licensed as HybirdMoE",
+  "license_and_notice_files": [
+    "LICENSE",
+    "python/dolma/taggers/licenses.py"
+  ],
+  "git_lfs_pointer_files_not_downloaded": 0,
+  "nested_submodule_gitlinks_not_materialized": {},
+  "working_tree_bytes_excluding_lfs_pointer_files": 38981431
+}

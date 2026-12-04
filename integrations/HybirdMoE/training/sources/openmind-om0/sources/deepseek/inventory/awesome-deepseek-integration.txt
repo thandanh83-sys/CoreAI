@@ -1,0 +1,332 @@
+# deepseek-ai/awesome-deepseek-integration
+# pinned_commit=172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7
+# root_tree=61cef300324fd787516495e548459634752a38f0
+# files=327
+# Full paths relative to upstream repository root.
+.gitignore
+LICENSE
+README.md
+README_cn.md
+README_es.md
+README_ja.md
+README_zh_tw.md
+docs/16x_prompt/README.md
+docs/16x_prompt/assets/16x_prompt_integration.png
+docs/16x_prompt/assets/16x_prompt_ui.png
+docs/4EVERChat/README.md
+docs/4EVERChat/README_cn.md
+docs/4EVERChat/README_ja.md
+docs/AITK/assets/AIToolkit.png
+docs/AIspire/assets/AIspire_logo.png
+docs/ATTPs/README.md
+docs/AlphaBot/assets/logo.png
+docs/Alpha派/README.md
+docs/Alpha派/README_cn.md
+docs/Alpha派/README_ja.md
+docs/Alpha派/assets/Alpha派-0.png
+docs/Alpha派/assets/Alpha派-1.png
+docs/Alpha派/assets/Alpha派-2.png
+docs/Alpha派/assets/favicon.png
+docs/Alpha派/assets/favicon1.png
+docs/Awesome DeepSeek Integrations.png
+docs/BotSharp/assets/logo.png
+docs/Casibase/assets/casibase.png
+docs/ChatDOC/README.md
+docs/ChatDOC/README_cn.md
+docs/ChatDOC/assets/settings.png
+docs/ChatDOC/assets/ui.png
+docs/Coco AI/README.md
+docs/Coco AI/README_cn.md
+docs/Coco AI/assets/coco-deepseek-1.png
+docs/Coco AI/assets/coco-deepseek-2.png
+docs/Coco AI/assets/coco-deepseek-3.png
+docs/Coco AI/assets/coco-deepseek-4.png
+docs/Coco AI/assets/coco-deepseek-5.png
+docs/Coco AI/assets/favicon.png
+docs/Coco AI/assets/og-image.gif
+docs/ComfyUI-Copilot/README.md
+docs/ComfyUI-Copilot/assets/Framework.png
+docs/ComfyUI-Copilot/assets/comfycopilot_nodes_recommend.gif
+docs/ComfyUI-Copilot/assets/comfycopilot_nodes_search.gif
+docs/ComfyUI-Copilot/assets/keygen.png
+docs/ComfyUI-Copilot/assets/logo 2.png
+docs/ComfyUI-Copilot/assets/logo.png
+docs/ComfyUI-Copilot/assets/start.png
+docs/ComfyUI-Copilot/assets/工作流检索.png
+docs/DocKit/README.md
+docs/DocKit/README_cn.md
+docs/DocKit/assets/client-ui.png
+docs/DocKit/assets/dockit.png
+docs/DocKit/assets/wechat_official.png
+docs/DocKit/assets/wechat_ponsor.jpg
+docs/ETOS-LLM-Studio/README.md
+docs/ETOS-LLM-Studio/assets/logo.png
+docs/ETOS-LLM-Studio/assets/preview.png
+docs/ETOS-LLM-Studio/assets/preview_watch.png
+docs/Geneplore AI/README.md
+docs/HIX.AI/assets/logo.svg
+docs/Lulu Translate/README.md
+docs/Lulu Translate/README_cn.md
+docs/Lulu Translate/assets/ScreenShot-2024-07-05-at-06.21.45.png
+docs/Ncurator/README.md
+docs/Ncurator/README_cn.md
+docs/Ncurator/assets/logo.png
+docs/Ncurator/assets/screenshot1.png
+docs/Ncurator/assets/screenshot2.png
+docs/Ncurator/assets/screenshot3.png
+docs/NoteGen/NoteGen.png
+docs/OpenXLab/migo/logo.svg
+docs/PopAi/assets/logo.svg
+docs/Rearview/README.md
+docs/Rearview/README_cn.md
+docs/Rearview/README_es.md
+docs/Rearview/README_ja.md
+docs/Rearview/README_zh_tw.md
+docs/Rearview/assets/favicon.webp
+docs/Rearview/assets/screenshot.webp
+docs/Rearview/assets/screenshot_api.webp
+docs/Rearview/assets/screenshot_api_cn.webp
+docs/SelectTranslate/assets/icon.png
+docs/SiYuan/README.md
+docs/SiYuan/README_cn.md
+docs/SiYuan/assets/image-20250122162241-32a4oma.png
+docs/SiYuan/assets/image-20250122162425-wlsgw0u.png
+docs/SiYuan/assets/image-20250122163007-hkuruoe.png
+docs/SwiftChat/README.md
+docs/SwiftChat/README_cn.md
+docs/SwiftChat/assets/favicon.png
+docs/SwiftChat/assets/promo.png
+docs/SwiftChat/assets/settings.png
+docs/SwiftChat/assets/system-prompt.png
+docs/TigerGPT/assets/logo.png
+docs/Typral/README.md
+docs/Typral/README_cn.md
+docs/Typral/assets/screenshot1.png
+docs/Typral/assets/screenshot2.png
+docs/UOS AI/README.md
+docs/UOS AI/README_cn.md
+docs/UOS AI/assets/custom-v3-en.png
+docs/UOS AI/assets/custom-v3.png
+docs/UOS AI/assets/r1-en.png
+docs/UOS AI/assets/r1.png
+docs/UOS AI/assets/ui-en.png
+docs/UOS AI/assets/ui.png
+docs/UOS AI/assets/uos-ai-assistant.svg
+docs/_logo svg/AVATARS.svg
+docs/_logo svg/COLORS.svg
+docs/_logo svg/COMBINE.svg
+docs/_logo svg/ICON.svg
+docs/_logo svg/TEXT.svg
+docs/_logo svg/guidelines.md
+docs/agentUniverse/README.md
+docs/agentUniverse/README_cn.md
+docs/agentUniverse/README_ja.md
+docs/agentUniverse/assets/agentUniverse_logo.jpg
+docs/agentUniverse/assets/agentUniverse_logo_s.png
+docs/aimlapi/aimlapi_logo.png
+docs/aingdesk/README.md
+docs/aingdesk/README.zh_cn.md
+docs/aingdesk/assets/img/1_en.png
+docs/aingdesk/assets/img/1_zh.png
+docs/aingdesk/assets/img/2_zh.png
+docs/aingdesk/assets/img/3_zh.png
+docs/aingdesk/assets/logo.png
+docs/anda/README.md
+docs/anda/README_cn.md
+docs/anda/assets/anda_diagram.webp
+docs/anything-copilot/README.md
+docs/anything-copilot/README_cn.md
+docs/anything-copilot/assets/Screenshot_DeepSeek.webp
+docs/anything-copilot/assets/logo.svg
+docs/anything-copilot/assets/logo_16x16.svg
+docs/autoflow/README.md
+docs/autoflow/README_cn.md
+docs/avante.nvim/README.md
+docs/avante.nvim/README_cn.md
+docs/bob_translate/README.md
+docs/bob_translate/README_cn.md
+docs/chatbox/README.md
+docs/chatbox/README_cn.md
+docs/chatgpt_box/README.md
+docs/chatgpt_box/README_cn.md
+docs/chatgpt_next_web/README.md
+docs/chatgpt_next_web/README_cn.md
+docs/chatpdflocal/assets/chatpdflocal-icon.png
+docs/cherrystudio/README.md
+docs/cherrystudio/README_cn.md
+docs/cline/README.md
+docs/cline/README_cn.md
+docs/cline/assets/cline-00.png
+docs/cline/assets/cline-01.png
+docs/cline/assets/cline-02.png
+docs/cline/assets/favicon.png
+docs/cline/assets/roocline-00.png
+docs/codecompanion.nvim/README.md
+docs/codecompanion.nvim/README_cn.md
+docs/codegate/README.md
+docs/codegate/README_cn.md
+docs/codegate/assets/cline-screen.png
+docs/codegate/assets/cline-settings.png
+docs/codegate/assets/codegate.png
+docs/codegate/assets/continue-screen.png
+docs/continue/README.md
+docs/continue/README_cn.md
+docs/curator/README.md
+docs/curator/README_cn.md
+docs/cursor/README.md
+docs/cursor/README_cn.md
+docs/cursor/assets/cursor-setting.png
+docs/dbgpt/README.md
+docs/dbgpt/README_cn.md
+docs/dbgpt/assets/dbgpt_chat_data.jpg
+docs/dbgpt/assets/dbgpt_chat_data_en.jpg
+docs/dbgpt/assets/dbgpt_datasource.jpg
+docs/dbgpt/assets/dbgpt_datasource_en.jpg
+docs/dbgpt/assets/dbgpt_ui.jpg
+docs/dbgpt/assets/dbgpt_ui_en.jpg
+docs/deepshare/README.md
+docs/deepshare/README_cn.md
+docs/deepshare/assets/ds2_1t.png
+docs/deepshare/assets/logo_200.png
+docs/deepspace/README.md
+docs/deepspace/README_cn.md
+docs/dingtalk/README.md
+docs/dingtalk/README_cn.md
+docs/dingtalk/assets/dingtalk.png
+docs/dingtalk/assets/dingtalk_ai_assistant.png
+docs/dingtalk/assets/dingtalk_icon.png
+docs/dingtalk/img.png
+docs/docky-ai/README.md
+docs/docky-ai/README_cn.md
+docs/docky-ai/README_ja.md
+docs/eechat/assets/README.md
+docs/eechat/assets/README.zh-CN.md
+docs/eechat/assets/logo.png
+docs/eechat/assets/logo.svg
+docs/eechat/assets/resources/apimodel_dark.png
+docs/eechat/assets/resources/apimodel_light.png
+docs/eechat/assets/resources/chat.png
+docs/eechat/assets/resources/code.png
+docs/eechat/assets/resources/localmodel_dark.png
+docs/eechat/assets/resources/localmodel_light.png
+docs/eechat/assets/resources/math.png
+docs/eechat/assets/resources/mini.png
+docs/eino/assets/logo.png
+docs/enconvo/README.md
+docs/enconvo/README_cn.md
+docs/fhe.mind-network/README.md
+docs/fhe.mind-network/mind-network-log.png
+docs/gptbots/gptbots.png
+docs/hcfy/README.md
+docs/hcfy/README_cn.md
+docs/hh-wserver/wserver.png
+docs/huixiangdou/README.md
+docs/huixiangdou/README_cn.md
+docs/immersive_reading_guide/README.md
+docs/immersive_reading_guide/README_cn.md
+docs/immersive_translate/README.md
+docs/immersive_translate/README_cn.md
+docs/liubai/README.md
+docs/liubai/README_cn.md
+docs/liubai/assets/liubai-logo.png
+docs/liubai/assets/screenshot01.jpg
+docs/liubai/assets/screenshot02.jpg
+docs/llm.nvim/README.md
+docs/llm.nvim/README_cn.md
+docs/minuet-ai.nvim/README.md
+docs/minuet-ai.nvim/README_cn.md
+docs/model_context_protocol/README.md
+docs/model_context_protocol/README_cn.md
+docs/oai-compatible-copilot/README.md
+docs/oai-compatible-copilot/README_cn.md
+docs/openEuler Intelligence/intelligence_icon.png
+docs/operit/assets/logo.png
+docs/pal/README.md
+docs/pal/README_cn.md
+docs/promptfoo/README.md
+docs/promptfoo/README_cn.md
+docs/ragflow/README.md
+docs/ragflow/README_cn.md
+docs/raycast/README.md
+docs/raycast/README_cn.md
+docs/raycast/assets/deepseeker-1.png
+docs/raycast/assets/deepseeker-2.png
+docs/raycast/assets/deepseeker-3.png
+docs/raycast/assets/deepseeker-4.png
+docs/raycast/assets/deepseeker-5.png
+docs/raycast/assets/favicon.png
+docs/raycast/assets/og-image.png
+docs/refinereader/README.md
+docs/refinereader/README_cn.md
+docs/refinereader/assets/refinereader-128.png
+docs/refinereader/assets/refinereader-preview-1.png
+docs/refinereader/assets/refinereader-preview-2.png
+docs/refinereader/assets/refinereader-preview-3.jpg
+docs/relingo/README.md
+docs/relingo/README_cn.md
+docs/remio/assets/remio_icon.png
+docs/rss_translator/README.md
+docs/rss_translator/README_cn.md
+docs/rss_translator/assets/add_openai.png
+docs/rss_translator/assets/add_translator.png
+docs/rss_translator/assets/ui.png
+docs/ruzhiai_note/README.md
+docs/ruzhiai_note/README_cn.md
+docs/ruzhiai_note/assets/deepseek_used.jpg
+docs/ruzhiai_note/assets/play_store_512.png
+docs/siri_deepseek_shortcut/README.md
+docs/siri_deepseek_shortcut/README_cn.md
+docs/solana-agent-kit/README.md
+docs/solana-agent-kit/assets/sendai-logo.png
+docs/stranslate/README.md
+docs/stranslate/README_cn.md
+docs/stranslate/assets/main.png
+docs/stranslate/assets/settings_1.png
+docs/stranslate/assets/settings_2.png
+docs/stranslate/assets/stranslate.svg
+docs/superagentx/README.md
+docs/superagentx/assets/architecture.png
+docs/tencent/hunyuan.png
+docs/tomemo/README.md
+docs/tomemo/README_cn.md
+docs/tomemo/assets/Integrate.jpg
+docs/tomemo/assets/app-provider.png
+docs/tomemo/assets/ui-keyboard.jpg
+docs/tomemo/assets/ui.jpg
+docs/tomemo/assets/use-deepseek.png
+docs/translate.js/README.md
+docs/translate.js/README_cn.md
+docs/translate.js/README_ja.md
+docs/translate.js/assets/application_properties_demo.png
+docs/translate.js/assets/html_demo.gif
+docs/translate.js/assets/icon.png
+docs/translate.js/assets/site_demo.png
+docs/translate.js/assets/texts_translate_api_demo.png
+docs/turtlenoir/assets/logo.png
+docs/wordware/README.md
+docs/wordware/README_cn.md
+docs/wordware/assets/gen.png
+docs/wordware/assets/og-image.png
+docs/wordware/assets/r1.jpg
+docs/wordware/assets/select-deepseek.jpg
+docs/wordware/assets/tools.jpg
+docs/wordware/assets/v3.jpg
+docs/wusigram/README.md
+docs/wusigram/README_cn.md
+docs/wusigram/assets/logo-512.png
+docs/xhai_browser/README.md
+docs/xhai_browser/README_cn.md
+docs/xhai_browser/assets/deepseek3-4_2t.jpg
+docs/xhai_browser/assets/deepseek3-4t.jpg
+docs/xhai_browser/assets/desktop_512.png
+docs/xhai_browser/assets/logo_512.png
+docs/yomo/README.md
+docs/zenfeed/README.md
+docs/zenfeed/README_cn.md
+docs/zenfeed/assets/icon.png
+docs/zotero/README.md
+docs/zotero/README_cn.md
+docs/zotero/assets/front.png
+docs/zotero/assets/setting.png
+docs/zotero/assets/setting_cn.png
+docs/zotero/assets/zotero-icon.png

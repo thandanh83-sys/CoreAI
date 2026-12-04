@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "id": "vietnam-protection-suite",
+      "name": "Vietnam Protection Suite",
+      "type": "proxy-client-config",
+      "path": "configs/proxy/vietnam-protection-suite.conf",
+      "category": "network-privacy",
+      "status": "REVIEW_REQUIRED",
+      "target_format": "INI-style proxy client .conf with General, Rule and metadata directives; exact client/version not confirmed",
+      "features": [
+        "domain-based ad and tracker blocking",
+        "DNS resolver preferences",
+        "Vietnam-domain DIRECT routing"
+      ],
+      "behavior": [
+        "FINAL,DIRECT sends unmatched traffic direct",
+        "No proxy servers or credentials are included"
+      ],
+      "limitations": [
+        "YouTube rules are domain-level only",
+        "Not a speed optimizer",
+        "Broad tracker blocks may break application functions",
+        "Parser and runtime compatibility not tested"
+      ],
+      "excluded": [
+        "RevenueCat receipt/subscriber interception scripts",
+        "Unresolved YouTube script placeholders",
+        "HTTPS MITM and certificate-verification bypass",
+        "Redundant URL Rewrite rules"
+      ],
+      "audit_document": "docs/NETWORK_PROFILE_AUDIT.md",
+      "linked_agents": [
+        "network-policy-agent"
+      ],
+      "ai_integration": {
+        "agent_registry": "library/agent_systems/registry.js",
+        "agent_key": "network-policy",
+        "supported_intents": [
+          "inspect-network-profile",
+          "explain-network-rule"
+        ],
+        "flow": [
+          "User query",
+          "AgentRegistry intent detection",
+          "Read-only static profile analysis",
+          "AI explanation from structured findings",
+          "Human reviews any proposed configuration change"
+        ],
+        "execution_boundary": "No remote script execution, no network request, no subscription endpoint manipulation and no device configuration changes."
+      },
+      "component_manifest": "library/agent_systems/network_policy_agent/component.json"
+    }
+  ]
+}

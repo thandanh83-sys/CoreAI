@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "id": "openmind-universal-system-manifest",
+  "name": "OpenMind — Universal System Declaration",
+  "status": "AUTHORITATIVE_DECLARATION_WITH_RUNTIME_OBSERVATION",
+  "purpose": "One canonical declaration of repository identities, runtime components, intelligence participants, learning resources, knowledge assets, infrastructure references and their typed relationships. Registry presence is not proof of runtime readiness or production deployment.",
+  "canonical_runtime": {
+    "id": "runtime:openmind-generative-runtime",
+    "source": "library/agent_systems/generative_runtime/index.js",
+    "export": "OpenMindGenerativeRuntime",
+    "authenticated_entrypoint": "handle(envelope, options)",
+    "orchestration": "OpenMindMaster (single instance)",
+    "intelligence_graph": "createOpenMindIntelligenceNetwork",
+    "capability_executor": "CapabilityRuntime",
+    "execution_boundary": "HostAgent"
+  },
+  "identity_namespaces": [
+    "system",
+    "runtime",
+    "service",
+    "registry",
+    "component",
+    "file",
+    "submodule",
+    "master",
+    "core",
+    "participant",
+    "agent",
+    "bot",
+    "skill",
+    "prompt",
+    "skill_prompt_pair",
+    "expert",
+    "capability",
+    "ai_system",
+    "ml_algorithm",
+    "ml_related_module",
+    "generative_model",
+    "teacher_model",
+    "training_framework",
+    "training_profile",
+    "competency",
+    "training_module",
+    "platform",
+    "proxy",
+    "catalog_capability",
+    "future_agent_role",
+    "source_repository",
+    "historical_module",
+    "metadata_field",
+    "integrated_catalog",
+    "gdscript_module"
+  ],
+  "authoritative_sources": {
+    "runtime_components": "CATALOG/index.json#runtime_components",
+    "master_profiles": "CATALOG/index.json#master_profiles",
+    "core_profiles": "CATALOG/index.json#core_profiles",
+    "native_models": "CATALOG/index.json#models",
+    "teacher_models": "CATALOG/index.json#teacher_models",
+    "agents": "CATALOG/agents.json",
+    "task_bots": "agents/bots/registry.json",
+    "bot_skill_prompt_pairs": "agents/bots/skill-prompt-registry.json",
+    "shared_experts": "experts/registry.json",
+    "non_generative_ai": "library/ai_systems/index.js",
+    "machine_learning": "library/machine_learning/registry.json",
+    "capabilities": "library/capabilities/index.js",
+    "primary_agent_curriculum": "library/agent_systems/general_agent_competency_framework/curriculum.json",
+    "task_bot_curriculum": "library/agent_systems/agent_competency_framework/competency-curriculum.json",
+    "registered_agent_curriculum": "library/agent_systems/registered_agent_competency_training/curriculum.json",
+    "file_identity": "CATALOG/file-architecture-map.json#stable_identity_ledger",
+    "repository_inventory": "CATALOG/repository-file-inventory.json",
+    "submodule_identities": "CATALOG/identity-network.json#submodules",
+    "platform_catalog": "CATALOG/platform-registry.json",
+    "proxy_catalog": "CATALOG/proxy-types.json",
+    "expanded_capabilities": "CATALOG/expanded-capabilities.json",
+    "future_agent_roles": "CATALOG/future-agent-roles.json",
+    "integrated_ecosystem": "CATALOG/integrated-ecosystem-registry.json",
+    "source_repositories": "CATALOG/repositories.json",
+    "historical_modules": "CATALOG/modules.json"
+  },
+  "system_layers": [
+    {
+      "id": "request-security",
+      "name": "Request & Security",
+      "responsibilities": [
+        "authenticated principal binding",
+        "text request validation",
+        "input sanitization",
+        "scope and trust labels"
+      ]
+    },
+    {
+      "id": "orchestration",
+      "name": "Orchestration",
+      "responsibilities": [
+        "single OpenMindMaster planning",
+        "deterministic capability discovery",
+        "bounded workflow dependencies",
+        "timeouts and cancellation"
+      ]
+    },
+    {
+      "id": "intelligence-collaboration",
+      "name": "Intelligence & Collaboration",
+      "responsibilities": [
+        "one native OM-0 model for text reasoning and generation",
+        "deterministic capability tools",
+        "knowledge retrieval",
+        "shared memory",
+        "no independent agents, task bots or specialist model calls"
+      ]
+    },
+    {
+      "id": "governance-execution",
+      "name": "Governance & Execution",
+      "responsibilities": [
+        "policy evaluation",
+        "authorization",
+        "approval",
+        "HostAgent mediation",
+        "side-effect isolation"
+      ]
+    },
+    {
+      "id": "output-audit",
+      "name": "Output & Audit",
+      "responsibilities": [
+        "output validation",
+        "response normalization",
+        "lifecycle events",
+        "audit metadata",
+        "provenance"
+      ]
+    },
+    {
+      "id": "learning-evaluation",
+      "name": "Learning & Evaluation",
+      "responsibilities": [
+        "curricula",
+        "datasets",
+        "training pipelines",
+        "checkpoint lifecycle",
+        "benchmarks",
+        "regression gates"
+      ]
+    }
+  ],
+  "relationship_types": [
+    "declares",
+    "governed_by",
+    "implemented_by",
+    "depends_on",
+    "coordinates",
+    "operates_in",
+    "inherits_from",
+    "composed_from",
+    "uses_component",
+    "delegates_to",
+    "runs_on",
+    "may_use",
+    "exposed_through",
+    "candidate_teacher_for",
+    "has_skill",
+    "uses_prompt",
+    "paired_with",
+    "guided_by",
+    "contains_competency",
+    "has_training_profile",
+    "trained_by",
+    "registered_with",
+    "routed_by",
+    "belongs_to",
+    "owned_by",
+    "can_compose_with",
+    "derived_from",
+    "represents",
+    "uses_service",
+    "documents",
+    "has_training_module"
+  ],
+  "lifecycle_states": [
+    "LOADED",
+    "REGISTERED",
+    "CONFIGURED_NOT_PROBED",
+    "ENABLED_NOT_LOADED",
+    "DISABLED",
+    "BLUEPRINT_ONLY",
+    "CATALOG_ONLY",
+    "REFERENCE_ONLY",
+    "TRAINING_SCAFFOLD",
+    "TRAINING_DATA_PENDING",
+    "TRAINING_NOT_VERIFIED",
+    "NEEDS_REVIEW",
+    "NOT_CONFIGURED"
+  ],
+  "authority_boundaries": {
+    "identity": "A stable ID identifies an entity. It never grants execution permission.",
+    "catalog": "Catalog and manifest entries describe resources; runtime state must be observed separately.",
+    "model": "Model declaration does not prove trained weights, configured provider or useful task performance.",
+    "bot": "Bot blueprint and skill/prompt pairing do not prove a running bot or verified proficiency.",
+    "source": "Git submodules and source snapshots are reference material unless independently reviewed and explicitly integrated.",
+    "side_effects": "All write, external, device and code execution actions require trusted HostAgent mediation, host authorization and action-specific approval.",
+    "memory": "Memory and file access remain scope-limited; no implicit cross-tenant or cross-agent access.",
+    "federation": "Identity-aware messaging does not imply cross-host delivery, durable exactly-once delivery or production ingress."
+  },
+  "coverage": {
+    "parent_repository_files": "Declared through the complete file identity ledger and dynamically observed through FileIdentityRegistry when loaded.",
+    "submodule_gitlinks": "Declared by gitlink identity and pinned commit; internal submodule files are reference inventory, not parent-repository files.",
+    "runtime_participants": "Only actual registered participants on IdentityMessageBus are marked live.",
+    "runtime_services": "Only services found in the host Core service registry are marked configured.",
+    "future_catalog_entries": "Kept in separate proposal/reference namespaces and never promoted to active capabilities by declaration alone."
+  },
+  "maintenance": {
+    "update_source_of_truth_first": true,
+    "regenerate_discovery_catalogs": true,
+    "preserve_stable_file_ids": true,
+    "validate_dangling_references": true,
+    "prohibit_implicit_activation": true,
+    "require_tests_and_ci": true
+  }
+}

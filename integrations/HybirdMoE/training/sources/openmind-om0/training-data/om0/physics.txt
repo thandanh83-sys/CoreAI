@@ -1,0 +1,23 @@
+VẬT LÝ — KIẾN THỨC NỀN TẢNG
+
+Vật lý nghiên cứu vật chất, năng lượng, chuyển động và tương tác trong tự nhiên. Trong hệ SI, độ dài đo bằng mét, khối lượng bằng kilôgam, thời gian bằng giây và cường độ dòng điện bằng ampe.
+
+Chuyển động là sự thay đổi vị trí theo thời gian so với vật được chọn làm mốc. Quãng đường là độ dài đường đi. Độ dịch chuyển là đại lượng vectơ nối vị trí đầu và cuối. Tốc độ trung bình bằng tổng quãng đường chia tổng thời gian. Vận tốc trung bình bằng độ dịch chuyển chia khoảng thời gian.
+
+Trong chuyển động thẳng đều, vận tốc không đổi. Trong chuyển động thẳng biến đổi đều, gia tốc không đổi. Vận tốc sau thời gian t bằng vận tốc ban đầu cộng gia tốc nhân t. Độ dịch chuyển bằng vận tốc ban đầu nhân t cộng một nửa gia tốc nhân t bình phương.
+
+Định luật I Newton: nếu hợp lực tác dụng lên vật bằng không thì vật giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều. Định luật II Newton: hợp lực bằng khối lượng nhân gia tốc. Gia tốc cùng hướng với hợp lực. Đơn vị lực là newton, tương đương kilôgam mét trên giây bình phương.
+
+Định luật III Newton: khi vật A tác dụng lực lên vật B thì vật B đồng thời tác dụng lên vật A lực cùng độ lớn, cùng phương nhưng ngược chiều. Hai lực này đặt lên hai vật khác nhau nên không triệt tiêu nhau trên cùng một vật.
+
+Công của lực không đổi bằng tích độ lớn lực, độ dịch chuyển và cosin góc giữa lực với độ dịch chuyển. Đơn vị công là jun. Động năng bằng một nửa khối lượng nhân bình phương tốc độ. Năng lượng không tự sinh ra hoặc mất đi trong hệ cô lập; nó chuyển hóa từ dạng này sang dạng khác.
+
+Dòng điện là dòng chuyển dời có hướng của các hạt mang điện. Định luật Ohm cho đoạn mạch có điện trở không đổi: hiệu điện thế bằng cường độ dòng điện nhân điện trở. Công suất điện bằng hiệu điện thế nhân cường độ dòng điện.
+
+Sóng cơ là sự lan truyền dao động trong môi trường vật chất. Sóng truyền năng lượng nhưng không mang vật chất đi theo một cách tổng thể. Tốc độ truyền sóng bằng bước sóng nhân tần số.
+
+Câu hỏi: Vật khối lượng 2 kilôgam chịu hợp lực 6 newton. Gia tốc có độ lớn bao nhiêu?
+Trả lời: Theo định luật II Newton, gia tốc bằng hợp lực chia khối lượng, tức 6/2=3 mét trên giây bình phương.
+
+Câu hỏi: Đơn vị SI của công suất là gì?
+Trả lời: Đơn vị SI của công suất là watt. Một watt bằng một jun trên giây.

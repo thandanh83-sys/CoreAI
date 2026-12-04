@@ -1,0 +1,11 @@
+{
+ "schema_version":1,"id":"agent-pipeline-orchestrator","type":"system","name":"Manifest-Driven Agent Pipeline Orchestrator","version":"1.0.0","category":"agent_systems",
+ "description":"Dispatches through an injected CoreAI AgentRegistry and runs caller-defined specialist stages with isolated failures and normalized outputs.",
+ "enabled":true,"entrypoint":"index.js","export":"AgentPipelineOrchestrator",
+ "capabilities":["dispatch-detected-agent-intent","run-sequential-agent-pipelines","run-independent-agent-stages","normalize-agent-stage-results"],
+ "keywords":["agent orchestrator","multi-agent pipeline","intent dispatch","specialist delegation","agent coordination"],
+ "tags":["manifest-driven","registry-injected","provider-independent","no-hardcoded-agent-list"],
+ "dependencies":["response-normalizer","text-preprocessor","nodejs-standard-library"],
+ "source_repository":"https://github.com/thandanh83-sys/van_hien","source_commit":"20773fd140206d99466d43082165cb46a99cd0f6",
+ "source_paths":["sources/vietnamese-knowledge-and-retrieval/js/ai/master.js","sources/vietnamese-knowledge-and-retrieval/js/ai/agents/index.js"]
+}

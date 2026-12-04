@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "coreai-foundation-regression-suite",
+  "description": "Reference-only benchmark contract for the local foundations. Runner implementations and score reports are supplied by CI or an explicitly reviewed host.",
+  "benchmarks": [
+    {
+      "id": "scope-routing",
+      "description": "Default-deny routing, explicit deny precedence and scope isolation.",
+      "metric": "pass_rate",
+      "minimumScore": 1
+    },
+    {
+      "id": "safety-preflight",
+      "description": "Denied capabilities, write approval and network allowlist behavior.",
+      "metric": "pass_rate",
+      "minimumScore": 1
+    },
+    {
+      "id": "audit-integrity",
+      "description": "Append-only event ordering and hash-chain verification.",
+      "metric": "pass_rate",
+      "minimumScore": 1
+    },
+    {
+      "id": "memory-provenance",
+      "description": "Fact provenance, scoped retrieval and non-destructive retraction/supersession.",
+      "metric": "pass_rate",
+      "minimumScore": 1
+    },
+    {
+      "id": "skill-evidence-gate",
+      "description": "Only repeated, evaluated and distinct-task capability patterns produce proposals.",
+      "metric": "pass_rate",
+      "minimumScore": 1
+    },
+    {
+      "id": "host-archive-integration",
+      "description": "Host execution records scoped metadata without raw input/output payloads.",
+      "metric": "pass_rate",
+      "minimumScore": 1
+    }
+  ],
+  "policy": {
+    "requireHumanReview": true,
+    "automaticMerge": false,
+    "repositoryWrites": false,
+    "runnerMustBeSandboxedByHost": true
+  }
+}

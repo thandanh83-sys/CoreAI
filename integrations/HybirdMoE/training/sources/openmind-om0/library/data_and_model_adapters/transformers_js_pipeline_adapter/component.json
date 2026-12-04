@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "transformers-js-pipeline-adapter",
+  "type": "adapter",
+  "name": "Transformers.js Pipeline Adapter",
+  "version": "0.2.0",
+  "category": "data_and_model_adapters",
+  "description": "An optional host-injected Transformers.js adapter for text, image, speech recognition and text-to-audio tasks; the host supplies approved models and pipeline factories.",
+  "enabled": false,
+  "entrypoint": "index.js",
+  "export": "TransformersJSPipelineAdapter",
+  "capabilities": [
+    "adapt-transformers-js-text-pipelines",
+    "adapt-transformers-js-vision-pipelines",
+    "adapt-transformers-js-audio-pipelines",
+    "lazy-initialize-host-supplied-pipeline",
+    "adapt-transformers-js-speech-recognition",
+    "adapt-transformers-js-speech-synthesis"
+  ],
+  "keywords": [
+    "Hugging Face Transformers.js",
+    "transformer inference",
+    "text classification",
+    "image classification",
+    "speech recognition",
+    "multimodal adapter"
+  ],
+  "tags": [
+    "optional-runtime",
+    "host-injected",
+    "no-implicit-model-download",
+    "not-enabled"
+  ],
+  "dependencies": [
+    "@huggingface/transformers (optional; installed and configured by host)"
+  ],
+  "source_repository": "https://github.com/huggingface/transformers.js",
+  "source_commit": "890e398f3fe99e52e855ffc4f2c81fccbe762dd5",
+  "source_paths": [
+    "packages/transformers/src/pipelines.js",
+    "packages/transformers/src/pipelines/text-classification.js",
+    "packages/transformers/src/pipelines/image-classification.js"
+  ],
+  "status": "REVIEWED_OPTIONAL_RUNTIME_NOT_INSTALLED"
+}

@@ -1,0 +1,12 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_url": "https://github.com/huggingface/datatrove",
+  "source_commit": "90242a8aae5deba414a84a2eabc13a1141caf773",
+  "ownership": "third-party-source; not re-licensed as HybirdMoE",
+  "license_and_notice_files": [
+    "LICENSE"
+  ],
+  "git_lfs_pointer_files_not_downloaded": 0,
+  "nested_submodule_gitlinks_not_materialized": {},
+  "working_tree_bytes_excluding_lfs_pointer_files": 21666319
+}

@@ -1,0 +1,1458 @@
+[
+  {
+    "file_id": "om-file:agents/bots/skill-prompt-registry.json",
+    "path": "agents/bots/skill-prompt-registry.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "agent-systems",
+    "role": "task-bot-skill-prompt-pair-registry",
+    "lifecycle_state": "DISCOVERY_METADATA",
+    "input_contract": [
+      "Repository registries, source manifests and explicit resource references."
+    ],
+    "output_contract": [
+      "Navigation, discovery and architecture metadata; does not execute or auto-register components."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "MAP_CONTENT_REVIEWED",
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:agents",
+      "owner_ids": [
+        "registry:agents"
+      ],
+      "owner_type": "registry",
+      "owner_path": "agents/",
+      "basis": "AGENT_DISCOVERY_SURFACE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:agents/registry.json",
+    "path": "agents/registry.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "agent-systems",
+    "role": "agent-discovery-pointer-registry",
+    "lifecycle_state": "DISCOVERY_METADATA",
+    "input_contract": [
+      "Repository registries, source manifests and explicit resource references."
+    ],
+    "output_contract": [
+      "Navigation, discovery and architecture metadata; does not execute or auto-register components."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "MAP_CONTENT_REVIEWED",
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:agents",
+      "owner_ids": [
+        "registry:agents"
+      ],
+      "owner_type": "registry",
+      "owner_path": "agents/",
+      "basis": "AGENT_DISCOVERY_SURFACE",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:ai/README.md",
+    "path": "ai/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "ai-resource-governance",
+    "role": "ai-resource-map-documentation",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
+    "input_contract": [
+      "Repository registries, source manifests and explicit resource references."
+    ],
+    "output_contract": [
+      "Navigation, discovery and architecture metadata; does not execute or auto-register components."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "MAP_CONTENT_REVIEWED",
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:ai-resources",
+      "owner_ids": [
+        "registry:ai-resources"
+      ],
+      "owner_type": "registry",
+      "owner_path": "ai/",
+      "basis": "AI_RESOURCE_DISCOVERY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:ai/registry.json",
+    "path": "ai/registry.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "ai-resource-governance",
+    "role": "central-ai-resource-discovery-index",
+    "lifecycle_state": "DISCOVERY_METADATA",
+    "input_contract": [
+      "Repository registries, source manifests and explicit resource references."
+    ],
+    "output_contract": [
+      "Navigation, discovery and architecture metadata; does not execute or auto-register components."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "MAP_CONTENT_REVIEWED",
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:ai-resources",
+      "owner_ids": [
+        "registry:ai-resources"
+      ],
+      "owner_type": "registry",
+      "owner_path": "ai/",
+      "basis": "AI_RESOURCE_DISCOVERY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:CATALOG/file-architecture-map/files/part-012.json",
+    "path": "CATALOG/file-architecture-map/files/part-012.json",
+    "entity_class": "ArchitectureMetadata",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "architecture-metadata",
+    "role": "supplemental-per-file-architecture-map-shard",
+    "lifecycle_state": "GENERATED_CATALOG",
+    "input_contract": [
+      "Repository registries, source manifests and explicit resource references."
+    ],
+    "output_contract": [
+      "Navigation, discovery and architecture metadata; does not execute or auto-register components."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "MAP_CONTENT_REVIEWED",
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:catalog",
+      "owner_ids": [
+        "registry:catalog"
+      ],
+      "owner_type": "catalog",
+      "owner_path": "CATALOG/",
+      "basis": "CANONICAL_CATALOGS",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:experts/README.md",
+    "path": "experts/README.md",
+    "entity_class": "Documentation",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "expert-systems",
+    "role": "shared-expert-organization-guide",
+    "lifecycle_state": "DOCUMENTATION_REFERENCE",
+    "input_contract": [
+      "Repository registries, source manifests and explicit resource references."
+    ],
+    "output_contract": [
+      "Navigation, discovery and architecture metadata; does not execute or auto-register components."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "MAP_CONTENT_REVIEWED",
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:shared-experts",
+      "owner_ids": [
+        "registry:shared-experts"
+      ],
+      "owner_type": "registry",
+      "owner_path": "experts/",
+      "basis": "SHARED_EXPERT_DISCOVERY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_DOCUMENTATION",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:experts/registry.json",
+    "path": "experts/registry.json",
+    "entity_class": "MetadataCatalog",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "expert-systems",
+    "role": "shared-expert-discovery-index",
+    "lifecycle_state": "DISCOVERY_METADATA",
+    "input_contract": [
+      "Repository registries, source manifests and explicit resource references."
+    ],
+    "output_contract": [
+      "Navigation, discovery and architecture metadata; does not execute or auto-register components."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "MAP_CONTENT_REVIEWED",
+    "review_required": false,
+    "owner": {
+      "owner_id": "registry:shared-experts",
+      "owner_ids": [
+        "registry:shared-experts"
+      ],
+      "owner_type": "registry",
+      "owner_path": "experts/",
+      "basis": "SHARED_EXPERT_DISCOVERY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REGISTRY_OR_CATALOG_METADATA",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/registered_agent_competency_training/tests/RegisteredAgentCompetencyBenchmark.test.js",
+    "path": "library/agent_systems/registered_agent_competency_training/tests/RegisteredAgentCompetencyBenchmark.test.js",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "library/agent_systems",
+    "role": "automated-regression-test",
+    "lifecycle_state": "CI_VALIDATION_OR_BENCHMARK",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "PATH_ONLY",
+    "io_evidence": "PATH_DERIVED_CONTRACT",
+    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/registered_agent_competency_training",
+      "owner_ids": [
+        "directory:library/agent_systems/registered_agent_competency_training"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/registered_agent_competency_training/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "TEST_OR_EXPERIMENT_ARTIFACT",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "STATIC_IMPORT_SCAN_REQUIRED",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_PERFORMED"
+    }
+  },
+  {
+    "file_id": "om-file:library/agent_systems/unified_bot_runtime/bot-competency-contract.json",
+    "path": "library/agent_systems/unified_bot_runtime/bot-competency-contract.json",
+    "entity_class": "SchemaRule",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "library/agent_systems",
+    "role": "bot-competency-contract",
+    "lifecycle_state": "CONTRACT_REVIEWED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "PATH_ONLY",
+    "io_evidence": "PATH_DERIVED_CONTRACT",
+    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "directory:library/agent_systems/unified_bot_runtime",
+      "owner_ids": [
+        "directory:library/agent_systems/unified_bot_runtime"
+      ],
+      "owner_type": "library-domain",
+      "owner_path": "library/agent_systems/unified_bot_runtime/",
+      "basis": "LIBRARY_DIRECTORY_BOUNDARY",
+      "assignment": "DIRECTORY_SCOPE_OWNER",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "NATIVE_LIBRARY_OR_SUPPORTING_CODE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:prompts/task-bots/content-studio/task-bot-prompt-content-studio.md",
+    "path": "prompts/task-bots/content-studio/task-bot-prompt-content-studio.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:content-studio",
+      "owner_ids": [
+        "bot:content-studio"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:prompts/task-bots/document-analyst/task-bot-prompt-document-analyst.md",
+    "path": "prompts/task-bots/document-analyst/task-bot-prompt-document-analyst.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:document-analyst",
+      "owner_ids": [
+        "bot:document-analyst"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:prompts/task-bots/multimodal-observer/task-bot-prompt-multimodal-observer.md",
+    "path": "prompts/task-bots/multimodal-observer/task-bot-prompt-multimodal-observer.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:multimodal-observer",
+      "owner_ids": [
+        "bot:multimodal-observer"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:prompts/task-bots/project-coordinator/task-bot-prompt-project-coordinator.md",
+    "path": "prompts/task-bots/project-coordinator/task-bot-prompt-project-coordinator.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:project-coordinator",
+      "owner_ids": [
+        "bot:project-coordinator"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:prompts/task-bots/research-analyst/task-bot-prompt-research-analyst.md",
+    "path": "prompts/task-bots/research-analyst/task-bot-prompt-research-analyst.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:research-analyst",
+      "owner_ids": [
+        "bot:research-analyst"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:prompts/task-bots/robotics-researcher/task-bot-prompt-robotics-researcher.md",
+    "path": "prompts/task-bots/robotics-researcher/task-bot-prompt-robotics-researcher.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:robotics-researcher",
+      "owner_ids": [
+        "bot:robotics-researcher"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:prompts/task-bots/software-engineer/task-bot-prompt-software-engineer.md",
+    "path": "prompts/task-bots/software-engineer/task-bot-prompt-software-engineer.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:software-engineer",
+      "owner_ids": [
+        "bot:software-engineer"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:prompts/task-bots/study-tutor/task-bot-prompt-study-tutor.md",
+    "path": "prompts/task-bots/study-tutor/task-bot-prompt-study-tutor.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:study-tutor",
+      "owner_ids": [
+        "bot:study-tutor"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:prompts/task-bots/voice-assistant/task-bot-prompt-voice-assistant.md",
+    "path": "prompts/task-bots/voice-assistant/task-bot-prompt-voice-assistant.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "prompts/task-bots",
+    "role": "independent-task-bot-prompt",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:voice-assistant",
+      "owner_ids": [
+        "bot:voice-assistant"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:skills/task-bots/content-studio/task-bot-skill-content-studio.md",
+    "path": "skills/task-bots/content-studio/task-bot-skill-content-studio.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:content-studio",
+      "owner_ids": [
+        "bot:content-studio"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:skills/task-bots/document-analyst/task-bot-skill-document-analyst.md",
+    "path": "skills/task-bots/document-analyst/task-bot-skill-document-analyst.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:document-analyst",
+      "owner_ids": [
+        "bot:document-analyst"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:skills/task-bots/multimodal-observer/task-bot-skill-multimodal-observer.md",
+    "path": "skills/task-bots/multimodal-observer/task-bot-skill-multimodal-observer.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:multimodal-observer",
+      "owner_ids": [
+        "bot:multimodal-observer"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:skills/task-bots/project-coordinator/task-bot-skill-project-coordinator.md",
+    "path": "skills/task-bots/project-coordinator/task-bot-skill-project-coordinator.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:project-coordinator",
+      "owner_ids": [
+        "bot:project-coordinator"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:skills/task-bots/research-analyst/task-bot-skill-research-analyst.md",
+    "path": "skills/task-bots/research-analyst/task-bot-skill-research-analyst.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:research-analyst",
+      "owner_ids": [
+        "bot:research-analyst"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:skills/task-bots/robotics-researcher/task-bot-skill-robotics-researcher.md",
+    "path": "skills/task-bots/robotics-researcher/task-bot-skill-robotics-researcher.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:robotics-researcher",
+      "owner_ids": [
+        "bot:robotics-researcher"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:skills/task-bots/software-engineer/task-bot-skill-software-engineer.md",
+    "path": "skills/task-bots/software-engineer/task-bot-skill-software-engineer.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:software-engineer",
+      "owner_ids": [
+        "bot:software-engineer"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:skills/task-bots/study-tutor/task-bot-skill-study-tutor.md",
+    "path": "skills/task-bots/study-tutor/task-bot-skill-study-tutor.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:study-tutor",
+      "owner_ids": [
+        "bot:study-tutor"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:skills/task-bots/voice-assistant/task-bot-skill-voice-assistant.md",
+    "path": "skills/task-bots/voice-assistant/task-bot-skill-voice-assistant.md",
+    "entity_class": "PromptTemplate",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "skills/task-bots",
+    "role": "independent-task-bot-skill",
+    "lifecycle_state": "DRAFT_REVIEW_REQUIRED",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "REPOSITORY_INSPECTED",
+    "io_evidence": "AUTHORED_RESOURCE_CONTRACT",
+    "content_review": "REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "bot:voice-assistant",
+      "owner_ids": [
+        "bot:voice-assistant"
+      ],
+      "owner_type": "bot",
+      "owner_path": "agents/bots/registry.json",
+      "basis": "TASK_BOT_SKILL_PROMPT_REGISTRY",
+      "assignment": "TASK_BOT_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "AUTHORED_AGENT_OR_TASK_GUIDANCE",
+      "evidence": "SKILL_PROMPT_REGISTRY_AND_FRONTMATTER",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "file_id": "om-file:tools/benchmarks/registered-agent-competency-regression-suite.json",
+    "path": "tools/benchmarks/registered-agent-competency-regression-suite.json",
+    "entity_class": "TestBenchmark",
+    "owner_entity_class": null,
+    "component_id": null,
+    "domain": "tools/benchmarks",
+    "role": "registered-agent-competency-regression-suite",
+    "lifecycle_state": "CI_VALIDATION_OR_BENCHMARK",
+    "input_contract": [
+      "Repository-defined Bot Skill guidance, competency contract or benchmark fixtures/assertions; content review remains independent."
+    ],
+    "output_contract": [
+      "Independent Skill guidance, machine-readable contract or regression evidence; no automatic runtime activation."
+    ],
+    "composability": {
+      "composable_with": [],
+      "rule": "Treat this record as metadata or a bounded artifact. Runtime composition requires an explicit consumer, contract, authorization and tests."
+    },
+    "evidence_level": "PATH_ONLY",
+    "io_evidence": "PATH_DERIVED_CONTRACT",
+    "content_review": "PATH_ONLY_REVIEW_REQUIRED",
+    "review_required": true,
+    "owner": {
+      "owner_id": "repository:openmind",
+      "owner_ids": [
+        "repository:openmind"
+      ],
+      "owner_type": "repository",
+      "owner_path": "/",
+      "basis": "REPOSITORY_ROOT_SCOPE",
+      "assignment": "REPOSITORY_RESOURCE",
+      "accountable_human_owner": "NOT_DECLARED"
+    },
+    "provenance": {
+      "origin_kind": "REPOSITORY_RESOURCE",
+      "evidence": "REPOSITORY_PATH_CLASSIFICATION",
+      "source_repository": null,
+      "source_commit": null,
+      "source_paths": [],
+      "source_verification": "PATH_OR_REGISTRY_CLASSIFICATION_ONLY"
+    },
+    "dependency_assessment": {
+      "status": "NOT_APPLICABLE",
+      "declaration_source": null,
+      "manifest_dependencies": [],
+      "resolved_component_dependency_ids": [],
+      "other_dependency_labels": [],
+      "composability_relation_refs": [],
+      "static_import_scan": "NOT_APPLICABLE"
+    }
+  }
+]

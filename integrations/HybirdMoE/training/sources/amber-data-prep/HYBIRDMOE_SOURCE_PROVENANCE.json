@@ -1,0 +1,8 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_repository": "LLM360/amber-data-prep",
+  "source_commit": "67d914fed9fb692343d5168e5a762ba33e79df1a",
+  "source_url": "https://github.com/LLM360/amber-data-prep/tree/67d914fed9fb692343d5168e5a762ba33e79df1a",
+  "ownership": "Third-party source; retain original LICENSE and attribution.",
+  "mirrored_files": 10
+}

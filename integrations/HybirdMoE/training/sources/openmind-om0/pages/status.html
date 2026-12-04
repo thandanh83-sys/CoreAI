@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dcecf8" id="theme-color">
+  <script>
+    (() => {
+      let theme = "light";
+      try {
+        const saved = localStorage.getItem("coreai-theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+        else if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch {
+        theme = "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <meta name="description" content="Trạng thái hiện tại và các giới hạn đã biết của dự án CoreAI.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://thandanh83-sys.github.io/CoreAI/pages/status.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CoreAI">
+  <meta property="og:title" content="Trạng thái | CoreAI">
+  <meta property="og:description" content="Trạng thái hiện tại và các giới hạn đã biết của dự án CoreAI.">
+  <meta property="og:url" content="https://thandanh83-sys.github.io/CoreAI/pages/status.html">
+  <meta property="og:image" content="https://thandanh83-sys.github.io/CoreAI/assets/anh_nen.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Trạng thái | CoreAI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23dcecf8'/%3E%3Cpath d='M43 15a21 21 0 1 0 0 34M19 32h26' fill='none' stroke='%23285d88' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layouts.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/themes.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a><div class="ambient-wash" aria-hidden="true"></div>
+  <div class="theme-light-spill" aria-hidden="true"></div>
+  
+  <header class="topbar"><div class="wrap nav nav-minimal"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bật chế độ tối" aria-pressed="false" title="Bật chế độ tối">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.1A8.5 8.5 0 0 1 8.9 3.3 8.8 8.8 0 1 0 20.7 15.1Z"/></svg>
+        </button></div></header>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap">
+
+        <p class="eyebrow">COREAI / PROJECT STATUS</p>
+        <h1>Đang xây dựng.<em> Không phóng đại.</em></h1>
+        <p class="page-lead">Một bản đồ trung thực cần chỉ rõ phần đã có, phần mới ở mức nền tảng và phần chưa được triển khai. Trạng thái dưới đây phản ánh tài liệu và catalog repository tại lần rà soát gần nhất.</p>
+      </div>
+    </section>
+    <section class="section page-section">
+      <div class="wrap">
+        <div class="status-overview">
+          <div class="status-metric"><strong>56</strong><span>component enabled</span><small>bao gồm module experimental</small></div>
+          <div class="status-metric"><strong>05</strong><span>agent manifests</span><small>không tính component điều phối</small></div>
+          <div class="status-context"><span class="eyebrow">BASELINE</span><p>Đối chiếu theo <strong>COREAI_OVERVIEW.md</strong> và catalog ở lần rà soát ngày 29/11/2026.</p></div>
+        </div>
+        <div class="status-grid">
+          <article class="status-card">
+            <span class="status-label present">NỀN TẢNG ĐÃ HIỆN DIỆN</span>
+            <h2>Những gì đã có trong repository</h2>
+            <ul class="status-list">
+              <li>Thư viện component có manifest và catalog phát hiện.</li>
+              <li>Các nền tảng cục bộ cho xử lý đầu vào, tri thức, bộ nhớ và workflow.</li>
+              <li>Các lớp kiểm định, quản trị phạm vi và ghi nhận metadata.</li>
+              <li>Schema, playbook, cấu hình mẫu và quy trình kiểm thử.</li>
+            </ul>
+          </article>
+          <article class="status-card future">
+            <span class="status-label planned">CHƯA HOÀN THIỆN</span>
+            <h2>Những phần chưa thể tuyên bố</h2>
+            <ul class="status-list">
+              <li>API Gateway đa nền tảng và adapter iOS/Android.</li>
+              <li>Provider adapter cụ thể và model runtime hoàn chỉnh.</li>
+              <li>Kho dữ liệu phân tán, đồng bộ đa thiết bị và vector database.</li>
+              <li>Pipeline đa phương thức và dịch vụ approval dùng chung.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="notice-panel"><strong>Đọc số liệu đúng cách</strong><p>Component được đánh dấu enabled là trạng thái trong catalog, không chứng minh khả năng production. Các vai trò roadmap, đề xuất hoặc thử nghiệm cũng không được tính thành agent đang hoạt động.</p></div>
+      </div>
+    </section>
+    <section class="section section-soft page-section">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-kicker"><span>01</span> TIÊU CHÍ NÂNG TRẠNG THÁI</p><h2>Mỗi bước tiến cần có bằng chứng.</h2></div>
+        <div class="detail-grid">
+          <article class="detail-card"><span class="detail-label">IMPLEMENTATION</span><h3>Có phần triển khai thực tế</h3><p>Mã nguồn thực hiện đúng chức năng đã mô tả, không chỉ là tài liệu hoặc ví dụ giả lập.</p></article>
+          <article class="detail-card"><span class="detail-label">CONTRACT &amp; TEST</span><h3>Có hợp đồng và kiểm thử</h3><p>API, schema, giới hạn và kiểm thử chứng minh hành vi ở các trường hợp phù hợp.</p></article>
+          <article class="detail-card"><span class="detail-label">CI EVIDENCE</span><h3>Có bằng chứng xác thực</h3><p>Workflow và kết quả kiểm tra được ghi nhận để người khác có thể đối chiếu.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

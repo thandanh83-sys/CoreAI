@@ -1,0 +1,48 @@
+{
+  "repository": "https://github.com/google/langextract",
+  "commit": "ec15331e72093e5ae7c9fa40c7b508ef2666b824",
+  "omitted_binary_assets": [
+    {
+      "path": "docs/_static/langextract_concept.gif",
+      "upstream_blob_sha": "86f25105d6bcfbd5c5914327a376e75947701495",
+      "size": 971751,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/langextract_concept.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/langextract_concept_still.png",
+      "upstream_blob_sha": "21baa4b9e8b6295cdb23f766c6d9959bd7d69333",
+      "size": 57752,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/langextract_concept_still.png",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/medication_entity.gif",
+      "upstream_blob_sha": "9b89ba5a176730e6ffd79bcc9eb96a4588c5b47f",
+      "size": 197233,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/medication_entity.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/medication_entity_re.gif",
+      "upstream_blob_sha": "85fe5c14c73987f3e97acac5362bf624839601c2",
+      "size": 359580,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/medication_entity_re.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/romeo_juliet_basic.gif",
+      "upstream_blob_sha": "369598196766d8fb44a1aeca32f582c76e3116e1",
+      "size": 389624,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/romeo_juliet_basic.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    },
+    {
+      "path": "docs/_static/romeo_juliet_full.gif",
+      "upstream_blob_sha": "d35e072c474ee9683a7968ccced4d3c328d4f1a3",
+      "size": 9467849,
+      "url": "https://github.com/google/langextract/blob/ec15331e72093e5ae7c9fa40c7b508ef2666b824/docs/_static/romeo_juliet_full.gif",
+      "note": "Binary image omitted from text archive; original upstream object is identified by its blob SHA."
+    }
+  ]
+}

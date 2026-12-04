@@ -1,0 +1,8 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_repository": "LLM360/amber-train",
+  "source_commit": "64bc595600324ebb7d6d559af76a8702f0872776",
+  "source_url": "https://github.com/LLM360/amber-train/tree/64bc595600324ebb7d6d559af76a8702f0872776",
+  "ownership": "Third-party research training code; preserve publisher license and attribution.",
+  "mirrored_files": 21
+}

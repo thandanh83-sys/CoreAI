@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "example-agent",
+  "type": "agent",
+  "name": "Example Agent",
+  "version": "0.1.0",
+  "category": "specialized_ai",
+  "description": "Describe the agent's responsibility.",
+  "entrypoint": "index.js",
+  "export": "ExampleAgent",
+  "enabled": false,
+  "agent_key": "example",
+  "tags": [],
+  "keywords": [],
+  "capabilities": [
+    "example-intent"
+  ],
+  "status": "EXPERIMENTAL"
+}

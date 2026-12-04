@@ -1,0 +1,12 @@
+{
+  "record_type": "vendored-third-party-source",
+  "source_url": "https://github.com/EleutherAI/gpt-neox",
+  "source_commit": "1a8424785c9163deafdec6c83f0b79a3eb74c007",
+  "ownership": "third-party-source; not re-licensed as HybirdMoE",
+  "license_and_notice_files": [
+    "LICENSE"
+  ],
+  "git_lfs_pointer_files_not_downloaded": 0,
+  "nested_submodule_gitlinks_not_materialized": {},
+  "working_tree_bytes_excluding_lfs_pointer_files": 5666545
+}

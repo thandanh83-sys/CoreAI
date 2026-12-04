@@ -1,0 +1,13 @@
+\getenv runtime_password OPENMIND_DB_RUNTIME_PASSWORD
+SELECT format(
+  'CREATE ROLE openmind_runtime WITH LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS',
+  :'runtime_password'
+)
+WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'openmind_runtime')\gexec
+
+SELECT format(
+  'ALTER ROLE openmind_runtime WITH LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS',
+  :'runtime_password'
+)\gexec
+
+GRANT CONNECT ON DATABASE openmind TO openmind_runtime;

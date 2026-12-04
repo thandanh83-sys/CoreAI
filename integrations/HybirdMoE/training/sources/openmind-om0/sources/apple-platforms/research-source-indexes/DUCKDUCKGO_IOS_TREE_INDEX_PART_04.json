@@ -1,0 +1,3524 @@
+{
+  "schema_version": 1,
+  "repository": "duckduckgo/iOS",
+  "branch": "main",
+  "source_commit": "7b3f6010d27a3a69fe92a2ad698543f2e67c8900",
+  "tree_sha": "d74293ec8647294d2b8c7d334ce3494666d7163c",
+  "offset": 4800,
+  "entry_count": 518,
+  "total_entries": 5318,
+  "entries": [
+    {
+      "path": "ShareExtension/da.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "acdd18893a07022ec5398400f1b2655963bfa940"
+    },
+    {
+      "path": "ShareExtension/da.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "894bb223aa2ab75127ba0b0ac13bf6f04d66fc86",
+      "size": 127
+    },
+    {
+      "path": "ShareExtension/da.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/de.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a2ac909e561bf6d9c9abc93f8ec9a9b1f19d4795"
+    },
+    {
+      "path": "ShareExtension/de.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26459677fd6c469fbe5fcc59fccdbfcd019d9cfb",
+      "size": 130
+    },
+    {
+      "path": "ShareExtension/de.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/el.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "af74e1a7e8ed316a45914ed29cfcbc185d809d1d"
+    },
+    {
+      "path": "ShareExtension/el.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f2f85a5e27cc12237f6a1f9c68bf83b036beca6",
+      "size": 141
+    },
+    {
+      "path": "ShareExtension/el.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/en.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bb24a980a36315a32dc492f5a7a87144cef47e66"
+    },
+    {
+      "path": "ShareExtension/en.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8d1e1fb156064f398faf81c098159e91728da27",
+      "size": 73
+    },
+    {
+      "path": "ShareExtension/es.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "88b73acfd9db7b5b7d1f49a01a3b3d94f041d58f"
+    },
+    {
+      "path": "ShareExtension/es.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ebc9dd656b54938e8d4bfa88f6e041a717242a1",
+      "size": 128
+    },
+    {
+      "path": "ShareExtension/es.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/et.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f770677e0778fee924c7168a6283f1a7b1665859"
+    },
+    {
+      "path": "ShareExtension/et.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b2a78a2529040249ed664ab67487d0367dc8078",
+      "size": 130
+    },
+    {
+      "path": "ShareExtension/et.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/fi.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ea626e60df012a01b83063cdd5234f7605b422e3"
+    },
+    {
+      "path": "ShareExtension/fi.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d376034d2244a449faf2a1554b840243020be7fe",
+      "size": 128
+    },
+    {
+      "path": "ShareExtension/fi.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/fr.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "effb77e9f79876906ae4aeabb27af67965a353d9"
+    },
+    {
+      "path": "ShareExtension/fr.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ea189ea5ccc8526cc4f39abf41d9c307b1f8249",
+      "size": 131
+    },
+    {
+      "path": "ShareExtension/fr.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/hr.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "355d6ca08a5529cb9d1bbe289b6ee64d3570d2b8"
+    },
+    {
+      "path": "ShareExtension/hr.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b9d0f68d1a8bf2ab1abd9f3edc0e8dc5e8cfea6",
+      "size": 129
+    },
+    {
+      "path": "ShareExtension/hr.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/hu.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ef1c434a455f406c5060d3dbf0d49d7d2113ed4b"
+    },
+    {
+      "path": "ShareExtension/hu.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4f2aba78a9df82df4a472541309202cd7d74423",
+      "size": 134
+    },
+    {
+      "path": "ShareExtension/hu.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/id.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49e2a7f11964ec219d56d1c19b463136658956e7"
+    },
+    {
+      "path": "ShareExtension/id.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdcadda0db35facfe1a82718bcbb5aee2ed04090",
+      "size": 65
+    },
+    {
+      "path": "ShareExtension/it.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fffaa21d4a8338d8c4c423070b449666864d2ea0"
+    },
+    {
+      "path": "ShareExtension/it.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12b80e07269c741b8d8f12b82aec7af5a0167da8",
+      "size": 127
+    },
+    {
+      "path": "ShareExtension/it.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/ja.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49e2a7f11964ec219d56d1c19b463136658956e7"
+    },
+    {
+      "path": "ShareExtension/ja.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdcadda0db35facfe1a82718bcbb5aee2ed04090",
+      "size": 65
+    },
+    {
+      "path": "ShareExtension/ko.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49e2a7f11964ec219d56d1c19b463136658956e7"
+    },
+    {
+      "path": "ShareExtension/ko.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdcadda0db35facfe1a82718bcbb5aee2ed04090",
+      "size": 65
+    },
+    {
+      "path": "ShareExtension/lt.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "54c0a285f6ed38edb2605a5d769cd13b0695afaf"
+    },
+    {
+      "path": "ShareExtension/lt.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c10705f793f5ec8fc71096a9a5034dd2d879f15d",
+      "size": 135
+    },
+    {
+      "path": "ShareExtension/lt.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/lv.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1197625e638f1d761c792ca754744ee1b9b2ee39"
+    },
+    {
+      "path": "ShareExtension/lv.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89207b091fbd6740178b400cc4ee2944d963be15",
+      "size": 135
+    },
+    {
+      "path": "ShareExtension/lv.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/nb.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3aa6143594adc64bb1635fb2e9d8d870a49aacda"
+    },
+    {
+      "path": "ShareExtension/nb.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ca568522fac32788f405d644c0931d4b683a3b0",
+      "size": 127
+    },
+    {
+      "path": "ShareExtension/nb.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/nl.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d7197784cbbf7f7ef2941582e145b3ee1d9a1ed3"
+    },
+    {
+      "path": "ShareExtension/nl.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc83c4a7754e03eafdbac8c7c61eaf5539f427f4",
+      "size": 129
+    },
+    {
+      "path": "ShareExtension/nl.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/pl.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ce27b1209d534631ee4b88e4800b559dcb84589b"
+    },
+    {
+      "path": "ShareExtension/pl.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e3e1e1c9923922e6150476eda208e13011538e6",
+      "size": 129
+    },
+    {
+      "path": "ShareExtension/pl.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/pt.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1af4304d9d35f771d8a57995ac25b07778f41580"
+    },
+    {
+      "path": "ShareExtension/pt.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f253642ea0a92b5e6f723eaf8267e4688a0b4740",
+      "size": 128
+    },
+    {
+      "path": "ShareExtension/pt.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/ro.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "599f9b44fadaae672e70351c81ad90393951c3d4"
+    },
+    {
+      "path": "ShareExtension/ro.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73f7ff5bf7f1ef0e8dee8e8f85695a75650ce74a",
+      "size": 132
+    },
+    {
+      "path": "ShareExtension/ro.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/ru.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d5303c01d20d1b0aa26ea9b43f93b8c672a4eaec"
+    },
+    {
+      "path": "ShareExtension/ru.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24d7312f18c114cca85b66593f92cacbc19b2af1",
+      "size": 137
+    },
+    {
+      "path": "ShareExtension/ru.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/sk.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "12293bf81dd89ec8a7d0bf90d7e8cef87bf847b9"
+    },
+    {
+      "path": "ShareExtension/sk.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0f8f38b58675e0ac89ac2248e69397a63f05379",
+      "size": 130
+    },
+    {
+      "path": "ShareExtension/sk.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/sl.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5a7850a3142f98d373529e91d166b69e96bb5ae7"
+    },
+    {
+      "path": "ShareExtension/sl.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8716bb3baccd8d72015c1ca9f2ad868562407c4f",
+      "size": 127
+    },
+    {
+      "path": "ShareExtension/sl.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/sv.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6dde2a852c405be7a63ede5a0ae12b105b79c35b"
+    },
+    {
+      "path": "ShareExtension/sv.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6ec7aad6a6ca8cb2f80392891d1c03060b67189",
+      "size": 128
+    },
+    {
+      "path": "ShareExtension/sv.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/tr.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "650f6247dc4729de743a6ad878231f6622bba689"
+    },
+    {
+      "path": "ShareExtension/tr.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "931d5d896565e40d3b4288ec44af3b4e72a81059",
+      "size": 126
+    },
+    {
+      "path": "ShareExtension/tr.lproj/MainInterface.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "ShareExtension/zh-Hans.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49e2a7f11964ec219d56d1c19b463136658956e7"
+    },
+    {
+      "path": "ShareExtension/zh-Hans.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdcadda0db35facfe1a82718bcbb5aee2ed04090",
+      "size": 65
+    },
+    {
+      "path": "ShareExtension/zh-Hant.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49e2a7f11964ec219d56d1c19b463136658956e7"
+    },
+    {
+      "path": "ShareExtension/zh-Hant.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdcadda0db35facfe1a82718bcbb5aee2ed04090",
+      "size": 65
+    },
+    {
+      "path": "SwiftLintToolBundleConfiguration.xcconfig",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0bfc18d2d0262807ec7e2396628a12894faa25e",
+      "size": 1200
+    },
+    {
+      "path": "TopSitesReport",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9a77109fb0bc10efc7456436040ef58024e21691"
+    },
+    {
+      "path": "TopSitesReport/compare.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9705f05637bc5b2225605e7ee83b5c13b594f5e",
+      "size": 2551
+    },
+    {
+      "path": "WebViewUnitTests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "056a9b0c5ea06251e5e37e5e7853dafda94a0cf8"
+    },
+    {
+      "path": "WebViewUnitTests/CookieStorageTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0e04ebb6341cd9dff88eccd574d598f79c6c1e8",
+      "size": 2507
+    },
+    {
+      "path": "WebViewUnitTests/DataStoreIDManagerTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f71422262a10a8e9a0429bafc6376b8bedaca8d9",
+      "size": 1697
+    },
+    {
+      "path": "WebViewUnitTests/UserAgentTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77f68c2c36c24fc7472d31258f4af0c3d0f18a20",
+      "size": 23325
+    },
+    {
+      "path": "WebViewUnitTests/UserDefaultsFireproofingTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fdb9be04b9479eb6b42acb250c5f1e7b1893164",
+      "size": 3584
+    },
+    {
+      "path": "WebViewUnitTests/WKWebViewConfigurationExtensionTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74b90118b1baa9689979100478ec120d861e048e",
+      "size": 1413
+    },
+    {
+      "path": "WebViewUnitTests/WebCacheManagerTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10c9018f18409433337a16a570cc4da624028e05",
+      "size": 8929
+    },
+    {
+      "path": "Widgets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49637d5e979afb792c6fa28c8cc2319901b98330"
+    },
+    {
+      "path": "Widgets/AIChatControlWidget.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a630b7216e8784fabc191ef5279da0ba3a8d3c9",
+      "size": 1627
+    },
+    {
+      "path": "Widgets/Assets.xcassets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "376aa07f590d0e925adce7cbd0ec89fcb30c5ff8"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/AppIcon.appiconset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "dac8b620e3ab213298b677fe6564f54e86be4c53"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9221b9bb1a35f5de270a41afa01305478221ae32",
+      "size": 1591
+    },
+    {
+      "path": "Widgets/Assets.xcassets/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Widgets/Assets.xcassets/DeprecatedColors",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b33254d0bdc8f621c47a18af9b1f9044f0924aa9"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/DeprecatedColors/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Widgets/Assets.xcassets/DeprecatedColors/WidgetLiveActivityButtonColor.colorset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a215658e89790d2ca9c1a0e867814f8609ebc092"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/DeprecatedColors/WidgetLiveActivityButtonColor.colorset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2eac2323a3d9dac1df5c4225b74fabd802b54ed6",
+      "size": 689
+    },
+    {
+      "path": "Widgets/Assets.xcassets/DeprecatedColors/WidgetSearchFieldBackgroundColor.colorset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "69ae88bd14050f5fa6fb903126536992abd2c267"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/DeprecatedColors/WidgetSearchFieldBackgroundColor.colorset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f47c10dd49e69ea0cc73c0cd66fa627967a75370",
+      "size": 689
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenAIChat.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "09895ea42aaf8d120ad31d01c71e745af5cd62c1"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenAIChat.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c71a730561c40a08268105f7bc54dca3f6a828e2",
+      "size": 166
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenAIChat.imageset/LockScreenAIChat.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34d2e8b54eb74ec7b059984187d61c8eabd79c3e",
+      "size": 988
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenEmail.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a16a6594687f49ac2cb52a3039ecca30f51c0b32"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenEmail.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7045db32c8516ec5064f221eea5cd63f10b05a45",
+      "size": 234
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenEmail.imageset/LockScreenEmail.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fd0f1ef3c5e423bf959586094f00272917e9990",
+      "size": 1274
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenFavorites.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "585d7ebd169030b3905a699c9e8d99d166047c34"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenFavorites.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "012637a343089eaaabd1113247ab12fd329f3796",
+      "size": 238
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenFavorites.imageset/LockScreenFavorites.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5c4f2eb7cc7acdc1834365ad945b6a1604b24a6",
+      "size": 1460
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenFire.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6d6539181321d80db80cad25720f84727c79bdba"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenFire.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e67ccdfc3773ea70695cf6b233f484112f4ef89",
+      "size": 233
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenFire.imageset/LockScreenFire.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87b437d5d03a6c4259d45117185cde910dc837d2",
+      "size": 1224
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenPasswords.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bea4c01227f5981699edd8ca32742d95ea82d063"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenPasswords.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75f67d368d168a14f46636aac90fe87bafe62efb",
+      "size": 169
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenPasswords.imageset/LockScreenPasswords.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e575e2c06bbd32254e95f56bfddd6ceb103efc89",
+      "size": 1571
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenSearch.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0a33b1770561cf05cefa2a447d59315bc176d704"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenSearch.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c0c00193ea89513dfdccfdde1b8b1b0ed2861e5",
+      "size": 235
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenSearch.imageset/LockScreenSearch.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84152fec03425923250393a20a281bb59ae6c808",
+      "size": 663
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenVoice.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ac2db367d7049017be210e38d57d594ae306855e"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenVoice.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebbb460442579299f10ef919616f6297e2c3b62e",
+      "size": 234
+    },
+    {
+      "path": "Widgets/Assets.xcassets/LockScreenVoice.imageset/LockScreenVoice.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2841e665456c16622f003be3013829f68ad1299d",
+      "size": 1840
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetDaxLogo.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "70e9cce1f38da4363deb0151d0a1eb7598e3de21"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetDaxLogo.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cf237b7f397bb17e17a621acedae7de77535eb6",
+      "size": 161
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetDaxLogo.imageset/Dax_default.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c476b8de312e04728d436466ae84e451938d6b57",
+      "size": 9545
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetPasswordIllustration.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b845f28d0bbf66756c30e87ccc4d4e873098a317"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetPasswordIllustration.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21b36edd1d13dedc07b97c9a1457d7abef43a9fc",
+      "size": 176
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetPasswordIllustration.imageset/WidgetPasswordIllustration.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43a77a35e62a962b15e96b92e7697145ad7a6695",
+      "size": 10037
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetSearchLoupe.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2720e320cad74b4830a130eff1652c405a8d855b"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetSearchLoupe.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b64b904a48e966f397ebaa7ae1da29e71788b6c3",
+      "size": 349
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetSearchLoupe.imageset/loupe-4.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17140ff0dcdfa39182648f9f0c1b54b04c79119c",
+      "size": 1459
+    },
+    {
+      "path": "Widgets/Assets.xcassets/WidgetSearchLoupe.imageset/loupe.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1f60602183adee76aa4a2ffe620c6ac657823d3",
+      "size": 1486
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-off-compact.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2a6d4b328693fa2195b120790768415f5fdedeb0"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-off-compact.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "918b30e2f259c79727a1e1904fd1397c8136a2c4",
+      "size": 165
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-off-compact.imageset/vpn-off-compact.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9627ec9d10beeedf25891dd1c4e2ebc5522800b9",
+      "size": 1251
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-off-live-activity.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1a0fe01e817d801402e7c8936cc22fdec1402d69"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-off-live-activity.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b78538823bd20645b49f05c0fbdc9ce7ba2155ef",
+      "size": 171
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-off-live-activity.imageset/vpn-off-live-activity.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af6e8489147dba502c50b3a810f30439e6142bf0",
+      "size": 6356
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-off.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e8e7d9d7dde28a69bfe322fadbb678002b575fd1"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-off.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8796ab9759810d085540ba32aa78d538c0c2146",
+      "size": 185
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-off.imageset/Network-Protection-VPN-Disabled-128.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5a5a83ae86ddcff6ea667ceb978a19aff08d483",
+      "size": 6822
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-on-compact.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ec8bbc0f0f845b1ba81ed5628717643323204b1a"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-on-compact.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9755aa3754eac567d626648305fb2c4d0d1202bf",
+      "size": 164
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-on-compact.imageset/vpn-on-compact.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9546130d501eb9070edd8df7735b88e20a79449",
+      "size": 1160
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-on.imageset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "52a1819d93bd5a0c63e84832d8605edb28c7bf4c"
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-on.imageset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "787aab2122c788338f7e010f7598fd9908b027f5",
+      "size": 176
+    },
+    {
+      "path": "Widgets/Assets.xcassets/vpn-on.imageset/Network-Protection-VPN-128.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac23d30f97df9e42887842ec2afdd245525f3255",
+      "size": 7478
+    },
+    {
+      "path": "Widgets/ColorExtension.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6496260e629c3118e7bfcd50896d27393d0c1be4",
+      "size": 903
+    },
+    {
+      "path": "Widgets/ControlWidgetVPNIntents.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3525a45094f6198ff8cdab693d168e4279635436",
+      "size": 3600
+    },
+    {
+      "path": "Widgets/DeepLinks.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1a5c1807579573145a94bd3a5d9e5e609645d9e",
+      "size": 1252
+    },
+    {
+      "path": "Widgets/Info.plist",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a68bddf9a094d43f30308fbae8ffce68d3b68f4",
+      "size": 1038
+    },
+    {
+      "path": "Widgets/LockScreenWidgets.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b519daeafd3c5114a1181c170c701881a93bcb90",
+      "size": 4469
+    },
+    {
+      "path": "Widgets/PrivacyInfo.xcprivacy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd6881b47eb56e56a2b4da8a783413ad87716fde",
+      "size": 461
+    },
+    {
+      "path": "Widgets/QuickActionsWidget.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af38cb805740d71c1f9f7f5b7e9dea6f239a8699",
+      "size": 2975
+    },
+    {
+      "path": "Widgets/UserText.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb102f4f9a7b4ed3fd0d80d9efde71c051db5b80",
+      "size": 13723
+    },
+    {
+      "path": "Widgets/UserTextShared.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed0249921b920a9a967e381db05d2805a3be5b6a",
+      "size": 1016
+    },
+    {
+      "path": "Widgets/VPNControlStatusValueProvider.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5d3ba1c7a3a1d9a2c3e8d030e50f278b6f28e6f",
+      "size": 1111
+    },
+    {
+      "path": "Widgets/VPNControlWidget.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dfbe0f41f6aa8bdd0326f5c421c1a48cb3f57ed",
+      "size": 2591
+    },
+    {
+      "path": "Widgets/VPNWidget.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fbee889145188cacf088e59172e4895440f2aa9",
+      "size": 15298
+    },
+    {
+      "path": "Widgets/WidgetKind.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6522ad5957de5f1a83a01ebeaa0e72b0def0c5ce",
+      "size": 1823
+    },
+    {
+      "path": "Widgets/WidgetVPNIntents.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d675e2c98f534960b6348218e7947a5dffa025c",
+      "size": 5968
+    },
+    {
+      "path": "Widgets/WidgetViews.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce6b1347cbbfd4b06adc07f74fdd60d9305c31b5",
+      "size": 14635
+    },
+    {
+      "path": "Widgets/Widgets.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f8a0ff2ba646e2628d7ba687eb989945d1ac8d8",
+      "size": 9282
+    },
+    {
+      "path": "Widgets/WidgetsExtension.entitlements",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd347d362741c8a452bda36d87e1c707c42a01e8",
+      "size": 516
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ee5ca38dca954eabc71c5d914332073c6983f5e3"
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "61104d55b4c79ac38105d4178292c98dcee55324"
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/AI-Chat-Symbol.symbolset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ebc47c0fac24c47b74ee1c9a14c84a8759dc17cd"
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/AI-Chat-Symbol.symbolset/AI-Chat.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42862a0fb4f99d25a68d6fa78ca6ce43065ad43b",
+      "size": 11855
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/AI-Chat-Symbol.symbolset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf04599cb9a5c704118badac241b6d678b9a1102",
+      "size": 158
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73c00596a7fca3f3d4bdd64053b69d86745f9e10",
+      "size": 63
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/ControlCenter-VPN-off.symbolset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "917e9d573f995d04e03831f897bb94a02d7b53af"
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/ControlCenter-VPN-off.symbolset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca0236fb00de080ea1e930869c4511c068b037b9",
+      "size": 158
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/ControlCenter-VPN-off.symbolset/VPNOFF4.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "123cf8d7382427967332ae089db4db1a4209480a",
+      "size": 23176
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/ControlCenter-VPN-on.symbolset",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "20c6267412d6c5a0d71a6a86a660ce8730071c60"
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/ControlCenter-VPN-on.symbolset/Contents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bc2896a1646d9930b033a378fb9290b281d1c54",
+      "size": 157
+    },
+    {
+      "path": "Widgets/WidgetsShared.xcassets/SFSymbols/ControlCenter-VPN-on.symbolset/VPNON4.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63d2a85180fad9007b420c7f09511130eae9c75a",
+      "size": 23366
+    },
+    {
+      "path": "Widgets/bg.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cea3d7b61fe3ce33dcfd670c4e42754767df3570"
+    },
+    {
+      "path": "Widgets/bg.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc96fcd44b2a2683801ff24bd8d7f28cf400318d",
+      "size": 139
+    },
+    {
+      "path": "Widgets/bg.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d03ad384d0319705ce2d8ad9f016779bae21b9fd",
+      "size": 7207
+    },
+    {
+      "path": "Widgets/cs.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "94baeb00f211c3913dbe6e3aba1c635175775484"
+    },
+    {
+      "path": "Widgets/cs.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccdcb32b1ef8e9c6a563041416b76aaf66fdfe02",
+      "size": 118
+    },
+    {
+      "path": "Widgets/cs.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d8e557ee1eb6132ee39b73ca05efea8e5cb1ff2",
+      "size": 6300
+    },
+    {
+      "path": "Widgets/da.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2acf83eb2305656f062b16521acba6473117d865"
+    },
+    {
+      "path": "Widgets/da.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "587b9e9de7e825bce2bd1fb14aa31dfb4da76f29",
+      "size": 119
+    },
+    {
+      "path": "Widgets/da.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d595da8ade550d15434a30061be80ec61686661",
+      "size": 6160
+    },
+    {
+      "path": "Widgets/de.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4c580a6f106a628f46db901c7bf942d7f91c14b9"
+    },
+    {
+      "path": "Widgets/de.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f78f83de156aed1948b3798ad4b26b2fdb52713",
+      "size": 118
+    },
+    {
+      "path": "Widgets/de.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72c6a027e530992d2bc768b62cdc76218c08486b",
+      "size": 6242
+    },
+    {
+      "path": "Widgets/el.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8ced9e8cf74c050f01ef80e070d876c03ecaf9e4"
+    },
+    {
+      "path": "Widgets/el.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ae510c2b060e6ff5205ebf5d732af10b100931f",
+      "size": 178
+    },
+    {
+      "path": "Widgets/el.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97ac28303b0c59e4b2736e0110aba1b08ae83a26",
+      "size": 7656
+    },
+    {
+      "path": "Widgets/en.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "61adde572914ec0e5a5c727cb3d5d327d6a15f78"
+    },
+    {
+      "path": "Widgets/en.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f78f83de156aed1948b3798ad4b26b2fdb52713",
+      "size": 118
+    },
+    {
+      "path": "Widgets/en.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9add5d69fe51032594541d1da5e24b7754ee7c3d",
+      "size": 6072
+    },
+    {
+      "path": "Widgets/es.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "647fdb29ccabf08cf5308b7474ff13b3e7b4ed48"
+    },
+    {
+      "path": "Widgets/es.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f78f83de156aed1948b3798ad4b26b2fdb52713",
+      "size": 118
+    },
+    {
+      "path": "Widgets/es.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "668f49ba8b9da6339fd997613099e11200e58078",
+      "size": 6368
+    },
+    {
+      "path": "Widgets/et.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "19b14f8a249d3141d2472143fadfe329103ee08b"
+    },
+    {
+      "path": "Widgets/et.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7540b1682f483614e62cfce9a0b819530f8582d",
+      "size": 117
+    },
+    {
+      "path": "Widgets/et.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa645ea178ac4c40ff26305de56a11cb58b73dad",
+      "size": 6094
+    },
+    {
+      "path": "Widgets/fi.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4af89bd4a738bbe20e4db092417f2f60e52b4b75"
+    },
+    {
+      "path": "Widgets/fi.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e4b409321b7fb4e4fe9d1db404dae5af8494813",
+      "size": 119
+    },
+    {
+      "path": "Widgets/fi.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4ff5e4f3f154088c3123640aa78e15c6d9ecba5",
+      "size": 6193
+    },
+    {
+      "path": "Widgets/fr.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "97e15bc077d798e5dd9d5cbbfd69ca73252840a3"
+    },
+    {
+      "path": "Widgets/fr.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f78f83de156aed1948b3798ad4b26b2fdb52713",
+      "size": 118
+    },
+    {
+      "path": "Widgets/fr.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dbe5895eb01e83dffa13cf81d9f0dd4e73b73df",
+      "size": 6438
+    },
+    {
+      "path": "Widgets/hr.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ea27f952034154bc880dea0892e9ee0f9b066016"
+    },
+    {
+      "path": "Widgets/hr.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06257864fd9bfe24914201f2915d0cd8b2b380c5",
+      "size": 118
+    },
+    {
+      "path": "Widgets/hr.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cc8d801f5f80671d55aa9e66767c670e265dc29",
+      "size": 6296
+    },
+    {
+      "path": "Widgets/hu.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "358ab8c5bdf75e104a669257959e6a5076125201"
+    },
+    {
+      "path": "Widgets/hu.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c928f31eaf8b683c3f07f7183fa10f40208dce96",
+      "size": 128
+    },
+    {
+      "path": "Widgets/hu.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95e29e12ab74f86b0a438f4348bc7596738dc74c",
+      "size": 6370
+    },
+    {
+      "path": "Widgets/it.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "702f49bf000a6a1a276ff85aea09586d2021fdb9"
+    },
+    {
+      "path": "Widgets/it.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b73c50479e21b3fbe9c614884c70729f6365c1b4",
+      "size": 117
+    },
+    {
+      "path": "Widgets/it.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68581501efea22290b298f679874201c1e67bb53",
+      "size": 6268
+    },
+    {
+      "path": "Widgets/lt.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "61b5e6dd142b48cf02a1ae003dee95d25831aa90"
+    },
+    {
+      "path": "Widgets/lt.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c386b7807dd6e2fb8548cdad002af893ecba58aa",
+      "size": 125
+    },
+    {
+      "path": "Widgets/lt.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9910b8a496cb421c6cee9965b83e86530b7d2717",
+      "size": 6363
+    },
+    {
+      "path": "Widgets/lv.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "20549bacc88058165b481e2c3ca0236480b38b2c"
+    },
+    {
+      "path": "Widgets/lv.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33e03bed5192222ad916a67ff65211dd7b794278",
+      "size": 119
+    },
+    {
+      "path": "Widgets/lv.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16902a7f33a2f4ace606af0f0579254cbbca1dbe",
+      "size": 6270
+    },
+    {
+      "path": "Widgets/nb.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d4cd5ae66d880597eed21435b03fb6921ab31945"
+    },
+    {
+      "path": "Widgets/nb.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f78f83de156aed1948b3798ad4b26b2fdb52713",
+      "size": 118
+    },
+    {
+      "path": "Widgets/nb.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63097ba918bf8932cf0874a03c3da26f2bd31fe1",
+      "size": 6039
+    },
+    {
+      "path": "Widgets/nl.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d3bb8b0b520176003beead904d9e44e5cddcc644"
+    },
+    {
+      "path": "Widgets/nl.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f78f83de156aed1948b3798ad4b26b2fdb52713",
+      "size": 118
+    },
+    {
+      "path": "Widgets/nl.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "327d68c36e526532cc8a1d26ba0b6e61da6bd587",
+      "size": 6257
+    },
+    {
+      "path": "Widgets/pl.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c2e39115ffceecd790e4c85ec9705e81fa8ad77a"
+    },
+    {
+      "path": "Widgets/pl.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e7f3a69a6b8ded93cd328c5f1fbc99ad7247370",
+      "size": 119
+    },
+    {
+      "path": "Widgets/pl.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc3f66b28027d86320be750ad0ddbaeb68cc2ef2",
+      "size": 6219
+    },
+    {
+      "path": "Widgets/pt.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8af985f04b47cd518dd7fe542e606b6faf67ccbc"
+    },
+    {
+      "path": "Widgets/pt.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f78f83de156aed1948b3798ad4b26b2fdb52713",
+      "size": 118
+    },
+    {
+      "path": "Widgets/pt.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e22e8a77210675681c26d344fa52eb563aac8863",
+      "size": 6347
+    },
+    {
+      "path": "Widgets/ro.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "616f54a7c6527ca0023e0fa051134a468128b04c"
+    },
+    {
+      "path": "Widgets/ro.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "020962eb94414f4830164e5ecc44b5c6f5c19c78",
+      "size": 121
+    },
+    {
+      "path": "Widgets/ro.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abe5a99f00978d27c29148c2311cd9369764c953",
+      "size": 6293
+    },
+    {
+      "path": "Widgets/ru.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "706ecb33af87ca1f0ac44f9870e5d16229818051"
+    },
+    {
+      "path": "Widgets/ru.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cf39e8dd945681d0c4d8e954cbc69fb14f47e7a",
+      "size": 125
+    },
+    {
+      "path": "Widgets/ru.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "148b1508362643d67e1edc19daaa7e41d72fff8e",
+      "size": 6993
+    },
+    {
+      "path": "Widgets/sk.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fb1371e0896d665ebff6be77b17b96969d01290b"
+    },
+    {
+      "path": "Widgets/sk.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "975e5553a0f8b738ce6d288c6f04f1e095c15305",
+      "size": 125
+    },
+    {
+      "path": "Widgets/sk.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b28605a641075355d5ca80fedc7be13b3ff6bcb3",
+      "size": 6412
+    },
+    {
+      "path": "Widgets/sl.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "455b753d08a51f1cbab93cff6c21b4b7b2b6a36e"
+    },
+    {
+      "path": "Widgets/sl.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "014422d9aa263cdda494436599a7ace4c797eed2",
+      "size": 124
+    },
+    {
+      "path": "Widgets/sl.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ba393648950ba6db7a8cb87d1b3abd06d1bd927",
+      "size": 6210
+    },
+    {
+      "path": "Widgets/sv.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ea26e443a54189869f5ad4450259b81b9c8199b5"
+    },
+    {
+      "path": "Widgets/sv.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f78f83de156aed1948b3798ad4b26b2fdb52713",
+      "size": 118
+    },
+    {
+      "path": "Widgets/sv.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb50307c49cc70357df923d9da462f9dfbd99b3f",
+      "size": 6114
+    },
+    {
+      "path": "Widgets/tr.lproj",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7fdd98b98b61f74eafff2055314b53fae45fbd49"
+    },
+    {
+      "path": "Widgets/tr.lproj/InfoPlist.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02a2fb73d7b3010bc0e4a94b9fbef918d0081e92",
+      "size": 121
+    },
+    {
+      "path": "Widgets/tr.lproj/Localizable.strings",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7420fb8f0abacbef144fb41936169fa5542ac52",
+      "size": 6188
+    },
+    {
+      "path": "WidgetsExtensionAlpha.entitlements",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd347d362741c8a452bda36d87e1c707c42a01e8",
+      "size": 516
+    },
+    {
+      "path": "adhocExportOptions.plist",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de2b86d155d74f4ed38a86b3e207ca12c3933624",
+      "size": 1178
+    },
+    {
+      "path": "alphaAdhocExportOptions.plist",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d733a242c03a81154add41ae3bf7ca315e33a93f",
+      "size": 1174
+    },
+    {
+      "path": "alphaExportOptions.plist",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1ef1508337bd51a19926eb7fee0e28ece79110b",
+      "size": 1143
+    },
+    {
+      "path": "appStoreExportOptions.plist",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed346823e8a162fb065eedd8aff1d606b3186cc4",
+      "size": 1071
+    },
+    {
+      "path": "fastlane",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4b00c6fc2edde189ee8dbbbfe117280cd361445f"
+    },
+    {
+      "path": "fastlane/Appfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6a4fc056ba1ce7b0907e42ce6bf81bbe35b1565",
+      "size": 316
+    },
+    {
+      "path": "fastlane/Deliverfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b9d8d8d17b200af852121fa169638a54747ca0d",
+      "size": 160
+    },
+    {
+      "path": "fastlane/Fastfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65a9b9e7a6d2f9f37fab7234718dafd38a471725",
+      "size": 11227
+    },
+    {
+      "path": "fastlane/Matchfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f577d9717113942ed7491648f58630a974347732",
+      "size": 2707
+    },
+    {
+      "path": "fastlane/Pluginfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e42f3c3df2b76cc1a521fe9c10f47dde5d62671",
+      "size": 215
+    },
+    {
+      "path": "fastlane/Precheckfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de95cb693ef6ad8b19d8fac733a00fce630567f8",
+      "size": 28
+    },
+    {
+      "path": "fastlane/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ff34b60998549a11839cb5d4bb7cbf8e7af43eb",
+      "size": 2827
+    },
+    {
+      "path": "fastlane/SnapshotHelper.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf71b7c251c27f287ee21ca57da95ee33c40d400",
+      "size": 9851
+    },
+    {
+      "path": "fastlane/metadata",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "01b374102417fa59ba1483e245b1d5963f2d0518"
+    },
+    {
+      "path": "fastlane/metadata/app_icon.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00e569036b32e24b95fb612edc5d5e28815c1f8e",
+      "size": 278302
+    },
+    {
+      "path": "fastlane/metadata/copyright.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d51050f100141742e234bdc52ec7432070927de3",
+      "size": 11
+    },
+    {
+      "path": "fastlane/metadata/cs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "85f88bc757122f558b0e1252836ef6a54a261a78"
+    },
+    {
+      "path": "fastlane/metadata/cs/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28868898679522ac9b1d9c87f15265a816c244a8",
+      "size": 3280
+    },
+    {
+      "path": "fastlane/metadata/cs/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/cs/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/cs/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/cs/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de9a46962195a7e74cec685d0a0c4cfc27f27ad5",
+      "size": 92
+    },
+    {
+      "path": "fastlane/metadata/cs/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b54f82a4f59d8f9bbbbc823a856d7cc50846611b",
+      "size": 33
+    },
+    {
+      "path": "fastlane/metadata/cs/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/de-DE",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ae4bd3822d4501993687b6889743be8cfbb49254"
+    },
+    {
+      "path": "fastlane/metadata/de-DE/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73b3c46b03b7c785b77ad908d7e38ad2e93085f4",
+      "size": 3233
+    },
+    {
+      "path": "fastlane/metadata/de-DE/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "406f0728970974ed5fe0a4fbf94f45e6bdd11584",
+      "size": 98
+    },
+    {
+      "path": "fastlane/metadata/de-DE/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/de-DE/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/de-DE/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/de-DE/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42cd96471e68c727a5ac3d02599fc7ea6ee4ce0b",
+      "size": 90
+    },
+    {
+      "path": "fastlane/metadata/de-DE/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c0ec9d6d3d4bd7891aa032ddef896425d0c2f51",
+      "size": 26
+    },
+    {
+      "path": "fastlane/metadata/de-DE/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/default",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "786c864277798c47e1480fb3176be43471d47250"
+    },
+    {
+      "path": "fastlane/metadata/default/release_notes.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f966f72eae9dea6012f678f47ec4a50786343c4",
+      "size": 394
+    },
+    {
+      "path": "fastlane/metadata/en-CA",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d2282ebd3188ba165b1976c6d3673fa0be57485a"
+    },
+    {
+      "path": "fastlane/metadata/en-CA/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d144393907e2183dc6a2e62415b932195feb88b",
+      "size": 3418
+    },
+    {
+      "path": "fastlane/metadata/en-CA/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b6f2b7f4be5e08c202407985bb4643bce4559ea",
+      "size": 99
+    },
+    {
+      "path": "fastlane/metadata/en-CA/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/en-CA/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/en-CA/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/en-CA/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf7d4b2db61e6b57e697735d196d1a70c43b239a",
+      "size": 86
+    },
+    {
+      "path": "fastlane/metadata/en-CA/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa81d8347f6ba2162ab376332c23336b462296c5",
+      "size": 30
+    },
+    {
+      "path": "fastlane/metadata/en-CA/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/en-GB",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d2282ebd3188ba165b1976c6d3673fa0be57485a"
+    },
+    {
+      "path": "fastlane/metadata/en-GB/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d144393907e2183dc6a2e62415b932195feb88b",
+      "size": 3418
+    },
+    {
+      "path": "fastlane/metadata/en-GB/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b6f2b7f4be5e08c202407985bb4643bce4559ea",
+      "size": 99
+    },
+    {
+      "path": "fastlane/metadata/en-GB/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/en-GB/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/en-GB/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/en-GB/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf7d4b2db61e6b57e697735d196d1a70c43b239a",
+      "size": 86
+    },
+    {
+      "path": "fastlane/metadata/en-GB/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa81d8347f6ba2162ab376332c23336b462296c5",
+      "size": 30
+    },
+    {
+      "path": "fastlane/metadata/en-GB/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/en-US",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9667e54fc0bf4fef5fcda036730c770ba7aea6d7"
+    },
+    {
+      "path": "fastlane/metadata/en-US/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "380b571cb12641ab1bb2bcec99bd0d13b1a8f374",
+      "size": 3545
+    },
+    {
+      "path": "fastlane/metadata/en-US/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9cae6671c8909b569993c6367f57fb457a37872",
+      "size": 99
+    },
+    {
+      "path": "fastlane/metadata/en-US/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/en-US/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/en-US/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/en-US/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a623bb62012e7fbdefb3573120c4f203a54eb218",
+      "size": 96
+    },
+    {
+      "path": "fastlane/metadata/en-US/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa81d8347f6ba2162ab376332c23336b462296c5",
+      "size": 30
+    },
+    {
+      "path": "fastlane/metadata/en-US/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/es-ES",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "076d9bd7584ab1666051243070e20853fd8dcc75"
+    },
+    {
+      "path": "fastlane/metadata/es-ES/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2907a5debab98d59703874d9c7c5c45ee9e4fd18",
+      "size": 3061
+    },
+    {
+      "path": "fastlane/metadata/es-ES/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a6e304ad5b2a54d33c328e4858cb2ea3566a5eb",
+      "size": 92
+    },
+    {
+      "path": "fastlane/metadata/es-ES/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/es-ES/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/es-ES/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/es-ES/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12a39367aaaa874c1e86d2d1aa0fd42032cc30fe",
+      "size": 118
+    },
+    {
+      "path": "fastlane/metadata/es-ES/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d701ff21f2b6b36b212f9bf7ec1806d502394f07",
+      "size": 29
+    },
+    {
+      "path": "fastlane/metadata/es-ES/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/fi",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "713dc34dcab1bd68b1d7f51271cc79defcfeac00"
+    },
+    {
+      "path": "fastlane/metadata/fi/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41fca303d47e32cda36cc664000718160b365bb6",
+      "size": 3206
+    },
+    {
+      "path": "fastlane/metadata/fi/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb908b5326f183735abe9b835cac9d0367f66a10",
+      "size": 97
+    },
+    {
+      "path": "fastlane/metadata/fi/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/fi/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/fi/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/fi/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1737790dbae2334776fa26eea890a91663a995c5",
+      "size": 105
+    },
+    {
+      "path": "fastlane/metadata/fi/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ea6a7fd5eae20f1154a322c38667df60beee4e1",
+      "size": 30
+    },
+    {
+      "path": "fastlane/metadata/fi/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/fr-FR",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a79c76b444c90654c776617659c7aa00e6b1de1b"
+    },
+    {
+      "path": "fastlane/metadata/fr-FR/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "284b126d1ec8ad36b92ad480f9829ae70c3f396d",
+      "size": 3221
+    },
+    {
+      "path": "fastlane/metadata/fr-FR/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59c39201f267a0573089eb3dcfceec72b82820b0",
+      "size": 94
+    },
+    {
+      "path": "fastlane/metadata/fr-FR/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/fr-FR/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/fr-FR/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/fr-FR/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "215815f312a2d7a05c54161aaa33f4b174022bb5",
+      "size": 125
+    },
+    {
+      "path": "fastlane/metadata/fr-FR/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d5a78b5923e8bbf66dc9e3009d03da9f98384a2",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/fr-FR/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/id",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ae30bf418b9bf5b90897b5299aaeca2ad4d489a7"
+    },
+    {
+      "path": "fastlane/metadata/id/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d28c4646a20b21748cb1a9209dfc2b19b162516",
+      "size": 3955
+    },
+    {
+      "path": "fastlane/metadata/id/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4147cb5706d144fe5e4f8bb4eb32e87ddd2de45",
+      "size": 98
+    },
+    {
+      "path": "fastlane/metadata/id/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/id/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/id/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/id/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ac74e1390be2da9c5119138ec87cb8a5c522aa1",
+      "size": 96
+    },
+    {
+      "path": "fastlane/metadata/id/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "301e097d008a0e832da200685f7575edb0778263",
+      "size": 19
+    },
+    {
+      "path": "fastlane/metadata/id/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/it",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a6da1ca2171ec6278212a608ca3b1d8b16cc579d"
+    },
+    {
+      "path": "fastlane/metadata/it/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03b2e22295c6d87fe35d1d1e244dcdf8f0d7230f",
+      "size": 3088
+    },
+    {
+      "path": "fastlane/metadata/it/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/it/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/it/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/it/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f253621fcfcea5f7d1e145aa4163b84d3f5db873",
+      "size": 105
+    },
+    {
+      "path": "fastlane/metadata/it/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df074ced85de099d9df23ec7be7b76fd4f800f9e",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/it/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/ja",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c3aaed103be36c5c417e7877ec94f97ee846f11b"
+    },
+    {
+      "path": "fastlane/metadata/ja/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0df2b0713de31be55277f14401a5599842322d75",
+      "size": 5958
+    },
+    {
+      "path": "fastlane/metadata/ja/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40099d10c5ca51494d3334a7a36d537775c83b02",
+      "size": 106
+    },
+    {
+      "path": "fastlane/metadata/ja/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/ja/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/ja/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/ja/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f75d8ec732e949f12be01c337fde7fb15b63a56",
+      "size": 155
+    },
+    {
+      "path": "fastlane/metadata/ja/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abf43d7272f3b9b0d50494f4f1f116c4243b1290",
+      "size": 46
+    },
+    {
+      "path": "fastlane/metadata/ja/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/ko",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "357cc2fd5166b8f7df5cf88162b90317b3c02a04"
+    },
+    {
+      "path": "fastlane/metadata/ko/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6314b2cd31f7fb9e70a2b352194227fce0c1d1e1",
+      "size": 5305
+    },
+    {
+      "path": "fastlane/metadata/ko/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2c98cb61db12a560f54564197af7553b1afca25",
+      "size": 94
+    },
+    {
+      "path": "fastlane/metadata/ko/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/ko/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/ko/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/ko/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "149cb01d78f90721df71baabe710896372a9258e",
+      "size": 127
+    },
+    {
+      "path": "fastlane/metadata/ko/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc4d0538bd7673ab7c55c4b3f0d941785e57fc28",
+      "size": 35
+    },
+    {
+      "path": "fastlane/metadata/ko/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/nl-NL",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7f546c5b69d3ab01c3b324ef50716e745c9ce530"
+    },
+    {
+      "path": "fastlane/metadata/nl-NL/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6aa52d0ffa434e755f523157eb2d02fdb16cc86",
+      "size": 3202
+    },
+    {
+      "path": "fastlane/metadata/nl-NL/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/nl-NL/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/nl-NL/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/nl-NL/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fbafe14ff4cb5bdb4362688879c3b9e73843a09",
+      "size": 93
+    },
+    {
+      "path": "fastlane/metadata/nl-NL/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "131812c6c554cae8e60384b52909de27b77fe375",
+      "size": 23
+    },
+    {
+      "path": "fastlane/metadata/nl-NL/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/no",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "789070ecb3c211b71eb27d4689ed541c58a7f131"
+    },
+    {
+      "path": "fastlane/metadata/no/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbc3e742133a4f47e73ab7c1d0bbd7beb37d5eb6",
+      "size": 3076
+    },
+    {
+      "path": "fastlane/metadata/no/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43bcb6e3c3c2e34c373deeb17575dd00232c2f6d",
+      "size": 97
+    },
+    {
+      "path": "fastlane/metadata/no/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/no/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/no/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/no/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b44e86480ef48d7342379bb6c3ab61b2eb99993",
+      "size": 89
+    },
+    {
+      "path": "fastlane/metadata/no/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22f7ae28830cc0ef84b0993525d5e74466e5f8a1",
+      "size": 25
+    },
+    {
+      "path": "fastlane/metadata/no/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/pl",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f7c67d8482000f66e19d91e9654119f8b378e66d"
+    },
+    {
+      "path": "fastlane/metadata/pl/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f1e0ca797db995cabba8053b601d6bfbc68cef6",
+      "size": 3288
+    },
+    {
+      "path": "fastlane/metadata/pl/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/pl/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/pl/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/pl/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57935aacf1d71fa1b2b521ca8c30f0e5456e8004",
+      "size": 106
+    },
+    {
+      "path": "fastlane/metadata/pl/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96ec52c293270418f7fc9466cc7d2da163744a1b",
+      "size": 34
+    },
+    {
+      "path": "fastlane/metadata/pl/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/primary_category.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c2cbafd728352c9e9037ab62fbe4d8f83d9f8cd",
+      "size": 9
+    },
+    {
+      "path": "fastlane/metadata/primary_first_sub_category.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "fastlane/metadata/primary_second_sub_category.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "fastlane/metadata/pt-PT",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5e56f09db7d495cae08f86624bbd3c03291ba278"
+    },
+    {
+      "path": "fastlane/metadata/pt-PT/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "186be54137831aaf163d41b53d16f1308bebb7bf",
+      "size": 3239
+    },
+    {
+      "path": "fastlane/metadata/pt-PT/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f495904264f723f20433a0eb5c309b635113a59c",
+      "size": 100
+    },
+    {
+      "path": "fastlane/metadata/pt-PT/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/pt-PT/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/pt-PT/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/pt-PT/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "646c44c91cff646708682faeb4892a2447f6b53c",
+      "size": 104
+    },
+    {
+      "path": "fastlane/metadata/pt-PT/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e49b83d49071016135e90744f471ad022ac0fff8",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/pt-PT/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/review_information",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a9d274f17e41421c3c041f866f9d284916676f38"
+    },
+    {
+      "path": "fastlane/metadata/review_information/demo_password.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "fastlane/metadata/review_information/demo_user.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "fastlane/metadata/review_information/email_address.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa011e75f545f7fa6d7fb3313e62fbeb8480c9a7",
+      "size": 22
+    },
+    {
+      "path": "fastlane/metadata/review_information/first_name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b31c52f29bf0377564f4b9630045b571af65f96",
+      "size": 6
+    },
+    {
+      "path": "fastlane/metadata/review_information/last_name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85c9d45bd012fb0a2b9179c5669fadf3b887a1a0",
+      "size": 6
+    },
+    {
+      "path": "fastlane/metadata/review_information/phone_number.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9775f46e325f5579783e89ef905363e7988dcc8a",
+      "size": 18
+    },
+    {
+      "path": "fastlane/metadata/ro",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "db7da29e0edcf3eafd3fec0890b338f3be801555"
+    },
+    {
+      "path": "fastlane/metadata/ro/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3049cad322f08d145c48c033196c5783b24ebf81",
+      "size": 3328
+    },
+    {
+      "path": "fastlane/metadata/ro/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/ro/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/ro/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/ro/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7b57bdff8b3e99bde50fdd9dcafc3ec49339838",
+      "size": 125
+    },
+    {
+      "path": "fastlane/metadata/ro/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c728388e571731eb5964af50f6d5fc3b81b41a4",
+      "size": 29
+    },
+    {
+      "path": "fastlane/metadata/ro/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/ru",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ce6b0decaf147c481a23dd0f088c71567c01502c"
+    },
+    {
+      "path": "fastlane/metadata/ru/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99821be4f3bd01904d4f7819e54f31bd662b392f",
+      "size": 5517
+    },
+    {
+      "path": "fastlane/metadata/ru/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a87a282a441d6ed8dab639e8bd34705c2c207a31",
+      "size": 151
+    },
+    {
+      "path": "fastlane/metadata/ru/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/ru/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/ru/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/ru/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8eb7c763c0249de88036ca1f02258f1bdaa6c64",
+      "size": 229
+    },
+    {
+      "path": "fastlane/metadata/ru/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a1e7682f0c2457876986f589c398f13e9e690b8",
+      "size": 22
+    },
+    {
+      "path": "fastlane/metadata/ru/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/secondary_category.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0b2696c59d4e476270e83bc7b880289a4de2499",
+      "size": 12
+    },
+    {
+      "path": "fastlane/metadata/secondary_first_sub_category.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "fastlane/metadata/secondary_second_sub_category.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "fastlane/metadata/sv",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f850a305c29e09972fc3ad41e3e038f776e9e921"
+    },
+    {
+      "path": "fastlane/metadata/sv/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df7791a85f2c3895acc0683e6ea3f16451742ac7",
+      "size": 3120
+    },
+    {
+      "path": "fastlane/metadata/sv/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f5b9071db3115ae54efbd64afc177195d19dda8",
+      "size": 96
+    },
+    {
+      "path": "fastlane/metadata/sv/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/sv/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/sv/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/sv/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8afef9282f4442c8ea0183f8102838128e45394",
+      "size": 104
+    },
+    {
+      "path": "fastlane/metadata/sv/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bde1fb9160f616e8600bf63ae27a0eacbadceb8a",
+      "size": 22
+    },
+    {
+      "path": "fastlane/metadata/sv/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/tr",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6caf719f7b1ae068120050a7ed1d14b7da170d84"
+    },
+    {
+      "path": "fastlane/metadata/tr/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "950b23ef682cd053ebec3b43b352034bd69d0bcd",
+      "size": 3365
+    },
+    {
+      "path": "fastlane/metadata/tr/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73af82a29af09c773ae406ef5899093477a58363",
+      "size": 100
+    },
+    {
+      "path": "fastlane/metadata/tr/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/tr/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/tr/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/tr/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74db9124f3544d678b5e105606b2a97e982e96a8",
+      "size": 124
+    },
+    {
+      "path": "fastlane/metadata/tr/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f42e3e61a5f60e2b1178a4e179a011cc8413ae7",
+      "size": 28
+    },
+    {
+      "path": "fastlane/metadata/tr/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9350a82c57b74cb03c83d57ff00f2193a5f86703"
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/address_line1.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85f07350b4246f69efa6933c5909675522a247ff",
+      "size": 14
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/city_name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fba6a1b08de5797fc2cd299a46c683a34f496b2e",
+      "size": 6
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/country.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0f84d095c2a52587c091740a84dbeffdd9c592f",
+      "size": 14
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/email_address.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c78a8837daef1124100ec5f47e45216ce043f59",
+      "size": 19
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/first_name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28e4d1cf99777cded5291d3135ba2be7afc5b762",
+      "size": 4
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/is_displayed_on_app_store.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c508d5366f70bba37fcc09d128b6537c4adb2c79",
+      "size": 6
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/last_name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c296ec035abd8216dd1a2f95ed38b2b5afcef68a",
+      "size": 9
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/phone_number.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8790dca82fab81aa0202badd24da9c321b83151",
+      "size": 15
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/postal_code.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "092bf8f5f5f5d1796f03ca33718aea10bf1871b5",
+      "size": 6
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/state.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de40facd8bb43d419cb8b77d25c8db4ea6aa6dcf",
+      "size": 13
+    },
+    {
+      "path": "fastlane/metadata/trade_representative_contact_information/trade_name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "617f68997b4116f1c6ad71fe0e7b36c2a967de6c",
+      "size": 19
+    },
+    {
+      "path": "fastlane/metadata/zh-Hans",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "293d9020bea7e93f4cf500b05ceee2910fb6209a"
+    },
+    {
+      "path": "fastlane/metadata/zh-Hans/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f2094ec6be98271b6b7b4bd1e1a1ec0acc0d0e7",
+      "size": 4111
+    },
+    {
+      "path": "fastlane/metadata/zh-Hans/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d2bea8b60bbe360e042cb5f373af8c7041d60b8",
+      "size": 96
+    },
+    {
+      "path": "fastlane/metadata/zh-Hans/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/zh-Hans/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/zh-Hans/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/zh-Hans/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b4aa70f1e371e3864cb397a1ea382e12950404f",
+      "size": 99
+    },
+    {
+      "path": "fastlane/metadata/zh-Hans/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "fastlane/metadata/zh-Hans/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "fastlane/metadata/zh-Hant",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "117648ef92d6f9d0e8bde104f1871a300776c117"
+    },
+    {
+      "path": "fastlane/metadata/zh-Hant/description.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47af9498a6fa5a5587a1cef9e2709fc2e103d0d3",
+      "size": 4128
+    },
+    {
+      "path": "fastlane/metadata/zh-Hant/keywords.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abb1b32ac361504033d3dfe7d968994991d55737",
+      "size": 96
+    },
+    {
+      "path": "fastlane/metadata/zh-Hant/marketing_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07b7d171d9793ce577ea767072d2de0940a56946",
+      "size": 24
+    },
+    {
+      "path": "fastlane/metadata/zh-Hant/name.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9601ee135dbe5dc0d9495d39e17141013a45aaf",
+      "size": 27
+    },
+    {
+      "path": "fastlane/metadata/zh-Hant/privacy_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910a16c034aa1b15cbfbaa1db2a26600d9cff6b3",
+      "size": 31
+    },
+    {
+      "path": "fastlane/metadata/zh-Hant/promotional_text.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa05ef511710f3a09cae427142d48aedc8070116",
+      "size": 106
+    },
+    {
+      "path": "fastlane/metadata/zh-Hant/subtitle.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "fastlane/metadata/zh-Hant/support_url.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a741075b713574965e3f5ea5659b528c64877c93",
+      "size": 32
+    },
+    {
+      "path": "lint.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "92decc2803b8486d6467cb77d2cf5dc6deecfb10",
+      "size": 843
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abe97d2b531c4788d1c0030aaa5b19d7aebdb980",
+      "size": 26582
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a43e2b1b0cc01195b9330f0f5527d86d159954ab",
+      "size": 380
+    },
+    {
+      "path": "performance",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b789095176ed6745ca2cd1c68f38b5ffba93bff2"
+    },
+    {
+      "path": "performance/simple.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c5ea82c931324e6453a19f3726a6c4242926aba",
+      "size": 39
+    },
+    {
+      "path": "performance/startServer.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "1966fdd44d3062e490b98cc173a178304317032f",
+      "size": 58
+    },
+    {
+      "path": "performance/trackers.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54e82a3022a55b4e6f7a6357ea17c4a6ca0972a0",
+      "size": 861
+    },
+    {
+      "path": "rollup.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f33e5254617fb9c0721a424130e4ba5af3c8ee0",
+      "size": 489
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2193207cc4e0aaabceea71b91b5ac5cc51107680"
+    },
+    {
+      "path": "scripts/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8984a141fb2659ccbc3d8342a6ab95acc75bd9d",
+      "size": 8359
+    },
+    {
+      "path": "scripts/assert_xcode_version.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "6e824dc164893dd821ff06c9909634e885d3915c",
+      "size": 777
+    },
+    {
+      "path": "scripts/assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ed853d9bf890eb5b5d07f0630f4022d539975da4"
+    },
+    {
+      "path": "scripts/assets/appstore-release-mm-template.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54c59b9f2823b9b3f5b9ef5bbb50c1ae6a93c8b8",
+      "size": 581
+    },
+    {
+      "path": "scripts/assets/prepare-release-description",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a496b7e32a06f170b9278350a0c5075dee3907e",
+      "size": 169
+    },
+    {
+      "path": "scripts/check_metadata_length.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "1c3690efa67dfc81e0015d15abfcb2bbf9d60c7d",
+      "size": 1409
+    },
+    {
+      "path": "scripts/check_version.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2959b5079ff5e28a3f4b4dba4114289897395d2d",
+      "size": 295
+    },
+    {
+      "path": "scripts/get_tasks_in_last_internal_release.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "07d62cbd51310f065794f1120f1268143af434ac",
+      "size": 2156
+    },
+    {
+      "path": "scripts/loc_export.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d081aa101e9b8fccf417b5fad1d0aecaca6b2169",
+      "size": 445
+    },
+    {
+      "path": "scripts/loc_import.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "fa649ae725fb544d3764595014a054507c86c6a8",
+      "size": 1581
+    },
+    {
+      "path": "scripts/loc_update.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "0caef27930c5d96d1f143dc262275eb03dff2781",
+      "size": 1117
+    },
+    {
+      "path": "scripts/pre-commit.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "413f8ce0a5b3423374ba1455c42bf10dba9398a9",
+      "size": 158
+    },
+    {
+      "path": "scripts/prepare_release.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ce4a0144e55fa85a3f6d93eb606a2b08de605850",
+      "size": 7220
+    },
+    {
+      "path": "scripts/report-failed-unit-test.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "fe67246ba87b4db907a07e53b5b86ced83effbcb",
+      "size": 4848
+    },
+    {
+      "path": "scripts/set_version.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "18933e1953ee0fc7285ad2fdfa2001c78b98fe8b",
+      "size": 548
+    },
+    {
+      "path": "scripts/update_embedded.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "88cde7f8169e16f2126422694df957f3cff45d35",
+      "size": 2159
+    },
+    {
+      "path": "styleguide",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b5be4ac534704653ab20cabb756b2dad93031906"
+    },
+    {
+      "path": "styleguide/STYLEGUIDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "854d07b5c3b403c757d845381e4a397adc1e4d31",
+      "size": 33820
+    },
+    {
+      "path": "styleguide/xcode-page-guide.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38a1bf417db8d2b0f6fc564487732e5789c282de",
+      "size": 154378
+    },
+    {
+      "path": "submodules",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8175720345bbf3c524780204f062c27a370abd8a"
+    },
+    {
+      "path": "submodules/privacy-reference-tests",
+      "mode": "160000",
+      "type": "commit",
+      "sha": "6133e7d9d9cd5f1b925cab1971b4d785dc639df7"
+    }
+  ]
+}

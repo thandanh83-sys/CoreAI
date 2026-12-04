@@ -1,0 +1,350 @@
+import http from "node:http";
+import {randomUUID} from "node:crypto";
+import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+import {createOpenMindGenerativeRuntime} from "../../agent_systems/generative_runtime/index.js";
+
+const DEFAULT_MAX_BODY_BYTES = 1024 * 1024;
+const DEFAULT_MAX_ASSET_BYTES = 20 * 1024 * 1024;
+const DEFAULT_MAX_FEDERATION_BYTES = 256 * 1024;
+const UPLOAD_TYPES = Object.freeze({
+  image: new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]),
+  audio: new Set(["audio/mpeg", "audio/wav", "audio/x-wav", "audio/ogg", "audio/webm"]),
+  document: new Set(["text/plain", "text/markdown", "text/csv", "application/json"])
+});
+const DEFAULT_RATE_LIMIT = 60;
+const WINDOW_MS = 60_000;
+
+function json(response, status, payload) {
+  const body = JSON.stringify(payload);
+  response.writeHead(status, {
+    "content-type": "application/json; charset=utf-8",
+    "content-length": Buffer.byteLength(body),
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+    "x-frame-options": "DENY",
+    "content-security-policy": "default-src 'none'; frame-ancestors 'none'"
+  });
+  response.end(body);
+}
+
+async function readJsonBody(request, maxBytes) {
+  const contentType = String(request.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
+    const error = new Error("JSON content type required");
+    error.statusCode = 415;
+    throw error;
+  }
+  const declaredLength = Number(request.headers["content-length"] || 0);
+  if (declaredLength > maxBytes) {
+    const error = new Error("request body too large");
+    error.statusCode = 413;
+    throw error;
+  }
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request) {
+    size += chunk.length;
+    if (size > maxBytes) {
+      const error = new Error("request body too large");
+      error.statusCode = 413;
+      throw error;
+    }
+    chunks.push(chunk);
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    const error = new Error("invalid JSON request");
+    error.statusCode = 400;
+    throw error;
+  }
+}
+
+
+async function readRawBody(request, maxBytes) {
+  const declaredLength = Number(request.headers["content-length"] || 0);
+  if (declaredLength > maxBytes) {
+    const error = new Error("asset body too large");
+    error.statusCode = 413;
+    throw error;
+  }
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of request) {
+    size += chunk.length;
+    if (size > maxBytes) {
+      const error = new Error("asset body too large");
+      error.statusCode = 413;
+      throw error;
+    }
+    chunks.push(chunk);
+  }
+  if (size < 1) {
+    const error = new Error("asset body is empty");
+    error.statusCode = 400;
+    throw error;
+  }
+  return Buffer.concat(chunks, size);
+}
+
+function validPrincipal(principal) {
+  return principal && typeof principal === "object" && !Array.isArray(principal) &&
+    ["user", "service"].includes(principal.type) &&
+    typeof principal.id === "string" && principal.id.trim().length > 0;
+}
+
+/**
+ * Hardened application HTTP boundary. Authentication, plan approval and storage
+ * are host-injected; model inference is handled by the local native runtime.
+ */
+export function createGenerativeApiServer({
+  runtime,
+  hostAdapter,
+  maxBodyBytes = DEFAULT_MAX_BODY_BYTES,
+  maxAssetBytes = DEFAULT_MAX_ASSET_BYTES,
+  rateLimit = DEFAULT_RATE_LIMIT,
+  clock = () => Date.now(),
+  allowedOrigins = String(process.env.OPENMIND_ALLOWED_ORIGINS || "").split(",").map(value => value.trim()).filter(Boolean)
+} = {}) {
+  if (!runtime || typeof runtime.handle !== "function") throw new TypeError("runtime.handle() is required");
+  if (!hostAdapter || typeof hostAdapter.authenticate !== "function") throw new TypeError("hostAdapter.authenticate() is required");
+  if (typeof hostAdapter.checkReady !== "function") throw new TypeError("hostAdapter.checkReady() is required");
+  if (!Number.isSafeInteger(maxBodyBytes) || maxBodyBytes < 1024 || maxBodyBytes > 16 * 1024 * 1024) {
+    throw new RangeError("maxBodyBytes must be between 1024 and 16777216");
+  }
+  if (!Number.isSafeInteger(maxAssetBytes) || maxAssetBytes < 1024 || maxAssetBytes > 64 * 1024 * 1024) throw new RangeError("maxAssetBytes must be between 1024 and 67108864");
+  if (!Number.isSafeInteger(rateLimit) || rateLimit < 1 || rateLimit > 10000) throw new RangeError("rateLimit is invalid");
+  if (typeof clock !== "function") throw new TypeError("clock must be a function");
+
+  const allowedOriginSet = new Set(allowedOrigins.map(value => {
+    try { return new URL(value).origin; } catch { return ""; }
+  }).filter(Boolean));
+  const buckets = new Map();
+  const server = http.createServer(async (request, response) => {
+    const origin = typeof request.headers.origin === "string" ? request.headers.origin : "";
+    const originAllowed = Boolean(origin && allowedOriginSet.has(origin));
+    if (originAllowed) {
+      response.setHeader("access-control-allow-origin", origin);
+      response.setHeader("access-control-allow-credentials", "true");
+      response.setHeader("access-control-allow-methods", "GET, POST, OPTIONS");
+      response.setHeader("access-control-allow-headers", "Authorization, Content-Type, X-File-Name");
+      response.setHeader("access-control-max-age", "600");
+      response.setHeader("vary", "Origin");
+    }
+    if (request.method === "OPTIONS") {
+      if (!originAllowed) return json(response, 403, {ok: false, code: "CORS_ORIGIN_NOT_ALLOWED"});
+      response.writeHead(204, {"cache-control": "no-store"});
+      response.end();
+      return;
+    }
+    if (request.method === "GET" && request.url === "/v1/session") {
+      let principal;
+      try { principal = await hostAdapter.authenticate(request); }
+      catch { return json(response, 401, {ok: false, code: "AUTHENTICATION_FAILED"}); }
+      if (!validPrincipal(principal)) return json(response, 401, {ok: false, code: "AUTHENTICATION_REQUIRED"});
+      return json(response, 200, {ok: true, principal: {type: principal.type, id: principal.id}});
+    }
+    if (request.method === "GET" && request.url === "/health/live") {
+      return json(response, 200, {ok: true, status: "live"});
+    }
+    if (request.method === "GET" && request.url === "/health/ready") {
+      try {
+        const readiness = await hostAdapter.checkReady({runtime});
+        return json(response, readiness?.ready === true ? 200 : 503, {
+          ok: readiness?.ready === true,
+          status: readiness?.ready === true ? "ready" : "not_ready"
+        });
+      } catch {
+        return json(response, 503, {ok: false, status: "not_ready"});
+      }
+    }
+    const routeUrl = new URL(request.url || "/", "http://localhost");
+    const isFederationEndpoint = routeUrl.pathname === "/internal/federation/messages";
+    if (isFederationEndpoint) {
+      if (request.method !== "POST") {
+        response.setHeader("allow", "POST");
+        return json(response, 405, {ok: false, code: "FEDERATION_METHOD_NOT_ALLOWED"});
+      }
+      const peerId = String(request.headers["x-openmind-peer"] || "unknown");
+      const clientKey = request.socket.remoteAddress || "unknown";
+      const now = clock();
+      const bucketKey = "federation:" + clientKey + ":" + peerId;
+      const bucket = buckets.get(bucketKey);
+      if (!bucket || now - bucket.startedAt >= WINDOW_MS) {
+        buckets.set(bucketKey, {startedAt: now, count: 1});
+      } else {
+        bucket.count += 1;
+        if (bucket.count > rateLimit) return json(response, 429, {ok: false, code: "FEDERATION_RATE_LIMITED"});
+      }
+      if (buckets.size > 10000) {
+        for (const [key, value] of buckets) {
+          if (now - value.startedAt >= WINDOW_MS) buckets.delete(key);
+        }
+        if (buckets.size > 10000) return json(response, 429, {ok: false, code: "FEDERATION_RATE_LIMITED"});
+      }
+      const federationHub = runtime.core?.getService?.("federatedHttpTransportHub") ||
+        runtime.masterCouncil?.messageBus?.transportHub || null;
+      if (!federationHub || typeof federationHub.handleHttpRequest !== "function") {
+        return json(response, 503, {ok: false, code: "FEDERATION_TRANSPORT_UNAVAILABLE"});
+      }
+      const contentType = String(request.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+      if (contentType !== "application/json") {
+        return json(response, 415, {ok: false, code: "FEDERATION_JSON_CONTENT_TYPE_REQUIRED"});
+      }
+      let body;
+      try {
+        body = await readRawBody(request, DEFAULT_MAX_FEDERATION_BYTES);
+      } catch (error) {
+        return json(response, error.statusCode || 400, {
+          ok: false,
+          code: error.statusCode === 413 ? "FEDERATION_PAYLOAD_TOO_LARGE" : "FEDERATION_PAYLOAD_INVALID"
+        });
+      }
+      try {
+        const upstream = await federationHub.handleHttpRequest({
+          method: request.method,
+          headers: {get: name => request.headers[String(name).toLowerCase()] || null},
+          text: async () => body.toString("utf8")
+        });
+        const payload = await upstream.json();
+        return json(response, upstream.status, payload);
+      } catch {
+        return json(response, 400, {ok: false, code: "FEDERATION_REQUEST_REJECTED"});
+      }
+    }
+    const isAssetUpload = request.method === "POST" && routeUrl.pathname === "/v1/assets";
+    const isRequest = request.method === "POST" && routeUrl.pathname === "/v1/requests" && routeUrl.search === "";
+    if (!isAssetUpload && !isRequest) {
+      return json(response, 404, {ok: false, code: "ROUTE_NOT_FOUND"});
+    }
+
+    const now = clock();
+    const clientKey = request.socket.remoteAddress || "unknown";
+    const bucket = buckets.get(clientKey);
+    if (!bucket || now - bucket.startedAt >= WINDOW_MS) {
+      buckets.set(clientKey, {startedAt: now, count: 1});
+    } else {
+      bucket.count += 1;
+      if (bucket.count > rateLimit) return json(response, 429, {ok: false, code: "RATE_LIMITED"});
+    }
+    if (buckets.size > 10000) {
+      for (const [key, value] of buckets) if (now - value.startedAt >= WINDOW_MS) buckets.delete(key);
+    }
+
+    let principal;
+    try {
+      principal = await hostAdapter.authenticate(request);
+    } catch {
+      return json(response, 401, {ok: false, code: "AUTHENTICATION_FAILED"});
+    }
+    if (!validPrincipal(principal)) return json(response, 401, {ok: false, code: "AUTHENTICATION_REQUIRED"});
+
+    if (isAssetUpload) {
+      if (typeof hostAdapter.storeAsset !== "function") {
+        return json(response, 503, {ok: false, code: "MEDIA_ASSET_STORAGE_UNAVAILABLE"});
+      }
+      const mediaType = routeUrl.searchParams.get("mediaType");
+      const contentType = String(request.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+      if (!UPLOAD_TYPES[mediaType] || !UPLOAD_TYPES[mediaType].has(contentType)) {
+        return json(response, 415, {ok: false, code: "MEDIA_CONTENT_TYPE_UNSUPPORTED"});
+      }
+      let content;
+      try {
+        content = await readRawBody(request, maxAssetBytes);
+      } catch (error) {
+        return json(response, error.statusCode || 400, {
+          ok: false,
+          code: error.statusCode === 413 ? "MEDIA_ASSET_TOO_LARGE" : "MEDIA_ASSET_INVALID"
+        });
+      }
+      try {
+        const stored = await hostAdapter.storeAsset({
+          content,
+          mediaType,
+          contentType,
+          fileName: request.headers["x-file-name"] || null,
+          principal,
+          requestId: randomUUID().toLowerCase()
+        });
+        if (!stored || typeof stored.assetId !== "string" || !/^[a-f0-9-]{36}$/.test(stored.assetId) ||
+            typeof stored.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(stored.sha256)) {
+          return json(response, 503, {ok: false, code: "MEDIA_ASSET_STORAGE_FAILED"});
+        }
+        return json(response, 201, {
+          ok: true,
+          asset: {type: "asset_ref", assetId: stored.assetId, mediaType, sha256: stored.sha256}
+        });
+      } catch {
+        return json(response, 400, {ok: false, code: "MEDIA_ASSET_REJECTED"});
+      }
+    }
+
+    let envelope;
+    try {
+      envelope = await readJsonBody(request, maxBodyBytes);
+    } catch (error) {
+      return json(response, error.statusCode || 400, {
+        ok: false,
+        code: error.statusCode === 413 ? "REQUEST_TOO_LARGE" :
+          error.statusCode === 415 ? "JSON_CONTENT_TYPE_REQUIRED" : "INVALID_JSON"
+      });
+    }
+
+    const controller = new AbortController();
+    request.once("aborted", () => controller.abort());
+    try {
+      const planApproval = typeof hostAdapter.getPlanApproval === "function"
+        ? await hostAdapter.getPlanApproval(request, envelope, principal)
+        : null;
+      const result = await runtime.handle(envelope, {principal, signal: controller.signal, planApproval});
+      if (response.destroyed) return;
+      const status = result?.ok === true ? 200 :
+        result?.code === "ACTOR_MISMATCH" || result?.code === "PLAN_APPROVAL_NOT_VERIFIED" ? 403 :
+        result?.code === "GENERATIVE_CONVERSATION_UNAVAILABLE" || result?.code === "AUDIT_UNAVAILABLE" ? 503 : 400;
+      return json(response, status, result);
+    } catch {
+      if (!response.destroyed) return json(response, 500, {ok: false, code: "REQUEST_DISPATCH_FAILED"});
+    }
+  });
+
+  server.maxHeadersCount = 64;
+  server.headersTimeout = 10_000;
+  server.requestTimeout = 30_000;
+  server.keepAliveTimeout = 5_000;
+  return server;
+}
+
+async function main() {
+  const adapterPath = process.env.OPENMIND_HOST_ADAPTER_MODULE;
+  if (!adapterPath) throw new Error("OPENMIND_HOST_ADAPTER_MODULE must point to a trusted host adapter module");
+  const namespace = await import(pathToFileURL(resolve(adapterPath)).href);
+  if (typeof namespace.createHostAdapter !== "function") throw new Error("host adapter must export createHostAdapter()");
+  const hostAdapter = await namespace.createHostAdapter({env: process.env});
+  if (typeof hostAdapter?.initialize === "function") await hostAdapter.initialize();
+  const runtimeOptions = hostAdapter.runtimeOptions || {};
+  const runtime = await createOpenMindGenerativeRuntime(runtimeOptions);
+  const server = createGenerativeApiServer({runtime, hostAdapter, maxAssetBytes: Number(process.env.OPENMIND_MEDIA_MAX_ASSET_BYTES || DEFAULT_MAX_ASSET_BYTES)});
+  const port = Number(process.env.PORT || 8080);
+  const host = process.env.HOST || "127.0.0.1";
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("PORT is invalid");
+  server.listen(port, host, () => process.stdout.write("OpenMind Generative API listening on " + host + ":" + port + "\n"));
+  const shutdown = () => server.close(async () => {
+    try {
+      if (typeof runtime.close === "function") await runtime.close();
+    } finally {
+      if (typeof hostAdapter.close === "function") await hostAdapter.close();
+      process.exit(0);
+    }
+  });
+  process.once("SIGTERM", shutdown);
+  process.once("SIGINT", shutdown);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch(error => {
+    process.stderr.write("OpenMind API startup failed: " + (error?.message || String(error)) + "\n");
+    process.exitCode = 1;
+  });
+}

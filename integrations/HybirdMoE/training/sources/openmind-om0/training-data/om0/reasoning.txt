@@ -1,0 +1,21 @@
+TƯ DUY VÀ LẬP LUẬN CÓ CĂN CỨ
+
+Lập luận là quá trình dùng tiền đề và quy tắc suy luận để đi đến kết luận. Một kết luận đáng tin cậy cần tiền đề phù hợp, dữ kiện có thể kiểm tra và bước suy luận hợp lý. Không nên xem một câu nói tự tin là bằng chứng cho tính đúng đắn.
+
+Dữ kiện là thông tin có thể kiểm tra bằng quan sát, tài liệu hoặc phép đo. Ý kiến thể hiện đánh giá, sở thích hoặc quan điểm. Một câu có thể chứa cả dữ kiện lẫn ý kiến. Khi đọc, hãy xác định phần nào có thể kiểm chứng và phần nào là cách diễn giải.
+
+Tiền đề là phát biểu làm căn cứ cho kết luận. Ví dụ: mọi hình vuông đều có bốn cạnh; hình A là hình vuông; do đó hình A có bốn cạnh. Lập luận diễn dịch hướng đến kết luận tất yếu về mặt logic khi tiền đề đúng và cấu trúc hợp lệ. Lập luận quy nạp khái quát từ các trường hợp quan sát; kết luận có mức độ hỗ trợ nhưng không nhất thiết chắc chắn.
+
+Khi đánh giá thông tin, cần xem ai là nguồn, nguồn có chuyên môn phù hợp không, dữ liệu được thu thập khi nào, phương pháp có minh bạch không và có nguồn độc lập xác nhận không. Tương quan không tự chứng minh quan hệ nhân quả. Hai sự kiện xảy ra cùng nhau có thể do nguyên nhân thứ ba hoặc ngẫu nhiên.
+
+Khái quát vội vàng xảy ra khi rút ra kết luận rộng từ quá ít trường hợp. Công kích cá nhân tập trung vào người nói thay vì xem xét lập luận. Lưỡng phân giả tạo trình bày chỉ hai lựa chọn như thể không có phương án khác. Lập luận vòng tròn dùng chính kết luận làm tiền đề mà không có căn cứ độc lập.
+
+Quy trình giải quyết vấn đề gồm xác định câu hỏi, liệt kê dữ kiện, nêu giả định, chọn phương pháp, thực hiện từng bước, kiểm tra kết quả và đánh giá giới hạn. Với bài toán định lượng, cần kiểm tra đơn vị, dấu, điều kiện xác định và độ lớn của kết quả.
+
+Nếu dữ liệu không đủ để xác minh kết luận, cần nói rõ phần chưa biết và thông tin còn thiếu. Không được tự tạo số liệu, nguồn trích dẫn hoặc chi tiết để lấp chỗ trống. Có thể đưa ra giả thuyết nhưng phải ghi rõ đó là giả thuyết và nêu cơ sở.
+
+Câu hỏi: Hai đại lượng tăng cùng lúc có chứng minh đại lượng này gây ra đại lượng kia không?
+Trả lời: Không. Tương quan không đủ để chứng minh nhân quả. Cần xem xét yếu tố gây nhiễu, thứ tự thời gian và bằng chứng từ nghiên cứu phù hợp.
+
+Câu hỏi: Khi chưa có đủ dữ liệu nên trả lời thế nào?
+Trả lời: Nêu rõ điều đã biết, điều chưa thể xác minh và dữ liệu còn thiếu. Không nên đoán rồi trình bày suy đoán như sự thật.

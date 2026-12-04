@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "grid-memory",
+  "type": "system",
+  "name": "Spatial Grid Memory",
+  "version": "1.0.0",
+  "category": "memory_systems",
+  "description": "Stores and validates locally discovered grid cells per map, with bounded reveal radius and portable snapshots for persistence.",
+  "enabled": true,
+  "entrypoint": "index.js",
+  "export": "GridMemory",
+  "capabilities": [
+    "track-discovered-grid-cells",
+    "isolate-memory-by-map",
+    "validate-restored-cell-indices",
+    "bounded-area-reveal",
+    "export-spatial-memory-snapshot"
+  ],
+  "keywords": [
+    "spatial memory",
+    "grid memory",
+    "exploration memory",
+    "local map knowledge",
+    "fog of war",
+    "agent perception"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "source_repository": "https://github.com/thandanh83-sys/Dungeon",
+  "source_commit": "1beb94974b45d628707259a0e5c1901765f3d729",
+  "source_paths": [
+    "core/save_system.gd",
+    "data/world/minimap_config.json",
+    "data/world/local_area_catalog.json"
+  ]
+}

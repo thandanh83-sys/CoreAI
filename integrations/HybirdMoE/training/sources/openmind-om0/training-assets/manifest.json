@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "purpose": "Curated acquisition manifest. Binary model snapshots and datasets are downloaded to ignored local artifacts/, never committed to Git.",
+  "model_policy": "Downloads the files in each selected Hugging Face repository at the pinned revision. It does not download every historical Hub revision. Review each model card and license. Llama is gated and requires the user to accept Meta's terms on Hugging Face.",
+  "models": [
+    {
+      "repo": "allenai/OLMo-2-1124-7B",
+      "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+      "license": "apache-2.0",
+      "purpose": "OLMo-2 7B checkpoint."
+    },
+    {
+      "repo": "IFM/Amber",
+      "revision": "2d35937a32b99aec0d59dd772b54e1bb08719a7f",
+      "license": "apache-2.0",
+      "purpose": "LLM360 Amber checkpoint; Hub canonical repository."
+    },
+    {
+      "repo": "IFM/Crystal",
+      "revision": "34fc9cd58acd87002560379a95b432147cc9135a",
+      "license": "apache-2.0",
+      "purpose": "LLM360 Crystal/CrystalCoder family checkpoint; inspect model card and revisions."
+    },
+    {
+      "repo": "HuggingFaceTB/SmolLM2-1.7B",
+      "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+      "license": "apache-2.0",
+      "purpose": "Hugging Face compact model checkpoint."
+    },
+    {
+      "repo": "EleutherAI/pythia-1b",
+      "revision": "f73d7dcc545c8bd326d8559c8ef84ffe92fea6b2",
+      "license": "apache-2.0",
+      "purpose": "Pythia 1B research checkpoint; multiple training-step checkpoints may be represented as Hub revisions."
+    },
+    {
+      "repo": "meta-llama/Llama-3.1-8B",
+      "revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+      "license": "llama3.1",
+      "gated": true,
+      "purpose": "Gated model; requires account access and acceptance of Meta license."
+    },
+    {
+      "repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "license": "apache-2.0",
+      "purpose": "Qwen3 8B open-weight checkpoint."
+    },
+    {
+      "repo": "mistralai/Mistral-7B-v0.3",
+      "revision": "caa1feb0e54d415e2df31207e5f4e273e33509b1",
+      "license": "apache-2.0",
+      "purpose": "Mistral 7B v0.3 checkpoint."
+    }
+  ],
+  "source_repositories": [
+    {
+      "name": "olmo-core",
+      "url": "https://github.com/allenai/OLMo-core"
+    },
+    {
+      "name": "dolma",
+      "url": "https://github.com/allenai/dolma"
+    },
+    {
+      "name": "amber-train",
+      "url": "https://github.com/LLM360/amber-train"
+    },
+    {
+      "name": "amber-data-prep",
+      "url": "https://github.com/LLM360/amber-data-prep"
+    },
+    {
+      "name": "crystalcoder-train",
+      "url": "https://github.com/LLM360/crystalcoder-train"
+    },
+    {
+      "name": "crystalcoder-data-prep",
+      "url": "https://github.com/LLM360/crystalcoder-data-prep"
+    },
+    {
+      "name": "analysis360",
+      "url": "https://github.com/LLM360/Analysis360"
+    },
+    {
+      "name": "k2-train",
+      "url": "https://github.com/LLM360/k2-train"
+    },
+    {
+      "name": "k2-data-prep",
+      "url": "https://github.com/LLM360/k2-data-prep"
+    },
+    {
+      "name": "nanotron",
+      "url": "https://github.com/huggingface/nanotron"
+    },
+    {
+      "name": "datatrove",
+      "url": "https://github.com/huggingface/datatrove"
+    },
+    {
+      "name": "trl",
+      "url": "https://github.com/huggingface/trl"
+    },
+    {
+      "name": "accelerate",
+      "url": "https://github.com/huggingface/accelerate"
+    },
+    {
+      "name": "gpt-neox",
+      "url": "https://github.com/EleutherAI/gpt-neox"
+    },
+    {
+      "name": "pythia",
+      "url": "https://github.com/EleutherAI/pythia"
+    },
+    {
+      "name": "levanter",
+      "url": "https://github.com/stanford-crfm/levanter"
+    },
+    {
+      "name": "megatron-lm",
+      "url": "https://github.com/NVIDIA/Megatron-LM"
+    },
+    {
+      "name": "nemo",
+      "url": "https://github.com/NVIDIA/NeMo"
+    },
+    {
+      "name": "llama-recipes",
+      "url": "https://github.com/meta-llama/llama-recipes"
+    },
+    {
+      "name": "qwenlm",
+      "url": "https://github.com/QwenLM/Qwen3"
+    },
+    {
+      "name": "mistral-finetune",
+      "url": "https://github.com/mistralai/mistral-finetune"
+    }
+  ],
+  "datasets": [
+    {
+      "repo": "allenai/dolma",
+      "revision": "7f48140530a023e9ea4c5cfb141160922727d4d3",
+      "license": "odc-by",
+      "note": "Large corpus; inspect dataset card and source-specific terms."
+    },
+    {
+      "repo": "allenai/olmo-mix-1124",
+      "license": "other",
+      "note": "OLMo training mixture; inspect dataset card and component terms."
+    },
+    {
+      "repo": "allenai/dolmino-mix-1124",
+      "license": "other",
+      "note": "OLMo training mixture; inspect dataset card and component terms."
+    },
+    {
+      "repo": "IFM/AmberDatasets",
+      "revision": "a38661d3aabe426447766c0c0f7046e29019b23f",
+      "license": "odc-by",
+      "note": "LLM360 Amber prepared pre-training data; very large, check storage before downloading."
+    },
+    {
+      "repo": "IFM/CrystalCoderDatasets",
+      "revision": "e42bace8739ade3b2d73025746bdac8a38345427",
+      "license": "odc-by",
+      "note": "LLM360 CrystalCoder prepared pre-training data; very large, check storage before downloading."
+    },
+    {
+      "repo": "HuggingFaceFW/fineweb",
+      "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+      "license": "odc-by",
+      "note": "Extremely large corpus; do not download without selecting a subset and checking storage."
+    },
+    {
+      "repo": "EleutherAI/pile",
+      "revision": "148e1d5e8349977c76f673190424a2faf6980a1d",
+      "license": "other",
+      "note": "Composite dataset; inspect the individual component licenses and terms before use."
+    }
+  ]
+}

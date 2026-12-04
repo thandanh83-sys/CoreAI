@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "local-assistant-loop",
+  "type": "runtime",
+  "name": "OpenMind Local Assistant Loop",
+  "version": "0.1.0",
+  "category": "agent_systems",
+  "description": "Local-first text and voice orchestration over trusted model, local speech and scoped persistent memory adapters.",
+  "enabled": false,
+  "entrypoint": "index.js",
+  "export": "createLocalAssistantLoop",
+  "capabilities": [
+    "local-text-assistant",
+    "local-voice-roundtrip",
+    "scoped-memory-retrieval",
+    "explicit-memory-write"
+  ],
+  "keywords": ["root-loop", "orchestrator", "local-only", "om0", "whisper.cpp", "piper"],
+  "status": "IMPLEMENTED_REQUIRES_HOST_WIRING_AND_LOCAL_MODEL_ASSETS",
+  "notes": "The trusted host must inject the canonical OpenMind model runtime, authenticated actor/scope IDs, registered local speech adapters and a persistent memory adapter. Tool execution is intentionally not enabled."
+}

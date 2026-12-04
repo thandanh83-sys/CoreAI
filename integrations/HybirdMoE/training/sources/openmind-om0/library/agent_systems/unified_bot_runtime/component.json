@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "unified-bot-runtime",
+  "type": "system",
+  "name": "Unified Bot Runtime",
+  "version": "1.0.0",
+  "category": "agent_systems",
+  "description": "Retained as legacy reference code only. Task-bot execution is frozen; OpenMind uses one OpenMindMaster with deterministic capability tools.",
+  "enabled": false,
+  "entrypoint": "index.js",
+  "export": "UnifiedBotRuntime",
+  "capabilities": [
+    "reference-task-bot-profiles",
+    "legacy-compatibility-only"
+  ],
+  "keywords": [
+    "unified bot runtime",
+    "task bot registry",
+    "agent dispatch",
+    "capability gating",
+    "bounded delegation",
+    "host agent",
+    "runtime readiness"
+  ],
+  "tags": [
+    "catalog-backed",
+    "capability-gated",
+    "no-synthetic-fallback-success",
+    "provider-aware",
+    "modality-aware",
+    "host-agent-governed",
+    "frozen",
+    "reference-only",
+    "single-intelligence-only"
+  ],
+  "dependencies": [
+    "nodejs-standard-library"
+  ],
+  "status": "FROZEN_NOT_IN_SCOPE"
+}
