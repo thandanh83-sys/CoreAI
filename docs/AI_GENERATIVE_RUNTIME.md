@@ -51,6 +51,7 @@ export OPENMIND_DEVICE=auto
 
 npm --prefix library run ai:health
 npm --prefix library run ai:chat
+npm --prefix library run ai:assistant
 npm --prefix library run ai:ask -- "Giải thích một khái niệm."
 ~~~
 
@@ -84,7 +85,7 @@ Mọi mẫu bắt đầu ở trạng thái pending. Người duyệt phải ki�
 
 - **Text:** modality duy nhất nằm trong phạm vi runtime hiện tại.
 - **Audio / image / video:** **FROZEN**. Không đăng ký adapter, cài model phụ, tạo API hay thực thi pipeline cho các modality này. Mã nguồn thử nghiệm chỉ được giữ làm tài liệu/tham chiếu và không được mô tả là tính năng sẵn sàng.
-- **Memory:** conversation history mặc định của GenerativeConversation nằm trong RAM; bộ nhớ bền vững là thành phần riêng, cần kiểm tra adapter/storage đang đăng ký.
+- **Memory:** ai:chat giữ history trong RAM; ai:assistant nối UnifiedMemory ledger cục bộ với lexical recall và ghi dữ liệu tại ~/.openmind/memory.json theo mặc định (có thể đổi bằng OPENMIND_MEMORY_PATH).
 - **Agent actions:** model chỉ tạo nội dung/kế hoạch đề xuất. Quyền thực thi vẫn thuộc HostAgent, policy, authorization và approval.
 
 ## 6. Kiểm thử và nghiệm thu
