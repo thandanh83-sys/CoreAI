@@ -1,11 +1,11 @@
 # OpenMind Resource Migration Plan
 
 **Target:** one OpenMind product, one locally owned generative runtime, one governed training lifecycle.  
-**Baseline inventory:** `CATALOG/openmind-live-resource-inventory.json` at source commit `db60f8baeb441ca5f6c913c208446b760fd76140`.
+**Baseline inventory:** `CATALOG/openmind-live-resource-inventory.json` at source commit `a5a2a076dbd3fe691f32a7b12a421c7e9b33605d`.
 
 ## 1. What is being consolidated
 
-The baseline inventory records 10,791 tracked blobs and 76 submodule pointers. The tree snapshot is complete (`truncated=false`), but its classifications are path-based triage, not a file-by-file authorship or license determination.
+The baseline inventory records 10,793 tracked blobs and 76 submodule pointers. The tree snapshot is complete (`truncated=false`), but its classifications are path-based triage, not a file-by-file authorship or license determination.
 
 | Classification | Count | Migration decision |
 |---|---:|---|
@@ -14,11 +14,11 @@ The baseline inventory records 10,791 tracked blobs and 76 submodule pointers. T
 | Upstream research source | 9,160 | Research-only; never copy wholesale or relabel as OpenMind-authored |
 | External model artifact/manifest | 53 | Do not use as OpenMind weights; preserve manifests/licenses as research evidence |
 | Imported research resource | 799 | Review individual provenance, license and ownership before any integration |
-| Documentation | 211 | Consolidate OpenMind-authored docs; retain required upstream notices |
+| Documentation | 212 | Consolidate OpenMind-authored docs; retain required upstream notices |
 | Test source | 108 | Keep, adapt and execute against the canonical modules |
 | Build/maintenance tool | 28 | Keep only if required and tested |
 | Project assets | 32 | Verify rights and product relevance |
-| Configuration/manifest | 176 | Validate schema and references; remove stale configuration only after dependency scan |
+| Configuration/manifest | 177 | Validate schema and references; remove stale configuration only after dependency scan |
 | Application/tool source | 167 | Review origin and dependencies before integration |
 | Media/binary assets | 0 | None assigned to this class by the baseline path rules |
 | Other resources | 22 | Manual review required |
