@@ -98,6 +98,24 @@ class OM0TrainingUtilityRegressionTests(unittest.TestCase):
         self.assertEqual(inputs.tolist(), [[7, 8]])
         self.assertEqual(targets.tolist(), [[8, 9]])
 
+    def test_corpus_reader_keeps_source_documents_separate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "a.txt").write_text("First independent source document.", encoding="utf-8")
+            (root / "b.txt").write_text("Second independent source document.", encoding="utf-8")
+            documents = om0_training._read_corpus_documents(
+                root, om0_training.ByteTokenizer()
+            )
+        self.assertEqual(len(documents), 2)
+        self.assertEqual({Path(name).name for name, _ in documents}, {"a.txt", "b.txt"})
+        self.assertNotEqual(documents[0][1], documents[1][1])
+
+    def test_corpus_reader_rejects_missing_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            missing = Path(directory) / "missing"
+            with self.assertRaises(FileNotFoundError):
+                om0_training._read_corpus_documents(missing, om0_training.ByteTokenizer())
+
     def test_checkpoint_status_reads_legacy_and_current_step_metadata(self):
         checkpoint = {
             "schema_version": 1,
