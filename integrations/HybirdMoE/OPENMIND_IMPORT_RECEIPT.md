@@ -2,9 +2,9 @@
 
 - Source: https://github.com/thandanh83-sys/HybirdMoE
 - Source branch: main
-- Source commit: ${source_sha}
-- Source tracked paths (including the original submodule gitlink): ${source_count}
-- Original source Git LFS objects: ${source_lfs}
+- Source commit: 7c91fee030046775777c2fee35921b37e3aa68ef
+- Source tracked paths (including the original submodule gitlink): 9656
+- Original source Git LFS objects: 5
 - Additional materialized upstream submodule: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
 - Additional upstream revision: ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562
 - Additional checkpoint chunks: 3
