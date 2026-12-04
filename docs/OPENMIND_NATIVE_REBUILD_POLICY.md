@@ -152,7 +152,7 @@ The baseline inventory and shard format are documented in [Live Resource Invento
 
 ## 9. Immediate next work
 
-1. Build a complete ownership ledger for the 10,787 parent-tree blobs, 76 gitlinks, and tracked LFS pointers. The current generated catalog is a stale 2026-12-02 snapshot and is not sufficient for this task.
+1. Build a complete ownership ledger for the 10,815 parent-tree blobs, 76 gitlinks, and tracked LFS pointers. The current generated catalog is a stale 2026-12-02 snapshot and is not sufficient for this task.
 2. Audit all native model implementations and their tests, then choose one canonical architecture.
 3. Review the imported project's first-party `core/` implementation separately from its third-party weights and vendored sources.
 4. Keep third-party models and inference APIs disabled in the canonical runtime.
