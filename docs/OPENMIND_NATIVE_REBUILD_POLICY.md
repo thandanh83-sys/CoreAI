@@ -146,7 +146,11 @@ Only the OpenMind model may generate the final answer. Tools return evidence or 
 
 **Gate:** no broken references, all catalogs regenerated from the same commit, all tests green, and rollback documented.
 
-## 8. Immediate next work
+## 8. Complete resource ledger
+
+The baseline inventory and shard format are documented in [Live Resource Inventory](../CATALOG/openmind-live-resource-inventory.json) and [its guide](../CATALOG/live-resource-inventory/README.md). The concrete migration sequence is in [OpenMind Resource Migration Plan](OPENMIND_RESOURCE_MIGRATION_PLAN.md). The inventory is a complete path/hash snapshot, not proof of license or ownership.
+
+## 9. Immediate next work
 
 1. Build a complete ownership ledger for the 10,787 parent-tree blobs, 76 gitlinks, and tracked LFS pointers. The current generated catalog is a stale 2026-12-02 snapshot and is not sufficient for this task.
 2. Audit all native model implementations and their tests, then choose one canonical architecture.
