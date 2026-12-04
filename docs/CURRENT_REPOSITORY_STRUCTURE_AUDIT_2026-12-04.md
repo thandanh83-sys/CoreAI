@@ -2,7 +2,7 @@
 
 - Date: 2026-12-04
 - Branch inspected: `main`
-- HEAD commit: `3fafc072272382cf91a589f59b1aaad91d10862f`
+- Tree snapshot commit: `3fafc072272382cf91a589f59b1aaad91d10862f` (the following audit-only update `80f5c930f65908e62aeec064e56c61e90ef37337` did not change the tree counts)
 - Recursive Git tree: complete; GitHub reported `truncated: false`
 
 ## Verified live-tree inventory
