@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: "HybirdMoE source branch, tag, or commit"
+        description: "HybirdMoE branch, tag, or commit"
         required: true
         default: "main"
 
@@ -17,15 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
-      - name: Checkout OpenMind integration branch
+      - name: Checkout OpenMind destination
         uses: actions/checkout@v4
         with:
           ref: integration/hybirdmoe-import
           path: openmind
-          lfs: true
+          lfs: false
           fetch-depth: 0
 
-      - name: Checkout private HybirdMoE source (keep LFS pointers)
+      - name: Checkout the complete private HybirdMoE source tree
         uses: actions/checkout@v4
         with:
           repository: thandanh83-sys/HybirdMoE
@@ -36,7 +36,7 @@ jobs:
           submodules: false
           fetch-depth: 1
 
-      - name: Fetch and verify source Git LFS objects without expanding the worktree
+      - name: Download and verify every source LFS object
         env:
           SOURCE_REF: ${{ inputs.source_ref }}
         shell: bash
@@ -44,10 +44,9 @@ jobs:
           set -euo pipefail
           git -C hybirdmoe-source lfs fetch origin "$SOURCE_REF"
           git -C hybirdmoe-source lfs fsck --objects
-          echo "Source LFS objects:"
           git -C hybirdmoe-source lfs ls-files --long
 
-      - name: Copy the complete tracked source tree and preserve gitlink metadata
+      - name: Copy every tracked path and record the submodule boundary
         shell: bash
         run: |
           set -euo pipefail
@@ -55,6 +54,10 @@ jobs:
           rsync -a --delete --exclude='.git' hybirdmoe-source/ openmind/integrations/HybirdMoE/
 
           gitlink_sha="$(git -C hybirdmoe-source ls-tree HEAD weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b | awk '{print $3}')"
+          if [ -z "$gitlink_sha" ]; then
+            echo "Expected upstream submodule gitlink was not found." >&2
+            exit 1
+          fi
           mkdir -p openmind/integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b
           cat > openmind/integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/UPSTREAM_SUBMODULE_REFERENCE.md <<EOF
           # Upstream submodule reference
@@ -62,9 +65,9 @@ jobs:
           Original repository: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
           Pinned commit: ${gitlink_sha}
 
-          The source HybirdMoE repository tracks this location as a Git submodule (gitlink).
-          It does not contain the submodule's model files in its own Git tree. This file preserves
-          the exact upstream reference without falsely claiming those model weights were copied.
+          HybirdMoE records this path as a Git submodule (gitlink), not as files in its own tree.
+          The original reference and exact commit are preserved here; the referenced model weights
+          are not falsely reported as copied into OpenMind.
           EOF
 
           source_sha="$(git -C hybirdmoe-source rev-parse HEAD)"
@@ -74,19 +77,19 @@ jobs:
 
           - Source repository: https://github.com/thandanh83-sys/HybirdMoE
           - Imported source commit: ${source_sha}
-          - Tracked source paths: ${source_files}
+          - Tracked source paths in source commit: ${source_files}
           - Destination: OpenMind / integrations/HybirdMoE
 
-          The source tree is copied with its original relative paths. Upstream licenses, notices,
-          model identities, manifests, and provenance receipts are retained.
+          All tracked source paths are copied with their relative paths. Upstream licenses,
+          notices, manifests, model identities, and provenance records are retained.
 
-          Git LFS pointer files are retained in Git. Their verified LFS objects are transferred
-          separately to OpenMind's LFS store by the import workflow. This receipt does not claim
-          that a checkpoint has been restored or run on target hardware.
+          Git LFS pointer files are retained in Git and their corresponding LFS objects are
+          transferred separately to OpenMind. This receipt does not claim the models were
+          trained by OpenMind or that local inference has passed hardware validation.
 
-          The one upstream Hugging Face gitlink is documented at
+          The one source Git submodule is documented at
           weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/UPSTREAM_SUBMODULE_REFERENCE.md.
-          A gitlink is a commit reference, not the referenced model's file contents.
+          A Git submodule reference is not the referenced repository's model file contents.
           EOF
 
       - name: Configure destination Git and LFS
@@ -98,78 +101,74 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Import batch 1 — core, configs, docs, inference, tools
+      - name: Import batch 1 — root files, core, configs, docs, inference and tools
         shell: bash
         run: |
           set -euo pipefail
           cd openmind
-          git add -A integrations/HybirdMoE/.github integrations/HybirdMoE/.env.example integrations/HybirdMoE/.gitattributes integrations/HybirdMoE/.gitignore integrations/HybirdMoE/.gitmodules integrations/HybirdMoE/README.md integrations/HybirdMoE/config integrations/HybirdMoE/core integrations/HybirdMoE/datasets integrations/HybirdMoE/docs integrations/HybirdMoE/inference integrations/HybirdMoE/infra integrations/HybirdMoE/tools integrations/HybirdMoE/OPENMIND_IMPORT_RECEIPT.md
-          if ! git diff --cached --quiet; then
-            git commit -m "Import HybirdMoE core and runtime sources"
-            git push origin HEAD:integration/hybirdmoe-import
-          fi
+          git add -A integrations/HybirdMoE/.env.example integrations/HybirdMoE/.gitattributes integrations/HybirdMoE/.gitignore integrations/HybirdMoE/.gitmodules integrations/HybirdMoE/README.md integrations/HybirdMoE/.github integrations/HybirdMoE/config integrations/HybirdMoE/core integrations/HybirdMoE/datasets integrations/HybirdMoE/docs integrations/HybirdMoE/inference integrations/HybirdMoE/infra integrations/HybirdMoE/tools integrations/HybirdMoE/OPENMIND_IMPORT_RECEIPT.md
+          if ! git diff --cached --quiet; then git commit -m "Import HybirdMoE core and runtime sources"; fi
 
-      - name: Import batch 2 — agent frameworks
+      - name: Import batch 2 — all agent frameworks
         shell: bash
         run: |
           set -euo pipefail
           cd openmind
           git add -A integrations/HybirdMoE/agents
-          if ! git diff --cached --quiet; then
-            git commit -m "Import HybirdMoE agent frameworks"
-            git push origin HEAD:integration/hybirdmoe-import
-          fi
+          if ! git diff --cached --quiet; then git commit -m "Import HybirdMoE agent frameworks"; fi
 
-      - name: Import batch 3 — training ecosystem
+      - name: Import batch 3 — all training sources and pipelines
         shell: bash
         run: |
           set -euo pipefail
           cd openmind
           git add -A integrations/HybirdMoE/training
-          if ! git diff --cached --quiet; then
-            git commit -m "Import HybirdMoE training ecosystem"
-            git push origin HEAD:integration/hybirdmoe-import
-          fi
+          if ! git diff --cached --quiet; then git commit -m "Import HybirdMoE training ecosystem"; fi
 
-      - name: Import batch 4 — model weights and manifests
+      - name: Import batch 4 — all weights, checkpoint manifests and LFS pointers
         shell: bash
         run: |
           set -euo pipefail
           cd openmind
           git add -A integrations/HybirdMoE/weights
-          if ! git diff --cached --quiet; then
-            git commit -m "Import HybirdMoE checkpoint manifests and LFS pointers"
-            GIT_LFS_SKIP_PUSH=1 git push origin HEAD:integration/hybirdmoe-import
-          fi
+          if ! git diff --cached --quiet; then git commit -m "Import HybirdMoE checkpoint manifests and LFS pointers"; fi
 
-      - name: Transfer verified LFS objects from source cache to OpenMind
+      - name: Transfer every verified LFS object to OpenMind
         env:
           GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          git -C hybirdmoe-source config --local http.https://github.com/.extraheader \
-            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
           git -C hybirdmoe-source remote add openmind https://github.com/thandanh83-sys/OpenMind.git
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -C hybirdmoe-source config --local http.https://github.com/thandanh83-sys/OpenMind.git.extraheader "AUTHORIZATION: basic $auth"
           mapfile -t lfs_oids < <(git -C hybirdmoe-source lfs ls-files --long | awk '{print $1}')
+          echo "LFS objects to transfer: ${#lfs_oids[@]}"
           if [ "${#lfs_oids[@]}" -gt 0 ]; then
             git -C hybirdmoe-source lfs push --object-id openmind "${lfs_oids[@]}"
           fi
 
-      - name: Verify imported source and checkpoint pointers
+      - name: Push all four import batches to the integration branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          GIT_LFS_SKIP_PUSH=1 git -C openmind push origin HEAD:integration/hybirdmoe-import
+
+      - name: Verify imported inventory and LFS pointer records
         shell: bash
         run: |
           set -euo pipefail
           cd openmind
           git ls-files integrations/HybirdMoE > /tmp/imported-files.txt
-          echo "Tracked imported files: $(wc -l < /tmp/imported-files.txt)"
+          echo "Imported tracked paths: $(wc -l < /tmp/imported-files.txt)"
           git lfs ls-files --long | grep 'integrations/HybirdMoE/' || true
           test -f integrations/HybirdMoE/core/model.py
+          test -f integrations/HybirdMoE/training/README.md
           test -f integrations/HybirdMoE/weights/published-checkpoints/README.md
           test -f integrations/HybirdMoE/tools/restore_gguf_checkpoint.py
           test -f integrations/HybirdMoE/weights/reasoning/primary-deepseek-r1-distill-qwen-1.5b/UPSTREAM_SUBMODULE_REFERENCE.md
 
-      - name: Open integration pull request
+      - name: Create the integration pull request
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -179,8 +178,8 @@ jobs:
           existing="$(gh pr list --base main --head integration/hybirdmoe-import --json number --jq '.[0].number')"
           if [ -z "$existing" ]; then
             gh pr create --base main --head integration/hybirdmoe-import \
-              --title "Import HybirdMoE models, checkpoints, and training sources" \
-              --body "Imports the HybirdMoE repository under integrations/HybirdMoE in four commits. Preserves upstream manifests, licenses, provenance, and Git LFS checkpoint objects. The merge does not claim that the upstream checkpoints were trained by OpenMind or that local inference has passed hardware validation."
+              --title "Import all HybirdMoE sources and checkpoints into OpenMind" \
+              --body "Imports every tracked HybirdMoE path in four commits and transfers the source Git LFS objects to OpenMind. Preserves licenses, provenance, manifests and the exact upstream submodule reference. The imported third-party checkpoints are not represented as OpenMind-trained weights."
           else
             echo "Integration PR #$existing already exists."
           fi
