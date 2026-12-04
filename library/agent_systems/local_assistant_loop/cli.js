@@ -2,6 +2,7 @@
 import { createInterface } from "node:readline/promises";
 import { homedir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { UnifiedMemory } from "../../memory_systems/unified_memory/index.js";
 import {
   createOpenMindLocalAssistant,
@@ -56,7 +57,7 @@ export async function runPersonalAssistant({
 }
 
 const directExecution = process.argv[1] &&
-  import.meta.url === new URL("file://" + path.resolve(process.argv[1]).replaceAll("\\", "/")).href;
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
 if (directExecution) {
   runPersonalAssistant().catch(error => {
