@@ -10,11 +10,11 @@ This catalog is a complete Git-tree snapshot of tracked blobs and submodule poin
 
 ## Snapshot
 
-- Source commit: `b99d05059014ec1c8e3c92af105c19cc67a24528`
-- Tracked blobs: 10,788
+- Source commit: `3d6ce8703d21413ae9d8820d47da6741cada39d2`
+- Tracked blobs: 10,790
 - Submodule pointers: 76
-- Directory entries: 2,486
-- Recursive tree entries: 13,350
+- Directory entries: 2,487
+- Recursive tree entries: 13,366
 - Inventory classification is path-based triage, not proof of authorship, copyright ownership, license compatibility, data rights, security, or runtime fitness.
 
 ## Classification rules
