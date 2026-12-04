@@ -1,6 +1,6 @@
 # OpenMind — Repository Audit and Integration Baseline
 
-> **Historical snapshot:** this audit records the repository at `adb6959d04e22fad93c991b9fbf13c1cb80f0cad` on 2026-11-30. Its 829-file count is not the current `main` inventory. Use [OPENMIND_FILE_INVENTORY.md](OPENMIND_FILE_INVENTORY.md) and [OPENMIND_FILE_ARCHITECTURE.md](OPENMIND_FILE_ARCHITECTURE.md) for the later 1,034-file snapshot.
+> **Historical snapshot only:** this audit records the repository at `adb6959d04e22fad93c991b9fbf13c1cb80f0cad` on 2026-11-30. Its 829-file count and architecture descriptions are not current. The later file inventory and architecture-map documents also contain stale catalog snapshots; use [the current repository structure audit](CURRENT_REPOSITORY_STRUCTURE_AUDIT_2026-12-04.md) for the latest Git-tree counts, and treat the linked catalogs as incomplete until regenerated.
 
 **Audit date:** 2026-11-30  
 **Branch:** `main`  
@@ -73,10 +73,10 @@ OM-0 is an original byte-level decoder-only Transformer experiment:
 
 - `om0_model.py`: UTF-8 byte tokenizer, model configuration, Transformer blocks, RoPE/GQA and generation.
 - `om0_training.py`: corpus validation, local teacher provenance checks, training and checkpoint load/save.
-- `om0_server.py`: OpenAI-compatible local HTTP API, bound to `127.0.0.1`.
+- `om0_server.py`: at this historical audit point, it was described as a local HTTP API entrypoint.
 - `openmind_lm.py`: CLI and compatibility entry point.
 
-The local server exposes `/health`, `/v1/models` and `/v1/chat/completions`. It requires PyTorch and an actual trained checkpoint. The catalog still labels OM-0 `TRAINING_SCAFFOLD`; no checkpoint, model weights or completed local training run is tracked in Git.
+**Superseded runtime note:** the current `om0_server.py` is a retired compatibility stub; `serve()` raises an error and no model HTTP listener exists. The current native runtime uses a private Python worker over stdin/stdout pipes. See [AI Generative Runtime](AI_GENERATIVE_RUNTIME.md) and [Foundation Models README](../library/foundation_models/README.md). OM-0 still requires an actual trained checkpoint; no checkpoint, model weights or completed local training run is tracked in Git.
 
 **Environment findings:**
 
