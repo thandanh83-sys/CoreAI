@@ -1,16 +1,19 @@
-# Solver/Reviewer — Local-Only Status
+# Single-Model Runtime Policy
 
 ## Trạng thái
 
-Mẫu Solver/Reviewer từng mô tả một Solver local tương thích OpenAI và một Reviewer Claude. Thiết kế đó **không còn được bật** trong kiến trúc OpenMind local-only:
+OpenMind uses exactly one canonical native generative model in its active runtime. The former multi-model Solver/Reviewer composition has been retired.
 
-- Anthropic/Claude provider factory trả lỗi EXTERNAL_AI_PROVIDER_DISABLED.
-- OpenAI-compatible provider factory trả lỗi HTTP_MODEL_INFERENCE_DISABLED.
-- Hybrid MoE HTTP provider và model server cũng bị vô hiệu hóa.
-- Canonical runtime chỉ đăng ký native OM-0 qua worker Python/PyTorch và private stdio.
+- The external provider factory fails closed.
+- The secondary Solver/Reviewer factory fails with `MULTI_MODEL_ORCHESTRATION_DISABLED`.
+- The multi-model UnifiedRuntime wrapper fails closed.
+- The active generative runtime uses the local OpenMind checkpoint through private stdio.
+- Missing, invalid or incompatible checkpoints do not trigger a remote fallback.
 
-## Hiện trạng
+## Design rule
 
-createHybridSolverReviewer vẫn là bộ điều phối nhận các solver/reviewer được inject để kiểm thử kiến trúc hoặc dùng nội bộ. Việc tạo một bộ điều phối không làm cho provider bên ngoài được bật. Canonical OpenMind runtime không cấu hình Claude hoặc OpenAI.
+Different internal capabilities may call the same OpenMind model through the single native runtime. Deterministic tools, retrieval, validation and governance are not separate generative models. No secondary model may be injected as a reviewer, judge, teacher or hidden fallback.
 
-Chỉ xem một Solver/Reviewer là native khi cả hai model đều đã có local weights, local runtime, license/provenance rõ ràng, không mở HTTP inference endpoint và có kiểm thử offline. Không được gán nhãn một provider bên ngoài là local chỉ vì server proxy nằm trên localhost.
+## Verification
+
+The runtime tests assert that external providers and the secondary Solver/Reviewer composition cannot be constructed. The canonical provider remains restricted to the OpenMind-owned local checkpoint.
