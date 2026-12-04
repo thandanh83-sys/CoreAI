@@ -135,7 +135,7 @@ Memory không phải trí nhớ hoàn hảo: truy hồi hiện dùng lexical mat
 
 ## 7. Tìm kiếm thông tin trên Internet
 
-OpenMind có capability tìm kiếm qua SearXNG local. Cài Docker và làm theo [Local Web Search](../deploy/search/README.md), sau đó chạy `npm --prefix library run ai:assistant` và nhập `/search <từ khóa>`. Lệnh hiện hiển thị tiêu đề, URL, ngày và trích đoạn từ công cụ tìm kiếm; chưa tự động đưa các trang vào Mộc để tổng hợp vì context window hiện tại của model byte-level còn rất nhỏ. Chỉ gửi truy vấn tìm kiếm rõ ràng; truy vấn sẽ được SearXNG chuyển tới các search engine công khai đã bật. Không gửi mật khẩu, dữ liệu riêng tư hoặc toàn bộ hội thoại vào truy vấn.
+OpenMind có capability tìm kiếm qua SearXNG local. Cài Docker và làm theo [Local Web Search](../deploy/search/README.md), sau đó chạy `npm --prefix library run ai:assistant` và nhập `/search <từ khóa>`. Lệnh `/calc <biểu thức>` dùng bộ tính toán xác định, không thực thi mã. Lệnh `/search <từ khóa>` hiện hiển thị tiêu đề, URL, ngày và trích đoạn từ công cụ tìm kiếm; chưa tự động đưa các trang vào Mộc để tổng hợp vì context window hiện tại của model byte-level còn rất nhỏ. Chỉ gửi truy vấn tìm kiếm rõ ràng; truy vấn sẽ được SearXNG chuyển tới các search engine công khai đã bật. Không gửi mật khẩu, dữ liệu riêng tư hoặc toàn bộ hội thoại vào truy vấn.
 
 ## 8. Công cụ và quyền thực thi
 
