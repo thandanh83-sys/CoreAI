@@ -2,14 +2,14 @@
   "schema_version": 1,
   "repository": "thandanh83-sys/OpenMind",
   "branch": "main",
-  "source_commit": "b99d05059014ec1c8e3c92af105c19cc67a24528",
+  "source_commit": "3d6ce8703d21413ae9d8820d47da6741cada39d2",
   "generated_at": "2026-12-04",
-  "source": "Complete recursive Git tree snapshot; not a content/license audit.",
+  "source": "Complete recursive Git tree snapshot excluding this generated inventory; not a content/license audit.",
   "completeness": {
     "tree_truncated": false,
-    "blob_count": 10788,
+    "blob_count": 10790,
     "submodule_pointer_count": 76,
-    "total_entries": 13350
+    "total_entries": 10866
   },
   "classification_codes": [
     "native-model-source",
@@ -29,7 +29,7 @@
   "classification_counts": {
     "configuration-or-manifest": 176,
     "other-resource": 22,
-    "documentation": 210,
+    "documentation": 211,
     "project-asset": 32,
     "application-or-tool-source": 167,
     "test-source": 108,
@@ -38,7 +38,7 @@
     "upstream-research-source": 9160,
     "external-model-artifact-or-manifest": 53,
     "native-model-source": 27,
-    "build-or-maintenance-tool": 26
+    "build-or-maintenance-tool": 27
   },
   "shard_format": [
     "path",
@@ -47,61 +47,54 @@
     "git_mode",
     "classification_code"
   ],
+  "excluded_paths": [
+    "CATALOG/live-resource-inventory/",
+    "CATALOG/openmind-live-resource-inventory.json"
+  ],
   "shards": [
     {
       "path": "CATALOG/live-resource-inventory/part-01.json",
-      "count": 1000,
-      "commit_sha": "632e58c3981f90b651a9394dc08ab6b2bc39a4d8"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-02.json",
-      "count": 1000,
-      "commit_sha": "e7eb12c4857967fbfcd561106b29dcd0590bdaf6"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-03.json",
-      "count": 1000,
-      "commit_sha": "afe3cf746fa06587c64e0d75ebd423efc1a76934"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-04.json",
-      "count": 1000,
-      "commit_sha": "e56cdedd242fed6a34846a7f42e6bb3c00103349"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-05.json",
-      "count": 1000,
-      "commit_sha": "d0ed6cf064907b0bcc5dd8d2144232bb783171cd"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-06.json",
-      "count": 1000,
-      "commit_sha": "6828a48890cadb58c734b2baf6e830f60fec38ea"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-07.json",
-      "count": 1000,
-      "commit_sha": "cccd4c226a5143f109d46d0824e1df08231b444d"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-08.json",
-      "count": 1000,
-      "commit_sha": "998a08083efa6fe33093ec8e4754ed446f5ea86d"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-09.json",
-      "count": 1000,
-      "commit_sha": "0ec63d4b1ee4eb8f61fafaab9c7c04dcaaf424c6"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-10.json",
-      "count": 1000,
-      "commit_sha": "af2d07bae2d7c59d0efa6adc2bae679f55501ef8"
+      "count": 1000
     },
     {
       "path": "CATALOG/live-resource-inventory/part-11.json",
-      "count": 788,
-      "commit_sha": "5edd2421c877dab9dbdfafe93b30192e27d7002d"
+      "count": 790
     }
   ],
   "submodules": [
@@ -378,8 +371,16 @@
       "448c75bb596917ad196cc1fb7558f459c5c50fdd"
     ],
     [
+      "sources/deepseek/awesome-deepseek-integration",
+      "172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7"
+    ],
+    [
       "sources/deepseek/DeepSeek-Coder",
       "2f9fd85927c669dae3c0fbb2d607274023af243e"
+    ],
+    [
+      "sources/deepseek/deepseek-harness",
+      "841f76d3c51966375ebed9b25512ebce4ac02079"
     ],
     [
       "sources/deepseek/DeepSeek-LLM",
@@ -400,14 +401,6 @@
     [
       "sources/deepseek/DeepSeek-VL2",
       "ef9f91e2b6426536b83294c11742c27be66361b1"
-    ],
-    [
-      "sources/deepseek/awesome-deepseek-integration",
-      "172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7"
-    ],
-    [
-      "sources/deepseek/deepseek-harness",
-      "841f76d3c51966375ebed9b25512ebce4ac02079"
     ]
   ]
 }
