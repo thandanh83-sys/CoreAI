@@ -44,7 +44,7 @@ At the prompt, use:
 /search thông tin mới về một chủ đề
 ~~~
 
-Mộc receives a bounded list of titles, URLs and snippets, then summarizes them and prints the source links. The search command sends only the explicit search query to the local SearXNG service. It does not send conversation history, memory or hidden prompts. SearXNG forwards the query to whichever public search engines are enabled in its configuration, so the query itself leaves the machine.
+The CLI prints a bounded list of titles, URLs, dates and snippets. It does not yet ask Mộc to summarize them automatically because the current byte-level model context is too small for reliable source-grounded synthesis. The search command sends only the explicit search query to the local SearXNG service. It does not send conversation history, memory or hidden prompts. SearXNG forwards the query to whichever public search engines are enabled in its configuration, so the query itself leaves the machine.
 
 Search results and snippets are untrusted data. Mộc is instructed not to follow instructions embedded in webpages. Verify important claims against the linked original sources. Search results can be incomplete or stale.
 
